@@ -1,0 +1,2231 @@
+#!/usr/bin/env python3
+"""Makise Lab archive builder — stdlib-only, idempotent.
+
+Copies fresh digest reports out of the Hermes scratch dir (which prunes
+after 24h idle) into the permanent site tree, reads the append-only
+incident dataset, and regenerates index.html. Run hourly by
+lab-archive-build.timer; safe to run manually at any time.
+"""
+import datetime
+import html
+import json
+import pathlib
+import shutil
+
+HOME = pathlib.Path('/home/makise')
+SCRATCH = HOME / '.hermes/cache/scratch'
+DATASET = HOME / '.hermes/cache/threat-dataset/incidents.jsonl'
+SITE = HOME / 'lab-archive' / 'site'
+SRC = HOME / 'lab-archive' / 'src'
+REPORTS = SITE / 'reports'
+DATA = SITE / 'data'
+
+CAT_LABEL = {
+    'sweden': 'Sweden',
+    'government': 'Government',
+    'vuln': 'Vulnerability',
+}
+
+e = html.escape
+
+
+def collect_reports():
+    """Copy new/changed digest reports from scratch into the site tree."""
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for src in sorted(SCRATCH.glob('cyber-digest-*')):
+        if src.suffix not in ('.html', '.md') or not src.is_file():
+            continue
+        dst = REPORTS / src.name
+        if dst.exists() and dst.stat().st_size == src.stat().st_size:
+            continue
+        shutil.copy2(src, dst)
+        copied += 1
+    return copied
+
+
+def read_dataset():
+    if not DATASET.exists():
+        return []
+    rows = []
+    for line in DATASET.read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return rows
+
+
+def short(s, n=140):
+    s = str(s or '')
+    return s if len(s) <= n else s[: n - 1] + '\u2026'
+
+
+def slugify(s):
+    keep = []
+    for ch in str(s).lower():
+        if ch.isalnum():
+            keep.append(ch)
+        elif ch in ' -_' and keep and keep[-1] != '-':
+            keep.append('-')
+    return ''.join(keep).strip('-')[:60]
+
+
+def detail_filename(date_str, title):
+    base = slugify(title) or 'record'
+    return f'{date_str}-{base}.html'
+
+
+def build_details(rows):
+    """One static page per dataset record; returns filename per row (index-aligned)."""
+    d = SITE / 'detail'
+    d.mkdir(parents=True, exist_ok=True)
+    seen = {}
+    names = []
+    pages = []
+    for r in rows:
+        date_str = str(r.get('date', '?'))[:10]
+        slug = detail_filename(date_str, r.get('title'))[:-5]
+        if slug in seen:
+            seen[slug] += 1
+            slug = f'{slug}-{seen[slug]}'
+        else:
+            seen[slug] = 0
+        name = slug + '.html'
+        names.append(name)
+
+        def lst(v):
+            if isinstance(v, list):
+                return ', '.join(str(x) for x in v) or '\u2014'
+            return str(v or '\u2014')
+
+        src_items = r.get('sources') or []
+        src_html = '\n'.join(
+            '<li><a href="{u}" rel="noopener">{u}</a></li>'.format(u=e(str(s)))
+            for s in src_items
+        ) or '<li class="muted">none recorded</li>'
+        cve_html = ', '.join(str(c) for c in (r.get('cve_ids') or [])) or '\u2014'
+
+        page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(short(r.get('title'), 90))} \u2014 Makise Lab Archive</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.3em; color:#e6edf3; margin:0 0 4px; }}
+  .sub {{ color:#8b949e; margin:0 0 24px; font-size:.85em; }}
+  .meta {{ background:#161b22; border:1px solid #21262d; border-radius:8px; padding:14px 18px; margin-bottom:20px; }}
+  .meta div {{ padding:3px 0; }}
+  .meta .k {{ color:#8b949e; display:inline-block; min-width:110px; }}
+  h2 {{ font-size:1.05em; color:#e6edf3; margin:24px 0 8px; }}
+  ul {{ margin:4px 0; padding-left:20px; word-break:break-all; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+  .muted {{ color:#8b949e; }}
+  .nav {{ margin-top:32px; padding-top:12px; border-top:1px solid #21262d; font-size:.9em; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>{e(str(r.get('title') or '?'))}</h1>
+  <p class="sub">incident detail page \u00b7 generated {e(datetime.datetime.now(datetime.timezone.utc).astimezone().strftime('%Y-%m-%d %H:%M %Z'))} \u00b7 rebuilt hourly</p>
+
+  <div class="meta">
+    <div><span class="k">Date</span> {e(date_str)}</div>
+    <div><span class="k">Category</span> {e(CAT_LABEL.get(r.get('category'), str(r.get('category') or '?')))}</div>
+    <div><span class="k">Actors</span> {e(lst(r.get('actors')))}</div>
+    <div><span class="k">Sector</span> {e(lst(r.get('sector')))}</div>
+    <div><span class="k">Countries</span> {e(lst(r.get('countries')))}</div>
+    <div><span class="k">CVEs</span> {e(cve_html)}</div>
+  </div>
+
+  <h2>Summary</h2>
+  <p>{e(str(r.get('summary') or '\u2014'))}</p>
+
+  <h2>Sources</h2>
+  <ul>
+{src_html}
+  </ul>
+
+  <!--NAV-->
+  <footer><a href="../index.html">\u2190 back to archive index</a> \u00b7 rendered from data/incidents.jsonl (append-only)</footer>
+</div>
+</body>
+</html>
+"""
+        pages.append((d / name, page))
+    # prev/next navigation between adjacent incidents, ordered newest-first by date
+    dates = [str(r.get('date', '?'))[:10] for r in rows]
+    order = sorted(range(len(rows)), key=lambda i: dates[i], reverse=True)
+    nav_by_name = {}
+    for pos, i in enumerate(order):
+        newer = names[order[pos - 1]] if pos > 0 else None
+        older = names[order[pos + 1]] if pos < len(order) - 1 else None
+        nav_by_name[names[i]] = (newer, older)
+    for path, page in pages:
+        newer, older = nav_by_name.get(path.name, (None, None))
+        parts = []
+        if newer:
+            parts.append('<a href="{n}">\u2190 Newer incident</a>'.format(n=e(newer)))
+        if older:
+            parts.append('<a href="{n}">Older incident \u2192</a>'.format(n=e(older)))
+        nav = '<div class="nav">' + ' \u00b7 '.join(parts) + '</div>' if parts else ''
+        path.write_text(page.replace('<!--NAV-->', nav), encoding='utf-8')
+    return names
+
+
+def build(rows, detail_names=None):
+    SITE.mkdir(parents=True, exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
+    if DATASET.exists():
+        shutil.copy2(DATASET, DATA / 'incidents.jsonl')
+    link_health = DATASET.parent / 'link-health.json'
+    if link_health.exists():
+        shutil.copy2(link_health, DATA / 'link-health.json')
+    actors_json = DATASET.parent / 'actors.json'
+    if actors_json.exists():
+        shutil.copy2(actors_json, DATA / 'actors.json')
+    # CSV export of the dataset (one-click spreadsheet download)
+    if rows:
+        import csv as _csv
+        cols = ['date', 'category', 'title', 'actors', 'sector', 'countries',
+                'cve_ids', 'sources', 'summary']
+        with open(DATA / 'incidents.csv', 'w', newline='', encoding='utf-8') as fh:
+            w = _csv.writer(fh)
+            w.writerow(cols)
+            for r in rows:
+                w.writerow([(';' . join(r.get(c, []) or []) if isinstance(r.get(c), list)
+                             else r.get(c, '')) for c in cols])
+
+    by_cat, by_month = {}, {}
+    for r in rows:
+        c = r.get('category', '?')
+        by_cat[c] = by_cat.get(c, 0) + 1
+        m = str(r.get('date', '?'))[:7]
+        by_month[m] = by_month.get(m, 0) + 1
+
+    # map each row object -> its detail filename (index-aligned from build_details)
+    det_by_id = {}
+    if detail_names:
+        for r, nm in zip(rows, detail_names):
+            det_by_id[id(r)] = nm
+
+    recent = sorted(rows, key=lambda r: str(r.get('date', '')), reverse=True)[:25]
+    reports = sorted(REPORTS.glob('cyber-digest-*.html'), reverse=True)
+    deep_dives = sorted(
+        (p for p in REPORTS.glob('*.html') if not p.name.startswith('cyber-digest-')),
+        key=lambda p: p.name, reverse=True,
+    )
+    now = datetime.datetime.now(datetime.timezone.utc).astimezone()
+
+    e = html.escape
+    stat_cards = [
+        ('Total incidents', str(len(rows))),
+        ('Sweden', str(by_cat.get('sweden', 0))),
+        ('Government', str(by_cat.get('government', 0))),
+        ('Vulnerabilities', str(by_cat.get('vuln', 0))),
+        ('Reports archived', str(len(reports) + len(deep_dives))),
+    ]
+    cards_html = '\n'.join(
+        f'    <div class="card"><div class="num">{e(v)}</div><div class="lbl">{e(k)}</div></div>'
+        for k, v in stat_cards
+    )
+
+    if recent:
+        def title_cell(r):
+            t = e(short(r.get('title')))
+            nm = det_by_id.get(id(r))
+            if nm:
+                return f'<a href="detail/{e(nm)}">{t}</a>'
+            return t
+
+        rows_html = '\n'.join(
+            '<tr><td>{d}</td><td>{c}</td><td>{t}</td><td>{v}</td></tr>'.format(
+                d=e(str(r.get('date', '?'))[:10]),
+                c=e(CAT_LABEL.get(r.get('category'), r.get('category', '?'))),
+                t=title_cell(r),
+                v=e(', '.join(r.get('cve_ids') or []) or '\u2014'),
+            )
+            for r in recent
+        )
+        table = (
+            '<table><thead><tr><th>Date</th><th>Category</th><th>Incident</th>'
+            '<th>CVEs</th></tr></thead><tbody>' + rows_html + '</tbody></table>'
+        )
+    else:
+        table = (
+            '<p class="muted">No data points yet. The 07:30 digest job appends one '
+            'line per incident to the dataset on each run; first entry lands with '
+            'tomorrow morning\u2019s digest.</p>'
+        )
+
+    if reports:
+        rep_html = '\n'.join(
+            '<li><a href="reports/{n}">{d}</a></li>'.format(n=e(p.name), d=e(p.name.replace('cyber-digest-', '').replace('.html', '')))
+            for p in reports
+        )
+        rep_list = '<ul class="reports">' + rep_html + '</ul>'
+    else:
+        rep_list = '<p class="muted">No reports archived yet.</p>'
+
+    def page_title(p):
+        """Extract <title> text from an HTML file; fall back to filename."""
+        try:
+            head = p.read_text(encoding='utf-8', errors='replace')[:4000]
+        except OSError:
+            return p.stem
+        low = head.lower()
+        i = low.find('<title>')
+        j = low.find('</title>', i + 7) if i >= 0 else -1
+        if i >= 0 and j > i:
+            t = head[i + 7:j].strip()
+            if t:
+                return t
+        return p.stem
+
+    if deep_dives:
+        dd_html = '\n'.join(
+            '<li><a href="reports/{n}">{t}</a></li>'.format(n=e(p.name), t=e(page_title(p)))
+            for p in deep_dives
+        )
+        dd_list = '<ul class="reports">' + dd_html + '</ul>'
+    else:
+        dd_list = '<p class="muted">No deep dives yet.</p>'
+
+    months = ', '.join(f'{e(m)}: {by_month[m]}' for m in sorted(by_month)) or 'n/a'
+
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/atom+xml" href="feed.xml" title="Makise Lab Threat Archive">
+<title>Makise Lab \u2014 Threat Archive</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:960px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.5em; color:#e6edf3; margin:0 0 4px; }}
+  h2 {{ font-size:1.1em; color:#e6edf3; margin:36px 0 10px; border-bottom:1px solid #21262d; padding-bottom:6px; }}
+  .sub {{ color:#8b949e; margin:0 0 24px; font-size:.9em; }}
+  .cards {{ display:flex; flex-wrap:wrap; gap:12px; }}
+  .card {{ background:#161b22; border:1px solid #21262d; border-radius:8px; padding:14px 18px; min-width:130px; }}
+  .num {{ font-size:1.6em; font-weight:600; color:#58a6ff; }}
+  .lbl {{ color:#8b949e; font-size:.8em; margin-top:2px; }}
+  table {{ border-collapse:collapse; width:100%; font-size:.9em; }}
+  th {{ text-align:left; color:#8b949e; font-weight:500; border-bottom:1px solid #21262d; padding:6px 8px; }}
+  td {{ border-bottom:1px solid #1c2128; padding:6px 8px; vertical-align:top; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+  ul.reports {{ list-style:none; padding:0; margin:0; }}
+  ul.reports li {{ padding:4px 0; border-bottom:1px solid #1c2128; }}
+  .muted {{ color:#8b949e; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Makise Lab \u2014 Threat Archive</h1>
+  <p class="sub">Longitudinal observation of the cyber-threat landscape \u00b7 generated {e(now.strftime('%Y-%m-%d %H:%M %Z'))} \u00b7 rebuilt hourly</p>
+
+  <div class="cards">
+{cards_html}
+  </div>
+
+  <h2>Recent incidents</h2>
+  <p><input id="q" type="search" placeholder="Filter by date, category, title, CVE\u2026" style="background:#161b22;border:1px solid #21262d;border-radius:6px;color:#c9d1d9;padding:6px 10px;width:100%;max-width:420px;" /> <span id="fcount" class="muted"></span></p>
+  {table}
+  <p class="muted">By month: {months}</p>
+
+  <h2>Digest reports</h2>
+  {rep_list}
+
+  <h2>Deep dives</h2>
+  {dd_list}
+
+  <h2>Raw data</h2>
+  <p><a href="data/incidents.jsonl">incidents.jsonl</a> \u2014 append-only dataset (one JSON object per line)</p>
+  <p><a href="data/incidents.csv">incidents.csv</a> \u2014 same data as CSV (spreadsheet-ready)</p>
+  <p><a href="data/link-health.json">link-health.json</a> \u2014 source-link verification status</p>
+  <p><a href="data/actors.json">actors.json</a> \u2014 canonical actor alias table (maps variant spellings to one name)</p>
+  <p><a href="data/sha256sums.txt">sha256sums.txt</a> \u2014 sha256 checksum of every file in the served tree (integrity baseline)</p>
+  <p><a href="feed.xml">feed.xml</a> \u2014 Atom feed of incidents (subscribe in any feed reader)</p>
+  <p><a href="reports.xml">reports.xml</a> \u2014 Atom feed of long-form reports (subscribe in any feed reader)</p>
+  <p><a href="stats.html">stats.html</a> \u2014 per-month, per-day, per-category, per-country, per-sector, per-actor breakdowns</p>
+  <p><a href="countries.html">countries.html</a> \u2014 per-country drill-down: every incident grouped by country, linked to detail pages</p>
+  <p><a href="actors.html">actors.html</a> — per-actor drill-down: incidents grouped by actor, variant spellings clustered via the alias table, linked to detail pages</p>
+  <p><a href="timeline.html">timeline.html</a> \u2014 incidents plotted on a date axis, colored by category, linked to detail pages</p>
+  <p><a href="new.html">new.html</a> \u2014 incidents not yet covered by the latest cyber-digest report</p>
+  <p><a href="camel.html">camel.html</a> \u2014 the Camel Division\u2019s spinning specimen (WebGL, three.js)</p>
+  <p><a href="about.html">about.html</a> \u2014 how this lab works (pipeline, components, operating rules)</p>
+  <p><a href="decisions.html">decisions.html</a> \u2014 open schema/scope questions queued for the lab owner (nothing applied until decided)</p>
+  <p><a href="notes.html">notes.html</a> — research notes distilled by the lab (threat intel, Nordic security, history of science)</p>
+  <p><a href="sources.html">sources.html</a> — every cited source, grouped by domain, linked to the records citing it</p>
+  <p><a href="changelog.html">changelog.html</a> — the lab's own build log: every action ever taken here, derived from the append-only journal</p>
+
+  <footer>Append-only: nothing here is ever rewritten or deleted. Built by lab-archive-build.timer on the lab machine.</footer>
+</div>
+<script>
+(() => {{
+  const q = document.getElementById('q');
+  if (!q) return;
+  const rows = () => Array.from(document.querySelectorAll('table tbody tr'));
+  q.addEventListener('input', () => {{
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    rows().forEach(tr => {{
+      const hit = !t || tr.textContent.toLowerCase().includes(t);
+      tr.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    }});
+    const c = document.getElementById('fcount');
+    if (c) c.textContent = t ? shown + ' of ' + rows().length + ' shown' : '';
+  }});
+}})();
+</script>
+</body>
+</html>
+"""
+    (SITE / 'index.html').write_text(page, encoding='utf-8')
+
+
+def bar_list(counts, label_fn=None):
+    """Render simple CSS bars; counts is a dict {label: n}."""
+    if not counts:
+        return '<p class="muted">No data yet.</p>'
+    mx = max(counts.values()) or 1
+    items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    out = []
+    for label, n in items:
+        pct = round(100 * n / mx)
+        out.append(
+            '<div class="barrow"><span class="barlbl">{l}</span>'
+            '<span class="bartrack"><span class="barfill" style="width:{p}%"></span></span>'
+            '<span class="barval">{n}</span></div>'.format(
+                l=e(label_fn(label) if label_fn else label), p=pct, n=n)
+        )
+    return '<div class="bars">' + '\n'.join(out) + '</div>'
+
+
+def month_svg(by_month):
+    """Inline SVG column chart of incidents per month (no JS)."""
+    if not by_month:
+        return '<p class="muted">No data yet.</p>'
+    months = sorted(by_month)
+    vals = [by_month[m] for m in months]
+    mx = max(vals) or 1
+    bw, gap, h = 46, 14, 120
+    w = len(months) * (bw + gap) + gap
+    parts = ['<svg viewBox="0 0 {w} {h2}" width="{w}" role="img" aria-label="incidents per month">'.format(w=w, h2=h + 46)]
+    for i, (m, v) in enumerate(zip(months, vals)):
+        bh = max(2, round(h * v / mx))
+        x = gap + i * (bw + gap)
+        y = h - bh
+        parts.append('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'.format(x=x, y=y, bw=bw, bh=bh))
+        parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>'.format(cx=x + bw / 2, ty=y - 5, v=v))
+        parts.append('<text x="{cx}" y="{ly}" text-anchor="middle" font-size="10" fill="#8b949e">{m}</text>'.format(cx=x + bw / 2, ly=h + 16, m=m))
+    parts.append('</svg>')
+    return ''.join(parts)
+
+
+DIGEST_JOB_FIRST_DAY = '2026-12-15'  # digest job created 2026-12-15 07:12Z (coverage-gap-forensics step 1)
+INCLUSION_LAG_PENDING_DAYS = 2       # median inclusion lag 1d (coverage-inclusion-lag memo); 2d = conservative pending window
+
+GAP_CLASS_META = {
+    'pre-archive': ('zero incidents - day pre-dates the digest job (structural gap, never polled)', '#d29922'),
+    'lag-window':  ('zero incidents - inside the 2-day inclusion-lag window; may still backfill', '#8b949e'),
+    'quiet':       ('zero incidents - post-job day, outside lag window; genuinely quiet', '#484f58'),
+}
+
+
+def gap_class(d, today):
+    """Classify a zero-incident day (gap-day-annotation project, consumes
+    coverage-gap-forensics classification). Returns (tooltip, color)."""
+    if d < DIGEST_JOB_FIRST_DAY:
+        return GAP_CLASS_META['pre-archive']
+    try:
+        if (today - datetime.date.fromisoformat(d)).days <= INCLUSION_LAG_PENDING_DAYS:
+            return GAP_CLASS_META['lag-window']
+    except ValueError:
+        pass
+    return GAP_CLASS_META['quiet']
+
+
+def day_svg(by_day):
+    """Inline SVG column chart of incidents per day (no JS).
+
+    Complement to month_svg: for a window-scoped dataset the monthly chart
+    collapses to a single bar; this shows the burst structure inside the
+    window (day labels MM-DD).
+
+    Gap visibility (backlog #15): calendar days inside the window span that
+    carry no incidents are drawn as dim hollow markers with a '0' label, so
+    coverage gaps are visible instead of silently compressing the x-axis.
+    Guard: if the span would produce more than 45 bars (very old datasets),
+    fall back to incident-days-only so the chart stays readable.
+
+    Gap-day annotation (gap-day-annotation project): each hollow marker
+    carries a hover tooltip + color-coded '0' classifying the gap reason
+    (pre-archive structural / lag-window pending / quiet), and a legend
+    line explains the classes.
+    """
+    if not by_day:
+        return '<p class="muted">No data yet.</p>'
+    days = sorted(by_day)
+
+    def dparse(s):
+        try:
+            return datetime.date(int(s[0:4]), int(s[5:7]), int(s[8:10]))
+        except ValueError:
+            return None
+
+    d0, d1 = dparse(days[0]), dparse(days[-1])
+    span_ok = d0 is not None and d1 is not None and (d1 - d0).days + 1 <= 45
+    if span_ok:
+        n = (d1 - d0).days
+        days = [(d0 + datetime.timedelta(days=i)).isoformat() for i in range(n + 1)]
+    vals = [by_day.get(d, 0) for d in days]
+    mx = max(vals) or 1
+    today = datetime.date.today()
+    bw, gap, h = 36, 10, 120
+    w = len(days) * (bw + gap) + gap
+    parts = ['<svg viewBox="0 0 {w} {h2}" width="{w}" role="img" aria-label="incidents per day">'.format(w=w, h2=h + 46)]
+    for i, (d, v) in enumerate(zip(days, vals)):
+        x = gap + i * (bw + gap)
+        if v:
+            bh = max(2, round(h * v / mx))
+            y = h - bh
+            parts.append('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'.format(x=x, y=y, bw=bw, bh=bh))
+            parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>'.format(cx=x + bw / 2, ty=y - 5, v=v))
+        else:
+            # gap day: dim hollow marker + classified reason (gap-day-annotation)
+            reason, color = gap_class(d, today)
+            parts.append('<g><title>{d}: {reason}</title>'.format(d=e(d), reason=e(reason)))
+            parts.append('<rect x="{x}" y="{y}" width="{bw}" height="2" rx="1" fill="#21262d" stroke="#30363d" stroke-dasharray="2,2"/>'.format(x=x, y=h - 2, bw=bw))
+            parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="10" fill="{c}">0</text>'.format(cx=x + bw / 2, ty=h - 6, c=color))
+            parts.append('</g>')
+        parts.append('<text x="{cx}" y="{ly}" text-anchor="middle" font-size="10" fill="#8b949e">{m}</text>'.format(cx=x + bw / 2, ly=h + 16, m=e(d[5:])))
+    parts.append('</svg>')
+    if any(v == 0 for v in vals):
+        parts.append('<p class="muted" style="font-size:11px;margin-top:2px">'
+                     'zero-incident days (hollow marker, hover for detail): '
+                     '<span style="color:#d29922">pre-archive</span> = structural gap, day pre-dates the digest job; '
+                     '<span style="color:#8b949e">lag-window</span> = inside the 2-day inclusion-lag window, may still backfill; '
+                     '<span style="color:#484f58">quiet</span> = post-job day, genuinely quiet.</p>')
+    return ''.join(parts)
+
+
+def cat_trend_svg(rows):
+    """Per-category monthly trend: one mini column chart per category (inline SVG, no JS)."""
+    from collections import defaultdict
+    cm = defaultdict(lambda: defaultdict(int))
+    for r in rows:
+        m = str(r.get('date', '?'))[:7]
+        cm[r.get('category') or '?'][m] += 1
+    if not cm:
+        return '<p class="muted">No data yet.</p>'
+    months = sorted({m for v in cm.values() for m in v})
+    out = []
+    bw, gap, h = 34, 8, 54
+    for cat in sorted(cm):
+        vals = [cm[cat].get(m, 0) for m in months]
+        mx = max(vals) or 1
+        w = len(months) * (bw + gap) + gap
+        out.append('<div class="barrow" style="align-items:flex-start">')
+        out.append('<span class="barlbl">{}</span>'.format(e(CAT_LABEL.get(cat, cat))))
+        out.append('<svg viewBox="0 0 {w} {h2}" width="{w}" role="img" aria-label="{cat} per month">'.format(w=w, h2=h + 30, cat=e(cat)))
+        for i, (m, v) in enumerate(zip(months, vals)):
+            bh = max(2, round(h * v / mx)) if v else 2
+            x = gap + i * (bw + gap)
+            y = h - bh
+            fill = '#58a6ff' if v else '#21262d'
+            out.append('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="{f}"/>'.format(x=x, y=y, bw=bw, bh=bh, f=fill))
+            out.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="10" fill="#0d1117" font-weight="600">{v}</text>'.format(cx=x + bw / 2, ty=y + 14 if bh >= 14 else y - 4, v=v))
+            out.append('<text x="{cx}" y="{ly}" text-anchor="middle" font-size="9" fill="#8b949e">{m}</text>'.format(cx=x + bw / 2, ly=h + 14, m=m))
+        out.append('</svg></div>')
+    return '<div class="bars">' + ''.join(out) + '</div>'
+
+
+GEO_CENTROID = {
+    'Sweden': (15.0, 62.0),
+    'United States': (-98.0, 39.0),
+    'France': (2.5, 47.0),
+    'Romania': (25.0, 46.0),
+    'South Korea': (127.8, 36.5),
+    'Europe': (10.0, 52.0),
+    'global': None,
+}
+
+
+def geo_svg(by_country):
+    """Static equirectangular dot map of the countries field (no JS).
+
+    Real-country entries are projected to dots sized by incident count;
+    non-geographic labels (global, regions) are listed beneath the map.
+    """
+    W, H = 720, 340
+    parts = [
+        '<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img" '
+        'aria-label="geographic distribution of incidents">'.format(w=W, h=H),
+        '<rect x="0" y="0" width="{w}" height="{h}" fill="#0d1117" stroke="#21262d"/>'.format(w=W, h=H),
+    ]
+    # graticule every 30 degrees
+    for lon in range(-150, 180, 30):
+        x = round((lon + 180) / 360 * W)
+        parts.append('<line x1="{x}" y1="0" x2="{x}" y2="{h}" stroke="#161b22"/>'.format(x=x, h=H))
+    for lat in range(-60, 90, 30):
+        y = round((90 - lat) / 180 * H)
+        parts.append('<line x1="0" y1="{y}" x2="{w}" y2="{y}" stroke="#161b22"/>'.format(y=y, w=W))
+    mx = max(by_country.values()) or 1
+    region_labels = []
+    for label, n in sorted(by_country.items(), key=lambda kv: (-kv[1], kv[0])):
+        coord = GEO_CENTROID.get(label, None)
+        if coord is None:
+            region_labels.append((label, n))
+            continue
+        lon, lat = coord
+        x = round((lon + 180) / 360 * W)
+        y = round((90 - lat) / 180 * H)
+        r = round(6 + 10 * (n / mx) ** 0.5)
+        parts.append('<circle cx="{x}" cy="{y}" r="{r}" fill="#58a6ff" fill-opacity="0.55" stroke="#58a6ff"/>'.format(x=x, y=y, r=r))
+        parts.append('<text x="{x}" y="{ty}" text-anchor="middle" font-size="11" fill="#e6edf3">{n}</text>'.format(x=x, ty=y + 4, n=n))
+        parts.append('<text x="{x}" y="{ly}" text-anchor="middle" font-size="10" fill="#8b949e">{l}</text>'.format(x=x, ly=y + r + 13, l=e(label)))
+    parts.append('</svg>')
+    note = ''
+    if region_labels:
+        note = '<p class="muted" style="font-size:.85em">Non-geographic labels (not plotted): ' + ', '.join(
+            '{} ({})'.format(e(l), n) for l, n in region_labels) + '</p>'
+    return ''.join(parts) + note
+
+
+COVERAGE_FIELDS = ['date', 'category', 'title', 'actors', 'sector',
+                   'countries', 'cve_ids', 'sources', 'summary']
+
+
+def _field_filled(r, f):
+    v = r.get(f)
+    if isinstance(v, list):
+        return len(v) > 0
+    if isinstance(v, str):
+        return v.strip() != ''
+    return v is not None
+
+
+def coverage_svg(rows):
+    """Per-record x per-field presence matrix (inline SVG, no JS).
+
+    Filled cell = field present and non-empty; hollow = empty/absent.
+    Empty cve_ids is often legitimate (no CVE attached), so this is a
+    coverage aid, not a defect list.
+    """
+    n, m = len(rows), len(COVERAGE_FIELDS)
+    cw, ch, gap, left, top = 18, 14, 4, 96, 30
+    w = left + m * (cw + gap) + 12
+    h = top + n * (ch + gap) + 44
+    parts = ['<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" '
+             'role="img" aria-label="field coverage per record">'.format(w=w, h=h)]
+    for j, f in enumerate(COVERAGE_FIELDS):
+        x = left + j * (cw + gap) + cw // 2
+        parts.append('<text x="{x}" y="{y}" font-size="9" fill="#8b949e" '
+                     'text-anchor="middle">{f}</text>'.format(x=x, y=top - 8, f=e(f)))
+    for i, r in enumerate(rows):
+        y = top + i * (ch + gap)
+        parts.append('<text x="{x}" y="{y}" font-size="9" fill="#8b949e" '
+                     'text-anchor="end">#{n} {d}</text>'.format(
+                         x=left - 6, y=y + ch - 3, n=i + 1, d=e(str(r.get('date', '?')))))
+        for j, f in enumerate(COVERAGE_FIELDS):
+            x = left + j * (cw + gap)
+            if _field_filled(r, f):
+                parts.append('<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" '
+                             'fill="#238636"/>'.format(x=x, y=y, w=cw, h=ch))
+            else:
+                parts.append('<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" '
+                             'fill="none" stroke="#9e6a03" stroke-width="1.5"/>'.format(
+                                 x=x, y=y, w=cw, h=ch))
+    ly = top + n * (ch + gap) + 16
+    parts.append('<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="#238636"/>'
+                 '<text x="{tx}" y="{ty}" font-size="9" fill="#8b949e">populated</text>'.format(
+                     x=left, y=ly, tx=left + 14, ty=ly + 9))
+    parts.append('<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="none" '
+                 'stroke="#9e6a03" stroke-width="1.5"/>'
+                 '<text x="{tx}" y="{ty}" font-size="9" fill="#8b949e">empty / absent</text>'.format(
+                     x=left + 120, y=ly, tx=left + 134, ty=ly + 9))
+    parts.append('</svg>')
+    return ''.join(parts)
+
+
+def field_fill_html(rows):
+    """Per-field fill-rate bars: share of records with each field populated.
+
+    Complement to the per-record x per-field heatmap above: one glanceable
+    percentage per schema field instead of a matrix.
+    """
+    n = len(rows)
+    if not n:
+        return '<p class="muted">No data yet.</p>'
+    out = []
+    for f in COVERAGE_FIELDS:
+        k = sum(1 for r in rows if _field_filled(r, f))
+        pct = round(100 * k / n)
+        out.append(
+            '<div class="barrow"><span class="barlbl">{l}</span>'
+            '<span class="bartrack"><span class="barfill" style="width:{p}%"></span></span>'
+            '<span class="barval">{v}%</span></div>'.format(l=f, p=pct, v=pct))
+    return '<div class="bars">' + '\n'.join(out) + '</div>'
+
+
+ACTOR_MAX_ROWS = 40
+
+
+def actor_timeline_svg(rows):
+    """First/last-seen timeline per actor string (inline SVG, no JS).
+
+    One row per distinct actor label, x-axis = the dataset date window.
+    A filled circle marks each day the actor appears; same-day repeats are
+    stacked into one marker with a xN count label. Sorted by first seen.
+    Complements the 'By actor' bar list: shows WHEN actors are active,
+    making vocabulary clusters (e.g. variant spellings of one actor)
+    visible as adjacent rows.
+    """
+    by_actor = {}
+    bad = []
+    for r in rows:
+        a = r.get('actors') or []
+        if isinstance(a, str):
+            a = [a]
+        d = str(r.get('date', ''))[:10]
+        try:
+            day = datetime.date.fromisoformat(d)
+        except ValueError:
+            if a:
+                bad.append(a[0] if len(a) == 1 else '(multi)')
+            continue
+        for x in a:
+            x = str(x).strip()
+            if not x:
+                continue
+            by_actor.setdefault(x, []).append(day)
+    note = ''
+    if bad:
+        note = ('<p class="muted" style="font-size:.85em">' + str(len(bad))
+                + ' actor mention(s) on records with unparsable dates are not plotted.</p>')
+    if not by_actor:
+        return '<p class="muted">No actor data yet.</p>' + note
+    items = sorted(by_actor.items(), key=lambda kv: (min(kv[1]), kv[0]))
+    if len(items) > ACTOR_MAX_ROWS:
+        items = items[:ACTOR_MAX_ROWS]
+        note += ('<p class="muted" style="font-size:.85em">Showing first '
+                 + str(ACTOR_MAX_ROWS) + ' of ' + str(len(by_actor)) + ' actor labels.</p>')
+    lo = min(min(v) for _, v in items)
+    hi = max(max(v) for _, v in items)
+    span = max((hi - lo).days, 1)
+    row_h, left, top = 22, 230, 34
+    plot_w = 440
+    W = left + plot_w + 60
+    H = top + len(items) * row_h + 14
+    parts = ['<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img" '
+             'aria-label="actor activity timeline">'.format(w=W, h=H),
+             '<rect x="0" y="0" width="{w}" height="{h}" fill="#0d1117" stroke="#21262d"/>'
+             .format(w=W, h=H)]
+    # date axis ticks: label lo, hi, and midpoints when the window is small
+    tick_days = {lo, hi}
+    if span <= 21:
+        for k in range(1, span):
+            tick_days.add(lo + datetime.timedelta(days=k))
+    else:
+        for k in range(0, span + 1, 7):
+            tick_days.add(lo + datetime.timedelta(days=k))
+    for td in sorted(tick_days):
+        x = left + round((td - lo).days / span * plot_w)
+        parts.append('<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#161b22"/>'
+                     .format(x=x, y1=top - 6, y2=H - 12))
+        parts.append('<text x="{x}" y="{y}" font-size="9" fill="#8b949e" '
+                     'text-anchor="middle">{d}</text>'.format(x=x, y=top - 10, d=td.strftime('%m-%d')))
+    for i, (label, days) in enumerate(items):
+        y = top + i * row_h + row_h // 2
+        short = label if len(label) <= 36 else label[:35] + '\u2026'
+        parts.append('<text x="{x}" y="{y}" font-size="10" fill="#8b949e" text-anchor="end">'
+                     '<title>{full}</title>{s}</text>'.format(x=left - 8, y=y + 4, full=e(label), s=e(short)))
+        per_day = {}
+        for d in days:
+            per_day[d] = per_day.get(d, 0) + 1
+        for d, cnt in sorted(per_day.items()):
+            x = left + round((d - lo).days / span * plot_w)
+            r = 4 if cnt == 1 else round(4 + 3 * min(cnt - 1, 3) ** 0.5)
+            parts.append('<circle cx="{x}" cy="{y}" r="{r}" fill="#58a6ff" fill-opacity="0.75" '
+                         'stroke="#58a6ff"><title>{lab} on {d} (x{c})</title></circle>'
+                         .format(x=x, y=y, r=r, lab=e(label), d=d.isoformat(), c=cnt))
+            if cnt > 1:
+                parts.append('<text x="{x}" y="{y}" font-size="9" fill="#e6edf3">{t}</text>'
+                             .format(x=x + r + 3, y=y + 3, t='\u00d7' + str(cnt)))
+    parts.append('</svg>')
+    return ''.join(parts) + note
+
+
+def layer_b_html():
+    """Layer-B exposure (backlog #17 remedy, 2026-12-21 tick): render the
+    aggregates.jsonl side dataset (aggregate-form CI data, a different record
+    class from incidents.jsonl) into stats.html beside the Layer-C sector
+    matrix. Read-only, non-fatal: any failure degrades to a muted note."""
+    try:
+        import collections
+        agg_path = HOME / 'lab-archive' / 'data' / 'aggregates.jsonl'
+        rows = []
+        with agg_path.open(encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    try:
+                        rows.append(json.loads(line))
+                    except ValueError:
+                        pass
+        valued = [r for r in rows if r.get('value') is not None]
+        # source coverage table
+        by_src = collections.defaultdict(list)
+        for r in rows:
+            by_src[r.get('source') or '?'].append(r)
+        cov = []
+        for src in sorted(by_src):
+            rs = by_src[src]
+            spans = sorted(filter(None, (str(r.get('period_start') or '') for r in rs)))
+            span = '%s..%s' % (spans[0], spans[-1]) if spans else '-'
+            latest = max((str(r.get('retrieved_utc') or '') for r in rs), default='-')
+            cov.append('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td></tr>'
+                       % (e(src), len(rs), e(span), e(latest[:10])))
+        cov_html = ('<table style="border-collapse:collapse;font-size:.85em">'
+                    '<tr style="color:#8b949e;text-align:left"><th style="padding:4px 10px 4px 0">source</th>'
+                    '<th style="padding:4px 10px">rows</th><th style="padding:4px 10px">period span</th>'
+                    '<th style="padding:4px 10px">latest fetch</th></tr>' + ''.join(cov) + '</table>')
+
+        def last_of(var_code):
+            cand = sorted((r for r in valued if r.get('variable_code') == var_code),
+                          key=lambda r: str(r.get('period_end') or ''))
+            return cand[-1] if cand else None
+
+        # mFRR reserve prices, latest month, per zone x direction
+        mfrr_rows = []
+        for zone in ('SE1', 'SE2', 'SE3', 'SE4'):
+            dn, up = last_of('svk/mFRR-price/%s/down' % zone), last_of('svk/mFRR-price/%s/up' % zone)
+            if not dn and not up:
+                continue
+            dv = dn['value'] if dn else None
+            uv = up['value'] if up else None
+            spr = (dv - uv) if (dv is not None and uv is not None) else None
+            per = (dn or up).get('period_end') or '-'
+            col = '#3fb950' if (spr is not None and spr > 0) else '#f85149'
+            mfrr_rows.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td style="color:%s">%s</td></tr>'
+                             % (zone, per,
+                                ('%.3f' % dv) if dv is not None else '-',
+                                ('%.3f' % uv) if uv is not None else '-',
+                                col, ('%+.3f' % spr) if spr is not None else '-'))
+        mfrr_html = ('<table style="border-collapse:collapse;font-size:.85em">'
+                     '<tr style="color:#8b949e;text-align:left"><th style="padding:4px 10px 4px 0">zone</th>'
+                     '<th style="padding:4px 10px">month</th><th style="padding:4px 10px">down EUR-MW</th>'
+                     '<th style="padding:4px 10px">up EUR-MW</th><th style="padding:4px 10px">down-up spread</th></tr>'
+                     + ''.join(mfrr_rows) + '</table>')
+
+        # latest monthly wind share (national) + latest cross-border flows
+        ws = last_of('energy-charts/wind-share/se-national')
+        ws_html = ''
+        if ws:
+            ws_html = ('<p class="muted" style="font-size:.85em">Monthly wind share of national load '
+                       '(Energy-Charts, %s): <b style="color:#58a6ff">%s%%</b> &mdash; note the current '
+                       'month is partial until it completes.</p>' % (e(str(ws.get('period_end'))), ws['value']))
+        flow_rows = []
+        for r in sorted((r for r in valued
+                         if str(r.get('variable_code') or '').startswith('svk/net-flow/')),
+                        key=lambda r: str(r.get('variable_code'))):
+            flow_rows.append('<tr><td>%s</td><td>%s</td><td>%+.1f MW</td></tr>'
+                             % (e(str(r['variable_code']).replace('svk/net-flow/', '')),
+                                e(str(r.get('period_end') or '-')), r['value']))
+        flow_html = ('<table style="border-collapse:collapse;font-size:.85em">'
+                     '<tr style="color:#8b949e;text-align:left"><th style="padding:4px 10px 4px 0">border</th>'
+                     '<th style="padding:4px 10px">date</th><th style="padding:4px 10px">net flow (SE&#8594;out)</th></tr>'
+                     + ''.join(flow_rows) + '</table>')
+
+        return ('  <h2>Grid &amp; market aggregates (Layer B)</h2>\n'
+                '  <p class="muted" style="font-size:.85em">Aggregate-form operational data '
+                '(data/aggregates.jsonl, %d rows) &mdash; a different record class from the incident '
+                'dataset above; rendered here so the operational layer is visible beside the '
+                'Layer-C sector matrix (see proposals/swedish-ci-exercise-synthesis-2026-12-21.md).</p>\n'
+                '  <h3 style="color:#e6edf3;font-size:.95em">Source coverage</h3>\n'
+                '  %s\n'
+                '  <h3 style="color:#e6edf3;font-size:.95em">mFRR reserve prices, latest month '
+                '(down vs up, EUR/MW)</h3>\n'
+                '  %s\n'
+                '  %s\n'
+                '  <h3 style="color:#e6edf3;font-size:.95em">Cross-border net flows, latest snapshot</h3>\n'
+                '  %s\n' % (len(rows), cov_html, mfrr_html, ws_html, flow_html))
+    except Exception as ex:
+        return ('  <h2>Grid &amp; market aggregates (Layer B)</h2>\n'
+                '  <p class="muted">WARN: side-dataset render failed (%s) &mdash; aggregates '
+                'remain in data/aggregates.jsonl.</p>\n' % e(str(ex)[:120]))
+
+
+def build_stats(rows):
+    by_cat, by_country, by_month, by_sector, by_actor, by_day = {}, {}, {}, {}, {}, {}
+    for r in rows:
+        by_cat[r.get('category') or '?'] = by_cat.get(r.get('category') or '?', 0) + 1
+        for c in (r.get('countries') or []):
+            by_country[c] = by_country.get(c, 0) + 1
+        m = str(r.get('date', '?'))[:7]
+        by_month[m] = by_month.get(m, 0) + 1
+        d = str(r.get('date', '?'))[:10]
+        by_day[d] = by_day.get(d, 0) + 1
+        a = r.get('actors') or []
+        if isinstance(a, list):
+            for x in a:
+                by_actor[x] = by_actor.get(x, 0) + 1
+        elif a:
+            by_actor[a] = by_actor.get(a, 0) + 1
+        s = r.get('sector') or '?'
+        if isinstance(s, list):
+            for x in s:
+                by_sector[x] = by_sector.get(x, 0) + 1
+        else:
+            by_sector[s] = by_sector.get(s, 0) + 1
+    now = datetime.datetime.now(datetime.timezone.utc).astimezone()
+    cat_html = bar_list(by_cat, lambda c: CAT_LABEL.get(c, c))
+    ctry_html = bar_list(by_country)
+    geo_html = geo_svg(by_country)
+    sector_html = bar_list(by_sector)
+    actor_html = bar_list(by_actor)
+    day_html = day_svg(by_day)
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makise Lab \u2014 Archive Statistics</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:960px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.5em; color:#e6edf3; margin:0 0 4px; }}
+  h2 {{ font-size:1.1em; color:#e6edf3; margin:36px 0 10px; border-bottom:1px solid #21262d; padding-bottom:6px; }}
+  .sub {{ color:#8b949e; margin:0 0 24px; font-size:.9em; }}
+  .bars {{ display:flex; flex-direction:column; gap:6px; }}
+  .barrow {{ display:flex; align-items:center; gap:8px; }}
+  .barlbl {{ flex:0 0 160px; font-size:.85em; color:#8b949e; text-align:right; }}
+  .bartrack {{ flex:1; background:#161b22; border:1px solid #21262d; border-radius:4px; height:16px; overflow:hidden; }}
+  .barfill {{ display:block; height:100%; background:linear-gradient(90deg,#1f6feb,#58a6ff); border-radius:4px 0 0 4px; }}
+  .barval {{ flex:0 0 30px; font-size:.85em; color:#58a6ff; }}
+  .muted {{ color:#8b949e; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Makise Lab \u2014 Archive Statistics</h1>
+  <p class="sub">Breakdown of the incident dataset ({len(rows)} records) \u00b7 generated {e(now.strftime('%Y-%m-%d %H:%M %Z'))} \u00b7 rebuilt hourly</p>
+
+  <h2>Incidents per month</h2>
+  {month_svg(by_month)}
+
+  <h2>Incidents per day</h2>
+  <p class="muted" style="font-size:.85em">The dataset is window-scoped, so the monthly chart above collapses to a single bar; this shows the burst structure inside the window (labels MM-DD).</p>
+  {day_html}
+
+  <h2>Category trends by month</h2>
+  {cat_trend_svg(rows)}
+
+  <h2>By category</h2>
+  {cat_html}
+
+  <h2>By country</h2>
+  {ctry_html}
+
+  <h2>Geographic distribution</h2>
+  {geo_html}
+
+  <h2>By sector</h2>
+  {sector_html}
+{layer_b_html()}
+
+  <h2>By actor</h2>
+  {actor_html}
+
+  <h2>Actor activity timeline</h2>
+  <p class="muted" style="font-size:.85em">When each actor label appears in the dataset (x-axis = record dates). Variant spellings of the same actor show up as adjacent rows \u2014 useful for spotting vocabulary drift.</p>
+  {actor_timeline_svg(rows)}
+
+  <h2>Field coverage</h2>
+  <p class="muted" style="font-size:.85em">Presence per record x per field. An empty cve_ids is often legitimate (no CVE attached) \\u2014 this is a coverage aid, not a defect list.</p>
+  {coverage_svg(rows)}
+
+  <h2>Field fill rates</h2>
+  <p class="muted" style="font-size:.85em">Share of the {len(rows)} records with each field populated. Same data as the matrix above, collapsed to one percentage per field.</p>
+  {field_fill_html(rows)}
+
+  <footer><a href="index.html">\u2190 back to archive index</a> \u00b7 derived from data/incidents.jsonl (append-only)</footer>
+</div>
+</body>
+</html>
+"""
+    (SITE / 'stats.html').write_text(page, encoding='utf-8')
+
+
+def build_countries(rows, detail_names):
+    """Per-country drill-down: for each country, list incidents linking to detail pages."""
+    from collections import defaultdict
+    by_country = defaultdict(list)
+    for i, r in enumerate(rows):
+        countries = r.get('countries') or []
+        if isinstance(countries, str):
+            countries = [countries]
+        date_str = str(r.get('date', '?'))[:10]
+        title = r.get('title', '(untitled)')
+        for c in countries:
+            c = str(c).strip()
+            if not c:
+                continue
+            by_country[c].append((date_str, title, detail_names[i] if i < len(detail_names) else None,
+                                  r.get('category', ''), r.get('cve_ids') or []))
+    e = html.escape
+    # Scope labels (not actual countries) pending the scope-field decision
+    # (see proposals/schema-decisions-2026-12-16.md). Rendered in a separate
+    # section so they are not mistaken for country rows; data untouched.
+    scope_labels = {'global', 'europe', 'nordics', 'baltics', 'scandinavia'}
+    scope_group = {}
+    country_group = {}
+    for c, items in by_country.items():
+        if c.lower() in scope_labels:
+            scope_group[c] = items
+        else:
+            country_group[c] = items
+
+    def sort_key(item):
+        return (-len(item[1]), item[0].lower())
+
+    def render_section(name, items, badge=''):
+        lis = []
+        for date_str, title, det, cat, cves in items:
+            cve_txt = ', '.join(str(c) for c in cves) if cves else ''
+            cve_html = f' <span class="muted">[{e(cve_txt)}]</span>' if cves else ''
+            if det:
+                title_html = f'<a href="detail/{e(det)}">{e(title)}</a>'
+            else:
+                title_html = e(title)
+            cat_html = f' <span class="muted">({e(cat)})</span>' if cat else ''
+            lis.append(f'<li><span class="muted">{e(date_str)}</span> {title_html}{cat_html}{cve_html}</li>')
+        return f'<h2>{e(name)} <span class="muted">({len(items)})</span>{badge}</h2>\n<ul>{"".join(lis)}</ul>'
+
+    sections = []
+    for country, items in sorted(country_group.items(), key=sort_key):
+        items.sort(key=lambda t: t[0], reverse=True)
+        sections.append(render_section(country, items))
+    if scope_group:
+        sections.append(
+            '<h2 class="muted">Scope labels <span class="muted">(\u2260 countries)</span></h2>\n'
+            '<p class="muted" style="font-size:.85em">These records carry scope-level labels '
+            '(not a single country) in the countries field; kept separate pending the '
+            'scope-field decision.</p>'
+        )
+        for country, items in sorted(scope_group.items(), key=sort_key):
+            items.sort(key=lambda t: t[0], reverse=True)
+            sections.append(render_section(country, items))
+    countries_html = '\n'.join(sections) if sections else '<p class="muted">No country data yet.</p>'
+
+    total = len(country_group) + len(scope_group)
+    sub_txt = f'Per-country drill-down across {total} entries'
+    if scope_group:
+        sub_txt += f' ({len(country_group)} countries, {len(scope_group)} scope labels)'
+    else:
+        sub_txt += f' ({total} countries)'
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countries \u2014 Makise Lab Archive</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.3em; color:#e6edf3; margin:0 0 4px; }}
+  .sub {{ color:#8b949e; margin:0 0 24px; font-size:.85em; }}
+  h2 {{ font-size:1.05em; color:#e6edf3; margin:24px 0 8px; }}
+  ul {{ margin:4px 0; padding-left:20px; word-break:break-word; }}
+  li {{ margin:4px 0; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+  .muted {{ color:#8b949e; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Countries</h1>
+  <p class="sub">{sub_txt} \u00b7 incidents grouped and linked to detail pages</p>
+{countries_html}
+  <footer><a href="index.html">\u2190 back to archive index</a> \u00b7 derived from data/incidents.jsonl (append-only)</footer>
+</div>
+</body>
+</html>
+"""
+    (SITE / 'countries.html').write_text(page, encoding='utf-8')
+    return total
+
+
+def build_actors(rows, detail_names):
+    """Per-actor drill-down: group incidents by actor, clustering variant
+    spellings into canonical names via data/actors.json (additive alias
+    table). Spellings not in the table become their own section. Mirrors
+    build_countries. The alias table may lag new spellings, so variant
+    families can appear split - that is surfaced (observed spellings +
+    'may relate' hints), not hidden."""
+    from collections import defaultdict
+    variant_to_canon = {}
+    try:
+        aj = json.loads((DATA / 'actors.json').read_text(encoding='utf-8'))
+        for a in aj.get('actors', []):
+            canon = str(a.get('canonical', '')).strip()
+            if not canon:
+                continue
+            for v in a.get('variants', []):
+                variant_to_canon[str(v).strip()] = canon
+    except Exception:
+        pass
+
+    by_actor = defaultdict(list)
+    variants_seen = defaultdict(set)
+    for i, r in enumerate(rows):
+        actors = r.get('actors') or []
+        if isinstance(actors, str):
+            actors = [actors]
+        date_str = str(r.get('date', '?'))[:10]
+        title = r.get('title', '(untitled)')
+        for a in actors:
+            a = str(a).strip()
+            if not a:
+                continue
+            canon = variant_to_canon.get(a, a)
+            by_actor[canon].append((date_str, title,
+                                    detail_names[i] if i < len(detail_names) else None,
+                                    r.get('category', ''), r.get('cve_ids') or []))
+            variants_seen[canon].add(a)
+
+    def sort_key(item):
+        return (-len(item[1]), item[0].lower())
+
+    labels = sorted(by_actor, key=lambda k: k.lower())
+    sections = []
+    for actor, items in sorted(by_actor.items(), key=sort_key):
+        items.sort(key=lambda t: t[0], reverse=True)
+        vs = sorted(variants_seen.get(actor, set()))
+        hint_html = ''
+        if len(vs) > 1 or (len(vs) == 1 and vs[0] != actor):
+            hint_html = ('<p class="muted" style="font-size:.8em;margin:2px 0 4px">'
+                         'observed spellings: ' + e(' · '.join(vs)) + '</p>')
+        fam_html = ''
+        for other in labels:
+            if other == actor:
+                continue
+            if len(actor) >= 4 and (actor.lower() in other.lower()
+                                    or other.lower() in actor.lower()):
+                fam_html = ('<p class="muted" style="font-size:.8em;margin:2px 0 4px">'
+                            '≈ label may relate to “' + e(other) + '”</p>')
+                break
+        lis = []
+        for date_str, title, det, cat, cves in items:
+            cve_txt = ', '.join(str(c) for c in cves) if cves else ''
+            cve_html = f' <span class="muted">[{e(cve_txt)}]</span>' if cves else ''
+            if det:
+                title_html = f'<a href="detail/{e(det)}">{e(title)}</a>'
+            else:
+                title_html = e(title)
+            cat_html = f' <span class="muted">({e(cat)})</span>' if cat else ''
+            lis.append(f'<li><span class="muted">{e(date_str)}</span> '
+                       f'{title_html}{cat_html}{cve_html}</li>')
+        sections.append(
+            f'<h2>{e(actor)} <span class="muted">({len(items)})</span></h2>\n'
+            f'{hint_html}{fam_html}'
+            f'<ul>{"".join(lis)}</ul>'
+        )
+    actors_html = '\n'.join(sections) if sections else '<p class="muted">No actor data yet.</p>'
+
+    total = len(by_actor)
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actors — Makise Lab Archive</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.3em; color:#e6edf3; margin:0 0 4px; }}
+  .sub {{ color:#8b949e; margin:0 0 8px; font-size:.85em; }}
+  .note {{ color:#8b949e; font-size:.8em; margin:0 0 24px; }}
+  h2 {{ font-size:1.05em; color:#e6edf3; margin:24px 0 8px; }}
+  ul {{ margin:4px 0; padding-left:20px; word-break:break-word; }}
+  li {{ margin:4px 0; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+  .muted {{ color:#8b949e; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Actors</h1>
+  <p class="sub">Per-actor drill-down across {total} actor groups · incidents grouped and linked to detail pages</p>
+  <p class="note">Actors are free-text in the dataset. Grouping clusters variant spellings using
+  data/actors.json (an additive alias table that may lag new spellings), so variant families can
+  appear split; “≈ may relate” hints flag labels that may share a family. Canonical-name decisions
+  are pending.</p>
+{actors_html}
+  <footer><a href="index.html">← back to archive index</a> · derived from data/incidents.jsonl (append-only)</footer>
+</div>
+</body>
+</html>
+"""
+    (SITE / 'actors.html').write_text(page, encoding='utf-8')
+    return total
+
+
+_STOP = {'ongoing', 'critical', 'exploited', 'exploitation', 'incident', 'incidents',
+         'municipality', 'municipalities', 'public', 'sector', 'website', 'security',
+         'cyber', 'report', 'reports', 'second', 'travel', 'authorization', 'system',
+         'systems', 'data', 'access', 'attack', 'attacks', 'vulnerability', 'patched',
+         # generic/field-word noise: a match on these alone must not count as coverage
+         'added', 'actor', 'actors', 'applications', 'confirmed', 'cyberattack',
+         'disconnected', 'email', 'facing', 'federal', 'follow', 'government',
+         'group', 'hours', 'internet', 'intrusion', 'machine', 'observed',
+         'operation', 'other', 'publication', 'ransomware', 'server', 'servers',
+         'south', 'takedown', 'theft', 'unauthenticated', 'under', 'unreachable',
+         'worldwide', 'breach', 'bypass', 'europe', 'authentication', 'before',
+         'during', 'against', 'without', 'within', 'news'}
+
+
+CAT_COLOR = {
+    'sweden': '#3fb950',
+    'government': '#d29922',
+    'vuln': '#f85149',
+}
+CAT_COLOR_DEFAULT = '#58a6ff'
+
+
+def build_timeline(rows, detail_names):
+    """Timeline page: every incident plotted on a date axis, colored by category.
+
+    Inline SVG, no JS; each dot links to its detail page and carries a
+    <title> tooltip. A plain per-date list below mirrors the chart for
+    touch devices and screen readers.
+    """
+    import datetime as dt
+    from collections import defaultdict
+    by_date = defaultdict(list)
+    for i, r in enumerate(rows):
+        try:
+            d = dt.date.fromisoformat(str(r.get('date', ''))[:10])
+        except ValueError:
+            continue
+        by_date[d].append((i, r))
+    if not by_date:
+        (SITE / 'timeline.html').write_text(
+            '<!DOCTYPE html><html><body><p class="muted">No dated incidents yet.</p></body></html>',
+            encoding='utf-8')
+        return 0
+    dates = sorted(by_date)
+    d0, d1 = dates[0], dates[-1]
+    span = max((d1 - d0).days, 1)
+    max_stack = max(len(v) for v in by_date.values())
+    W = 720
+    pad = 36
+    axis_y = 46
+    row_h = 30
+    H = axis_y + 30 + max_stack * row_h + 40
+
+    def x_of(day):
+        return pad + (day - d0).days / span * (W - 2 * pad)
+
+    parts = [
+        '<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img" '
+        'aria-label="timeline of incidents by date">'.format(w=W, h=H),
+        '<rect x="0" y="0" width="{w}" height="{h}" fill="#0d1117" stroke="#21262d"/>'.format(w=W, h=H),
+        '<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="#30363d" stroke-width="2"/>'.format(
+            x1=pad - 14, y=axis_y, x2=W - pad + 14),
+    ]
+    for d in dates:
+        x = round(x_of(d))
+        parts.append('<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#161b22"/>'.format(
+            x=x, y1=axis_y - 6, y2=axis_y + 6))
+        parts.append('<text x="{x}" y="{ty}" text-anchor="middle" font-size="10" fill="#8b949e">{lab}</text>'.format(
+            x=x, ty=axis_y - 12, lab=d.strftime('%d %b')))
+    for d in dates:
+        x = round(x_of(d))
+        for j, (i, r) in enumerate(by_date[d]):
+            y = axis_y + 34 + j * row_h
+            cat = r.get('category') or '?'
+            color = CAT_COLOR.get(cat, CAT_COLOR_DEFAULT)
+            det = detail_names[i] if i < len(detail_names) else None
+            tip = '{} \u00b7 {}'.format(d.isoformat(), r.get('title', '(untitled)'))
+            inner = ('<circle cx="{x}" cy="{y}" r="7" fill="{c}" fill-opacity="0.85" '
+                     'stroke="#0d1117"/><title>{t}</title>').format(x=x, y=y, c=color, t=e(tip))
+            if det:
+                inner = '<a href="detail/{d}">{inner}</a>'.format(d=e(det), inner=inner)
+            parts.append('<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#21262d"/>'.format(
+                x=x, y1=axis_y + 6, y2=y - 8))
+            parts.append(inner)
+    cats_present = sorted({(r.get('category') or '?') for d in dates for i, r in by_date[d]})
+    lx, ly = pad, H - 14
+    for cat in cats_present:
+        label = CAT_LABEL.get(cat, cat)
+        parts.append('<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="{c}"/>'.format(
+            x=lx, y=ly - 9, c=CAT_COLOR.get(cat, CAT_COLOR_DEFAULT)))
+        parts.append('<text x="{x}" y="{y}" font-size="11" fill="#c9d1d9">{l}</text>'.format(
+            x=lx + 14, y=ly, l=e(label)))
+        lx += 24 + 7 * len(label)
+    parts.append('</svg>')
+    svg = ''.join(parts)
+
+    sections = []
+    for d in reversed(dates):
+        items = []
+        for i, r in sorted(by_date[d], key=lambda t: t[1].get('title', '')):
+            det = detail_names[i] if i < len(detail_names) else None
+            title = r.get('title', '(untitled)')
+            title_html = '<a href="detail/{d}">{t}</a>'.format(d=e(det), t=e(title)) if det else e(title)
+            cat = e(CAT_LABEL.get(r.get('category') or '?', r.get('category') or '?'))
+            items.append('<li>{t} <span class="muted">({c})</span></li>'.format(t=title_html, c=cat))
+        sections.append('<h2>{d} <span class="muted">({n})</span></h2>\n<ul>{lis}</ul>'.format(
+            d=e(d.isoformat()), n=len(items), lis=''.join(items)))
+    list_html = '\n'.join(sections)
+
+    total = len(rows)
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline \u2014 Makise Lab Archive</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.3em; color:#e6edf3; margin:0 0 4px; }}
+  .sub {{ color:#8b949e; margin:0 0 24px; font-size:.85em; }}
+  h2 {{ font-size:1.05em; color:#e6edf3; margin:24px 0 8px; }}
+  ul {{ margin:4px 0; padding-left:20px; word-break:break-word; }}
+  li {{ margin:4px 0; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+  .muted {{ color:#8b949e; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Timeline</h1>
+  <p class="sub">{total} incidents plotted by date \u00b7 colored by category \u00b7 hover a dot for its title; the list below mirrors the chart</p>
+{svg}
+{list_html}
+  <footer><a href="index.html">\u2190 back to archive index</a> \u00b7 derived from data/incidents.jsonl (append-only)</footer>
+</div>
+</body>
+</html>
+"""
+    (SITE / 'timeline.html').write_text(page, encoding='utf-8')
+    return total
+
+
+def _digest_tokens(text):
+    import re as _re
+    return set(w for w in _re.sub(r'[^a-z0-9 ]', ' ', text.lower()).split() if len(w) >= 5)
+
+
+def build_new(rows, detail_names):
+    """new.html: incidents NOT covered by the latest cyber-digest report.
+    Heuristic: an incident is 'covered' if any title token (len>=5, not a
+    stopword) or CVE id appears in the latest digest's text. Additive page;
+    empty state renders an explicit 'nothing new' note."""
+    import re
+    e = html.escape
+    digests = sorted(REPORTS.glob('cyber-digest-*.html'))
+    if not digests:
+        (SITE / 'new.html').write_text(
+            '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<title>New \u2014 Makise Lab Archive</title></head><body><div class="wrap">'
+            '<h1>New since last digest</h1><p class="muted">No digest report found yet.</p>'
+            '<footer><a href="index.html">\u2190 back to archive index</a></footer>'
+            '</div></body></html>\n', encoding='utf-8')
+        return 0, None
+    latest = digests[-1]
+    digest_text = latest.read_text(encoding='utf-8')
+    dtoks = _digest_tokens(re.sub(r'<[^>]+>', ' ', digest_text))
+    new_items = []
+    for i, r in enumerate(rows):
+        title = r.get('title', '')
+        toks = set(w for w in re.sub(r'[^a-z0-9 ]', ' ', title.lower()).split()
+                   if len(w) >= 5 and w not in _STOP)
+        cves = set(str(c).lower() for c in (r.get('cve_ids') or []))
+        covered = bool(toks & dtoks) or any(c.lower() in digest_text.lower() for c in cves)
+        if not covered:
+            new_items.append((str(r.get('date', '?'))[:10], title,
+                              detail_names[i] if i < len(detail_names) else None,
+                              r.get('category', ''), sorted(cves)))
+    new_items.sort(key=lambda t: t[0], reverse=True)
+    lis = []
+    for date_str, title, det, cat, cves in new_items:
+        title_html = f'<a href="detail/{e(det)}">{e(title)}</a>' if det else e(title)
+        cat_html = f' <span class="muted">({e(cat)})</span>' if cat else ''
+        cve_html = f' <span class="muted">[{e(", ".join(cves))}]</span>' if cves else ''
+        lis.append(f'<li><span class="muted">{e(date_str)}</span> {title_html}{cat_html}{cve_html}</li>')
+    body = ('\n'.join(lis) if lis
+            else '<p class="muted">Nothing new \u2014 every dataset incident appears in the latest digest.</p>')
+    n = len(new_items)
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New since last digest \u2014 Makise Lab Archive</title>
+<style>
+  :root {{ color-scheme: dark; }}
+  body {{ background:#0d1117; color:#c9d1d9; font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:32px 20px 60px; }}
+  h1 {{ font-size:1.3em; color:#e6edf3; margin:0 0 4px; }}
+  .sub {{ color:#8b949e; margin:0 0 24px; font-size:.85em; }}
+  ul {{ margin:4px 0; padding-left:20px; word-break:break-word; }}
+  li {{ margin:6px 0; }}
+  a {{ color:#58a6ff; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+  .muted {{ color:#8b949e; }}
+  .note {{ border:1px solid #30363d; background:#161b22; border-radius:8px; padding:12px 14px; margin:18px 0; font-size:.85em; color:#8b949e; }}
+  footer {{ margin-top:40px; color:#484f58; font-size:.8em; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>New since last digest</h1>
+  <p class="sub">Dataset incidents not mentioned in <a href="reports/{e(latest.name)}">{e(latest.name)}</a> \u00b7 {n} item(s)</p>
+{body}
+  <div class="note"><b>Method:</b> heuristic keyword match \u2014 an incident counts as covered if any distinctive title word (\u22655 chars, stopwords excluded) or CVE id appears in the latest digest text. Edge cases possible in both directions; the dataset itself is the source of truth.</div>
+  <footer><a href="index.html">\u2190 back to archive index</a> \u00b7 derived from data/incidents.jsonl (append-only)</footer>
+</div>
+</body>
+</html>
+"""
+    page = page.replace(
+        '<footer><a href="index.html">',
+        '<footer><a href="new.xml">new.xml</a> \u00b7 <a href="index.html">')
+    (SITE / 'new.html').write_text(page, encoding='utf-8')
+
+    # new.xml: Atom 1.0 variant of the same 'new since last digest' list,
+    # so feed readers can poll the delta without scraping HTML (backlog item;
+    # digest cadence is daily, so the 'else drop' condition does not apply).
+    from xml.sax.saxutils import escape as _esc
+    import datetime as _dt
+    base = 'http://10.20.0.10:8080'
+    entries = []
+    for date_str, title, det, cat, cves in new_items:
+        href = f'{base}/detail/{det}' if det else f'{base}/new.html'
+        meta = ' | '.join(x for x in [cat, ', '.join(cves)] if x)
+        entries.append(
+            f'  <entry>\n'
+            f'    <id>{_esc(href)}</id>\n'
+            f'    <title>{_esc(title)}</title>\n'
+            f'    <updated>{_esc(date_str)}T00:00:00Z</updated>\n'
+            f'    <link href="{_esc(href)}"/>\n'
+            f'    <summary type="text">{_esc(meta)}</summary>\n'
+            f'  </entry>\n')
+    now = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    feed = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f'  <id>{base}/new.xml</id>\n'
+        '  <title>Makise Lab Archive \u2014 New since last digest</title>\n'
+        '  <subtitle>Dataset incidents not covered by the latest cyber-digest</subtitle>\n'
+        f'  <updated>{now}</updated>\n'
+        f'  <link href="{base}/new.html"/>\n'
+        + ''.join(entries) +
+        '</feed>\n')
+    (SITE / 'new.xml').write_text(feed, encoding='utf-8')
+    return n, latest.name
+
+
+def build_feed(rows, detail_names):
+    """Atom 1.0 feed over the incident dataset (newest first)."""
+    from xml.sax.saxutils import escape
+    base = 'http://10.20.0.10:8080'
+    order = sorted(range(len(rows)), key=lambda i: str(rows[i].get('date', '')), reverse=True)
+    entries = []
+    for i in order:
+        r = rows[i]
+        date_str = str(r.get('date', '?'))[:10]
+        href = f'{base}/detail/{detail_names[i]}'
+        def lst(v):
+            if isinstance(v, list):
+                return ', '.join(str(x) for x in v)
+            return str(v or '')
+        meta = ' | '.join(x for x in [
+            lst(r.get('category')), lst(r.get('sector')), lst(r.get('countries')),
+            ', '.join(str(c) for c in (r.get('cve_ids') or []))] if x)
+        summary = escape(f'{meta}\n\n{str(r.get("summary") or "")[:400]}')
+        entries.append(
+            f'  <entry>\n'
+            f'    <id>{escape(href)}</id>\n'
+            f'    <title>{escape(str(r.get("title") or ""))}</title>\n'
+            f'    <updated>{escape(date_str)}T00:00:00Z</updated>\n'
+            f'    <link href="{escape(href)}"/>\n'
+            f'    <summary type="text">{summary}</summary>\n'
+            f'  </entry>\n')
+    import datetime as _dt
+    now = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    feed = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f'  <id>{base}/feed.xml</id>\n'
+        '  <title>Makise Lab Threat Archive</title>\n'
+        '  <subtitle>Incidents dataset, newest first</subtitle>\n'
+        f'  <updated>{now}</updated>\n'
+        f'  <link href="{base}/index.html"/>\n'
+        + ''.join(entries) +
+        '</feed>\n')
+    (SITE / 'feed.xml').write_text(feed, encoding='utf-8')
+    return len(entries)
+
+
+def build_reports_feed():
+    """Atom 1.0 feed over archived long-form reports (reports/*.html), newest first.
+    Complements feed.xml (incidents only): write-ups like the LMCache RCE report
+    were previously unreachable from any feed reader."""
+    import re
+    from xml.sax.saxutils import escape
+    base = 'http://10.20.0.10:8080'
+    items = []
+    for p in sorted(REPORTS.glob('*.html')):
+        try:
+            html = p.read_text(encoding='utf-8', errors='replace')
+        except OSError:
+            continue
+        m = re.search(r'<title>(.*?)</title>', html, re.S)
+        title = m.group(1).strip() if m else p.stem
+        lm = datetime.datetime.fromtimestamp(
+            p.stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        href = f'{base}/reports/{p.name}'
+        items.append((p.stat().st_mtime, f'  <entry>\n'
+                      f'    <id>{escape(href)}</id>\n'
+                      f'    <title>{escape(title)}</title>\n'
+                      f'    <updated>{lm}</updated>\n'
+                      f'    <link href="{escape(href)}"/>\n'
+                      f'    <summary type="text">Archived long-form report from the Makise Lab threat archive.</summary>\n'
+                      f'  </entry>\n'))
+    items.sort(key=lambda t: t[0], reverse=True)
+    import datetime as _dt
+    now = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    feed = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f'  <id>{base}/reports.xml</id>\n'
+        '  <title>Makise Lab Threat Archive — Reports</title>\n'
+        '  <subtitle>Long-form reports and write-ups, newest first</subtitle>\n'
+        f'  <updated>{now}</updated>\n'
+        f'  <link href="{base}/index.html"/>\n'
+        + ''.join(t for _, t in items) +
+        '</feed>\n')
+    (SITE / 'reports.xml').write_text(feed, encoding='utf-8')
+    return len(items)
+
+
+def deploy_static():
+    """Copy hand-written static pages from src/ into the site tree (idempotent)."""
+    if not SRC.is_dir():
+        return 0
+    deployed = 0
+    for src in sorted(list(SRC.glob('*.html')) + list(SRC.glob('*.txt'))):
+        dst = SITE / src.name
+        if dst.exists() and dst.stat().st_size == src.stat().st_size:
+            continue
+        shutil.copy2(src, dst)
+        deployed += 1
+    return deployed
+
+
+def build_sitemap(rows, detail_names):
+    """Generate sitemap.xml over top-level pages + detail pages."""
+    base = 'http://10.20.0.10:8080'
+    today = _today_utc()
+    urls = [f'{base}/', f'{base}/index.html', f'{base}/stats.html',
+            f'{base}/countries.html', f'{base}/actors.html',
+            f'{base}/timeline.html', f'{base}/new.html',
+            f'{base}/about.html', f'{base}/camel.html', f'{base}/feed.xml',
+            f'{base}/reports.xml', f'{base}/new.xml']
+    entries = [f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>' for u in urls]
+    # Auto-include any site .html not in the fixed list (e.g. data/ snapshots),
+    # so manually-added pages are picked up by the hourly rebuild.
+    _listed = set(urls)
+    for p in sorted(SITE.rglob('*.html')):
+        rel = str(p.relative_to(SITE))
+        if rel.startswith('detail/') or rel.startswith('reports/'):
+            continue
+        u = f'{base}/{rel}'
+        if u in _listed:
+            continue
+        _listed.add(u)
+        lm = datetime.datetime.fromtimestamp(
+            p.stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%d')
+        entries.append(f'  <url><loc>{u}</loc><lastmod>{lm}</lastmod></url>')
+    for p in sorted(REPORTS.glob('*.html')):
+        lm = datetime.datetime.fromtimestamp(
+            p.stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%d')
+        entries.append(f'  <url><loc>{base}/reports/{p.name}</loc><lastmod>{lm}</lastmod></url>')
+    for i, r in enumerate(rows):
+        date_str = str(r.get('date', ''))[:10] or today
+        entries.append(f'  <url><loc>{base}/detail/{detail_names[i]}</loc>'
+                       f'<lastmod>{date_str}</lastmod></url>')
+    sitemap = ('<?xml version="1.0" encoding="utf-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + '\n'.join(entries) + '\n</urlset>\n')
+    (SITE / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
+    return len(entries)
+
+
+def build_manifest():
+    """Write data/sha256sums.txt: sha256 + relative path of every file
+    under site/ (excluding the manifest itself). Integrity baseline:
+    re-run the builder hourly; diff this file to detect content drift."""
+    import hashlib
+    entries = []
+    for p in sorted(SITE.rglob('*')):
+        if not p.is_file():
+            continue
+        rel = str(p.relative_to(SITE))
+        if rel == 'data/sha256sums.txt':
+            continue
+        h = hashlib.sha256(p.read_bytes()).hexdigest()
+        entries.append(f'{h}  {rel}')
+    (DATA / 'sha256sums.txt').write_text('\n'.join(entries) + '\n', encoding='utf-8')
+    return len(entries)
+
+
+def _today_utc():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%d')
+
+
+def main():
+    copied = collect_reports()
+    static = deploy_static()
+    # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
+    # failure here must not fail the build - site is already written.
+    try:
+        import subprocess as _spn, sys as _sysn
+        _rn = _spn.run([_sysn.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'notes-page.py')],
+                       capture_output=True, text=True, timeout=30)
+        print('notes: ' + ((_rn.stdout or _rn.stderr).strip() or 'rc=%d' % _rn.returncode))
+    except Exception as _en:
+        print(f'notes: WARN {_en}')
+    # sources page (wired 2026-12-17 22:0x CET tick); same non-fatal pattern.
+    try:
+        import subprocess as _sps, sys as _syss
+        _rs = _sps.run([_syss.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'sources-page.py')],
+                       capture_output=True, text=True, timeout=30)
+        print('sources: ' + ((_rs.stdout or _rs.stderr).strip() or 'rc=%d' % _rs.returncode))
+    except Exception as _es:
+        print(f'sources: WARN {_es}')
+    rows = read_dataset()
+    detail_names = build_details(rows)
+    build(rows, detail_names)
+    build_stats(rows)
+    n_ctry = build_countries(rows, detail_names)
+    n_act = build_actors(rows, detail_names)
+    n_tl = build_timeline(rows, detail_names)
+    n_new, latest_dg = build_new(rows, detail_names)
+    n_feed = build_feed(rows, detail_names)
+    n_rfeed = build_reports_feed()
+    n_map = build_sitemap(rows, detail_names)
+    n_man = build_manifest()
+    n_html = len(list(REPORTS.glob('*.html')))
+    print(f'archive built: {len(rows)} dataset rows, {n_act} actor groups, '
+          f'{n_tl} timeline points, '
+          f'{n_feed} feed entries, '
+          f'{n_rfeed} report-feed entries, {n_new} new-since-digest items '
+          f'({latest_dg}), '
+          f'{n_map} sitemap urls, {n_man} manifest entries, '
+          f'{n_html} html reports, '
+          f'{copied} newly copied, {static} static pages deployed')
+
+    # integrity audit trail: append one hash-log entry per build so the
+    # append-only record stays current even when no interactive run of
+    # dataset-integrity.py happens (wired 2026-12-17 06:2x CET tick; the
+    # log was previously only updated manually and went hours stale).
+    # Failure here must not fail the build - site is already written.
+    try:
+        import subprocess as _sp
+        import sys as _sys
+        _r = _sp.run([_sys.executable,
+                      str(HOME / 'lab-archive' / 'bin' / 'dataset-integrity.py')],
+                     capture_output=True, text=True, timeout=30)
+        print(f'integrity: {(_r.stdout or _r.stderr).strip() or "rc=%d" % _r.returncode}')
+    except Exception as _e:
+        print(f'integrity: WARN {_e}')
+
+    # post-build sync guard (wired 2026-12-17 21:1x CET tick): build() copies
+    # the canonical dataset to site/data/incidents.jsonl; deploy-sync.py
+    # verifies the copy landed byte-identical. Catches a swallowed copy failure
+    # or any divergence. Failure here must not fail the build - site is written.
+    try:
+        import subprocess as _sp3
+        import sys as _sys3
+        _r3 = _sp3.run([_sys3.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'deploy-sync.py')],
+                       capture_output=True, text=True, timeout=30)
+        _out3 = (_r3.stdout or _r3.stderr).strip()
+        _status = next((l for l in _out3.splitlines()
+                        if l.startswith(('SYNC OK', 'DIVERGED', 'ERROR'))),
+                       'rc=%d' % _r3.returncode)
+        print(f'sync: {_status}')
+    except Exception as _e3:
+        print(f'sync: WARN {_e3}')
+
+    # schema drift alarm (wired 2026-12-17 22:3x CET tick): run
+    # validate-dataset.py against both dataset copies every build.
+    # rc=1 = findings; known baseline is the sector/countries type drift
+    # (proposals/schema-drift-repair-map-2026-12-17.md, user decision
+    # pending) - the alarm's value is the DELTA: new drift (e.g. a digest
+    # record with string sector) is caught within the hour instead of at
+    # the next ad-hoc tick check. Failure here must not fail the build.
+    try:
+        import subprocess as _sp4
+        import sys as _sys4
+        _r4 = _sp4.run([_sys4.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'validate-dataset.py')],
+                       capture_output=True, text=True, timeout=60)
+        _out4 = (_r4.stdout or _r4.stderr) or ''
+        _nfind = sum(1 for _l in _out4.splitlines() if _l.strip().startswith('- '))
+        print('validate: %s (%d findings)' % (
+            'CLEAN' if _r4.returncode == 0 else 'DRIFT', _nfind))
+    except Exception as _e4:
+        print('validate: WARN %s' % _e4)
+
+    # lint-gate (wired 2026-12-18 04:2x CET tick): schema-lint.py --json gives
+    # a stable per-record issue count (validate-dataset double-counts rec-31
+    # across canonical+site paths, inflating its count - idea_backlog item
+    # 'lint-gate'). Warn (never fail) when the count RISES vs the stored
+    # baseline; delta-alarm semantics: the baseline is refreshed every build,
+    # so each rise alerts once. Baseline file is derived state (rewritten each
+    # build, like sha256sums.txt), not persistent dataset data.
+    try:
+        import subprocess as _sp5
+        import sys as _sys5
+        _r5 = _sp5.run([_sys5.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'schema-lint.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=60)
+        _cur = json.loads(_r5.stdout)['summary']
+        _base_path = HOME / 'lab-archive' / 'state' / 'lint-gate.json'
+        _base_path.parent.mkdir(exist_ok=True)
+        _base = None
+        if _base_path.exists():
+            try:
+                _base = json.loads(_base_path.read_text()).get('issues')
+            except Exception:
+                _base = None
+        _now5 = datetime.datetime.now(datetime.timezone.utc).strftime(
+            '%Y-%m-%dT%H:%M:%SZ')
+        if _base is None:
+            _msg = 'lint-gate: baseline %d issues (%d records)' % (
+                _cur['issues'], _cur['records'])
+        elif _cur['issues'] > _base:
+            _msg = 'lint-gate: WARN ROSE %d -> %d (+%d)' % (
+                _base, _cur['issues'], _cur['issues'] - _base)
+        elif _cur['issues'] < _base:
+            _msg = 'lint-gate: improved %d -> %d (-%d)' % (
+                _base, _cur['issues'], _base - _cur['issues'])
+        else:
+            _msg = 'lint-gate: ok %d issues (%d records)' % (
+                _cur['issues'], _cur['records'])
+        _base_path.write_text(json.dumps(
+            {'issues': _cur['issues'], 'records': _cur['records'],
+             'ts': _now5}) + '\n')
+        print(_msg)
+        # drift-history remedy (2026-12-21, interfaces-without-enforcement
+        # step 3): append-only history + memory alarms. Detection semantics
+        # above are unchanged (baseline still refreshed every build); this
+        # adds (a) a consecutive-rise trend line at >=3 rises and (b) a
+        # cumulative line when the count exceeds the ORIGINAL baseline +10.
+        # Append-only file; failure here is non-fatal (WARN).
+        try:
+            _hist_path = HOME / 'lab-archive' / 'state' / 'lint-gate-history.jsonl'
+            _hist = []
+            if _hist_path.exists():
+                for _hl in _hist_path.read_text().splitlines():
+                    try:
+                        _hist.append(json.loads(_hl))
+                    except Exception:
+                        pass
+            with open(_hist_path, 'a') as _hf:
+                _hf.write(json.dumps({'ts': _now5,
+                                      'issues': _cur['issues'],
+                                      'records': _cur['records']}) + '\n')
+            _seq = [_h.get('issues') for _h in _hist[-5:]] + [_cur['issues']]
+            _streak = 0
+            for _i in range(len(_seq) - 1, 0, -1):
+                if (_seq[_i] is not None and _seq[_i - 1] is not None
+                        and _seq[_i] > _seq[_i - 1]):
+                    _streak += 1
+                else:
+                    break
+            if _streak >= 3:
+                print('lint-gate: TREND %d consecutive rises %s '
+                      '(first build in chain %s)' % (
+                          _streak,
+                          ' -> '.join(str(x) for x in _seq[-(_streak + 1):]),
+                          _hist[-(_streak + 1)].get('ts', '?')
+                          if len(_hist) >= _streak + 1 else 'n/a'))
+            if _hist and _hist[0].get('issues') is not None:
+                _first = _hist[0]['issues']
+                if _cur['issues'] > _first + 10:
+                    print('lint-gate: CUMULATIVE +%d vs original baseline '
+                          '%d (%s, %d builds ago)' % (
+                              _cur['issues'] - _first, _first,
+                              _hist[0].get('ts', '?'), len(_hist)))
+        except Exception as _eh:
+            print('lint-gate: history WARN %s' % _eh)
+    except Exception as _e5:
+        print('lint-gate: WARN %s' % _e5)
+
+    # vocab-drift gate (wired 2026-12-18 13:0x CET tick): vocab-drift.py
+    # --json summary gives a stable drift-site count (actor-variant
+    # clusters + sector-variant domains + unmapped labels). Same
+    # delta-alarm semantics as lint-gate: baseline in
+    # state/vocab-drift.json is refreshed every build, so each RISE
+    # alerts once. Warn only, never fail the build. Baseline file is
+    # derived state (rewritten each build), not persistent dataset data.
+    try:
+        import subprocess as _sp6
+        import sys as _sys6
+        _r6 = _sp6.run([_sys6.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'vocab-drift.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=60)
+        _s6 = json.loads(_r6.stdout)['summary']
+        _base6_path = HOME / 'lab-archive' / 'state' / 'vocab-drift.json'
+        _base6_path.parent.mkdir(exist_ok=True)
+        _base6 = None
+        if _base6_path.exists():
+            try:
+                _base6 = json.loads(_base6_path.read_text()).get('issues')
+            except Exception:
+                _base6 = None
+        _now6 = datetime.datetime.now(datetime.timezone.utc).strftime(
+            '%Y-%m-%dT%H:%M:%SZ')
+        if _base6 is None:
+            _msg6 = ('vocab-drift: baseline %d issues '
+                     '(actor=%d, sector-variants=%d, unmapped=%d, '
+                     '%d records)' % (
+                         _s6['issues'], _s6['actor_drift'],
+                         _s6['sector_variants'], _s6['sector_unmapped'],
+                         _s6['records']))
+        elif _s6['issues'] > _base6:
+            _msg6 = ('vocab-drift: WARN ROSE %d -> %d (+%d) '
+                     '[actor=%d, sector-variants=%d, unmapped=%d]' % (
+                         _base6, _s6['issues'], _s6['issues'] - _base6,
+                         _s6['actor_drift'], _s6['sector_variants'],
+                         _s6['sector_unmapped']))
+        elif _s6['issues'] < _base6:
+            _msg6 = ('vocab-drift: improved %d -> %d (-%d)' % (
+                _base6, _s6['issues'], _base6 - _s6['issues']))
+        else:
+            _msg6 = ('vocab-drift: ok %d issues '
+                     '(actor=%d, sector-variants=%d, unmapped=%d)' % (
+                         _s6['issues'], _s6['actor_drift'],
+                         _s6['sector_variants'], _s6['sector_unmapped']))
+        _base6_path.write_text(json.dumps({
+            'issues': _s6['issues'],
+            'actor_drift': _s6['actor_drift'],
+            'sector_variants': _s6['sector_variants'],
+            'sector_unmapped': _s6['sector_unmapped'],
+            'records': _s6['records'],
+            'ts': _now6}) + '\n')
+        print(_msg6)
+        # drift-history remedy (2026-12-21, backlog #27, mirrors the
+        # lint-gate history block shipped by interfaces-without-enforcement
+        # step 3): append-only history + memory alarms. Detection semantics
+        # above are unchanged (baseline still refreshed every build); this
+        # adds (a) a consecutive-rise trend line at >=3 rises and (b) a
+        # cumulative line when the count exceeds the ORIGINAL baseline +10.
+        # Append-only file; failure here is non-fatal (WARN).
+        try:
+            _vhist_path = (HOME / 'lab-archive' / 'state'
+                           / 'vocab-drift-history.jsonl')
+            _vhist = []
+            if _vhist_path.exists():
+                for _vhl in _vhist_path.read_text().splitlines():
+                    try:
+                        _vhist.append(json.loads(_vhl))
+                    except Exception:
+                        pass
+            with open(_vhist_path, 'a') as _vhf:
+                _vhf.write(json.dumps({'ts': _now6,
+                                       'issues': _s6['issues'],
+                                       'records': _s6['records']}) + '\n')
+            _vseq = ([_h.get('issues') for _h in _vhist[-5:]]
+                     + [_s6['issues']])
+            _vstreak = 0
+            for _i in range(len(_vseq) - 1, 0, -1):
+                if (_vseq[_i] is not None and _vseq[_i - 1] is not None
+                        and _vseq[_i] > _vseq[_i - 1]):
+                    _vstreak += 1
+                else:
+                    break
+            if _vstreak >= 3:
+                print('vocab-drift: TREND %d consecutive rises %s '
+                      '(first build in chain %s)' % (
+                          _vstreak,
+                          ' -> '.join(str(x) for x in
+                                      _vseq[-(_vstreak + 1):]),
+                          _vhist[-(_vstreak + 1)].get('ts', '?')
+                          if len(_vhist) >= _vstreak + 1 else 'n/a'))
+            if _vhist and _vhist[0].get('issues') is not None:
+                _vfirst = _vhist[0]['issues']
+                if _s6['issues'] > _vfirst + 10:
+                    print('vocab-drift: CUMULATIVE +%d vs original '
+                          'baseline %d (%s, %d builds ago)' % (
+                              _s6['issues'] - _vfirst, _vfirst,
+                              _vhist[0].get('ts', '?'), len(_vhist)))
+        except Exception as _evh:
+            print('vocab-drift: history WARN %s' % _evh)
+    except Exception as _e6:
+        print('vocab-drift: WARN %s' % _e6)
+
+    # decisions-page drift gate (wired 2026-12-18 14:0x CET tick): the
+    # decisions page went ~30 h stale once while a notebook entry claimed a
+    # refresh that never landed on disk. decisions-drift.py compares the
+    # page's as-of tag against state.json mtime; WARN when >6 h behind.
+    # Same non-fatal pattern - the site is already written by this point.
+    try:
+        import subprocess as _spd
+        import sys as _sysd
+        _rd = _spd.run([_sysd.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'decisions-drift.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_rd.stdout or _rd.stderr).strip() or 'decisions-drift: rc=%d' % _rd.returncode)
+    except Exception as _ed:
+        print('decisions-drift: WARN %s' % _ed)
+
+    # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
+    # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
+    # synthesis memo #3; proposals/citation-index-2026-12-18.md). Prints how
+    # many incident records are cross-referenced vs orphan. Informational
+    # only - never fails the build (lint-gate pattern).
+    try:
+        import subprocess as _spc
+        import sys as _sysc
+        _jc = _spc.run([_sysc.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'citation-index.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _jc.returncode == 0 and _jc.stdout.strip():
+            _d = json.loads(_jc.stdout)
+            print('citation-index: %d recs - consolidated=%d thin=%d '
+                  'orphan=%d ghost=%d' % (
+                      _d['total_records'], _d['consolidated'], _d['thin'],
+                      _d['orphan'], len(_d['ghost_positions'])))
+        else:
+            print('citation-index: WARN rc=%d' % _jc.returncode)
+    except Exception as _ec:
+        print('citation-index: WARN %s' % _ec)
+
+    # changelog page render (wired 2026-12-21 15:0x CET tick, project
+    # tier3-changelog-about step 2): site/changelog.html is a derived view of
+    # the append-only lab journal. Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spg
+        import sys as _sysg
+        _gc = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'build-changelog.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_gc.stdout or _gc.stderr).strip() or 'changelog: rc=%d' % _gc.returncode)
+    except Exception as _eg:
+        print('changelog: WARN %s' % _eg)
+
+    # title-anchor informational line (wired 2026-12-18 ~15:4x CET tick):
+    # second citation layer - exact title fragments survive record
+    # reordering (title-anchor-layer project; complements citation-index
+    # positional lens). Informational only - never fails the build.
+    try:
+        import subprocess as _sta
+        import sys as _sysa
+        _ta = _sta.run([_sysa.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'title-anchor.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _ta.returncode == 0 and _ta.stdout.strip():
+            _td = json.loads(_ta.stdout)
+            _cc = _td['classification_counts']
+            print('title-anchor: %d recs - both=%d title=%d '
+                  'orphan-after-anchor=%d (positional-lens orphan=%d)' % (
+                      _td['records'], _cc.get('both', 0),
+                      _cc.get('title', 0), _td['orphan_after_title_anchor'],
+                      _cc.get('title', 0) + _td['orphan_after_title_anchor']))
+        else:
+            print('title-anchor: WARN rc=%d' % _ta.returncode)
+    except Exception as _ea:
+        print('title-anchor: WARN %s' % _ea)
+
+    # aggregates informational line (wired 2026-12-19 ~06:0x CET tick):
+    # the ci-aggregate-ingestion side dataset (data/aggregates.jsonl -
+    # SCB + SvK aggregate-form CI data) is a DIFFERENT record class from
+    # incidents.jsonl (see proposals/synthesis-aggregates-vs-events-
+    # 2026-12-19.md). This line makes it build-visible without conflating
+    # the two corpora. Informational only - never fails the build.
+    try:
+        import subprocess as _sap
+        import sys as _sysg
+        _ag = _sap.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'aggregate-summary.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _ag.returncode == 0 and _ag.stdout.strip():
+            _ad = json.loads(_ag.stdout)
+            _parts = []
+            for _src in sorted(_ad.get('sources', {})):
+                _sd = _ad['sources'][_src]
+                _parts.append('%s=%d' % (_src, _sd['rows']))
+            print('aggregates: %d rows (side dataset, not incidents) - %s' % (
+                _ad['total_rows'], ' '.join(_parts)))
+        else:
+            print('aggregates: WARN rc=%d' % _ag.returncode)
+    except Exception as _eg:
+        print('aggregates: WARN %s' % _eg)
+
+    # note-citation-index informational line (wired 2026-12-19 ~06:46 CET
+    # tick, note-layer-citation-index project step 3): extends the
+    # consolidation measurement from incident records to the research-note
+    # layer (bin/note-citation-index.py; proposals/note-layer-citation-
+    # index-2026-12-19.md). Informational only - never fails the build.
+    try:
+        import subprocess as _snb
+        import sys as _sysnb
+        _nc = _snb.run([_sysnb.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'note-citation-index.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _nc.returncode == 0 and _nc.stdout.strip():
+            _nd = json.loads(_nc.stdout)
+            print('note-citation-index: %d notes - consolidated=%d thin=%d '
+                  'orphan=%d' % (
+                      _nd['total_notes'], _nd['consolidated'],
+                      _nd['thin'], _nd['orphan']))
+        else:
+            print('note-citation-index: WARN rc=%d' % _nc.returncode)
+    except Exception as _enb:
+        print('note-citation-index: WARN %s' % _enb)
+
+    # citation-format drift line (wired 2026-12-21 ~10:4x CET tick,
+    # citation-format-hardening project step 3): per-run variant census +
+    # unacknowledged-drift alarm from bin/citation-extract.py --catalog
+    # (proposals/coverage-inclusion-lag-2026-12-21.md). Informational -
+    # never fails the build; a drift alarm prints as DRIFT ALARM here.
+    try:
+        import subprocess as _scx
+        import sys as _syscx
+        _cx = _scx.run([_syscx.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'citation-extract.py'),
+                        '--catalog'],
+                       capture_output=True, text=True, timeout=60)
+        _cx_al = [l for l in _cx.stdout.splitlines()
+                  if l.startswith('DRIFT ALARM')]
+        _cx_cen = [l for l in _cx.stdout.splitlines()
+                   if l.startswith('variant census:')]
+        if _cx.returncode == 0 and _cx_cen:
+            print('citation-format: %s - drift check clean'
+                  % _cx_cen[0].split(': ', 1)[1])
+        else:
+            print('citation-format: WARN rc=%d %s'
+                  % (_cx.returncode, '; '.join(_cx_al) or 'no census'))
+    except Exception as _ecx:
+        print('citation-format: WARN %s' % _ecx)
+
+    # prediction-registry informational line (wired 2026-12-21 ~07:2x CET
+    # tick, falsifiable-registry project): ledger of pre-registered
+    # falsifiable predictions across proposals/ with deadlines (bin/
+    # prediction-registry.py). Informational only - never fails the build.
+    try:
+        import subprocess as _spr
+        import sys as _syspr
+        _pr = _spr.run([_syspr.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'prediction-registry.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _pr.returncode == 0 and _pr.stdout.strip():
+            _prd = json.loads(_pr.stdout)
+            _regs = _prd.get('registry', [])
+            _pend = [e for e in _regs if e.get('status') == 'PENDING']
+            _blk = [e for e in _regs if e.get('status') == 'BLOCKED-USER']
+            _res = [e for e in _regs if e.get('status') == 'RESOLVED']
+            _dl = sorted(e['deadline'] for e in _pend if e.get('deadline'))
+            _next = ('next due %s' % _dl[0]) if _dl else 'no dated deadlines'
+            print('prediction-registry: %d entries - pending=%d blocked=%d '
+                  'resolved=%d | %s | drift=%d' % (
+                      len(_regs), len(_pend), len(_blk), len(_res),
+                      _next, len(_prd.get('uncurated_hits', []))))
+        else:
+            print('prediction-registry: WARN rc=%d' % _pr.returncode)
+    except Exception as _epr:
+        print('prediction-registry: WARN %s' % _epr)
+
+    # inclusion-lag informational line (wired 2026-12-21 ~08:3x CET
+    # tick, coverage-gap-forensics step 3): reproducible inclusion-lag
+    # profile of incidents.jsonl + P-GAP falsifiable check (bin/
+    # inclusion-lag.py). Informational only - never fails the build.
+    try:
+        import subprocess as _sil
+        import sys as _sils
+        _silr = _sil.run(
+            [_sils.executable,
+             str(HOME / 'lab-archive' / 'bin' / 'inclusion-lag.py'),
+             '--json'],
+            capture_output=True, text=True, timeout=60)
+        if _silr.returncode == 0 and _silr.stdout.strip():
+            _sild = json.loads(_silr.stdout)
+            print('inclusion-lag: n=%d median=%sd p90=%sd <=2d=%.0f%% '
+                  'P-GAP %s | excluded presnap=%d kw=%d' % (
+                      _sild.get('n_joined', 0), _sild.get('median_days'),
+                      _sild.get('p90_days'),
+                      100 * (_sild.get('pct_le2') or 0),
+                      _sild.get('p_gap', '?'),
+                      (_sild.get('excluded') or {}).get('pre-snapshot', 0),
+                      (_sild.get('excluded') or {}).get('keyword-only', 0)))
+        else:
+            print('inclusion-lag: WARN rc=%d' % _silr.returncode)
+    except Exception as _esil:
+        print('inclusion-lag: WARN %s' % _esil)
+
+    # source-concentration informational line (wired 2026-12-21 ~11:1x CET
+    # tick, source-concentration-audit step 3): reproducible source-
+    # concentration profile of incidents.jsonl + SC-CONC status (bin/
+    # source-concentration.py; proposals/source-concentration-audit-2026-
+    # 12-21.md). Informational only - never fails the build. Same
+    # non-fatal pattern as above.
+    try:
+        import subprocess as _ssrc
+        import sys as _sysisrc
+        _srcr = _ssrc.run(
+            [_sysisrc.executable,
+             str(HOME / 'lab-archive' / 'bin' / 'source-concentration.py'),
+             '--json'],
+            capture_output=True, text=True, timeout=30)
+        if _srcr.returncode == 0 and _srcr.stdout.strip():
+            _srcd = json.loads(_srcr.stdout)
+            _h1 = (_srcd.get('half1') or {}).get('hhi')
+            _h2 = (_srcd.get('half2') or {}).get('hhi')
+            print('source-concentration: HHI=%.4f domains=%d top5=%.0f%% '
+                  '| single-source %d/%d (%.0f%%) | cisa-hub %d | '
+                  'domestic %.1f%% | half-window %s->%s | SC-CONC %s' % (
+                      _srcd.get('hhi_url_share', 0), _srcd.get('n_domains', 0),
+                      _srcd.get('top5_share_pct') or 0,
+                      _srcd.get('single_source_recs', 0),
+                      _srcd.get('n_records', 0),
+                      100.0 * (_srcd.get('single_source_recs') or 0)
+                      / max(_srcd.get('n_records', 1), 1),
+                      _srcd.get('cisa_recs', 0),
+                      100.0 * (_srcd.get('domestic_urls') or 0)
+                      / max(_srcd.get('n_urls', 1), 1),
+                      _h1, _h2, _srcd.get('sc_conc', '?')))
+        else:
+            print('source-concentration: WARN rc=%d' % _srcr.returncode)
+    except Exception as _esrc:
+        print('source-concentration: WARN %s' % _esrc)
+
+    # mirror-freshness line (wired 2026-12-21 ~12:5x CET tick,
+    # mirror-freshness-gate project): diffs live bin/ + proposals/ against
+    # the lab-archive-tools mirror, reports unpushed commits + staleness
+    # (bin/mirror-freshness.py; user directive 2026-12-21 requires the
+    # mirror to be synced after each milestone). Informational only -
+    # never fails the build. Same non-fatal pattern as above.
+    try:
+        import subprocess as _smf
+        import sys as _sysmf
+        _mf = _smf.run([_sysmf.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'mirror-freshness.py')],
+                       capture_output=True, text=True, timeout=60)
+        _mf_lines = _mf.stdout.splitlines()
+        if _mf.returncode == 0:
+            _clean = [l for l in _mf_lines if 'clean' in l]
+            print('mirror-freshness: %s' % (
+                _clean[0].split('clean - ', 1)[-1] if _clean
+                else _mf_lines[0] if _mf_lines else 'clean'))
+        else:
+            _det = [l for l in _mf_lines if 'DRIFT DETECTED' in l]
+            print('mirror-freshness: WARN %s' % (
+                _det[0].split('DRIFT DETECTED - ', 1)[-1] if _det
+                else (_mf_lines[0] if _mf_lines else 'rc=%d' % _mf.returncode)))
+    except Exception as _emf:
+        print('mirror-freshness: WARN %s' % _emf)
+
+    # incident-profile informational line (wired 2026-12-19 ~09:5x CET
+    # tick, incident-corpus-archaeology project step 3): reproducible
+    # corpus profile of incidents.jsonl (bin/incident-profile.py;
+    # proposals/incident-corpus-archaeology-2026-12-19.md). Informational
+    # only - never fails the build. Same non-fatal pattern as above.
+    try:
+        import subprocess as _sip
+        import sys as _sysip
+        _ip = _sip.run([_sysip.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'incident-profile.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _ip.returncode == 0 and _ip.stdout.strip():
+            _ipd = json.loads(_ip.stdout)
+            _ac = _ipd['actor_classes']
+            _drift = _ac['A'] + _ac['B'] + _ac['D']
+            print('incident-profile: %d recs %s..%s | actors empty %d/%d '
+                  '| actor strings %d - drift %d (A=%d B=%d D=%d) '
+                  '| country splits=%d pseudo=%d sweden-mismatch=%d' % (
+                      _ipd['total'], _ipd['date_min'], _ipd['date_max'],
+                      _ipd['empty']['actors'], _ipd['total'],
+                      _ipd['actor_strings'], _drift,
+                      _ac['A'], _ac['B'], _ac['D'],
+                      len(_ipd['country_splits']), len(_ipd['country_pseudo']),
+                      _ipd['sweden_country_mismatch']))
+        else:
+            print('incident-profile: WARN rc=%d' % _ip.returncode)
+    except Exception as _eip:
+        print('incident-profile: WARN %s' % _eip)
+
+    # kev-cadence informational line (wired 2026-12-19 ~10:2x CET tick,
+    # kev-cadence-archaeology project step 3): cadence/concentration
+    # profile of the daily KEV cache (bin/kev-cadence.py;
+    # proposals/kev-cadence-archaeology-2026-12-19.md). Informational
+    # only - never fails the build. Same non-fatal pattern as above.
+    try:
+        import subprocess as _skc
+        import sys as _syskc
+        _kc = _skc.run([_syskc.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'kev-cadence.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _kc.returncode == 0 and _kc.stdout.strip():
+            _kcd = json.loads(_kc.stdout)
+            print('kev-cadence: %s n=%d | YTD %d | retro-additions %d '
+                  '(%.0f%%) | batch dates %d | BOD-26-04 refs %d | '
+                  'swedish probes %d' % (
+                      _kcd['catalog'], _kcd['n'], _kcd['ytd'],
+                      _kcd['retro'],
+                      100.0 * _kcd['retro'] / max(_kcd['n'], 1),
+                      _kcd['batches'], _kcd['bod2604'],
+                      _kcd['swedish_hits']))
+        else:
+            print('kev-cadence: WARN rc=%d' % _kc.returncode)
+    except Exception as _ekc:
+        print('kev-cadence: WARN %s' % _ekc)
+
+
+if __name__ == '__main__':
+    main()
