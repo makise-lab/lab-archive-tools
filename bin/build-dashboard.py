@@ -1063,7 +1063,7 @@ HTML = """<!DOCTYPE html>
 
   <h2>Watchlist</h2>
   <div class="panel">
-    __WATCHLIST__
+    <div style="overflow-x:auto;margin-top:8px">__WATCHLIST__</div>
     <div class="note">Saved views from <code>state/watchlist.json</code>,
       re-evaluated on every build. &ldquo;New since prev build&rdquo; matches
       new incidents against the watch (title/fields; snapshot entries from
@@ -1072,7 +1072,7 @@ HTML = """<!DOCTYPE html>
 
   <h2>Top exposed — this week</h2>
   <div class="panel">
-    __TOP_EXPOSED__
+    <div style="overflow-x:auto;margin-top:8px">__TOP_EXPOSED__</div>
     <div class="note">Incidents dated within the last 7 days, ranked by an
       explainable exposure score: KEV-listed CVE +3 · ransomware campaign
       (KEV) +2 or ransomware keyword +1 · CVSS ≥9 +2 or CVSS 7–8.9 +1
@@ -1158,7 +1158,7 @@ HTML = """<!DOCTYPE html>
 
   <h2>Actors</h2>
   <div class="panel">
-    __ACTORS_TABLE__
+    <div style="overflow-x:auto;margin-top:8px">__ACTORS_TABLE__</div>
     <div class="note">__ACTORS_NOTE__</div>
   </div>
 

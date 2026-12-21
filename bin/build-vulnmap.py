@@ -368,7 +368,7 @@ HTML = r"""<!DOCTYPE html>
     #wrap { flex-direction:column; height:auto; }
     #side { width:auto; min-width:0; border-right:none;
             border-bottom:1px solid var(--border); }
-    #map { height:62vh; min-height:400px; }
+    #map { flex:none; height:62vh; min-height:400px; }
   }
   /* key-free dark basemap: invert OSM raster tiles for a dark look */
   #map .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.82) saturate(0.6); }
