@@ -436,6 +436,29 @@ def month_svg(by_month):
     return ''.join(parts)
 
 
+DIGEST_JOB_FIRST_DAY = '2026-12-15'  # digest job created 2026-12-15 07:12Z (coverage-gap-forensics step 1)
+INCLUSION_LAG_PENDING_DAYS = 2       # median inclusion lag 1d (coverage-inclusion-lag memo); 2d = conservative pending window
+
+GAP_CLASS_META = {
+    'pre-archive': ('zero incidents - day pre-dates the digest job (structural gap, never polled)', '#d29922'),
+    'lag-window':  ('zero incidents - inside the 2-day inclusion-lag window; may still backfill', '#8b949e'),
+    'quiet':       ('zero incidents - post-job day, outside lag window; genuinely quiet', '#484f58'),
+}
+
+
+def gap_class(d, today):
+    """Classify a zero-incident day (gap-day-annotation project, consumes
+    coverage-gap-forensics classification). Returns (tooltip, color)."""
+    if d < DIGEST_JOB_FIRST_DAY:
+        return GAP_CLASS_META['pre-archive']
+    try:
+        if (today - datetime.date.fromisoformat(d)).days <= INCLUSION_LAG_PENDING_DAYS:
+            return GAP_CLASS_META['lag-window']
+    except ValueError:
+        pass
+    return GAP_CLASS_META['quiet']
+
+
 def day_svg(by_day):
     """Inline SVG column chart of incidents per day (no JS).
 
@@ -448,6 +471,11 @@ def day_svg(by_day):
     coverage gaps are visible instead of silently compressing the x-axis.
     Guard: if the span would produce more than 45 bars (very old datasets),
     fall back to incident-days-only so the chart stays readable.
+
+    Gap-day annotation (gap-day-annotation project): each hollow marker
+    carries a hover tooltip + color-coded '0' classifying the gap reason
+    (pre-archive structural / lag-window pending / quiet), and a legend
+    line explains the classes.
     """
     if not by_day:
         return '<p class="muted">No data yet.</p>'
@@ -466,6 +494,7 @@ def day_svg(by_day):
         days = [(d0 + datetime.timedelta(days=i)).isoformat() for i in range(n + 1)]
     vals = [by_day.get(d, 0) for d in days]
     mx = max(vals) or 1
+    today = datetime.date.today()
     bw, gap, h = 36, 10, 120
     w = len(days) * (bw + gap) + gap
     parts = ['<svg viewBox="0 0 {w} {h2}" width="{w}" role="img" aria-label="incidents per day">'.format(w=w, h2=h + 46)]
@@ -477,11 +506,20 @@ def day_svg(by_day):
             parts.append('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'.format(x=x, y=y, bw=bw, bh=bh))
             parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>'.format(cx=x + bw / 2, ty=y - 5, v=v))
         else:
-            # gap day: dim hollow marker, value 0
+            # gap day: dim hollow marker + classified reason (gap-day-annotation)
+            reason, color = gap_class(d, today)
+            parts.append('<g><title>{d}: {reason}</title>'.format(d=e(d), reason=e(reason)))
             parts.append('<rect x="{x}" y="{y}" width="{bw}" height="2" rx="1" fill="#21262d" stroke="#30363d" stroke-dasharray="2,2"/>'.format(x=x, y=h - 2, bw=bw))
-            parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="10" fill="#484f58">0</text>'.format(cx=x + bw / 2, ty=h - 6))
+            parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="10" fill="{c}">0</text>'.format(cx=x + bw / 2, ty=h - 6, c=color))
+            parts.append('</g>')
         parts.append('<text x="{cx}" y="{ly}" text-anchor="middle" font-size="10" fill="#8b949e">{m}</text>'.format(cx=x + bw / 2, ly=h + 16, m=e(d[5:])))
     parts.append('</svg>')
+    if any(v == 0 for v in vals):
+        parts.append('<p class="muted" style="font-size:11px;margin-top:2px">'
+                     'zero-incident days (hollow marker, hover for detail): '
+                     '<span style="color:#d29922">pre-archive</span> = structural gap, day pre-dates the digest job; '
+                     '<span style="color:#8b949e">lag-window</span> = inside the 2-day inclusion-lag window, may still backfill; '
+                     '<span style="color:#484f58">quiet</span> = post-job day, genuinely quiet.</p>')
     return ''.join(parts)
 
 
