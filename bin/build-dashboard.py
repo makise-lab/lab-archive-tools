@@ -1419,6 +1419,14 @@ HTML = """<!DOCTYPE html>
               title="SSVC exploitation status = active (CISA Vulnrichment)">SSVC active</button>
       <button class="fbtn" id="f-map"
               title="Only incidents plotted on the Sweden map">On map</button>
+      <select id="f-order" title="Change the order of the feed">
+        <option value="">Order: newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A → Z</option>
+        <option value="ztitle">Title Z → A</option>
+        <option value="cvss">CVSS high → low</option>
+        <option value="epss">EPSS high → low</option>
+      </select>
       <button class="fbtn" id="f-reset"
               title="Clear every filter on this page">Reset</button>
     </div>
@@ -1468,7 +1476,8 @@ HTML = """<!DOCTYPE html>
   var buttons = Array.prototype.slice.call(
     document.querySelectorAll(".fbtn[data-cat]"));
   var state = { cat: "all", q: "", c: "", sector: "", actor: "",
-                kev: 0, cve: 0, epss: 0, ssvc: 0, map: 0, from: "", to: "" };
+                kev: 0, cve: 0, epss: 0, ssvc: 0, map: 0, from: "", to: "",
+                order: "" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -1512,8 +1521,7 @@ HTML = """<!DOCTYPE html>
   function render() {
     while (list.firstChild) list.removeChild(list.firstChild);
     var shown = 0;
-    payload.incidents.forEach(function (r) {
-      if (!matches(r)) return;
+    orderRows(payload.incidents.filter(matches)).forEach(function (r) {
       shown++;
       var item = el("div", "item");
       var head = el("div", "item-head");
@@ -1693,6 +1701,27 @@ HTML = """<!DOCTYPE html>
   })();
   var toggles = { kev: "f-kev", cve: "f-cve", epss: "f-epss",
                   ssvc: "f-ssvc", map: "f-map" };
+  var ordSel = document.getElementById("f-order");
+  function orderRows(rows) {
+    var o = state.order;
+    if (!o) return rows;
+    var s = rows.slice();
+    if (o === "oldest")
+      s.sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+    else if (o === "title")
+      s.sort(function (a, b) {
+        return (a.title || "").localeCompare(b.title || "", undefined,
+                                             { sensitivity: "base" }); });
+    else if (o === "ztitle")
+      s.sort(function (a, b) {
+        return (b.title || "").localeCompare(a.title || "", undefined,
+                                             { sensitivity: "base" }); });
+    else if (o === "cvss") s.sort(function (a, b) { return (b.cvss || 0) - (a.cvss || 0); });
+    else if (o === "epss") s.sort(function (a, b) { return (b.epss || 0) - (a.epss || 0); });
+    return s;
+  }
+  ordSel.addEventListener("change", function () {
+    state.order = ordSel.value; render(); writeHash(); });
   function syncToggleUI() {
     Object.keys(toggles).forEach(function (k) {
       document.getElementById(toggles[k])
@@ -1717,9 +1746,11 @@ HTML = """<!DOCTYPE html>
   });
   document.getElementById("f-reset").addEventListener("click", function () {
     state = { cat: "all", q: "", c: "", sector: "", actor: "",
-              kev: 0, cve: 0, epss: 0, ssvc: 0, map: 0, from: "", to: "" };
+              kev: 0, cve: 0, epss: 0, ssvc: 0, map: 0, from: "", to: "",
+              order: "" };
     selC.value = ""; selS.value = ""; selA.value = "";
     fromEl.value = ""; toEl.value = ""; searchEl.value = "";
+    ordSel.value = "";
     buttons.forEach(function (x) {
       x.classList.toggle("active", x.getAttribute("data-cat") === "all"); });
     syncToggleUI(); render(); writeHash();
@@ -1742,6 +1773,7 @@ HTML = """<!DOCTYPE html>
     if (state.map) h += (h ? "&" : "") + "map=1";
     if (state.from) h += (h ? "&" : "") + "from=" + state.from;
     if (state.to) h += (h ? "&" : "") + "to=" + state.to;
+    if (state.order) h += (h ? "&" : "") + "order=" + state.order;
     try {
       history.replaceState(null, "", h ? "#" + h
         : location.pathname + location.search);
@@ -1773,11 +1805,15 @@ HTML = """<!DOCTYPE html>
     state.map = /(?:^|&)map=1/.test(h) ? 1 : 0;
     state.from = (h.match(/(?:^|&)from=(\\d{4}-\\d{2}-\\d{2})/) || [])[1] || "";
     state.to = (h.match(/(?:^|&)to=(\\d{4}-\\d{2}-\\d{2})/) || [])[1] || "";
+    state.order = (h.match(/(?:^|&)order=([a-z]+)/) || [])[1] || "";
+    if (["oldest", "title", "ztitle", "cvss", "epss"].indexOf(state.order) === -1)
+      state.order = "";
     if (selC) selC.value = state.c;
     if (selS) selS.value = state.sector;
     if (selA) selA.value = state.actor;
     if (fromEl) fromEl.value = state.from;
     if (toEl) toEl.value = state.to;
+    if (ordSel) ordSel.value = state.order;
     syncToggleUI();
     if (q) {
       try { searchEl.value = decodeURIComponent(q.replace(/\\+/g, " ")); }
@@ -1812,7 +1848,7 @@ HTML = """<!DOCTYPE html>
     setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
   }
   function exportRows(fmt) {
-    var rows = payload.incidents.filter(matches);
+    var rows = orderRows(payload.incidents.filter(matches));
     if (fmt === "json") {
       download("threat-feed.json", JSON.stringify(rows, null, 2),
                "application/json");
@@ -1960,6 +1996,11 @@ CSS = CSS + """
   .dlabel { color:var(--muted); font-size:12px; display:flex; gap:4px;
             align-items:center; }
   .daterange { display:flex; gap:10px; flex-wrap:nowrap; }
+  /* Sortable table headers (click to sort, click again to reverse) */
+  th.sortable { cursor:pointer; user-select:none; white-space:nowrap; }
+  th.sortable:hover { color:var(--blue); }
+  th[aria-sort="ascending"]::after { content:" \\25B2"; font-size:10px; }
+  th[aria-sort="descending"]::after { content:" \\25BC"; font-size:10px; }
   .tfilter { background:var(--bg); color:var(--text);
              border:1px solid var(--border); border-radius:6px;
              padding:6px 10px; font-size:13px; margin:8px 0 2px;
@@ -1999,12 +2040,67 @@ TFILTER_JS = (
     '  });\n'
     '})();\n</script>\n')
 
+# Clickable table headers: sorts the table rows by the clicked column.
+# Column type is detected per click (date / numeric / string) so scores,
+# dates and names all sort sensibly; repeated clicks reverse the direction.
+SORT_JS = (
+    '<script>\n(function () {\n  "use strict";\n'
+    '  function cellVal(tr, i) {\n'
+    '    var c = tr.cells[i];\n'
+    '    return c ? c.textContent.trim() : "";\n'
+    '  }\n'
+    '  function num(v) {\n'
+    '    var m = String(v).replace(/,/g, "")'
+    '.match(/[-+]?[0-9]*\\.?[0-9]+/);\n'
+    '    return m ? parseFloat(m[0]) : 0;\n'
+    '  }\n'
+    '  function colType(rows, idx) {\n'
+    '    var vals = [];\n'
+    '    rows.forEach(function (r) { var v = cellVal(r, idx); if (v) vals.push(v); });\n'
+    '    if (!vals.length) return "str";\n'
+    '    var dateRe = /^\\d{4}-\\d{2}-\\d{2}/;\n'
+    '    var numRe = /^[-+]?[0-9][0-9.,]*%?$/;\n'
+    '    var nD = vals.filter(function (v) { return dateRe.test(v); }).length;\n'
+    '    var nN = vals.filter(function (v) { return numRe.test(v); }).length;\n'
+    '    if (nD >= vals.length * 0.6) return "date";\n'
+    '    if (nN >= vals.length * 0.6) return "num";\n'
+    '    return "str";\n'
+    '  }\n'
+    '  Array.prototype.forEach.call('
+    'document.querySelectorAll("table thead th"), function (th) {\n'
+    '    var tbl = th.closest("table");\n'
+    '    var tbody = tbl && tbl.tBodies[0];\n'
+    '    if (!tbody) return;\n'
+    '    var idx = th.cellIndex;\n'
+    '    th.classList.add("sortable");\n'
+    '    th.title = "Click to sort by this column — click again to reverse";\n'
+    '    th.addEventListener("click", function () {\n'
+    '      var dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;\n'
+    '      Array.prototype.forEach.call(tbl.querySelectorAll("thead th"), function (o) {\n'
+    '        o.removeAttribute("aria-sort");\n'
+    '      });\n'
+    '      th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");\n'
+    '      var rows = Array.prototype.slice.call(tbody.rows);\n'
+    '      var type = colType(rows, idx);\n'
+    '      rows.sort(function (a, b) {\n'
+    '        var va = cellVal(a, idx), vb = cellVal(b, idx);\n'
+    '        var r = (type === "num")\n'
+    '          ? num(va) - num(vb)\n'
+    '          : va.localeCompare(vb, undefined, { numeric: true, sensitivity: "base" });\n'
+    '        return dir * r;\n'
+    '      });\n'
+    '      rows.forEach(function (tr) { tbody.appendChild(tr); });\n'
+    '    });\n'
+    '  });\n'
+    '})();\n</script>\n')
+
 SHARED_JS = (
     '<script type="application/json" id="feed-data">__GEN_JSON__</script>\n'
     '<script>\n(function () {\n  "use strict";\n'
     '  var payload = JSON.parse(document.getElementById("feed-data").textContent);\n'
     + FRESHNESS_JS + '\n})();\n</script>\n'
     + TFILTER_JS
+    + SORT_JS
     + DENSITY_SCRIPT + '\n</script>\n')
 
 DENSITY_BTN = (
@@ -2103,6 +2199,7 @@ ACT_BODY = (
     + '<script type="application/json" id="feed-data">__FEED_DATA__</script>\n'
     + FEED_SCRIPT + '</script>\n'
     + TFILTER_JS
+    + SORT_JS
     + DENSITY_SCRIPT + '\n</script>\n</body>\n</html>\n')
 
 ACTIVITY_HTML = (HEAD + ACT_BODY).replace(
