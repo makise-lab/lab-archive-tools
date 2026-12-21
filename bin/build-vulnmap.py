@@ -313,6 +313,35 @@ def build():
     inc_counts = {"public": 0, "private": 0, "mixed": 0, "unknown": 0}
     geocoded = 0
     nat_n = 0
+    # per-location fold (2026-12-21): incidents resolved to the same city share
+    # ONE marker whose popup carries every incident for that location, so a city
+    # never stacks duplicate dots (Sundsvall x2, Vasteras x2, Stockholm supplier
+    # breaches stacked at the centroid). The record's zone/date/name stay honest
+    # on every append: zone="mixed" when its incidents span sectors, date = most
+    # recent incident (timeline anchor).
+    locs = {}
+
+    def get_loc(place, lat, lon):
+        L = locs.get(place)
+        if L is None:
+            L = {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                "properties": {
+                    "layer": "incident",
+                    "name": place,
+                    "zone": None,
+                    "place": place,
+                    "geocoded": True,
+                    "national": False,
+                    "date": None,
+                    "incidents": [],
+                },
+            }
+            locs[place] = L
+            features.append(L)
+        return L
+
     for r in load_sweden_incidents():
         zone = sector_zone(r.get("sector"))
         inc_counts[zone] = inc_counts.get(zone, 0) + 1
@@ -358,7 +387,17 @@ def build():
             # city-resolved incidents fold into the per-location record so a
             # city renders as exactly ONE dot whose popup carries everything
             L = get_loc(place, lat, lon)
-            L["incidents"].append(inc_props)
+            L["properties"]["incidents"].append(inc_props)
+            zones = sorted({i["zone"] for i in L["properties"]["incidents"] if i["zone"]})
+            L["properties"]["zone"] = (
+                zones[0] if len(zones) == 1 else ("mixed" if zones else "unknown")
+            )
+            dates = [i["date"] for i in L["properties"]["incidents"] if i["date"]]
+            L["properties"]["date"] = max(dates) if dates else None
+            L["properties"]["name"] = (
+                place if len(L["properties"]["incidents"]) == 1
+                else "%s \u2014 %d incidents" % (place, len(L["properties"]["incidents"]))
+            )
     # curated assets
     asst_counts = {"public": 0, "private": 0, "unknown": 0}
     for (name, typ, zone, city, lat, lon, note) in ASSETS:
@@ -535,6 +574,7 @@ HTML = r"""<!DOCTYPE html>
       &middot; <a href="https://github.com/makise-lab/sweden-vuln-map" style="color:var(--text)">repository</a></p>
     <p class="sub">Two questions, one map: <b>where incidents happened</b>, and
        <b>which potentially vulnerable systems are exposed</b> for the CVEs in focus.
+       Incidents resolved to the same city fold into one marker; its popup lists them all.
        Incidents come from the lab threat dataset; exposure counts come from Shodan host
        counts per product family (country:SE). The free Shodan tier does not expose software
        versions, so a detected product family is classified <b>potentially vulnerable</b>
@@ -656,6 +696,11 @@ Object.values(groups).forEach(g=>g.addTo(map));
 // sector zone; a Tomcat host could sit in any sector).
 const exposureGroup = L.layerGroup();
 exposureGroup.addTo(map);
+// Folded city dots (one dot, many incidents) live in their own group too: zone
+// toggles must not hide a dot whose OTHER incidents are still in a checked
+// sector — their visibility is decided per-incident in applyLayerFilter.
+const foldGroup = L.layerGroup();
+foldGroup.addTo(map);
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
 
@@ -673,6 +718,20 @@ function popupHtml(p){
   h = `<div class="pop-name">${esc(p.name)}</div>`;
   h += `<span class="pop-zone z-${p.zone}">${esc(p.zone)}</span>`;
   if(p.layer==="incident"){
+    if(p.incidents && p.incidents.length){
+      // folded city record: one dot per location, popup carries everything
+      h += `<div class="pop-meta">${p.incidents.length} incident${p.incidents.length>1?"s":""} &middot; ${esc(p.place||"location")}</div>`;
+      p.incidents.forEach(inc=>{
+        h += `<div style="margin-top:8px;border-top:1px solid #30363d;padding-top:6px">`;
+        h += `<span class="pop-zone z-${esc(inc.zone||"unknown")}">${esc(inc.zone||"?")}</span> <b>${esc(inc.date||"")}</b> &mdash; ${esc(inc.title||"")}`;
+        if(inc.summary) h += `<div>${esc(inc.summary)}</div>`;
+        if(inc.cve_ids && inc.cve_ids.length) h += `<div style="margin-top:4px">`+inc.cve_ids.map(c=>`<span class="cve">${esc(c)}</span>`).join(" ")+`</div>`;
+        if(inc.sources && inc.sources.length) h += `<div class="pop-meta">source: ${esc(inc.sources[0])}</div>`;
+        h += `</div>`;
+      });
+      h += `<div class="pop-meta" style="margin-top:6px"><a href="./activity.html#f=all&q=${encodeURIComponent(p.place||"")}">view in threat board &rarr;</a></div>`;
+      return h;
+    }
     if(p.national){
       h += `<div class="pop-meta">${esc(p.date||"")} &middot; national-scale (no single location)</div>`;
     } else {
@@ -702,8 +761,10 @@ DATA.features.forEach(f=>{
       fillColor:p.colour||"#58a6ff", fillOpacity:0.55
     });
   } else {
+    const folded = p.layer==="incident" && p.incidents && p.incidents.length;
     m = L.circleMarker([lat, lon], {
-      radius: p.layer==="asset" ? 6 : 7,
+      // folded multi-incident city dots get a slightly larger radius as a cue
+      radius: p.layer==="asset" ? 6 : (folded && p.incidents.length>1 ? 9 : 7),
       color: ZONE_COLOR[p.zone]||ZONE_COLOR.unknown,
       weight:1.5, fillColor: ZONE_COLOR[p.zone]||ZONE_COLOR.unknown, fillOpacity:0.75
     });
@@ -712,7 +773,19 @@ DATA.features.forEach(f=>{
   m._zone = p.zone || "unknown"; m._layer = p.layer;
   m._date = p.date || null;
   m._name = String(p.name || "").toLowerCase();
+  // folded city records carry per-incident zone/date arrays so zone toggles and
+  // the time window filter them honestly, per incident, not per dot
+  if(p.layer==="incident" && p.incidents && p.incidents.length){
+    m._inc = p.incidents;
+    m._zones = Array.from(new Set(p.incidents.map(i=>i.zone).filter(Boolean)));
+    m._dates = p.incidents.map(i=>i.date).filter(Boolean);
+  } else { m._inc = null; m._zones = null; }
   if(p.layer==="exposure") exposureGroup.addLayer(m);
+  else if(m._inc){
+    // folded dots ride in foldGroup: zone toggles never touch them directly,
+    // applyLayerFilter decides per-incident whether the dot stays visible
+    foldGroup.addLayer(m);
+  }
   else groups[p.zone].addLayer(m);
   markers.push(m);
 });
@@ -764,19 +837,29 @@ function applyLayerFilter(){
   const showShodan=shodanCb?shodanCb.checked:true;
   let incVisible=0;
   markers.forEach(m=>{
-    let want, grp;
     if(m._layer==="exposure"){
-      want=showExp; grp=exposureGroup;   // exposure ignores sector-zone toggles
-    } else {
-      const inZone=zoneOn[m._zone];
-      grp=groups[m._zone];
-      if(m._layer==="incident"){
-        want=showInc&&inZone&&inWindow(m._date);
-        if(want) incVisible++;
-      }
-      else if(m._layer==="asset") want=showAsst&&inZone;
-      else want=showShodan&&inZone;
+      // exposure ignores sector-zone toggles
+      if(showExp && !exposureGroup.hasLayer(m)) exposureGroup.addLayer(m);
+      if(!showExp && exposureGroup.hasLayer(m)) exposureGroup.removeLayer(m);
+      return;
     }
+    if(m._layer==="incident" && m._inc){
+      // folded city dot: visible while ANY of its incidents passes the zone and
+      // time filters; the counter stays per-incident (honest dataset semantics)
+      let vis=0;
+      m._inc.forEach(inc=>{ if(zoneOn[inc.zone] && inWindow(inc.date)) vis++; });
+      const want=showInc && vis>0;
+      if(want) incVisible+=vis;
+      if(want && !foldGroup.hasLayer(m)) foldGroup.addLayer(m);
+      if(!want && foldGroup.hasLayer(m)) foldGroup.removeLayer(m);
+      return;
+    }
+    const inZone=zoneOn[m._zone];
+    const grp=groups[m._zone];
+    let want;
+    if(m._layer==="incident"){ want=showInc&&inZone&&inWindow(m._date); if(want) incVisible++; }
+    else if(m._layer==="asset") want=showAsst&&inZone;
+    else want=showShodan&&inZone;
     if(want && !grp.hasLayer(m)) grp.addLayer(m);
     if(!want && grp.hasLayer(m)) grp.removeLayer(m);
   });
@@ -815,7 +898,9 @@ document.getElementById("t-exposure").addEventListener("change",applyLayerFilter
   window.inWindow=function(){ return true; };   // fallback: no dated data -> show
   const dates=new Set();
   DATA.features.forEach(f=>{ const p=f.properties;
-    if(p.layer==="incident"&&p.date) dates.add(p.date); });
+    if(p.layer!=="incident") return;
+    if(p.incidents&&p.incidents.length) p.incidents.forEach(i=>{ if(i.date) dates.add(i.date); });
+    else if(p.date) dates.add(p.date); });
   const INC_DATES=Array.from(dates).sort();
   if(!INC_DATES.length) return;
   const MAX_DATE=INC_DATES[INC_DATES.length-1];
@@ -839,7 +924,9 @@ document.getElementById("t-exposure").addEventListener("change",applyLayerFilter
     if(!box) return;
     const counts={}; INC_DATES.forEach(d=>counts[d]=0);
     DATA.features.forEach(f=>{ const p=f.properties;
-      if(p.layer==="incident"&&p.date&&counts[p.date]!=null) counts[p.date]++; });
+      if(p.layer!=="incident") return;
+      if(p.incidents&&p.incidents.length) p.incidents.forEach(i=>{ if(i.date&&counts[i.date]!=null) counts[i.date]++; });
+      else if(p.date&&counts[p.date]!=null) counts[p.date]++; });
     const maxC=Math.max(1, ...INC_DATES.map(d=>counts[d]));
     const n=INC_DATES.length;
     const W=300,H=58,pad=3;
@@ -871,7 +958,9 @@ document.getElementById("t-exposure").addEventListener("change",applyLayerFilter
       const rr=winRange();
       let cnt=0;
       DATA.features.forEach(f=>{ const p=f.properties;
-        if(p.layer==="incident"&&inWindow(p.date)) cnt++; });
+        if(p.layer!=="incident") return;
+        if(p.incidents&&p.incidents.length) p.incidents.forEach(i=>{ if(inWindow(i.date)) cnt++; });
+        else if(inWindow(p.date)) cnt++; });
       let prefix;
       if(win.days){
         prefix="Window "+rr[0]+" → "+rr[1]+(win.days===1?" (last 24h)":" ("+win.days+"d)")+": ";
