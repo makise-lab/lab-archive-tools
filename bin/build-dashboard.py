@@ -29,6 +29,7 @@ INCIDENT_CANDIDATES = [
 ACTORS_PATH = os.path.join(SITE, "data", "actors.json")
 GEOJSON_PATH = os.path.join(SITE, "data", "vulnmap.geojson")
 SNAPSHOT_PATH = os.path.join(HOME, "lab-archive", "state", "last-snapshot.json")
+WATCHLIST_PATH = os.path.join(HOME, "lab-archive", "state", "watchlist.json")
 KEV_CANDIDATES = [
     os.path.join(HOME, ".hermes/cache/scratch/kev.json"),
     os.path.join(HOME, "lab-recon", "cache", "kev.json"),
@@ -129,7 +130,11 @@ def _list_html(items, cap=10):
 def compute_diff(incidents, in_kev, geo, prev, now):
     """Diff current build against the previous snapshot; return (diff, snapshot)."""
     cur_inc = [{"k": "%s|%s" % (r.get("date", ""), r.get("title", "")),
-                "date": r.get("date", ""), "title": r.get("title", "")}
+                "date": r.get("date", ""), "title": r.get("title", ""),
+                "cat": r.get("category", ""),
+                "cn": sorted({norm_country(x) for x in r.get("countries", [])}),
+                "cve": r.get("cve_ids", []),
+                "act": sorted({a.lower() for a in r.get("actors", [])})}
                for r in incidents]
     assets = set()
     for f in (geo or {}).get("features", []) or []:
@@ -303,8 +308,199 @@ def on_map_title(title, geo_titles):
     return False
 
 
-def render(incidents, kev, kev_prov, actors, geo, prev=None):
+# ------------------------------------------------- tier-2 enrichment helpers
+NEWS_DOMAINS = {
+    "di.se", "cision.com", "fmcybersecurity.com", "therecord.media",
+    "bleepingcomputer.com", "thehackernews.com", "securityweek.com",
+    "helpnetsecurity.com", "threatpost.com", "sc magazine.com",
+    "nakedsecurity.sophos.com", "garbage.today", "washingtonpost.com",
+    "reuters.com", "nytimes.com", "guardian.com", "bbc.com", "cnet.com",
+    "zdnet.com", "techcrunch.com", "theverge.com", "arstechnica.com",
+}
+
+
+def _reg_domain(url):
+    """Rough registrable domain (last label + TLD; co.uk-style handled)."""
+    m = re.search(r"https?://([^/]+)", url or "")
+    if not m:
+        return ""
+    host = m.group(1).lower().split(":")[0]
+    parts = host.split(".")
+    if len(parts) <= 2:
+        return host
+    if parts[-2] in ("co", "org", "ac", "gov", "net") and len(parts) >= 3:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def src_kind(url):
+    host = _reg_domain(url)
+    if not host:
+        return "source"
+    if host.endswith(".gov") or "cisa.gov" in host:
+        return "gov advisory"
+    if host in NEWS_DOMAINS:
+        return "news"
+    return "source"
+
+
+def parse_cvss(r):
+    """CVSS base score quoted in title/summary text (dataset has no cvss field).
+    Handles 'CVSS 9.5', 'CVSS 10.0', 'CVSS v3.1 9.8'; bare version strings
+    ('CVSS 3.1'/'CVSS 2.0' with no score) are treated as versions, not scores."""
+    m = re.search(r"CVSS\s*(?:v?[23](?:\.\d+)?)?\s*:?\s*(\d{1,2}(?:\.\d+)?)",
+                  (r.get("title", "") + " " + r.get("summary", "")), re.I)
+    if not m:
+        return None
+    try:
+        v = float(m.group(1))
+    except ValueError:
+        return None
+    if v in (2.0, 3.1):          # version string, not a base score
+        return None
+    return v if 0.0 <= v <= 10.0 else None
+
+
+def timeline_events(r, kev_by_id, today):
+    """Per-incident event timeline joined from dataset + KEV metadata."""
+    ev = []
+    d = (r.get("date") or "")[:10]
+    srcs = r.get("sources") or []
+    detail = ""
+    if srcs:
+        dom = _reg_domain(srcs[0])
+        kind = src_kind(srcs[0])
+        detail = "%s%s" % (kind, (" (%s)" % dom) if dom else "")
+    if d:
+        ev.append({"d": d, "label": "Reported in dataset", "detail": detail})
+    for c in r.get("cve_ids", []):
+        k = kev_by_id.get(c) or {}
+        added = str(k.get("dateAdded", ""))[:10]
+        if added:
+            ev.append({"d": added, "label": "Added to CISA KEV", "detail": c})
+        due = str(k.get("dueDate", ""))[:10]
+        if due:
+            ev.append({"d": due, "label": "CISA remediation due",
+                       "detail": c + (" [OVERDUE]" if due < today else "")})
+    ev.sort(key=lambda t: t["d"])
+    return ev
+
+
+def build_related(incidents):
+    """Cluster incidents: shared CVE, shared actor, or >=2 shared source
+    domains. Returns a list parallel to `incidents` of related dicts."""
+    cves = [set(r.get("cve_ids", [])) for r in incidents]
+    acts = [set(a.lower() for a in r.get("actors", [])) for r in incidents]
+    doms = [set(d for d in (_reg_domain(u) for u in r.get("sources", []))
+                if d) for r in incidents]
+    out = [[] for _ in incidents]
+    for i in range(len(incidents)):
+        for j in range(i + 1, len(incidents)):
+            sc = cves[i] & cves[j]
+            sa = acts[i] & acts[j]
+            sd = doms[i] & doms[j]
+            why, token = None, None
+            if sc:
+                token = sorted(sc)[0]
+                why = "shared %s" % token
+            elif sa:
+                token = sorted(sa)[0]
+                why = "shared actor %s" % token
+            elif len(sd) >= 2:
+                token = sorted(sd)[0]
+                why = "shared sources (%s)" % ", ".join(sorted(sd)[:2])
+            if why:
+                out[i].append({"j": j, "why": why, "token": token})
+                out[j].append({"j": i, "why": why, "token": token})
+    for i, rels in enumerate(out):
+        for rel in rels[:6]:
+            rel["title"] = incidents[rel["j"]].get("title", "")[:80]
+        out[i] = rels[:6]
+    return out
+
+
+def flat_txt(s):
+    """Search flattening: drop everything non-alphanumeric, lowercase.
+    Mirrors the client-side flat() so watchlist counts match the UI."""
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def watch_matches(w, r, kev_set=frozenset()):
+    """Python mirror of the client matches() for watchlist counting."""
+    if w.get("f") and r.get("category") != w["f"]:
+        return False
+    c = (w.get("c") or "").strip().upper()
+    if c:
+        cn = r.get("countries_norm") or [norm_country(x)
+                                         for x in r.get("countries", [])]
+        if c not in cn:
+            return False
+    q = flat_txt(w.get("q") or "")
+    if not q:
+        return True
+    kev_tok = " ".join(c2 + " kev" for c2 in r.get("cve_ids", [])
+                       if c2 in kev_set)
+    hay = flat_txt(" ".join(
+        [r.get("title", ""), r.get("summary", "")]
+        + list(r.get("actors") or []) + list(r.get("actors_canon") or [])
+        + list(r.get("countries") or []) + list(r.get("countries_norm") or [])
+        + list(r.get("cve_ids") or []) + list(r.get("sector") or [])
+        + [kev_tok]))
+    return q in hay
+
+
+def watchlist_html(watch, incidents, diff, kev_set):
+    if not watch:
+        return ("<p class='muted'>No watchlist yet. Create "
+                "<code>~/lab-archive/state/watchlist.json</code>: a JSON list "
+                "of <code>{\"name\", \"f\", \"c\", \"q\"}</code> objects "
+                "(category filter, country code, search term — any may be "
+                "empty). Saved views render here with live match counts on "
+                "every build.</p>")
+    new_inc = (diff or {}).get("new_incidents") or []
+    rows = []
+    for w in watch:
+        if not isinstance(w, dict):
+            continue
+        name = str(w.get("name", "?"))
+        h = ""
+        if w.get("f"):
+            h += "f=" + quote(str(w["f"]))
+        if w.get("c"):
+            h += ("&" if h else "") + "c=" + quote(str(w["c"]).upper())
+        if w.get("q"):
+            h += ("&" if h else "") + "q=" + quote(str(w["q"]))
+        href = "#" + h if h else "#"
+        n = sum(1 for r in incidents if watch_matches(w, r, kev_set))
+        delta = 0
+        for x in new_inc:
+            fake = {"date": x.get("date", ""), "title": x.get("title", ""),
+                    "category": x.get("cat", ""), "summary": "",
+                    "countries": [], "countries_norm": x.get("cn") or [],
+                    "cve_ids": x.get("cve") or [],
+                    "actors": x.get("act") or [],
+                    "actors_canon": x.get("act") or [], "sector": []}
+            if watch_matches(w, fake, kev_set):
+                delta += 1
+        filt = " · ".join(x for x in [
+            ("cat=" + str(w["f"])) if w.get("f") else "",
+            ("c=" + str(w["c"]).upper()) if w.get("c") else "",
+            ("q=%s" % w["q"]) if w.get("q") else ""] if x) or "all"
+        rows.append(
+            "<tr><td><a href='%s'>%s</a></td><td class='muted'>%s</td>"
+            "<td>%d</td><td>%s</td></tr>"
+            % (href, esc(name), esc(filt), n,
+               ("+%d new" % delta) if delta else "&mdash;"))
+    if not rows:
+        return "<p class='muted'>watchlist.json contained no valid entries.</p>"
+    return ("<table><thead><tr><th>Watch</th><th>Filter</th>"
+            "<th>Matches now</th><th>New since prev build</th>"
+            "</tr></thead><tbody>%s</tbody></table>" % "".join(rows))
+
+
+def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
     now = utc_now()
+    watch = watch or []
     cat_counts = collections.Counter(r.get("category") for r in incidents)
     cves = sorted({c for r in incidents for c in r.get("cve_ids", [])})
     sources_total = sum(len(r.get("sources", [])) for r in incidents)
@@ -467,20 +663,41 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None):
     # ---- top exposed this week (incident-level exposure score)
     kev_set = set(in_kev)
     week0 = (build_day - datetime.timedelta(days=7)).isoformat()
+    for r in incidents:
+        r["_cvss"] = parse_cvss(r)
+    related = build_related(incidents)
+    today_iso = build_day.isoformat()
 
     def exposure_score(r):
         score, why = 0, []
         if any(c in kev_set for c in r.get("cve_ids", [])):
             score += 3
             why.append("KEV +3")
+        kw = (r.get("title", "") + " " + r.get("summary", "")).lower()
+        ransom = any((kev_by_id.get(c) or {}).get(
+            "knownRansomwareCampaignUse") == "Known"
+            for c in r.get("cve_ids", []))
+        if ransom:
+            score += 2
+            why.append("ransomware campaign (KEV) +2")
+        elif "ransom" in kw:
+            score += 1
+            why.append("ransomware keyword +1")
+        cv = r.get("_cvss")
+        if cv is not None and cv >= 9.0:
+            score += 2
+            why.append("CVSS ≥9 +2")
+        elif cv is not None and cv >= 7.0:
+            score += 1
+            why.append("CVSS 7–8.9 +1")
         d = _parse_day(r.get("date"))
         age = (build_day - d).days if d else 999
         if age <= 7:
             score += 2
-            why.append("fresh +2")
+            why.append("fresh ≤7d +2")
         elif age <= 30:
             score += 1
-            why.append("recent +1")
+            why.append("recent ≤30d +1")
         if len(r.get("sources", [])) >= 3:
             score += 1
             why.append("3+ sources +1")
@@ -569,7 +786,11 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None):
         "actors_canon": sorted({alias_map.get(a, a)
                                 for a in r.get("actors", [])}),
         "on_map": on_map_title(r.get("title", ""), geo_titles),
-    } for r in incidents]
+        "cvss": r.get("_cvss"),
+        "timeline": timeline_events(r, kev_by_id, today_iso),
+        "related": [{"title": x["title"], "why": x["why"], "token": x["token"]}
+                    for x in related[i]],
+    } for i, r in enumerate(incidents)]
     diff, snapshot = compute_diff(incidents, in_kev, geo, prev, now)
     changed_body = changed_html(diff)
     payload = {
@@ -613,6 +834,7 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None):
         "__FEED_DATA__": payload_js,
         "__CHANGED_BODY__": changed_body,
         "__CHANGED_SINCE__": esc(str(diff.get("prev_at") or "first build")),
+        "__WATCHLIST__": watchlist_html(watch, incidents, diff, kev_set),
     }
     for k, v in repl.items():
         html_out = html_out.replace(k, v)
@@ -702,6 +924,14 @@ HTML = """<!DOCTYPE html>
   .chip.stale { border-color:var(--red); color:var(--red); }
   a.chip { color:var(--blue); text-decoration:none; }
   a.chip:hover { text-decoration:underline; }
+  .chip.cvss { border-color:var(--blue); color:var(--blue); }
+  details.tl { margin-top:6px; }
+  details.tl summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  details.tl ul { margin:4px 0 4px 18px; padding:0; font-size:12px;
+                  color:var(--muted); list-style:none; }
+  details.tl li { margin:2px 0; }
+  details.tl a { color:var(--blue); text-decoration:none; }
+  details.tl a:hover { text-decoration:underline; }
   .cbar { position:relative; height:24px; margin:5px 0; background:var(--panel);
           border:1px solid var(--border); border-radius:6px; overflow:hidden; }
   .cbar-fill { position:absolute; top:0; left:0; bottom:0;
@@ -742,13 +972,24 @@ HTML = """<!DOCTYPE html>
     <div id="changed-body">__CHANGED_BODY__</div>
   </div>
 
+  <h2>Watchlist</h2>
+  <div class="panel">
+    __WATCHLIST__
+    <div class="note">Saved views from <code>state/watchlist.json</code>,
+      re-evaluated on every build. &ldquo;New since prev build&rdquo; matches
+      new incidents against the watch (title/fields; snapshot entries from
+      before 2026-12-21 match on title/date only).</div>
+  </div>
+
   <h2>Top exposed — this week</h2>
   <div class="panel">
     __TOP_EXPOSED__
     <div class="note">Incidents dated within the last 7 days, ranked by an
-      explainable exposure score: KEV-listed CVE +3 · recency +2 (≤7 d) or +1
-      (≤30 d) · ≥3 independent sources +1 · government category +1 · actor
-      attribution +1. Not a severity model — a triage hint.</div>
+      explainable exposure score: KEV-listed CVE +3 · ransomware campaign
+      (KEV) +2 or ransomware keyword +1 · CVSS ≥9 +2 or CVSS 7–8.9 +1
+      (score quoted in dataset text) · recency +2 (≤7 d) or +1 (≤30 d) ·
+      ≥3 independent sources +1 · government category +1 · actor attribution
+      +1. Not a severity model — a triage hint.</div>
   </div>
 
   <div class="kpis">__KPI__</div>
@@ -862,18 +1103,23 @@ HTML = """<!DOCTYPE html>
     return n;
   }
 
+  function flat(s) {
+    return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
   function matches(r) {
     if (state.cat !== "all" && r.category !== state.cat) return false;
     if (state.c && (r.countries_norm || []).indexOf(state.c) === -1)
       return false;
     if (!state.q) return true;
-    var hay = [r.title, r.summary, (r.actors || []).join(" "),
-               (r.actors_canon || []).join(" "),
-               (r.countries || []).join(" "),
-               (r.countries_norm || []).join(" "),
-               (r.cve_ids || []).join(" "),
-               (r.sector || []).join(" ")].join(" ").toLowerCase();
-    return hay.indexOf(state.q) !== -1;
+    var kevTok = (r.cve_ids || []).filter(function (c) { return kevSet[c]; })
+      .map(function (c) { return c + " kev"; }).join(" ");
+    var hay = flat([r.title, r.summary, (r.actors || []).join(" "),
+      (r.actors_canon || []).join(" "),
+      (r.countries || []).join(" "),
+      (r.countries_norm || []).join(" "),
+      (r.cve_ids || []).join(" "),
+      (r.sector || []).join(" "), kevTok].join(" "));
+    return hay.indexOf(flat(state.q)) !== -1;
   }
 
   function render() {
@@ -899,6 +1145,10 @@ HTML = """<!DOCTYPE html>
         chips.appendChild(el("span", "chip" + (kevSet[c] ? " kev" : ""),
                              c + (kevSet[c] ? " · KEV" : "")));
       });
+      if (r.cvss) {
+        chips.appendChild(el("span", "chip cvss",
+          "CVSS " + (Math.round(r.cvss * 10) / 10)));
+      }
       var seenActor = {};
       (r.actors_canon || r.actors || []).forEach(function (a) {
         if (seenActor[a]) return;
@@ -911,6 +1161,37 @@ HTML = """<!DOCTYPE html>
         chips.appendChild(ml);
       }
       if (chips.childNodes.length) item.appendChild(chips);
+      if (r.timeline && r.timeline.length) {
+        var det = el("details", "tl");
+        det.appendChild(el("summary", null, "Timeline (" + r.timeline.length +
+          (r.timeline.length === 1 ? " event)" : " events)")));
+        var tul = document.createElement("ul");
+        r.timeline.forEach(function (ev) {
+          var li = document.createElement("li");
+          li.textContent = ev.d + " — " + ev.label +
+            (ev.detail ? " (" + ev.detail + ")" : "");
+          tul.appendChild(li);
+        });
+        det.appendChild(tul);
+        item.appendChild(det);
+      }
+      if (r.related && r.related.length) {
+        var rd = el("details", "tl");
+        rd.appendChild(el("summary", null, "Follow the thread (" +
+          r.related.length + ")"));
+        var rul = document.createElement("ul");
+        r.related.forEach(function (rel) {
+          var li = document.createElement("li");
+          var a = el("a", null, rel.title);
+          a.href = "#q=" + encodeURIComponent(rel.token);
+          a.title = rel.why;
+          li.appendChild(a);
+          li.appendChild(document.createTextNode(" — " + rel.why));
+          rul.appendChild(li);
+        });
+        rd.appendChild(rul);
+        item.appendChild(rd);
+      }
       var srcs = el("div", "srcs");
       var links = (r.sources || []).filter(function (u) {
         return /^https?:\\/\\//.test(u);
@@ -994,19 +1275,27 @@ HTML = """<!DOCTYPE html>
     var f = (h.match(/(?:^|&)f=([a-z]+)/) || [])[1];
     var c = (h.match(/(?:^|&)c=([A-Za-z]{2}|global)/) || [])[1];
     var q = (h.match(/(?:^|&)q=([^&]*)/) || [])[1];
+    // Hash is the source of truth: unknown dimensions reset, and the URL
+    // is normalised afterwards so garbage like #f=null cannot linger.
     if (f && ["all", "sweden", "government", "vuln"].indexOf(f) !== -1) {
       state.cat = f;
-      buttons.forEach(function (x) {
-        x.classList.toggle("active", x.getAttribute("data-cat") === f);
-      });
+    } else {
+      state.cat = "all";
     }
     state.c = c ? (c === "global" ? "global" : c.toUpperCase()) : "";
     if (q) {
       try { searchEl.value = decodeURIComponent(q.replace(/\\+/g, " ")); }
       catch (e) { searchEl.value = q; }
       state.q = searchEl.value.trim().toLowerCase();
+    } else {
+      searchEl.value = "";
+      state.q = "";
     }
+    buttons.forEach(function (x) {
+      x.classList.toggle("active", x.getAttribute("data-cat") === state.cat);
+    });
     render();
+    writeHash();
   }
   window.addEventListener("hashchange", applyHash);
   applyHash();
@@ -1102,7 +1391,19 @@ def main():
         except (json.JSONDecodeError, OSError) as e:
             sys.stderr.write("warning: last-snapshot.json unreadable (%s); "
                              "treating as first build\n" % e)
-    out, snapshot = render(incidents, kev, kev_prov, actors, geo, prev)
+    watch = []
+    if os.path.exists(WATCHLIST_PATH):
+        try:
+            with open(WATCHLIST_PATH, encoding="utf-8") as f:
+                watch = json.load(f)
+            if not isinstance(watch, list):
+                sys.stderr.write("warning: watchlist.json is not a list; "
+                                 "treating as empty\n")
+                watch = []
+        except (json.JSONDecodeError, OSError) as e:
+            sys.stderr.write("warning: watchlist.json unreadable (%s); "
+                             "rendering empty\n" % e)
+    out, snapshot = render(incidents, kev, kev_prov, actors, geo, prev, watch)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(out)
     try:
