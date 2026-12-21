@@ -529,19 +529,24 @@ setCount("c-inc", cc.incidents?cc.incidents.total:0);
 setCount("c-asst", cc.assets?cc.assets.total:0);
 setCount("c-shodan", cc.shodan?cc.shodan.total:0);
 
-// zone toggles
+// zone toggles - zoneOn is the source of truth for zone visibility
+const zoneOn={public:true,private:true,mixed:true,unknown:true};
 ["public","private","mixed","unknown"].forEach(z=>{
   const cb=document.getElementById("t-"+z);
-  cb.addEventListener("change",()=>{ cb.checked ? groups[z].addTo(map) : map.removeLayer(groups[z]); });
+  cb.addEventListener("change",()=>{
+    zoneOn[z]=cb.checked;
+    cb.checked ? groups[z].addTo(map) : map.removeLayer(groups[z]);
+    applyLayerFilter();
+  });
 });
-// layer toggles (incidents vs assets) — filter markers by layer flag
+// layer toggles (incidents vs assets) - filter markers by layer flag
 function applyLayerFilter(){
   const showInc=document.getElementById("t-incidents").checked;
   const showAsst=document.getElementById("t-assets").checked;
   const shodanCb=document.getElementById("t-shodan");
   const showShodan=shodanCb?shodanCb.checked:true;
   markers.forEach(m=>{
-    const inZone = groups[m._zone].hasLayer(m);
+    const inZone=zoneOn[m._zone];
     let want;
     if(m._layer==="incident") want = showInc&&inZone;
     else if(m._layer==="asset") want = showAsst&&inZone;

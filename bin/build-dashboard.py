@@ -27,6 +27,7 @@ INCIDENT_CANDIDATES = [
 ]
 ACTORS_PATH = os.path.join(SITE, "data", "actors.json")
 GEOJSON_PATH = os.path.join(SITE, "data", "vulnmap.geojson")
+SNAPSHOT_PATH = os.path.join(HOME, "lab-archive", "state", "last-snapshot.json")
 KEV_CANDIDATES = [
     os.path.join(HOME, ".hermes/cache/scratch/kev.json"),
     os.path.join(HOME, "lab-recon", "cache", "kev.json"),
@@ -115,6 +116,66 @@ def esc(s):
 
 
 # ------------------------------------------------------------------ chart SVG
+def _list_html(items, cap=10):
+    out = []
+    for x in items[:cap]:
+        out.append("<li>%s</li>" % x)
+    if len(items) > cap:
+        out.append("<li class='muted'>+ %d more</li>" % (len(items) - cap))
+    return "<ul style='margin:4px 0;padding-left:18px'>%s</ul>" % "".join(out)
+
+
+def compute_diff(incidents, in_kev, geo, prev, now):
+    """Diff current build against the previous snapshot; return (diff, snapshot)."""
+    cur_inc = [{"k": "%s|%s" % (r.get("date", ""), r.get("title", "")),
+                "date": r.get("date", ""), "title": r.get("title", "")}
+               for r in incidents]
+    assets = set()
+    for f in (geo or {}).get("features", []) or []:
+        p = f.get("properties", {}) or {}
+        if p.get("layer") == "asset" and p.get("name"):
+            assets.add(p["name"])
+    snapshot = {"at": now, "incidents": cur_inc,
+                "kev": sorted(set(in_kev)), "assets": sorted(assets)}
+    if not isinstance(prev, dict) or not isinstance(prev.get("incidents"), list):
+        return {"first": True, "prev_at": None}, snapshot
+    prev_keys = set(x.get("k", "") for x in prev["incidents"] if isinstance(x, dict))
+    diff = {"first": False, "prev_at": prev.get("at"),
+            "new_incidents": [x for x in cur_inc if x["k"] not in prev_keys],
+            "new_kev": sorted(set(snapshot["kev"]) - set(prev.get("kev") or [])),
+            "new_assets": sorted(assets - set(prev.get("assets") or []))}
+    return diff, snapshot
+
+
+def changed_html(diff):
+    if diff.get("first"):
+        return ("First tracked build — the next daily rebuild starts reporting "
+                "what changed.")
+    ni = diff.get("new_incidents") or []
+    nk = diff.get("new_kev") or []
+    na = diff.get("new_assets") or []
+    if not (ni or nk or na):
+        return "No changes since the previous build."
+    parts = []
+    if ni:
+        parts.append(
+            "<div style='margin-top:6px'><strong>%d new incident%s</strong></div>"
+            % (len(ni), "" if len(ni) == 1 else "s")
+            + _list_html([esc("%s — %s" % (x["date"], x["title"][:90]))
+                          for x in ni]))
+    if nk:
+        parts.append(
+            "<div style='margin-top:6px'><strong>%d newly KEV-listed CVE%s"
+            "</strong></div>" % (len(nk), "" if len(nk) == 1 else "s")
+            + _list_html([esc(c) for c in nk]))
+    if na:
+        parts.append(
+            "<div style='margin-top:6px'><strong>%d new map asset%s</strong></div>"
+            % (len(na), "" if len(na) == 1 else "s")
+            + _list_html([esc(a[:80]) for a in na]))
+    return "".join(parts)
+
+
 def build_chart(rows):
     """Stacked bars: incidents per day, stacked by category. Pure inline SVG."""
     per_day = collections.defaultdict(lambda: collections.Counter())
@@ -195,7 +256,7 @@ def build_chart(rows):
 
 
 # ------------------------------------------------------------------ rendering
-def render(incidents, kev, kev_prov, actors, geo):
+def render(incidents, kev, kev_prov, actors, geo, prev=None):
     now = utc_now()
     cat_counts = collections.Counter(r.get("category") for r in incidents)
     cves = sorted({c for r in incidents for c in r.get("cve_ids", [])})
@@ -323,6 +384,8 @@ def render(incidents, kev, kev_prov, actors, geo):
         "cve_ids": r.get("cve_ids", []), "sources": r.get("sources", []),
         "summary": r.get("summary", ""),
     } for r in incidents]
+    diff, snapshot = compute_diff(incidents, in_kev, geo, prev, now)
+    changed_body = changed_html(diff)
     payload = {
         "generated": now,
         "total": len(incidents),
@@ -359,10 +422,12 @@ def render(incidents, kev, kev_prov, actors, geo):
         "__GENERATED__": esc(now),
         "__REPO_URL__": esc(REPO_URL),
         "__FEED_DATA__": payload_js,
+        "__CHANGED_BODY__": changed_body,
+        "__CHANGED_SINCE__": esc(str(diff.get("prev_at") or "first build")),
     }
     for k, v in repl.items():
         html_out = html_out.replace(k, v)
-    return html_out
+    return html_out, snapshot
 
 
 HTML = """<!DOCTYPE html>
@@ -370,6 +435,14 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Public threat board: Swedish and global security incidents, CISA KEV exploited-vulnerability cross-reference, actor tracking, and the Sweden exposure map. Static, self-contained, no trackers.">
+<meta property="og:title" content="Makise Lab — Threat Board">
+<meta property="og:description" content="Incidents, KEV exploited-vulnerability cross-reference, actors, and the Sweden exposure map. Static and self-contained.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makise-lab.github.io/sweden-vuln-map/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Makise Lab — Threat Board">
+<meta name="twitter:description" content="Incidents, KEV cross-reference, actors, Sweden exposure map.">
 <title>Makise Lab — Threat Board</title>
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
@@ -436,6 +509,8 @@ HTML = """<!DOCTYPE html>
           border-radius:6px; padding:1px 7px; font-size:11px; color:var(--muted);
           margin:2px 4px 2px 0; }
   .chip.kev { border-color:var(--green); color:var(--green); }
+  .chip.fresh { border-color:var(--green); color:var(--green); }
+  .chip.stale { border-color:var(--red); color:var(--red); }
   .srcs { font-size:12px; margin-top:4px; }
   .srcs a { margin-right:10px; }
   .biglink { display:inline-block; background:var(--blue); color:#0d1117;
@@ -457,8 +532,15 @@ HTML = """<!DOCTYPE html>
       <a href="./vulnmap.html">Vulnerability map &rarr;</a>
       <a href="__REPO_URL__">Repository</a>
       <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>
+      <span class="chip" id="freshness" style="margin-left:6px"></span>
     </div>
   </header>
+
+  <h2>What changed</h2>
+  <div class="panel">
+    <div class="note" style="margin-top:0">Previous build: __CHANGED_SINCE__</div>
+    <div id="changed-body">__CHANGED_BODY__</div>
+  </div>
 
   <div class="kpis">__KPI__</div>
 
@@ -496,6 +578,10 @@ HTML = """<!DOCTYPE html>
       <button class="fbtn" data-cat="vuln" id="f-vuln">Vulnerabilities</button>
       <input id="feed-search" type="search"
              placeholder="Search titles, summaries, actors, CVEs, countries…">
+      <button class="fbtn" id="export-csv"
+              title="Download the current filtered view as CSV">CSV</button>
+      <button class="fbtn" id="export-json"
+              title="Download the current filtered view as JSON">JSON</button>
     </div>
     <div class="note" id="feed-count"></div>
     <div id="feed-list" style="margin-top:8px"></div>
@@ -520,8 +606,9 @@ HTML = """<!DOCTYPE html>
     <div>__N_INC__ incidents &middot; __N_CVES__ unique CVEs (__N_KEV__ KEV-listed)
       &middot; KEV catalog v__KEV_VERSION__ &middot; __KEV_PROV__.</div>
     <div>Generated __GENERATED__ by bin/build-dashboard.py — static, self-contained,
-      no keys, no trackers. The full archive (detail pages, stats, timeline, sources)
-      lives on the lab LAN server; this page is the public, self-contained mirror.</div>
+      no keys, no trackers; auto-refreshed daily at 17:30 CET. The full archive
+      (detail pages, stats, timeline, sources) lives on the lab LAN server; this
+      page is the public, self-contained mirror.</div>
     <div><a href="__REPO_URL__">Source repository</a></div>
   </footer>
 </div>
@@ -537,7 +624,8 @@ HTML = """<!DOCTYPE html>
   var list = document.getElementById("feed-list");
   var countEl = document.getElementById("feed-count");
   var searchEl = document.getElementById("feed-search");
-  var buttons = Array.prototype.slice.call(document.querySelectorAll(".fbtn"));
+  var buttons = Array.prototype.slice.call(
+    document.querySelectorAll(".fbtn[data-cat]"));
   var state = { cat: "all", q: "" };
 
   function el(tag, cls, text) {
@@ -612,11 +700,13 @@ HTML = """<!DOCTYPE html>
       b.classList.add("active");
       state.cat = b.getAttribute("data-cat");
       render();
+      writeHash();
     });
   });
   searchEl.addEventListener("input", function () {
     state.q = searchEl.value.trim().toLowerCase();
     render();
+    writeHash();
   });
 
   // button labels with counts
@@ -628,6 +718,94 @@ HTML = """<!DOCTYPE html>
       document.getElementById(pair[0]).textContent =
         label + " (" + (payload.cat_counts[pair[1]] || 0) + ")";
     });
+
+  // URL-hash state: shareable views (#f=sweden&q=...)
+  function writeHash() {
+    var h = "";
+    if (state.cat !== "all") h += "f=" + state.cat;
+    if (state.q) h += (h ? "&" : "") + "q=" + encodeURIComponent(state.q);
+    try {
+      history.replaceState(null, "", h ? "#" + h
+        : location.pathname + location.search);
+    } catch (e) { /* file:// or ancient browser - non-fatal */ }
+  }
+  function applyHash() {
+    var h = location.hash.replace(/^#/, "");
+    var f = (h.match(/(?:^|&)f=([a-z]+)/) || [])[1];
+    var q = (h.match(/(?:^|&)q=([^&]*)/) || [])[1];
+    if (f && ["all", "sweden", "government", "vuln"].indexOf(f) !== -1) {
+      state.cat = f;
+      buttons.forEach(function (x) {
+        x.classList.toggle("active", x.getAttribute("data-cat") === f);
+      });
+    }
+    if (q) {
+      try { searchEl.value = decodeURIComponent(q.replace(/\\+/g, " ")); }
+      catch (e) { searchEl.value = q; }
+      state.q = searchEl.value.trim().toLowerCase();
+    }
+    render();
+  }
+  window.addEventListener("hashchange", applyHash);
+  applyHash();
+
+  // CSV/JSON export of the current filtered view
+  function csvQ(v) {
+    return '"' + String(v === undefined || v === null ? "" : v)
+      .replace(/"/g, '""') + '"';
+  }
+  function download(name, text, mime) {
+    var b = new Blob([text], { type: mime });
+    var u = URL.createObjectURL(b);
+    var a = document.createElement("a");
+    a.href = u; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+  }
+  function exportRows(fmt) {
+    var rows = payload.incidents.filter(matches);
+    if (fmt === "json") {
+      download("threat-feed.json", JSON.stringify(rows, null, 2),
+               "application/json");
+      return;
+    }
+    var cols = ["date", "category", "title", "countries", "actors",
+                "cve_ids", "sector", "sources", "summary"];
+    var lines = [cols.join(",")];
+    rows.forEach(function (r) {
+      lines.push(cols.map(function (c) {
+        var v = r[c];
+        if (v !== undefined && v !== null && typeof v !== "string")
+          v = v.join("; ");
+        return csvQ(v);
+      }).join(","));
+    });
+    download("threat-feed.csv", lines.join("\\r\\n"), "text/csv");
+  }
+  document.getElementById("export-csv").addEventListener("click", function () {
+    exportRows("csv");
+  });
+  document.getElementById("export-json").addEventListener("click", function () {
+    exportRows("json");
+  });
+
+  // freshness badge (build age, client-computed)
+  (function () {
+    var node = document.getElementById("freshness");
+    if (!node || !payload.generated) return;
+    var t = Date.parse(payload.generated);
+    if (isNaN(t)) return;
+    var hrs = (Date.now() - t) / 3600000;
+    var txt, cls;
+    if (hrs < 0) { txt = "generated " + payload.generated; cls = "chip"; }
+    else if (hrs < 24) { txt = "fresh · " + Math.floor(hrs) + "h old"; cls = "chip fresh"; }
+    else if (hrs < 48) { txt = "aging · " + Math.floor(hrs) + "h old"; cls = "chip warn"; }
+    else { txt = "stale · " + Math.floor(hrs / 24) + "d old"; cls = "chip stale"; }
+    node.className = cls;
+    node.textContent = txt;
+  })();
 
   render();
 })();
@@ -654,9 +832,23 @@ def main():
                 geo = json.load(f)
         except (json.JSONDecodeError, OSError) as e:
             sys.stderr.write("warning: vulnmap.geojson unreadable (%s); skipping\n" % e)
-    out = render(incidents, kev, kev_prov, actors, geo)
+    prev = None
+    if os.path.exists(SNAPSHOT_PATH):
+        try:
+            with open(SNAPSHOT_PATH, encoding="utf-8") as f:
+                prev = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            sys.stderr.write("warning: last-snapshot.json unreadable (%s); "
+                             "treating as first build\n" % e)
+    out, snapshot = render(incidents, kev, kev_prov, actors, geo, prev)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(out)
+    try:
+        os.makedirs(os.path.dirname(SNAPSHOT_PATH), exist_ok=True)
+        with open(SNAPSHOT_PATH, "w", encoding="utf-8") as f:
+            json.dump(snapshot, f, ensure_ascii=False)
+    except OSError as e:
+        sys.stderr.write("warning: snapshot write failed (%s)\n" % e)
     print("wrote %s (%d bytes, %d incidents, KEV v%s [%s])"
           % (OUT, len(out), len(incidents),
              kev.get("catalogVersion", "?"), kev_prov["mode"]))
