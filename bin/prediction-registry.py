@@ -85,6 +85,15 @@ REGISTRY = [
         "status": "PENDING",
     },
     {
+        "id": "SC-CONC",
+        "statement": "Dec-2026 second-half narrowing (record-domain HHI 0.0323 -> 0.0519, n=43/half) is real: on/after 2027-01-01 a fresh 2-week window shows record-domain HHI >= 0.05; if it reverts toward the 0.032 baseline the narrowing was noise.",
+        "source": "source-concentration-audit-2026-12-21.md",
+        "deadline": "2027-01-01",
+        "deadline_note": "Jan 1+ with a fresh 2-week window",
+        "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
+        "status": "PENDING",
+    },
+    {
         "id": "CONSOL-MERGE",
         "statement": "After dup-pair-merge execution: citation-index consolidated count rises, orphan count falls.",
         "source": "synthesis-consolidation-memory-economy-2026-12-19.md",

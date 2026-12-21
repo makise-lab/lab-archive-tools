@@ -2055,6 +2055,42 @@ def main():
     except Exception as _esil:
         print('inclusion-lag: WARN %s' % _esil)
 
+    # source-concentration informational line (wired 2026-12-21 ~11:1x CET
+    # tick, source-concentration-audit step 3): reproducible source-
+    # concentration profile of incidents.jsonl + SC-CONC status (bin/
+    # source-concentration.py; proposals/source-concentration-audit-2026-
+    # 12-21.md). Informational only - never fails the build. Same
+    # non-fatal pattern as above.
+    try:
+        import subprocess as _ssrc
+        import sys as _sysisrc
+        _srcr = _ssrc.run(
+            [_sysisrc.executable,
+             str(HOME / 'lab-archive' / 'bin' / 'source-concentration.py'),
+             '--json'],
+            capture_output=True, text=True, timeout=30)
+        if _srcr.returncode == 0 and _srcr.stdout.strip():
+            _srcd = json.loads(_srcr.stdout)
+            _h1 = (_srcd.get('half1') or {}).get('hhi')
+            _h2 = (_srcd.get('half2') or {}).get('hhi')
+            print('source-concentration: HHI=%.4f domains=%d top5=%.0f%% '
+                  '| single-source %d/%d (%.0f%%) | cisa-hub %d | '
+                  'domestic %.1f%% | half-window %s->%s | SC-CONC %s' % (
+                      _srcd.get('hhi_url_share', 0), _srcd.get('n_domains', 0),
+                      _srcd.get('top5_share_pct') or 0,
+                      _srcd.get('single_source_recs', 0),
+                      _srcd.get('n_records', 0),
+                      100.0 * (_srcd.get('single_source_recs') or 0)
+                      / max(_srcd.get('n_records', 1), 1),
+                      _srcd.get('cisa_recs', 0),
+                      100.0 * (_srcd.get('domestic_urls') or 0)
+                      / max(_srcd.get('n_urls', 1), 1),
+                      _h1, _h2, _srcd.get('sc_conc', '?')))
+        else:
+            print('source-concentration: WARN rc=%d' % _srcr.returncode)
+    except Exception as _esrc:
+        print('source-concentration: WARN %s' % _esrc)
+
     # incident-profile informational line (wired 2026-12-19 ~09:5x CET
     # tick, incident-corpus-archaeology project step 3): reproducible
     # corpus profile of incidents.jsonl (bin/incident-profile.py;
