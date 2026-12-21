@@ -568,7 +568,7 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
             added = esc(v.get("dateAdded", "?"))
             due = esc(v.get("dueDate", "?"))
             rw = esc(v.get("knownRansomwareCampaignUse", "?"))
-            rw_cls = " class=\"warn\"" if rw == "Used" else ""
+            rw_cls = " class=\"warn\"" if rw == "Known" else ""
         else:
             kev_cell = '<span class="no">—</span>'
             vp, added, due, rw, rw_cls = "—", "—", "—", "—", ""
@@ -590,7 +590,7 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
     lrows = []
     for v in latest:
         rw = esc(v.get("knownRansomwareCampaignUse", "?"))
-        rw_cls = " class=\"warn\"" if rw == "Used" else ""
+        rw_cls = " class=\"warn\"" if rw == "Known" else ""
         name = str(v.get("vulnerabilityName", ""))
         if len(name) > 90:
             name = name[:87] + "…"
@@ -625,7 +625,7 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         else:
             status = '<span class="chip">due in %d d</span>' % (-days)
         rw = str(v.get("knownRansomwareCampaignUse", ""))
-        rw_mark = ' <span class="warn">[ransomware]</span>' if rw == "Used" else ""
+        rw_mark = ' <span class="warn">[ransomware]</span>' if rw == "Known" else ""
         vp = "%s / %s" % (v.get("vendorProject", "?"), v.get("product", "?"))
         rem_rows.append((due.isoformat(),
                          "<tr><td><a href='%s%s'>%s</a></td><td>%s</td>"
