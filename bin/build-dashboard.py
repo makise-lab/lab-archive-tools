@@ -129,6 +129,104 @@ def _list_html(items, cap=10):
     return "<ul style='margin:4px 0;padding-left:18px'>%s</ul>" % "".join(out)
 
 
+BUILD_HISTORY_PATH = os.path.join(HOME, "lab-archive", "state",
+                                  "build-history.jsonl")
+
+
+def read_build_history(limit=200):
+    """Last `limit` build-history rows (oldest first). [] on any failure."""
+    try:
+        with open(BUILD_HISTORY_PATH) as f:
+            rows = [json.loads(x) for x in f if x.strip()]
+    except (OSError, ValueError):
+        return []
+    return rows[-limit:]
+
+
+def append_build_history(metrics):
+    """Append one metrics row; keep the file bounded (last 4000 rows).
+
+    Rewrites atomically via .tmp + os.replace. History is nice-to-have:
+    any OSError is swallowed so the build never fails over it.
+    """
+    try:
+        os.makedirs(os.path.dirname(BUILD_HISTORY_PATH), exist_ok=True)
+        rows = read_build_history(limit=4000)
+        rows.append(metrics)
+        tmp = BUILD_HISTORY_PATH + ".tmp"
+        with open(tmp, "w") as f:
+            for row in rows:
+                f.write(json.dumps(row, sort_keys=True) + "\n")
+        os.replace(tmp, BUILD_HISTORY_PATH)
+    except OSError:
+        pass
+
+
+def trend_svg(rows):
+    """Inline-SVG exposure trend (mean + max) from build-history rows.
+
+    Dark-theme, matches the board palette; no external assets. Fewer than
+    two recorded builds renders a 'collecting' note instead of a chart.
+    """
+    W, H = 660, 150
+    L, R, T, B = 36, 12, 20, 24
+    rows = [r for r in rows if isinstance(r, dict)
+            and r.get("exp_mean") is not None]
+    n = len(rows)
+    if n < 2:
+        return ('<p class="muted" style="padding:6px 0">Collecting &mdash; '
+                '%d build%s recorded; the trend line appears after the next '
+                'build. One point is appended per dashboard build.</p>'
+                % (n, "" if n == 1 else "s"))
+    rows = rows[-168:]
+    n = len(rows)
+    means = [float(r.get("exp_mean") or 0) for r in rows]
+    maxes = [float(r.get("exp_max") or 0) for r in rows]
+    ymax = max(max(maxes, default=0), max(means, default=0), 1.0)
+    ymax = -(-ymax // 2) * 2          # round up to an even number
+
+    def X(i):
+        return L + i * (W - L - R) / (n - 1)
+
+    def Y(v):
+        return T + (1.0 - v / ymax) * (H - T - B)
+
+    def poly(vals, color):
+        pts = " ".join("%.1f,%.1f" % (X(i), Y(v)) for i, v in enumerate(vals))
+        return ('<polyline points="%s" fill="none" stroke="%s" '
+                'stroke-width="2"/>' % (pts, color))
+
+    out = ['<svg viewBox="0 0 %d %d" width="100%%" height="%d" '
+           'role="img" aria-label="Exposure trend">' % (W, H, H)]
+    for frac in (0.0, 0.5, 1.0):                       # gridlines + labels
+        v = ymax * frac
+        yy = Y(v)
+        out.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" '
+                   'stroke="#21262d" stroke-width="1"/>' % (L, yy, W - R, yy))
+        out.append('<text x="%d" y="%.1f" text-anchor="end" font-size="10" '
+                   'fill="#8b949e">%.0f</text>' % (L - 5, yy + 3, v))
+    out.append(poly(maxes, "#d29922"))
+    out.append(poly(means, "#58a6ff"))
+    for vals, color in ((maxes, "#d29922"), (means, "#58a6ff")):
+        out.append('<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>'
+                   % (X(n - 1), Y(vals[-1]), color))
+    out.append('<text x="%d" y="12" font-size="10" fill="#58a6ff">'
+               '\u2014 mean exposure</text>' % L)
+    out.append('<text x="%d" y="12" font-size="10" fill="#d29922">'
+               '\u2014 max exposure</text>' % (L + 105))
+    out.append('<text x="%d" y="12" font-size="10" fill="#8b949e" '
+               'text-anchor="end">%d builds &middot; %s &rarr; %s</text>'
+               % (W - R, n, esc(rows[0].get("ts", "?")[:16]),
+                  esc(rows[-1].get("ts", "?")[:16])))
+    out.append('<text x="%d" y="%d" font-size="10" fill="#8b949e">%s</text>'
+               % (L, H - 8, esc(rows[0].get("ts", "?")[:16])))
+    out.append('<text x="%d" y="%d" font-size="10" fill="#8b949e" '
+               'text-anchor="end">%s</text>'
+               % (W - R, H - 8, esc(rows[-1].get("ts", "?")[:16])))
+    out.append('</svg>')
+    return "".join(out)
+
+
 def compute_diff(incidents, in_kev, geo, prev, now):
     """Diff current build against the previous snapshot; return (diff, snapshot)."""
     cur_inc = [{"k": "%s|%s" % (r.get("date", ""), r.get("title", "")),
@@ -814,6 +912,24 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         if trows else
         '<p class="muted">No incidents dated within the last 7 days.</p>')
 
+    # ---- per-build metrics history + exposure trend panel
+    all_scores = [exposure_score(r)[0] for r in incidents]
+    append_build_history({
+        "ts": now,
+        "n_incidents": len(incidents),
+        "n_week": sum(1 for r in incidents if (r.get("date") or "") >= week0),
+        "n_cves": len(cves),
+        "n_kev": len(in_kev),
+        "exp_mean": round(sum(all_scores) / len(all_scores), 2)
+                    if all_scores else 0.0,
+        "exp_max": max(all_scores) if all_scores else 0,
+        "n_epss_hot": sum(1 for r in incidents if (r.get("_epss") or 0) >= 0.5),
+        "n_ssvc_hot": sum(1 for r in incidents if r.get("_vr")
+                          and r["_vr"].get("exploitation") == "active"
+                          and r["_vr"].get("automatable") == "yes"),
+    })
+    trend_panel = trend_svg(read_build_history())
+
     # ---- actors table (live counts from incidents, alias-normalised)
     alias_map = {}
     for a in actors.get("actors", []):
@@ -903,6 +1019,7 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         "__ACTORS_TABLE__": actors_table,
         "__REM_TABLE__": rem_table,
         "__TOP_EXPOSED__": top_exposed,
+        "__TREND__": trend_panel,
         "__COUNTRY_CHART__": country_chart,
         "__ACTORS_NOTE__": esc(actors.get("note", "")),
         "__MAP_INC__": str(map_stats["incidents"]),
@@ -1082,6 +1199,16 @@ HTML = """<!DOCTYPE html>
       +1 (≤30 d) ·
       ≥3 independent sources +1 · government category +1 · actor attribution
       +1. Not a severity model — a triage hint.</div>
+  </div>
+
+  <h2>Exposure trend</h2>
+  <div class="panel">
+    <div style="margin-top:8px">__TREND__</div>
+    <div class="note">Per-build metrics snapshot appended to
+      <code>state/build-history.jsonl</code> (atomic rewrite, last 4000
+      rows): mean and max incident-level exposure score across the whole
+      corpus, one point per dashboard build. The line fills in as builds
+      accumulate; hourly auto-refresh produces roughly 24 points a day.</div>
   </div>
 
   <div class="kpis">__KPI__</div>
