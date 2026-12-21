@@ -393,6 +393,9 @@ HTML = r"""<!DOCTYPE html>
 <div id="wrap">
   <div id="side">
     <h1>Sweden Vulnerability-Exposure Map</h1>
+    <p class="sub" style="margin:0 0 10px">
+      <a href="./index.html" style="color:var(--text)">&larr; Lab dashboard</a>
+      &middot; <a href="https://github.com/makise-lab/sweden-vuln-map" style="color:var(--text)">repository</a></p>
     <p class="sub">Potentially vulnerable endpoints in Sweden, toggleable by sector zone.
        Seed data: lab threat-dataset incidents + curated critical-asset registry.
        Live internet-wide scan endpoints arrive when a Shodan API key is wired in.</p>

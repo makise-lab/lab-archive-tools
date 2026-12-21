@@ -1,0 +1,666 @@
+#!/usr/bin/env python3
+"""build-dashboard.py — Makise Lab Threat Board (public main page).
+
+Builds a self-contained dark dashboard that aggregates:
+  1. the lab threat dataset (incidents.jsonl, append-only),
+  2. the CISA KEV catalog (live fetch, local-cache fallback),
+  3. the actor alias table (actors.json),
+  4. vulnmap statistics (vulnmap.geojson).
+
+Static HTML: no JS framework, no API keys, no trackers. Works from
+GitHub Pages (https), the lab LAN server (http) and file://.
+
+Outputs:
+  ~/lab-archive/site/dashboard.html   (synced to the Pages repo as index.html)
+
+Stdlib only.
+"""
+import json, os, re, sys, html, datetime, urllib.request, collections
+
+HOME = os.path.expanduser("~")
+SITE = os.path.join(HOME, "lab-archive", "site")
+OUT = os.path.join(SITE, "dashboard.html")
+
+INCIDENT_CANDIDATES = [
+    os.path.join(HOME, ".hermes/cache/threat-dataset/incidents.jsonl"),
+    os.path.join(SITE, "data", "incidents.jsonl"),
+]
+ACTORS_PATH = os.path.join(SITE, "data", "actors.json")
+GEOJSON_PATH = os.path.join(SITE, "data", "vulnmap.geojson")
+KEV_CANDIDATES = [
+    os.path.join(HOME, ".hermes/cache/scratch/kev.json"),
+    os.path.join(HOME, "lab-recon", "cache", "kev.json"),
+]
+KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+REPO_URL = "https://github.com/makise-lab/sweden-vuln-map"
+NVD_URL = "https://nvd.nist.gov/vuln/detail/"
+
+CATS = ["sweden", "government", "vuln"]
+CAT_LABEL = {"sweden": "Sweden", "government": "Government", "vuln": "Vulnerability"}
+CAT_COLOR = {"sweden": "#3fb950", "government": "#58a6ff", "vuln": "#d29922"}
+
+
+def pick_newest(paths):
+    best, mtime = None, -1.0
+    for p in paths:
+        if os.path.exists(p) and os.path.getmtime(p) > mtime:
+            best, mtime = p, os.path.getmtime(p)
+    return best, mtime
+
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def fetch_kev():
+    """Best-effort live CISA KEV fetch; falls back to the newest local copy."""
+    try:
+        req = urllib.request.Request(
+            KEV_URL, headers={"User-Agent": "MakiseLab-ThreatBoard/1.0"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        if data.get("vulnerabilities"):
+            return data, {"mode": "live", "at": utc_now()}
+        sys.stderr.write("kev: live fetch returned no vulnerabilities; using cache\n")
+    except Exception as e:
+        sys.stderr.write("kev: live fetch failed (%s); using cache\n" % e)
+    p, mt = pick_newest(KEV_CANDIDATES)
+    if p is None:
+        sys.exit("error: no KEV source available (live fetch failed, no cache)")
+    with open(p, encoding="utf-8") as f:
+        data = json.load(f)
+    at = datetime.datetime.fromtimestamp(
+        mt, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    return data, {"mode": "cache", "path": p, "at": at}
+
+
+def as_list(v):
+    """Dataset fields are inconsistently typed (str vs list) - normalise."""
+    if v is None:
+        return []
+    if isinstance(v, list):
+        return [str(x) for x in v if x is not None and str(x).strip()]
+    s = str(v).strip()
+    return [s] if s else []
+
+
+def load_incidents():
+    p, _ = pick_newest(INCIDENT_CANDIDATES)
+    if p is None:
+        sys.exit("error: no incidents.jsonl found")
+    rows, bad = [], 0
+    with open(p, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                bad += 1
+                continue
+            for k in ("actors", "countries", "sector", "cve_ids", "sources"):
+                r[k] = as_list(r.get(k))
+            for k in ("date", "category", "title", "summary"):
+                r[k] = str(r.get(k, ""))
+            rows.append(r)
+    if bad:
+        sys.stderr.write("warning: skipped %d malformed line(s) in %s\n" % (bad, p))
+    rows.sort(key=lambda r: (r.get("date", ""), r.get("title", "")), reverse=True)
+    return rows, p
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+# ------------------------------------------------------------------ chart SVG
+def build_chart(rows):
+    """Stacked bars: incidents per day, stacked by category. Pure inline SVG."""
+    per_day = collections.defaultdict(lambda: collections.Counter())
+    for r in rows:
+        d = r.get("date", "")
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+            per_day[d][r.get("category", "vuln")] += 1
+    if not per_day:
+        return "", {"legend": "", "range": "?"}
+    days = sorted(per_day)
+    d0 = datetime.date.fromisoformat(days[0])
+    d1 = datetime.date.fromisoformat(days[-1])
+    all_days = []
+    d = d0
+    while d <= d1:
+        all_days.append(d.isoformat())
+        d += datetime.timedelta(days=1)
+    totals = {day: sum(per_day[day].values()) for day in all_days}
+    ymax = max(totals.values()) or 1
+    step = 5 if ymax > 10 else 1
+    ytop = ((ymax + step - 1) // step) * step
+
+    left, top, plot_h = 40, 12, 170
+    bar_w, gap = 30, 14
+    n = len(all_days)
+    width = left + n * (bar_w + gap) + 12
+    height = top + plot_h + 34
+
+    def y(v):
+        return top + plot_h - plot_h * v / ytop
+
+    parts = ['<svg viewBox="0 0 %d %d" role="img" '
+             'aria-label="Incidents per day, stacked by category" '
+             'style="width:100%%;max-width:%dpx;height:auto">' % (width, height, width)]
+    # gridlines + y labels
+    v = 0
+    while v <= ytop:
+        yy = y(v)
+        parts.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" '
+                     'stroke="#21262d" stroke-width="1"/>' % (left, yy, width - 6, yy))
+        parts.append('<text x="%d" y="%.1f" text-anchor="end" font-size="10" '
+                     'fill="#8b949e">%d</text>' % (left - 6, yy + 3, v))
+        v += step
+    # bars
+    for i, day in enumerate(all_days):
+        x = left + i * (bar_w + gap)
+        base = 0.0
+        seg_titles = []
+        g = ['<g>']
+        for cat in CATS:
+            c = per_day[day].get(cat, 0)
+            if not c:
+                continue
+            y0 = y(base + c)
+            h = y(base) - y0
+            g.append('<rect x="%d" y="%.1f" width="%d" height="%.1f" rx="2" '
+                     'fill="%s"/>' % (x, y0, bar_w, max(h, 1.5), CAT_COLOR[cat]))
+            seg_titles.append("%s %d" % (CAT_LABEL[cat], c))
+            base += c
+        if totals[day]:
+            g.append('<title>%s — %d total (%s)</title>'
+                     % (day, totals[day], ", ".join(seg_titles)))
+        g.append('</g>')
+        parts.append("".join(g))
+        parts.append('<text x="%d" y="%d" text-anchor="middle" font-size="10" '
+                     'fill="#8b949e">%s</text>'
+                     % (x + bar_w // 2, top + plot_h + 16, day[8:]))
+    parts.append('<text x="%d" y="%d" text-anchor="middle" font-size="10" '
+                 'fill="#8b949e">%s</text>'
+                 % (left + (width - left) // 2, height - 2,
+                    day[:7] + " (day of month)"))
+    parts.append("</svg>")
+    legend = "".join(
+        '<span class="lg"><span class="sw" style="background:%s"></span>%s</span>'
+        % (CAT_COLOR[c], CAT_LABEL[c]) for c in CATS)
+    return "".join(parts), {"legend": legend,
+                            "range": "%s → %s" % (days[0], days[-1])}
+
+
+# ------------------------------------------------------------------ rendering
+def render(incidents, kev, kev_prov, actors, geo):
+    now = utc_now()
+    cat_counts = collections.Counter(r.get("category") for r in incidents)
+    cves = sorted({c for r in incidents for c in r.get("cve_ids", [])})
+    sources_total = sum(len(r.get("sources", [])) for r in incidents)
+    kev_by_id = {v.get("cveID"): v for v in kev.get("vulnerabilities", [])}
+    in_kev = [c for c in cves if c in kev_by_id]
+    dates = sorted(r.get("date", "") for r in incidents if r.get("date"))
+    month0 = dates[0][:7] + "-01" if dates else "9999-01-01"
+    dec_new = sum(1 for v in kev.get("vulnerabilities", [])
+                  if str(v.get("dateAdded", "")) >= month0)
+
+    # map stats
+    map_stats = {"incidents": 0, "geocoded": 0, "assets": 0}
+    if geo:
+        for f in geo.get("features", []):
+            layer = f.get("properties", {}).get("layer")
+            if layer == "incident":
+                map_stats["incidents"] += 1
+                if f.get("properties", {}).get("geocoded"):
+                    map_stats["geocoded"] += 1
+            elif layer == "asset":
+                map_stats["assets"] += 1
+
+    # ---- KPI cards
+    kpis = [
+        ("Incidents tracked", len(incidents),
+         "%s → %s" % (dates[0], dates[-1]) if dates else ""),
+        ("Sweden", cat_counts.get("sweden", 0), "geocoded onto the map"),
+        ("Government", cat_counts.get("government", 0), "national-level records"),
+        ("Vulnerability advisories", cat_counts.get("vuln", 0), "CVE-bearing records"),
+        ("Unique CVEs", len(cves), "%d listed in CISA KEV" % len(in_kev)),
+        ("Sources cited", sources_total, "external links in dataset"),
+        ("KEV catalog", kev.get("count", len(kev.get("vulnerabilities", []))),
+         "v%s, released %s" % (kev.get("catalogVersion", "?"),
+                               str(kev.get("dateReleased", "?"))[:10])),
+        ("KEV additions in window", dec_new,
+         "added since %s" % (dates[0][:7] + "-01" if dates else "?")),
+    ]
+    kpi_html = "".join(
+        '<div class="kpi"><div class="kpi-n">%s</div><div class="kpi-l">%s</div>'
+        '<div class="kpi-s">%s</div></div>'
+        % (esc(n), esc(l), esc(s)) for l, n, s in kpis)
+
+    # ---- chart
+    chart_svg, chart_meta = build_chart(incidents)
+
+    # ---- dataset CVE x KEV crossref table
+    cve_refs = collections.defaultdict(list)
+    for r in incidents:
+        for c in r.get("cve_ids", []):
+            cve_refs[c].append(r)
+
+    def cve_sort_key(c):
+        v = kev_by_id.get(c)
+        return (0 if v else 1,
+                "" if v else c,
+                "" if not v else v.get("dateAdded", ""))
+    xrows = []
+    for c in sorted(cves, key=cve_sort_key, reverse=False):
+        v = kev_by_id.get(c)
+        refs = cve_refs[c]
+        titles = " | ".join(r.get("title", "")[:70] for r in refs[:3])
+        if v:
+            kev_cell = '<span class="yes">KEV</span>'
+            vp = "%s / %s" % (v.get("vendorProject", "?"), v.get("product", "?"))
+            added = esc(v.get("dateAdded", "?"))
+            due = esc(v.get("dueDate", "?"))
+            rw = esc(v.get("knownRansomwareCampaignUse", "?"))
+            rw_cls = " class=\"warn\"" if rw == "Used" else ""
+        else:
+            kev_cell = '<span class="no">—</span>'
+            vp, added, due, rw, rw_cls = "—", "—", "—", "—", ""
+        xrows.append(
+            "<tr><td><a href=\"%s%s\">%s</a></td><td>%s</td><td>%s</td>"
+            "<td>%s</td><td>%s</td><td%s>%s</td>"
+            "<td title=\"%s\">%d</td></tr>"
+            % (NVD_URL, esc(c), esc(c), kev_cell, esc(vp), added, due,
+               rw_cls, rw, esc(titles), len(refs)))
+    xref_table = (
+        '<table><thead><tr><th>CVE</th><th>CISA KEV</th><th>Vendor / Product</th>'
+        "<th>Added</th><th>Due</th><th>Ransomware</th><th>Records</th>"
+        "</tr></thead><tbody>%s</tbody></table>" % "".join(xrows))
+
+    # ---- latest KEV additions table
+    latest = sorted(kev.get("vulnerabilities", []),
+                    key=lambda v: (str(v.get("dateAdded", "")), v.get("cveID", "")),
+                    reverse=True)[:15]
+    lrows = []
+    for v in latest:
+        rw = esc(v.get("knownRansomwareCampaignUse", "?"))
+        rw_cls = " class=\"warn\"" if rw == "Used" else ""
+        name = str(v.get("vulnerabilityName", ""))
+        if len(name) > 90:
+            name = name[:87] + "…"
+        lrows.append(
+            "<tr><td><a href=\"%s%s\">%s</a></td><td>%s / %s</td>"
+            "<td title=\"%s\">%s</td><td>%s</td><td>%s</td><td%s>%s</td></tr>"
+            % (NVD_URL, esc(v.get("cveID", "")), esc(v.get("cveID", "")),
+               esc(v.get("vendorProject", "?")), esc(v.get("product", "?")),
+               esc(v.get("vulnerabilityName", "")), esc(name),
+               esc(v.get("dateAdded", "?")), esc(v.get("dueDate", "?")),
+               rw_cls, rw))
+    kev_table = (
+        '<table><thead><tr><th>CVE</th><th>Vendor / Product</th><th>Name</th>'
+        "<th>Added</th><th>Due</th><th>Ransomware</th></tr></thead>"
+        "<tbody>%s</tbody></table>" % "".join(lrows))
+
+    # ---- actors table
+    arows = []
+    for a in actors.get("actors", []):
+        arows.append("<tr><td>%s</td><td class=\"muted\">%s</td><td>%d</td></tr>"
+                     % (esc(a.get("canonical", "?")),
+                        esc("; ".join(a.get("variants", []))),
+                        a.get("n_records", 0)))
+    actors_table = (
+        '<table><thead><tr><th>Canonical actor</th><th>Observed variants</th>'
+        "<th>Records</th></tr></thead><tbody>%s</tbody></table>" % "".join(arows)
+        if arows else '<p class="muted">No actor mappings yet.</p>')
+
+    # ---- embedded feed payload (client-side filtering/search)
+    payload_incidents = [{
+        "date": r.get("date", ""), "category": r.get("category", ""),
+        "title": r.get("title", ""), "actors": r.get("actors", []),
+        "countries": r.get("countries", []), "sector": r.get("sector", []),
+        "cve_ids": r.get("cve_ids", []), "sources": r.get("sources", []),
+        "summary": r.get("summary", ""),
+    } for r in incidents]
+    payload = {
+        "generated": now,
+        "total": len(incidents),
+        "cat_counts": {c: cat_counts.get(c, 0) for c in CATS},
+        "kev_cves": in_kev,
+        "incidents": payload_incidents,
+    }
+    payload_js = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
+
+    kev_prov_txt = ("CISA KEV fetched live at %s" % kev_prov["at"]
+                    if kev_prov["mode"] == "live"
+                    else "CISA KEV from local cache (%s, %s)"
+                    % (os.path.basename(kev_prov.get("path", "?")), kev_prov["at"]))
+
+    html_out = HTML
+    repl = {
+        "__KPI__": kpi_html,
+        "__CHART__": chart_svg,
+        "__CHART_LEGEND__": chart_meta["legend"],
+        "__CHART_RANGE__": esc(chart_meta["range"]),
+        "__XREF_TABLE__": xref_table,
+        "__KEV_TABLE__": kev_table,
+        "__ACTORS_TABLE__": actors_table,
+        "__ACTORS_NOTE__": esc(actors.get("note", "")),
+        "__MAP_INC__": str(map_stats["incidents"]),
+        "__MAP_GEO__": str(map_stats["geocoded"]),
+        "__MAP_ASSETS__": str(map_stats["assets"]),
+        "__N_INC__": str(len(incidents)),
+        "__N_CVES__": str(len(cves)),
+        "__N_KEV__": str(len(in_kev)),
+        "__DATE_RANGE__": esc("%s → %s" % (dates[0], dates[-1]) if dates else "?"),
+        "__KEV_VERSION__": esc(str(kev.get("catalogVersion", "?"))),
+        "__KEV_PROV__": esc(kev_prov_txt),
+        "__GENERATED__": esc(now),
+        "__REPO_URL__": esc(REPO_URL),
+        "__FEED_DATA__": payload_js,
+    }
+    for k, v in repl.items():
+        html_out = html_out.replace(k, v)
+    return html_out
+
+
+HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makise Lab — Threat Board</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
+          --muted:#8b949e; --green:#3fb950; --blue:#58a6ff; --amber:#d29922;
+          --red:#f85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+         "Helvetica Neue",Arial,sans-serif; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:14px;
+           margin-bottom:18px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--muted); margin:0 0 10px; }
+  .navlinks { font-size:13px; }
+  .navlinks a { margin-right:14px; }
+  h2 { font-size:16px; margin:26px 0 10px; }
+  .panel { border:1px solid var(--border); border-radius:8px;
+           padding:14px; margin-bottom:14px; background:var(--panel); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+          gap:10px; }
+  .kpi { border:1px solid var(--border); border-radius:8px; padding:10px 12px;
+         background:var(--panel); }
+  .kpi-n { font-size:24px; font-weight:600; }
+  .kpi-l { font-size:12px; color:var(--text); margin-top:2px; }
+  .kpi-s { font-size:11px; color:var(--muted); }
+  .lg { display:inline-block; margin-right:14px; font-size:12px;
+        color:var(--muted); }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px;
+        margin-right:5px; vertical-align:middle; }
+  .muted { color:var(--muted); }
+  .note { color:var(--muted); font-size:12px; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; color:var(--muted); font-weight:500;
+       border-bottom:1px solid var(--border); padding:6px 8px; }
+  td { border-bottom:1px solid #21262d; padding:6px 8px; vertical-align:top; }
+  tr:hover td { background:#1c2128; }
+  .yes { color:var(--green); font-weight:600; }
+  .no { color:var(--muted); }
+  .warn { color:var(--amber); }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+              margin-bottom:10px; }
+  .fbtn { background:#21262d; color:var(--text); border:1px solid var(--border);
+          border-radius:6px; padding:5px 12px; font-size:12.5px; cursor:pointer; }
+  .fbtn.active { background:var(--blue); border-color:var(--blue);
+                 color:#0d1117; font-weight:600; }
+  #feed-search { flex:1; min-width:180px; background:var(--bg);
+                 color:var(--text); border:1px solid var(--border);
+                 border-radius:6px; padding:6px 10px; font-size:13px; }
+  .item { border:1px solid var(--border); border-radius:8px;
+          padding:10px 12px; margin-bottom:8px; background:var(--bg); }
+  .item-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+               font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .cat { display:inline-block; border-radius:6px; padding:1px 8px;
+         font-size:11px; font-weight:600; color:#0d1117; }
+  .cat-sweden { background:var(--green); }
+  .cat-government { background:var(--blue); }
+  .cat-vuln { background:var(--amber); }
+  .item-title { font-size:14px; font-weight:600; color:var(--text); }
+  .item-sum { font-size:12.5px; color:var(--muted); margin:4px 0; }
+  .chip { display:inline-block; background:#21262d; border:1px solid var(--border);
+          border-radius:6px; padding:1px 7px; font-size:11px; color:var(--muted);
+          margin:2px 4px 2px 0; }
+  .chip.kev { border-color:var(--green); color:var(--green); }
+  .srcs { font-size:12px; margin-top:4px; }
+  .srcs a { margin-right:10px; }
+  .biglink { display:inline-block; background:var(--blue); color:#0d1117;
+             font-weight:600; border-radius:6px; padding:8px 16px;
+             margin-top:8px; }
+  .biglink:hover { text-decoration:none; filter:brightness(1.1); }
+  footer { border-top:1px solid var(--border); margin-top:30px;
+           padding-top:14px; color:var(--muted); font-size:12px; }
+  .empty { color:var(--muted); padding:12px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Makise Lab — Threat Board</h1>
+    <p class="sub">Public mirror of the lab threat archive: incidents, exploited
+       vulnerabilities, and the Sweden exposure map. Data window: __DATE_RANGE__.</p>
+    <div class="navlinks">
+      <a href="./vulnmap.html">Vulnerability map &rarr;</a>
+      <a href="__REPO_URL__">Repository</a>
+      <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>
+    </div>
+  </header>
+
+  <div class="kpis">__KPI__</div>
+
+  <h2>Activity</h2>
+  <div class="panel">
+    <div>__CHART_LEGEND__</div>
+    __CHART__
+    <div class="note">Incidents per day (__CHART_RANGE__), stacked by category.
+      Hover a bar for the breakdown.</div>
+  </div>
+
+  <h2>Vulnerability feed</h2>
+  <div class="panel">
+    <strong>Dataset CVEs &times; CISA KEV</strong>
+    <div class="note">Every CVE referenced by the threat dataset, cross-referenced
+      against the KEV catalog (__KEV_PROV__, v__KEV_VERSION__). KEV-listed rows
+      sort first. &ldquo;Records&rdquo; = dataset incidents citing the CVE (hover
+      for titles).</div>
+    <div style="overflow-x:auto;margin-top:8px">__XREF_TABLE__</div>
+  </div>
+  <div class="panel">
+    <strong>Latest KEV additions</strong>
+    <div class="note">15 most recent catalog entries. Full catalog:
+      <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>.
+      __KEV_PROV__.</div>
+    <div style="overflow-x:auto;margin-top:8px">__KEV_TABLE__</div>
+  </div>
+
+  <h2>Threat feed</h2>
+  <div class="panel">
+    <div class="controls">
+      <button class="fbtn active" data-cat="all" id="f-all">All</button>
+      <button class="fbtn" data-cat="sweden" id="f-sweden">Sweden</button>
+      <button class="fbtn" data-cat="government" id="f-government">Government</button>
+      <button class="fbtn" data-cat="vuln" id="f-vuln">Vulnerabilities</button>
+      <input id="feed-search" type="search"
+             placeholder="Search titles, summaries, actors, CVEs, countries…">
+    </div>
+    <div class="note" id="feed-count"></div>
+    <div id="feed-list" style="margin-top:8px"></div>
+  </div>
+
+  <h2>Sweden exposure map</h2>
+  <div class="panel">
+    The interactive map covers <strong>__MAP_INC__</strong> Sweden incidents
+    (<strong>__MAP_GEO__</strong> geocoded to city level) plus
+    <strong>__MAP_ASSETS__</strong> curated critical assets, toggleable by sector
+    zone. Basemap: OpenStreetMap, key-free.
+    <br><a class="biglink" href="./vulnmap.html">Open the map &rarr;</a>
+  </div>
+
+  <h2>Actors</h2>
+  <div class="panel">
+    __ACTORS_TABLE__
+    <div class="note">__ACTORS_NOTE__</div>
+  </div>
+
+  <footer>
+    <div>__N_INC__ incidents &middot; __N_CVES__ unique CVEs (__N_KEV__ KEV-listed)
+      &middot; KEV catalog v__KEV_VERSION__ &middot; __KEV_PROV__.</div>
+    <div>Generated __GENERATED__ by bin/build-dashboard.py — static, self-contained,
+      no keys, no trackers. The full archive (detail pages, stats, timeline, sources)
+      lives on the lab LAN server; this page is the public, self-contained mirror.</div>
+    <div><a href="__REPO_URL__">Source repository</a></div>
+  </footer>
+</div>
+
+<script type="application/json" id="feed-data">__FEED_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var payload = JSON.parse(document.getElementById("feed-data").textContent);
+  var kevSet = {};
+  payload.kev_cves.forEach(function (c) { kevSet[c] = true; });
+
+  var list = document.getElementById("feed-list");
+  var countEl = document.getElementById("feed-count");
+  var searchEl = document.getElementById("feed-search");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".fbtn"));
+  var state = { cat: "all", q: "" };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function matches(r) {
+    if (state.cat !== "all" && r.category !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = [r.title, r.summary, (r.actors || []).join(" "),
+               (r.countries || []).join(" "), (r.cve_ids || []).join(" "),
+               (r.sector || []).join(" ")].join(" ").toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+
+  function render() {
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var shown = 0;
+    payload.incidents.forEach(function (r) {
+      if (!matches(r)) return;
+      shown++;
+      var item = el("div", "item");
+      var head = el("div", "item-head");
+      head.appendChild(el("span", null, r.date));
+      var cat = el("span", "cat cat-" + r.category,
+                   (r.category || "?").charAt(0).toUpperCase() +
+                   (r.category || "").slice(1));
+      head.appendChild(cat);
+      if (r.countries && r.countries.length)
+        head.appendChild(el("span", null, r.countries.join(", ")));
+      item.appendChild(head);
+      item.appendChild(el("div", "item-title", r.title));
+      if (r.summary) item.appendChild(el("div", "item-sum", r.summary));
+      var chips = el("div");
+      (r.cve_ids || []).forEach(function (c) {
+        chips.appendChild(el("span", "chip" + (kevSet[c] ? " kev" : ""),
+                             c + (kevSet[c] ? " · KEV" : "")));
+      });
+      (r.actors || []).forEach(function (a) {
+        chips.appendChild(el("span", "chip", a));
+      });
+      if (chips.childNodes.length) item.appendChild(chips);
+      var srcs = el("div", "srcs");
+      var links = (r.sources || []).filter(function (u) {
+        return /^https?:\\/\\//.test(u);
+      });
+      if (links.length) {
+        srcs.appendChild(document.createTextNode("Sources: "));
+        links.forEach(function (u, i) {
+          var a = el("a", null, "link " + (i + 1));
+          a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.title = u;
+          srcs.appendChild(a);
+        });
+        item.appendChild(srcs);
+      }
+      list.appendChild(item);
+    });
+    countEl.textContent = "Showing " + shown + " of " + payload.total + " incidents";
+    if (!shown) {
+      var e = el("div", "empty", "No incidents match the current filter.");
+      list.appendChild(e);
+    }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      buttons.forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      state.cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  searchEl.addEventListener("input", function () {
+    state.q = searchEl.value.trim().toLowerCase();
+    render();
+  });
+
+  // button labels with counts
+  document.getElementById("f-all").textContent = "All (" + payload.total + ")";
+  [["f-sweden", "sweden"], ["f-government", "government"], ["f-vuln", "vuln"]]
+    .forEach(function (pair) {
+      var label = pair[0] === "f-sweden" ? "Sweden"
+                : pair[0] === "f-government" ? "Government" : "Vulnerabilities";
+      document.getElementById(pair[0]).textContent =
+        label + " (" + (payload.cat_counts[pair[1]] || 0) + ")";
+    });
+
+  render();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    incidents, incidents_path = load_incidents()
+    kev, kev_prov = fetch_kev()
+    actors = {}
+    if os.path.exists(ACTORS_PATH):
+        try:
+            with open(ACTORS_PATH, encoding="utf-8") as f:
+                actors = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            sys.stderr.write("warning: actors.json unreadable (%s); skipping\n" % e)
+    geo = None
+    if os.path.exists(GEOJSON_PATH):
+        try:
+            with open(GEOJSON_PATH, encoding="utf-8") as f:
+                geo = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            sys.stderr.write("warning: vulnmap.geojson unreadable (%s); skipping\n" % e)
+    out = render(incidents, kev, kev_prov, actors, geo)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(out)
+    print("wrote %s (%d bytes, %d incidents, KEV v%s [%s])"
+          % (OUT, len(out), len(incidents),
+             kev.get("catalogVersion", "?"), kev_prov["mode"]))
+
+
+if __name__ == "__main__":
+    main()
