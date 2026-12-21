@@ -496,6 +496,7 @@ function popupHtml(p){
     h += `<div class="pop-meta">${esc(p.date||"")} · ${esc(p.place||"location n/a")}</div>`;
     if(p.summary) h += `<div>${esc(p.summary)}</div>`;
     if(p.cve_ids && p.cve_ids.length) h += `<div style="margin-top:6px">`+p.cve_ids.map(c=>`<span class="cve">${esc(c)}</span>`).join(" ")+`</div>`;
+    h += `<div class="pop-meta" style="margin-top:6px"><a href="./dashboard.html#f=all&q=${encodeURIComponent(p.name)}">view in threat board →</a></div>`;
     if(p.sources && p.sources.length) h += `<div class="pop-meta" style="margin-top:6px">source: ${esc(p.sources[0])}</div>`;
   } else {
     h += `<div class="pop-meta">${esc(p.type||"")} · ${esc(p.place||"")}${p.approx?" · approx":""}</div>`;
@@ -514,9 +515,25 @@ DATA.features.forEach(f=>{
   });
   m.bindPopup(popupHtml(p), {maxWidth:320});
   m._zone = p.zone; m._layer = p.layer;
+  m._name = String(p.name || "").toLowerCase();
   groups[p.zone].addLayer(m);
   markers.push(m);
 });
+(function focusFromHash(){
+  var m2 = /^#t=([^&]+)/.exec(location.hash);
+  if (!m2) return;
+  var want;
+  try { want = decodeURIComponent(m2[1]).toLowerCase().trim(); } catch (e) { return; }
+  if (!want) return;
+  var hit = null;
+  for (var i = 0; i < markers.length; i++) {
+    var nm = markers[i]._name || "";
+    if (nm === want || (want.length > 20 && nm.slice(0, 60) === want.slice(0, 60))) { hit = markers[i]; break; }
+  }
+  if (!hit) return;
+  map.setView(hit.getLatLng(), Math.max(map.getZoom(), 10));
+  hit.openPopup();
+})();
 
 // counts
 const cc = DATA.counts || {};

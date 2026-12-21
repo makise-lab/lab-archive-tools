@@ -16,6 +16,7 @@ Outputs:
 Stdlib only.
 """
 import json, os, re, sys, html, datetime, urllib.request, collections
+from urllib.parse import quote
 
 HOME = os.path.expanduser("~")
 SITE = os.path.join(HOME, "lab-archive", "site")
@@ -256,6 +257,52 @@ def build_chart(rows):
 
 
 # ------------------------------------------------------------------ rendering
+COUNTRY_ALIAS = {
+    "Sweden": "SE", "United States": "US", "South Korea": "KR", "SK": "KR",
+    "Romania": "RO", "France": "FR", "Europe": "EU", "Finland": "FI",
+    "Lithuania": "LT", "Poland": "PL", "Czechia": "CZ", "Spain": "ES",
+    "Switzerland": "CH", "United Kingdom": "GB", "Canada": "CA",
+    "Japan": "JP", "Germany": "DE", "Netherlands": "NL", "Norway": "NO",
+    "Denmark": "DK", "Italy": "IT", "Australia": "AU",
+}
+COUNTRY_LABEL = {
+    "SE": "Sweden", "US": "United States", "KR": "South Korea",
+    "RO": "Romania", "FR": "France", "EU": "Europe (region)",
+    "FI": "Finland", "LT": "Lithuania", "PL": "Poland", "CZ": "Czechia",
+    "ES": "Spain", "CH": "Switzerland", "GB": "United Kingdom",
+    "CA": "Canada", "JP": "Japan", "DE": "Germany", "NL": "Netherlands",
+    "NO": "Norway", "DK": "Denmark", "IT": "Italy", "AU": "Australia",
+    "global": "Global (multi-country)",
+}
+
+
+def norm_country(x):
+    x = (x or "").strip()
+    if x in COUNTRY_ALIAS:
+        return COUNTRY_ALIAS[x]
+    if len(x) <= 3:
+        return x.upper()
+    return x
+
+
+def _parse_day(s):
+    try:
+        return datetime.date.fromisoformat(str(s)[:10])
+    except (ValueError, TypeError):
+        return None
+
+
+def on_map_title(title, geo_titles):
+    """Map incident names are title-truncated to 70 chars; match by prefix."""
+    t = (title or "").strip().lower()
+    if not t:
+        return False
+    for g in geo_titles:
+        if t[:70] == g or t.startswith(g) or g.startswith(t[:70]):
+            return True
+    return False
+
+
 def render(incidents, kev, kev_prov, actors, geo, prev=None):
     now = utc_now()
     cat_counts = collections.Counter(r.get("category") for r in incidents)
@@ -364,25 +411,164 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None):
         "<th>Added</th><th>Due</th><th>Ransomware</th></tr></thead>"
         "<tbody>%s</tbody></table>" % "".join(lrows))
 
-    # ---- actors table
-    arows = []
+    # ---- KEV remediation deadlines (dataset CVEs with CISA due dates)
+    build_day = _parse_day(now) or datetime.date.today()
+    rem_rows = []
+    for c in cves:
+        v = kev_by_id.get(c)
+        if not v:
+            continue
+        due = _parse_day(v.get("dueDate"))
+        if not due:
+            continue
+        days = (build_day - due).days
+        if days > 0:
+            status = '<span class="chip stale">%d d overdue</span>' % days
+        elif days >= -14:
+            status = '<span class="chip warn">due in %d d</span>' % (-days)
+        else:
+            status = '<span class="chip">due in %d d</span>' % (-days)
+        rw = str(v.get("knownRansomwareCampaignUse", ""))
+        rw_mark = ' <span class="warn">[ransomware]</span>' if rw == "Used" else ""
+        vp = "%s / %s" % (v.get("vendorProject", "?"), v.get("product", "?"))
+        rem_rows.append((due.isoformat(),
+                         "<tr><td><a href='%s%s'>%s</a></td><td>%s</td>"
+                         "<td>%s</td><td>%s%s</td></tr>"
+                         % (NVD_URL, esc(c), esc(c), esc(vp),
+                            esc(due.isoformat()), status, rw_mark)))
+    rem_rows.sort(key=lambda t: t[0])
+    rem_table = (
+        '<table><thead><tr><th>CVE</th><th>Vendor / Product</th>'
+        "<th>CISA due date</th><th>Status</th></tr></thead>"
+        "<tbody>%s</tbody></table>" % "".join(r for _, r in rem_rows)
+        if rem_rows else
+        '<p class="muted">No dataset CVE currently carries a CISA KEV '
+        "remediation deadline.</p>")
+
+    # ---- country breakdown (alias-normalised, top 10 bars)
+    cc = collections.Counter()
+    for r in incidents:
+        for x in r.get("countries", []):
+            cc[norm_country(x)] += 1
+    top_cc = cc.most_common(10)
+    bars = []
+    if top_cc:
+        mx = top_cc[0][1]
+        for code, n in top_cc:
+            label = COUNTRY_LABEL.get(code, code)
+            pct = max(4, int(round(100.0 * n / mx)))
+            bars.append(
+                "<div class='cbar'><div class='cbar-fill' style='width:%d%%'></div>"
+                "<span class='cbar-l'><a href='#c=%s'>%s</a></span>"
+                "<span class='cbar-n'>%d</span></div>"
+                % (pct, quote(code), esc(label), n))
+    country_chart = "".join(bars) or '<p class="muted">No country data.</p>'
+
+    # ---- top exposed this week (incident-level exposure score)
+    kev_set = set(in_kev)
+    week0 = (build_day - datetime.timedelta(days=7)).isoformat()
+
+    def exposure_score(r):
+        score, why = 0, []
+        if any(c in kev_set for c in r.get("cve_ids", [])):
+            score += 3
+            why.append("KEV +3")
+        d = _parse_day(r.get("date"))
+        age = (build_day - d).days if d else 999
+        if age <= 7:
+            score += 2
+            why.append("fresh +2")
+        elif age <= 30:
+            score += 1
+            why.append("recent +1")
+        if len(r.get("sources", [])) >= 3:
+            score += 1
+            why.append("3+ sources +1")
+        if r.get("category") == "government":
+            score += 1
+            why.append("government +1")
+        if r.get("actors"):
+            score += 1
+            why.append("attributed +1")
+        return score, why
+
+    ranked = []
+    for r in incidents:
+        if (r.get("date") or "") < week0:
+            continue
+        sc, why = exposure_score(r)
+        ranked.append((sc, r, why))
+    ranked.sort(key=lambda t: (-t[0], t[1].get("date", "")))
+    trows = []
+    for i, (sc, r, why) in enumerate(ranked[:5], 1):
+        trows.append(
+            "<tr><td>%d</td><td><a href='#f=all&q=%s'>%s</a></td>"
+            "<td>%s</td><td><strong>%d</strong></td>"
+            "<td class='muted'>%s</td></tr>"
+            % (i, quote(r.get("title", "")[:60]), esc(r.get("title", "")[:80]),
+               esc(r.get("date", "")), sc, esc(" · ".join(why))))
+    top_exposed = (
+        '<table><thead><tr><th>#</th><th>Incident</th><th>Date</th>'
+        "<th>Score</th><th>Score breakdown</th></tr></thead>"
+        "<tbody>%s</tbody></table>" % "".join(trows)
+        if trows else
+        '<p class="muted">No incidents dated within the last 7 days.</p>')
+
+    # ---- actors table (live counts from incidents, alias-normalised)
+    alias_map = {}
     for a in actors.get("actors", []):
-        arows.append("<tr><td>%s</td><td class=\"muted\">%s</td><td>%d</td></tr>"
-                     % (esc(a.get("canonical", "?")),
-                        esc("; ".join(a.get("variants", []))),
-                        a.get("n_records", 0)))
+        for v in a.get("variants", []):
+            alias_map[v] = a.get("canonical", "?")
+    actor_stats = {}
+    for r in incidents:
+        d = r.get("date", "")
+        for a in r.get("actors", []):
+            can = alias_map.get(a, a)
+            s = actor_stats.setdefault(can, {"n": 0, "last": "", "cves": set()})
+            s["n"] += 1
+            if d > s["last"]:
+                s["last"] = d
+            for c in r.get("cve_ids", []):
+                s["cves"].add(c)
+    arows = []
+    for a in sorted(actors.get("actors", []),
+                    key=lambda x: -actor_stats.get(x.get("canonical", ""),
+                                                   {"n": 0})["n"]):
+        can = a.get("canonical", "?")
+        s = actor_stats.get(can, {"n": 0, "last": "", "cves": set()})
+        cves = ", ".join(sorted(s["cves"])[:3]) if s["cves"] else "—"
+        variants = "; ".join(a.get("variants", []))
+        if len(variants) > 90:
+            variants = variants[:87] + "…"
+        arows.append(
+            "<tr><td><a href='#f=all&q=%s'>%s</a></td>"
+            "<td class='muted' title='%s'>%s</td><td>%d</td>"
+            "<td>%s</td><td>%s</td></tr>"
+            % (quote(can), esc(can), esc("; ".join(a.get("variants", []))),
+               esc(variants), s["n"], esc(s["last"] or "—"), esc(cves)))
     actors_table = (
         '<table><thead><tr><th>Canonical actor</th><th>Observed variants</th>'
-        "<th>Records</th></tr></thead><tbody>%s</tbody></table>" % "".join(arows)
+        "<th>Incidents</th><th>Last seen</th><th>CVEs</th>"
+        "</tr></thead><tbody>%s</tbody></table>" % "".join(arows)
         if arows else '<p class="muted">No actor mappings yet.</p>')
 
     # ---- embedded feed payload (client-side filtering/search)
+    geo_titles = set()
+    if geo:
+        for f in geo.get("features", []):
+            p = f.get("properties", {}) or {}
+            if p.get("layer") == "incident":
+                geo_titles.add((p.get("name") or "").strip().lower())
     payload_incidents = [{
         "date": r.get("date", ""), "category": r.get("category", ""),
         "title": r.get("title", ""), "actors": r.get("actors", []),
         "countries": r.get("countries", []), "sector": r.get("sector", []),
         "cve_ids": r.get("cve_ids", []), "sources": r.get("sources", []),
         "summary": r.get("summary", ""),
+        "countries_norm": [norm_country(x) for x in r.get("countries", [])],
+        "actors_canon": sorted({alias_map.get(a, a)
+                                for a in r.get("actors", [])}),
+        "on_map": on_map_title(r.get("title", ""), geo_titles),
     } for r in incidents]
     diff, snapshot = compute_diff(incidents, in_kev, geo, prev, now)
     changed_body = changed_html(diff)
@@ -409,6 +595,9 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None):
         "__XREF_TABLE__": xref_table,
         "__KEV_TABLE__": kev_table,
         "__ACTORS_TABLE__": actors_table,
+        "__REM_TABLE__": rem_table,
+        "__TOP_EXPOSED__": top_exposed,
+        "__COUNTRY_CHART__": country_chart,
         "__ACTORS_NOTE__": esc(actors.get("note", "")),
         "__MAP_INC__": str(map_stats["incidents"]),
         "__MAP_GEO__": str(map_stats["geocoded"]),
@@ -511,6 +700,17 @@ HTML = """<!DOCTYPE html>
   .chip.kev { border-color:var(--green); color:var(--green); }
   .chip.fresh { border-color:var(--green); color:var(--green); }
   .chip.stale { border-color:var(--red); color:var(--red); }
+  a.chip { color:var(--blue); text-decoration:none; }
+  a.chip:hover { text-decoration:underline; }
+  .cbar { position:relative; height:24px; margin:5px 0; background:var(--panel);
+          border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .cbar-fill { position:absolute; top:0; left:0; bottom:0;
+               background:rgba(88,166,255,.28); }
+  .cbar-l { position:absolute; left:8px; top:0; line-height:22px; font-size:12px; }
+  .cbar-l a { color:var(--text); text-decoration:none; }
+  .cbar-l a:hover { text-decoration:underline; }
+  .cbar-n { position:absolute; right:8px; top:0; line-height:22px;
+            font-size:12px; color:var(--muted); }
   .srcs { font-size:12px; margin-top:4px; }
   .srcs a { margin-right:10px; }
   .biglink { display:inline-block; background:var(--blue); color:#0d1117;
@@ -542,6 +742,15 @@ HTML = """<!DOCTYPE html>
     <div id="changed-body">__CHANGED_BODY__</div>
   </div>
 
+  <h2>Top exposed — this week</h2>
+  <div class="panel">
+    __TOP_EXPOSED__
+    <div class="note">Incidents dated within the last 7 days, ranked by an
+      explainable exposure score: KEV-listed CVE +3 · recency +2 (≤7 d) or +1
+      (≤30 d) · ≥3 independent sources +1 · government category +1 · actor
+      attribution +1. Not a severity model — a triage hint.</div>
+  </div>
+
   <div class="kpis">__KPI__</div>
 
   <h2>Activity</h2>
@@ -550,6 +759,15 @@ HTML = """<!DOCTYPE html>
     __CHART__
     <div class="note">Incidents per day (__CHART_RANGE__), stacked by category.
       Hover a bar for the breakdown.</div>
+  </div>
+
+  <h2>Where it happens</h2>
+  <div class="panel">
+    __COUNTRY_CHART__
+    <div class="note">Incidents by country, top 10; country names normalised
+      to ISO codes (Sweden=SE, United States=US, South Korea=KR/SK,
+      Europe=EU…). Bars link to the feed filtered by that code (exact match
+      on the normalised field).</div>
   </div>
 
   <h2>Vulnerability feed</h2>
@@ -569,6 +787,14 @@ HTML = """<!DOCTYPE html>
     <div style="overflow-x:auto;margin-top:8px">__KEV_TABLE__</div>
   </div>
 
+  <div class="panel">
+    <strong>Remediation deadlines</strong>
+    <div class="note">CISA KEV remediation deadlines for KEV-listed CVEs in the
+      dataset, soonest first. &ldquo;Overdue&rdquo; = past CISA's due date at
+      build time.</div>
+    <div style="overflow-x:auto;margin-top:8px">__REM_TABLE__</div>
+  </div>
+
   <h2>Threat feed</h2>
   <div class="panel">
     <div class="controls">
@@ -584,6 +810,7 @@ HTML = """<!DOCTYPE html>
               title="Download the current filtered view as JSON">JSON</button>
     </div>
     <div class="note" id="feed-count"></div>
+    <div class="note" id="country-filter" style="display:none"></div>
     <div id="feed-list" style="margin-top:8px"></div>
   </div>
 
@@ -626,7 +853,7 @@ HTML = """<!DOCTYPE html>
   var searchEl = document.getElementById("feed-search");
   var buttons = Array.prototype.slice.call(
     document.querySelectorAll(".fbtn[data-cat]"));
-  var state = { cat: "all", q: "" };
+  var state = { cat: "all", q: "", c: "" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -637,9 +864,14 @@ HTML = """<!DOCTYPE html>
 
   function matches(r) {
     if (state.cat !== "all" && r.category !== state.cat) return false;
+    if (state.c && (r.countries_norm || []).indexOf(state.c) === -1)
+      return false;
     if (!state.q) return true;
     var hay = [r.title, r.summary, (r.actors || []).join(" "),
-               (r.countries || []).join(" "), (r.cve_ids || []).join(" "),
+               (r.actors_canon || []).join(" "),
+               (r.countries || []).join(" "),
+               (r.countries_norm || []).join(" "),
+               (r.cve_ids || []).join(" "),
                (r.sector || []).join(" ")].join(" ").toLowerCase();
     return hay.indexOf(state.q) !== -1;
   }
@@ -667,9 +899,17 @@ HTML = """<!DOCTYPE html>
         chips.appendChild(el("span", "chip" + (kevSet[c] ? " kev" : ""),
                              c + (kevSet[c] ? " · KEV" : "")));
       });
-      (r.actors || []).forEach(function (a) {
+      var seenActor = {};
+      (r.actors_canon || r.actors || []).forEach(function (a) {
+        if (seenActor[a]) return;
+        seenActor[a] = 1;
         chips.appendChild(el("span", "chip", a));
       });
+      if (r.on_map) {
+        var ml = el("a", "chip", "on map →");
+        ml.href = "./vulnmap.html#t=" + encodeURIComponent(r.title);
+        chips.appendChild(ml);
+      }
       if (chips.childNodes.length) item.appendChild(chips);
       var srcs = el("div", "srcs");
       var links = (r.sources || []).filter(function (u) {
@@ -688,6 +928,25 @@ HTML = """<!DOCTYPE html>
       list.appendChild(item);
     });
     countEl.textContent = "Showing " + shown + " of " + payload.total + " incidents";
+    var cf = document.getElementById("country-filter");
+    if (cf) {
+      if (state.c) {
+        cf.style.display = "";
+        while (cf.firstChild) cf.removeChild(cf.firstChild);
+        cf.appendChild(document.createTextNode("Country filter: " + state.c + " "));
+        var clr = el("a", null, "[clear]");
+        clr.href = "#";
+        clr.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          state.c = "";
+          render();
+          writeHash();
+        });
+        cf.appendChild(clr);
+      } else {
+        cf.style.display = "none";
+      }
+    }
     if (!shown) {
       var e = el("div", "empty", "No incidents match the current filter.");
       list.appendChild(e);
@@ -723,6 +982,7 @@ HTML = """<!DOCTYPE html>
   function writeHash() {
     var h = "";
     if (state.cat !== "all") h += "f=" + state.cat;
+    if (state.c) h += (h ? "&" : "") + "c=" + state.c;
     if (state.q) h += (h ? "&" : "") + "q=" + encodeURIComponent(state.q);
     try {
       history.replaceState(null, "", h ? "#" + h
@@ -732,6 +992,7 @@ HTML = """<!DOCTYPE html>
   function applyHash() {
     var h = location.hash.replace(/^#/, "");
     var f = (h.match(/(?:^|&)f=([a-z]+)/) || [])[1];
+    var c = (h.match(/(?:^|&)c=([A-Za-z]{2}|global)/) || [])[1];
     var q = (h.match(/(?:^|&)q=([^&]*)/) || [])[1];
     if (f && ["all", "sweden", "government", "vuln"].indexOf(f) !== -1) {
       state.cat = f;
@@ -739,6 +1000,7 @@ HTML = """<!DOCTYPE html>
         x.classList.toggle("active", x.getAttribute("data-cat") === f);
       });
     }
+    state.c = c ? (c === "global" ? "global" : c.toUpperCase()) : "";
     if (q) {
       try { searchEl.value = decodeURIComponent(q.replace(/\\+/g, " ")); }
       catch (e) { searchEl.value = q; }
