@@ -1975,6 +1975,31 @@ def main():
     except Exception as _enb:
         print('note-citation-index: WARN %s' % _enb)
 
+    # citation-format drift line (wired 2026-12-21 ~10:4x CET tick,
+    # citation-format-hardening project step 3): per-run variant census +
+    # unacknowledged-drift alarm from bin/citation-extract.py --catalog
+    # (proposals/coverage-inclusion-lag-2026-12-21.md). Informational -
+    # never fails the build; a drift alarm prints as DRIFT ALARM here.
+    try:
+        import subprocess as _scx
+        import sys as _syscx
+        _cx = _scx.run([_syscx.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'citation-extract.py'),
+                        '--catalog'],
+                       capture_output=True, text=True, timeout=60)
+        _cx_al = [l for l in _cx.stdout.splitlines()
+                  if l.startswith('DRIFT ALARM')]
+        _cx_cen = [l for l in _cx.stdout.splitlines()
+                   if l.startswith('variant census:')]
+        if _cx.returncode == 0 and _cx_cen:
+            print('citation-format: %s - drift check clean'
+                  % _cx_cen[0].split(': ', 1)[1])
+        else:
+            print('citation-format: WARN rc=%d %s'
+                  % (_cx.returncode, '; '.join(_cx_al) or 'no census'))
+    except Exception as _ecx:
+        print('citation-format: WARN %s' % _ecx)
+
     # prediction-registry informational line (wired 2026-12-21 ~07:2x CET
     # tick, falsifiable-registry project): ledger of pre-registered
     # falsifiable predictions across proposals/ with deadlines (bin/

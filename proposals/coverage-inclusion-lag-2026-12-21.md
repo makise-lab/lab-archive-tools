@@ -115,3 +115,23 @@ ellipses (`[_ERAP1](https://…)`), not joinable. The genuine format drift is th
 misclassification therefore traces to SECTION selection (parsing only a top
 "Sources:" block vs whole-file extraction), not line format. Robust-method
 conclusion unchanged: whole-file extraction + boilerplate filter.
+
+---
+## Addendum 2026-12-21 ~10:45 CET - citation-format-hardening step 3: instrument in build + enforceable alarm
+
+- bin/citation-extract.py --catalog now runs on EVERY build (non-fatal): clean
+  case prints 'citation-format: <variant census> - drift check clean'; alarm
+  case prints 'citation-format: WARN rc=... DRIFT ALARM ...'. Build rc0
+  verified with the line live.
+- Alarm repair: the shipped DRIFT ALARM branch was UNREACHABLE -
+  classify_line could only emit {'bracket','numbered', None->inline-or-prose},
+  all inside the known set, so no drift could ever fire it. Fixed two ways:
+  (1) finer form tags md-link/bullet/label added to the classifier;
+  (2) enforceable alarm = naive-parser loss in any form NOT in
+  ACKNOWLEDGED_DRIFT (={'numbered'}, the documented 12-15 12:00 run). New
+  loss-bearing forms escalate instead of being absorbed - the
+  interfaces-without-enforcement remedy pattern applied to this gate.
+- Verified: live corpus rc=0, census unchanged ({'inline-or-prose': 24,
+  'bracket': 101, 'numbered': 13}); synthetic bullet+label transcript ->
+  rc=1 'DRIFT ALARM: naive-parser loss in unacknowledged form(s):
+  {bullet: 2, label: 1}'; full build-archive.py rc=0.

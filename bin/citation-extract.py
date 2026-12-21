@@ -35,7 +35,16 @@ DATASET = HOME / '.hermes' / 'cache' / 'threat-dataset' / 'incidents.jsonl'
 URL_RE = re.compile(r'https?://[^\s)\]>"\']+')
 BRACKET_RE = re.compile(r'^\s*\[\d+\]')
 NUMBERED_RE = re.compile(r'^\s*\d+\.\s*https?://')
+MDLINK_RE = re.compile(r'^\s*\[[^\]]+\]\(\s*https?://')
+BULLET_RE = re.compile(r'^\s*[-*+]\s+')
+LABEL_RE = re.compile(r'^\s*[A-Za-z][\w .-]{0,24}:\s+')
 BOILERPLATE_MIN_FILES = 4
+
+# Drift forms a naive ^\[\d+\] parser misses that are DOCUMENTED (so they do
+# not re-alarm every build). 'numbered' = the 2026-12-15 12:00 digest run,
+# catalogued in proposals/coverage-inclusion-lag-2026-12-21.md. Any NEW
+# loss-bearing form must be added here only after it is understood.
+ACKNOWLEDGED_DRIFT = {'numbered'}
 
 # Memo headline (coverage-inclusion-lag-2026-12-21.md) - join self-check.
 MEMO_PINNED = 76
@@ -73,6 +82,12 @@ def classify_line(line):
         return 'bracket'
     if NUMBERED_RE.match(line):
         return 'numbered'
+    if MDLINK_RE.match(line):
+        return 'md-link'
+    if BULLET_RE.match(line):
+        return 'bullet'
+    if LABEL_RE.match(line):
+        return 'label'
     return None
 
 
@@ -104,10 +119,15 @@ def catalog(files):
         # naive loss: URLs on lines a ^\[\d+\]-only parser would never see
         text = p.read_text(errors='replace')
         bracket_urls = set()
+        lost_forms = Counter()
         for line in text.splitlines():
             if BRACKET_RE.match(line):
                 for u in URL_RE.findall(line):
                     bracket_urls.add(norm_url(u))
+            else:
+                urls_here = URL_RE.findall(line)
+                if urls_here and ({norm_url(u) for u in urls_here} & real):
+                    lost_forms[classify_line(line) or 'inline-or-prose'] += 1
         naive_real = (bracket_urls & real)
         rows.append({
             'file': p.name, 'date': str(d),
@@ -116,6 +136,7 @@ def catalog(files):
             'boilerplate': len(all_urls & boilerplate),
             'naive_bracket_urls': len(naive_real),
             'naive_loss': len(real - naive_real),
+            'lost_forms': dict(lost_forms),
         })
     return rows, boilerplate
 
@@ -173,10 +194,24 @@ def main():
                 r['date'], r['file'], r['variants'], r['urls_real'],
                 r['boilerplate'], r['naive_loss']))
         print('variant census:', dict(variants_seen))
-        known = {'bracket', 'numbered', 'inline-or-prose'}
+        known = {'bracket', 'numbered', 'inline-or-prose',
+                 'md-link', 'bullet', 'label'}
         new = set(variants_seen) - known
         if new:
             print('DRIFT ALARM: unrecognized citation form(s):', sorted(new))
+            rc = 1
+        # Enforceable drift alarm: naive-parser loss in any form NOT in
+        # ACKNOWLEDGED_DRIFT. The 12-15 numbered run is documented, so it
+        # passes; any NEW loss-bearing form escalates instead of being
+        # absorbed (interfaces-without-enforcement pattern).
+        unack = Counter()
+        for r in rows:
+            for f, n in r['lost_forms'].items():
+                if f not in ACKNOWLEDGED_DRIFT:
+                    unack[f] += n
+        if unack:
+            print('DRIFT ALARM: naive-parser loss in unacknowledged form(s):',
+                  dict(unack))
             rc = 1
         total_loss = sum(r['naive_loss'] for r in rows)
         print('naive ^[\\d+] parser would miss %d real URLs across corpus' % total_loss)
