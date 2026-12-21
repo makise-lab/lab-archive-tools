@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""prediction-registry.py — falsifiable-prediction ledger for the lab archive.
+
+Scans proposals/*.md for prediction-candidate lines (drift detection) and
+prints the curated registry of known predictions with deadlines and status.
+
+Design: curated table is authoritative (statuses hand-verified against memos);
+the scanner surfaces any prediction-looking line NOT in the curated set, so a
+new memo adding a prediction cannot silently escape the registry.
+
+Read-only, stdlib only. Exit 0 always (informational); --json for machine use.
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+PROPOSALS = os.path.expanduser("~/lab-archive/proposals")
+
+# Curated registry — authoritative. status: PENDING | RESOLVED | BLOCKED-USER
+# deadline: ISO date string or None (event-driven).
+REGISTRY = [
+    {
+        "id": "WIND-P1",
+        "statement": "Dec-2026/Jan-2027 wind share >35% months keep SE1/SE2 down-spread at or above ~+10 EUR-MW (winter baseline elevation).",
+        "source": "wind-coupling-test-2026-12-21.md",
+        "deadline": "2027-02-01",
+        "deadline_note": "re-run after 2027-01 completes",
+        "check": "monthly-wind-coupling re-run: aggregates.jsonl wind-share + SvK FRR spread",
+        "status": "PENDING",
+    },
+    {
+        "id": "WIND-P2",
+        "statement": "First-difference coupling sign (SE1/SE2/SE3 positive) persists in the 2026-12..2027-05 window; if all three flip, the 12-month result is window-specific.",
+        "source": "wind-coupling-test-2026-12-21.md",
+        "deadline": "2027-06-01",
+        "deadline_note": "rolling window through 2027-05",
+        "check": "same coupling analysis, extended window",
+        "status": "PENDING",
+    },
+    {
+        "id": "WIND-P3",
+        "statement": "SE4 negative coupling sign persists (import-market mechanism, not a wind artifact).",
+        "source": "wind-coupling-test-2026-12-21.md",
+        "deadline": "2027-06-01",
+        "deadline_note": "rolling window through 2027-05",
+        "check": "same coupling analysis, extended window",
+        "status": "PENDING",
+    },
+    {
+        "id": "KEV-DEC",
+        "statement": "December 2026 KEV additions land >=51 (Dec-2026 'highest month' claim holds); if <51 the claim weakens but the YTD trend holds.",
+        "source": "kev-cadence-archaeology-2026-12-19.md",
+        "deadline": "2027-01-01",
+        "deadline_note": "Jan 1+ with the full December catalog",
+        "check": "bin/kev-cadence.py (single command)",
+        "status": "PENDING",
+    },
+    {
+        "id": "FRR-RERUN",
+        "statement": "Reserve-market trend predictions re-tested with 2026-12 in the window (production fetcher picks December up automatically).",
+        "source": "reserve-market-trend-test-2026-12-19.md",
+        "deadline": "2027-01-01",
+        "deadline_note": "after Jan 1, 2027",
+        "check": "bin/svk-frr-backfill.py + trend analysis re-run",
+        "status": "PENDING",
+    },
+    {
+        "id": "P-GAP",
+        "statement": "Absent an outage, >=80% of records enter the corpus at inclusion lag <=2 d (baseline 80.3%, n=76, median 1 d, 2026-12-21).",
+        "source": "coverage-inclusion-lag-2026-12-21.md",
+        "deadline": None,
+        "deadline_note": "event-driven: re-check as the corpus grows (next natural window after 2027-01)",
+        "check": "bin/inclusion-lag.py (single command; prints P-GAP PASS/FAIL)",
+        "status": "PENDING",
+    },
+    {
+        "id": "NORD-DK-AAR",
+        "statement": "DK legal cadence (bekendtgorelse 248545 annual assessments from 2026 + biannual exercise obligation) produces >=1 PUBLISHED public exercise document or sector assessment from Energinet/Energistyrelsen by 2027-12-31; else codified cadence does not by itself restore Layer-A visibility.",
+        "source": "nordic-ci-comparison-2026-12-21.md",
+        "deadline": "2028-01-01",
+        "deadline_note": "check after 2027 closes",
+        "check": "manual source check: Energinet/Energistyrelsen/Brs published documents (web survey)",
+        "status": "PENDING",
+    },
+    {
+        "id": "CONSOL-MERGE",
+        "statement": "After dup-pair-merge execution: citation-index consolidated count rises, orphan count falls.",
+        "source": "synthesis-consolidation-memory-economy-2026-12-19.md",
+        "deadline": None,
+        "deadline_note": "event-driven: next build after merge execution",
+        "check": "build line 'citation-index: N recs - consolidated=X thin=Y orphan=Z'",
+        "status": "BLOCKED-USER",
+        "blocked_on": "dup-pair-merge-decision open thread",
+    },
+    # Resolved ledger (kept for completeness; append-only philosophy).
+    {
+        "id": "SNAP-PREMIUM",
+        "statement": "Nov-2026 snapshot: 'aFRR premium positive in every comparable cell'.",
+        "source": "reserve-market-trend-test-2026-12-19.md",
+        "deadline": None,
+        "deadline_note": "resolved 12-month window",
+        "check": "trend test result 1",
+        "status": "RESOLVED",
+        "result": "FALSIFIED (SE1/down negative 11/12 months; Nov +3.19 was a snapshot artifact)",
+    },
+    {
+        "id": "SNAP-ASYM",
+        "statement": "Nov-2026 snapshot: 'SE1/SE2 down-asymmetry deepens with VRE growth'.",
+        "source": "reserve-market-trend-test-2026-12-19.md",
+        "deadline": None,
+        "deadline_note": "resolved 12-month window",
+        "check": "trend test result 2",
+        "status": "RESOLVED",
+        "result": "CONFIRMED (H1->H2 spread +5.75/+4.66 EUR-MW)",
+    },
+    {
+        "id": "NOTE-ORPHAN",
+        "statement": "Note-layer synthesis memos #5-#13: each memo's cluster entries leave their citation tier.",
+        "source": "note-layer-citation-index-2026-12-19.md (+ memo addenda)",
+        "deadline": None,
+        "deadline_note": "verified same-tick per memo",
+        "check": "note-citation-index tier counts",
+        "status": "RESOLVED",
+        "result": "orphans 38->0 across memos #5-#13 + residual-single-closure; 2 documented false-negative/df artifacts",
+    },
+]
+
+# Scanner: prediction-candidate line patterns.
+PATTERNS = [
+    re.compile(r"^\s*-\s*P\d+:"),                       # P1: ... bullet
+    re.compile(r"pre-registered", re.I),
+    re.compile(r"falsifiable prediction", re.I),
+    re.compile(r"re-check Jan|recheck|re-run after|after Jan 1", re.I),
+]
+# Lines already represented by the curated set (source file must match).
+CURATED_SOURCES = {e["source"] for e in REGISTRY}
+
+
+def scan():
+    """Return list of (file, lineno, line) prediction-candidate hits."""
+    hits = []
+    for path in sorted(glob.glob(os.path.join(PROPOSALS, "*.md"))):
+        base = os.path.basename(path)
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                for i, line in enumerate(f, 1):
+                    if any(p.search(line) for p in PATTERNS):
+                        hits.append((base, i, line.strip()[:160]))
+        except OSError:
+            pass
+    return hits
+
+
+def main():
+    as_json = "--json" in sys.argv
+    hits = scan()
+    # Drift detection: hits in files NOT covered by the curated registry.
+    uncurated = [h for h in hits if h[0] not in CURATED_SOURCES]
+    pending = [e for e in REGISTRY if e["status"] == "PENDING"]
+    blocked = [e for e in REGISTRY if e["status"] == "BLOCKED-USER"]
+
+    if as_json:
+        print(json.dumps({
+            "registry": REGISTRY,
+            "scanner_hits": len(hits),
+            "uncurated_hits": [{"file": f, "line": i, "text": t} for f, i, t in uncurated],
+        }, indent=1))
+        return 0
+
+    print("prediction-registry: %d entries (%d PENDING, %d BLOCKED-USER, %d RESOLVED)"
+          % (len(REGISTRY), len(pending), len(blocked),
+             len(REGISTRY) - len(pending) - len(blocked)))
+    print()
+    print("== PENDING / BLOCKED ==")
+    for e in pending + blocked:
+        dl = e["deadline"] or "(event)"
+        extra = (" [blocked: %s]" % e["blocked_on"]) if e.get("blocked_on") else ""
+        print(" %-13s due %s%s" % (e["id"], dl, extra))
+        print("   %s" % e["statement"])
+        print("   check: %s | src: %s" % (e["check"], e["source"]))
+    print()
+    print("== RESOLVED (ledger) ==")
+    for e in REGISTRY:
+        if e["status"] == "RESOLVED":
+            print(" %-13s %s" % (e["id"], e.get("result", "")))
+    print()
+    print("scanner: %d prediction-candidate lines in proposals/; %d in files outside the curated registry"
+          % (len(hits), len(uncurated)))
+    for f, i, t in uncurated[:10]:
+        print("  DRIFT? %s:%d %s" % (f, i, t))
+    if len(uncurated) > 10:
+        print("  ... and %d more" % (len(uncurated) - 10))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

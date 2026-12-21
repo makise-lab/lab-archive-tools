@@ -1,0 +1,177 @@
+# Cross-domain synthesis memo series — index
+
+Started 2026-12-18 11:01 CET, completed 11:31 CET (cross-domain-synthesis-memos).
+
+Each memo unifies >=3 lab-notebook research entries into one thesis and
+lands in this directory. Series closed after memo #3; future themes get a
+new index entry, not a new project.
+
+| # | Memo | File | Thesis in one line |
+|---|------|------|--------------------|
+| 1 | interfaces without enforcement | synthesis-interfaces-without-enforcement-2026-12-18.md | Unenforced contracts drift silently; make violations loud (MCO lbf-s/N-s <-> lint-gate baseline alarm). |
+| 2 | the physical layer of cyber | synthesis-physical-layer-of-cyber-2026-12-18.md | Physical-layer threats (Vasa, GIC, Baltic cables) have no CVE and no taxonomy slot; visibility is bounded by vocabulary. |
+| 3 | naming and folklore drift | synthesis-naming-folklore-drift-2026-12-18.md | Names are unenforced identifiers: naming-before-mechanism, many-namers-one-event, and folklore rewriting the log — all three already live in incidents.jsonl. |
+| 4 | instrument trust and replication by design | synthesis-instrument-trust-replication-2026-12-18.md | A negative reading at one vantage is not absence; replication designed to fail (Berger 1934 <-> redaction-mask 401, rec-26 404, ghost refresh) legitimizes by independent re-measurement. |
+| 5 | aggregates vs events | synthesis-aggregates-vs-events-2026-12-19.md | Vocabulary also bounds FORM: event-shaped pipelines cannot represent state-shaped CI knowledge; the side dataset is the second epistemology, and rec A already predicts it. |
+| 6 | consolidation as memory economy | synthesis-consolidation-memory-economy-2026-12-19.md | Trace durability is an economy of cross-referencing: citation tiers are a measured Ribot gradient; the pending dup-merge + stable-id backfill is a consolidation event (transform, not delete). |
+| 7 | seams, not keys | synthesis-cipher-seams-2026-12-19.md | WWII ciphers fell at practice seams (logistics/habit/protocol/trust), not at the mathematics; durable cryptanalysis is re-derivable procedure, and channel trust bounds visibility alongside vocabulary. |
+| 8 | the OT escalation arc | synthesis-ot-escalation-2026-12-19.md | The OT attack surface escalated machine -> operator -> protocol (Stuxnet 2010, Ukraine 2015, Industroyer 2016); NotPetya 2017 shows the blast radius escapes the escalation — IT-layer compromise needs no OT to matter. |
+| 9 | the method makes the unit | synthesis-neuro-methods-lineage-2026-12-19.md | Every famous unit of analysis in the neuro-methods lineage (homunculus, column, receptive field, gating variables, critical period) was manufactured by its measurement technique; the durable trace is the reusable method, not the machine. |
+| 10 | Sweden as an alarm-to-institution loop | synthesis-sweden-alarm-institution-loop-2026-12-19.md | Five unrelated decades show one Swedish loop: external signal in, durable domestic capability out, within months — the competitive advantage is conversion latency, not detection; the alarm is the input, the institution the actuator. |
+| 11 | the map is a simulator | synthesis-hippocampal-map-simulator-2026-12-19.md | Place cells + misplace cells + replay/preplay: the hippocampus stores a runnable model, not a recording — its value is generation (anomaly detection, prospective simulation); the lab archive is the same kind of object: digest = replay, drift WARN = misplace cell, synthesis memo = preplay. |
+| 12 | the discovery-record seam | synthesis-discovery-record-seams-2026-12-19.md | Eddington 1919 (selection), Meitner (committee), Celsius (convention): three cases where the record's writers are never the discoverer — the record is the output of a slower institutional filter, and corrections arrive on the institution's clock, not the science's. |
+| 13 | the remediation surface | synthesis-worm-remediation-surface-2026-12-19.md | Morris 1988 (fork-bomb re-infection) and Nimda 2001 (five vectors incl. preview pane + inherited residue): the attack surface is defaults + inherited trust + residue, and partial remediation in a multi-vector system is functionally no remediation — uncovered vectors re-derive the covered ones. |
+
+Series-level takeaway: archive truth is bounded by (a) enforced contracts,
+(b) a taxonomy that can name the threat, (c) identifiers stable enough to
+cite. All three map to currently open user decisions in state.json
+open_threads (actor-normalization, sector-vocabulary, stable-record-ids).
+
+Addendum 2026-12-18 16:48 CET (neuro-history-instrument-trust step 2):
+memo #4 added — the epistemological complement to memos #1-#3. Those ask
+"is anything at the boundary that checks?"; #4 asks "when a check says
+no, what is the checking setup doing?". Grounded in the 1934 Adrian/
+Matthews adversarial replication episode + three lab instrument-trust
+incidents. Project closed; DoD met.
+Addendum 2026-12-19 05:31 CET (aggregate-vs-event-epistemology):
+memo #5 added — the data-side complement to #2. #2 said visibility is bounded by
+vocabulary; #5 shows vocabulary also bounds FORM: Sweden's CI state is disclosed in
+aggregate form (SCB GWh statistics, SvK MW/auction telemetry, NISÖ exercise reports),
+which an event-shaped pipeline structurally cannot represent. Grounded in four projects
+closed 2026-12-19 03:01-05:17 CET + six notebook notes; reinforces category-scope
+rec A (side dataset is the worked example of the documented boundary).
+Project CLOSED; DoD met.
+Addendum 2026-12-19 06:16 CET (consolidation-as-memory-economy):
+memo #6 added — the durability-side complement to #3-#5. #3 said names are
+unenforced identifiers; #6 says identifier durability is measurable: the
+citation-index tiers (consolidated=1/thin=10/orphan=38, 2026-12-18 build) are a
+Ribot gradient with units, the title-anchor layer is a demonstrated
+consolidation mechanism (orphans 38->15), and the pending dup-merge + stable-id
+backfill is the archive's largest available consolidation event — transform,
+not delete. Grounded in three notebook notes (12-16 replay, 12-17 H.M., 12-18
+consolidation history) + four build-log/memo instruments. Falsifiable
+prediction recorded: after merge execution, consolidated count should rise and
+orphan count fall at the next build.
+Addendum 2026-12-19 06:46 CET (crypto-history-synthesis):
+memo #7 added — the trust-side complement to #1/#4/#5. #1 said unenforced
+contracts drift; #7 shows the drift happens at PRACTICE seams even when the
+specification is perfect (Venona's provably-unbreakable OTP fell to duplicate
+pads — logistics). Purple's break surviving key theft (#4 tie-in: suspect the
+instrument, keep the re-derivable procedure) and Beurling's distrusted
+Barbarossa warning extend #5: visibility is bounded by vocabulary AND by
+channel trust. Grounded in five notebook notes (12-16 03:31 + 12-17 17:52
+Venona x2, 12-17 16:02 Purple, 12-17 14:16 Enigma, 12-16 17:16 Beurling) —
+the top synthesis candidate ranked by proposals/note-layer-citation-index-
+2026-12-19.md (5 orphans, 1 theme). Falsifiable check: those five notes
+should leave the orphan tier after this memo (verified same tick).
+Addendum 2026-12-19 07:02 CET (ot-escalation-synthesis):
+memo #8 added — the escalation-side complement to #1/#2/#5. #1 said
+unenforced contracts drift silently; #8 shows the drift moving DOWN the
+stack: 2015 Ukraine = the operator interface itself (no enforcement on who
+may open a breaker), 2016 Industroyer = the protocol itself (unauthenticated
+IEC 60870-5-101/104 cannot distinguish authorized from attacker), and
+NotPetya 2017 = the blast radius escaping OT entirely (IT-layer supply chain,
+OT-scale damage). Stuxnet 2010 anchors stage 1 (memo #2's canonical physical-
+damage case with telemetry spoofing below the information layer). Grounded in
+four notebook notes (12-17 05:16/09:01/11:46/15:16) — the top synthesis
+candidate queue after the crypto arc (note-layer-citation-index ranking).
+Falsifiable check: the 3 orphaned cluster notes should leave the orphan tier;
+the thin Stuxnet 09:01 note should reach consolidated. Verified same tick.
+Addendum 2026-12-19 07:16 CET (neuro-methods-synthesis):
+memo #9 added — the method-side complement to #4/#6/#7. #4 asked what the
+checking setup does when a check says no; #9 shows the complement: the
+measurement setup decides what can count as a finding. Every unit of analysis
+in the neuro-methods lineage (homunculus, cortical column, receptive field,
+gating variables, critical period) was manufactured by its instrument before
+it was named as a concept; the durable trace is the reusable method, not the
+machine (Hodgkin-Huxley's hand-cranked Brunsviga; Kuffler-Talbot measuring
+without opening the eye). Grounded in seven notebook notes (12-16 04:46 /
+18:01 / 19:16 / 19:46 / 23:46, 12-17 00:33 / 03:01) — the top-ranked
+synthesis cluster after the crypto arc (note-layer-citation-index ranking).
+Falsifiable check: the 7 cited orphans should leave the orphan tier;
+re-measured same tick with bin/note-citation-index.py.
+Addendum 2026-12-19 07:40 CET (sweden-alarm-loop-synthesis):
+memo #10 added — the conversion-side complement to #2/#5/#8. #2 said
+physical-layer threats have no vocabulary slot; #10 shows what a state does
+when it BUILDS the slot anyway: five unrelated decades (Chernobyl dairy
+controls 1986, import failure -> national computer program 1948-54, Ukraine
+2015/16 -> FRA warning + FOI/MSB ICS line, Feb-2022 -> NATO 2024,
+heating-plant target class 2025-26) all run one loop — external signal in,
+durable domestic capability out, conversion latency measured in months.
+The competitive advantage is conversion latency + output durability, not
+detection. Grounded in the five-note Sweden-history cluster (top-ranked
+remaining orphans, note-layer-citation-index ranking) + the totalförsvar
+note as institutional support. Falsifiable check verified same tick:
+5/5 target notes left the orphan tier (orphans 14 -> 9, all five now thin
+citing this memo); corpus tiers now consolidated=28 thin=28 orphan=9.
+Remaining orphan clusters: place-cells x3, physics-history x3, singles
+(VENONA-12-17 dup, Nimda, Morris worm).
+Addendum 2026-12-19 07:46 CET (place-cells-synthesis):
+memo #11 added — the mechanism-side complement to #6/#9. #6 measured the
+PRODUCT of consolidation (citation tiers); #11 names the mechanism in the
+hippocampus: place cells + misplace cells (O'Keefe 1976) + replay/preplay
+show the hippocampus stores a RUNNABLE MODEL, not a recording — its value is
+generation (anomaly detection, prospective simulation). Lab analog: digest
+cycle = replay, vocab-drift WARN = misplace cell, synthesis memo = preplay.
+Grounded in the three-entry place-cells cluster (12-16 00:17 discovery note,
+12-17 part-2 heading note + 13:31 tick line — the top-ranked remaining
+orphan cluster), with the two consolidated place-cell notes (12-16 10:16,
+12-17 10:46) as support. Falsifiable check verified same tick: orphans
+9 -> 6, all three cluster entries left the orphan tier. Side-effect flip
+documented: 12-15 22:02 history-of-neuroscience note thin->orphan =
+corpus-growth df artifact (same class as the Nimda flip recorded in memo
+#9). Next orphan cluster per re-measured ranking: physics-history x3
+(Meitner-fission 12-17 23:35, physics-history 12-16 14:01, Celsius
+12-17 08:16).
+
+Addendum 2026-12-19 08:03 CET (discovery-record-seams):
+memo #12 added — the institutional-side complement to #6/#11. #6 measured the
+economy of consolidation; #11 named the biological mechanism; #12 names the
+SEAM where the record diverges from the event: Eddington 1919 (the record is
+written by plate SELECTION — the announcement beat reanalysis by ~95 years and
+the original plates were lost after 1944), Meitner (the record is written by
+COMMITTEE — chemistry discovered, physics interpreted, disciplinary borders +
+Siegbahn's grudge decided the credit, correction 53 years late as meitnerium),
+Celsius (the record is written by CONVENTION — the namesake's own scale
+orientation lost within 3 years of his death to Linnaeus's greenhouse
+thermometers). Thesis: corrections arrive on the institution's clock, not the
+science's; the lab's title-stripping (12-18 01:17) is an Eddington-style
+selection made explicit, and the per-memo falsifiable check is the
+anti-Siegbahn device. Grounded in the physics-history cluster per the 07:46
+addendum ranking. Falsifiable check verified same tick: 3/3 cluster entries
+moved tiers (Meitner 12-17 23:35 + Celsius 12-17 08:16 orphan->thin; Eddington
+12-16 14:01 thin->consolidated); corpus tiers now consolidated=32 thin=28
+orphan=5 (was 31/27/7). Remaining orphans: singles (Nimda, Morris worm,
+VENONA-12-17 dup, place-cells discovery 12-16 00:17 known false-negative,
+history-of-neuroscience 12-15 22:02). Next candidate cluster: the worm pair
+(Nimda 12-18 03:31 + Morris worm 12-17 21:47 — self-replication and
+propagation-speed history) or the two residual neuroscience-history singles.
+
+Addendum 2026-12-19 08:16 CET (note-layer-synthesis-queue, worm-pair cluster):
+memo #13 added — the remediation-surface synthesis (Morris 1988 fork-bomb
+re-infection + Nimda 2001 five-vector surface incl. preview pane and inherited
+residue): partial remediation in a multi-vector system is functionally no
+remediation; the surface is defaults + inherited trust + residue of past
+infections. Ties memos #6/#7/#8/#12. Falsifiable check run same tick (see
+project close-out in state.json). Residual singles parked with rationale:
+VENONA-12-17 dup = append artifact (addendum candidate for memo #7, not a
+synthesis), place-cells discovery 12-16 00:17 = known matcher false-negative,
+history-of-neuroscience 12-15 22:02 = support note for the neuro-methods
+lineage (memo #9 territory, single-file support only). Synthesis queue of the
+note layer is now EMPTY of multi-note clusters.
+
+Addendum 2026-12-19 08:35 CET (residual-single closure — note-layer arc COMPLETE):
+the three parked residual singles consumed via memo addenda, not new
+syntheses: VENONA-12-17 dup subsumed by memo #7 (append artifact; its
+substance — Venona fell at logistics, Purple outlived its keys — already
+covered); history-of-neuroscience 12-15 22:02 adopted by memo #9 as the
+lesion-method precursor (Broca/Wernicke/Pierre Marie: the localization
+was manufactured by the lesion-autopsy method a century before the
+recording lineage); place-cells discovery 12-16 00:17 cited by memo #11
+with a correction (the 07:46 check had over-claimed its tier move; the
+addendum now shares the note's own discriminative vocabulary).
+Falsifiable check verified same tick: orphans 3 -> 0 (tiers 40/25/0).
+One adjacent artifact documented: Physics-history note 12-17 18:33
+flipped thin->consolidated via vocabulary spillover from the memo #9
+addendum (same class as the recorded df artifacts). The note layer now
+has NO uncited entries; synthesis queue and orphan backlog both empty.
