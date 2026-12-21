@@ -326,23 +326,39 @@ def build():
             nat_n += 1
             place = place or "Hela Sverige (national-scale)"
             lat, lon = 62.0 + (nat_n % 4) * 0.18, 15.0 + ((nat_n * 2) % 4) * 0.22
-        features.append({
-            "type": "Feature",
-            "geometry": {"type": "Point", "coordinates": [lon, lat]},
-            "properties": {
-                "layer": "incident",
-                "name": (r.get("title") or "")[:120],
-                "zone": zone,
-                "place": place,
-                "geocoded": not is_nat,
-                "national": is_nat,
-                "date": r.get("date"),
-                "sector_raw": r.get("sector"),
-                "cve_ids": r.get("cve_ids") or [],
-                "summary": (r.get("summary") or "")[:300],
-                "sources": r.get("sources") or [],
-            },
-        })
+        inc_props = {
+            "date": r.get("date"),
+            "title": (r.get("title") or "")[:120],
+            "zone": zone,
+            "sector_raw": r.get("sector"),
+            "cve_ids": r.get("cve_ids") or [],
+            "summary": (r.get("summary") or "")[:300],
+            "sources": r.get("sources") or [],
+        }
+        if is_nat:
+            # national-scale incidents keep their own (lightly jittered) marker
+            features.append({
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                "properties": {
+                    "layer": "incident",
+                    "name": inc_props["title"],
+                    "zone": zone,
+                    "place": place,
+                    "geocoded": False,
+                    "national": True,
+                    "date": inc_props["date"],
+                    "sector_raw": inc_props["sector_raw"],
+                    "cve_ids": inc_props["cve_ids"],
+                    "summary": inc_props["summary"],
+                    "sources": inc_props["sources"],
+                },
+            })
+        else:
+            # city-resolved incidents fold into the per-location record so a
+            # city renders as exactly ONE dot whose popup carries everything
+            L = get_loc(place, lat, lon)
+            L["incidents"].append(inc_props)
     # curated assets
     asst_counts = {"public": 0, "private": 0, "unknown": 0}
     for (name, typ, zone, city, lat, lon, note) in ASSETS:
