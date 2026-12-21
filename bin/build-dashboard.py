@@ -1139,7 +1139,7 @@ HTML = """<!DOCTYPE html>
     font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
   :focus-visible { outline:2px solid var(--blue); outline-offset:2px;
                    border-radius:4px; }
-  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+  .wrap { max-width:none; margin:0; padding:20px 16px 48px; }
   header { border-bottom:1px solid var(--border); padding-bottom:14px;
            margin-bottom:18px; }
   h1 { margin:0 0 4px; font-size:22px; letter-spacing:-.01em; }
