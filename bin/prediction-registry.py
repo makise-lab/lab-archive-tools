@@ -134,6 +134,15 @@ REGISTRY = [
         "status": "RESOLVED",
         "result": "orphans 38->0 across memos #5-#13 + residual-single-closure; 2 documented false-negative/df artifacts",
     },
+    {
+        "id": "BALT-NBCC-SE",
+        "statement": "Sweden joins the Nordic-Baltic Cyber Consortium (NBCC) by 2027-07-01; if not, a Nordic-Baltic exclusion line exists that the four-orders thesis never predicted.",
+        "source": "baltic-ci-comparison-2026-12-21.md",
+        "deadline": "2027-07-01",
+        "deadline_note": "NBCC 48-month clock (to ~Jan-2030); 2027-H1 membership decision is the informative window",
+        "check": "manual source check: RIA, CERT.LV, Swedish MCF/DigMCF, NBCC channels (member-list/announcement survey)",
+        "status": "PENDING",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.

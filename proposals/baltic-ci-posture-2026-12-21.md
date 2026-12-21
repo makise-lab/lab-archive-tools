@@ -61,3 +61,51 @@ primary-verified (step 2 job).
   hosting vs Nordic early-codification?).
 - DoD: 3-country dataset rows with [P] marks + comparison memo + registry check
   for any new falsifiable prediction.
+
+## ADDENDUM — step 2 primary verification (2026-12-21 12:0x CET)
+
+- E2/U [P] CONFIRMED from RIA white paper full text (Cyber-security-in-Estonia-
+  2026.pdf, ria.ee/sites/default/files/documents/2026-02/, ISSN 3059-877X):
+  "RIA organises complex exercises every year that simulate emergencies or
+  imminent threats arising from cyber incidents"; p.52 section "without
+  electricity for days" — Cyber Reserve 2025 exercise WITH Elering, scenario =
+  cyberattack threatening Estonia's entire electricity supply. Cadence claim
+  annual [P]. Also [P]: RIA operations centre (launched 1 Jun 2025) expanding
+  2026 toward a government security operations centre (GovSOC).
+- E3 RESOLVED [P] — CORRECTION: the seven-country cohort is the NORDIC-BALTIC
+  CYBER CONSORTIUM (NBCC), a cooperation structure, NOT an exercise series.
+  Launched under Danish leadership; substantive work began Dec-2025; members
+  EE (represented by RIA), LV, LT, FI, DK, NO, IS; Sweden expected to join
+  later. Purpose: regional cooperation, prevention + detection of cyber-
+  attacks (RIA 2026 white paper section "A new level of Nordic-Baltic regional
+  cyber cooperation"). Cross-confirmed [P]: CERT.LV project page — NBCC start
+  1 Jan 2026, 48-month duration, led by Denmark's Digitalisation Agency
+  (Samsik), participants LV/LT/EE/FI/IS/NO cyber agencies.
+- Q-LV-1 RESOLVED [P] — LV exercise layer EXISTS: "Medus Pods" (Honey Pot),
+  annual NATIONAL cyber exercise; Feb-2026 = 5th edition; organisers = NBS +
+  CERT.LV + Ministry of National Defence; 2026 scenario = large-scale crisis
+  in the aviation sector (CERT.LV aktualitates). Step-1 "no exercise programme
+  found" was a survey-scope miss, not absence.
+- LV regional rows [P]: Locked Shields 2026 (20-24 Apr, Tallinn, host EE;
+  4,000+ participants, 41 nations, 16 multinational teams, CCDCOE-organised;
+  highest-scoring team = Latvia+Singapore joint team, ~230 members of whom
+  ~140 LV — mod.gov.lv 21.04.2026 + ccdcoe.org). Cyber Europe 2026 (10-11 Jun,
+  ENISA/EU, transport-system incidents; NCC-LV participation — mil.lv).
+- LT T2 PARTIALLY VERIFIED: Feb-2026 Kaliningrad-rail interagency TTX still
+  [S] (en.respublica.lt); no PVO/Lietuvos geležinkeliai official source found
+  in this pass — flagged, not upgraded. LT exercise-layer additions: NKSC
+  "Kibernetinis skydas – PhishEx" national phishing exercise Q4-2026 — 567k
+  messages/SMS (≈2x the 286k of 2024), 4.2% entered data, 6.1% reported an
+  attack (KAM announcement via digin.lt) [S]; Cyber Defence Command of the
+  Lithuanian Armed Forces inaugurated 4 Feb 2026 (KAM news) [S]; Kaunas cyber
+  exercise polygon opening (kaunieciams.lt) [S].
+- Step-2 status: E3 identity resolved, Q-LV-1 resolved, EE/LV rows upgraded
+  [P]; T2 remains [S] pending an official source. Next: step 3 comparison memo.
+## STEP 3 CLOSE (2026-12-21 ~12:2x CET)
+
+Comparison memo shipped: proposals/baltic-ci-comparison-2026-12-21.md
+(fifth-order thesis: post-accession institutional catch-up; exercise cadence
+decoupled from CER timeliness - LV latest-CER + longest exercise series;
+NBCC = cooperation-shaped consolidation vector; Sweden tie-back registered
+as BALT-NBCC-SE in prediction-registry.py, due 2027-07-01, tool verified
+rc0 + scanner clean). PROJECT CLOSED - all 3 steps done.
