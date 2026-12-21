@@ -700,26 +700,36 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
     # ---- KPI cards
     kpis = [
         ("Incidents tracked", len(incidents),
-         "%s → %s" % (dates[0], dates[-1]) if dates else ""),
-        ("Sweden", cat_counts.get("sweden", 0), "geocoded onto the map"),
-        ("Government", cat_counts.get("government", 0), "national-level records"),
-        ("Vulnerability advisories", cat_counts.get("vuln", 0), "CVE-bearing records"),
+         "%s → %s" % (dates[0], dates[-1]) if dates else "",
+         "./activity.html"),
+        ("Sweden", cat_counts.get("sweden", 0), "geocoded onto the map",
+         "./activity.html#c=SE"),
+        ("Government", cat_counts.get("government", 0),
+         "national-level records", "./activity.html#f=government"),
+        ("Vulnerability advisories", cat_counts.get("vuln", 0),
+         "CVE-bearing records", "./activity.html#f=vuln"),
         ("Unique CVEs", len(cves),
          "%d KEV · %d EPSS · %d Vulnrichment" % (
              len(in_kev),
              len([c for c in cves if c in epss_map]),
-             len([c for c in cves if c in vr_map]))),
-        ("Sources cited", sources_total, "external links in dataset"),
+             len([c for c in cves if c in vr_map])),
+         "./activity.html#f=vuln"),
+        ("Sources cited", sources_total, "external links in dataset", None),
         ("KEV catalog", kev.get("count", len(kev.get("vulnerabilities", []))),
          "v%s, released %s" % (kev.get("catalogVersion", "?"),
-                               str(kev.get("dateReleased", "?"))[:10])),
+                               str(kev.get("dateReleased", "?"))[:10]),
+         "./activity.html#kev=1"),
         ("KEV additions in window", dec_new,
-         "added since %s" % (dates[0][:7] + "-01" if dates else "?")),
+         "added since %s" % (dates[0][:7] + "-01" if dates else "?"),
+         "./activity.html#kev=1"),
     ]
     kpi_html = "".join(
-        '<div class="kpi"><div class="kpi-n">%s</div><div class="kpi-l">%s</div>'
-        '<div class="kpi-s">%s</div></div>'
-        % (esc(n), esc(l), esc(s)) for l, n, s in kpis)
+        (('<a class="kpi" href="%s"><div class="kpi-n">%%s</div>'
+          '<div class="kpi-l">%%s</div><div class="kpi-s">%%s</div></a>'
+          % esc(href)) if href else
+         '<div class="kpi"><div class="kpi-n">%s</div><div class="kpi-l">%s</div>'
+         '<div class="kpi-s">%s</div></div>')
+        % (esc(n), esc(l), esc(s)) for l, n, s, href in kpis)
 
     # ---- chart
     chart_svg, chart_meta = build_chart(incidents)
@@ -1296,7 +1306,8 @@ HTML = """<!DOCTYPE html>
 
   <h2>Watchlist</h2>
   <div class="panel">
-    <div style="overflow-x:auto;margin-top:8px">__WATCHLIST__</div>
+    <div class="twrap"><input class="tfilter" type="search" placeholder="Filter rows…">
+    <div style="overflow-x:auto;margin-top:8px">__WATCHLIST__</div></div>
     <div class="note">Saved views from <code>state/watchlist.json</code>,
       re-evaluated on every build. &ldquo;New since prev build&rdquo; matches
       new incidents against the watch (title/fields; snapshot entries from
@@ -1358,7 +1369,8 @@ HTML = """<!DOCTYPE html>
     <div class="note">15 most recent catalog entries. Full catalog:
       <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>.
       __KEV_PROV__.</div>
-    <div style="overflow-x:auto;margin-top:8px">__KEV_TABLE__</div>
+    <div class="twrap"><input class="tfilter" type="search" placeholder="Filter rows…">
+    <div style="overflow-x:auto;margin-top:8px">__KEV_TABLE__</div></div>
   </div>
 
   <div class="panel">
@@ -1366,7 +1378,8 @@ HTML = """<!DOCTYPE html>
     <div class="note">CISA KEV remediation deadlines for KEV-listed CVEs in the
       dataset, soonest first. &ldquo;Overdue&rdquo; = past CISA's due date at
       build time.</div>
-    <div style="overflow-x:auto;margin-top:8px">__REM_TABLE__</div>
+    <div class="twrap"><input class="tfilter" type="search" placeholder="Filter rows…">
+    <div style="overflow-x:auto;margin-top:8px">__REM_TABLE__</div></div>
   </div>
 
   <h2>Threat feed</h2>
@@ -1382,6 +1395,32 @@ HTML = """<!DOCTYPE html>
               title="Download the current filtered view as CSV">CSV</button>
       <button class="fbtn" id="export-json"
               title="Download the current filtered view as JSON">JSON</button>
+    </div>
+    <div class="controls" id="filter-bar">
+      <select id="f-country" title="Filter by country">
+        <option value="">Country: all</option></select>
+      <select id="f-sector" title="Filter by sector">
+        <option value="">Sector: all</option></select>
+      <select id="f-actor" title="Filter by actor">
+        <option value="">Actor: all</option></select>
+      <span class="daterange">
+        <label class="dlabel">from <input id="f-from" type="date"
+               title="Only incidents on or after this date"></label>
+        <label class="dlabel">to <input id="f-to" type="date"
+               title="Only incidents on or before this date"></label>
+      </span>
+      <button class="fbtn" id="f-kev"
+              title="Only incidents with a KEV-listed CVE">KEV</button>
+      <button class="fbtn" id="f-cve"
+              title="Only incidents referencing at least one CVE">Has CVE</button>
+      <button class="fbtn" id="f-epss"
+              title="At least one linked CVE with EPSS ≥ 50%">EPSS hot</button>
+      <button class="fbtn" id="f-ssvc"
+              title="SSVC exploitation status = active (CISA Vulnrichment)">SSVC active</button>
+      <button class="fbtn" id="f-map"
+              title="Only incidents plotted on the Sweden map">On map</button>
+      <button class="fbtn" id="f-reset"
+              title="Clear every filter on this page">Reset</button>
     </div>
     <div class="note" id="feed-count"></div>
     <div class="note" id="country-filter" style="display:none"></div>
@@ -1399,7 +1438,8 @@ HTML = """<!DOCTYPE html>
 
   <h2>Actors</h2>
   <div class="panel">
-    <div style="overflow-x:auto;margin-top:8px">__ACTORS_TABLE__</div>
+    <div class="twrap"><input class="tfilter" type="search" placeholder="Filter rows…">
+    <div style="overflow-x:auto;margin-top:8px">__ACTORS_TABLE__</div></div>
     <div class="note">__ACTORS_NOTE__</div>
   </div>
 
@@ -1427,7 +1467,8 @@ HTML = """<!DOCTYPE html>
   var searchEl = document.getElementById("feed-search");
   var buttons = Array.prototype.slice.call(
     document.querySelectorAll(".fbtn[data-cat]"));
-  var state = { cat: "all", q: "", c: "" };
+  var state = { cat: "all", q: "", c: "", sector: "", actor: "",
+                kev: 0, cve: 0, epss: 0, ssvc: 0, map: 0, from: "", to: "" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -1443,6 +1484,19 @@ HTML = """<!DOCTYPE html>
     if (state.cat !== "all" && r.category !== state.cat) return false;
     if (state.c && (r.countries_norm || []).indexOf(state.c) === -1)
       return false;
+    if (state.sector && (r.sector || []).indexOf(state.sector) === -1)
+      return false;
+    if (state.actor &&
+        (r.actors_canon || r.actors || []).indexOf(state.actor) === -1)
+      return false;
+    if (state.kev && !(r.cve_ids || []).some(function (c) { return kevSet[c]; }))
+      return false;
+    if (state.cve && !(r.cve_ids || []).length) return false;
+    if (state.epss && !(r.epss != null && r.epss >= 0.5)) return false;
+    if (state.ssvc && !(r.vr && r.vr.exploitation === "active")) return false;
+    if (state.map && !r.on_map) return false;
+    if (state.from && (!r.date || r.date < state.from)) return false;
+    if (state.to && (!r.date || r.date > state.to)) return false;
     if (!state.q) return true;
     var kevTok = (r.cve_ids || []).filter(function (c) { return kevSet[c]; })
       .map(function (c) { return c + " kev"; }).join(" ");
@@ -1572,6 +1626,7 @@ HTML = """<!DOCTYPE html>
         clr.addEventListener("click", function (ev) {
           ev.preventDefault();
           state.c = "";
+          if (selC) selC.value = "";
           render();
           writeHash();
         });
@@ -1611,12 +1666,82 @@ HTML = """<!DOCTYPE html>
         label + " (" + (payload.cat_counts[pair[1]] || 0) + ")";
     });
 
+  // ---- extended filter dimensions: country/sector/actor selects, date
+  // range, boolean toggles. Every dimension serialises into the URL hash.
+  var selC = document.getElementById("f-country");
+  var selS = document.getElementById("f-sector");
+  var selA = document.getElementById("f-actor");
+  var fromEl = document.getElementById("f-from");
+  var toEl = document.getElementById("f-to");
+  function fillSelect(sel, values) {
+    values.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+  (function () {
+    var countries = {}, sectors = {}, actors = {};
+    payload.incidents.forEach(function (r) {
+      (r.countries_norm || []).forEach(function (c) { countries[c] = 1; });
+      (r.sector || []).forEach(function (s) { sectors[s] = 1; });
+      (r.actors_canon || r.actors || []).forEach(function (a) { actors[a] = 1; });
+    });
+    fillSelect(selC, Object.keys(countries).sort());
+    fillSelect(selS, Object.keys(sectors).sort());
+    fillSelect(selA, Object.keys(actors).sort());
+  })();
+  var toggles = { kev: "f-kev", cve: "f-cve", epss: "f-epss",
+                  ssvc: "f-ssvc", map: "f-map" };
+  function syncToggleUI() {
+    Object.keys(toggles).forEach(function (k) {
+      document.getElementById(toggles[k])
+        .classList.toggle("active", !!state[k]);
+    });
+  }
+  selC.addEventListener("change", function () {
+    state.c = selC.value; render(); writeHash(); });
+  selS.addEventListener("change", function () {
+    state.sector = selS.value; render(); writeHash(); });
+  selA.addEventListener("change", function () {
+    state.actor = selA.value; render(); writeHash(); });
+  fromEl.addEventListener("change", function () {
+    state.from = fromEl.value; render(); writeHash(); });
+  toEl.addEventListener("change", function () {
+    state.to = toEl.value; render(); writeHash(); });
+  Object.keys(toggles).forEach(function (k) {
+    document.getElementById(toggles[k]).addEventListener("click", function () {
+      state[k] = state[k] ? 0 : 1;
+      syncToggleUI(); render(); writeHash();
+    });
+  });
+  document.getElementById("f-reset").addEventListener("click", function () {
+    state = { cat: "all", q: "", c: "", sector: "", actor: "",
+              kev: 0, cve: 0, epss: 0, ssvc: 0, map: 0, from: "", to: "" };
+    selC.value = ""; selS.value = ""; selA.value = "";
+    fromEl.value = ""; toEl.value = ""; searchEl.value = "";
+    buttons.forEach(function (x) {
+      x.classList.toggle("active", x.getAttribute("data-cat") === "all"); });
+    syncToggleUI(); render(); writeHash();
+  });
+
   // URL-hash state: shareable views (#f=sweden&q=...)
   function writeHash() {
     var h = "";
     if (state.cat !== "all") h += "f=" + state.cat;
     if (state.c) h += (h ? "&" : "") + "c=" + state.c;
     if (state.q) h += (h ? "&" : "") + "q=" + encodeURIComponent(state.q);
+    if (state.sector)
+      h += (h ? "&" : "") + "sector=" + encodeURIComponent(state.sector);
+    if (state.actor)
+      h += (h ? "&" : "") + "actor=" + encodeURIComponent(state.actor);
+    if (state.kev) h += (h ? "&" : "") + "kev=1";
+    if (state.cve) h += (h ? "&" : "") + "cve=1";
+    if (state.epss) h += (h ? "&" : "") + "epss=1";
+    if (state.ssvc) h += (h ? "&" : "") + "ssvc=1";
+    if (state.map) h += (h ? "&" : "") + "map=1";
+    if (state.from) h += (h ? "&" : "") + "from=" + state.from;
+    if (state.to) h += (h ? "&" : "") + "to=" + state.to;
     try {
       history.replaceState(null, "", h ? "#" + h
         : location.pathname + location.search);
@@ -1635,6 +1760,25 @@ HTML = """<!DOCTYPE html>
       state.cat = "all";
     }
     state.c = c ? (c === "global" ? "global" : c.toUpperCase()) : "";
+    var sect = (h.match(/(?:^|&)sector=([^&]*)/) || [])[1] || "";
+    var act = (h.match(/(?:^|&)actor=([^&]*)/) || [])[1] || "";
+    try { sect = decodeURIComponent(sect); } catch (e) { }
+    try { act = decodeURIComponent(act); } catch (e) { }
+    state.sector = sect;
+    state.actor = act;
+    state.kev = /(?:^|&)kev=1/.test(h) ? 1 : 0;
+    state.cve = /(?:^|&)cve=1/.test(h) ? 1 : 0;
+    state.epss = /(?:^|&)epss=1/.test(h) ? 1 : 0;
+    state.ssvc = /(?:^|&)ssvc=1/.test(h) ? 1 : 0;
+    state.map = /(?:^|&)map=1/.test(h) ? 1 : 0;
+    state.from = (h.match(/(?:^|&)from=(\\d{4}-\\d{2}-\\d{2})/) || [])[1] || "";
+    state.to = (h.match(/(?:^|&)to=(\\d{4}-\\d{2}-\\d{2})/) || [])[1] || "";
+    if (selC) selC.value = state.c;
+    if (selS) selS.value = state.sector;
+    if (selA) selA.value = state.actor;
+    if (fromEl) fromEl.value = state.from;
+    if (toEl) toEl.value = state.to;
+    syncToggleUI();
     if (q) {
       try { searchEl.value = decodeURIComponent(q.replace(/\\+/g, " ")); }
       catch (e) { searchEl.value = q; }
@@ -1809,6 +1953,21 @@ CSS = CSS + """
     .bento { grid-template-columns:1fr; }
     .card-lg, .card-md, .card-sm { grid-column:span 1; }
   }
+  /* Extended filter controls (feed filter bar + per-table row filters) */
+  .controls select, .controls input[type="date"] {
+    background:var(--bg); color:var(--text); border:1px solid var(--border);
+    border-radius:6px; padding:6px 8px; font-size:13px; }
+  .dlabel { color:var(--muted); font-size:12px; display:flex; gap:4px;
+            align-items:center; }
+  .daterange { display:flex; gap:10px; flex-wrap:nowrap; }
+  .tfilter { background:var(--bg); color:var(--text);
+             border:1px solid var(--border); border-radius:6px;
+             padding:6px 10px; font-size:13px; margin:8px 0 2px;
+             width:100%; max-width:420px; }
+  .tfilter::placeholder { color:var(--muted); }
+  a.kpi { display:block; text-decoration:none; color:inherit; }
+  a.kpi:hover { border-color:var(--blue); }
+  a.kpi:hover .kpi-n { color:var(--blue); }
 """
 CSS = CSS + "\n</style>"
 
@@ -1818,11 +1977,34 @@ _body_i = _orig.index("<body>")
 # HEAD ends with the literal "<body>" tag
 HEAD = _orig[:_head_i] + "__CSS__" + _orig[_head_j:_body_i]
 
+# Generic per-table row filter: any input.tfilter hides the <tr> rows of the
+# table inside its .twrap wrapper that do not contain the typed text.
+TFILTER_JS = (
+    '<script>\n(function () {\n  "use strict";\n'
+    '  Array.prototype.forEach.call('
+    'document.querySelectorAll("input.tfilter"), function (inp) {\n'
+    '    inp.addEventListener("input", function () {\n'
+    '      var box = inp.closest ?\n'
+    '        (inp.closest(".twrap") || inp.parentElement) : inp.parentElement;\n'
+    '      if (!box) return;\n'
+    '      var tbl = box.querySelector("table");\n'
+    '      if (!tbl) return;\n'
+    '      var q = inp.value.trim().toLowerCase();\n'
+    '      Array.prototype.forEach.call(tbl.querySelectorAll("tr"), function (tr) {\n'
+    '        if (tr.querySelector("th")) return;\n'
+    '        tr.style.display = (!q || tr.textContent.toLowerCase()'
+    '.indexOf(q) !== -1) ? "" : "none";\n'
+    '      });\n'
+    '    });\n'
+    '  });\n'
+    '})();\n</script>\n')
+
 SHARED_JS = (
     '<script type="application/json" id="feed-data">__GEN_JSON__</script>\n'
     '<script>\n(function () {\n  "use strict";\n'
     '  var payload = JSON.parse(document.getElementById("feed-data").textContent);\n'
     + FRESHNESS_JS + '\n})();\n</script>\n'
+    + TFILTER_JS
     + DENSITY_SCRIPT + '\n</script>\n')
 
 DENSITY_BTN = (
@@ -1852,7 +2034,9 @@ NEW_BODY = (
     '\n  <div class="bento">\n'
     '    <section class="card card-lg">\n'
     '      <h3>Top exposed — this week</h3>\n'
-    '      <div style="overflow:auto;max-height:430px">__TOP_EXPOSED__</div>\n'
+    '      <div class="twrap"><input class="tfilter" type="search" '
+    'placeholder="Filter rows…">\n'
+    '      <div style="overflow:auto;max-height:430px">__TOP_EXPOSED__</div></div>\n'
     '      <div class="note">Explainable triage score (KEV, ransomware, CVSS, EPSS,\n'
     '        SSVC, recency, sources) — a hint, not a severity model.\n'
     '        <a href="./activity.html">Full activity &amp; feed &rarr;</a></div>\n'
@@ -1918,6 +2102,7 @@ ACT_BODY = (
     + _watch + '\n' + FOOTER + '\n</div>\n'
     + '<script type="application/json" id="feed-data">__FEED_DATA__</script>\n'
     + FEED_SCRIPT + '</script>\n'
+    + TFILTER_JS
     + DENSITY_SCRIPT + '\n</script>\n</body>\n</html>\n')
 
 ACTIVITY_HTML = (HEAD + ACT_BODY).replace(
