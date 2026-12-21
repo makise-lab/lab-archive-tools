@@ -202,6 +202,16 @@ ASSETS = [
     ("Norce", "insure-tech", "private", "Uppsala", 59.8586, 17.6389, "Weather/insurance AI; AI-driven attack Dec 2026."),
     ("Caia Cosmetics", "retail", "private", "Stockholm", 59.3293, 18.0686, "Customer data exposed via review platform Dec 2026."),
     ("Holy Greens", "food-service", "private", "Stockholm", 59.3293, 18.0686, "Supplier breach exposed customer/order data Dec 2026."),
+    # --- registry expansion 2026-12-21: national-transport + resource + research coverage (NIS2 sectors thin above)
+    ("Trafikverket", "transport-agency", "public", "Borlänge", 60.4859, 15.4337, "National rail/road administrator; traffic-info and rail-system endpoints."),
+    ("SJ AB", "rail", "public", "Stockholm", 59.3293, 18.0686, "State-owned national passenger rail operator."),
+    ("SL (Storstockholms Lokaltrafik)", "transit", "public", "Stockholm", 59.3293, 18.0686, "Regional public-transit operator; travel-card data estate."),
+    ("Västtrafik", "transit", "public", "Göteborg", 57.7089, 11.9746, "Regional public-transit operator (west Sweden)."),
+    ("Öresundsbro Konsortiet", "infrastructure", "private", "Malmö", 55.6050, 13.0038, "Öresund bridge/tunnel consortium; Swedish-Danish fixed link."),
+    ("Esrange / Swedish Space Corporation", "space", "public", "Kiruna", 67.8886, 21.0837, "Sounding-rocket range + space services; NIS2 space segment."),
+    ("LKAB", "mining", "public", "Kiruna", 67.8558, 20.2254, "State-owned iron-ore producer; Kiruna/Gällivare operations."),
+    ("SSAB", "steel", "private", "Stockholm", 59.3293, 18.0686, "Steel manufacturer; fossil-steel programs, large OT estate."),
+    ("FOI (Totalforsvarsmyndigheten)", "defence-research", "public", "Stockholm", 59.3293, 18.0686, "Swedish defence research agency; cyber defence analysis."),
 ]
 
 
