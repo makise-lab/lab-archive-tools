@@ -369,6 +369,7 @@ def build(rows, detail_names=None):
   <p><a href="decisions.html">decisions.html</a> \u2014 open schema/scope questions queued for the lab owner (nothing applied until decided)</p>
   <p><a href="notes.html">notes.html</a> — research notes distilled by the lab (threat intel, Nordic security, history of science)</p>
   <p><a href="sources.html">sources.html</a> — every cited source, grouped by domain, linked to the records citing it</p>
+  <p><a href="changelog.html">changelog.html</a> — the lab's own build log: every action ever taken here, derived from the append-only journal</p>
 
   <footer>Append-only: nothing here is ever rewritten or deleted. Built by lab-archive-build.timer on the lab machine.</footer>
 </div>
@@ -1901,6 +1902,19 @@ def main():
             print('citation-index: WARN rc=%d' % _jc.returncode)
     except Exception as _ec:
         print('citation-index: WARN %s' % _ec)
+
+    # changelog page render (wired 2026-12-21 15:0x CET tick, project
+    # tier3-changelog-about step 2): site/changelog.html is a derived view of
+    # the append-only lab journal. Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spg
+        import sys as _sysg
+        _gc = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'build-changelog.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_gc.stdout or _gc.stderr).strip() or 'changelog: rc=%d' % _gc.returncode)
+    except Exception as _eg:
+        print('changelog: WARN %s' % _eg)
 
     # title-anchor informational line (wired 2026-12-18 ~15:4x CET tick):
     # second citation layer - exact title fragments survive record
