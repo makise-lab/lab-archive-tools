@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
 """build-vulnmap.py — Sweden vulnerability-exposure map.
 
-Builds an interactive Leaflet dashboard mapping potentially vulnerable
-endpoints in Sweden, toggleable by sector zone (public / private / unknown).
+Builds an interactive Leaflet dashboard answering two questions on one map:
+  (a) where incidents HAVE happened in Sweden, and
+  (b) which systems are POTENTIALLY vulnerable for the CVEs in focus.
 
 Data layers:
   1. incidents  — Swedish security incidents from the lab threat dataset,
-                  geocoded to city (title/summary match) or known org HQ.
-  2. assets     — curated Swedish critical-infrastructure + major-endpoint
+                  geocoded to a city (title/summary match, including Swedish
+                  genitive forms like "Oskarshamns kommun") or a known org HQ.
+                  Incidents with no resolvable single location are plotted as a
+                  Sweden-wide marker ("Hela Sverige"), not a fake city dot.
+  2. exposure   — in-focus product families (CVEs on the CISA KEV catalogue or
+                  with EPSS >= 0.5), each with a Swedish internet-facing host
+                  count broken down by city. Built by bin/vulnmap-focus.py from
+                  Shodan host/count + facets=city (country:SE). These are
+                  AGGREGATES, not individual host records — per-host banners
+                  require a Shodan membership plan (the free OSS tier allows
+                  counts and city facets only).
+  3. assets     — curated Swedish critical-infrastructure + major-endpoint
                   registry (airports, ports, nuclear plants, grid, universities,
                   agencies, municipalities, major companies). Coordinates are
                   approximate (city-level); sector classified by ownership/type.
+  4. shodan     — optional live per-host scan endpoints from bin/shodan-se-fetch.py
+                  (currently empty on the OSS tier; merged when present).
 
-Upgrade path: bin/shodan-se-fetch.py (needs a free Shodan API key) replaces the
-curated asset layer with live internet-wide scan endpoints (IP/port/banner/version
--> CVE match). The dashboard consumes the same GeoJSON schema either way.
+The in-focus registry + exposure counts are produced by bin/vulnmap-focus.py and
+written to site/data/vulnmap-focus.json; this builder merges that file if present.
 
 Outputs:
   ~/lab-archive/site/vulnmap.html          (self-contained dashboard)
@@ -69,6 +81,8 @@ ORG_GEO = {
     "imy": ("Stockholm", 59.3293, 18.0686),
     "integritetsskyddsmyndigheten": ("Stockholm", 59.3293, 18.0686),
     "holy greens": ("Stockholm", 59.3293, 18.0686),
+    "caia cosmetics": ("Stockholm", 59.3293, 18.0686),
+    "caia": ("Stockholm", 59.3293, 18.0686),
     "göta court of appeal": ("Jönköping", 57.3613, 14.1562),
     "göta hovrätt": ("Jönköping", 57.3613, 14.1562),
 }
@@ -79,17 +93,27 @@ def _norm(s):
 
 
 def geocode_incident(rec):
-    """Return (place_label, lat, lon) or (None, None, None)."""
+    """Return (place_label, lat, lon, national) or (None, None, None, False).
+
+    national=True means no single city could be resolved and the incident is
+    best shown as a Sweden-wide marker (e.g. "still hitting ~130 chains").
+    """
     txt = _norm((rec.get("title", "") or "") + " " + (rec.get("summary") or ""))
-    # 1. explicit city in text
+    # 1. explicit city in text. Swedish forms cities in the genitive with a
+    #    trailing -s ("Oskarshamns kommun", "Nykvarns kommun", "Göteborgs hamn"),
+    #    so allow an optional trailing s on the word-boundary match.
     for name, (lat, lon) in CITY.items():
-        if re.search(r"\b" + re.escape(name.strip()) + r"\b", txt):
-            return (name.strip().capitalize(), lat, lon)
+        nm = name.strip()
+        if not nm:
+            continue
+        if re.search(r"\b" + re.escape(nm) + r"s?\b", txt):
+            return (nm.capitalize(), lat, lon, False)
     # 2. known org HQ
     for org, (place, lat, lon) in ORG_GEO.items():
         if org in txt:
-            return (place, lat, lon)
-    return (None, None, None)
+            return (place, lat, lon, False)
+    # 3. no location resolvable -> national-scale marker (caller labels it)
+    return (None, None, None, True)
 
 
 def sector_zone(sector_val):
@@ -202,6 +226,16 @@ ASSETS = [
     ("Norce", "insure-tech", "private", "Uppsala", 59.8586, 17.6389, "Weather/insurance AI; AI-driven attack Dec 2026."),
     ("Caia Cosmetics", "retail", "private", "Stockholm", 59.3293, 18.0686, "Customer data exposed via review platform Dec 2026."),
     ("Holy Greens", "food-service", "private", "Stockholm", 59.3293, 18.0686, "Supplier breach exposed customer/order data Dec 2026."),
+    # --- registry expansion 2026-12-21: national-transport + resource + research coverage (NIS2 sectors thin above)
+    ("Trafikverket", "transport-agency", "public", "Borlänge", 60.4859, 15.4337, "National rail/road administrator; traffic-info and rail-system endpoints."),
+    ("SJ AB", "rail", "public", "Stockholm", 59.3293, 18.0686, "State-owned national passenger rail operator."),
+    ("SL (Storstockholms Lokaltrafik)", "transit", "public", "Stockholm", 59.3293, 18.0686, "Regional public-transit operator; travel-card data estate."),
+    ("Västtrafik", "transit", "public", "Göteborg", 57.7089, 11.9746, "Regional public-transit operator (west Sweden)."),
+    ("Öresundsbro Konsortiet", "infrastructure", "private", "Malmö", 55.6050, 13.0038, "Öresund bridge/tunnel consortium; Swedish-Danish fixed link."),
+    ("Esrange / Swedish Space Corporation", "space", "public", "Kiruna", 67.8886, 21.0837, "Sounding-rocket range + space services; NIS2 space segment."),
+    ("LKAB", "mining", "public", "Kiruna", 67.8558, 20.2254, "State-owned iron-ore producer; Kiruna/Gällivare operations."),
+    ("SSAB", "steel", "private", "Stockholm", 59.3293, 18.0686, "Steel manufacturer; fossil-steel programs, large OT estate."),
+    ("FOI (Totalforsvarsmyndigheten)", "defence-research", "public", "Stockholm", 59.3293, 18.0686, "Swedish defence research agency; cyber defence analysis."),
 ]
 
 
@@ -269,21 +303,30 @@ def build():
     # incidents
     inc_counts = {"public": 0, "private": 0, "mixed": 0, "unknown": 0}
     geocoded = 0
+    nat_n = 0
     for r in load_sweden_incidents():
         zone = sector_zone(r.get("sector"))
         inc_counts[zone] = inc_counts.get(zone, 0) + 1
-        place, lat, lon = geocode_incident(r)
-        if lat is not None:
+        place, lat, lon, nat = geocode_incident(r)
+        is_nat = bool(nat)
+        if not is_nat:
             geocoded += 1
+        else:
+            # no single city resolvable -> Sweden-wide marker, lightly jittered so
+            # several national incidents do not stack on one pixel.
+            nat_n += 1
+            place = place or "Hela Sverige (national-scale)"
+            lat, lon = 62.0 + (nat_n % 4) * 0.18, 15.0 + ((nat_n * 2) % 4) * 0.22
         features.append({
             "type": "Feature",
-            "geometry": {"type": "Point", "coordinates": [lon, lat] if lat is not None else [15.0, 62.0]},
+            "geometry": {"type": "Point", "coordinates": [lon, lat]},
             "properties": {
                 "layer": "incident",
                 "name": (r.get("title") or "")[:120],
                 "zone": zone,
                 "place": place,
-                "geocoded": lat is not None,
+                "geocoded": not is_nat,
+                "national": is_nat,
                 "date": r.get("date"),
                 "sector_raw": r.get("sector"),
                 "cve_ids": r.get("cve_ids") or [],
@@ -325,13 +368,59 @@ def build():
             print(f"merged shodan layer: {shodan_total} live endpoints")
         except Exception as e:
             print(f"shodan merge skipped: {e}", file=sys.stderr)
+    # in-focus exposure layer (city clusters from vulnmap-focus.py). One marker
+    # per (product family, city) pair; count = Shodan host/count for that
+    # product in Sweden, broken down by city. NOT individual host records —
+    # per-host banners need a Shodan membership plan.
+    focus_path = os.path.join(DATA_DIR, "vulnmap-focus.json")
+    focus = None
+    exp_families = 0
+    exp_city_points = 0
+    exp_sum_total = 0
+    if os.path.exists(focus_path):
+        try:
+            with open(focus_path) as f:
+                focus = json.load(f)
+            for fam in focus.get("families", []):
+                exp_families += 1
+                exp_sum_total += fam.get("total_se") or 0
+                colour = fam.get("colour", "#58a6ff")
+                for c in fam.get("cities", []):
+                    if c.get("lat") is None or c.get("lon") is None:
+                        continue
+                    exp_city_points += 1
+                    features.append({
+                        "type": "Feature",
+                        "geometry": {"type": "Point", "coordinates": [c["lon"], c["lat"]]},
+                        "properties": {
+                            "layer": "exposure",
+                            "name": "%s — %s" % (fam.get("label", "?"), c.get("city", "?")),
+                            "zone": "unknown",
+                            "family": fam.get("family"),
+                            "label": fam.get("label"),
+                            "category": fam.get("category"),
+                            "colour": colour,
+                            "city": c.get("city"),
+                            "count": c.get("count"),
+                            "total_se": fam.get("total_se"),
+                            "cves": fam.get("cves") or [],
+                            "note": "Shodan host count (country:SE). Aggregate, not individual hosts.",
+                        },
+                    })
+            print(f"merged focus exposure layer: {exp_families} families, "
+                  f"{exp_city_points} city points")
+        except Exception as e:
+            print(f"focus merge skipped: {e}", file=sys.stderr)
     fc = {
         "type": "FeatureCollection",
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "counts": {
-            "incidents": {"total": sum(inc_counts.values()), "geocoded": geocoded, **inc_counts},
+            "incidents": {"total": sum(inc_counts.values()), "geocoded": geocoded,
+                          "national": nat_n, **inc_counts},
             "assets": {"total": sum(asst_counts.values()), **asst_counts},
             "shodan": {"total": shodan_total, **shodan_counts},
+            "exposure": {"families": exp_families, "city_points": exp_city_points,
+                         "sum_family_totals": exp_sum_total},
         },
         "features": features,
     }
@@ -383,6 +472,12 @@ HTML = r"""<!DOCTYPE html>
   .legend-row { display:flex; align-items:center; gap:8px; font-size:13px; padding:3px 0; }
   .note { font-size:11px; color:var(--muted); line-height:1.5; }
   .cve { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:#79c0ff; }
+  details.fam { border-top:1px solid var(--border); padding:7px 0; }
+  details.fam summary { cursor:pointer; display:flex; align-items:center; gap:8px; font-size:13px; list-style:none; }
+  details.fam summary::-webkit-details-marker { display:none; }
+  details.fam summary::before { content:"\25B8"; color:var(--muted); font-size:11px; }
+  details.fam[open] summary::before { content:"\25BE"; }
+  details.fam .fam-body { padding:7px 0 2px 20px; }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:var(--panel); color:var(--text); }
   .leaflet-popup-content { font-size:13px; line-height:1.5; }
   .pop-name { font-weight:600; margin-bottom:4px; }
@@ -404,9 +499,10 @@ HTML = r"""<!DOCTYPE html>
     <p class="sub" style="margin:0 0 10px">
       <a href="./index.html" style="color:var(--text)">&larr; Lab dashboard</a>
       &middot; <a href="https://github.com/makise-lab/sweden-vuln-map" style="color:var(--text)">repository</a></p>
-    <p class="sub">Potentially vulnerable endpoints in Sweden, toggleable by sector zone.
-       Seed data: lab threat-dataset incidents + curated critical-asset registry.
-       Live internet-wide scan endpoints arrive when a Shodan API key is wired in.</p>
+    <p class="sub">Two questions, one map: <b>where incidents happened</b>, and
+       <b>which vulnerable systems are exposed</b> for the CVEs in focus. Incidents come
+       from the lab threat dataset; exposure counts come from Shodan host counts per
+       product family (country:SE).</p>
 
     <div class="panel">
       <h2>Zone toggle</h2>
@@ -425,13 +521,15 @@ HTML = r"""<!DOCTYPE html>
     </div>
 
     <div class="panel">
-      <h2>Layer</h2>
+      <h2>Layers</h2>
       <label class="zone"><input type="checkbox" id="t-incidents" checked/>
-        Incident locations <span class="count" id="c-inc"></span></label>
+        Incidents that happened <span class="count" id="c-inc"></span></label>
+      <label class="zone"><input type="checkbox" id="t-exposure" checked/>
+        Vulnerable systems (in-focus) <span class="count" id="c-exp"></span></label>
       <label class="zone"><input type="checkbox" id="t-assets" checked/>
         Critical-asset registry <span class="count" id="c-asst"></span></label>
       <label class="zone"><input type="checkbox" id="t-shodan" checked/>
-        Live scans (Shodan) <span class="count" id="c-shodan"></span></label>
+        Live scan endpoints (Shodan) <span class="count" id="c-shodan"></span></label>
     </div>
 
     <div class="panel">
@@ -441,25 +539,26 @@ HTML = r"""<!DOCTYPE html>
     </div>
 
     <div class="panel">
-      <h2>Recent critical CVE context</h2>
-      <div class="note">Swedish exposure is tied to the lab's KEV / threat-feed pipeline.
-        Current high-attention items this week include the December Apache Tomcat
-        vulnerability cluster and the CISA KEV additions tracked in
-        <span class="cve">#vuln-watch</span>. Endpoints above are tagged to incidents
-        where the dataset carries CVE identifiers.</div>
+      <h2>Vulnerabilities in focus</h2>
+      <div class="note" id="focus-note">Loading focus registry…</div>
+      <div id="focus-families"></div>
     </div>
 
     <div class="panel">
       <h2>Data &amp; method</h2>
       <div class="note">
         <span class="badge">incidents: lab threat dataset</span>
-        <span class="badge">assets: curated registry</span>
-        <span class="badge">coords: approximate</span><br/><br/>
-        Coordinates are city-level approximations. Sector zone is classified by
-        ownership/type (state, municipal, university, agency → public; company,
-        bank, retailer, operator → private). This is a seed map, not a scan: live
-        host/port/banner endpoints require a Shodan API key (free tier), after which
-        <span class="cve">bin/shodan-se-fetch.py</span> refreshes the same GeoJSON.
+        <span class="badge">exposure: Shodan host counts</span>
+        <span class="badge">assets: curated registry</span><br/><br/>
+        <b>Incidents</b> are geocoded from the dataset (city mentioned in title/summary,
+        including Swedish genitive forms like "Oskarshamns kommun", or a known org HQ).
+        Incidents with no resolvable single location are shown as a Sweden-wide marker
+        ("Hela Sverige"). <b>Exposure</b> counts are Shodan <span class="cve">host/count</span>
+        totals per product family for <span class="cve">country:SE</span>, broken down by
+        city — aggregates, not individual hosts (per-host banners need a Shodan membership
+        plan; the free OSS tier allows counts + city facets). A CVE is "in focus" if it is
+        on the CISA KEV catalogue or has EPSS ≥ 0.5. Refresh exposure with
+        <span class="cve">bin/vulnmap-focus.py</span> (cached 7 days).
       </div>
     </div>
   </div>
@@ -468,7 +567,7 @@ HTML = r"""<!DOCTYPE html>
 
 <script>
 const DATA = __GEOJSON__;
-
+const FOCUS = __FOCUS__;
 const ZONE_COLOR = { public:"#4a9eff", private:"#ff9f43", unknown:"#8b949e", mixed:"#a78bfa" };
 const map = L.map("map").setView([63.0, 16.5], 5);
 
@@ -498,20 +597,38 @@ window.addEventListener("resize", function(){ map.invalidateSize(); });
 
 const groups = { public:L.layerGroup(), private:L.layerGroup(), unknown:L.layerGroup(), mixed:L.layerGroup() };
 Object.values(groups).forEach(g=>g.addTo(map));
+// Exposure markers live in their own group so they are controlled only by the
+// #t-exposure toggle, not by the sector-zone toggles (a product family is not a
+// sector zone; a Tomcat host could sit in any sector).
+const exposureGroup = L.layerGroup();
+exposureGroup.addTo(map);
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
 
 function popupHtml(p){
-  let h = `<div class="pop-name">${esc(p.name)}</div>`;
+  let h;
+  if(p.layer==="exposure"){
+    h = `<div class="pop-name">${esc(p.label)} &mdash; ${esc(p.city)}</div>`;
+    h += `<div class="pop-meta">${esc(p.category||"")} &middot; ${p.count!=null?p.count.toLocaleString():"?"} hosts in ${esc(p.city)}</div>`;
+    h += `<div>National total (Sweden): <b>${p.total_se!=null?p.total_se.toLocaleString():"?"}</b> hosts</div>`;
+    if(p.cves && p.cves.length) h += `<div style="margin-top:6px">in-focus CVEs: `+p.cves.map(c=>`<span class="cve">${esc(c)}</span>`).join(" ")+`</div>`;
+    h += `<div class="pop-meta" style="margin-top:6px">Shodan host count (country:SE) &mdash; aggregate, not individual hosts. Per-host banners need a Shodan membership plan.</div>`;
+    return h;
+  }
+  h = `<div class="pop-name">${esc(p.name)}</div>`;
   h += `<span class="pop-zone z-${p.zone}">${esc(p.zone)}</span>`;
   if(p.layer==="incident"){
-    h += `<div class="pop-meta">${esc(p.date||"")} · ${esc(p.place||"location n/a")}</div>`;
+    if(p.national){
+      h += `<div class="pop-meta">${esc(p.date||"")} &middot; national-scale (no single location)</div>`;
+    } else {
+      h += `<div class="pop-meta">${esc(p.date||"")} &middot; ${esc(p.place||"location n/a")}</div>`;
+    }
     if(p.summary) h += `<div>${esc(p.summary)}</div>`;
     if(p.cve_ids && p.cve_ids.length) h += `<div style="margin-top:6px">`+p.cve_ids.map(c=>`<span class="cve">${esc(c)}</span>`).join(" ")+`</div>`;
-    h += `<div class="pop-meta" style="margin-top:6px"><a href="./activity.html#f=all&q=${encodeURIComponent(p.name)}">view in threat board →</a></div>`;
+    h += `<div class="pop-meta" style="margin-top:6px"><a href="./activity.html#f=all&q=${encodeURIComponent(p.name)}">view in threat board &rarr;</a></div>`;
     if(p.sources && p.sources.length) h += `<div class="pop-meta" style="margin-top:6px">source: ${esc(p.sources[0])}</div>`;
   } else {
-    h += `<div class="pop-meta">${esc(p.type||"")} · ${esc(p.place||"")}${p.approx?" · approx":""}</div>`;
+    h += `<div class="pop-meta">${esc(p.type||"")} &middot; ${esc(p.place||"")}${p.approx?" &middot; approx":""}</div>`;
     if(p.note) h += `<div>${esc(p.note)}</div>`;
   }
   return h;
@@ -520,15 +637,27 @@ function popupHtml(p){
 let markers = [];
 DATA.features.forEach(f=>{
   const p = f.properties;
-  const m = L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], {
-    radius: p.layer==="asset" ? 6 : 7,
-    color: ZONE_COLOR[p.zone]||ZONE_COLOR.unknown,
-    weight:1.5, fillColor: ZONE_COLOR[p.zone]||ZONE_COLOR.unknown, fillOpacity:0.75
-  });
+  const lat = f.geometry.coordinates[1], lon = f.geometry.coordinates[0];
+  let m;
+  if(p.layer==="exposure"){
+    // bubble size scales with the (log) host count; colour identifies the family
+    const r = Math.max(6, Math.min(22, 5 + Math.log10((p.count||1)+1)*3.5));
+    m = L.circleMarker([lat, lon], {
+      radius:r, color:p.colour||"#58a6ff", weight:1.5,
+      fillColor:p.colour||"#58a6ff", fillOpacity:0.55
+    });
+  } else {
+    m = L.circleMarker([lat, lon], {
+      radius: p.layer==="asset" ? 6 : 7,
+      color: ZONE_COLOR[p.zone]||ZONE_COLOR.unknown,
+      weight:1.5, fillColor: ZONE_COLOR[p.zone]||ZONE_COLOR.unknown, fillOpacity:0.75
+    });
+  }
   m.bindPopup(popupHtml(p), {maxWidth:320});
-  m._zone = p.zone; m._layer = p.layer;
+  m._zone = p.zone || "unknown"; m._layer = p.layer;
   m._name = String(p.name || "").toLowerCase();
-  groups[p.zone].addLayer(m);
+  if(p.layer==="exposure") exposureGroup.addLayer(m);
+  else groups[p.zone].addLayer(m);
   markers.push(m);
 });
 (function focusFromHash(){
@@ -557,6 +686,7 @@ setCount("c-unknown", cc.incidents?cc.incidents.unknown:0);
 setCount("c-inc", cc.incidents?cc.incidents.total:0);
 setCount("c-asst", cc.assets?cc.assets.total:0);
 setCount("c-shodan", cc.shodan?cc.shodan.total:0);
+setCount("c-exp", cc.exposure?cc.exposure.city_points:0);
 
 // zone toggles - zoneOn is the source of truth for zone visibility
 const zoneOn={public:true,private:true,mixed:true,unknown:true};
@@ -568,25 +698,57 @@ const zoneOn={public:true,private:true,mixed:true,unknown:true};
     applyLayerFilter();
   });
 });
-// layer toggles (incidents vs assets) - filter markers by layer flag
+// layer toggles (incidents vs exposure vs assets vs shodan) - filter markers by layer flag
 function applyLayerFilter(){
   const showInc=document.getElementById("t-incidents").checked;
   const showAsst=document.getElementById("t-assets").checked;
+  const expCb=document.getElementById("t-exposure");
+  const showExp=expCb?expCb.checked:true;
   const shodanCb=document.getElementById("t-shodan");
   const showShodan=shodanCb?shodanCb.checked:true;
   markers.forEach(m=>{
-    const inZone=zoneOn[m._zone];
-    let want;
-    if(m._layer==="incident") want = showInc&&inZone;
-    else if(m._layer==="asset") want = showAsst&&inZone;
-    else want = showShodan&&inZone;
-    if(want && !groups[m._zone].hasLayer(m)) groups[m._zone].addLayer(m);
-    if(!want && groups[m._zone].hasLayer(m)) groups[m._zone].removeLayer(m);
+    let want, grp;
+    if(m._layer==="exposure"){
+      want=showExp; grp=exposureGroup;   // exposure ignores sector-zone toggles
+    } else {
+      const inZone=zoneOn[m._zone];
+      grp=groups[m._zone];
+      if(m._layer==="incident") want=showInc&&inZone;
+      else if(m._layer==="asset") want=showAsst&&inZone;
+      else want=showShodan&&inZone;
+    }
+    if(want && !grp.hasLayer(m)) grp.addLayer(m);
+    if(!want && grp.hasLayer(m)) grp.removeLayer(m);
   });
 }
 document.getElementById("t-incidents").addEventListener("change",applyLayerFilter);
 document.getElementById("t-assets").addEventListener("change",applyLayerFilter);
 document.getElementById("t-shodan").addEventListener("change",applyLayerFilter);
+document.getElementById("t-exposure").addEventListener("change",applyLayerFilter);
+
+// Render the in-focus registry: one expandable row per product family with its
+// Swedish host count, top cities, and the CVEs driving it. Data comes from
+// vulnmap-focus.py via FOCUS.
+(function renderFocus(){
+  const note=document.getElementById("focus-note");
+  const box=document.getElementById("focus-families");
+  if(!note||!box) return;
+  if(!FOCUS||!FOCUS.families){
+    note.textContent="No focus data yet. Run bin/vulnmap-focus.py to build it.";
+    return;
+  }
+  note.innerHTML="<b>"+(FOCUS.in_focus_count||0)+"</b> CVEs in focus (CISA KEV or EPSS &ge; 0.5), across <b>"+
+    (FOCUS.families||[]).length+"</b> product families with Swedish exposure. Counts are Shodan host totals for country:SE.";
+  const fams=(FOCUS.families||[]).slice().sort((a,b)=>(b.total_se||0)-(a.total_se||0));
+  box.innerHTML=fams.map(f=>{
+    const cities=(f.cities||[]).slice(0,6).map(c=>esc(c.city)+" "+(c.count!=null?c.count.toLocaleString():"?")).join(" &middot; ");
+    const cves=(f.cves||[]).map(c=>'<span class="cve">'+esc(c)+"</span>").join(" ");
+    return '<details class="fam"><summary><span class="swatch" style="background:'+esc(f.colour)+'"></span>'+
+      '<b>'+esc(f.label)+'</b><span class="count">'+(f.total_se!=null?f.total_se.toLocaleString():"?")+' hosts</span></summary>'+
+      '<div class="fam-body"><div class="note">'+(cities||"no geocoded cities")+'</div>'+
+      '<div style="margin-top:5px">'+cves+'</div></div></details>';
+  }).join("");
+})();
 </script>
 </body>
 </html>
@@ -597,11 +759,21 @@ def write_html(fc):
     html = HTML.replace("__GEOJSON__", json.dumps(fc, ensure_ascii=False))
     border = fetch_sweden_border()
     html = html.replace("__SWE_BORDER__", json.dumps(border) if border else "null")
+    focus_path = os.path.join(DATA_DIR, "vulnmap-focus.json")
+    focus = None
+    if os.path.exists(focus_path):
+        try:
+            with open(focus_path) as f:
+                focus = json.load(f)
+        except Exception:
+            focus = None
+    html = html.replace("__FOCUS__", json.dumps(focus, ensure_ascii=False) if focus else "null")
     out = os.path.join(SITE, "vulnmap.html")
     with open(out, "w") as f:
         f.write(html)
     print("html:", out, os.path.getsize(out), "bytes",
-          "| border:", ("embedded" if border else "none"))
+          "| border:", ("embedded" if border else "none"),
+          "| focus:", ("embedded" if focus else "none"))
 
 
 if __name__ == "__main__":
