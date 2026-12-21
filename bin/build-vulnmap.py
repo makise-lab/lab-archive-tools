@@ -22,7 +22,7 @@ Outputs:
 
 Stdlib only. No network required for the seed build.
 """
-import json, os, re, sys, datetime
+import json, os, re, sys, datetime, urllib.request
 
 SITE = os.path.expanduser("~/lab-archive/site")
 DATA_DIR = os.path.join(SITE, "data")
@@ -224,6 +224,46 @@ def load_sweden_incidents():
     return recs
 
 
+def fetch_sweden_border():
+    """Sweden border GeoJSON for the tile-independent base outline.
+
+    Fetched at build time (simple, public-domain source); cached to disk so
+    later builds stay offline. Returns a compact FeatureCollection or None
+    (the dashboard then simply omits the outline and relies on tiles).
+    """
+    cache = os.path.join(DATA_DIR, "sweden-border.geojson")
+    if os.path.exists(cache):
+        try:
+            with open(cache) as f:
+                return json.load(f)
+        except Exception:
+            pass
+    urls = [
+        "https://raw.githubusercontent.com/johan/world.geo.json/master/countries/SWE.geo.json",
+        "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries/SWE.geo.json",
+    ]
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "MakiseLab-vulnmap/1.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                j = json.loads(r.read().decode("utf-8", "replace"))
+            if j.get("type") == "FeatureCollection" and j.get("features"):
+                compact = {"type": "FeatureCollection", "features": [
+                    {"type": "Feature", "geometry": f["geometry"], "properties": {}}
+                    for f in j["features"] if f.get("geometry")
+                ]}
+                try:
+                    os.makedirs(DATA_DIR, exist_ok=True)
+                    with open(cache, "w") as f:
+                        json.dump(compact, f, ensure_ascii=False)
+                except Exception:
+                    pass
+                return compact
+        except Exception:
+            continue
+    return None
+
+
 def build():
     features = []
     # incidents
@@ -309,6 +349,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
 <title>Sweden Vulnerability-Exposure Map — Makise Lab</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -384,6 +425,20 @@ HTML = r"""<!DOCTYPE html>
     </div>
 
     <div class="panel">
+      <h2>Basemap</h2>
+      <select id="basemap" style="width:100%;padding:7px;background:var(--bg);color:var(--text);
+        border:1px solid var(--border);border-radius:6px;font-size:13px">
+        <option value="osmproxy" selected>OpenStreetMap &mdash; lab proxy (default)</option>
+        <option value="carto">OpenStreetMap data &mdash; CartoDB (universal)</option>
+        <option value="osm">OpenStreetMap &mdash; direct</option>
+        <option value="wm">Wikimedia (OSM) &mdash; overview only, zoom &le; 6</option>
+      </select>
+      <div class="note" style="margin-top:8px">OSM's volunteer servers may block tile
+        requests ("Access blocked"). Switch host here if the map goes dark &mdash; the
+        country outline and markers stay visible regardless.</div>
+    </div>
+
+    <div class="panel">
       <h2>Recent critical CVE context</h2>
       <div class="note">Swedish exposure is tied to the lab's KEV / threat-feed pipeline.
         Current high-attention items this week include the December Apache Tomcat
@@ -414,9 +469,57 @@ const DATA = __GEOJSON__;
 
 const ZONE_COLOR = { public:"#4a9eff", private:"#ff9f43", unknown:"#8b949e", mixed:"#a78bfa" };
 const map = L.map("map").setView([63.0, 16.5], 5);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution:"&copy; OpenStreetMap contributors", subdomains:"abc", maxZoom:19
-}).addTo(map);
+
+// Tile-independent base outline (Sweden) so the map stays readable even if
+// every tile host blocks us. Embedded at build time; null if the fetch failed.
+const SWE_BORDER = __SWE_BORDER__;
+if (SWE_BORDER) {
+  L.geoJSON(SWE_BORDER, {
+    style: { color:"#79c0ff", weight:1.5, opacity:0.9, fillColor:"#388bfd", fillOpacity:0.10 },
+    interactive: false
+  }).addTo(map);
+}
+
+// Swappable basemap. Default routes tiles through the lab-archive server's
+// OSM proxy (/tiles/...): OSM's volunteer servers 403 some client paths but
+// trust the VM's egress IP, and the proxy caches. When the page is served over
+// http(s) the proxy is same-origin; opened as a local file it falls back to the
+// VM's LAN address. Direct OSM + Wikimedia stay available as fallbacks.
+const PROXY_BASE = (location.protocol==="http:"||location.protocol==="https:")
+  ? location.origin : "http://10.20.0.10:8080";
+const TILE_SOURCES = {
+  osmproxy: { url:PROXY_BASE + "/tiles/{z}/{x}/{y}.png",
+         attr:"&copy; OpenStreetMap contributors (via lab proxy)", maxZoom:19 },
+  carto: { url:"https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
+         attr:"&copy; OpenStreetMap contributors &copy; CARTO", maxZoom:19 },
+  osm: { url:"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+         attr:"&copy; OpenStreetMap contributors", subdomains:"abc", maxZoom:19 },
+  wm:  { url:"https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png",
+         attr:"&copy; Wikimedia maps &mdash; &copy; OpenStreetMap contributors", maxZoom:19 }
+};
+let tileLayer = null;
+let basemapKey = "osmproxy";
+function setBasemap(key){
+  if (tileLayer) map.removeLayer(tileLayer);
+  basemapKey = key;
+  const s = TILE_SOURCES[key] || TILE_SOURCES.osmproxy;
+  const opts = { attribution:s.attr, maxZoom:s.maxZoom };
+  if (s.subdomains) opts.subdomains = s.subdomains;
+  tileLayer = L.tileLayer(s.url, opts);
+  if (key === "osmproxy") {
+    // If the VM proxy is unreachable from this viewer (zero tiles load), fall
+    // back once to the universal CartoDB source so the map still renders.
+    let loadedAny = false;
+    tileLayer.on('tileload', function(){ loadedAny = true; });
+    tileLayer.on('tileerror', function onErr(){
+      if (basemapKey !== "osmproxy") return;
+      tileLayer.off('tileerror', onErr);
+      if (!loadedAny) setBasemap("carto");
+    });
+  }
+  tileLayer.addTo(map);
+}
+setBasemap("osmproxy");
 
 const groups = { public:L.layerGroup(), private:L.layerGroup(), unknown:L.layerGroup(), mixed:L.layerGroup() };
 Object.values(groups).forEach(g=>g.addTo(map));
@@ -487,6 +590,7 @@ function applyLayerFilter(){
 document.getElementById("t-incidents").addEventListener("change",applyLayerFilter);
 document.getElementById("t-assets").addEventListener("change",applyLayerFilter);
 document.getElementById("t-shodan").addEventListener("change",applyLayerFilter);
+document.getElementById("basemap").addEventListener("change",function(e){ setBasemap(e.target.value); });
 </script>
 </body>
 </html>
@@ -495,10 +599,13 @@ document.getElementById("t-shodan").addEventListener("change",applyLayerFilter);
 
 def write_html(fc):
     html = HTML.replace("__GEOJSON__", json.dumps(fc, ensure_ascii=False))
+    border = fetch_sweden_border()
+    html = html.replace("__SWE_BORDER__", json.dumps(border) if border else "null")
     out = os.path.join(SITE, "vulnmap.html")
     with open(out, "w") as f:
         f.write(html)
-    print("html:", out, os.path.getsize(out), "bytes")
+    print("html:", out, os.path.getsize(out), "bytes",
+          "| border:", ("embedded" if border else "none"))
 
 
 if __name__ == "__main__":
