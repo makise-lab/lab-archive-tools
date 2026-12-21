@@ -89,6 +89,8 @@ FAMILIES = {
                  ["CVE-2024-38474"]),
     "iis":      ("Microsoft IIS", 'country:SE product:"Microsoft IIS"', "web-server", "#58a6ff",
                  ["CVE-2026-145705", "CVE-2026-105519", "CVE-2026-142748"]),
+    "aspnet":   ("ASP.NET / .NET", 'country:SE http.component:"ASP.NET"', "web-framework", "#58a6ff",
+                 ["CVE-2026-142748"]),
     "windows":  ("Windows", 'country:SE os:"Windows"', "operating-system", "#a371f7",
                  ["CVE-2026-105519", "CVE-2026-145705"]),
     "grafana":  ("Grafana", 'country:SE product:"Grafana"', "application", "#3fb950",

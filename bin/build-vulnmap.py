@@ -490,6 +490,15 @@ HTML = r"""<!DOCTYPE html>
   a { color:#58a6ff; }
   .badge { display:inline-block; background:#21262d; border:1px solid var(--border); border-radius:6px;
            padding:2px 8px; font-size:11px; color:var(--muted); margin:2px 4px 2px 0; }
+  .potvuln { display:inline-block; background:rgba(210,153,34,.16); border:1px solid #d29922;
+             color:#d29922; border-radius:6px; padding:1px 8px; font-size:11px;
+             font-weight:600; letter-spacing:.03em; margin:2px 0 5px; }
+  #win-presets { display:flex; gap:6px; margin-bottom:8px; }
+  .wbtn { flex:1; background:#21262d; border:1px solid var(--border); color:var(--muted);
+          border-radius:6px; padding:5px 0; font-size:12px; cursor:pointer; }
+  .wbtn.active { background:#1f6feb; border-color:#1f6feb; color:#fff; }
+  #timeline svg { width:100%; display:block; }
+  #timeline .tl-bar { cursor:pointer; }
 </style>
 </head>
 <body>
@@ -500,9 +509,11 @@ HTML = r"""<!DOCTYPE html>
       <a href="./index.html" style="color:var(--text)">&larr; Lab dashboard</a>
       &middot; <a href="https://github.com/makise-lab/sweden-vuln-map" style="color:var(--text)">repository</a></p>
     <p class="sub">Two questions, one map: <b>where incidents happened</b>, and
-       <b>which vulnerable systems are exposed</b> for the CVEs in focus. Incidents come
-       from the lab threat dataset; exposure counts come from Shodan host counts per
-       product family (country:SE).</p>
+       <b>which potentially vulnerable systems are exposed</b> for the CVEs in focus.
+       Incidents come from the lab threat dataset; exposure counts come from Shodan host
+       counts per product family (country:SE). The free Shodan tier does not expose software
+       versions, so a detected product family is classified <b>potentially vulnerable</b>
+       rather than confirmed.</p>
 
     <div class="panel">
       <h2>Zone toggle</h2>
@@ -525,11 +536,26 @@ HTML = r"""<!DOCTYPE html>
       <label class="zone"><input type="checkbox" id="t-incidents" checked/>
         Incidents that happened <span class="count" id="c-inc"></span></label>
       <label class="zone"><input type="checkbox" id="t-exposure" checked/>
-        Vulnerable systems (in-focus) <span class="count" id="c-exp"></span></label>
+        Potentially vulnerable (in-focus) <span class="count" id="c-exp"></span></label>
       <label class="zone"><input type="checkbox" id="t-assets" checked/>
         Critical-asset registry <span class="count" id="c-asst"></span></label>
       <label class="zone"><input type="checkbox" id="t-shodan" checked/>
-        Live scan endpoints (Shodan) <span class="count" id="c-shodan"></span></label>
+        Shodan scan endpoints <span class="count" id="c-shodan"></span></label>
+    </div>
+
+    <div class="panel">
+      <h2>Time window &middot; incidents</h2>
+      <div class="note" style="margin-bottom:8px">
+        Default view: <b>last 24 hours</b> of the dataset. Click a bar to go back in
+        time; use the presets to widen. The timeline spans every dated incident.
+      </div>
+      <div id="win-presets">
+        <button class="wbtn active" data-days="1" type="button">24h</button>
+        <button class="wbtn" data-days="7" type="button">7d</button>
+<button class="wbtn" data-days="0" type="button">All</button>
+      </div>
+      <div id="timeline"></div>
+      <div class="note" id="win-label" style="margin-top:6px"></div>
     </div>
 
     <div class="panel">
@@ -556,7 +582,10 @@ HTML = r"""<!DOCTYPE html>
         ("Hela Sverige"). <b>Exposure</b> counts are Shodan <span class="cve">host/count</span>
         totals per product family for <span class="cve">country:SE</span>, broken down by
         city — aggregates, not individual hosts (per-host banners need a Shodan membership
-        plan; the free OSS tier allows counts + city facets). A CVE is "in focus" if it is
+        plan; the free OSS tier allows counts + city facets). A detected family is therefore
+        classified <b>potentially vulnerable</b> — the product (e.g. ASP.NET/.NET, IIS, Tomcat)
+        is present, but the OSS tier does not expose versions, so a specific vulnerable version
+        cannot be verified. A CVE is "in focus" if it is
         on the CISA KEV catalogue or has EPSS ≥ 0.5. Refresh exposure with
         <span class="cve">bin/vulnmap-focus.py</span> (cached 7 days).
       </div>
@@ -609,10 +638,11 @@ function popupHtml(p){
   let h;
   if(p.layer==="exposure"){
     h = `<div class="pop-name">${esc(p.label)} &mdash; ${esc(p.city)}</div>`;
+    h += `<div><span class="potvuln">&#9888; POTENTIALLY VULNERABLE</span></div>`;
     h += `<div class="pop-meta">${esc(p.category||"")} &middot; ${p.count!=null?p.count.toLocaleString():"?"} hosts in ${esc(p.city)}</div>`;
     h += `<div>National total (Sweden): <b>${p.total_se!=null?p.total_se.toLocaleString():"?"}</b> hosts</div>`;
     if(p.cves && p.cves.length) h += `<div style="margin-top:6px">in-focus CVEs: `+p.cves.map(c=>`<span class="cve">${esc(c)}</span>`).join(" ")+`</div>`;
-    h += `<div class="pop-meta" style="margin-top:6px">Shodan host count (country:SE) &mdash; aggregate, not individual hosts. Per-host banners need a Shodan membership plan.</div>`;
+    h += `<div class="pop-meta" style="margin-top:6px">Product family detected; version not confirmed (the Shodan OSS tier returns counts, not banners). Aggregate host count for country:SE, not individual hosts.</div>`;
     return h;
   }
   h = `<div class="pop-name">${esc(p.name)}</div>`;
@@ -655,6 +685,7 @@ DATA.features.forEach(f=>{
   }
   m.bindPopup(popupHtml(p), {maxWidth:320});
   m._zone = p.zone || "unknown"; m._layer = p.layer;
+  m._date = p.date || null;
   m._name = String(p.name || "").toLowerCase();
   if(p.layer==="exposure") exposureGroup.addLayer(m);
   else groups[p.zone].addLayer(m);
@@ -706,6 +737,7 @@ function applyLayerFilter(){
   const showExp=expCb?expCb.checked:true;
   const shodanCb=document.getElementById("t-shodan");
   const showShodan=shodanCb?shodanCb.checked:true;
+  let incVisible=0;
   markers.forEach(m=>{
     let want, grp;
     if(m._layer==="exposure"){
@@ -713,13 +745,17 @@ function applyLayerFilter(){
     } else {
       const inZone=zoneOn[m._zone];
       grp=groups[m._zone];
-      if(m._layer==="incident") want=showInc&&inZone;
+      if(m._layer==="incident"){
+        want=showInc&&inZone&&inWindow(m._date);
+        if(want) incVisible++;
+      }
       else if(m._layer==="asset") want=showAsst&&inZone;
       else want=showShodan&&inZone;
     }
     if(want && !grp.hasLayer(m)) grp.addLayer(m);
     if(!want && grp.hasLayer(m)) grp.removeLayer(m);
   });
+  setCount("c-inc", incVisible);
 }
 document.getElementById("t-incidents").addEventListener("change",applyLayerFilter);
 document.getElementById("t-assets").addEventListener("change",applyLayerFilter);
@@ -738,7 +774,7 @@ document.getElementById("t-exposure").addEventListener("change",applyLayerFilter
     return;
   }
   note.innerHTML="<b>"+(FOCUS.in_focus_count||0)+"</b> CVEs in focus (CISA KEV or EPSS &ge; 0.5), across <b>"+
-    (FOCUS.families||[]).length+"</b> product families with Swedish exposure. Counts are Shodan host totals for country:SE.";
+    (FOCUS.families||[]).length+"</b> product families with Swedish exposure. Hosts are classified <b>potentially vulnerable</b>: the product family is detected, but the Shodan OSS tier does not expose software versions, so a specific vulnerable version cannot be confirmed. Counts are Shodan host totals for country:SE.";
   const fams=(FOCUS.families||[]).slice().sort((a,b)=>(b.total_se||0)-(a.total_se||0));
   box.innerHTML=fams.map(f=>{
     const cities=(f.cities||[]).slice(0,6).map(c=>esc(c.city)+" "+(c.count!=null?c.count.toLocaleString():"?")).join(" &middot; ");
@@ -748,6 +784,91 @@ document.getElementById("t-exposure").addEventListener("change",applyLayerFilter
       '<div class="fam-body"><div class="note">'+(cities||"no geocoded cities")+'</div>'+
       '<div style="margin-top:5px">'+cves+'</div></div></details>';
   }).join("");
+})();
+// ---- time window for the incident layer (default: last 24h of the dataset) ----
+(function timeWindow(){
+  window.inWindow=function(){ return true; };   // fallback: no dated data -> show
+  const dates=new Set();
+  DATA.features.forEach(f=>{ const p=f.properties;
+    if(p.layer==="incident"&&p.date) dates.add(p.date); });
+  const INC_DATES=Array.from(dates).sort();
+  if(!INC_DATES.length) return;
+  const MAX_DATE=INC_DATES[INC_DATES.length-1];
+  function shiftDate(iso,days){
+    const d=new Date(iso+"T00:00:00Z");
+    d.setUTCDate(d.getUTCDate()-days);
+    return d.toISOString().slice(0,10);
+  }
+  const win={ anchor:MAX_DATE, days:1 };
+  function winRange(){
+    if(!win.days) return [INC_DATES[0], INC_DATES[INC_DATES.length-1]];
+    return [shiftDate(win.anchor, win.days-1), win.anchor];
+  }
+  window.inWindow=function(dateStr){
+    if(!dateStr) return !win.days;
+    const r=winRange();
+    return dateStr>=r[0] && dateStr<=r[1];
+  };
+  function renderTimeline(){
+    const box=document.getElementById("timeline");
+    if(!box) return;
+    const counts={}; INC_DATES.forEach(d=>counts[d]=0);
+    DATA.features.forEach(f=>{ const p=f.properties;
+      if(p.layer==="incident"&&p.date&&counts[p.date]!=null) counts[p.date]++; });
+    const maxC=Math.max(1, ...INC_DATES.map(d=>counts[d]));
+    const n=INC_DATES.length;
+    const W=300,H=58,pad=3;
+    const slot=(W-pad*2)/n;
+    const bw=Math.max(3, slot-2);
+    const r=winRange();
+    let bars="";
+    INC_DATES.forEach((d,i)=>{
+      const x=pad+i*slot;
+      const h=Math.round((counts[d]/maxC)*(H-16));
+      const y=H-12-h;
+      const inWin=d>=r[0]&&d<=r[1];
+      const col=inWin?"#58a6ff":"#30363d";
+      bars+='<rect class="tl-bar" data-date="'+d+'" x="'+x.toFixed(1)+'" y="'+y+
+            '" width="'+bw.toFixed(1)+'" height="'+Math.max(h,counts[d]?2:0)+
+            '" fill="'+col+'" rx="1"><title>'+d+": "+counts[d]+" incident(s)</title></rect>";
+    });
+    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" '+
+      'style="width:100%;height:58px">'+bars+'</svg>';
+    box.querySelectorAll(".tl-bar").forEach(rc=>{
+      rc.addEventListener("click",function(){
+        win.anchor=rc.getAttribute("data-date");
+        if(!win.days) win.days=1;
+        syncWinUI(); renderTimeline(); applyLayerFilter();
+      });
+    });
+    const lbl=document.getElementById("win-label");
+    if(lbl){
+      const rr=winRange();
+      let cnt=0;
+      DATA.features.forEach(f=>{ const p=f.properties;
+        if(p.layer==="incident"&&inWindow(p.date)) cnt++; });
+      let prefix;
+      if(win.days){
+        prefix="Window "+rr[0]+" → "+rr[1]+(win.days===1?" (last 24h)":" ("+win.days+"d)")+": ";
+      } else {
+        prefix="All time: ";
+      }
+      lbl.textContent=prefix+cnt+" incident(s) shown.";
+    }
+  }
+  function syncWinUI(){
+    document.querySelectorAll("#win-presets .wbtn").forEach(b=>{
+      b.classList.toggle("active", parseInt(b.getAttribute("data-days"),10)===win.days);
+    });
+  }
+  document.querySelectorAll("#win-presets .wbtn").forEach(b=>{
+    b.addEventListener("click",function(){
+      win.days=parseInt(b.getAttribute("data-days"),10);
+      win.anchor=MAX_DATE;
+      syncWinUI(); renderTimeline(); applyLayerFilter();
+    });
+  });
+  syncWinUI(); renderTimeline(); applyLayerFilter();
 })();
 </script>
 </body>
