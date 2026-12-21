@@ -56,6 +56,19 @@ def run(cmd, **kw):
 
 def main():
     before = snap_data()
+    # Refresh the EPSS cache before building (graceful: a network failure
+    # here never fails the build — the builder falls back to the stale
+    # cache). enrich-epss.py is TTL-gated, so hourly runs re-fetch ~daily.
+    ep = run([sys.executable,
+              os.path.join(HOME, "lab-archive", "bin", "enrich-epss.py")])
+    if ep.returncode != 0:
+        print("epss refresh non-fatal: %s"
+              % ((ep.stderr or ep.stdout or "").strip()[-200:]))
+    vr = run([sys.executable,
+              os.path.join(HOME, "lab-archive", "bin", "enrich-vulnrichment.py")])
+    if vr.returncode != 0:
+        print("vulnrichment refresh non-fatal: %s"
+              % ((vr.stderr or vr.stdout or "").strip()[-200:]))
     r = run([sys.executable, BUILDER])
     if r.returncode != 0:
         print("BUILD FAILED rc=%d\n%s" % (r.returncode, r.stderr[-500:]))

@@ -30,6 +30,8 @@ ACTORS_PATH = os.path.join(SITE, "data", "actors.json")
 GEOJSON_PATH = os.path.join(SITE, "data", "vulnmap.geojson")
 SNAPSHOT_PATH = os.path.join(HOME, "lab-archive", "state", "last-snapshot.json")
 WATCHLIST_PATH = os.path.join(HOME, "lab-archive", "state", "watchlist.json")
+EPSS_CACHE_PATH = os.path.join(HOME, "lab-archive", "state", "epss-cache.json")
+VR_CACHE_PATH = os.path.join(HOME, "lab-archive", "state", "vulnrichment-cache.json")
 KEV_CANDIDATES = [
     os.path.join(HOME, ".hermes/cache/scratch/kev.json"),
     os.path.join(HOME, "lab-recon", "cache", "kev.json"),
@@ -498,6 +500,37 @@ def watchlist_html(watch, incidents, diff, kev_set):
             "</tr></thead><tbody>%s</tbody></table>" % "".join(rows))
 
 
+def load_epss_cache():
+    """{cve: epss_float} from the EPSS cache; {} if absent or corrupt."""
+    try:
+        with open(EPSS_CACHE_PATH, encoding="utf-8") as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for cve, rec in raw.items():
+        try:
+            out[cve] = float(rec.get("epss"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+    return out
+
+
+def load_vulnrichment_cache():
+    """{cve: rec} for CVEs carrying a CISA-ADP Vulnrichment payload.
+
+    Miss records ({"miss": true}) and corrupt entries are skipped; {} when
+    the cache is absent.
+    """
+    try:
+        with open(VR_CACHE_PATH, encoding="utf-8") as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return {cve: rec for cve, rec in raw.items()
+            if isinstance(rec, dict) and rec.get("ssvc")}
+
+
 def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
     now = utc_now()
     watch = watch or []
@@ -506,6 +539,8 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
     sources_total = sum(len(r.get("sources", [])) for r in incidents)
     kev_by_id = {v.get("cveID"): v for v in kev.get("vulnerabilities", [])}
     in_kev = [c for c in cves if c in kev_by_id]
+    epss_map = load_epss_cache()
+    vr_map = load_vulnrichment_cache()
     dates = sorted(r.get("date", "") for r in incidents if r.get("date"))
     month0 = dates[0][:7] + "-01" if dates else "9999-01-01"
     dec_new = sum(1 for v in kev.get("vulnerabilities", [])
@@ -530,7 +565,11 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         ("Sweden", cat_counts.get("sweden", 0), "geocoded onto the map"),
         ("Government", cat_counts.get("government", 0), "national-level records"),
         ("Vulnerability advisories", cat_counts.get("vuln", 0), "CVE-bearing records"),
-        ("Unique CVEs", len(cves), "%d listed in CISA KEV" % len(in_kev)),
+        ("Unique CVEs", len(cves),
+         "%d KEV · %d EPSS · %d Vulnrichment" % (
+             len(in_kev),
+             len([c for c in cves if c in epss_map]),
+             len([c for c in cves if c in vr_map]))),
         ("Sources cited", sources_total, "external links in dataset"),
         ("KEV catalog", kev.get("count", len(kev.get("vulnerabilities", []))),
          "v%s, released %s" % (kev.get("catalogVersion", "?"),
@@ -665,6 +704,33 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
     week0 = (build_day - datetime.timedelta(days=7)).isoformat()
     for r in incidents:
         r["_cvss"] = parse_cvss(r)
+        ces = {c: epss_map[c] for c in r.get("cve_ids", []) if c in epss_map}
+        r["_cve_epss"] = ces
+        r["_epss"] = max(ces.values()) if ces else None
+        # CISA Vulnrichment: worst-case SSVC across the incident's CVEs
+        vr_recs = [vr_map[c] for c in r.get("cve_ids", []) if c in vr_map]
+        if vr_recs:
+            _exp_rank = {"none": 0, "poc": 1, "active": 2}
+            _ti_rank = {"none": 0, "partial": 1, "total": 2}
+            agg = {
+                "exploitation": max(
+                    (x["ssvc"].get("exploitation", "none") for x in vr_recs),
+                    key=lambda v: _exp_rank.get(v, 0)),
+                "automatable": "yes" if any(
+                    x["ssvc"].get("automatable") == "yes" for x in vr_recs
+                ) else "no",
+                "technical_impact": max(
+                    (x["ssvc"].get("technical_impact", "none") for x in vr_recs),
+                    key=lambda v: _ti_rank.get(v, 0)),
+                "n": len(vr_recs),
+            }
+            kev_dates = [x["kev"]["dateAdded"] for x in vr_recs
+                         if x.get("kev", {}).get("dateAdded")]
+            if kev_dates:
+                agg["kev_added"] = max(kev_dates)
+            r["_vr"] = agg
+        else:
+            r["_vr"] = None
     related = build_related(incidents)
     today_iso = build_day.isoformat()
 
@@ -690,6 +756,23 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         elif cv is not None and cv >= 7.0:
             score += 1
             why.append("CVSS 7–8.9 +1")
+        ep = r.get("_epss")
+        if ep is not None and ep >= 0.5:
+            score += 2
+            why.append("EPSS ≥0.5 +2")
+        elif ep is not None and ep >= 0.2:
+            score += 1
+            why.append("EPSS 0.2–0.5 +1")
+        vr = r.get("_vr")
+        if vr:
+            act = vr.get("exploitation") == "active"
+            auto = vr.get("automatable") == "yes"
+            if act and auto:
+                score += 2
+                why.append("SSVC active+automatable +2")
+            elif act or auto:
+                score += 1
+                why.append("SSVC active or automatable +1")
         d = _parse_day(r.get("date"))
         age = (build_day - d).days if d else 999
         if age <= 7:
@@ -787,6 +870,8 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
                                 for a in r.get("actors", [])}),
         "on_map": on_map_title(r.get("title", ""), geo_titles),
         "cvss": r.get("_cvss"),
+        "epss": r.get("_epss"),
+        "vr": r.get("_vr"),
         "timeline": timeline_events(r, kev_by_id, today_iso),
         "related": [{"title": x["title"], "why": x["why"], "token": x["token"]}
                     for x in related[i]],
@@ -925,6 +1010,10 @@ HTML = """<!DOCTYPE html>
   a.chip { color:var(--blue); text-decoration:none; }
   a.chip:hover { text-decoration:underline; }
   .chip.cvss { border-color:var(--blue); color:var(--blue); }
+  .chip.epss { border-color:var(--amber); color:var(--amber); }
+  .chip.epss-hot { border-color:var(--red); color:var(--red); font-weight:600; }
+  .chip.ssvc { border-color:#a371f7; color:#a371f7; }
+  .chip.ssvc-hot { border-color:var(--red); color:var(--red); font-weight:600; }
   details.tl { margin-top:6px; }
   details.tl summary { cursor:pointer; color:var(--muted); font-size:12px; }
   details.tl ul { margin:4px 0 4px 18px; padding:0; font-size:12px;
@@ -987,7 +1076,10 @@ HTML = """<!DOCTYPE html>
     <div class="note">Incidents dated within the last 7 days, ranked by an
       explainable exposure score: KEV-listed CVE +3 · ransomware campaign
       (KEV) +2 or ransomware keyword +1 · CVSS ≥9 +2 or CVSS 7–8.9 +1
-      (score quoted in dataset text) · recency +2 (≤7 d) or +1 (≤30 d) ·
+      (score quoted in dataset text) · EPSS ≥0.5 +2 or EPSS 0.2–0.5 +1
+      (30-day exploit probability, FIRST) · SSVC active+automatable +2 or
+      either alone +1 (CISA Vulnrichment, BOD 26-04) · recency +2 (≤7 d) or
+      +1 (≤30 d) ·
       ≥3 independent sources +1 · government category +1 · actor attribution
       +1. Not a severity model — a triage hint.</div>
   </div>
@@ -1148,6 +1240,25 @@ HTML = """<!DOCTYPE html>
       if (r.cvss) {
         chips.appendChild(el("span", "chip cvss",
           "CVSS " + (Math.round(r.cvss * 10) / 10)));
+      }
+      if (r.epss != null) {
+        var ec = el("span", "chip" + (r.epss >= 0.5 ? " epss-hot" : " epss"),
+          "EPSS " + Math.round(r.epss * 100) + "%");
+        ec.title = "Probability of exploitation in the wild within 30 days " +
+          "(FIRST EPSS); highest of this incident's linked CVEs";
+        chips.appendChild(ec);
+      }
+      if (r.vr) {
+        var vrHot = r.vr.exploitation === "active" && r.vr.automatable === "yes";
+        var vs = "SSVC " + (r.vr.exploitation || "?");
+        if (r.vr.automatable === "yes") vs += " · auto";
+        if (r.vr.technical_impact && r.vr.technical_impact !== "none")
+          vs += " · " + r.vr.technical_impact;
+        var vc = el("span", "chip" + (vrHot ? " ssvc-hot" : " ssvc"), vs);
+        vc.title = "CISA Vulnrichment (SSVC): exploitation status, exploit " +
+          "automation, technical impact — worst case of this incident's " +
+          "linked CVEs" + (r.vr.kev_added ? "; KEV added " + r.vr.kev_added : "");
+        chips.appendChild(vc);
       }
       var seenActor = {};
       (r.actors_canon || r.actors || []).forEach(function (a) {

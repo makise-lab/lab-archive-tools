@@ -362,6 +362,14 @@ HTML = r"""<!DOCTYPE html>
   #side { width:340px; min-width:340px; background:var(--panel); border-right:1px solid var(--border);
           padding:16px; overflow-y:auto; }
   #map { flex:1; }
+  /* narrow-screen pass (tier-3 item 3): stack sidebar above map instead of
+     squeezing it to ~50px beside a fixed 340px column */
+  @media (max-width:720px) {
+    #wrap { flex-direction:column; height:auto; }
+    #side { width:auto; min-width:0; border-right:none;
+            border-bottom:1px solid var(--border); }
+    #map { height:62vh; min-height:400px; }
+  }
   /* key-free dark basemap: invert OSM raster tiles for a dark look */
   #map .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.82) saturate(0.6); }
   h1 { font-size:17px; margin:0 0 4px; }
@@ -483,6 +491,10 @@ const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.pn
   maxZoom: 19
 });
 tileLayer.addTo(map);
+
+// Layout can change between desktop/narrow breakpoints (media query above)
+// and on device rotation; keep Leaflet's tile grid in sync.
+window.addEventListener("resize", function(){ map.invalidateSize(); });
 
 const groups = { public:L.layerGroup(), private:L.layerGroup(), unknown:L.layerGroup(), mixed:L.layerGroup() };
 Object.values(groups).forEach(g=>g.addTo(map));
