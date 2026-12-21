@@ -2091,6 +2091,32 @@ def main():
     except Exception as _esrc:
         print('source-concentration: WARN %s' % _esrc)
 
+    # mirror-freshness line (wired 2026-12-21 ~12:5x CET tick,
+    # mirror-freshness-gate project): diffs live bin/ + proposals/ against
+    # the lab-archive-tools mirror, reports unpushed commits + staleness
+    # (bin/mirror-freshness.py; user directive 2026-12-21 requires the
+    # mirror to be synced after each milestone). Informational only -
+    # never fails the build. Same non-fatal pattern as above.
+    try:
+        import subprocess as _smf
+        import sys as _sysmf
+        _mf = _smf.run([_sysmf.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'mirror-freshness.py')],
+                       capture_output=True, text=True, timeout=60)
+        _mf_lines = _mf.stdout.splitlines()
+        if _mf.returncode == 0:
+            _clean = [l for l in _mf_lines if 'clean' in l]
+            print('mirror-freshness: %s' % (
+                _clean[0].split('clean - ', 1)[-1] if _clean
+                else _mf_lines[0] if _mf_lines else 'clean'))
+        else:
+            _det = [l for l in _mf_lines if 'DRIFT DETECTED' in l]
+            print('mirror-freshness: WARN %s' % (
+                _det[0].split('DRIFT DETECTED - ', 1)[-1] if _det
+                else (_mf_lines[0] if _mf_lines else 'rc=%d' % _mf.returncode)))
+    except Exception as _emf:
+        print('mirror-freshness: WARN %s' % _emf)
+
     # incident-profile informational line (wired 2026-12-19 ~09:5x CET
     # tick, incident-corpus-archaeology project step 3): reproducible
     # corpus profile of incidents.jsonl (bin/incident-profile.py;

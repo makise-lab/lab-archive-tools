@@ -349,7 +349,6 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="referrer" content="no-referrer"/>
 <title>Sweden Vulnerability-Exposure Map — Makise Lab</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -426,16 +425,8 @@ HTML = r"""<!DOCTYPE html>
 
     <div class="panel">
       <h2>Basemap</h2>
-      <select id="basemap" style="width:100%;padding:7px;background:var(--bg);color:var(--text);
-        border:1px solid var(--border);border-radius:6px;font-size:13px">
-        <option value="osmproxy" selected>OpenStreetMap &mdash; lab proxy (default)</option>
-        <option value="carto">OpenStreetMap data &mdash; CartoDB (universal)</option>
-        <option value="osm">OpenStreetMap &mdash; direct</option>
-        <option value="wm">Wikimedia (OSM) &mdash; overview only, zoom &le; 6</option>
-      </select>
-      <div class="note" style="margin-top:8px">OSM's volunteer servers may block tile
-        requests ("Access blocked"). Switch host here if the map goes dark &mdash; the
-        country outline and markers stay visible regardless.</div>
+      <div class="note">OpenStreetMap raster tiles, dark-filtered (key-free). Sweden
+        outlines and markers render as vectors regardless of tile availability.</div>
     </div>
 
     <div class="panel">
@@ -480,46 +471,15 @@ if (SWE_BORDER) {
   }).addTo(map);
 }
 
-// Swappable basemap. Default routes tiles through the lab-archive server's
-// OSM proxy (/tiles/...): OSM's volunteer servers 403 some client paths but
-// trust the VM's egress IP, and the proxy caches. When the page is served over
-// http(s) the proxy is same-origin; opened as a local file it falls back to the
-// VM's LAN address. Direct OSM + Wikimedia stay available as fallbacks.
-const PROXY_BASE = (location.protocol==="http:"||location.protocol==="https:")
-  ? location.origin : "http://10.20.0.10:8080";
-const TILE_SOURCES = {
-  osmproxy: { url:PROXY_BASE + "/tiles/{z}/{x}/{y}.png",
-         attr:"&copy; OpenStreetMap contributors (via lab proxy)", maxZoom:19 },
-  carto: { url:"https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-         attr:"&copy; OpenStreetMap contributors &copy; CARTO", maxZoom:19 },
-  osm: { url:"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-         attr:"&copy; OpenStreetMap contributors", subdomains:"abc", maxZoom:19 },
-  wm:  { url:"https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png",
-         attr:"&copy; Wikimedia maps &mdash; &copy; OpenStreetMap contributors", maxZoom:19 }
-};
-let tileLayer = null;
-let basemapKey = "osmproxy";
-function setBasemap(key){
-  if (tileLayer) map.removeLayer(tileLayer);
-  basemapKey = key;
-  const s = TILE_SOURCES[key] || TILE_SOURCES.osmproxy;
-  const opts = { attribution:s.attr, maxZoom:s.maxZoom };
-  if (s.subdomains) opts.subdomains = s.subdomains;
-  tileLayer = L.tileLayer(s.url, opts);
-  if (key === "osmproxy") {
-    // If the VM proxy is unreachable from this viewer (zero tiles load), fall
-    // back once to the universal CartoDB source so the map still renders.
-    let loadedAny = false;
-    tileLayer.on('tileload', function(){ loadedAny = true; });
-    tileLayer.on('tileerror', function onErr(){
-      if (basemapKey !== "osmproxy") return;
-      tileLayer.off('tileerror', onErr);
-      if (!loadedAny) setBasemap("carto");
-    });
-  }
-  tileLayer.addTo(map);
-}
-setBasemap("osmproxy");
+// Basemap: OpenStreetMap raster tiles, inverted for a dark look (key-free).
+// Single source by request - no selector, no CartoDB/Wikimedia fallback.
+// Outlines + markers are drawn as vectors, so they render even if tiles fail.
+const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
+  subdomains: "abc",
+  maxZoom: 19
+});
+tileLayer.addTo(map);
 
 const groups = { public:L.layerGroup(), private:L.layerGroup(), unknown:L.layerGroup(), mixed:L.layerGroup() };
 Object.values(groups).forEach(g=>g.addTo(map));
@@ -590,7 +550,6 @@ function applyLayerFilter(){
 document.getElementById("t-incidents").addEventListener("change",applyLayerFilter);
 document.getElementById("t-assets").addEventListener("change",applyLayerFilter);
 document.getElementById("t-shodan").addEventListener("change",applyLayerFilter);
-document.getElementById("basemap").addEventListener("change",function(e){ setBasemap(e.target.value); });
 </script>
 </body>
 </html>
