@@ -1842,6 +1842,7 @@ NEW_BODY = (
     '      <a href="./activity.html">Activity</a>\n'
     '      <a href="./actors.html">Actors</a>\n'
     '      <a href="./vulnmap.html">Map</a>\n'
+    '      <a href="./changelog.html">Changelog</a>\n'
     '      <a href="__REPO_URL__">Repository</a>\n'
     '      <span class="chip" id="freshness" style="margin-left:6px"></span>\n'
     + DENSITY_BTN +
@@ -1907,6 +1908,7 @@ ACT_BODY = (
     '      <span class="here">Activity</span>\n'
     '      <a href="./actors.html">Actors</a>\n'
     '      <a href="./vulnmap.html">Map</a>\n'
+    '      <a href="./changelog.html">Changelog</a>\n'
     '      <a href="__REPO_URL__">Repository</a>\n'
     '      <span class="chip" id="freshness" style="margin-left:6px"></span>\n'
     + DENSITY_BTN +
@@ -1933,6 +1935,7 @@ ACTORS_BODY = (
     '      <a href="./activity.html">Activity</a>\n'
     '      <span class="here">Actors</span>\n'
     '      <a href="./vulnmap.html">Map</a>\n'
+    '      <a href="./changelog.html">Changelog</a>\n'
     '      <a href="__REPO_URL__">Repository</a>\n'
     '      <span class="chip" id="freshness" style="margin-left:6px"></span>\n'
     + DENSITY_BTN +

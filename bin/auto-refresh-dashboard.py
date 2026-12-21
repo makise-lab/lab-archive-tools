@@ -22,14 +22,18 @@ HOME = os.path.expanduser("~")
 DASH = os.path.join(HOME, "lab-archive", "site", "dashboard.html")
 ACT = os.path.join(HOME, "lab-archive", "site", "activity.html")
 ACR = os.path.join(HOME, "lab-archive", "site", "actors.html")
+CHG = os.path.join(HOME, "lab-archive", "site", "changelog.html")
 BUILDER = os.path.join(HOME, "lab-archive", "bin", "build-dashboard.py")
 SNAP = os.path.join(HOME, "lab-archive", "state", "last-snapshot.json")
 REPO = os.path.join(HOME, "github-staging", "sweden-vuln-map")
 INDEX = os.path.join(REPO, "index.html")
 ACT_OUT = os.path.join(REPO, "activity.html")
 ACR_OUT = os.path.join(REPO, "actors.html")
+CHG_OUT = os.path.join(REPO, "changelog.html")
 # (generated page, Pages-repo target) pairs synced on every gated push
-PAGES = [(DASH, INDEX), (ACT, ACT_OUT), (ACR, ACR_OUT)]
+# (changelog pair added 2026-12-21, tier3-changelog-about step 3: rides the
+# additions-only gate like the others; lags at most one gated push)
+PAGES = [(DASH, INDEX), (ACT, ACT_OUT), (ACR, ACR_OUT), (CHG, CHG_OUT)]
 ASKPASS = os.path.join(HOME, "github-staging", "gh-askpass.sh")
 GIT_ID = ["-c", "user.name=makise", "-c", "user.email=makise@users.noreply.github.com"]
 
