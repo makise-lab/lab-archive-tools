@@ -7,9 +7,20 @@ by notes-page.py). Notes carry no id token, so citation evidence is
 content-based:
 
   discriminative tokens = len>=5 alphabetic words whose document frequency
-  across (all notes + all proposals) is low (<= max(3, 25% of docs)).
-  A proposal 'cites' a note when they share >=4 discriminative tokens and
-  the shared set covers >=5% of the note's discriminative vocabulary.
+  across (all notes + all proposals) is low (<= max(3, 10% of docs)).
+  A proposal 'cites' a note under EITHER branch (dual criterion,
+  calibrated 2026-12-21; see
+  proposals/note-matcher-shortnote-calibration-2026-12-21.md):
+    standard: share >=6 discriminative tokens covering >=8% of the
+              note's discriminative vocabulary;
+    short-note: the note's discriminative vocabulary is short (<=10
+              tokens) AND they share >=3 tokens covering >=50% AND at
+              least one shared token is a rare anchor (df <=5).
+  The short branch exists because the MIN_SHARED=6 absolute floor
+  systematically under-cites notes with short disc-vocab (the 12-16
+  00:17 place-cells false negative); the rare-anchor requirement is
+  what separates true short-note citations from generic-vocabulary
+  near-misses.
 
 Tiers (consolidation corpus = lab-archive/proposals/*.md + site/decisions.html):
   consolidated  cited by >=2 distinct files
@@ -44,6 +55,38 @@ MIN_SHARED = 6
 MIN_COVER = 0.08
 DF_CAP_FRAC = 0.10
 DF_CAP_FLOOR = 3
+
+# Short-note branch constants (dual criterion, calibrated 2026-12-21; see
+# proposals/note-matcher-shortnote-calibration-2026-12-21.md). Notes with a
+# short discriminative vocabulary cannot reach the MIN_SHARED absolute floor
+# even at high coverage; the short branch admits them on high coverage plus
+# a rare-anchor requirement that filters generic-vocabulary near-misses.
+SHORT_ND_MAX = 10        # note disc-vocab size eligible for the short branch
+SHARED_SHORT_MIN = 3     # minimum shared tokens on the short branch
+SHORT_COVER = 0.50       # minimum coverage on the short branch
+RARE_ANCHOR_DF = 5       # >=1 shared token must have df <= this
+
+
+def cites_rule(shared, nd_len, df):
+    """Dual-criterion citation rule (see module docstring).
+
+    Standard branch: len(shared) >= MIN_SHARED and coverage >= MIN_COVER.
+    Short branch: nd_len <= SHORT_ND_MAX and len(shared) >= SHARED_SHORT_MIN
+    and coverage >= SHORT_COVER and at least one shared token has
+    df <= RARE_ANCHOR_DF (rare anchor). Rule is additive-only vs the
+    original single criterion: every pair the old rule accepted still
+    satisfies the standard branch here.
+    """
+    if not shared or not nd_len:
+        return False
+    cov = len(shared) / nd_len
+    if len(shared) >= MIN_SHARED and cov >= MIN_COVER:
+        return True
+    if (nd_len <= SHORT_ND_MAX and len(shared) >= SHARED_SHORT_MIN
+            and cov >= SHORT_COVER
+            and any(df.get(t, 10 ** 9) <= RARE_ANCHOR_DF for t in shared)):
+        return True
+    return False
 
 TICK_RE = re.compile(r"-?\s*(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}) CET \|")
 
@@ -118,7 +161,7 @@ def main():
         cites = {}
         for f, ptoks in prop_docs:
             shared = nd & ptoks
-            if len(shared) >= MIN_SHARED and (not nd or len(shared) / len(nd) >= MIN_COVER):
+            if cites_rule(shared, len(nd), df):
                 cites[str(f)] = len(shared)
         explicit = [str(f) for f, txt in
                     [(f, f.read_text(encoding="utf-8", errors="replace")) for f in corpus]
