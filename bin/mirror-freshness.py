@@ -10,8 +10,11 @@ observable at every hourly build so staleness cannot recur silently.
 Checks:
   1. live bin/*.py  vs mirror bin/<name>   -> MISSING-IN-MIRROR / DRIFTED
   2. live proposals/*.md vs mirror copy    -> same classes
-  3. mirror unpushed commits (@{u}..HEAD)  -> UNPUSHED
-  4. mirror last-commit age > --stale-hours (default 96) -> STALE
+  3. live build-dashboard.py + site/dashboard.html feed payload vs the
+     sweden-vuln-map Pages repo copies (builder byte-compare; index
+     payload-compare tolerating timestamp-only churn)
+  4. mirror unpushed commits (@{u}..HEAD)  -> UNPUSHED
+  5. mirror last-commit age > --stale-hours (default 96) -> STALE
 data/ is excluded by design: aggregates.jsonl is regenerated every
 build, so transient mirror drift there is expected, not a defect.
 
@@ -23,6 +26,7 @@ Usage: mirror-freshness.py [--stale-hours N] [--json]
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -89,6 +93,45 @@ def main():
             for name in sorted(mir_files - set(live_files)):
                 findings.append(('ORPHAN-IN-MIRROR', '%s/%s' % (msub, name)))
         per_dir[lsub] = {'live': len(live_files), 'matched': matched}
+
+    # ---- Pages repo (sweden-vuln-map): builder copy + index payload
+    PAGES = HOME / 'github-staging' / 'sweden-vuln-map'
+    live_builder = LIVE / 'bin' / 'build-dashboard.py'
+    pages_builder = PAGES / 'bin' / 'build-dashboard.py'
+    if PAGES.is_dir():
+        if pages_builder.exists() and live_builder.exists():
+            try:
+                if live_builder.read_bytes() != pages_builder.read_bytes():
+                    findings.append(('PAGES-BUILDER-DRIFTED',
+                                     'bin/build-dashboard.py'))
+            except OSError as e:
+                findings.append(('UNREADABLE',
+                                 'pages builder (%s)' % e))
+        elif not pages_builder.exists():
+            findings.append(('PAGES-BUILDER-MISSING', 'bin/build-dashboard.py'))
+    # index.html feed payload vs live dashboard.html feed payload
+    # (payload-compare tolerates timestamp-only churn by design)
+    def feed_payload(path):
+        try:
+            txt = path.read_text(encoding='utf-8')
+        except OSError:
+            return None
+        m = re.search(r'<script type="application/json" id="feed-data">(.*?)'
+                      r'</script>', txt, re.S)
+        if not m:
+            return None
+        try:
+            return json.loads(m.group(1).replace('\\u003c', '<'))
+        except ValueError:
+            return 'PARSE-ERR'
+    live_dash = LIVE / 'site' / 'dashboard.html'
+    pages_index = PAGES / 'index.html'
+    if PAGES.is_dir() and pages_index.exists() and live_dash.exists():
+        a, b = feed_payload(live_dash), feed_payload(pages_index)
+        if a is not None and b is not None and a != b:
+            findings.append(('PAGES-INDEX-DRIFTED',
+                             'index.html feed payload differs from '
+                             'site/dashboard.html'))
 
     # unpushed commits
     unpushed = []
