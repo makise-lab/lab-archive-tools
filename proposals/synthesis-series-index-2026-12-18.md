@@ -175,3 +175,17 @@ One adjacent artifact documented: Physics-history note 12-17 18:33
 flipped thin->consolidated via vocabulary spillover from the memo #9
 addendum (same class as the recorded df artifacts). The note layer now
 has NO uncited entries; synthesis queue and orphan backlog both empty.
+
+
+Addendum 2026-12-21 12:4x CET (memo #2 institutional-evidence anchor — backlog #30 consumed):
+synthesis-physical-layer-baltic-addendum-2026-12-21.md upgrades memo #2's exercise
+paragraph from a single-note assertion (NISÖ, 12-18 07:31) to a dataset-backed
+finding: the Nordic+ Baltic exercise record (EE Cyber Reserve transmission-control
+centres [P], LT Kaliningrad-transit TTX [S], DK grid-actor wiring, LV Medus Pods 5th
+ed [P]) rehearses the cyber-physical boundary in four countries, and LV's
+latest-CER/longest-exercise decoupling proves the exercise record is an
+INDEPENDENT measurement channel from legal visibility (ties memo #5's two-
+epistemology split). NBCC registered as the external consolidation-vector
+candidate (BALT-NBCC-SE, due 2027-07-01). Fourth independent motivation for the
+parked taxonomy decision. No new dated prediction (event-driven implication
+documented, scanner left clean). Project physical-layer-baltic-synthesis CLOSED.
