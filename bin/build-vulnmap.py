@@ -245,6 +245,16 @@ ASSETS = [
     ("LKAB", "mining", "public", "Kiruna", 67.8558, 20.2254, "State-owned iron-ore producer; Kiruna/Gällivare operations."),
     ("SSAB", "steel", "private", "Stockholm", 59.3293, 18.0686, "Steel manufacturer; fossil-steel programs, large OT estate."),
     ("FOI (Totalforsvarsmyndigheten)", "defence-research", "public", "Stockholm", 59.3293, 18.0686, "Swedish defence research agency; cyber defence analysis."),
+    # --- registry gap-fill 2026-12-21: confirmed absent classes — data-center
+    # operators, ccTLD registry, energy regulator/certification bodies. Each
+    # entity verified against its own site 2026-12-21 (Netera dropped: Luleå
+    # fiber market is Lunet/IT-Norrbotten/Telia/GlobalConnect, no Netera net).
+    ("Internetstiftelsen", "domain-registry", "private", "Stockholm", 59.3293, 18.0686, "Independent foundation responsible for the .se ccTLD and operation of .nu; ISO 27001."),
+    ("Equinix Stockholm", "data-center", "private", "Stockholm", 59.3293, 18.0686, "Colocation operator SK1–SK3; acquired Steno's Stockholm sites 2021."),
+    ("Energimyndigheten", "energy-agency", "public", "Eskilstuna", 59.3666, 16.5082, "Swedish Energy Agency; elcertifikat system and Cesar efficiency registry."),
+    ("Energimarknadsinspektionen", "regulator", "public", "Eskilstuna", 59.3666, 16.5082, "Electricity/gas market regulator; HQ Eskilstuna, Stockholm office."),
+    ("Skellefteå Kraft", "utility", "public", "Skellefteå", 64.7502, 20.9528, "Municipal utility; elnät, fiber, and the Skellefteå data-center hub (Northvolt/EdgeConneX cluster)."),
+    ("IT Norrbotten", "fiber-network", "public", "Luleå", 65.5848, 22.1547, "Region-owned open fiber network spanning Norrbotten and Västerbotten."),
 ]
 
 
