@@ -34,6 +34,8 @@ COVERAGE = {
     'cron-delivery-architecture': 'Cron delivery',
     'kev-flag-proposal-decision': 'KEV flag',
     'dup-pair-merge-decision': 'Duplicate-pair',
+    'stable-record-ids-decision': 'Stable record ids',
+    'category-scope-decision': 'Archive category scope',
 }
 
 
