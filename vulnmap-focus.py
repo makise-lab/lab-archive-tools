@@ -111,7 +111,35 @@ FAMILIES = {
                  ["CVE-2023-20867"]),
     "filemaker":("FileMaker Server", 'country:SE product:"FileMaker"', "application", "#3fb950",
                  ["CVE-2026-86934"]),
+    # --- 2026-12-21 tightening: 22 previously-unmapped in-focus CVEs assigned.
+    # Queries verified non-zero in Sweden on the OSS tier (host/count + facets=city).
+    # Raw-text quoted queries replace product: filters where product: returns 0.
+    "vcenter":   ("VMware vCenter Server", 'country:SE "vCenter"', "virtualisation", "#a371f7",
+                 ["CVE-2023-34048", "CVE-2026-123903"]),
+    "drupal":    ("Drupal", 'country:SE http.component:"Drupal"', "web-framework", "#58a6ff",
+                 ["CVE-2026-154269"]),
+    "teamcity":  ("JetBrains TeamCity", 'country:SE "TeamCity"', "application", "#3fb950",
+                 ["CVE-2026-136858"]),
+    "onlyoffice":("ONLYOFFICE", 'country:SE "ONLYOFFICE"', "application", "#3fb950",
+                 ["CVE-2026-142119"]),
+    "vite":      ("Vite", 'country:SE product:"Vite"', "web-framework", "#58a6ff",
+                 ["CVE-2026-140097"]),
+    "veeam":     ("Veeam", 'country:SE "Veeam"', "application", "#3fb950",
+                 ["CVE-2026-58072", "CVE-2026-58073"]),
+    "argocd":    ("Argo CD", 'country:SE "Argo CD"', "application", "#3fb950",
+                 ["CVE-2024-37152"]),
+    "liferay":   ("Liferay Portal", 'country:SE http.component:"Liferay"', "application", "#3fb950",
+                 ["CVE-2024-25608", "CVE-2025-4388", "CVE-2025-4576"]),
+    "acronis":   ("Acronis Backup", 'country:SE "Acronis"', "application", "#3fb950",
+                 ["CVE-2026-152070", "CVE-2026-152079"]),
+    "micollab":  ("Mitel MiCollab", 'country:SE "MiCollab"', "application", "#3fb950",
+                 ["CVE-2026-146857", "CVE-2026-146859", "CVE-2026-146868", "CVE-2026-146879",
+                  "CVE-2026-146888", "CVE-2026-155111", "CVE-2026-155112", "CVE-2026-155117"]),
 }
+# Documented-unmappable in-focus CVEs (OSS-tier limits, probed 2026-12-21):
+#   Apple x2 (product "Multiple Products", no single-product query)
+#   Adobe Experience Manager, Chromium, ADOdb, FortiWeb/FortiManager (0 SE hosts, 2 query syntaxes)
+#   PingFederate (1 host, below map threshold), F5 "AI Guardrails" (distinct from BIG-IP family)
 
 # ---------------------------------------------------------------- Swedish city geocoding
 CITY_COORDS = {
