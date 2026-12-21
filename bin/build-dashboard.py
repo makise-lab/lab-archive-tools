@@ -598,6 +598,47 @@ def watchlist_html(watch, incidents, diff, kev_set):
             "</tr></thead><tbody>%s</tbody></table>" % "".join(rows))
 
 
+def watchlist_compact(watch, incidents, diff, kev_set):
+    """One-line-per-watch summary for the overview page (deep links go to
+    activity.html, whose feed JS parses the same #f=&c=&q= hash state)."""
+    if not watch:
+        return ("<p class='muted'>No watchlist yet. Create "
+                "<code>state/watchlist.json</code>.</p>")
+    new_inc = (diff or {}).get("new_incidents") or []
+    items = []
+    for w in watch:
+        if not isinstance(w, dict):
+            continue
+        name = str(w.get("name", "?"))
+        h = ""
+        if w.get("f"):
+            h += "f=" + quote(str(w["f"]))
+        if w.get("c"):
+            h += ("&" if h else "") + "c=" + quote(str(w["c"]).upper())
+        if w.get("q"):
+            h += ("&" if h else "") + "q=" + quote(str(w["q"]))
+        href = "./activity.html#" + h if h else "./activity.html"
+        n = sum(1 for r in incidents if watch_matches(w, r, kev_set))
+        delta = 0
+        for x in new_inc:
+            fake = {"date": x.get("date", ""), "title": x.get("title", ""),
+                    "category": x.get("cat", ""), "summary": "",
+                    "countries": [], "countries_norm": x.get("cn") or [],
+                    "cve_ids": x.get("cve") or [],
+                    "actors": x.get("act") or [],
+                    "actors_canon": x.get("act") or [], "sector": []}
+            if watch_matches(w, fake, kev_set):
+                delta += 1
+        items.append(
+            "<li><a href='%s'>%s</a> <span class='chip'>%d</span>%s</li>"
+            % (href, esc(name), n,
+               (" <span class='chip fresh'>+%d new</span>" % delta)
+               if delta else ""))
+    if not items:
+        return "<p class='muted'>watchlist.json contained no valid entries.</p>"
+    return "<ul class='wl-mini'>%s</ul>" % "".join(items)
+
+
 def load_epss_cache():
     """{cve: epss_float} from the EPSS cache; {} if absent or corrupt."""
     try:
@@ -1020,6 +1061,7 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         "__REM_TABLE__": rem_table,
         "__TOP_EXPOSED__": top_exposed,
         "__TREND__": trend_panel,
+        "__CSS__": CSS,
         "__COUNTRY_CHART__": country_chart,
         "__ACTORS_NOTE__": esc(actors.get("note", "")),
         "__MAP_INC__": str(map_stats["incidents"]),
@@ -1037,10 +1079,18 @@ def render(incidents, kev, kev_prov, actors, geo, prev=None, watch=None):
         "__CHANGED_BODY__": changed_body,
         "__CHANGED_SINCE__": esc(str(diff.get("prev_at") or "first build")),
         "__WATCHLIST__": watchlist_html(watch, incidents, diff, kev_set),
+        "__WATCHLIST_COMPACT__": watchlist_compact(watch, incidents,
+                                                   diff, kev_set),
+        "__GEN_JSON__": json.dumps({"generated": now}).replace("<", "\\u003c"),
     }
-    for k, v in repl.items():
-        html_out = html_out.replace(k, v)
-    return html_out, snapshot
+    pages = []
+    for tmpl in (HTML, ACTIVITY_HTML, ACTORS_HTML):
+        page = tmpl
+        for k, v in repl.items():
+            page = page.replace(k, v)
+        pages.append(page)
+    return ({"dashboard.html": pages[0], "activity.html": pages[1],
+             "actors.html": pages[2]}), snapshot
 
 
 HTML = """<!DOCTYPE html>
@@ -1701,6 +1751,199 @@ HTML = """<!DOCTYPE html>
 """
 
 
+# ---- Multi-page split: overview (HTML) + ACTIVITY_HTML + ACTORS_HTML ----
+# Progressive disclosure: the overview page carries only summary-grade data
+# in a size-encoded bento grid (card size = importance); detail lives on
+# activity.html and actors.html. All slices below run at import time against
+# the original single-page template, then the templates are reassembled.
+def _cut(s, start, end):
+    i = s.index(start)
+    j = s.index(end, i)
+    return s[i:j]
+
+_orig = HTML
+CSS = _cut(_orig, "<style>", "</style>")
+FEED_SCRIPT = _cut(_orig, '<script>\n(function () {\n  "use strict";\n  var payload', "</script>")
+DENSITY_SCRIPT = _cut(_orig, "<script>\n/* Density preference", "</script>")
+FRESHNESS_JS = _cut(_orig, "  // freshness badge", "  render();")
+FOOTER = _cut(_orig, "  <footer>", "</footer>") + "</footer>"
+
+# Section slices from the original template (order matters for _cut markers)
+_chart = _cut(_orig, '  <h2>Activity</h2>', '  <h2>Where it happens</h2>')
+_country = _cut(_orig, '  <h2>Where it happens</h2>', '  <h2>Vulnerability feed</h2>')
+_xref = _cut(_orig, '  <h2>Vulnerability feed</h2>', '  <h2>Threat feed</h2>')
+_feed = _cut(_orig, '  <h2>Threat feed</h2>', '  <h2>Sweden exposure map</h2>')
+_watch = _cut(_orig, '  <h2>Watchlist</h2>', '  <h2>Top exposed — this week</h2>')
+_actors = _cut(_orig, '  <h2>Actors</h2>', '<footer>')
+
+# Bento-grid + component CSS for the overview page (appended to shared CSS)
+CSS = CSS + """
+  /* Overview bento grid — card size encodes importance (lg > md > sm) */
+  .bento { display:grid; grid-template-columns:repeat(6,1fr); gap:12px;
+           margin-top:16px; align-items:start; }
+  .card { border:1px solid var(--border); border-radius:var(--radius);
+          background:var(--panel); padding:14px; min-width:0; }
+  .card h3 { margin:0 0 10px; font-size:12px; text-transform:uppercase;
+             letter-spacing:.08em; color:var(--muted); font-weight:600; }
+  .card-lg { grid-column:span 4; grid-row:span 2; }
+  .card-md { grid-column:span 2; }
+  .card-sm { grid-column:span 2; }
+  .card p { margin:0 0 8px; font-size:13px; }
+  .wl-mini { list-style:none; margin:0; padding:0; }
+  .wl-mini li { display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+                padding:6px 0; border-bottom:1px solid var(--hairline);
+                font-size:13px; }
+  .wl-mini li:last-child { border-bottom:none; }
+  .deeps { list-style:none; margin:0; padding:0; font-size:13px; }
+  .deeps li { margin:0 0 10px; }
+  .deeps li span { display:block; color:var(--muted); font-size:12px; }
+  .trend-wrap svg { width:100%; height:auto; }
+  .navlinks .here { color:var(--text); font-weight:600; }
+  @media (max-width:900px) {
+    .bento { grid-template-columns:repeat(2,1fr); }
+    .card-lg, .card-md { grid-column:span 2; }
+    .card-sm { grid-column:span 1; }
+    .card-lg { grid-row:auto; }
+  }
+  @media (max-width:560px) {
+    .bento { grid-template-columns:1fr; }
+    .card-lg, .card-md, .card-sm { grid-column:span 1; }
+  }
+"""
+CSS = CSS + "\n</style>"
+
+_head_i = _orig.index("<style>")
+_head_j = _orig.index("</style>") + len("</style>")
+_body_i = _orig.index("<body>")
+# HEAD ends with the literal "<body>" tag
+HEAD = _orig[:_head_i] + "__CSS__" + _orig[_head_j:_body_i]
+
+SHARED_JS = (
+    '<script type="application/json" id="feed-data">__GEN_JSON__</script>\n'
+    '<script>\n(function () {\n  "use strict";\n'
+    '  var payload = JSON.parse(document.getElementById("feed-data").textContent);\n'
+    + FRESHNESS_JS + '\n})();\n</script>\n'
+    + DENSITY_SCRIPT + '\n</script>\n')
+
+DENSITY_BTN = (
+    '      <button class="fbtn" id="density-toggle" style="margin-left:auto"\n'
+    '              aria-pressed="false"\n'
+    '              title="Toggle table and card density (saved per browser)">Compact</button>\n')
+
+# --- Overview page: summary-grade data only, size-encoded hierarchy
+NEW_BODY = (
+    '\n<div class="wrap">\n'
+    '  <header>\n'
+    '    <h1>Makise Lab — Threat Board</h1>\n'
+    '    <p class="sub">Public mirror of the lab threat archive: incidents, exploited\n'
+    '       vulnerabilities, and the Sweden exposure map. Data window: __DATE_RANGE__.</p>\n'
+    '    <div class="navlinks">\n'
+    '      <span class="here">Overview</span>\n'
+    '      <a href="./activity.html">Activity</a>\n'
+    '      <a href="./actors.html">Actors</a>\n'
+    '      <a href="./vulnmap.html">Map</a>\n'
+    '      <a href="__REPO_URL__">Repository</a>\n'
+    '      <span class="chip" id="freshness" style="margin-left:6px"></span>\n'
+    + DENSITY_BTN +
+    '    </div>\n'
+    '  </header>\n'
+    '\n  <div class="kpis">__KPI__</div>\n'
+    '\n  <div class="bento">\n'
+    '    <section class="card card-lg">\n'
+    '      <h3>Top exposed — this week</h3>\n'
+    '      <div style="overflow:auto;max-height:430px">__TOP_EXPOSED__</div>\n'
+    '      <div class="note">Explainable triage score (KEV, ransomware, CVSS, EPSS,\n'
+    '        SSVC, recency, sources) — a hint, not a severity model.\n'
+    '        <a href="./activity.html">Full activity &amp; feed &rarr;</a></div>\n'
+    '    </section>\n'
+    '    <section class="card card-md">\n'
+    '      <h3>What changed</h3>\n'
+    '      <div class="note" style="margin-top:0">Previous build: __CHANGED_SINCE__</div>\n'
+    '      <div id="changed-body" style="overflow:auto;max-height:300px">__CHANGED_BODY__</div>\n'
+    '    </section>\n'
+    '    <section class="card card-sm">\n'
+    '      <h3>Watchlist</h3>\n'
+    '      __WATCHLIST_COMPACT__\n'
+    '      <div class="note">Saved views, re-evaluated every build.\n'
+    '        <a href="./activity.html">Details &rarr;</a></div>\n'
+    '    </section>\n'
+    '    <section class="card card-sm">\n'
+    '      <h3>Exposure trend</h3>\n'
+    '      <div class="trend-wrap">__TREND__</div>\n'
+    '      <div class="note">Mean &amp; max exposure per build\n'
+    '        (state/build-history.jsonl).</div>\n'
+    '    </section>\n'
+    '    <section class="card card-sm">\n'
+    '      <h3>Sweden exposure map</h3>\n'
+    '      <p>__MAP_INC__ Sweden incidents &middot; __MAP_GEO__ geocoded &middot;\n'
+    '      __MAP_ASSETS__ curated assets.</p>\n'
+    '      <a class="biglink" href="./vulnmap.html">Open the map &rarr;</a>\n'
+    '    </section>\n'
+    '    <section class="card card-sm">\n'
+    '      <h3>Deep dives</h3>\n'
+    '      <ul class="deeps">\n'
+    '        <li><a href="./activity.html">Activity &amp; vulnerability feed &rarr;</a>\n'
+    '          <span>charts, full filterable feed, KEV cross-reference</span></li>\n'
+    '        <li><a href="./actors.html">Actors &rarr;</a>\n'
+    '          <span>attribution table</span></li>\n'
+    '        <li><a href="__REPO_URL__">Source repository &rarr;</a>\n'
+    '          <span>builder, dataset, state</span></li>\n'
+    '      </ul>\n'
+    '    </section>\n'
+    '  </div>\n'
+    '\n' + FOOTER + '\n</div>\n' + SHARED_JS + '</body>\n</html>\n')
+
+HTML = HEAD + NEW_BODY
+
+# --- Activity page: charts, full interactive feed, tables (deep-dive level)
+ACT_BODY = (
+    '\n<div class="wrap">\n'
+    '  <header>\n'
+    '    <h1>Makise Lab — Threat Board</h1>\n'
+    '    <p class="sub">Activity &amp; vulnerability detail — charts, the full\n'
+    '       filterable feed, and the KEV cross-reference. Data window: __DATE_RANGE__.</p>\n'
+    '    <div class="navlinks">\n'
+    '      <a href="./index.html">Overview</a>\n'
+    '      <span class="here">Activity</span>\n'
+    '      <a href="./actors.html">Actors</a>\n'
+    '      <a href="./vulnmap.html">Map</a>\n'
+    '      <a href="__REPO_URL__">Repository</a>\n'
+    '      <span class="chip" id="freshness" style="margin-left:6px"></span>\n'
+    + DENSITY_BTN +
+    '    </div>\n'
+    '  </header>\n'
+    '\n' + _chart + '\n' + _country + '\n' + _feed + '\n' + _xref + '\n'
+    + _watch + '\n' + FOOTER + '\n</div>\n'
+    + '<script type="application/json" id="feed-data">__FEED_DATA__</script>\n'
+    + FEED_SCRIPT + '</script>\n'
+    + DENSITY_SCRIPT + '\n</script>\n</body>\n</html>\n')
+
+ACTIVITY_HTML = (HEAD + ACT_BODY).replace(
+    "<title>Makise Lab — Threat Board</title>",
+    "<title>Activity — Makise Lab</title>")
+
+# --- Actors page: attribution table only
+ACTORS_BODY = (
+    '\n<div class="wrap">\n'
+    '  <header>\n'
+    '    <h1>Makise Lab — Threat Board</h1>\n'
+    '    <p class="sub">Actor attribution detail. Data window: __DATE_RANGE__.</p>\n'
+    '    <div class="navlinks">\n'
+    '      <a href="./index.html">Overview</a>\n'
+    '      <a href="./activity.html">Activity</a>\n'
+    '      <span class="here">Actors</span>\n'
+    '      <a href="./vulnmap.html">Map</a>\n'
+    '      <a href="__REPO_URL__">Repository</a>\n'
+    '      <span class="chip" id="freshness" style="margin-left:6px"></span>\n'
+    + DENSITY_BTN +
+    '    </div>\n'
+    '  </header>\n'
+    '\n' + _actors + FOOTER + '\n</div>\n'
+    + SHARED_JS + '</body>\n</html>\n')
+
+ACTORS_HTML = (HEAD + ACTORS_BODY).replace(
+    "<title>Makise Lab — Threat Board</title>",
+    "<title>Actors — Makise Lab</title>")
 def main():
     incidents, incidents_path = load_incidents()
     kev, kev_prov = fetch_kev()
@@ -1738,18 +1981,20 @@ def main():
         except (json.JSONDecodeError, OSError) as e:
             sys.stderr.write("warning: watchlist.json unreadable (%s); "
                              "rendering empty\n" % e)
-    out, snapshot = render(incidents, kev, kev_prov, actors, geo, prev, watch)
-    with open(OUT, "w", encoding="utf-8") as f:
-        f.write(out)
+    pages, snapshot = render(incidents, kev, kev_prov, actors, geo, prev, watch)
+    for _name, _text in pages.items():
+        with open(os.path.join(SITE, _name), "w", encoding="utf-8") as f:
+            f.write(_text)
     try:
         os.makedirs(os.path.dirname(SNAPSHOT_PATH), exist_ok=True)
         with open(SNAPSHOT_PATH, "w", encoding="utf-8") as f:
             json.dump(snapshot, f, ensure_ascii=False)
     except OSError as e:
         sys.stderr.write("warning: snapshot write failed (%s)\n" % e)
-    print("wrote %s (%d bytes, %d incidents, KEV v%s [%s])"
-          % (OUT, len(out), len(incidents),
-             kev.get("catalogVersion", "?"), kev_prov["mode"]))
+    print("wrote %s (%d bytes total, %d incidents, KEV v%s [%s])"
+          % (", ".join(sorted(pages)), sum(len(t) for t in pages.values()),
+             len(incidents), kev.get("catalogVersion", "?"),
+             kev_prov["mode"]))
 
 
 if __name__ == "__main__":

@@ -508,7 +508,7 @@ function popupHtml(p){
     h += `<div class="pop-meta">${esc(p.date||"")} · ${esc(p.place||"location n/a")}</div>`;
     if(p.summary) h += `<div>${esc(p.summary)}</div>`;
     if(p.cve_ids && p.cve_ids.length) h += `<div style="margin-top:6px">`+p.cve_ids.map(c=>`<span class="cve">${esc(c)}</span>`).join(" ")+`</div>`;
-    h += `<div class="pop-meta" style="margin-top:6px"><a href="./dashboard.html#f=all&q=${encodeURIComponent(p.name)}">view in threat board →</a></div>`;
+    h += `<div class="pop-meta" style="margin-top:6px"><a href="./activity.html#f=all&q=${encodeURIComponent(p.name)}">view in threat board →</a></div>`;
     if(p.sources && p.sources.length) h += `<div class="pop-meta" style="margin-top:6px">source: ${esc(p.sources[0])}</div>`;
   } else {
     h += `<div class="pop-meta">${esc(p.type||"")} · ${esc(p.place||"")}${p.approx?" · approx":""}</div>`;

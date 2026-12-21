@@ -20,10 +20,16 @@ import sys
 
 HOME = os.path.expanduser("~")
 DASH = os.path.join(HOME, "lab-archive", "site", "dashboard.html")
+ACT = os.path.join(HOME, "lab-archive", "site", "activity.html")
+ACR = os.path.join(HOME, "lab-archive", "site", "actors.html")
 BUILDER = os.path.join(HOME, "lab-archive", "bin", "build-dashboard.py")
 SNAP = os.path.join(HOME, "lab-archive", "state", "last-snapshot.json")
 REPO = os.path.join(HOME, "github-staging", "sweden-vuln-map")
 INDEX = os.path.join(REPO, "index.html")
+ACT_OUT = os.path.join(REPO, "activity.html")
+ACR_OUT = os.path.join(REPO, "actors.html")
+# (generated page, Pages-repo target) pairs synced on every gated push
+PAGES = [(DASH, INDEX), (ACT, ACT_OUT), (ACR, ACR_OUT)]
 ASKPASS = os.path.join(HOME, "github-staging", "gh-askpass.sh")
 GIT_ID = ["-c", "user.name=makise", "-c", "user.email=makise@users.noreply.github.com"]
 
@@ -96,13 +102,18 @@ def main():
             print("no additions since prev build — no push")
             return 0
         print("additions detected (%d): %s" % (len(added), "; ".join(added[:5])))
-    if sha256(INDEX) == sha256(DASH):
-        print("index.html already current — no push")
+    changed = []
+    for src_path, dst_path in PAGES:
+        if sha256(dst_path) != sha256(src_path):
+            with open(src_path, "rb") as src, open(dst_path, "wb") as dst:
+                dst.write(src.read())
+            changed.append(os.path.basename(dst_path))
+    if not changed:
+        print("pages already current — no push")
         return 0
-    with open(DASH, "rb") as src, open(INDEX, "wb") as dst:
-        dst.write(src.read())
+    print("syncing: %s" % ", ".join(changed))
     env = dict(os.environ, GIT_ASKPASS=ASKPASS)
-    c = run(["git", "add", "index.html"], cwd=REPO)
+    c = run(["git", "add"] + changed, cwd=REPO)
     if c.returncode != 0:
         print("git add failed: %s" % c.stderr[-300:])
         return 2
