@@ -75,6 +75,14 @@ def main():
         return 1
     after = snap_data()
     print("build ok: %s" % (r.stdout or "").strip())
+    # Watchlist change -> Discord (#lab-recaps). Non-fatal like the
+    # enrichers: a notify failure never gates the build or the push.
+    wn = run([sys.executable,
+              os.path.join(HOME, "lab-archive", "bin",
+                           "watchlist-notify.py")])
+    if wn.returncode != 0:
+        print("watchlist notify non-fatal: %s"
+              % ((wn.stderr or wn.stdout or "").strip()[-200:]))
     if before is None:
         print("no prior snapshot — first gated run, deploying")
     else:
