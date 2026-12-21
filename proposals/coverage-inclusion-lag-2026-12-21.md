@@ -103,3 +103,15 @@ Reproduction deltas vs the manual analysis (documented, not bugs):
 
 DoD status: step 3 COMPLETE — lag instrument in build + P-GAP registered.
 Project coverage-gap-forensics: all 3 steps done; CLOSED.
+
+## Addendum (citation-format-hardening step 1, 2026-12-21 10:2x CET)
+
+bin/citation-extract.py --catalog re-measured the drift claim per line. Correction:
+the 12-19 run's real source URLs are ALL on `[n]`-format lines (naive loss 0); its
+"inline body citations" are markdown links in prose whose URLs are placeholder
+ellipses (`[_ERAP1](https://…)`), not joinable. The genuine format drift is the
+2026-12-15 12:00 run (`N. URL` numbered form, 13 URLs — every one invisible to a
+`^\[\d+\]` parser; corpus-wide naive loss = 13). The 12-17/18 Sweden-block
+misclassification therefore traces to SECTION selection (parsing only a top
+"Sources:" block vs whole-file extraction), not line format. Robust-method
+conclusion unchanged: whole-file extraction + boilerplate filter.
