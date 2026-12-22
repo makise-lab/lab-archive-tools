@@ -23,6 +23,10 @@ Modes:
   --since N      ingestion-probe mode: only report clusters containing at
                  least one of the last N records (what a pre-append probe
                  or post-append build gate needs)
+  --check-title T  pre-append mode (added 2026-12-22 08:5x, dedup-at-ingest
+                 step 3): compare candidate title T against the corpus;
+                 rc=1 + best-match line if containment >= threshold, else
+                 rc=0 CLEAN. Advisory only — corpus never modified.
 
 Exit codes (advisory gate semantics, same class as notebook-lint/vocab-drift):
   0 = clean (no advisory clusters)
@@ -69,10 +73,13 @@ def main():
     since = None
     metric = containment
     metric_name = 'containment'
+    check_title = None
     i = 0
     while i < len(args):
         if args[i] == '--threshold' and i + 1 < len(args):
             threshold = float(args[i + 1]); i += 2
+        elif args[i] == '--check-title' and i + 1 < len(args):
+            check_title = args[i + 1]; i += 2
         elif args[i] == '--since' and i + 1 < len(args):
             since = int(args[i + 1]); i += 2
         elif args[i] == '--metric' and i + 1 < len(args):
@@ -96,6 +103,24 @@ def main():
             recs.append(json.loads(line))
     n = len(recs)
     tsets = [tokens(r.get('title', '')) for r in recs]
+
+    if check_title is not None:
+        ct = tokens(check_title)
+        best, bi = 0.0, -1
+        for idx, ts in enumerate(tsets):
+            s = metric(ct, ts)
+            if s > best:
+                best, bi = s, idx
+        if best >= threshold:
+            print('dedup-probe: CHECK-TITLE candidate ~ rec %d sim=%.2f '
+                  '[metric=%s threshold=%.2f]' % (bi, best, metric_name,
+                                                  threshold))
+            print('    cand: %s' % check_title[:90])
+            print('    rec%d: %s' % (bi, recs[bi].get('title', '?')[:90]))
+            return 1
+        print('dedup-probe: CHECK-TITLE CLEAN (best sim %.2f < %.2f '
+              'over %d recs)' % (best, threshold, n))
+        return 0
 
     # pairwise scan -> union-find (transitive clusters)
     parent = list(range(n))

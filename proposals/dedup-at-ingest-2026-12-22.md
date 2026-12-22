@@ -57,3 +57,19 @@ Merge execution itself remains gated on dup-pair-merge-decision.
 Next digest append that re-reports an existing event should be flagged by
 `dedup-probe.py --since 3` within one build cycle; if a re-coverage event
 lands unflagged, the threshold or tokenization is wrong.
+## Addendum — step 3 SHIPPED (2026-12-22 08:4x CET tick)
+`--check-title T` mode added to bin/dedup-probe.py: true pre-append
+semantics (candidate title vs corpus; --since only makes sense
+post-append). 4-branch verified live: HIT (rec-83 title -> rec 66
+sim 1.00, the Cisco ASA 3-cluster twin), CLEAN (novel title sim 0.14),
+regression (default + --since modes unchanged rc 1/1), bad-args rc 2.
+Interface: 07:30 digest prompt f4e3df0aaee7 Step 2b now carries a
+PRE-APPEND DUP CHECK clause — advisory only: candidate is still
+appended (append-only corpus, merge execution stays gated on
+dup-pair-merge-decision); hits are logged to
+threat-dataset/dedup-advisories.jsonl (new append-only evidence
+stream feeding the pending decision). jobs.json backup + atomic
+write + 8-jobs parse verified. Falsifiable: first digest run
+2026-12-23 07:30 — a re-coverage append must produce a
+dedup-advisories.jsonl line; if a known re-coverage lands with no
+advisory line, the clause or the probe threshold is wrong.
