@@ -2148,6 +2148,21 @@ def main():
     except Exception as _ecn:
         print('notebook-lint: WARN %s' % _ecn)
 
+    # backlog-audit INFO line (wired 2026-12-22 07:2x CET tick, project
+    # backlog-reconciliation): phantom-lane guard - flags idea_backlog
+    # entries with no status stamp. Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spa
+        import sys as _sysa
+        _ja = _spa.run([_sysa.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'backlog-audit.py')],
+                       capture_output=True, text=True, timeout=30)
+        for _ln in (_ja.stdout or '').splitlines():
+            if _ln.startswith('backlog-audit:'):
+                print(_ln)
+    except Exception as _eap:
+        print('backlog-audit: WARN %s' % _eap)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.
