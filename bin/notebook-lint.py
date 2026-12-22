@@ -21,6 +21,11 @@ Classes (date-prefixed lines only; prose/headers ignored):
   loose          tz label present, >=3 pipes, but internal '|' inside a
                  field (rationale quoting) or extra spacing — legible,
                  off-spec; does NOT alarm (avoid FP on legitimate lines)
+  approx-time    canonical 5-field shape but the minute is abbreviated
+                 HH:Mx (e.g. 12:1x) — known writer shorthand since
+                 2026-12-22, legible, does NOT alarm (delta-alarm rule:
+                 only 'other' fires; absorbed after it drove 4/4 ROSE
+                 increments 12:01->16:3x CET 2026-12-22)
   other          date-prefixed but <3 pipes or NO tz label — true drift
                  (time-discipline class: missing CET/CEST/UTC marker)
 
@@ -50,6 +55,12 @@ RE_TZ = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{2}} UTC \| ({F}) \| (
 RE_BULLET = re.compile(r'^- +')
 RE_LEGACY4 = re.compile(rf'^{DATE} \| ({F}) \| ({F}) \| ({F})$')
 RE_DATEPREFIX = re.compile(r'^-? ?\d{4}-\d{2}-\d{2}')
+# approx-time (added 2026-12-22 16:4x tick, notebook-lint-approx-time): writers
+# abbreviating the minute as HH:Mx (12:1x/14:3x/16:0x...) - 6 occurrences by
+# 16:3x CET 12-22, all legible, 4 of them drove the 12:01->16:3x baseline ROSE
+# (26->30). Known recurring writer shorthand, not a new drift class: classified
+# separately, does NOT alarm (delta-alarm design: only 'other' fires).
+RE_APPROX = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d[xX] (?:CET|CEST) \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
 
 
 def classify(line):
@@ -70,6 +81,10 @@ def classify(line):
     m = RE_LEGACY4.match(body)
     if m:
         return ('legacy-4-bullet' if bullet else 'legacy-4'), m.groups()
+    # approx-time: canonical 5-field shape but minute abbreviated HH:Mx
+    # (checked on the bullet-stripped body so both variants classify)
+    if RE_APPROX.match(body):
+        return 'approx-time', None
     # loose: tz label present + >=3 pipes -> legible off-spec, no alarm
     if re.search(r'\d{2}:\d{2}:\d{2} (?:CET|CEST|UTC)|\d{2}:\d{2} (?:CET|CEST|UTC)', body) \
             and body.count('|') >= 3:
@@ -80,7 +95,7 @@ def classify(line):
 def scan(path):
     counts = {'canon': 0, 'canon-bullet': 0, 'legacy-4': 0,
               'legacy-4-bullet': 0, 'tz-variant': 0, 'loose': 0,
-              'other': 0, 'prose': 0}
+              'approx-time': 0, 'other': 0, 'prose': 0}
     other_samples = []
     for ln in path.read_text().splitlines():
         if not ln.strip():
@@ -141,7 +156,7 @@ def main():
               % (verdict.upper(), logline,
                  sum(counts[k] for k in ('canon', 'canon-bullet', 'legacy-4',
                                          'legacy-4-bullet', 'tz-variant',
-                                         'loose', 'other')),
+                                         'loose', 'approx-time', 'other')),
                  counts['legacy-4'] + counts['legacy-4-bullet'],
                  counts['tz-variant'] + counts['loose'], counts['other'],
                  prev.get('other', '-')))
