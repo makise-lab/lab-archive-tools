@@ -27,6 +27,7 @@ THRESHOLD_H = 6.0
 # CET; this automates that check so a NEW open thread with no card alarms.
 COVERAGE = {
     'sector-countries-schema-drift': 'Sector type',
+    'sector-countries-schema-drift (legacy unlabeled thread)': 'Sector type',  # added 2026-12-22 09:5x: state-lint repair of bare-string thread 7; same card 1
     'CLOSED-CANDIDATE': 'Sector type',   # string entry, covered by card 1
     'actor-normalization-decision': 'Actor name',
     'sector-vocabulary-decision': 'Sector vocabulary',

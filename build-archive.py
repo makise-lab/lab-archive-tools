@@ -2163,6 +2163,23 @@ def main():
     except Exception as _eap:
         print('backlog-audit: WARN %s' % _eap)
 
+    # state-lint gate (wired 2026-12-22 09:5x CET tick, project
+    # state-integrity-gate): structural integrity of the autonomy
+    # state.json the atomic-write convention protects. Catches the
+    # truncated-read class (04:47 live incident) + schema drift in
+    # threads/projects/recent cap. Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spst
+        import sys as _sysst
+        _jst = _spst.run([_sysst.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'state-lint.py')],
+                         capture_output=True, text=True, timeout=30)
+        for _ln in (_jst.stdout or '').splitlines():
+            if _ln.startswith('state-lint:'):
+                print(_ln)
+    except Exception as _est:
+        print('state-lint: WARN %s' % _est)
+
     # contract-extract gate (wired 2026-12-22 09:2x CET tick, project
     # prompt-validator-contract-audit step 4): machine-readable validator
     # contract source + drift gate. WARN DRIFT when validate-dataset.py
