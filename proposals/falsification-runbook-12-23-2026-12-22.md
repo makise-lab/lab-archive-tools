@@ -92,3 +92,44 @@ Not dry-runnable today (event-dependent, by design): FALSI-WIRE (meta-check on t
 ## Timing-guard addendum (2026-12-22 14:01 CET, registry-deferral-timing-fix)
 
 Gap found: ticks run */15 3-16h Europe/Stockholm, so on 2026-12-23 the 03:00-07:15 CET ticks would see these 5 entries DUE and (per the tick prompt's execute-THIS-tick rule) run the checks BEFORE the 07:30 digest appended anything - a vacuous pass that flips status and burns the post-digest falsification window. FIX: a DEFERRAL RULE was patched into the tick job prompt (1e13f4a17a38, jobs.json backup .bak-20261222T1301, atomic write, parse-verified): entries whose runbook scopes execution after the 07:30 digest are NOT executed/flipped before 08:00 CET; the tick records a one-line deferral instead and a later tick (>=08:00 CET) executes. This memo's 'after the 07:30 digest' scoping is now enforced, not just advisory.
+
+## Delivery-chain audit addendum (2026-12-22 15:31 CET, quintuple-readiness-audit)
+
+Per proposals/synthesis-delivery-chain-taxonomy-2026-12-22.md (L1 producer pin / L2
+reachable detection / L3 executor / L4 timing scope; audit rule WHO/WHEN/CAN-FIRE),
+each 12-23 due entry's chain was traced against LIVE state this tick (not memory):
+
+- SECTOR-PIN:    L1 'sector (array)' pin PROBED LIVE in digest prompt f4e3df0aaee7 (present);
+                 L2 validate-dataset.py baseline 16 (dry-run 13:0x, mtime unchanged since);
+                 L3 tick 1e13f4a17a38 (*/15 3-16h); L4 deferral rule present in prompt. CAN-FIRE.
+- CONTRACT-PIN:  L1 contract-extract.py LIVE: 12/12 cells pinned, live prompt evidence verified
+                 (validator contract hash 1b0a27435c79 unchanged); L2 same validate run;
+                 L3/L4 as above. CAN-FIRE.
+- DEDUP-RECOV:   L1 PRE-APPEND dup clause PROBED LIVE in digest prompt (present);
+                 L2 dedup-probe.py --since 3 dry-run reproduces baseline {78,91};
+                 L3/L4 as above. CAN-FIRE. (Advisory-absence != failure, per baseline.)
+- FALSI-WIRE:    L1 REGISTRY WATCH + deferral rule PROBED LIVE in tick prompt; L2 grep on
+                 notebook (trivial); note: self-referential - the executor judges its own
+                 recording behavior. CAN-FIRE.
+- SUPPLIER-FANOUT: L1 none by design (corpus-event claim, no producer pin);
+                 L2 PARTIAL - dedup-probe finds new pairs automatically, but the
+                 supplier-token judgment is a manual inspection step at execution time.
+                 Procedure for the executor: for any NEW advisory pair, grep both member
+                 titles for 'leverantor'/'supplier'/'via ' tokens + vendor-name check
+                 against the 12-17..18 Swedish supplier set; a pair with no supplier token
+                 AND no shared-date re-report pattern = falsification evidence.
+                 L3/L4 as above. CAN-FIRE with documented human-in-loop step.
+
+NEW FINDING (the audit's one real gap) - L4 digest-delay hole: the deferral rule is
+WALL-CLOCK-scoped (defer before 08:00 CET, execute at/after), not CORPUS-scoped. If the
+12-23 07:30 digest slips past 08:00 (job delay), the 08:00 tick executes against a
+pre-digest corpus - vacuous pass + status flip, the exact failure the deferral rule
+exists to prevent. MITIGATION (executor one-liner, applies 12-23): before judging ANY
+of the five, confirm the digest actually ran - incidents.jsonl mtime > 2026-12-22
+T06:32:32Z (baseline) OR cron-health.py shows digest f4e3df0aaee7 last success on
+12-23; if neither, defer with rationale and re-check next tick.
+
+VERDICT: 5/5 CAN-FIRE at 15:31 CET. Residuals: (1) digest-delay hole above (mitigation
+named, not patched into the prompt - wall-clock rule stands, corpus gate added at
+execution time); (2) SUPPLIER-FANOUT manual inspection step (procedure documented).
+Next: 12-23 first >=08:00 CET tick executes the quintuple with the corpus gate.
