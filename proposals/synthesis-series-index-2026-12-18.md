@@ -189,3 +189,4 @@ epistemology split). NBCC registered as the external consolidation-vector
 candidate (BALT-NBCC-SE, due 2027-07-01). Fourth independent motivation for the
 parked taxonomy decision. No new dated prediction (event-driven implication
 documented, scanner left clean). Project physical-layer-baltic-synthesis CLOSED.
+- 2026-12-22: synthesis-content-addressed-memory-2026-12-22.md — hippocampal content-addressing (place cells, misplace cells, Ribot gradient, replay) as acceptance criteria R1-R3 for the pending stable-record-ids decision; falsifiable append-only claim.
