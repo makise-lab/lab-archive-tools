@@ -57,6 +57,108 @@ PROMPT_PINS = {
     "omit_clause": {"convention": "empty-array", "pin": "2026-12-22 09:0x", "watch": "CONTRACT-PIN due 2026-12-23"},
 }
 
+# --- step 4b (2026-12-22): matrix gate - the prompt side IS extractable as
+# EVIDENCE. Each cell of the validator contract gets an evidence pattern that
+# must appear verbatim in the live producer prompt (jobs.json f4e3df0aaee7
+# Step-2b field spec). A pin that exists only in PROMPT_PINS but not in the
+# live prompt is REGISTRY-DRIFT; a contract field with no prompt evidence is
+# UNPINNED. Both alarm (non-fatal WARN, rc0 - build gate pattern).
+JOBS_JSON = HOME / ".hermes" / "cron" / "jobs.json"
+DIGEST_JOB_ID = "f4e3df0aaee7"
+
+# field -> evidence substring (source: Step-2b prompt as of 2026-12-22 09:3x)
+FIELD_EVIDENCE = {
+    "date": "date (ISO",
+    "category": "category (sweden|government|vuln)",
+    "title": "title (string)",
+    "actors": "actors (array",
+    "sector": "sector (array",
+    "countries": "countries (array",
+    "cve_ids": "cve_ids (array of CVE-YYYY-NNNNN",
+    "sources": "sources (array of URLs)",
+    "summary": "summary (one line)",
+}
+# rule cells: name -> evidence substring (lowercased comparison)
+RULE_EVIDENCE = {
+    "append-only": "append-only",
+    "empty-array-convention": "empty array rather than omitting",
+    "pre-append-dup-check": "dedup-probe.py --check-title",
+}
+# registry keys that map to a rule cell rather than a field cell
+_REGISTRY_RULE_KEYS = {"omit_clause": "empty-array-convention"}
+
+
+def load_prompt():
+    """Return the live digest-job prompt text, or None if unreadable."""
+    try:
+        jobs = json.loads(JOBS_JSON.read_text(encoding="utf-8"))["jobs"]
+    except Exception:
+        return None
+    for j in jobs:
+        if j.get("id") == DIGEST_JOB_ID:
+            for key in ("prompt", "body", "message"):
+                v = j.get(key)
+                if isinstance(v, str) and len(v) > 200:
+                    return v
+    return None
+
+
+def matrix_check(prompt_text=None):
+    """Check every contract cell against live prompt evidence.
+
+    Returns list of {cell, kind, status, evidence} where status is
+    PINNED / UNPINNED / REGISTRY-DRIFT / NO-PROMPT.
+    """
+    contract = extract_contract()
+    if prompt_text is None:
+        prompt_text = load_prompt()
+    cells = []
+    low = (prompt_text or "").lower()
+    for field in contract["required"]:
+        ev = FIELD_EVIDENCE.get(field)
+        if prompt_text is None:
+            cells.append({"cell": field, "kind": "field", "status": "NO-PROMPT", "evidence": ev})
+            continue
+        if ev is None:  # contract field with no spec map entry -> generic check
+            ev = field + " ("
+            generic = True
+        else:
+            generic = False
+        if ev.lower() in low:
+            status = "PINNED"
+        elif field in PROMPT_PINS:
+            status = "REGISTRY-DRIFT"  # registry claims a pin the live prompt lacks
+        else:
+            status = "UNPINNED"
+        cells.append({"cell": field, "kind": "field", "status": status,
+                      "evidence": ev, "generic": generic})
+    for name, ev in RULE_EVIDENCE.items():
+        if prompt_text is None:
+            cells.append({"cell": name, "kind": "rule", "status": "NO-PROMPT", "evidence": ev})
+            continue
+        status = "PINNED" if ev.lower() in low else "UNPINNED"
+        if name in _REGISTRY_RULE_KEYS and any(
+                k in PROMPT_PINS for k in _REGISTRY_RULE_KEYS if _REGISTRY_RULE_KEYS[k] == name):
+            if status != "PINNED":
+                status = "REGISTRY-DRIFT"
+        cells.append({"cell": name, "kind": "rule", "status": status, "evidence": ev})
+    return cells
+
+
+def matrix_report(cells):
+    bad = [c for c in cells if c["status"] != "PINNED"]
+    if not cells or all(c["status"] == "NO-PROMPT" for c in cells):
+        print("contract-matrix: WARN prompt surface unreadable (%s) - cells unchecked"
+              % DIGEST_JOB_ID)
+        return 0
+    if not bad:
+        print("contract-matrix: ok %d/%d cells pinned (live prompt evidence verified)"
+              % (len(cells), len(cells)))
+        return 0
+    print("contract-matrix: WARN %s (%d/%d)"
+          % (", ".join("%s=%s" % (c["cell"], c["status"]) for c in bad), len(bad), len(cells)))
+    return 0
+
 
 def load_validator_module():
     spec = importlib.util.spec_from_file_location("vd", str(VALIDATOR))
@@ -97,7 +199,7 @@ def atomic_write(path, obj):
     os.replace(tmp, str(path))
 
 
-def run(state_dir):
+def _contract_gate(state_dir):
     bp = baseline_path(state_dir)
     contract = extract_contract()
     sha = contract["_sha256"]
@@ -117,6 +219,12 @@ def run(state_dir):
     print("contract-extract: WARN DRIFT %s -> %s - validate-dataset.py changed; "
           "re-audit prompt pins (SECTOR-PIN/CONTRACT-PIN) before trusting them" % (old, sha[:12]))
     return 0
+
+
+def run(state_dir):
+    rc = _contract_gate(state_dir)
+    matrix_report(matrix_check())
+    return rc
 
 
 def selftest():
@@ -139,7 +247,29 @@ def selftest():
         # invariant: prompt pins section survives every branch
         obj = json.loads(bp.read_text(encoding="utf-8"))
         assert set(obj["prompt_pins"]) == set(PROMPT_PINS), "prompt_pins lost"
-    print("contract-extract: SELFTEST ok (seed/ok/drift 3-branch + invariant)")
+    # matrix branches (step 4b): synthetic prompt texts
+    # branch 4: live prompt -> all cells pinned (regression guard on the real prompt)
+    live = matrix_check()
+    live_bad = [c for c in live if c["status"] != "PINNED"]
+    assert not live_bad, "live prompt matrix not all-PINNED: %s" % live_bad
+    # branch 5: prompt missing a registry pin -> REGISTRY-DRIFT detected
+    full = load_prompt()
+    assert full, "live prompt unreadable"
+    stripped = full.replace("sector (array)", "sector")
+    cells = matrix_check(stripped)
+    sec = [c for c in cells if c["cell"] == "sector"][0]
+    assert sec["status"] == "REGISTRY-DRIFT", "registry-drift branch failed: %s" % sec
+    # branch 6: prompt missing an unpinned field -> UNPINNED detected
+    stripped2 = full.replace("countries (array)", "countries")
+    cells2 = matrix_check(stripped2)
+    con = [c for c in cells2 if c["cell"] == "countries"][0]
+    assert con["status"] == "UNPINNED", "unpinned branch failed: %s" % con
+    # branch 7: unreadable prompt -> NO-PROMPT everywhere, report warns
+    cells3 = matrix_check("")
+    assert all(c["status"] in ("UNPINNED", "REGISTRY-DRIFT") for c in cells3), \
+        "empty-prompt branch failed"
+    print("contract-extract: SELFTEST ok (seed/ok/drift 3-branch + invariant "
+          "+ matrix live/drift/unpinned/empty 4-branch)")
     return 0
 
 

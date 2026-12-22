@@ -2175,7 +2175,7 @@ def main():
                         str(HOME / 'lab-archive' / 'bin' / 'contract-extract.py')],
                        capture_output=True, text=True, timeout=30)
         for _ln in (_jc.stdout or '').splitlines():
-            if _ln.startswith('contract-extract:'):
+            if _ln.startswith(('contract-extract:', 'contract-matrix:')):
                 print(_ln)
         if _jc.returncode not in (0,):
             print('contract-extract: WARN rc=%d' % _jc.returncode)

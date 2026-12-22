@@ -49,3 +49,32 @@ deciding how prompt-side pins are persisted (schema-lint lane decision).
 If validate-dataset.py changes without a prompt re-audit, the next build
 prints WARN DRIFT; if the contract is unchanged, quiet ticks print only
 "ok (unchanged)" — no churn (gate-fp-audit class covered by design).
+
+## ADDENDUM 2026-12-22 09:3x CET — step 4b: matrix gate SHIPPED
+
+The parked blocker ("needs prompt-pin persistence decision") dissolved on
+inspection: the prompt side is not extractable as STRUCTURE but it IS
+extractable as EVIDENCE. contract-extract.py now carries FIELD_EVIDENCE
+(9 required fields -> verbatim Step-2b annotation substrings) +
+RULE_EVIDENCE (append-only, empty-array convention, pre-append dup check)
+and checks every contract cell against the LIVE prompt (jobs.json
+f4e3df0aaee7) on every run:
+
+- PINNED — evidence substring present in the live prompt.
+- UNPINNED — contract field/rule with no prompt evidence (not in registry).
+- REGISTRY-DRIFT — PROMPT_PINS claims a pin the live prompt lacks (the
+  exact class the 08:03 sector fix addressed: registry/prompt divergence).
+
+Build gate now prints "contract-matrix: ok 12/12 cells pinned" (non-fatal;
+build-archive.py print-filter widened to pass contract-matrix: lines —
+the filter itself was an interfaces-without-enforcement instance: a new
+line class silently dropped by a startswith check).
+
+Selftest extended 3->7 branches (matrix: live-all-pinned regression guard,
+registry-drift via sector-pin strip, unpinned via countries-strip,
+empty-prompt). All pass. Live verdict: 12/12 PINNED — every validator-
+enforced cell has a verbatim prompt pin as of 09:3x.
+
+Falsifiable (rides CONTRACT-PIN): at the 12-23 07:30 digest, if the prompt
+lost any pin, the build prints REGISTRY-DRIFT/UNPINNED; validate DRIFT
+vs baseline 16 remains the corpus-side check.
