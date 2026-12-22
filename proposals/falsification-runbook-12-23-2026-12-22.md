@@ -88,3 +88,7 @@ baseline above exactly, so tomorrow's tick can treat these outputs as trusted di
 
 Not dry-runnable today (event-dependent, by design): FALSI-WIRE (meta-check on the
 12-23 tick's own recording behavior) and SUPPLIER-FANOUT (needs a NEW dup pair to judge).
+
+## Timing-guard addendum (2026-12-22 14:01 CET, registry-deferral-timing-fix)
+
+Gap found: ticks run */15 3-16h Europe/Stockholm, so on 2026-12-23 the 03:00-07:15 CET ticks would see these 5 entries DUE and (per the tick prompt's execute-THIS-tick rule) run the checks BEFORE the 07:30 digest appended anything - a vacuous pass that flips status and burns the post-digest falsification window. FIX: a DEFERRAL RULE was patched into the tick job prompt (1e13f4a17a38, jobs.json backup .bak-20261222T1301, atomic write, parse-verified): entries whose runbook scopes execution after the 07:30 digest are NOT executed/flipped before 08:00 CET; the tick records a one-line deferral instead and a later tick (>=08:00 CET) executes. This memo's 'after the 07:30 digest' scoping is now enforced, not just advisory.
