@@ -30,3 +30,30 @@ Today's supplier-breach-clustering memo (12:1x) found the Swedish supplier-media
 - Check whether the 11-sector list maps onto the archive's existing sector field values (feeds D2 recommendation).
 
 Sources: reger...mcf.se; ncsc.se; mcf.se contentassets PDFs; defence24.com 2026-11-04; puolustusvoimat.fi; pub.norden.org Nordic Energy Research 2026; ncc.com release 2026-11-23; gsfleet.io (unverified).
+
+## Step 2 addendum (2026-12-22 ~14:5x CET) — verification + sector mapping
+
+### Primary-source verification (all step-1 claims CONFIRMED)
+- Cybersäkerhetslag (2025:1506): utfärdad 2025-12-11, "Denna lag träder i kraft den 15 januari 2026" (riksdagen.se SFS fulltext; rkrattsbaser.gov.se "Ikraft: 2026-01-15"; regeringen.se cybersakerhet page; prop. 2025/26:28 hd0328). Repeals 2018:1174 (NIS-lagen) same date.
+- MCFFS 2026:11 (säkerhetsåtgärder + ledningens utbildning): "börjar gälla" 2026-10-01 (ncsc.se Aktuellt; ffii.se/nis2). Step-1 'MCF regs 2026-10-01' = this.
+- 11 högkritiska sektorer (bilaga 1, NIS2/CER): energi, transporter, bankverksamhet, finansmarknadsinfrastruktur, hälso- och sjukvård, dricksvatten, avloppsvatten, digital infrastruktur, förvaltning av IKT-tjänster (B2B), offentlig förvaltning, rymden. Identical lists in MSB 2025-13324 and MCF konsekvensutredningar; ffii.se table splits bilaga 1 (9 rows incl. water split) vs bilaga 2 (6 rows: post/kurir, avfall, kemikalier, livsmedel, tillverkning, digitala leverantörer, forskning).
+
+### NEW finding (post-step-1): CER implementation landed 2026-12-03
+- Lag (2026:2139) om motståndskraft hos kritiska verksamhetsutövare + Förordning (2026:2144), utfärdad 2026-12-03 (riksdagen.se). Tillsynsmyndigheter named per sector: Statens energimyndighet (energi), Transportstyrelsen (transporter), Finansinspektionen (bankverksamhet), IVO + Läkemedelsverket (hälso- och sjukvård), Digitaliseringsmyndigheten (digital infrastruktur), m.fl.
+- Cybersäkerhetslagen already amended by SFS 2026:2143.
+- Implication: the Swedish NIS2/CER regime is now two-layered (cybersäkerhetslagen in force since 01-15; CER-resilience law since 12-03); the archive's Swedish advisory stream should grow on BOTH tracks in 2027.
+
+### Sector mapping vs incidents.jsonl (feeds decision D2)
+Probe of 94 live recs (title+sector+category regex, manual check of every hit; 'Workspace' false-positives on 'space' removed):
+- offentlig förvaltning/public-admin: 46/94 (49%) — DOMINANT; the corpus's government/public sector/municipality labels all land here.
+- energi: 3 (recs 38/60/77 — all Orlen/Tauron, Polish/Finnish, category=government; cross-border energy incidents already present).
+- bankverksamhet: 2 (S Korea banks; Bank-ID). hälso- och sjukvård: 2 (Nova Scotia provincial/health). transporter: 1 (SAS/NORR). IKT-förvaltning: 1 (Trend Micro partner portal). digital infra: 1 weak.
+- ZERO coverage: finansmarknadsinfrastruktur, dricksvatten, avloppsvatten, rymden.
+
+### D2 implication (recommendation input, not a decision)
+The current 5-bucket proposal (government/finance/technology/manufacturing/other) would COLLAPSE the NIS2 11-sector distinction — yet the regulation's own vocabulary is what future Swedish advisories will be tagged with by producers (MSB/CSIRT notices name the sector). Two coherent options:
+- Option N1: keep 5 buckets as the coarse axis + add optional 'nis2_sector' field (alias table, append-only safe) populated only for Swedish/EU-regulated records.
+- Option N2: expand canonical vocab to include the 4 zero-coverage NIS2 sectors now (water/waste-water/fmi/space are unlikely to appear soon — YAGNI argues for N1).
+Recommendation: N1. The 49% public-admin dominance also means D2's 'government' bucket will keep growing structurally (NIS2 reporting pulls public-sector incidents into the advisory stream).
+
+Sources: riksdagen.se (SFS 2025:1506, SFS 2026:2144), rkrattsbaser.gov.se, regeringen.se (cybersakerhet; prop PDF 2025/26:303), data.riksdagen.se hd0328, ncsc.se/aktuellt, ffii.se/nis2, msb.se 2025-13324, mcf.se konsekvensutredning PDF, fi.se/nis.
