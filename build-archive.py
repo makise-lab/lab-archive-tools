@@ -1941,6 +1941,36 @@ def main():
     except Exception as _ec:
         print('citation-index: WARN %s' % _ec)
 
+    # digest-format-gate WARN line (wired 2026-12-22 03:2x CET tick, project
+    # digest-source-format-pin step 2 escalation): checks the LATEST 07:30
+    # digest transcript's Sources block against the PINNED format (## Sources
+    # header + blank line + '[n] URL — Title', sequential ids). Non-fatal -
+    # drift prints a WARN, never fails the build (lint-gate pattern).
+    try:
+        import subprocess as _spd
+        import sys as _sysd
+        _jd = _spd.run([_sysd.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'digest-format-gate.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=30)
+        if _jd.returncode == 0 and _jd.stdout.strip():
+            _dd = json.loads(_jd.stdout)
+            _rr = _dd.get('results') or []
+            _r0 = _rr[0] if _rr else {}
+            print('digest-format-gate: PASS %s (header=canonical, n=%s)' % (
+                _r0.get('file', '?'), _r0.get('n_sources', '?')))
+        elif _jd.returncode == 3 and _jd.stdout.strip():
+            _dd = json.loads(_jd.stdout)
+            _rr = _dd.get('results') or []
+            _r0 = _rr[0] if _rr else {}
+            print('digest-format-gate: WARN %s drift - header=%s order=%s '
+                  '(pinned: ## Sources + [n] URL first)' % (
+                      _r0.get('file', '?'), _r0.get('header'), _r0.get('order')))
+        else:
+            print('digest-format-gate: WARN rc=%d' % _jd.returncode)
+    except Exception as _ecd:
+        print('digest-format-gate: WARN %s' % _ecd)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.
