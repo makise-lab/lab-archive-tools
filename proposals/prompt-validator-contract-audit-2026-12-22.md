@@ -1,4 +1,4 @@
-# Prompt–validator contract audit — 2026-12-22 09:1x CET
+# Prompt–validator contract audit — 2026-12-22 09:0x CET
 
 **Project:** prompt-validator-contract-audit (seeded 09:0x tick, menu-e/f)
 **Goal:** find every field where the validator enforces a type/format the cron prompt does not pin — the sector-type-interface-fix class (08:03, closed) generalized from one field to the whole contract.
