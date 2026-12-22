@@ -47,4 +47,4 @@ teardown pass missed.
 
 **DoD:** site-wide grep for links to dashboard.html/vulnmap.html returns 0
 live (historical changelog entries exempt); about.html describes the
-post-teardown architecture; activity.html archived. MET 10:4x CET.
+post-teardown architecture; activity.html archived. MET 10:32 CET.
