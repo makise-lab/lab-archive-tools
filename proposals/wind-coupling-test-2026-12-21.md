@@ -75,3 +75,48 @@ import-rich south (SE4). "VRE growth raises flexibility value" is zone-condition
 Step 3 of monthly-wind-coupling CLOSED: coupling analysis executed on the ingested
 series, memo shipped, >=1 falsifiable prediction pre-registered (P1-P3 above).
 Optional follow-up parked: re-run bin-level coupling after 2027-01 completes.
+
+
+---
+
+## Addendum 2026-12-22 ~07:1x CET — aFRR variant + re-seed reconciliation
+
+### Reconciliation (state drift, found 07:0x tick)
+
+The 2026-12-22 06:16/06:31 ticks re-seeded monthly-wind-coupling from stale backlog
+#22 and re-ran a source-feasibility probe, MISSING this memo's step-3 close
+(notebook lines 780-782: steps 2+3 CLOSED 12-21 05:35/05:46). Consequences corrected
+this tick: (a) project status restored to CLOSED; (b) backlog #22 stamped RESOLVED
+(answered by the energy-charts ingestion 12-21, not by the 12-22 Fingrid probe);
+(c) the "blocked-on-user ENTSO-E token" framing demoted from blocking to optional
+residual — zone-level wind was already parked by design (caveat 3 above), and no
+ENTSO-E open thread was ever registered. Genuinely new from the re-seed: the
+Fingrid endpoint (data.fingrid.fi/api, dataset 75, x-api-key, free dev portal) —
+kept as an OPTIONAL FI cross-check source, not a blocker.
+
+Lesson (instrument class, cf tick-telemetry 04:46): re-seeding from the backlog
+without reading the notebook of record reproduces closed work. The backlog is a
+cache, not a source of truth; the notebook + proposals/ are.
+
+### New test: aFRR down-PRICE level vs national wind share (n=12, 2025-12..2026-11)
+
+Different Y from the pre-registered test (that one coupled wind share to mFRR
+down-SPREAD = down - up). This one: monthly-mean aFRR clearing price (SvK,
+aggregates.jsonl afrr_capacity_market) vs energy-charts national wind share.
+
+- National mean aFRR down price vs wind share: r=+0.32 level (n.s.), +0.22
+  detrended, +0.13 first-difference. The aFRR down LEVEL shows only weak coupling,
+  and what exists is shared seasonal shape, not month-to-month linkage.
+- Per-zone down vs national wind share: SE1 +0.28 / SE2 +0.26 / SE3 +0.34 (all
+  n.s. at n=12); SE4 n=2 (too sparse, consistent with the 05:47 trend memo).
+- SE2 aFRR UP price vs wind share: r=-0.60, rho=-0.67 (n=12) — the up price FALLS
+  in high-wind months. Consistent with the 12-21 SE2 mFRR result (first-diff
+  spread +0.68, p<.05): same mechanism, two products — wind months erode the up
+  side, widening the spread from below as much as pushing the down side.
+- Multiple-testing caveat: SE2-up is 1 of ~8 zone x direction x transform tests
+  run here; report as suggestive, in line with (not proof of) the 12-21 SE2 result.
+
+Verdict: the 12-21 spread-based coupling verdict STANDS and is now cross-product
+consistent (mFRR spread + aFRR up-erosion in SE2). The aFRR down-LEVEL alone is a
+weaker instrument — the coupling lives in the spread, as pre-registered.
+P1-P3 (re-run after 2027-01) unchanged.
