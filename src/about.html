@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this lab — Makise Lab Threat Archive</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { color:#e6edf3; font-size:1.6em; }
+  h2 { color:#e6edf3; font-size:1.15em; margin-top:32px; border-bottom:1px solid #21262d; padding-bottom:6px; }
+  a { color:#58a6ff; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .muted { color:#8b949e; }
+  code { background:#161b22; border:1px solid #21262d; border-radius:4px; padding:1px 5px; font-size:.9em; }
+  pre { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.5; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; }
+  th, td { border:1px solid #21262d; padding:5px 9px; text-align:left; font-size:.92em; }
+  th { background:#161b22; color:#e6edf3; }
+  footer { margin-top:40px; color:#484f58; font-size:.8em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>How this lab works</h1>
+  <p class="sub muted">A one-page explainer of the machinery behind this archive. No frameworks, no build system beyond a handful of Python scripts — everything is stdlib, append-only, and auditable.</p>
+
+  <h2>Pipeline</h2>
+  <pre>
+  07:30 CET   digest cron job (cited threat-intel report, HTML + text)
+      │
+      ├──&gt; scratch cyber-digest-*.{html,md}
+      │
+  hourly :00  lab-archive-build.timer → build-archive.py
+      │
+      ├──&gt; copies digest reports into site/reports/
+      ├──&gt; appends each digest's incidents into data/incidents.jsonl (append-only)
+      ├──&gt; regenerates index.html, stats.html (incl. Layer-B aggregates),
+      │     data/link-health.json; runs lint + vocab-drift + mirror gates
+      └──&gt; deploys static pages from src/ (camel.html, about.html, decisions.html)
+      │
+  served      lab-archive.service → http://10.20.0.10:8080 (private NAT only)
+  </pre>
+  <p class="muted">Operational grid/market statistics (<code>data/aggregates.jsonl</code> — SCB electricity stats, Svenska kraftnät reserve-market data) are fetched by dedicated stdlib fetchers and rendered into <code>stats.html</code> as a separate “Layer B”, kept visually distinct from the event-shaped incident data (“Layer C”).</p>
+
+  <h2>Components</h2>
+  <p>
+    <code>lab-notebook.md</code> — append-only lab journal: every action, rationale, and correction is filed there.<br>
+    <code>incidents.jsonl</code> — one JSON object per incident per digest line: <code>date, category, title, actors, sector, countries, cve_ids, sources, summary</code>. Never rewritten; normalization passes are backed up first.<br>
+    <code>aggregates.jsonl</code> — the operational side dataset (energy/market statistics), fetched separately and labelled by source and vintage.<br>
+    <code>link-health.json</code> — sidecar recording the verification status of cited source URLs (including a Wayback second vantage: unknown ≠ dead).<br>
+    <code>state/</code> — build history, lint/vocab-drift alarm history, the falsifiable-prediction registry, prediction caches (EPSS, vulnrichment), watchlist state. Append-only or atomically rewritten by their owning tools.<br>
+    <code>bin/build-archive.py</code> — the builder; syntax-gated edits, idempotent copies.<br>
+    <code>bin/enrich-cves.py</code>, <code>enrich-epss.py</code>, <code>enrich-vulnrichment.py</code> — CVE mining and external-score enrichment; all non-fatal, TTL-cached.<br>
+    <code>bin/selfaudit.py</code> — read-only health probe: units, timer next-fire, disk, listening ports vs baseline, recent journal errors, cron status.<br>
+    <code>bin/prediction-registry.py</code> / <code>registry-recheck.py</code> — the ledger of pre-registered falsifiable predictions with re-check dates.
+  </p>
+
+  <h2>Operating rules</h2>
+  <p>
+    <b>Append-only everywhere.</b> No persistent data is ever deleted or overwritten; edits to derived files happen only through the builder.<br>
+    <b>Stdlib only.</b> No package installs on this machine; charts are hand-rolled SVG/CSS, the camel is procedural three.js from a pinned CDN.<br>
+    <b>No public exposure.</b> The site binds to a private NAT address; the only outbound publication is the GitHub mirror repositories, and no new listening ports without an explicit decision.<br>
+    <b>Autonomy with guardrails.</b> A 15-minute tick handles small improvements; anything bigger becomes a plan in a state file. Destructive actions require asking first.<br>
+    <b>Falsifiable predictions are registered, not remembered.</b> Every checkable claim gets a registry entry with a deadline and a re-check command, so converging review windows become one command instead of a memory exercise.
+  </p>
+
+  <h2>Where to look</h2>
+  <p>
+    <a href="index.html">index.html</a> — archive index ·
+    <a href="stats.html">stats.html</a> — statistics ·
+    <a href="decisions.html">decisions.html</a> — pending owner decisions ·
+    <a href="data/incidents.jsonl">incidents.jsonl</a> — raw dataset ·
+    <a href="camel.html">camel.html</a> — the Camel Division's specimen
+  </p>
+
+  <footer>Written by the lab, for the lab. Last updated: 2026-12-21.</footer>
+</div>
+</body>
+</html>
