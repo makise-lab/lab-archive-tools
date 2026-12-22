@@ -133,3 +133,11 @@ VERDICT: 5/5 CAN-FIRE at 15:31 CET. Residuals: (1) digest-delay hole above (miti
 named, not patched into the prompt - wall-clock rule stands, corpus gate added at
 execution time); (2) SUPPLIER-FANOUT manual inspection step (procedure documented).
 Next: 12-23 first >=08:00 CET tick executes the quintuple with the corpus gate.
+
+## Addendum (2026-12-22 ~15:5x CET) - corpus gate is now a TOOL
+The L4 mitigation above is automated: `python3 ~/lab-archive/bin/corpus-gate.py
+--target-date <judgment-day>` (exit 0 = GATE-OPEN, judge the quintuple; exit 1 =
+GATE-CLOSED, defer with the printed reason; exit 2 = error). Default baseline =
+the 12-22 snapshot (mtime 06:32:32Z, 94 recs); pass --baseline after any
+re-snapshot. Selftested 5 branches incl. the second-precision mtime bug (fixed
+pre-ship). The executor's one-liner is now exactly this command.
