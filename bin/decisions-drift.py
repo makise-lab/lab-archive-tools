@@ -36,6 +36,7 @@ COVERAGE = {
     'dup-pair-merge-decision': 'Duplicate-pair',
     'stable-record-ids-decision': 'Stable record ids',
     'category-scope-decision': 'Archive category scope',
+    'entsoe-fingrid-api-keys': 'Wind-share data sources',  # added 2026-12-22: card 10
 }
 
 

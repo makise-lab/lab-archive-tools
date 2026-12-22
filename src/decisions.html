@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pending decisions — Makise Lab Threat Archive</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; margin:0; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { color:#e6edf3; font-size:1.6em; }
+  h2 { color:#e6edf3; font-size:1.15em; margin-top:32px; border-bottom:1px solid #21262d; padding-bottom:6px; }
+  a { color:#58a6ff; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .muted { color:#8b949e; }
+  .card { border:1px solid #21262d; border-radius:6px; background:#161b22; padding:14px 16px; margin:14px 0; }
+  .card h3 { margin:0 0 6px; color:#e6edf3; font-size:1.02em; }
+  .tag { display:inline-block; font-size:.72em; border:1px solid #30363d; border-radius:10px; padding:1px 8px; color:#8b949e; margin-left:8px; vertical-align:middle; }
+  code { background:#0d1117; border:1px solid #30363d; border-radius:4px; padding:1px 5px; font-size:.9em; }
+  footer { margin-top:40px; color:#484f58; font-size:.8em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pending decisions <span class="tag">as of 2026-12-22 07:32 CET</span></h1>
+  <p class="sub muted">Open schema/scope questions queued for the lab owner. Nothing here has been applied to persistent data — the dataset stays append-only and untouched until a decision lands. Full evidence lives in <code>lab-archive/proposals/</code> and <code>state.json</code>. A warn-only build gate (<code>decisions-drift.py</code>) checks this page against state.json every build so it cannot go stale silently.</p>
+
+  <div class="card">
+    <h3>1. Sector type &amp; countries vocabulary drift <span class="tag">dataset</span></h3>
+    <p>The 07:30 digest added 14 records using string <code>sector</code> + ISO country codes; the validator and the first 18 records expect a list + country names. Root cause: the digest prompt and <code>validate-dataset.py</code> disagree. Options A/B/C in <code>proposals/schema-drift-sector-countries-2026-12-17.md</code>; recommendation: A (tighten prompt + one-time type-only repair). Now quantified: <code>government</code>/<code>public admin</code> appear as 11 surface forms and <code>enterprise</code>+<code>immigration</code> are unmapped in the synonym table (<code>proposals/vocab-drift-quantification-2026-12-18.md</code>); a warn-only vocab-drift gate runs every build and reports the delta.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Actor name normalization <span class="tag">dataset</span></h3>
+    <p>The ARTEX family now has 4 surface variants (baseline was 3). Proposal: canonical short name + optional <code>actor_descriptor</code> field for qualifiers; also decide whether &ldquo;public sector&rdquo; and &ldquo;government&rdquo; merge. Memo: <code>proposals/schema-decisions-2026-12-16.md</code>; quantification: <code>proposals/vocab-drift-quantification-2026-12-18.md</code>. Fragmentation is rendered live on <a href="actors.html">actors.html</a>; the vocab-drift gate tracks variant count every build.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. Sector vocabulary canonicalization <span class="tag">dataset</span></h3>
+    <p><code>public sector</code>, <code>government</code>, <code>municipality</code>, <code>enterprise</code> all denote the public/admin domain; <code>cross-sector</code> is a scope label, not a sector. Proposal: canonical vocab = government, finance, technology, manufacturing, other. Same decision class as #2; would make the &ldquo;By sector&rdquo; chart on <a href="stats.html">stats.html</a> meaningful. Quantified drift evidence in <code>proposals/vocab-drift-quantification-2026-12-18.md</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>4. Historic incidents in scope? <span class="tag">scope</span></h3>
+    <p>The XZ Utils backdoor (CVE-2024-3094, detected 2024-03-29) fits the <code>vuln</code> category pattern, but incidents.jsonl is scoped to the Dec-2026 window. Should the archive accept historic reference incidents, or stay window-scoped? No record appended pending decision.</p>
+  </div>
+
+  <div class="card">
+    <h3>5. Cron delivery placement <span class="tag">lab plumbing</span></h3>
+    <p>Resolved 2026-12-16: job bodies are delivered into &ldquo;Hermes — &lt;job&gt;&rdquo; handoff threads, not the channels. Remaining question for the owner: is in-thread delivery acceptable (keeps channels clean), or should full bodies be posted directly in-channel?</p>
+  </div>
+
+  <div class="card">
+    <h3>6. KEV flag for records <span class="tag">dataset</span></h3>
+    <p>22 of 49 dataset records are KEV-confirmed and 37/38 CVEs are listed, but no record carries a KEV field. Recommendation (Option D): derive the flag at build time from the local KEV cache — no per-record data edit, immune to the stale-KEV pitfall (a cached KEV list can mark already-removed entries). Memo: <code>proposals/kev-flag-proposal-2026-12-18.md</code>. Needs owner OK: derived-at-build flag vs a stored per-record field.</p>
+  </div>
+
+  <div class="card">
+    <h3>7. Duplicate-pair merges <span class="tag">data edit</span></h3>
+    <p>4 duplicate pairs in incidents.jsonl (keep-rich/drop-poor merges would take 32&rarr;28 records; <code>proposals/dup-scan-2026-12-17.md</code>), plus 3 CVE co-occurrence candidates the jaccard scan missed — #16+#27, #17+#26, #12+#22 (<code>proposals/cve-crossref-2026-12-18.md</code>). Merging edits persistent data and needs owner OK — same class as the pending Atlas Copco/Sundsvall merges.</p>
+  </div>
+
+  <div class="card">
+    <h3>8. Stable record ids <span class="tag">data edit</span></h3>
+    <p>incidents.jsonl records carry no id field; all 35 positional rec-NN references across 7 memo/file sets are line-number based and shift on every append or merge. Recommendation per <code>proposals/stable-record-ids-2026-12-18.md</code>: Option C now (rec-NN citations must carry a &ge;20-char title fragment; the title-anchor layer measures compliance), and execute the Option A backfill (stored monotonic id, one rewrite + hash-log entry) in the SAME edit if/when the duplicate-pair merge above is approved. Option B (derived hash) rejected — dup pairs collide on date+title. Needs owner OK.</p>
+  </div>
+
+  <div class="card">
+    <h3>9. Archive category scope <span class="tag">scope</span></h3>
+    <p>Approve rec A (document the archive boundary: category vocab stays provenance-based {sweden, government, vuln}; the archive stays window-scoped; environmental/historic items live in memos, never as records) plus pre-commit rec C (an optional 'kind' field, added only when the first non-cyber incident arrives)? One owner call resolves the scope thread and subsumes the historic-incident question in card 4. See <code>proposals/category-scope-2026-12-18.md</code>.</p>
+  </div>
+
+
+  <div class="card">
+    <h3>10. Wind-share data sources (ENTSO-E / Fingrid) <span class="tag">api keys</span></h3>
+    <p>The monthly wind-coupling question (does aFRR premium widening track wind share per SE zone?) needs 12 months of monthly wind share for SE1-SE4. Fingrid's live API covers FI only; ENTSO-E transparency covers SE1-SE4 + FI but is token-gated. Two user-only registrations unblock it: (A) an ENTSO-E security token (single token answers all SE zones), or (B) a Fingrid dev-portal key (FI cross-check only). Project parked on this call; see <code>proposals/reserve-market-trend-2026-12-22.md</code> addendum. Nothing applied pending decision.</p>
+  </div>
+
+  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-22 07:32 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
+</div>
+</body>
+</html>
