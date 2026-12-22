@@ -135,6 +135,15 @@ REGISTRY = [
         "result": "orphans 38->0 across memos #5-#13 + residual-single-closure; 2 documented false-negative/df artifacts",
     },
     {
+        "id": "SECTOR-PIN",
+        "statement": "After the Step-2b prompt pin (sector (array), 2026-12-22 08:1x CET), every newly appended digest record carries sector as a list; any new sector:str record falsifies the pin (validate DRIFT rises above the 16-findings 8x2 baseline).",
+        "source": "sector-type-interface-fix-2026-12-22.md",
+        "deadline": "2026-12-23",
+        "deadline_note": "12-23 07:30 digest is the first post-pin run",
+        "check": "bin/validate-dataset.py findings vs baseline 16; any rise = new str-sector records",
+        "status": "PENDING",
+    },
+    {
         "id": "BALT-NBCC-SE",
         "statement": "Sweden joins the Nordic-Baltic Cyber Consortium (NBCC) by 2027-07-01; if not, a Nordic-Baltic exclusion line exists that the four-orders thesis never predicted.",
         "source": "baltic-ci-comparison-2026-12-21.md",
