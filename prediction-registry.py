@@ -161,6 +161,15 @@ REGISTRY = [
         "check": "manual source check: RIA, CERT.LV, Swedish MCF/DigMCF, NBCC channels (member-list/announcement survey)",
         "status": "PENDING",
     },
+    {
+        "id": "DEDUP-RECOV",
+        "statement": "After the PRE-APPEND DUP CHECK clause (digest prompt, 2026-12-22 08:4x CET), any digest re-coverage append (event already in corpus) must produce a dedup-advisories.jsonl line within one build cycle; if a known re-coverage lands unflagged, the clause or the probe threshold is wrong.",
+        "source": "dedup-at-ingest-2026-12-22.md",
+        "deadline": "2026-12-23",
+        "deadline_note": "12-23 07:30 digest is the first post-pin run; falsification fires only if a re-coverage event actually lands",
+        "check": "bin/dedup-probe.py --since 3 (advisory); dedup-advisories.jsonl line after any re-coverage append",
+        "status": "PENDING",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.
@@ -169,6 +178,11 @@ PATTERNS = [
     re.compile(r"pre-registered", re.I),
     re.compile(r"falsifiable prediction", re.I),
     re.compile(r"re-check Jan|recheck|re-run after|after Jan 1", re.I),
+    # Added 2026-12-22 falsification-coverage-audit: the dedup memo's bare
+    # '## Falsifiable' heading / 'Falsifiable:' line escaped 'falsifiable
+    # prediction'. Catch the section-header and inline-label classes too.
+    re.compile(r"^\s*#+\s*\**falsifiable\**\s*$", re.I | re.M),
+    re.compile(r"^\s*\**falsifiable\**\s*:", re.I),
 ]
 # Lines already represented by the curated set (source file must match).
 CURATED_SOURCES = {e["source"] for e in REGISTRY}
