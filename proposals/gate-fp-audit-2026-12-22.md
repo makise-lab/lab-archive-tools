@@ -106,3 +106,21 @@ shipped this tick (budget); one-line change when picked up.
 
 DoD check: memo shipped + mirror synced; every gate marked churn-safe or
 has a fix shipped/queued. COMPLETE pending mirror verification.
+## Addendum 2026-12-22 ~04:0x CET — step 2 fix SHIPPED
+
+mirror-freshness STALE-on-quiet fix implemented and verified:
+
+- Semantics: commit age > threshold now raises STALE **only when content
+  findings exist** (drift/missing/unpushed/unreadable). If every content
+  check matches and unpushed == 0, the gate prints `idle-clean` and exits
+  0 — age alone is not a defect when there is nothing to sync (mirror
+  pushes are data-gated by design, so quiet days legitimately age past
+  the threshold). JSON output carries a new `idle_clean` boolean.
+- Verification (4 branches): (A) live default run — correct DRIFTED on the
+  in-flight edit itself; (B) forced `--stale-hours 0` with a real content
+  finding — STALE fires alongside it, suppression never hides drift;
+  (C) synthetic old-commit + drifted mirror in scratch — STALE fires;
+  (C2) same fixture freshened — no STALE. Post-mirror-sync idle-clean
+  branch verified separately.
+- Remaining step-2 item (time-gated, next tick): run digest-format-gate
+  against the 12-22 07:30 digest transcript (~07:45 CET).

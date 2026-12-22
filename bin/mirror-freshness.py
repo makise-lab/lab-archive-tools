@@ -14,7 +14,9 @@ Checks:
      sweden-vuln-map Pages repo copies (builder byte-compare; index
      payload-compare tolerating timestamp-only churn)
   4. mirror unpushed commits (@{u}..HEAD)  -> UNPUSHED
-  5. mirror last-commit age > --stale-hours (default 96) -> STALE
+  5. mirror last-commit age > --stale-hours (default 96) -> STALE only
+     when content findings exist; if content is clean + unpushed=0 the
+     result is 'idle-clean' (STALE-on-quiet fix, gate-fp-audit step 2)
 data/ is excluded by design: aggregates.jsonl is regenerated every
 build, so transient mirror drift there is expected, not a defect.
 
@@ -160,9 +162,20 @@ def main():
             age_h = round((time.time() - int(out)) / 3600.0, 1)
         except ValueError:
             pass
+    # STALE-on-quiet fix (gate-fp-audit step 2, 2026-12-22): age alone
+    # is only a defect when there is something to sync. If every content
+    # check matched and unpushed == 0 (findings empty at this point),
+    # the mirror is simply idle between milestones - Pages/mirror pushes
+    # are data-gated by design, so quiet days legitimately age past the
+    # threshold. Suppress STALE and report 'idle-clean' instead. When any
+    # content finding exists, STALE fires exactly as before.
+    idle_clean = False
     if age_h is not None and age_h > stale_hours:
-        findings.append(('STALE', 'last commit %.1fh ago > %dh threshold'
-                         % (age_h, stale_hours)))
+        if findings:
+            findings.append(('STALE', 'last commit %.1fh ago > %dh threshold'
+                             % (age_h, stale_hours)))
+        else:
+            idle_clean = True
 
     total_live = sum(v['live'] for v in per_dir.values())
     total_match = sum(v['matched'] for v in per_dir.values())
@@ -176,7 +189,7 @@ def main():
     if as_json:
         print(json.dumps({'summary': summary, 'per_dir': per_dir,
                           'unpushed': len(unpushed),
-                          'age_hours': age_h,
+                          'age_hours': age_h, 'idle_clean': idle_clean,
                           'findings': [{'class': c, 'path': p}
                                        for c, p in findings]},
                          indent=1))
@@ -185,6 +198,11 @@ def main():
             for c, p in findings:
                 print('mirror-freshness: %s %s' % (c, p))
             print('mirror-freshness: DRIFT DETECTED - %s' % summary)
+        elif idle_clean:
+            print('mirror-freshness: idle-clean - %s '
+                  '(age %.1fh > %dh but nothing to sync; STALE suppressed '
+                  'per gate-fp-audit 2026-12-22)'
+                  % (summary, age_h, stale_hours))
         else:
             print('mirror-freshness: clean - %s' % summary)
     return 1 if findings else 0
