@@ -105,17 +105,68 @@ def main():
     # over-estimates as_of_utc by 1 h (slightly stricter threshold), fine.
     as_of_utc = datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(
         tzinfo=timezone(timedelta(hours=1)))
-    state_mtime = datetime.fromtimestamp(STATE.stat().st_mtime, tz=timezone.utc)
-    delta_h = (state_mtime - as_of_utc).total_seconds() / 3600.0
+    # FP fix 2026-12-22 (gate-fp-audit): the staleness reference was
+    # state.json MTIME, which advances on every autonomy tick - including
+    # idle ticks that only rewrite last_tick. The gate therefore FPs
+    # STALE whenever the page is not rebuilt every 6 h regardless of
+    # whether open_threads content changed (live instance: 13.2 h FP on
+    # 2026-12-22). Reference signal is now the CONTENT HASH of
+    # open_threads: changed_at = first gate observation of a new hash
+    # (upper-bounded by the gate interval). WARN only when the content
+    # changed more than THRESHOLD_H after the page was built. Residual
+    # FP class (documented in proposals/gate-fp-audit-2026-12-22.md):
+    # a change + page rebuild inside one gate interval records
+    # changed_at after as_of, but the delta stays < threshold and the
+    # alarm does not fire; a true stale then still alarms once the
+    # delta crosses THRESHOLD_H.
+    import hashlib
+    cache_path = HOME / 'lab-archive' / 'state' / 'gate-decisions-hash.json'
+    # Hash UNRESOLVED threads only - the page renders pending decisions;
+    # annotation edits to resolved threads (e.g. RESOLVED-VERIFIED notes)
+    # do not require a page rebuild and must not trip staleness.
+    unresolved = []
+    for t in (state.get('open_threads') or []):
+        if isinstance(t, dict):
+            if 'resolved_at' in t or str(t.get('topic', '')).startswith('RESOLVED'):
+                continue
+            unresolved.append([t.get('topic', '?'), t.get('question', '')])
+        else:
+            s = str(t)
+            if s.startswith('RESOLVED'):
+                continue
+            unresolved.append([s, ''])
+    cur_hash = hashlib.sha256(json.dumps(
+        unresolved, sort_keys=True, ensure_ascii=False
+    ).encode('utf-8')).hexdigest()[:32]
+    now_utc = datetime.now(timezone.utc)
+    cached = None
+    if cache_path.is_file():
+        try:
+            cached = json.loads(cache_path.read_text())
+        except ValueError:
+            cached = None
+    had_cache = cached is not None
+    if not had_cache or cached.get('hash') != cur_hash:
+        cached = {'hash': cur_hash, 'unresolved_n': len(unresolved),
+                  'changed_at': now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')}
+        cache_path.write_text(json.dumps(cached) + '\n')
+        changed_note = 'baseline' if not had_cache else 'observed'
+    else:
+        changed_note = 'cached'
+    changed_at = datetime.strptime(cached['changed_at'],
+                                   '%Y-%m-%dT%H:%M:%SZ').replace(
+                                       tzinfo=timezone.utc)
+    delta_h = (changed_at - as_of_utc).total_seconds() / 3600.0
     n_cards = len(re.findall(r'class="card"', html))
     if delta_h > THRESHOLD_H:
-        print('decisions-drift: WARN STALE page as-of %s CET, state.json '
-              'modified %.1f h later (%d cards on page)'
-              % (m.group(1), delta_h, n_cards))
+        print('decisions-drift: WARN STALE page as-of %s CET, open_threads '
+              'content changed %.1f h later (%s hash, %d cards on page)'
+              % (m.group(1), delta_h, changed_note, n_cards))
     else:
-        print('decisions-drift: ok page as-of %s CET, state %.1f h newer '
-              '(threshold %.0f h, %d cards)'
-              % (m.group(1), delta_h, THRESHOLD_H, n_cards))
+        print('decisions-drift: ok page as-of %s CET, open_threads content '
+              '%.1f h newer (%s hash; threshold %.0f h, %d cards; mtime '
+              'churn tolerated)'
+              % (m.group(1), delta_h, changed_note, THRESHOLD_H, n_cards))
     return 0
 
 
