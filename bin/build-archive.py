@@ -2123,6 +2123,27 @@ def main():
     except Exception as _ecd:
         print('digest-format-gate: WARN %s' % _ecd)
 
+    # notebook-lint WARN line (wired 2026-12-22 05:1x CET tick, project
+    # notebook-lint-gate, backlog #34 step 1): classifies lab-notebook.md
+    # log lines (canon/legacy/loose/other) and alarms only when the
+    # unclassifiable 'other' count RISES vs baseline (delta-alarm pattern,
+    # gate-fp-audit reference-signal rule). Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spn
+        import sys as _sysn
+        _jn = _spn.run([_sysn.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'notebook-lint.py')],
+                       capture_output=True, text=True, timeout=30)
+        for _ln in (_jn.stdout or '').splitlines():
+            if _ln.startswith('notebook-lint:'):
+                print(_ln)
+        if _jn.returncode == 3:
+            for _ln in (_jn.stdout or '').splitlines():
+                if _ln.startswith('  NEW-CLASS'):
+                    print(_ln)
+    except Exception as _ecn:
+        print('notebook-lint: WARN %s' % _ecn)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.
