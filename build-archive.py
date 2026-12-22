@@ -1901,9 +1901,11 @@ def main():
         else:
             _msg = 'lint-gate: ok %d issues (%d records)' % (
                 _cur['issues'], _cur['records'])
-        _base_path.write_text(json.dumps(
+        _tmp5 = _base_path.with_suffix('.json.tmp')
+        _tmp5.write_text(json.dumps(
             {'issues': _cur['issues'], 'records': _cur['records'],
              'ts': _now5}) + '\n')
+        _tmp5.replace(_base_path)  # atomic write (tick-telemetry convention)
         print(_msg)
         # drift-history remedy (2026-12-21, interfaces-without-enforcement
         # step 3): append-only history + memory alarms. Detection semantics
@@ -1997,13 +1999,15 @@ def main():
                      '(actor=%d, sector-variants=%d, unmapped=%d)' % (
                          _s6['issues'], _s6['actor_drift'],
                          _s6['sector_variants'], _s6['sector_unmapped']))
-        _base6_path.write_text(json.dumps({
+        _tmp6 = _base6_path.with_suffix('.json.tmp')
+        _tmp6.write_text(json.dumps({
             'issues': _s6['issues'],
             'actor_drift': _s6['actor_drift'],
             'sector_variants': _s6['sector_variants'],
             'sector_unmapped': _s6['sector_unmapped'],
             'records': _s6['records'],
             'ts': _now6}) + '\n')
+        _tmp6.replace(_base6_path)  # atomic write (tick-telemetry convention)
         print(_msg6)
         # drift-history remedy (2026-12-21, backlog #27, mirrors the
         # lint-gate history block shipped by interfaces-without-enforcement
@@ -2143,6 +2147,60 @@ def main():
                     print(_ln)
     except Exception as _ecn:
         print('notebook-lint: WARN %s' % _ecn)
+
+    # backlog-audit INFO line (wired 2026-12-22 07:2x CET tick, project
+    # backlog-reconciliation): phantom-lane guard - flags idea_backlog
+    # entries with no status stamp. Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spa
+        import sys as _sysa
+        _ja = _spa.run([_sysa.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'backlog-audit.py')],
+                       capture_output=True, text=True, timeout=30)
+        for _ln in (_ja.stdout or '').splitlines():
+            if _ln.startswith('backlog-audit:'):
+                print(_ln)
+    except Exception as _eap:
+        print('backlog-audit: WARN %s' % _eap)
+
+    # contract-extract gate (wired 2026-12-22 09:2x CET tick, project
+    # prompt-validator-contract-audit step 4): machine-readable validator
+    # contract source + drift gate. WARN DRIFT when validate-dataset.py
+    # changes (prompt pins need re-audit); reference signal advances with
+    # the change (lint-gate pattern). Non-fatal.
+    try:
+        import subprocess as _spc
+        import sys as _sysc
+        _jc = _spc.run([_sysc.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'contract-extract.py')],
+                       capture_output=True, text=True, timeout=30)
+        for _ln in (_jc.stdout or '').splitlines():
+            if _ln.startswith('contract-extract:'):
+                print(_ln)
+        if _jc.returncode not in (0,):
+            print('contract-extract: WARN rc=%d' % _jc.returncode)
+    except Exception as _ecc:
+        print('contract-extract: WARN %s' % _ecc)
+
+    # dedup-probe advisory line (wired 2026-12-22 08:4x CET tick, project
+    # dedup-at-ingest, backlog #35): near-duplicate clusters over the live
+    # corpus (containment >= 0.6, transitive). rc 1 = advisory clusters
+    # present (expected while the dup-merge user decision is pending) -
+    # WARN-style, never fails the build. Cluster detail lines only; title
+    # lines are excluded to keep the hourly build log lean.
+    try:
+        import subprocess as _spd
+        import sys as _sysd
+        _jdp = _spd.run([_sysd.executable,
+                         str(HOME / 'lab-archive' / 'bin' / 'dedup-probe.py')],
+                        capture_output=True, text=True, timeout=60)
+        for _ln in (_jdp.stdout or '').splitlines():
+            if _ln.startswith('dedup-probe:'):
+                print(_ln)
+        if _jdp.returncode not in (0, 1):
+            print('dedup-probe: WARN rc=%d' % _jdp.returncode)
+    except Exception as _edp:
+        print('dedup-probe: WARN %s' % _edp)
 
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of

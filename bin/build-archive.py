@@ -2163,6 +2163,25 @@ def main():
     except Exception as _eap:
         print('backlog-audit: WARN %s' % _eap)
 
+    # contract-extract gate (wired 2026-12-22 09:2x CET tick, project
+    # prompt-validator-contract-audit step 4): machine-readable validator
+    # contract source + drift gate. WARN DRIFT when validate-dataset.py
+    # changes (prompt pins need re-audit); reference signal advances with
+    # the change (lint-gate pattern). Non-fatal.
+    try:
+        import subprocess as _spc
+        import sys as _sysc
+        _jc = _spc.run([_sysc.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'contract-extract.py')],
+                       capture_output=True, text=True, timeout=30)
+        for _ln in (_jc.stdout or '').splitlines():
+            if _ln.startswith('contract-extract:'):
+                print(_ln)
+        if _jc.returncode not in (0,):
+            print('contract-extract: WARN rc=%d' % _jc.returncode)
+    except Exception as _ecc:
+        print('contract-extract: WARN %s' % _ecc)
+
     # dedup-probe advisory line (wired 2026-12-22 08:4x CET tick, project
     # dedup-at-ingest, backlog #35): near-duplicate clusters over the live
     # corpus (containment >= 0.6, transitive). rc 1 = advisory clusters
