@@ -93,3 +93,41 @@ source folds), then validate-dataset.py rc check, build-archive.py run,
 stats.html count verification, notebook + open-thread update.
 
 Status: analysis only. No records appended or edited this tick.
+
+## Addendum 2026-12-22 08:2x CET — re-scan after corpus growth (94 records)
+
+D1 re-run (validate-dataset.py near_duplicates, threshold 0.6, same-date rule)
+against the live 94-record corpus (site/data/incidents.jsonl; parity with the
+canonical copy verified). Result: 10 advisory pairs.
+
+1. The ORIGINAL SIX pairs are all still detected at UNCHANGED indices
+   (0+10, 1+9, 12+22, 16+27, 17+26, 11+20) — the tail-only-append convention
+   is re-verified across +45 records of growth. The table above stays valid
+   as written.
+2. FOUR new pairs across THREE new events, all post-memo:
+   - Cisco ASA/FTD CVE-2026-131524 (12-16): idx 24 (old rec, 3 sources /
+     192-char summary) + idx 83 (new rec, 1 source / 66-char), sim 0.89.
+     Keep 24, drop 83. Mechanism: RE-COVERAGE — a digest run re-reported an
+     event already in the corpus; the date field matches the original event
+     but the record was appended days later.
+   - CISA KEV three-adds event (12-17): a THREE-record cluster {47 (4
+     sources / 214ch), 64 (1 source / 178ch), 82 (1 source / 38ch, names
+     only 1 of the 3 CVEs)}. Pairwise detector caught 47+82 (0.83) and 47+64
+     (0.75) but MISSED 64+82 (0.33 < 0.6): the cluster is visible only
+     transitively through hub 47. Keep 47, drop 64+82. Detector limitation:
+     pairwise thresholds undercount cluster edges; cluster-aware detection
+     needs transitive closure over the pair graph.
+   - Polisen system-supplier ransomware (12-18): idx 49 + idx 68, sim 0.71,
+     both post-window. Keep 49 (richer summary), fold 68's sources.
+3. Updated merge arithmetic for the pending decision: approving the FULL set
+   (9 events: 6 original + 3 new) = 10 drops, 94 -> 84 records. Option 1 as
+   originally written (6 merges, 49->43) was computed on the 49-record
+   corpus; an atomic rewrite executed now must re-derive indices from the
+   live file, not the memo table.
+4. The new duplication class is RE-COVERAGE (cross-day digest re-reporting),
+   distinct from the original same-day multi-source class; cf.
+   coverage-inclusion-lag-2026-12-21.md. Candidate remedy: a dedup-at-ingest
+   similarity probe in the digest pipeline before append (parked as backlog
+   idea, not implemented).
+
+Status: analysis only. No records appended or edited this tick.
