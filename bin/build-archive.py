@@ -2163,6 +2163,26 @@ def main():
     except Exception as _eap:
         print('backlog-audit: WARN %s' % _eap)
 
+    # dedup-probe advisory line (wired 2026-12-22 08:4x CET tick, project
+    # dedup-at-ingest, backlog #35): near-duplicate clusters over the live
+    # corpus (containment >= 0.6, transitive). rc 1 = advisory clusters
+    # present (expected while the dup-merge user decision is pending) -
+    # WARN-style, never fails the build. Cluster detail lines only; title
+    # lines are excluded to keep the hourly build log lean.
+    try:
+        import subprocess as _spd
+        import sys as _sysd
+        _jdp = _spd.run([_sysd.executable,
+                         str(HOME / 'lab-archive' / 'bin' / 'dedup-probe.py')],
+                        capture_output=True, text=True, timeout=60)
+        for _ln in (_jdp.stdout or '').splitlines():
+            if _ln.startswith('dedup-probe:'):
+                print(_ln)
+        if _jdp.returncode not in (0, 1):
+            print('dedup-probe: WARN rc=%d' % _jdp.returncode)
+    except Exception as _edp:
+        print('dedup-probe: WARN %s' % _edp)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.
