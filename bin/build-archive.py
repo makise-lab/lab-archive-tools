@@ -770,6 +770,150 @@ def actor_timeline_svg(rows):
     return ''.join(parts) + note
 
 
+ZONE_WIND_META = {'SE1': '#58a6ff', 'SE2': '#3fb950', 'SE3': '#d29922', 'SE4': '#bc8cff'}
+
+MIX_META = {  # Prodslag code -> (English label, color); labels decoded from SCB
+    # valueTexts 2026-12-22: Kraftvf = 'konventionell v\"rmekraft, fj\"rrv\"rme',
+    # Kraftvi = 'konventionell v\"rmekraft, industri'.
+    'Vattenkraft': ('Hydro', '#58a6ff'),
+    'Pumpkraft':   ('Pumped storage', '#58a6ff'),
+    'Karnkraft':   ('Nuclear', '#bc8cff'),
+    'Kraftvf':     ('CHP, district heating', '#d29922'),
+    'Kraftvi':     ('CHP, industry', '#d29922'),
+    'Vind':        ('Wind', '#3fb950'),
+    'sol':         ('Solar', '#3fb950'),
+    'Kondens':     ('Condensing', '#d29922'),
+    'Gast':        ('Gas turbine &amp; other', '#f85149'),
+}
+
+
+def zone_wind_svg(rows):
+    """Wind production per price zone (annual, GWh) - backlog #24 remainder.
+    SCB EN0105A/AnlInstEffBrProd '<zone>/Vind/000006HR'; zone-sum identity
+    re-verified at render time (national 00/Vind/000006HR; rounding <=2 GWh).
+    Non-fatal: degrades to a muted note."""
+    try:
+        series, nat = {}, {}
+        for r in rows:
+            vc = str(r.get('variable_code') or '')
+            v = r.get('value')
+            if v is None or not vc.endswith('/Vind/000006HR'):
+                continue
+            per = str(r.get('period_end') or '')
+            if not per:
+                continue
+            zone = vc.split('/')[0]
+            if zone in ZONE_WIND_META:
+                series.setdefault(zone, {})[per] = v
+            elif zone == '00':
+                nat[per] = v
+        years = sorted({y for d in series.values() for y in d})
+        if len(years) < 2 or not series:
+            return '<p class="muted" style="font-size:.85em">Zone wind series not available.</p>'
+        devs = [abs(sum(d.get(y, 0) for d in series.values()) - nat[y])
+                for y in years if y in nat]
+        dev_note = ('zone-sum identity re-verified at render, max |dev| %.0f GWh (rounding)'
+                    % max(devs)) if devs else 'zone-sum identity: national series absent'
+        mx = max(v for d in series.values() for v in d.values()) or 1
+        L, R, T, B = 56, 14, 30, 28
+        W, H = 680, 224
+        pw, ph = W - L - R, H - T - B
+
+        def X(i):
+            return L + (pw * i / max(1, len(years) - 1))
+
+        def Y(v):
+            return T + ph - (ph * v / mx)
+
+        p = ['<svg viewBox="0 0 %d %d" width="%d" role="img" aria-label="Annual wind production by price zone, GWh">' % (W, H, W)]
+        for frac in (0.0, 0.5, 1.0):
+            gy = Y(mx * frac)
+            p.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#21262d"/>' % (L, gy, W - R, gy))
+            p.append('<text x="%d" y="%.1f" text-anchor="end" font-size="9" fill="#8b949e">%s</text>'
+                     % (L - 6, gy + 3, format(int(round(mx * frac)), ',')))
+        for i, yr in enumerate(years):
+            p.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="9" fill="#8b949e">%s</text>'
+                     % (X(i), H - 8, yr))
+        lx = L
+        for zone in ('SE1', 'SE2', 'SE3', 'SE4'):
+            d = series.get(zone)
+            if not d:
+                continue
+            col = ZONE_WIND_META[zone]
+            last_y = max(d)
+            p.append('<rect x="%d" y="8" width="9" height="9" rx="2" fill="%s"/>' % (lx, col))
+            p.append('<text x="%d" y="16" font-size="10" fill="#c9d1d9">%s %s GWh (%s)</text>'
+                     % (lx + 13, zone, format(int(d[last_y]), ','), last_y))
+            lx += 152
+            pts = [(X(years.index(yr)), Y(d[yr])) for yr in years if yr in d]
+            if len(pts) >= 2:
+                p.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="2"/>'
+                         % (' '.join('%.1f,%.1f' % q for q in pts), col))
+                p.append('<circle cx="%.1f" cy="%.1f" r="2.5" fill="%s"/>' % (pts[-1][0], pts[-1][1], col))
+        p.append('</svg>')
+        p.append('<p class="muted" style="font-size:.8em">Annual wind production by price zone, GWh '
+                 '(SCB EN0105A/AnlInstEffBrProd). %s.</p>' % dev_note)
+        return ''.join(p)
+    except Exception:
+        return '<p class="muted" style="font-size:.85em">Zone wind chart unavailable.</p>'
+
+
+def scb_mix_svg(rows):
+    """National production mix, latest completed year (GWh), horizontal bars.
+    SCB EN0105A/ElProdAr Prodslag split '<Prodslag>/EN0105A1' (Brutto);
+    import (Imp) excluded - not domestic production. Non-fatal."""
+    try:
+        latest, by_fuel = None, {}
+        for r in rows:
+            vc = str(r.get('variable_code') or '')
+            if '/' not in vc or vc.split('/', 1)[1] != 'EN0105A1':
+                continue
+            fuel = vc.split('/', 1)[0]
+            if fuel not in MIX_META or r.get('value') is None:
+                continue
+            per = str(r.get('period_end') or '')
+            if not per:
+                continue
+            if latest is None or per > latest:
+                latest = per
+        if not latest:
+            return '<p class="muted" style="font-size:.85em">Prodslag mix not available.</p>'
+        for r in rows:
+            vc = str(r.get('variable_code') or '')
+            if ('/' in vc and vc.split('/', 1)[1] == 'EN0105A1'
+                    and str(r.get('period_end')) == latest and r.get('value') is not None):
+                fuel = vc.split('/', 1)[0]
+                if fuel in MIX_META:
+                    by_fuel[fuel] = r['value']
+        if not by_fuel:
+            return '<p class="muted" style="font-size:.85em">Prodslag mix not available for %s.</p>' % e(latest)
+        items = sorted(by_fuel.items(), key=lambda kv: -kv[1])
+        mx = items[0][1] or 1
+        total = sum(by_fuel.values())
+        rh, lab_w, bar_w = 22, 190, 320
+        W = lab_w + bar_w + 130
+        H = len(items) * rh + 8
+        p = ['<svg viewBox="0 0 %d %d" width="%d" role="img" aria-label="National electricity production mix %s, GWh">' % (W, H, W, latest)]
+        for i, (fuel, v) in enumerate(items):
+            label, col = MIX_META[fuel]
+            y0 = 4 + i * rh
+            bw = max(2, round(bar_w * v / mx))
+            p.append('<text x="%d" y="%d" text-anchor="end" font-size="10" fill="#c9d1d9">%s</text>'
+                     % (lab_w - 8, y0 + 14, label))
+            p.append('<rect x="%d" y="%d" width="%d" height="14" rx="2" fill="%s"/>' % (lab_w, y0 + 3, bw, col))
+            p.append('<text x="%d" y="%d" font-size="10" fill="#8b949e">%s GWh (%.1f%%)</text>'
+                     % (lab_w + bw + 6, y0 + 14, format(int(round(v)), ','), 100.0 * v / total))
+        p.append('</svg>')
+        p.append('<p class="muted" style="font-size:.8em">Domestic production by Prodslag, %s, GWh '
+                 '(SCB EN0105A/ElProdAr Brutto; total %s GWh; import excluded). Colors group: hydro '
+                 '(blue), wind/solar (green), nuclear (purple), thermal CHP/condensing (amber), gas '
+                 '(red). Prodslag labels decoded from SCB valueTexts 2026-12-22.</p>'
+                 % (e(latest), format(int(round(total)), ',')))
+        return ''.join(p)
+    except Exception:
+        return '<p class="muted" style="font-size:.85em">Production mix chart unavailable.</p>'
+
+
 def layer_b_html():
     """Layer-B exposure (backlog #17 remedy, 2026-12-21 tick): render the
     aggregates.jsonl side dataset (aggregate-form CI data, a different record
@@ -851,6 +995,12 @@ def layer_b_html():
                      '<th style="padding:4px 10px">date</th><th style="padding:4px 10px">net flow (SE&#8594;out)</th></tr>'
                      + ''.join(flow_rows) + '</table>')
 
+        # backlog #24 remainder: zone-level wind chart + SCB production mix bars
+        zw_block = ('  <h3 style="color:#e6edf3;font-size:.95em">Wind production by '
+                    'price zone (annual)</h3>\n  %s\n' % zone_wind_svg(rows))
+        mix_block = ('  <h3 style="color:#e6edf3;font-size:.95em">National production '
+                     'mix (latest completed year)</h3>\n  %s\n' % scb_mix_svg(rows))
+
         return ('  <h2>Grid &amp; market aggregates (Layer B)</h2>\n'
                 '  <p class="muted" style="font-size:.85em">Aggregate-form operational data '
                 '(data/aggregates.jsonl, %d rows) &mdash; a different record class from the incident '
@@ -862,8 +1012,10 @@ def layer_b_html():
                 '(down vs up, EUR/MW)</h3>\n'
                 '  %s\n'
                 '  %s\n'
+                '  %s\n'
+                '  %s\n'
                 '  <h3 style="color:#e6edf3;font-size:.95em">Cross-border net flows, latest snapshot</h3>\n'
-                '  %s\n' % (len(rows), cov_html, mfrr_html, ws_html, flow_html))
+                '  %s\n' % (len(rows), cov_html, mfrr_html, ws_html, zw_block, mix_block, flow_html))
     except Exception as ex:
         return ('  <h2>Grid &amp; market aggregates (Layer B)</h2>\n'
                 '  <p class="muted">WARN: side-dataset render failed (%s) &mdash; aggregates '
