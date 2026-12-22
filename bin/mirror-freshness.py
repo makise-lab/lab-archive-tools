@@ -10,9 +10,8 @@ observable at every hourly build so staleness cannot recur silently.
 Checks:
   1. live bin/*.py  vs mirror bin/<name>   -> MISSING-IN-MIRROR / DRIFTED
   2. live proposals/*.md vs mirror copy    -> same classes
-  3. live build-dashboard.py + site/dashboard.html feed payload vs the
-     sweden-vuln-map Pages repo copies (builder byte-compare; index
-     payload-compare tolerating timestamp-only churn)
+  3. (removed 2026-12-22: the sweden-vuln-map project was dissolved at
+     user request - Pages builder/index payload checks no longer apply)
   4. mirror unpushed commits (@{u}..HEAD)  -> UNPUSHED
   5. mirror last-commit age > --stale-hours (default 96) -> STALE only
      when content findings exist; if content is clean + unpushed=0 the
@@ -96,52 +95,8 @@ def main():
                 findings.append(('ORPHAN-IN-MIRROR', '%s/%s' % (msub, name)))
         per_dir[lsub] = {'live': len(live_files), 'matched': matched}
 
-    # ---- Pages repo (sweden-vuln-map): builder copy + index payload
-    PAGES = HOME / 'github-staging' / 'sweden-vuln-map'
-    live_builder = LIVE / 'bin' / 'build-dashboard.py'
-    pages_builder = PAGES / 'bin' / 'build-dashboard.py'
-    if PAGES.is_dir():
-        if pages_builder.exists() and live_builder.exists():
-            try:
-                if live_builder.read_bytes() != pages_builder.read_bytes():
-                    findings.append(('PAGES-BUILDER-DRIFTED',
-                                     'bin/build-dashboard.py'))
-            except OSError as e:
-                findings.append(('UNREADABLE',
-                                 'pages builder (%s)' % e))
-        elif not pages_builder.exists():
-            findings.append(('PAGES-BUILDER-MISSING', 'bin/build-dashboard.py'))
-    # index.html feed payload vs live dashboard.html feed payload
-    # (payload-compare tolerates timestamp-only churn by design)
-    def feed_payload(path):
-        try:
-            txt = path.read_text(encoding='utf-8')
-        except OSError:
-            return None
-        m = re.search(r'<script type="application/json" id="feed-data">(.*?)'
-                      r'</script>', txt, re.S)
-        if not m:
-            return None
-        try:
-            payload = json.loads(m.group(1).replace('\\u003c', '<'))
-        except ValueError:
-            return 'PARSE-ERR'
-        # Timestamp-only churn tolerated (fix 2026-12-22): 'generated'
-        # updates on EVERY hourly local build, while the Pages push is
-        # data-gated, so the stamp legitimately lags until the next data
-        # change. Comparing it flagged false PAGES-INDEX-DRIFTED (caught
-        # 03:3x CET tick; only diff was the generated stamp).
-        if isinstance(payload, dict):
-            payload.pop('generated', None)
-        return payload
-    live_dash = LIVE / 'site' / 'dashboard.html'
-    pages_index = PAGES / 'index.html'
-    if PAGES.is_dir() and pages_index.exists() and live_dash.exists():
-        a, b = feed_payload(live_dash), feed_payload(pages_index)
-        if a is not None and b is not None and a != b:
-            findings.append(('PAGES-INDEX-DRIFTED',
-                             'index.html feed payload differs from '
-                             'site/dashboard.html'))
+    # ---- Pages repo (sweden-vuln-map): dissolved 2026-12-22, checks removed
+    # (builder byte-compare + index feed-payload compare are gone with it)
 
     # unpushed commits
     unpushed = []
