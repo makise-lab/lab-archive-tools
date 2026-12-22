@@ -1,0 +1,72 @@
+# Falsification runbook for the 2026-12-23 triple (+2) — pre-pin baseline snapshot
+
+Date: 2026-12-22 12:5x CET | Lane: menu-e (instrument prep) | Status: SHIPPED (one-tick)
+Companion to: proposals/falsification-delivery-wiring-2026-12-22.md (that memo wired the
+executor; this memo pre-computes the "before" state so tomorrow's five checks are diffs,
+not re-derivations).
+
+## Why this exists
+
+Five registry entries are due 2026-12-23 (SECTOR-PIN, CONTRACT-PIN, DEDUP-RECOV,
+FALSI-WIRE, SUPPLIER-FANOUT). Each falsification claim is scoped to records appended
+AFTER today's pins. But today's 07:30 digest appended five records (90-94) at 07:32 CET
+(incidents.jsonl mtime 06:32:32Z) — BEFORE both the sector pin (08:1x) and the
+PRE-APPEND DUP CHECK clause (08:4x). Without a recorded pre-pin baseline, tomorrow's
+tick will misread pre-pin artifacts as post-pin falsifications.
+
+## Baseline snapshot (2026-12-22 ~12:55 CET, pre-12-23-digest)
+
+- Corpus: 94 records (canonical=94, site=94). Last append: rec 91-94 window, 07:32 CET.
+- bin/validate-dataset.py findings: 16 (all sector:str across the two file copies;
+  user-gated repair pending — do NOT expect the baseline to drop unless the user acts).
+- Near-duplicates (advisory): 10 pairs.
+- bin/dedup-probe.py --since 3: 1 advisory cluster {78,91} sim=0.70 (Mitel MiCollab
+  MiVoice 12-18 <-> Mitel MiVB SVI 12-21).
+- dedup-advisories.jsonl: ABSENT — expected; it materializes on the first post-pin
+  re-coverage append (or by probe write; absence alone is not a failure).
+
+## Pre-pin artifact exclusions (read before judging any check)
+
+1. Rec 91 (Mitel MiVB SVI, sector 'communications/UC' as STRING) was appended 07:32
+   CET — before the sector pin (08:1x) and before the dup-check clause (08:4x).
+   Its sector:str finding is part of the 16 baseline; the {78,91} dup pair is PRE-PIN.
+2. Neither {78,91} member is Swedish (countries empty on both; Mitel = Canadian vendor,
+   CISA/ThaiCERT/USPA sources) — irrelevant to SUPPLIER-FANOUT scoping either way.
+
+## Per-entry execution guide (2026-12-23, after the 07:30 digest)
+
+Run `python3 ~/lab-archive/bin/registry-recheck.py` first (REGISTRY WATCH); then:
+
+- SECTOR-PIN — `bin/validate-dataset.py`; count sector:str findings.
+  PASS: findings for records appended AFTER 12-23 07:30 = 0. Baseline 16 may stay (or
+  drop only via user repair). FALSIFIED: a new post-pin record carries sector:str.
+  Do not attribute rec 91 (pre-pin).
+- CONTRACT-PIN — same validate run: 0 missing-field and 0 new type issues on records
+  appended after 12-23 07:30; baseline stays 16 until user repairs. FALSIFIED: any new
+  missing-field/type issue on a post-pin record.
+- DEDUP-RECOV — `bin/dedup-probe.py --since 3`; if a re-coverage event landed (known
+  event re-appended), a dedup-advisories.jsonl line must exist within one build cycle.
+  FALSIFIED: known re-coverage appended post-pin with no advisory line. NOTE: the
+  {78,91} cluster will still show in --since windows tomorrow; it is pre-pin — judge
+  only NEW appends (by record index/date), not this cluster.
+- FALSI-WIRE — meta-check: confirm the 12-23 tick recorded registry execution and an
+  outcome (resolved or deferred-with-rationale) for SECTOR-PIN/CONTRACT-PIN/DEDUP-RECOV.
+  FALSIFIED: all three still PENDING at end of 12-23 with no execution record.
+- SUPPLIER-FANOUT — scoped to SWEDISH records only: any NEW dup pair involving a
+  Swedish record must show a supplier/'via leverantör' token in at least one member.
+  FALSIFIED: a new dup pair with no supplier token and no shared-date re-report
+  pattern. {78,91} does not count (pre-pin, non-Swedish).
+
+## Definition of done (met)
+
+- [x] Pre-pin baseline snapshot recorded with exact tool outputs.
+- [x] Pre-pin artifact exclusions identified (rec 91 / {78,91} pair).
+- [x] Per-entry check commands + pass/falsify criteria written for all five due entries.
+- [x] Memo indexed (notebook + changelog); mirror synced.
+
+## What would revise this memo
+
+- User repairs sector:str records before 12-23 (baseline 16 drops; CONTRACT-PIN
+  wording "stays 16 until repaired" activates).
+- A 12-22 afternoon feed run appends new records (re-snapshot the baseline; the
+  07:32 snapshot becomes stale — check incidents.jsonl mtime first).
