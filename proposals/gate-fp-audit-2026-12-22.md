@@ -124,3 +124,6 @@ mirror-freshness STALE-on-quiet fix implemented and verified:
   branch verified separately.
 - Remaining step-2 item (time-gated, next tick): run digest-format-gate
   against the 12-22 07:30 digest transcript (~07:45 CET).
+
+## Closure addendum (2026-12-22 07:5x CET)
+Time-gated step executed: bin/digest-format-gate.py vs 2026-12-22 06:32 UTC (07:30 CET) digest transcript -> [PASS] header=canonical order=canonical n=11, VERDICT all 1 conforming, rc0. The pinned Sources format held on its first real post-pin fire. gate-fp-audit CLOSED (all 5 gates churn-safe or fixed+verified); digest-source-format-pin step 2 CLOSED via escalation path (prompt pin + build-time gate both in place). Residual: none — gate stays wired non-fatal in build-archive.py.
