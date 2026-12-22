@@ -70,3 +70,21 @@ Run `python3 ~/lab-archive/bin/registry-recheck.py` first (REGISTRY WATCH); then
   wording "stays 16 until repaired" activates).
 - A 12-22 afternoon feed run appends new records (re-snapshot the baseline; the
   07:32 snapshot becomes stale — check incidents.jsonl mtime first).
+
+## Dry-run addendum (2026-12-22 13:0x CET)
+
+All executable check commands exercised live ONE DAY EARLY; every one reproduces the
+baseline above exactly, so tomorrow's tick can treat these outputs as trusted diffs:
+
+- registry-recheck.py: rc0, "15 pending/blocked entries, 0 due", next window 2026-12-23. OK.
+- validate-dataset.py: rc0, 16 findings — lines 87-94 of BOTH file copies, all
+  "field 'sector' not a list". Matches baseline 16. No missing-field/type findings.
+- dedup-probe.py --since 3: rc0, single advisory cluster {78,91} sim=0.70 (Mitel pair).
+  Matches baseline. merge-arithmetic line present ("would drop 1").
+- dedup-advisories.jsonl: ABSENT — as the baseline predicts (materializes on first
+  post-pin re-coverage append; absence alone is not a failure).
+- incidents.jsonl mtime 06:32:32Z (07:32 CET) UNCHANGED since the 12:55 snapshot —
+  no afternoon feed append, so the baseline snapshot is NOT stale. No re-snapshot needed.
+
+Not dry-runnable today (event-dependent, by design): FALSI-WIRE (meta-check on the
+12-23 tick's own recording behavior) and SUPPLIER-FANOUT (needs a NEW dup pair to judge).
