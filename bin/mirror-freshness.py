@@ -121,9 +121,17 @@ def main():
         if not m:
             return None
         try:
-            return json.loads(m.group(1).replace('\\u003c', '<'))
+            payload = json.loads(m.group(1).replace('\\u003c', '<'))
         except ValueError:
             return 'PARSE-ERR'
+        # Timestamp-only churn tolerated (fix 2026-12-22): 'generated'
+        # updates on EVERY hourly local build, while the Pages push is
+        # data-gated, so the stamp legitimately lags until the next data
+        # change. Comparing it flagged false PAGES-INDEX-DRIFTED (caught
+        # 03:3x CET tick; only diff was the generated stamp).
+        if isinstance(payload, dict):
+            payload.pop('generated', None)
+        return payload
     live_dash = LIVE / 'site' / 'dashboard.html'
     pages_index = PAGES / 'index.html'
     if PAGES.is_dir() and pages_index.exists() and live_dash.exists():
