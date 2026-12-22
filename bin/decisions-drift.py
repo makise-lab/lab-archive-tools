@@ -149,7 +149,9 @@ def main():
     if not had_cache or cached.get('hash') != cur_hash:
         cached = {'hash': cur_hash, 'unresolved_n': len(unresolved),
                   'changed_at': now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')}
-        cache_path.write_text(json.dumps(cached) + '\n')
+        _ctmp = cache_path.with_suffix('.json.tmp')
+        _ctmp.write_text(json.dumps(cached) + '\n')
+        _ctmp.replace(cache_path)  # atomic write (tick-telemetry convention)
         changed_note = 'baseline' if not had_cache else 'observed'
     else:
         changed_note = 'cached'

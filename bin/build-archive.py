@@ -1901,9 +1901,11 @@ def main():
         else:
             _msg = 'lint-gate: ok %d issues (%d records)' % (
                 _cur['issues'], _cur['records'])
-        _base_path.write_text(json.dumps(
+        _tmp5 = _base_path.with_suffix('.json.tmp')
+        _tmp5.write_text(json.dumps(
             {'issues': _cur['issues'], 'records': _cur['records'],
              'ts': _now5}) + '\n')
+        _tmp5.replace(_base_path)  # atomic write (tick-telemetry convention)
         print(_msg)
         # drift-history remedy (2026-12-21, interfaces-without-enforcement
         # step 3): append-only history + memory alarms. Detection semantics
@@ -1997,13 +1999,15 @@ def main():
                      '(actor=%d, sector-variants=%d, unmapped=%d)' % (
                          _s6['issues'], _s6['actor_drift'],
                          _s6['sector_variants'], _s6['sector_unmapped']))
-        _base6_path.write_text(json.dumps({
+        _tmp6 = _base6_path.with_suffix('.json.tmp')
+        _tmp6.write_text(json.dumps({
             'issues': _s6['issues'],
             'actor_drift': _s6['actor_drift'],
             'sector_variants': _s6['sector_variants'],
             'sector_unmapped': _s6['sector_unmapped'],
             'records': _s6['records'],
             'ts': _now6}) + '\n')
+        _tmp6.replace(_base6_path)  # atomic write (tick-telemetry convention)
         print(_msg6)
         # drift-history remedy (2026-12-21, backlog #27, mirrors the
         # lint-gate history block shipped by interfaces-without-enforcement
