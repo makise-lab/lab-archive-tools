@@ -2180,6 +2180,23 @@ def main():
     except Exception as _est:
         print('state-lint: WARN %s' % _est)
 
+    # projects-staleness gate (wired 2026-12-22 11:1x CET tick, project
+    # active-projects-hygiene step 2): semantic staleness of the active
+    # lane list - alarm when an active project has no notebook progress
+    # signal within 48h (user-waiting entries exempt). Complements
+    # state-lint (structure). Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spsg
+        import sys as _sysg
+        _jsg = _spsg.run([_sysg.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'projects-staleness.py')],
+                         capture_output=True, text=True, timeout=30)
+        for _ln in (_jsg.stdout or '').splitlines():
+            if _ln.startswith('projects-staleness:'):
+                print(_ln)
+    except Exception as _esg:
+        print('projects-staleness: WARN %s' % _esg)
+
     # contract-extract gate (wired 2026-12-22 09:2x CET tick, project
     # prompt-validator-contract-audit step 4): machine-readable validator
     # contract source + drift gate. WARN DRIFT when validate-dataset.py
