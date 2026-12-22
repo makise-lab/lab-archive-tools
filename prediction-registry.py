@@ -170,6 +170,15 @@ REGISTRY = [
         "check": "bin/dedup-probe.py --since 3 (advisory); dedup-advisories.jsonl line after any re-coverage append",
         "status": "PENDING",
     },
+    {
+        "id": "FALSI-WIRE",
+        "statement": "The REGISTRY WATCH instruction (tick prompt, 2026-12-22) makes due-date entries execute: on 2026-12-23 (after the 07:30 digest) a tick records registry-recheck execution and an outcome (resolved or deferred-with-rationale) for SECTOR-PIN/CONTRACT-PIN/DEDUP-RECOV; if all three are still PENDING at end of 12-23 with no execution record, the wiring failed.",
+        "source": "falsification-delivery-wiring-2026-12-22.md",
+        "deadline": "2026-12-23",
+        "deadline_note": "first post-digest tick ~07:45-08:00 on 12-23; checks ride the same tick",
+        "check": "grep '2026-12-23' lab-notebook.md for registry-recheck/SECTOR-PIN/CONTRACT-PIN/DEDUP-RECOV lines; registry-recheck DUE section empty by 12-24",
+        "status": "PENDING",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.
