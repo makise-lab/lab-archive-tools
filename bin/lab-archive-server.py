@@ -20,7 +20,7 @@ import time
 SITE = os.environ.get("LAB_ARCHIVE_SITE", os.path.expanduser("~/lab-archive/site"))
 CACHE = os.environ.get("LAB_ARCHIVE_CACHE", os.path.expanduser("~/lab-archive/.tilecache"))
 UPSTREAM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-UA = "MakiseLab-vulnmap/1.0 (lab-archive tile proxy; contact makise@limebox.se)"
+UA = "MakiseLab-archive/1.0 (lab-archive tile proxy; contact makise@limebox.se)"
 PORT = int(os.environ.get("LAB_ARCHIVE_PORT", "8080"))
 CACHE_TTL = 7 * 86400   # reuse a cached tile for up to 7 days
 MAX_ZOOM = 19
