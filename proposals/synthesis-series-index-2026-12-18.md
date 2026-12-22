@@ -190,3 +190,4 @@ candidate (BALT-NBCC-SE, due 2027-07-01). Fourth independent motivation for the
 parked taxonomy decision. No new dated prediction (event-driven implication
 documented, scanner left clean). Project physical-layer-baltic-synthesis CLOSED.
 - 2026-12-22: synthesis-content-addressed-memory-2026-12-22.md — hippocampal content-addressing (place cells, misplace cells, Ribot gradient, replay) as acceptance criteria R1-R3 for the pending stable-record-ids decision; falsifiable append-only claim.
+- 2026-12-22: synthesis-fence-theorem-enforcement-2026-12-22.md - arXiv:2611.11506 fence theorem (relative security, Isabelle/HOL, injectable-tool revocation at first untrusted read) mapped onto the lab three-layer fence stack (declarative fence -> enforcement gates -> gate audit); window-relative safety framing; documents the 12-19 "orphans 3->0" claim falsified for the 12-15 20:02 note (last orphan, cited by this memo).
