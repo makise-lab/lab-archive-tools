@@ -69,6 +69,33 @@ MANUAL_PROCEDURES = {
                     "NBCC channels (member-list/announcement survey)",
     "CONSOL-MERGE": "after dup-pair-merge execution: build line "
                     "'citation-index: consolidated=X orphan=Y' must rise/fall",
+    # 2026-12-23 quintuple (added 2026-12-22 16:2x CET after sandbox dress
+    # rehearsal showed '(no procedure recorded)' for all five under --run).
+    # Full criteria + baselines: proposals/falsification-runbook-12-23-2026-12-22.md
+    # Outcome recording: proposals/falsification-outcomes-12-23-2026-12-22.md
+    "SECTOR-PIN": "runbook 12-23: bin/validate-dataset.py; count sector:str "
+                  "findings on records appended AFTER 2026-12-23 07:30 CET "
+                  "(baseline 16; rec 91 pre-pin excluded). PASS=0 new; "
+                  "FALSIFIED=post-pin record carries sector:str",
+    "CONTRACT-PIN": "runbook 12-23: same validate run - 0 missing-field and 0 "
+                    "new type issues on post-pin records; baseline 16 stays "
+                    "until user repairs. FALSIFIED=any new missing-field/type "
+                    "issue on a post-pin record",
+    "DEDUP-RECOV": "runbook 12-23: bin/dedup-probe.py --since 3; a known "
+                   "re-coverage append post-pin must produce a "
+                   "dedup-advisories.jsonl line within one build cycle; "
+                   "{78,91} cluster is pre-pin - judge only NEW appends",
+    "FALSI-WIRE": "runbook 12-23 meta-check: 12-23 notebook must record "
+                  "registry execution + an outcome (resolved or "
+                  "deferred-with-rationale) for SECTOR-PIN/CONTRACT-PIN/"
+                  "DEDUP-RECOV. FALSIFIED=all three still PENDING at end of "
+                  "12-23 with no execution record",
+    "SUPPLIER-FANOUT": "runbook 12-23, Swedish records only: for any NEW dup "
+                       "pair grep both member titles for 'leverantor'/"
+                       "'supplier'/'via ' tokens + vendor-name check vs the "
+                       "12-17..18 Swedish supplier set; FALSIFIED=pair with "
+                       "no supplier token AND no shared-date re-report "
+                       "pattern; {78,91} excluded (pre-pin, non-Swedish)",
 }
 
 
