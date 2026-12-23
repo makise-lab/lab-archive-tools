@@ -131,3 +131,12 @@ Ei R2026:15 chapter-5 tables extracted via stdlib PDF text extractor (scratch/pd
 - Cross-check: Tabell 14 "Hela Sverige" SAIFI 1.00 matches the already-seeded ei/saifi-local headline; Tabell 15/17 bottom lists include 6 companies also in Tabell 14/16 top lists? NO — verified disjoint except none; Blåsjön/Åsele/Härjeåns/Fågelås/Sandviken/Gotlands appear in BOTH frequency-top and duration-top (weather-exposed northern networks — candidate memo for cross-domain synthesis).
 - Remaining to DoD: historical backfill (R2025:17 and prior, one PDF/yr) — parked to next tick or idea_backlog.
 - Pre-existing dataset note: 10 catalog rows (svk-data-service/ckan/package, variable_code=None) share one dedup key — pre-existing, not from this seed; flagged for a schema-lint rule.
+## Addendum 2026-12-23 ~06:5x CET — step 5 historical backfill SHIPPED (ci-core-aggregate-sources)
+
+Ei R2025:17 (Leveranssäkerhet i Sveriges elnät 2024, published 2025-12-11) extracted via stdlib pdf2txt v2 (kerned text layer; squash-search method) and seeded +26 rows (2325 -> 2351, dedup-unique, build rc0, validate rc0):
+
+- 2024 national family (table leveranssakerhet-2024, 14 rows): SAIFI lokalnät 1.00 / own-network 0.81; SAIDI ~63 min; availability 99.988%; grid-type split SAIFI 0.99/0.32/0.75 (rural/urban/mixed) + SAIDI 72/16/49 min; customers-over-24h ~6450; CEMI-12 ~0.3%; regionnät AIF 0.14 / AIT 0.08 h (lowest since 2006).
+- 2025 completion (table leveranssakerhet-2025, 12 rows): same family for 2025 — SAIDI ~95 min (Johannes/Annain), availability 99.982%, grid split 1.02/0.28/0.62 + 105/13/83 min, customers-over-24h ~40000, CEMI-12 0.35%, regionnät AIF ~0.15 / AIT ~0.10 h.
+- Cross-check: R2026:15 states 2025 SAIFI "oförändrat jämfört med 2024" — consistent with both years at 1.00.
+- Provenance: all values transcribed verbatim from the two Sammanfattning sections; "cirka"-qualified values keep the qualifier in notes; URLs = ei.se download links; retrieved_utc stamped.
+- Remaining to DoD: older backfill (R2024:xx and prior, one PDF/yr) parked; optional synthesis memo on dual-listed companies.
