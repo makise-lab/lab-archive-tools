@@ -1,4 +1,4 @@
-# corpus-temporal-archaeology — step-1 findings (2026-12-23 11:2x CET)
+# corpus-temporal-archaeology — step-1 findings (2026-12-23 11:16 CET)
 
 Project: corpus-temporal-archaeology (menu-a). Goal: the first TEMPORAL analysis
 of incidents.jsonl — all prior analyses (coverage, vocab-drift, dup-pairs,
