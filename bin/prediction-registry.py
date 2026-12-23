@@ -141,7 +141,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the first post-pin run",
         "check": "bin/validate-dataset.py findings vs baseline 16; any rise = new str-sector records",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (0 sector:str on post-pin recs 95-106; baseline 16 all pre-pin lines 87-94; pin holding, D2 de-risked)",
     },
     {
         "id": "CONTRACT-PIN",
@@ -150,7 +152,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the first post-pin run (rides the SECTOR-PIN watch)",
         "check": "bin/validate-dataset.py: 0 missing-field issues ever; type-issue count vs baseline 16",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (0 missing-field / 0 new type issues on post-pin recs; baseline 16 unchanged, user-gated repair pending)",
     },
     {
         "id": "BALT-NBCC-SE",
@@ -168,7 +172,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the first post-pin run; falsification fires only if a re-coverage event actually lands",
         "check": "bin/dedup-probe.py --since 3 (advisory); dedup-advisories.jsonl line after any re-coverage append",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (no post-pin re-coverage append; all 10 advisory pairs pre-pin idx 1-94; advisories file absent = not-a-failure per runbook)",
     },
     {
         "id": "FALSI-WIRE",
@@ -177,7 +183,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "first post-digest tick ~07:45-08:00 on 12-23; checks ride the same tick",
         "check": "grep '2026-12-23' lab-notebook.md for registry-recheck/SECTOR-PIN/CONTRACT-PIN/DEDUP-RECOV lines; registry-recheck DUE section empty by 12-24",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (12-23 notebook carries 03:0x deferral-with-rationale + 08:1x execution record for all 5; DUE section empty post-flip)",
     },
     {
         "id": "SUPPLIER-FANOUT",
@@ -186,7 +194,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the next ingestion event; fires only if a new dup pair lands",
         "check": "bin/dedup-probe.py --since 3 on new records; inspect any new advisory pair for supplier tokens",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (no new post-pin dup pairs; all Swedish pairs pre-pin: Sundsvall 2/10, Karlskoga 12/21, Polisen 50/69)",
     },
 ]
 

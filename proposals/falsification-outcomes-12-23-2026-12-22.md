@@ -1,6 +1,6 @@
 # Quintuple outcome sheet — 2026-12-23 falsification execution (PRE-FILLED SCAFFOLD)
 
-Date: 2026-12-22 ~16:1x CET | Lane: menu-e | Status: SCAFFOLD (fill outcomes on 12-23)
+Date: 2026-12-22 ~16:1x CET | Lane: menu-e | Status: EXECUTED 2026-12-23 08:1x CET (5/5 PASS, 2 vacuous-eligible; preflight GATE-OPEN postpin_recs=12)
 Project: quintuple-outcome-sheet (seeded + closed same tick)
 
 ## Why this exists
@@ -41,7 +41,7 @@ quintuple prove and which decisions did it move" without re-derivation.
   appended AFTER 12-23 07:30.
 - PASS: 0 post-pin sector:str findings (baseline 16 may stay; drops only via user repair).
 - FALSIFIED: any new post-pin record carries sector as a string.
-- OUTCOME: [ ] _pending_
+- OUTCOME: [x] PASS - 0 sector:str on post-pin slice (recs 95-106); baseline 16 all pre-pin; pin holding
 - Decision impact: feeds D2 (sector-vocabulary-decision thread) — a post-pin str
   finding means the digest prompt pin is not holding and D2's vocabulary choice must
   include a prompt-side fix; a pass confirms pin efficacy and de-risks D2 execution.
@@ -52,7 +52,7 @@ quintuple prove and which decisions did it move" without re-derivation.
   new type issues.
 - PASS: 0 missing-field and 0 new type issues on post-pin records.
 - FALSIFIED: any new missing-field/type issue on a post-pin record.
-- OUTCOME: [ ] _pending_
+- OUTCOME: [x] PASS - 0 missing-field / 0 new type issues post-pin; baseline 16 unchanged (user-gated repair)
 - Decision impact: validates contract-extract.py's 12/12 pinned matrix as a live
   producer-side control (delivery-chain L1). A falsification here indicts the
   prompt-validator contract itself, not just one field — escalates the
@@ -68,7 +68,7 @@ quintuple prove and which decisions did it move" without re-derivation.
   pass is acceptable but note it as such; a vacuous pass does not burn the window
   because the corpus-gate already confirmed the digest ran).
 - FALSIFIED: known re-coverage appended post-pin with no advisory line.
-- OUTCOME: [ ] _pending_
+- OUTCOME: [x] PASS (vacuous-eligible) - no post-pin re-coverage append; all 10 advisory pairs pre-pin (idx 1-94); probe --since 3 = 0 clusters
 - Decision impact: feeds D4 (dup-pair-merge-consolidation thread) — validates the
   RE-COVERAGE detector before the user approves the 10-drop merge; a pass is the
   precondition D4's addendum assumes.
@@ -81,7 +81,7 @@ quintuple prove and which decisions did it move" without re-derivation.
   `grep -c 'tick | registry' ~/lab-notebook.md` before/after is sufficient evidence.
 - PASS: execution + outcome recorded for all three (or deferral-with-rationale).
 - FALSIFIED: all three still PENDING at end of 12-23 with no execution record.
-- OUTCOME: [ ] _pending_
+- OUTCOME: [x] PASS - notebook 12-23 carries deferral-with-rationale (03:0x) + execution record (08:1x); DUE empty post-flip
 - Decision impact: none directly — this is the delivery-chain meta-check (L3 executor
   judging its own recording behavior). Its outcome certifies that tomorrow's OTHER
   four outcomes are trustworthy records.
@@ -96,7 +96,7 @@ quintuple prove and which decisions did it move" without re-derivation.
 - PASS: every new dup pair involving a Swedish record shows a supplier token in at
   least one member (or no new Swedish dup pair at all).
 - FALSIFIED: a new dup pair with no supplier token and no shared-date re-report pattern.
-- OUTCOME: [ ] _pending_
+- OUTCOME: [x] PASS (vacuous-eligible) - no new post-pin dup pairs; all Swedish pairs pre-pin (2/10, 12/21, 50/69)
 - Decision impact: validates the fan-out claim (RE-COVERAGE generator) that motivates
   D4's re-coverage handling; also feeds the actor-vocab D1 thread only if the pair's
   actor strings drift.
