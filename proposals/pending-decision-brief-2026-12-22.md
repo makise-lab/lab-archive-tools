@@ -54,6 +54,9 @@ largest consolidation event (memo #6: transform, not delete — hash-log
 entry preserved). Cost of waiting: DECAYS — staleness already fired once
 (RE-COVERAGE class keeps generating new pairs, ~1 per 11 records).
 Unblocks: D5 Option A backfill; CONSOL-MERGE registry entry (event-driven).
+Procedure reference (added 2026-12-23): approval = execute `merge-rules.json`
+(machine-readable, FINAL) against `proposals/merge-rules-spec-2026-12-22.md`;
+no procedure re-derivation from memos needed.
 
 **D5 — stable record ids** (thread: stable-record-ids-decision)
 Question: how to make rec-NN citations durable. Recommendation per

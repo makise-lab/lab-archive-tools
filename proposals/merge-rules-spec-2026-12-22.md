@@ -1,7 +1,8 @@
-# Merge-rules spec for incidents.jsonl — DRAFT (step 1 shipped 2026-12-22 ~16:5x CET)
+# Merge-rules spec for incidents.jsonl — FINAL (step 5 shipped 2026-12-23 ~03:1x CET)
 
-Status: **DRAFT** — §1 census complete (this tick); §2-§4 drafted from existing
-sources; §5 publication format is next tick's work. Do not cite as FINAL.
+Status: **FINAL** — §1 census complete; §2-§4 drafted from existing sources;
+§5 publication format shipped: `merge-rules.json` (machine-readable artifact,
+lab-archive root) is the executable companion to this memo. Cite as FINAL.
 
 Goal: one publishable rules artifact covering the whole dedup/merge procedure,
 so decision D4 (dup-pair-merge) approval is a single edit executed against a
@@ -64,12 +65,13 @@ exactly what an executor needs at approval time — is prose-only in 4 memos.
 - E5 ledger: dropped positions recorded in an append-only merge ledger
   (old-index -> kept-index map), never a silent rewrite.
 
-## §5 Publication format (NEXT TICK)
+## §5 Publication format (SHIPPED 2026-12-23)
 
-Proposal: merge-rules.json (machine-readable: detectors, thresholds, verdict
-procedure, execution checklist) + this memo as the human-readable companion;
-one pointer line in the corpus README / decisions page. Needs no user decision
-to draft (additive artifact); publishing location decided with the spec.
+`merge-rules.json` (lab-archive root; schema `merge-rules/1`, status FINAL)
+carries detectors D1-D3, verdicts V1-V3, execution E1-E5, known limitations,
+and the D4/D5 decision coupling in machine-readable form. This memo is the
+human-readable companion; pointers added to the corpus README (mirror repo)
+and the pending-decision-brief D4 section.
 
 ## Cross-refs
 

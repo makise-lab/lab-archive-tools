@@ -1,0 +1,100 @@
+{
+  "schema": "merge-rules/1",
+  "status": "FINAL",
+  "shipped": "2026-12-23",
+  "corpus": "site/data/incidents.jsonl",
+  "companion_spec": "proposals/merge-rules-spec-2026-12-22.md",
+  "precedent": "AIR agent-incident registry (Kumar et al., arXiv 2609.11030) publishes merge AND split rules as data; this artifact follows that pattern",
+  "decision_coupling": {
+    "d4_dup_pair_merge": "pending user approval (thread dup-pair-merge-decision)",
+    "d5_stable_record_ids": "pending user approval; if approved, Option A id backfill rides the D4 atomic edit (E3)",
+    "note": "approval of D4 executes this spec as a single edit; no procedure re-derivation needed"
+  },
+  "detectors": [
+    {
+      "id": "D1",
+      "name": "title-similarity",
+      "method": "token containment over title tokens, stopword-filtered",
+      "threshold": 0.6,
+      "transitive": true,
+      "clustering": "union-find",
+      "scope": "full corpus, not per-pair",
+      "implements": "bin/dedup-probe.py"
+    },
+    {
+      "id": "D2",
+      "name": "source-topology",
+      "rule": "same date + shared source domain => UPSTREAM duplicate candidate",
+      "class_scope": "UPSTREAM class only (domain diversity 81/94 recs: RE-COVERAGE arrives through new outlets daily and shares no domain)",
+      "false_positives": "near-zero",
+      "implements": "proposals/source-topology-census-2026-12-22.md"
+    },
+    {
+      "id": "D3",
+      "name": "pre-append",
+      "when": "before any digest append to incidents.jsonl",
+      "rule": "same-date + title-token containment >= 0.6 vs existing records",
+      "implements": [
+        "bin/dedup-probe.py --check-title",
+        "digest prompt PRE-APPEND DUP CHECK clause"
+      ]
+    }
+  ],
+  "known_limitations": [
+    "pairwise containment undercounts 3+-member clusters; union-find (D1) is the mitigation; the KEV boilerplate mega-cluster chains ~3 real events, so cluster review (V2) is mandatory, not optional"
+  ],
+  "verdicts": [
+    {
+      "id": "V1",
+      "name": "keep-rich/drop-poor",
+      "procedure": [
+        "keep the record with more verified fields/sources",
+        "fold in any unique detail from the dropped record (source URLs, actor-vocab notes) into the kept record's content plan"
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "hub-cluster-review",
+      "rule": "any union-find cluster > 2 members gets a manual cluster review before verdict; blind transitive merge is wrong"
+    },
+    {
+      "id": "V3",
+      "name": "richer-tiebreak",
+      "order": [
+        "more non-empty required fields",
+        "more sources",
+        "earlier date (original event wins re-coverage)"
+      ]
+    }
+  ],
+  "execution": [
+    {
+      "id": "E1",
+      "rule": "re-derive all indices from the live file at execution time; decision numbers decay (the 12-18 numbers went stale once already)"
+    },
+    {
+      "id": "E2",
+      "rule": "pre-compute blast radius (dangle + shift counts) and report it with the edit",
+      "expected_current_full_set": {"drops": 10, "records_from": 94, "records_to": 84}
+    },
+    {
+      "id": "E3",
+      "rule": "stable-id coupling: if D5 approved, id backfill rides the same atomic edit"
+    },
+    {
+      "id": "E4",
+      "name": "post-edit-verification",
+      "checks": [
+        "validate-dataset.py rc0",
+        "build-archive.py green",
+        "stats.html record count matches",
+        "dedup-probe.py full-corpus re-run shows no residual pairs"
+      ]
+    },
+    {
+      "id": "E5",
+      "name": "merge-ledger",
+      "rule": "dropped positions recorded in an append-only ledger (old-index -> kept-index map); never a silent rewrite; hash-log entry preserved (memo #6: transform, not delete)"
+    }
+  ]
+}
