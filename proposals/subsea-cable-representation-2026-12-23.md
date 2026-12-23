@@ -47,3 +47,43 @@ build-visible surface immediately. Awaiting user decision.
 ## Definition of done
 Step 1 census (this memo) + step 2 options memo refined with user-input
 questions + decision recorded in open_threads. Implementation only on approval.
+
+## Step 2 addendum — concrete decision questions (2026-12-23 ~07:3x CET)
+
+The options above are now reduced to four yes/no-shaped questions. A single
+reply answering Q1-Q4 resolves open thread subsea-cable-representation-decision.
+
+**Q1 — R1 scope (append-only compatibility).** If category='infrastructure'
+is approved, does it apply to NEW records only (digest prompt + schema note,
+zero rewrite of the 94 existing records), or also retro-re-categorize
+existing records? Lab rec: new-only — the hash log is append-only and no
+existing record is mis-categorized today (the gap is absence, not error).
+
+**Q2 — R2 series semantics.** If the subsea-cable-incidents aggregate series
+is approved: quarterly event counts for the Baltic cluster, curated-seed
+sourced (notebook research notes 12-16..18 + Helsinki court verdict
+R 706/2025/12270), labeled source=curated-seed per the 12-19 aggregates
+convention. Two sub-questions: (a) counts-only, or (b) counts + vessel/actor
+names (Yi Peng 3, Eagle S) in an actors field? Lab rec: (b) — the actor
+signal is the point of the cluster; counts alone repeat the R2 weakness
+named above.
+
+**Q3 — actor class coupling.** The cluster needs a vessel/shadow-fleet actor
+class. actors.json has no such class today (census: 0 hits). The pending
+actor-normalization R1 sidecar (actor-roles-draft-2026-12-23.json) introduces
+a role dimension but not a vessel class. Approve adding role='vessel' to the
+sidecar typology now (one extra enum value, no migration cost — sidecar is
+pre-decision DRAFT), or defer? Lab rec: add now, while the sidecar is still
+a draft.
+
+**Q4 — coupling with category-scope-decision.** R1 here is the concrete
+instance of parked backlog #6 ('infrastructure' category), which is also the
+subject of open thread category-scope-decision (rec A vs pre-commit C).
+Approve these together (one scope call covering both threads), or keep them
+separate? Lab rec: together — answering Q1 yes effectively selects the
+category-scope option C path for infrastructure events.
+
+## Step 2 status
+Questions drafted; awaiting user reply. Implementation (schema note, digest
+prompt line, curated seed rows, sidecar enum) is a single follow-up tick on
+approval. Step 2 of 3 done on approval; step 3 = implementation.
