@@ -131,3 +131,35 @@ canonical copy verified). Result: 10 advisory pairs.
    idea, not implemented).
 
 Status: analysis only. No records appended or edited this tick.
+## Addendum 2026-12-23 14:1x CET — 106-record re-scan: detector blind spot found (project: quantification-refresh)
+
+Full re-scan on the live 106-record corpus (+12 since the 12-22 re-scan) with
+bin/dedup-probe.py (containment + union-find transitive closure):
+
+1. STABILITY: none of the 12 records appended since 12-22 (indices 94..105)
+   appears in any pair or cluster — the advisory set is stable across the
+   last two days of digest/feed ingests; the RE-COVERAGE class did not fire
+   since 12-22.
+2. BLIND SPOT IN THE 12-22 RE-SCAN: the addendum above used D1
+   (validate-dataset near_duplicates, SAME-DATE rule). Two advisory pairs
+   have CROSS-DAY date fields and are therefore invisible to D1 by
+   construction: {35,53} Payex/Coop (12-16 vs 12-18, sim 0.75) and
+   {78,91} Mitel MiCollab (12-18 vs 12-21, sim 0.70). Both are RE-COVERAGE
+   with the date field carrying the RE-REPORT date, not the original event
+   date — the opposite of the same-date assumption in point 4 above. The
+   '10 advisory pairs' figure undercounts; the full dedup-probe advisory
+   set is 11 events: 6 original + Cisco + KEV-3-adds + Polisen + Payex +
+   Mitel.
+3. CISCO CLUSTER: dedup-probe also flags sim(66,83)=1.00 inside
+   {24,66,83}; the 12-22 addendum scoped that event to 24+83 only.
+4. KEV MEGA-CLUSTER ARTIFACT: union-find transitive closure chains NINE
+   KEV-add records {16,17,26,27,32,33,47,64,82} into one cluster, but they
+   span >=4 distinct events (ONLYOFFICE-142119, vCenter-123903,
+   PAN-OS-0342/TeamCity-136858, PingAM/Barracuda/Drupal 3-adds) linked by
+   0.62-0.67 edges. The pairwise-scoped {47,64,82} remains the correct
+   merge-event scope; read the 9-record cluster as detection reach, not as
+   one event.
+5. REVISED MERGE ARITHMETIC (if the full set is approved now): 10 drops
+   (12-22 addendum scope) to 13 drops (full dedup-probe advisory set incl.
+   66, 35/53, 78/91) — 106 -> 96..93 records. The decision range widened;
+   Option 3 (subset approval) is correspondingly more attractive.
