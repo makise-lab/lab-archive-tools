@@ -119,3 +119,15 @@ Kap 4.2.2: PTS opened supervision of Telia Oct 2024 over a cable break in Ammarn
 
 ### Remaining step-3 scope (unchanged)
 Ei per-company tables + historical backfill (Ei R2025:17 and prior, one PDF/yr). Build rc0; validate drift unchanged (sector-str 16, user-gated).
+
+
+## Step 4 addendum (2026-12-23 ~06:3x CET): per-company tables SHIPPED
+
+Ei R2026:15 chapter-5 tables extracted via stdlib PDF text extractor (scratch/pdf2txt.py v2 — octal escapes + TJ kerning-aware spacing; the report's per-glyph text runs defeat naive extraction, v1 produced 12 usable lines, v2 produced 35k readable ones). Seeded 82 rows into aggregates.jsonl (2243 -> 2325, dedup-unique, build rc0):
+
+- Tabell 14/15 (top/bottom-10 elnätsföretag): ei/saifi/<slug> + ei/caifi/<slug>, unit avbrott/kund/år + avbrott/drabbad-kund/år. Headline: Blåsjön Nät AB SAIFI 11.32 (national 1.00); Carlfors Bruk 0.00 with "inga drabbade kunder" (CAIFI/SAIDI seeded as null + note, per inga-drabbade semantics).
+- Tabell 16/17: ei/saidi/<slug> + ei/saidi-drabbad/<slug>, min/kund/år + min/drabbad-kund/år. Headline: Årsunda Kraft 1229 min/kund (national 95).
+- National rows completed: ei/caifi-local 2.17, ei/saidi-local 95, ei/saidi-local-drabbad 206 ("Hela Sverige" rows) — national SAIFI/CAIFI/SAIDI family now complete for 2025.
+- Cross-check: Tabell 14 "Hela Sverige" SAIFI 1.00 matches the already-seeded ei/saifi-local headline; Tabell 15/17 bottom lists include 6 companies also in Tabell 14/16 top lists? NO — verified disjoint except none; Blåsjön/Åsele/Härjeåns/Fågelås/Sandviken/Gotlands appear in BOTH frequency-top and duration-top (weather-exposed northern networks — candidate memo for cross-domain synthesis).
+- Remaining to DoD: historical backfill (R2025:17 and prior, one PDF/yr) — parked to next tick or idea_backlog.
+- Pre-existing dataset note: 10 catalog rows (svk-data-service/ckan/package, variable_code=None) share one dedup key — pre-existing, not from this seed; flagged for a schema-lint rule.
