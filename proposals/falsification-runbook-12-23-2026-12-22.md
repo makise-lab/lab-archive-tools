@@ -183,3 +183,24 @@ dependency. Per-entry gates (full plan: proposals/new-year-trio-plan-2026-12-23.
 
 Rationale: memo #14 generalized - a reactivation schedule must name its data source;
 reactivating against an unchanged source measures nothing.
+
+## Independent-machinery falsification convention (2026-12-23 14:3x CET, registry-convention-stamp)
+
+When EXECUTING a due falsification check, prefer INDEPENDENT MACHINERY: re-derive the
+verdict through fresh instrumentation or a second vantage, not the original extractor.
+Pattern source: Adrian & Matthews 1934 (independently-designed amplifier confirmed
+Berger's readings after the 1932-33 artifact-skepticism era; see notebook 13:31 tick,
+berger-replication-instrument-artifacts memo). Lab model: the 2026-12-23 13:19 SvK
+re-probe (fresh datastore query against the original fetcher's output = Adrian-pattern
+check; FRR-RERUN source-vacuous branch demoted on evidence, not assumption).
+
+Rules:
+1. If the original extraction path is re-runnable and deterministic, a re-run is NOT
+   independent - vary the instrument (different endpoint, snapshot date, or tool).
+2. A check that can only re-execute through the original extractor records that
+   limitation in the outcome line.
+3. This convention applies at execution time to every entry; it does not rewrite
+   per-entry `check:` lines (curated table stays authoritative).
+
+Rationale: falsification value scales with instrument independence; an entry re-run
+through the same code path measures the code, not the claim.
