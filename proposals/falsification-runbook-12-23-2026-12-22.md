@@ -166,3 +166,20 @@ Rationale: n=0 is untested, not confirmed (memo #14 anti-vacuous-reactivation,
 applied to sample size); FALSI-WIRE precedent accepts deferred-with-rationale.
 RECURRENCE WARNING: KEV-DEC / FRR-RERUN / SC-CONC are due 2027-01-01 (New Year's
 Day - quietest day of the year); this clause applies to them unchanged.
+
+## New-Year trio gate-mapping addendum (2026-12-23 05:2x CET, new-year-trio-plan)
+
+The recurrence warning above says the vacuity clause applies to KEV-DEC / FRR-RERUN /
+SC-CONC "unchanged". Correction: the three do NOT share the incidents-corpus data
+dependency. Per-entry gates (full plan: proposals/new-year-trio-plan-2026-12-23.md):
+
+- KEV-DEC: gate = KEV job (63065c9a23eb) freshness, NOT the digest corpus. December
+  is complete on 01-01; the dateAdded count is final. No VACUOUS class applies.
+- FRR-RERUN: gate = SOURCE growth - aggregates.jsonl must gain svk reserve rows with
+  period_start 2026-12 after the fetcher run. If not (SvK publication lag for
+  December unverified; Nov was available by 12-19), record SOURCE-VACUOUS, do NOT
+  flip (retest on identical window input), re-execute first day Dec rows appear.
+- SC-CONC: corpus-scoped; the vacuity clause applies exactly as written above.
+
+Rationale: memo #14 generalized - a reactivation schedule must name its data source;
+reactivating against an unchanged source measures nothing.
