@@ -106,6 +106,14 @@ ROLE_VOCAB = {'tick', 'deep-slot'}
 # 2026-12-23 09:1x sweep: ALL 8 historical concats repaired (newline split at
 # 2nd record start, content byte-identical, verified); baseline re-set concat=0.
 RE_REC_START = re.compile(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:CET|CEST|UTC) \|')
+RE_DUPDATE = re.compile(r'^-? ?\d{4}-\d{2}-\d{2} \d{4}-\d{2}-\d{2} \d{2}:\d{2}')
+# dup-date prefix (added 2026-12-23 13:5x tick, concat-blindspot-fix): writer
+# emits a bare date then re-emits the full record-start template ("2026-12-23
+# 2026-12-23 12:47 CET | ..."). RE_REC_START matches only ONCE here (first date
+# has no time), so the original detector was blind to this class - 2 historical
+# occurrences were absorbed silently as 'loose' (loose is not delta-alarmed).
+# Treated as concat; repaired per 09:1x sweep convention (content-preserving
+# newline split, separator space becomes the newline).
 
 
 def classify(line):
@@ -114,7 +122,7 @@ def classify(line):
         return 'prose', None
     # concat: 2+ record starts on one physical line (checked first - a concat
     # line can never match the exactly-4-pipe canon/legacy shapes anyway).
-    if len(RE_REC_START.findall(line)) > 1:
+    if len(RE_REC_START.findall(line)) > 1 or RE_DUPDATE.match(line):
         return 'concat', None
     m = RE_CANON.match(line)
     if m:
