@@ -65,3 +65,45 @@ runnable, dry-run verified, and carries a recorded pre-deadline baseline.
 
 Read-only tools (kev-cadence, source-concentration never write); no data edited;
 registry status fields untouched (only deadline_note stamps); append-only notebook.
+## Step 2 (2026-12-23 15:1x CET) — bin/frr-trend.py SHIPPED; regression-verified
+
+- New read-only stdlib tool reproduces ALL THREE 12-19 memo results from
+  data/aggregates.jsonl for an arbitrary window (--start/--end; default =
+  every month present, so the window AUTO-EXTENDS when the production
+  fetcher ingests 2026-12 — that is the FRR-RERUN re-test itself).
+- R1 premium table (8 cells), R2 H1/H2 asymmetry (4 zones), R3 volume
+  slopes: EVERY memo-recorded number reproduced on the default window
+  (2025-12..2026-11): incl. SE1/down 1/12 +0.06 -0.51->+3.19, SE3/down
+  12/12 +0.62, SE1 H1+8.36 H2+14.11 +5.75, SE4/up +7676, SE2/down -5218,
+  aFRR SE2/down -1217 etc.
+- CONVENTORY FINDING (recorded per 14:31 convention): the first draft used
+  consecutive x-indices for slopes and shifted SE1/up from the memo's
+  +1.10 to +1.28. The 12-19 memo's convention is WINDOW-MONTH INDEX
+  (gaps at months with no data). Tool now uses the memo convention; the
+  delta was diagnosed by direct recomputation before patching (no silent
+  baseline absorb). Deterministic reproduction of the SAME numbers
+  verifies the tool; it is not an independent-machinery check.
+- Duplicate-row handling: svk FRR monthly rows carry exact duplicates
+  (backfill + hourly fetcher both wrote Nov-2026); tool collapses
+  last-wins on (variable_code, period) — contents verified identical.
+- Arbitrary-window smoke test: --start 2026-01 --end 2026-06 rc0, sane
+  output, slope suppression below --min-points honored.
+- Registry: FRR-RERUN check: line upgraded to single command
+  'bin/svk-frr-backfill.py && bin/frr-trend.py'; deadline_note stamped
+  with the rehearsal record.
+
+## Step 3 (2026-12-23 15:1x CET) — stamps + closure
+
+- SC-CONC deadline_note stamped: rehearsal baseline HHI 0.0264 n=105 NOISE,
+  explicitly labelled REHEARSAL-ONLY (due-date window content differs;
+  vacuity clause governs).
+- KEV-DEC stamp already landed at step 1 (Dec count 51 pre-satisfied).
+- MIRROR: bin/frr-trend.py + this memo synced to lab-archive-tools.
+
+## DoD check — PROJECT CLOSED
+
+All three 2027-01-01 checks are now: single-command executable (KEV-DEC
+bin/kev-cadence.py; SC-CONC bin/source-concentration.py --recent-days 14;
+FRR-RERUN bin/svk-frr-backfill.py && bin/frr-trend.py), dry-run verified
+rc0, and baseline-recorded (51 / 0.0264 / full R1-R3 reproduction).
+Executor day 2027-01-01: zero improvisation remaining.

@@ -53,7 +53,7 @@ REGISTRY = [
         "statement": "December 2026 KEV additions land >=51 (Dec-2026 'highest month' claim holds); if <51 the claim weakens but the YTD trend holds.",
         "source": "kev-cadence-archaeology-2026-12-19.md",
         "deadline": "2027-01-01",
-        "deadline_note": "Jan 1+ with the full December catalog",
+        "deadline_note": "Jan 1+ with the full December catalog. REHEARSAL 2026-12-23: Dec count already 51 (threshold met 8 d early; 'highest month' holds vs Nov 44); counts monotonic -> executor expectation mechanically RESOLVED unless catalog revised; see proposals/trio-check-rehearsal-2026-12-23.md",
         "check": "bin/kev-cadence.py (single command)",
         "status": "PENDING",
     },
@@ -62,8 +62,8 @@ REGISTRY = [
         "statement": "Reserve-market trend predictions re-tested with 2026-12 in the window (production fetcher picks December up automatically).",
         "source": "reserve-market-trend-test-2026-12-19.md",
         "deadline": "2027-01-01",
-        "deadline_note": "after Jan 1, 2027",
-        "check": "bin/svk-frr-backfill.py + trend analysis re-run",
+        "deadline_note": "after Jan 1, 2027; SOURCE-VACUOUS branch demoted 2026-12-23: datastore probe showed daily FRR observations land with ~0 d lag (mfrr 192 rows/day uniform, afrr intermittent but present every day, schedule published ahead of wall clock) - December window expected to GROW on 01-01; see trio-plan memo addendum. REHEARSAL 2026-12-23: backfill idempotent rc0 (2407->2407, 0 new, Dec incomplete as expected); trend half now TOOLIZED - bin/frr-trend.py reproduces all 12-19 memo numbers (regression-verified incl. window-month-index slope convention); see proposals/trio-check-rehearsal-2026-12-23.md",
+        "check": "bin/svk-frr-backfill.py && bin/frr-trend.py (single command; frr-trend default window auto-extends to include 2026-12 once the production fetcher ingests it)",
         "status": "PENDING",
     },
     {
@@ -89,7 +89,7 @@ REGISTRY = [
         "statement": "Dec-2026 second-half narrowing (record-domain HHI 0.0323 -> 0.0519, n=43/half) is real: on/after 2027-01-01 a fresh 2-week window shows record-domain HHI >= 0.05; if it reverts toward the 0.032 baseline the narrowing was noise.",
         "source": "source-concentration-audit-2026-12-21.md",
         "deadline": "2027-01-01",
-        "deadline_note": "Jan 1+ with a fresh 2-week window",
+        "deadline_note": "Jan 1+ with a fresh 2-week window. REHEARSAL 2026-12-23: rc0, HHI(recent-14d) 0.0264 n=105 -> NOISE verdict, REHEARSAL BASELINE ONLY (corpus is December-concentrated; on 01-01 the trailing window will contain mostly post-baseline records if the digest keeps appending - the trio-plan vacuity clause >=1 post-baseline record governs)",
         "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
         "status": "PENDING",
     },
@@ -141,7 +141,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the first post-pin run",
         "check": "bin/validate-dataset.py findings vs baseline 16; any rise = new str-sector records",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (0 sector:str on post-pin recs 95-106; baseline 16 all pre-pin lines 87-94; pin holding, D2 de-risked)",
     },
     {
         "id": "CONTRACT-PIN",
@@ -150,7 +152,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the first post-pin run (rides the SECTOR-PIN watch)",
         "check": "bin/validate-dataset.py: 0 missing-field issues ever; type-issue count vs baseline 16",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (0 missing-field / 0 new type issues on post-pin recs; baseline 16 unchanged, user-gated repair pending)",
     },
     {
         "id": "BALT-NBCC-SE",
@@ -168,7 +172,9 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "12-23 07:30 digest is the first post-pin run; falsification fires only if a re-coverage event actually lands",
         "check": "bin/dedup-probe.py --since 3 (advisory); dedup-advisories.jsonl line after any re-coverage append",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (no post-pin re-coverage append; all 10 advisory pairs pre-pin idx 1-94; advisories file absent = not-a-failure per runbook)",
     },
     {
         "id": "FALSI-WIRE",
@@ -177,7 +183,20 @@ REGISTRY = [
         "deadline": "2026-12-23",
         "deadline_note": "first post-digest tick ~07:45-08:00 on 12-23; checks ride the same tick",
         "check": "grep '2026-12-23' lab-notebook.md for registry-recheck/SECTOR-PIN/CONTRACT-PIN/DEDUP-RECOV lines; registry-recheck DUE section empty by 12-24",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (12-23 notebook carries 03:0x deferral-with-rationale + 08:1x execution record for all 5; DUE section empty post-flip)",
+    },
+    {
+        "id": "SUPPLIER-FANOUT",
+        "statement": "Supplier fan-out drives the RE-COVERAGE duplication class: in the next digest batch, any new duplicate pair involving a Swedish record shows a supplier/'via leverantör' token in at least one member; a new duplicate pair with no supplier token and no shared-date re-report pattern falsifies the claim.",
+        "source": "supplier-breach-clustering-2026-12-22.md",
+        "deadline": "2026-12-23",
+        "deadline_note": "12-23 07:30 digest is the next ingestion event; fires only if a new dup pair lands",
+        "check": "bin/dedup-probe.py --since 3 on new records; inspect any new advisory pair for supplier tokens",
+        "status": "RESOLVED",
+
+        "result": "PASS (no new post-pin dup pairs; all Swedish pairs pre-pin: Sundsvall 2/10, Karlskoga 12/21, Polisen 50/69)",
     },
 ]
 
