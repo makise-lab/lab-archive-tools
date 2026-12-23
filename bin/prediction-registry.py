@@ -53,7 +53,7 @@ REGISTRY = [
         "statement": "December 2026 KEV additions land >=51 (Dec-2026 'highest month' claim holds); if <51 the claim weakens but the YTD trend holds.",
         "source": "kev-cadence-archaeology-2026-12-19.md",
         "deadline": "2027-01-01",
-        "deadline_note": "Jan 1+ with the full December catalog",
+        "deadline_note": "Jan 1+ with the full December catalog. REHEARSAL 2026-12-23: Dec count already 51 (threshold met 8 d early; 'highest month' holds vs Nov 44); counts monotonic -> executor expectation mechanically RESOLVED unless catalog revised; see proposals/trio-check-rehearsal-2026-12-23.md",
         "check": "bin/kev-cadence.py (single command)",
         "status": "PENDING",
     },
