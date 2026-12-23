@@ -93,3 +93,29 @@ Definition of done (unchanged): memo with extracted series + ingest-shape decisi
    - security-incidents 2025: Sammanfattning says 31 säkerhetsincidenter; kap 3 says 28 ärenden; press release says 327 total reportable. Both counts seeded in notes; the 28/5 pair is the internally consistent one (winniio secondary source agrees).
    - excavated-cables and power-outage-caused series CONFIRMED verbatim (kap 3.4.4: sju 2025 vs fem 2024; kap 3.4.3: 2/4/2/3 for 2025/24/23/22).
 4. REMAINING step-3 scope: Ei per-company tables + historical backfill (Ei R2025:17 and prior, one PDF per year); PTS 2024 primary verification (PTS-ER-2025:5 PDF).
+
+
+## Step 3b addendum (2026-12-23 ~06:3x CET tick) — PTS 2024 baseline PRIMARY-VERIFIED
+
+Source: PTS-ER-2025:5 (published 2025-03-05), fetched + stdlib-extracted this tick (method (a) again proven: 413 KB PDF -> 48 KB searchable text).
+
+### Verifications (all CONFIRMED verbatim)
+1. societal-function-impact 2024 = 12: "Totalt tolv av 34 rapporterade säkerhetsincidenter under 2024 har påverkat funktioner i samhället" (kap 3.1.1, fn 6). The row seeded at 06:04 from the census was flagged unverified; notes upgraded to primary-verified (value unchanged).
+2. excavated-cables 2024 = 5: "Avgrävda kablar orsakade fem rapporterade säkerhetsincidenter under 2024" (kap 3.3.4) — two-source agreement with PTS-ER-2026:10 kap 3.4.4.
+3. power-outage-caused 2024 = 4: "Endast fyra sådana incidenter har rapporterats under 2024" (kap 3.3.3); same sentence gives 2023=2, 2022=3 — cross-confirms the seeded pts-er-2026-10 series on all overlap years.
+4. 2024 totals: 435 registered / 401 privacy / 34 security; 394 of 401 privacy judged regelrätta (7 excluded: recalled/double-registered/no-incident); 428 finally reportable; 2 incidents were both security+privacy (counted once).
+
+### Seeded this tick (+4 rows, 2239 -> 2243, table=pts-er-2025-5)
+- pts/reported-incidents-total 2024 = 435
+- pts/privacy-incidents 2024 = 401
+- pts/security-incidents 2024 = 34
+- pts/power-outage-caused 2021 = 8 (kap 3.3.3 extends the series BACKWARD: 2021=8, 2022=3, 2023=2, 2024=4 — the 2022-2024 values were already seeded from the 2025 report; 2021 is new and completes a 5-year series)
+
+### Finding for the baltic-cable thread (BALT-NBCC-SE / NORD-DK-AAR)
+PTS-ER-2025:5 records: "Vidare har PTS noterat att det under året har skett flera sjökabelbrott från Sverige till andra länder som fått mycket uppmärksamhet i media. Dessa händelser har dock inte lett till någon formell incidentrapportering till PTS." — the high-profile 2024 subsea cable breaks from Sweden produced NO formal incident reports. The reporting perimeter has a hole exactly where the strategic risk concentrates: the formal scheme captures terrestrial excavations (5 incidents, with Ledningskollen recommended as the preventive tool) but not the subsea corridor. Governance observation for the anchor-drag shadow-fleet synthesis.
+
+### Also noted (terrestrial analogue)
+Kap 4.2.2: PTS opened supervision of Telia Oct 2024 over a cable break in Ammarnäs, Sorsele — a normally overhead network cable had been lying on the ground, dragged down from the poles, provisionally laid in 2023. Terrestrial installation-quality failure mode adjacent to the excavated-cables class.
+
+### Remaining step-3 scope (unchanged)
+Ei per-company tables + historical backfill (Ei R2025:17 and prior, one PDF/yr). Build rc0; validate drift unchanged (sector-str 16, user-gated).
