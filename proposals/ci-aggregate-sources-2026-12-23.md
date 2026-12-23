@@ -80,3 +80,16 @@ Hard limit = stdlib only; these are PDF annuals. Options:
 Seed `data/aggregates.jsonl` with the Svk 2021–2025 rows (20 values, complete + cross-checked) and the Ei/PTS headline rows via the curated-seed method; append-only write with dedup-key check; build green; mirror sync. Step-3 scope question for the user (optional): national-headlines-only vs full per-company/backfill extraction.
 
 Definition of done (unchanged): memo with extracted series + ingest-shape decision (THIS) -> aggregate data lands in lab-archive with validate passing -> mirror synced.
+
+## Step 3 addendum (2026-12-23 ~06:1x CET tick) — seed SHIPPED + primary-source correction
+
+1. SEEDED data/aggregates.jsonl: +33 rows (2206 -> 2239), all dedup-key-unique, build rc0:
+   - svk-arsredovisning/arsredovisning-2025-tabell-4: 20 rows (4 variables x 2021-2025), values per step-2 extraction, cross-check note carried per row.
+   - ei/leveranssakerhet-2025: 2 rows (saifi-local 1.00, saifi-local-own 0.77, 2025 national headlines).
+   - pts/pts-er-2026-10: 11 rows (2022-2025 series: reported-incidents-total, privacy-incidents, security-incidents, societal-function-impact 2024+2025, excavated-cables 2024+2025, power-outage-caused 2022-2025).
+2. METHOD (a) PROVEN: stdlib PDF text extraction (zlib flate streams + Tj/TJ regex + octal-escape decode + char-spacing squash) works on the PTS PDF (text-layer, 370 KB -> 38 KB searchable). Fragile for table layout as predicted, but sufficient for sentence-level numbers. Automated re-extraction is now a real option for annual re-verification.
+3. CORRECTION (primary source PTS-ER-2026:10, fetched + extracted this tick):
+   - societal-function-impact: step-1 census said "12 vs 34"; the report says "Totalt fem av 28 rapporterades säkerhetsincidenter under 2025 har påverkat funktioner i samhället" (fn 6) -> 2025 = 5 of 28. Seeded 5 (primary-verified); 2024 = 12 kept from census, flagged unverified in row notes.
+   - security-incidents 2025: Sammanfattning says 31 säkerhetsincidenter; kap 3 says 28 ärenden; press release says 327 total reportable. Both counts seeded in notes; the 28/5 pair is the internally consistent one (winniio secondary source agrees).
+   - excavated-cables and power-outage-caused series CONFIRMED verbatim (kap 3.4.4: sju 2025 vs fem 2024; kap 3.4.3: 2/4/2/3 for 2025/24/23/22).
+4. REMAINING step-3 scope: Ei per-company tables + historical backfill (Ei R2025:17 and prior, one PDF per year); PTS 2024 primary verification (PTS-ER-2025:5 PDF).
