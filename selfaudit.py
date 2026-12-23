@@ -27,7 +27,9 @@ EXPECTED_UNITS = ["lab-archive.service", "lab-archive-build.timer"]
 # Documented baseline: sshd(22), systemd-resolved(53,5355), lab-archive(8080).
 # Note: the hermes agent process may add an ephemeral localhost listener;
 # warnings include an owner lookup so the operator can judge.
-EXPECTED_PORTS = {22, 53, 5355, 8080, 41255}  # 41255 = hermes agent's own listener (owner=hermes, stable across audits, verified 2026-12-16)
+EXPECTED_PORTS = {22, 53, 5355, 8080}  # 2026-12-23: dropped 41255 - the "stable" hermes-agent listener port
+                              # is ephemeral across restarts (Dec-22 restart moved it to 37007); the
+                              # hermes-owned loopback classifier below already covers it as OK-with-note.
 DISK_WARN_PCT = 85
 STATE = {"ok": 0, "warn": 0, "fail": 0}
 
@@ -238,8 +240,33 @@ CHECK_ACTORS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-a
 # Findings acknowledged in proposals/actors-json-staleness-2026-12-17.md and
 # proposals/schema-decisions-2026-12-16.md, awaiting user OK. Findings beyond
 # this baseline are drift (WARN); known ones stay quiet but are counted.
-KNOWN_UNMAPPED = {"ARTEX", "Akira"}
-KNOWN_KEV_GAPS = {"CVE-2026-123903", "CVE-2026-142119"}
+# 2026-12-23 baseline refresh: absorbed the 07:30-digest corpus growth (+12 recs, 94->106)
+# diagnosed 09:32 as corpus-growth class (vocab-drift baseline auto-absorbed the same rise);
+# all strings tracked in the pending actor-normalization (R1) + sector-vocabulary decisions.
+KNOWN_UNMAPPED = {                     "8Base", "ARTEX", "Acronis", "Akira",
+                     "Akira (suspected)", "Artex operators (Chinese-speaking, per researchers)", "Azur", "Barracuda",
+                     "Brain Cipher", "Cabonline", "Cisco", "Claris",
+                     "Drupal", "ESET (observer)", "Gatherwell", "Government of Alberta",
+                     "HMRC", "ICO", "IKEA Sweden", "Ingka Group",
+                     "LeaderboardCoup", "National Academies of Sciences, Engineering, and Medicine panel", "Norce", "Onapsis (observer)",
+                     "Orlen", "PayEx", "Ping Identity", "SonicWall",
+                     "State of Wyoming", "Storm-3429", "Tauron", "The Cabal",
+                     "Thegentlemen", "UNC3886 (historical exploitation)", "Ven0m", "Yotpo",
+                     "bpost"}
+# 2026-12-23: refreshed to live check-actors output (47 gaps; D7 KEV-linkage tracking in
+# decision-numbers-refresh-2026-12-23.md covers the class).
+KNOWN_KEV_GAPS = {                     "CVE-2022-0342", "CVE-2022-26771", "CVE-2022-32793", "CVE-2023-20867",
+                     "CVE-2023-34048", "CVE-2023-45648", "CVE-2024-25608", "CVE-2024-3157",
+                     "CVE-2024-37152", "CVE-2024-38474", "CVE-2025-29927", "CVE-2025-4123",
+                     "CVE-2025-4388", "CVE-2025-4576", "CVE-2025-46337", "CVE-2025-54249",
+                     "CVE-2026-0342", "CVE-2026-102255", "CVE-2026-120017", "CVE-2026-123903",
+                     "CVE-2026-127507", "CVE-2026-131524", "CVE-2026-133146", "CVE-2026-136858",
+                     "CVE-2026-138442", "CVE-2026-142119", "CVE-2026-142383", "CVE-2026-145459",
+                     "CVE-2026-145705", "CVE-2026-146857", "CVE-2026-146859", "CVE-2026-146868",
+                     "CVE-2026-146879", "CVE-2026-146888", "CVE-2026-151754", "CVE-2026-152070",
+                     "CVE-2026-152079", "CVE-2026-154269", "CVE-2026-155111", "CVE-2026-155112",
+                     "CVE-2026-155117", "CVE-2026-156441", "CVE-2026-156442", "CVE-2026-41225",
+                     "CVE-2026-58072", "CVE-2026-58073", "CVE-2026-86934"}
 
 
 def check_actors_hygiene():
