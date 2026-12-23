@@ -38,6 +38,7 @@ COVERAGE = {
     'stable-record-ids-decision': 'Stable record ids',
     'category-scope-decision': 'Archive category scope',
     'entsoe-fingrid-api-keys': 'Wind-share data sources',  # added 2026-12-22: card 10
+    'subsea-cable-representation-decision': 'Subsea-cable cluster',  # added 2026-12-23: card 11
 }
 
 
