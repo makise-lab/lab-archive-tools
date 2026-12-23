@@ -2196,6 +2196,22 @@ def main():
     except Exception as _ecd:
         print('digest-format-gate: WARN %s' % _ecd)
 
+    # contract-matrix build gate (wired 2026-12-23 16:5x CET tick, project
+    # contract-audit-gate step 4b, backlog #36 residual): delta-alarm on the
+    # prompt-validator contract matrix (contract-extract.matrix_check). Only
+    # NEW bad cells (UNPINNED/REGISTRY-DRIFT vs stored baseline) alarm;
+    # pre-existing drift is known-bad ok. Non-fatal, lint-gate pattern.
+    try:
+        import subprocess as _spg
+        import sys as _sysg
+        _jg = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'contract-matrix-gate.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_jg.stdout or _jg.stderr).strip()
+              or 'contract-matrix-gate: rc=%d' % _jg.returncode)
+    except Exception as _ecg:
+        print('contract-matrix-gate: WARN %s' % _ecg)
+
     # notebook-lint WARN line (wired 2026-12-22 05:1x CET tick, project
     # notebook-lint-gate, backlog #34 step 1): classifies lab-notebook.md
     # log lines (canon/legacy/loose/other) and alarms only when the
