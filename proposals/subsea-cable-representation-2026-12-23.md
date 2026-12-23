@@ -87,3 +87,42 @@ category-scope option C path for infrastructure events.
 Questions drafted; awaiting user reply. Implementation (schema note, digest
 prompt line, curated seed rows, sidecar enum) is a single follow-up tick on
 approval. Step 2 of 3 done on approval; step 3 = implementation.
+
+## Step 3 addendum (2026-12-23 ~08:5x CET) — official Swedish subsea-cable architecture survey
+
+Web-census (snippet-level; full-PDF extraction parked as step 4 if the
+direction is approved). Five load-bearing sources:
+
+1. **MSB Fö2025/00713 slutrapport** — dedicated govt assignment on handling
+   incidents linked to underwater infrastructure; one measure targets faster
+   information sharing from infrastructure owners to authorities; PTS runs an
+   MSB/Anslag 2:4-funded sensor project for subsea fibre monitoring.
+   (msb.se/contentassets/.../slutrapport---atgarder-for-att-starka-det-civila-forsvarets-formageutveckling...)
+2. **MSB rib 31463** (Bedömning av det civila försvarets förmåga,
+   Fö2025/01545) — e-communications sector deepened Norway+Finland subsea
+   cable cooperation during 2025; GNSS-disruption handling capability work
+   started autumn 2025 under the undervattensinfrastruktur assignment.
+3. **PTS Årsredovisning 2025 §8.1.4** — Baltic subsea cable breaks DID occur
+   in 2025 and PTS's role was collecting/assessing/sharing damage info with
+   authorities and Regeringskansliet. Contrast with the 06:18 finding: the
+   2024 event went unreported to PTS, yet the official 2025 channel exists —
+   the reporting-perimeter hole is a compliance gap, not an absent channel.
+4. **Riksintresse for totalförsvaret, TfC 0004-0024** (länstyrelse decision,
+   MB 9§) — subsea cables are spatially designated riksintresse: 300 m
+   corridor over existing cables (100 m in lakes), 100 m impact area per
+   side. Cable locations are officially visible at the planning layer.
+5. **EU CEF Digital 2024** — 4 Swedish projects funded, incl. a subsea-cable
+   repair-capacity study (scalable Baltic preparedness model, sensors) and
+   Sweden–Denmark subsea cross-connect (EUR 5.96 M).
+
+**Tie to pending decisions.** (a) R1 (infrastructure category) gains support:
+subsea cables already form a recognized official category across MSB/PTS/
+riksintresse surfaces — corpus records would fit an acknowledged scope.
+(b) Q2 (aggregate seed): PTS annual reports are an authoritative aggregation
+channel, same pattern as ci-aggregate-sources. (c) The 06:18 perimeter finding
+is exactly the gap Fö2025/00713 measures target. (d) None of the five sources
+is represented in incidents.jsonl — the representation gap stands; the
+official visibility lives at planning/aggregate layers only.
+
+Caveat: snippet-level evidence; step 4 (primary PDF verification of MSB
+slutrapport + PTS annual report) only if Q1-Q4 move toward implementation.
