@@ -26,6 +26,9 @@ Classes (date-prefixed lines only; prose/headers ignored):
                  2026-12-22, legible, does NOT alarm (delta-alarm rule:
                  only 'other' fires; absorbed after it drove 4/4 ROSE
                  increments 12:01->16:3x CET 2026-12-22)
+  typo-minute    canonical 5-field shape but the minute is 3 digits
+                 (e.g. 04:332) — writer typo 2026-12-23, legible,
+                 does NOT alarm (same delta-alarm rule; one-off)
   other          date-prefixed but <3 pipes or NO tz label — true drift
                  (time-discipline class: missing CET/CEST/UTC marker)
 
@@ -62,6 +65,12 @@ RE_DATEPREFIX = re.compile(r'^-? ?\d{4}-\d{2}-\d{2}')
 # separately, does NOT alarm (delta-alarm design: only 'other' fires).
 RE_APPROX = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d[xX] (?:CET|CEST) \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
 
+# typo-minute: canonical 5-field shape but the minute field is 3 digits
+# (e.g. '04:332 CET' - writer typo, 2026-12-23 04:33 line). Legible, known
+# one-off; classified separately, does NOT alarm (delta-alarm design: only
+# 'other' fires). Precedent: approx-time class, memo 2026-12-22.
+RE_TYPO_MIN = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{3}} (?:CET|CEST) \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
+
 
 def classify(line):
     """Return (class, fields) for a notebook line. Prose -> ('prose', None)."""
@@ -85,6 +94,9 @@ def classify(line):
     # (checked on the bullet-stripped body so both variants classify)
     if RE_APPROX.match(body):
         return 'approx-time', None
+    # typo-minute: canonical 5-field shape, 3-digit minute (writer typo)
+    if RE_TYPO_MIN.match(body):
+        return 'typo-minute', None
     # loose: tz label present + >=3 pipes -> legible off-spec, no alarm
     if re.search(r'\d{2}:\d{2}:\d{2} (?:CET|CEST|UTC)|\d{2}:\d{2} (?:CET|CEST|UTC)', body) \
             and body.count('|') >= 3:
@@ -95,7 +107,7 @@ def classify(line):
 def scan(path):
     counts = {'canon': 0, 'canon-bullet': 0, 'legacy-4': 0,
               'legacy-4-bullet': 0, 'tz-variant': 0, 'loose': 0,
-              'approx-time': 0, 'other': 0, 'prose': 0}
+              'approx-time': 0, 'typo-minute': 0, 'other': 0, 'prose': 0}
     other_samples = []
     for ln in path.read_text().splitlines():
         if not ln.strip():
@@ -156,7 +168,8 @@ def main():
               % (verdict.upper(), logline,
                  sum(counts[k] for k in ('canon', 'canon-bullet', 'legacy-4',
                                          'legacy-4-bullet', 'tz-variant',
-                                         'loose', 'approx-time', 'other')),
+                                         'loose', 'approx-time',
+                                         'typo-minute', 'other')),
                  counts['legacy-4'] + counts['legacy-4-bullet'],
                  counts['tz-variant'] + counts['loose'], counts['other'],
                  prev.get('other', '-')))
