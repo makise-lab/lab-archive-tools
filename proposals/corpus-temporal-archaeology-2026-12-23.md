@@ -50,3 +50,36 @@ persistence signal is too sparse to track without normalization.
   actor-normalization decision as evidence.
 - Definition of done: tool live + findings memo + mirror sync; optional
   step-2 normalization if it earns its keep.
+## Step-2 addendum — KEV-weighted series DECISION (2026-12-23 11:3x CET)
+
+Question (F2 follow-up): does a KEV-de-weighted daily series earn its keep?
+
+Method: 9/106 recs identified as KEV-addition records (source = cisa.gov
+alerts 'adds' pages; titles verified by eye). Per-day raw vs de-weighted
+counts computed.
+
+Result — the burst is KEV-ROBUST:
+- 12-14..18 window share: raw 73/106 (69%) -> adjusted 65/97 (67%). No change.
+- Top day: 12-17 stays top (23 -> 21).
+- Only material per-day effect: 12-15 drops 13 -> 9 (-31%, 4 KEV recs that
+  day); 12-16 9->8, 12-18 20->19, 12-22 10->9 (single KEV recs each).
+
+VERDICT: the KEV-weighted series does NOT earn a permanent tool feature —
+the F1 burst conclusion survives de-weighting almost unchanged, so the
+multiplier is real but small relative to the news-cycle burst. Do NOT add
+T6 to corpus-temporal.py (no code change; the one-off numbers above are
+the durable artifact). Cheap per-day comparability caveat stands: on days
+with KEV-add batches (esp. 12-15) subtract ~1 rec per KEV record before
+comparing across days.
+
+F4 evidence hand-off: the recurrence table (t4 in state/corpus-temporal.json)
+shows only 4 recurring actors (Akira, ARTEX, Yotpo, The Cabal — all 2-day
+pairs) vs 13 recurring country surface-forms and 13 sector labels, with the
+country/sector recurrence inflated by known vocab-drift (US/United States,
+SE/Sweden; government/public sector/municipality). Recorded as evidence for
+the actor-normalization-decision thread: recurrence tracking is only
+meaningful AFTER actor normalization; until then, actor recurrence counts
+undercount (surface variants split a single actor across 'distinct' actors)
+and country/sector recurrence overcounts.
+
+Project status: DONE (step 1 tool+memo+mirror; step 2 verdict recorded).
