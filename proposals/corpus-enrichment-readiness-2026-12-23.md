@@ -63,3 +63,66 @@ operations, and operation (b) below depends on the actor-roles lane (R1/R2/R3):
 
 Definition of done: memo delivered + decision recorded in open_threads;
 implementation only on user approval.
+
+---
+
+## Step 2 addendum — candidate table + spot-checks (2026-12-23 ~15:5x CET)
+
+Method: automated leading-proper-noun extraction over the 39 non-vuln actors-gap
+recs, then a manual curation pass against each record's own title+summary
+(read-only, zero external fetches except the 5 spot-checks below).
+
+### Candidate classification (39 recs)
+
+| class | n | meaning |
+|-------|---|---------|
+| A | 26 | org recoverable from the title's leading proper name (Atlas Copco x3, Sundsvall x2, BankID x2, Karlskoga, Sjöbo, Oskarshamn, Nykvarn, Payex, Retain24, Orlen, AEAT, DWP, SPF Finance, Home Affairs Dept, ReEmployCT, Apohem, Caia Cosmetics, Holy Greens, US DOJ, US State Dept, DG Trésor, Omaha+Douglas County) |
+| B | 5 | recoverable only after summary curation (rec 20 court-vs-municipality; 49/68 Polisen victim vs unnamed supplier; 61 MIOSS; 62 three named councils) |
+| R | 4 | role-ambiguous: the named entity is the REPORTER/publisher, not a victim org (18 IMY, 44 Supo, 96 CERT-SE, 98 IMY). Filling these untagged re-creates the 83%-drift role contamination the actor-vocab census measured |
+| C | 4 | genuinely need source re-reads: 14 (K-ETA operator unnamed), 45 (Korean regulator + banks unnamed), 59 (multi-entity cluster rec), 75 (Libyan telecom unnamed) |
+
+Revision of the step-1 estimate: "19/39 title-recoverable" was conservative —
+it counted title-leading names only. With summary-assisted curation the
+recoverable set is 31/39 (A+B); 4 more are recoverable but need role tags
+(R); only 4/39 truly require external re-reads.
+
+### Spot-checks (5, read-only)
+
+- rec 0 Atlas Copco — fmcybersecurity.com OK, org string present: PASS
+- rec 38 Orlen — reuters.com 401 (bot-wall class, known); ALT source
+  live.euronext.com OK, 'orlen' present: PASS via alt
+- rec 62 Cambridgeshire councils — theregister.com OK, 'Cambridgeshire' present: PASS
+- rec 88 SPF Finance — eurotoday.org OK, 'SPF Finance' present: PASS
+- rec 90 ReEmployCT — portal.ct.gov OK, 'ReEmployCT' present: PASS
+
+5/5 confirmed (one via alternate source). Extraction quality is sufficient for
+a batch-edit proposal; no spot-check falsified a candidate.
+
+### New finding — detector blind spot #2 (re-coverage, low lexical overlap)
+
+Recs {86, 95} are the SAME BankID DDoS event (12-21, 14:19-14:55 window in
+both summaries) reported from two facets: "national digital ID disruption"
+vs "Swedish logins down 36 minutes". Title+summary Jaccard = 0.176 — far
+below the 0.60 containment threshold, so NEITHER the same-date rule nor the
+pairwise scan can see it. The 14:1x quantification-refresh rescan reported
+"0 new dups among appended recs 94..105" — rec 95 is in that range, so the
+claim held only for the detectors it ran. This is a THIRD re-coverage class
+(distinct from {35,53}/{78,91} which sat at sim 0.70-0.75): same-event pairs
+whose facets share almost no vocabulary. Detection would need an
+event-anchor feature (date + time window + shared entity), not string
+similarity. Handed to the dup-pair-merge thread (user-gated); no registry
+flip (CONSOL-MERGE is event-driven and blocked on that thread anyway).
+
+### Merge-order interaction
+
+Five known/advisory pairs sit ENTIRELY inside the 39-rec gap set: {0,10},
+{1,9}, {11,20}, {49,68}, {86,95}. If the dup-pair merge is approved and
+executed FIRST, the enrichment batch shrinks 39 -> 34 and 5 candidate rows
+disappear. Sequencing note for the step-3 memo: merge-then-enrich, same
+atomic-edit lane as stable-record-ids (positional refs disturbed either way).
+
+### Next step
+
+step 3 (decision-ready memo): batch-edit plan for the 30 A+B candidates
+(role-tagged per R1 sidecar convention), blast radius under the revised
+13-drop merge plan, and the C-class re-read shortlist.
