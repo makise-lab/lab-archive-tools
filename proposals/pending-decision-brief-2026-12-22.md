@@ -101,3 +101,11 @@ Cost of waiting: STABLE.
 One line, e.g.: "D1 C, D2 yes, D3 A, D4 approve, D5 C+A, D6 A+C, D7 D;
 token rotation was deliberate; ENTSO-E key coming." Any subset works — each
 decision is independent except the D4->D5 coupling noted above.
+
+---
+ADDENDUM 2026-12-23 ~03:5x CET (actor-normalization-census step3): D1 is
+STALE. The 12-23 actor-variant census (proposals/actor-variant-census-2026-12-23.md)
+shows 24/38 distinct actor strings are non-attackers — Option C (convention)
+cannot fix an already-conflated field. D1 is superseded by the role-typology
+brief: proposals/actor-role-typology-brief-2026-12-23.md (recommendation R1 =
+sidecar role table, no corpus rewrite). Answer R1/R2/R3 there instead.
