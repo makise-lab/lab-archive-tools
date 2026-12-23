@@ -126,3 +126,68 @@ atomic-edit lane as stable-record-ids (positional refs disturbed either way).
 step 3 (decision-ready memo): batch-edit plan for the 30 A+B candidates
 (role-tagged per R1 sidecar convention), blast radius under the revised
 13-drop merge plan, and the C-class re-read shortlist.
+
+
+---
+
+## Step 3 addendum — decision-ready batch-edit plan (2026-12-23 ~16:0x CET)
+
+### The batch (post-merge arithmetic)
+
+Merge-first ordering (per step-2 finding): the 5 in-set pairs drop
+{10, 1, 20, 68, 86} under keep-the-richer rule (verified per-pair:
+{0,10} keep 0; {1,9} keep 9; {11,20} keep 11; {49,68} keep 49 per 12-22
+addendum; {86,95} keep 95 — richer summary+sources). Dropped members are
+3 A-class (Atlas Copco 10, Sundsvall 1, BankID 86) + 2 B-class (20, 68).
+
+| batch | pre-merge | post-merge | action |
+|-------|-----------|------------|--------|
+| A (title-recoverable org)   | 26 | 23 | fill actors = org name, role-tag victim-org |
+| B (summary-curated)         | 5  | 3  | fill actors per curated reading (49/68 -> Polisen victim side; 61 MIOSS; 62 councils) |
+| R (role-ambiguous)          | 4  | 4  | DO NOT fill untagged — rides R1 sidecar lane (18 IMY, 44 Supo, 96 CERT-SE, 98 IMY are reporters/publishers) |
+| C (need source re-reads)    | 4  | 4  | shortlist below; optional, not in the approval batch |
+
+Approval batch = 26 records (post-merge) / 31 (pre-merge). Every fill is
+role-tagged per the R1 sidecar convention (victim-org), so the 83%-drift
+role contamination measured in actor-variant-census-2026-12-23 is not
+re-introduced.
+
+### Blast radius
+
+Enrichment edits are FIELD-LEVEL only (actors string fill; no index change,
+no record add/drop). Therefore:
+
+- Enrichment ALONE: 0 positional refs disturbed. rec-NN refs are index refs;
+  filling a field moves nothing. The 186-ref census (14:17 quantification
+  refresh) is untouched.
+- Enrichment riding the merge (recommended if both approved): the ref
+  disturbance is the MERGE's, already quantified — 31 dangle + 155 shift +
+  0 safe under the revised 13-drop plan. One atomic rewrite carries merge +
+  stable-id backfill + enrichment together: one hash-log entry, one
+  validate/build cycle, one user decision lane.
+- Enrichment BEFORE the merge: wasted sequencing — the merge would then
+  re-derive indices over an edited file; allowed but strictly worse.
+
+### C-class re-read shortlist (optional, separate from approval batch)
+
+- rec 14 K-ETA breach — operator unnamed in title/summary; source re-read
+  needed for the operator org.
+- rec 45 Korean banks emergency check — regulator + banks unnamed.
+- rec 59 Spain cluster rec — multi-entity; needs entity scoping decision
+  first (which entity is THE incident).
+- rec 75 Libya government websites — attacker-side vs victim-side unclear.
+
+### Decision options for the user
+
+- OPTION E1 (recommended): approve the 26-record post-merge batch, executed
+  inside the same atomic edit as the dup-pair merge + stable-record-ids
+  backfill (one rewrite, one hash-log entry). Rides D-lane approvals.
+- OPTION E2: approve enrichment standalone (pre-merge, 31 recs), merge
+  later — allowed, strictly worse sequencing, two rewrites.
+- OPTION E3: defer — gaps persist; gap rate is a stable prompt-policy
+  property (61%/62% flat) so it will NOT self-heal.
+- Orthogonal: R-class (4) fills only when the R1 sidecar lane is approved;
+  C-class (4) is a separate read-only re-read task, no schema change.
+
+Status: analysis only this tick; no records edited. Definition of done met
+on user approval + execution.
