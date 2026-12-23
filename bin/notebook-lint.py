@@ -88,6 +88,8 @@ RE_EXTRA_PIPE = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{1,2}}[xX]? (?
 # historically, e.g. line 1004 '...executed verbatim2026-12-23 08:17 CET').
 # Concat lines used to hide inside extra-pipe (>=5 pipes, no alarm). Detected
 # as 2+ record starts; alarms on RISE vs baseline (delta-alarm rule).
+# 2026-12-23 09:1x sweep: ALL 8 historical concats repaired (newline split at
+# 2nd record start, content byte-identical, verified); baseline re-set concat=0.
 RE_REC_START = re.compile(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:CET|CEST|UTC) \|')
 
 
