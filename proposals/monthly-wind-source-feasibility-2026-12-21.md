@@ -79,3 +79,11 @@ coupling memo + falsifiable prediction; backlog #22 closed either way.
 - Step 3 (next): coupling analysis - monthly wind share vs SE1/SE2 FRR
   down-asymmetry spread over the 12-month window; falsifiable pre-registration
   unchanged (higher-wind months -> wider down-spread; null -> zone-level search).
+
+Addendum 2026-12-23 11:0x CET (link-sweep): api.energy-charts.info availability is INTERMITTENT from this VM -
+root path handshake timeout, /v2/public_power returned 503 once then hung; not DEAD (42 rows fetched
+successfully in the past; WIND-P1 registry recheck 2027-01-01 will re-verify). The fetch tool's
+throttle + 429-retry design (step above) is the correct mitigation; do not treat a single 503 as
+source loss. Remaining proposals/ citations swept same tick: svk.se / pts.se / ncsc.se / cisa.gov /
+ei.se (redirects to apex, alive) / web.archive.org all 200 OK; rib.msb.se 4/4 PDFs + msb.se page-level
+rot already covered by 10:46-10:47 ticks. Proposals corpus now fully link-verified.
