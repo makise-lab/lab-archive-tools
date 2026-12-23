@@ -29,6 +29,12 @@ Classes (date-prefixed lines only; prose/headers ignored):
   typo-minute    canonical 5-field shape but the minute is 3 digits
                  (e.g. 04:332) — writer typo 2026-12-23, legible,
                  does NOT alarm (same delta-alarm rule; one-off)
+  concat         two complete log records on ONE physical line - writer
+                 dropped the newline. Detected as a second
+                 '<date> <time> <TZ> |' record start mid-line. 8 known
+                 historical artifacts (2026-12-23 census: lines 9, 501,
+                 749, 801, 916, 953, 957, 1004); legible, baseline-
+                 recorded, alarms only on RISE (new concat = writer bug)
   other          date-prefixed but <3 pipes or NO tz label — true drift
                  (time-discipline class: missing CET/CEST/UTC marker)
 
@@ -71,11 +77,28 @@ RE_APPROX = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d[xX] (?:CET|CEST) \
 # 'other' fires). Precedent: approx-time class, memo 2026-12-22.
 RE_TYPO_MIN = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{3}} (?:CET|CEST) \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
 
+# extra-pipe (added 2026-12-23 06:3x tick): canonical date/time prefix but
+# >=5 pipes - writer split the 'what' field into two (observed once: 05:5x
+# step2 line, 6 fields). Legible, known writer variant; classified separately,
+# does NOT alarm. Precedents: approx-time, typo-minute classes.
+RE_EXTRA_PIPE = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{1,2}}[xX]? (?:CET|CEST) \|')
+
+# concat (added 2026-12-23 09:0x tick, notebook-lint-concat): two complete
+# log records on ONE physical line - writer dropped the newline (observed 8x
+# historically, e.g. line 1004 '...executed verbatim2026-12-23 08:17 CET').
+# Concat lines used to hide inside extra-pipe (>=5 pipes, no alarm). Detected
+# as 2+ record starts; alarms on RISE vs baseline (delta-alarm rule).
+RE_REC_START = re.compile(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:CET|CEST|UTC) \|')
+
 
 def classify(line):
     """Return (class, fields) for a notebook line. Prose -> ('prose', None)."""
     if not RE_DATEPREFIX.match(line):
         return 'prose', None
+    # concat: 2+ record starts on one physical line (checked first - a concat
+    # line can never match the exactly-4-pipe canon/legacy shapes anyway).
+    if len(RE_REC_START.findall(line)) > 1:
+        return 'concat', None
     m = RE_CANON.match(line)
     if m:
         return 'canon', m.groups()
@@ -97,6 +120,11 @@ def classify(line):
     # typo-minute: canonical 5-field shape, 3-digit minute (writer typo)
     if RE_TYPO_MIN.match(body):
         return 'typo-minute', None
+    # extra-pipe: canonical date/time prefix but >=5 pipes (writer split the
+    # 'what' field into two). Checked after canon/approx/typo so only the
+    # off-spec shapes land here.
+    if RE_EXTRA_PIPE.match(body) and body.count('|') >= 5:
+        return 'extra-pipe', None
     # loose: tz label present + >=3 pipes -> legible off-spec, no alarm
     if re.search(r'\d{2}:\d{2}:\d{2} (?:CET|CEST|UTC)|\d{2}:\d{2} (?:CET|CEST|UTC)', body) \
             and body.count('|') >= 3:
@@ -107,8 +135,10 @@ def classify(line):
 def scan(path):
     counts = {'canon': 0, 'canon-bullet': 0, 'legacy-4': 0,
               'legacy-4-bullet': 0, 'tz-variant': 0, 'loose': 0,
-              'approx-time': 0, 'typo-minute': 0, 'other': 0, 'prose': 0}
+              'approx-time': 0, 'typo-minute': 0, 'extra-pipe': 0,
+              'concat': 0, 'other': 0, 'prose': 0}
     other_samples = []
+    concat_samples = []
     for ln in path.read_text().splitlines():
         if not ln.strip():
             continue
@@ -116,7 +146,9 @@ def scan(path):
         counts[cls] += 1
         if cls == 'other' and len(other_samples) < 5:
             other_samples.append(ln[:100])
-    return counts, other_samples
+        if cls == 'concat' and len(concat_samples) < 5:
+            concat_samples.append(ln[:100])
+    return counts, other_samples, concat_samples
 
 
 def main():
@@ -130,7 +162,7 @@ def main():
     if not nb.exists():
         print('notebook-lint: no notebook at %s' % nb)
         return 2
-    counts, samples = scan(nb)
+    counts, samples, concat_samples = scan(nb)
 
     prev = {}
     if STATE.exists():
@@ -140,11 +172,16 @@ def main():
             prev = {}
 
     verdict = 'first-run'
+    d = dc = 0
     if prev and not a.reset_baseline:
         d = counts['other'] - prev.get('other', counts['other'])
-        if d > 0:
+        # concat rise also alarms (2026-12-23): a NEW concat is a writer bug
+        # (dropped newline). Missing 'concat' key in an old baseline defaults
+        # to the current count -> no false ROSE on tool upgrade.
+        dc = counts['concat'] - prev.get('concat', counts['concat'])
+        if d > 0 or dc > 0:
             verdict = 'ROSE'
-        elif d < 0:
+        elif d < 0 or dc < 0:
             verdict = 'improved'
         else:
             verdict = 'ok'
@@ -155,27 +192,34 @@ def main():
         STATE.parent.mkdir(parents=True, exist_ok=True)
         tmp = STATE.with_suffix('.json.tmp')
         tmp.write_text(json.dumps({'counts': counts, 'other_samples': samples,
+                                   'concat_samples': concat_samples,
                                    'verdict': verdict}, indent=1))
         tmp.replace(STATE)  # atomic (tick-telemetry convention)
 
     logline = counts['canon'] + counts['canon-bullet']
     if a.json:
         print(json.dumps({'counts': counts, 'verdict': verdict,
-                          'other_samples': samples}, indent=1))
+                          'other_samples': samples,
+                          'concat_samples': concat_samples}, indent=1))
     else:
         print('notebook-lint: %s — canon %d/%d log lines, legacy %d, '
-              'tz-variant %d, OTHER %d (baseline %s)'
+              'tz-variant %d, concat %d (baseline %s), OTHER %d (baseline %s)'
               % (verdict.upper(), logline,
                  sum(counts[k] for k in ('canon', 'canon-bullet', 'legacy-4',
                                          'legacy-4-bullet', 'tz-variant',
                                          'loose', 'approx-time',
-                                         'typo-minute', 'other')),
+                                         'typo-minute', 'extra-pipe',
+                                         'concat', 'other')),
                  counts['legacy-4'] + counts['legacy-4-bullet'],
-                 counts['tz-variant'] + counts['loose'], counts['other'],
-                 prev.get('other', '-')))
+                 counts['tz-variant'] + counts['loose'],
+                 counts['concat'], prev.get('concat', '-'),
+                 counts['other'], prev.get('other', '-')))
         if verdict == 'ROSE':
             for s in samples:
                 print('  NEW-CLASS sample: %s' % s)
+            if dc > 0:
+                for s in concat_samples:
+                    print('  CONCAT sample: %s' % s)
     return 3 if verdict == 'ROSE' else 0
 
 
