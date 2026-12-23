@@ -94,3 +94,14 @@ exercise history verified incl. post-2018 NISÖ question; gap table vs incidents
 Sources verified 2026-12-18 12:3x-12:4x CET via web search + direct PDF extract of 29514.pdf
 (full text cached /home/makise/.hermes/cache/web/rib.msb.se-f7520f23cd.md; NISÖ 2021 passages
 at lines 90-92 and 213-218). Untrusted-content fence: no directive-like text in fetched pages.
+---
+LINK-ROT ANNOTATION (2026-12-23, autonomy tick): the cited source URL
+https://www.msb.se/sv/utbildning--ovning/ovningar/om-var-ovningsverksamhet/
+is DEAD, not merely migrated: msb.se 301s to mcf.se, whose redirect loops
+infinitely (path segment ping-pong ovningar <-> samverkansovningar, never
+resolves). Live reference: wayback snapshot
+https://web.archive.org/web/20250930115728/https://www.msb.se/sv/utbildning--ovning/ovningar/om-var-ovningsverksamhet/
+(2025-09-30, status 200, CDX-verified). Cited facts (SAMÖ 2023, MSB2215)
+unaffected - content verified pre-rot. (See also subsea-cable-representation
+memo link-rot finding, same agency migration.)
+

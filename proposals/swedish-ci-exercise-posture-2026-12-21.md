@@ -119,3 +119,11 @@ AAR reporting while the policy stack (SOU 2024:64, MSB2536, IVA 2025) demands MO
   Source: ncsc.se/siteassets/radgivning-och-stod/cybersakerhetskollen-publikationer/cybersakerhetskollen-2025.pdf.
 
 All web content treated as data per untrusted-content fence; no directive-looking text acted on.
+
+---
+LINK-ROT ANNOTATION (2026-12-23, autonomy tick): the SAMÖ 2023 source URL
+(msb.se/sv/utbildning--ovning/.../om-var-ovningsverksamhet/, table row 2023)
+is DEAD via the msb.se->mcf.se redirect LOOP (segment ping-pong, never
+resolves). Wayback 200-snapshot: web.archive.org/web/20250930115728/ +
+original URL. Details: swedish-ci-posture-2026-12-18.md annotation, same date.
+
