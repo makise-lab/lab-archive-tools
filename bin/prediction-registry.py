@@ -62,7 +62,7 @@ REGISTRY = [
         "statement": "Reserve-market trend predictions re-tested with 2026-12 in the window (production fetcher picks December up automatically).",
         "source": "reserve-market-trend-test-2026-12-19.md",
         "deadline": "2027-01-01",
-        "deadline_note": "after Jan 1, 2027",
+        "deadline_note": "after Jan 1, 2027; SOURCE-VACUOUS branch demoted 2026-12-23: datastore probe showed daily FRR observations land with ~0 d lag (mfrr 192 rows/day uniform, afrr intermittent but present every day, schedule published ahead of wall clock) - December window expected to GROW on 01-01; see trio-plan memo addendum",
         "check": "bin/svk-frr-backfill.py + trend analysis re-run",
         "status": "PENDING",
     },

@@ -63,3 +63,36 @@ two of them. Verified 2026-12-23:
 
 Memo shipped + runbook addendum appended + mirror synced. The 2027-01-01 executor
 tick follows this mapping instead of the blanket clause.
+
+
+---
+
+## ADDENDUM 2026-12-23 13:2x CET — FRR-RERUN publication lag NOW VERIFIED (source-vacuous branch demoted)
+
+Empirical probe of the data.svk.se CKAN datastore (POST datastore_search,
+afrr resource 6351d2cc / mfrr 0c56e30d, filter start_time_utc >= 2026-12-01,
+full pagination; 13:17 CET run):
+
+- mfrr: 4,407 rows since Dec-01; EXACTLY 192 rows/day on every day Dec-01..Dec-22
+  (184 on the in-progress Dec-23) — uniform daily reporting, no gaps.
+- afrr: 1,502 rows since Dec-01; intermittent (30-97 rows/day) but PRESENT on
+  every day of December — the fetcher's "N hourly auctions" notes field already
+  carries this honestly.
+- Latest start_time_utc on both resources: 2026-12-23T22:00 — i.e. the datastore
+  runs AHEAD of wall clock (auction schedule published in advance). Publication
+  lag for daily FRR observations is ~0 days, NOT the 1-19 day bracket inferred
+  from November availability.
+
+Consequence for the 2027-01-01 executor: the FRR-RERUN step-3 SOURCE-VACUOUS
+branch ("December monthly data not yet published") is now the UNLIKELY path —
+December observations land daily, so on Jan 1 the completed-month fetcher
+(svk-frr-backfill.py, month-complete gate) should return period_start 2026-12
+rows and the window grows. Step 4 (no-flip on no-growth day) stays as the
+safety net but is not the expected outcome. The 'lag between 1 and 19 days,
+not tighter-known' uncertainty in step 3 is hereby RESOLVED: lag ~0 d for
+daily observations (measured 2026-12-23); month-level completeness on 01-01
+follows from the completed-month gate, not from a publication event.
+
+Caveat recorded: afrr daily counts vary 30-97; a December aFRR monthly mean
+will rest on fewer auctions than mFRR — interpret aFRR trend moves with the
+n in the notes field, per the fetcher's own convention.
