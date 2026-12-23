@@ -914,6 +914,71 @@ def scb_mix_svg(rows):
         return '<p class="muted" style="font-size:.85em">Production mix chart unavailable.</p>'
 
 
+def ei_trend_svg(rows):
+    """Ei national local-grid SAIFI, planned vs unplanned, 2010-2023 (Ei
+    'Sveriges el- och naturgasmarknad 2024' Tabell 2; ei-pre2024-backfill
+    step 2, 2026-12-23). The backfill's headline finding made visible:
+    planned SAIFI +143% (grid-rebuild era) vs unplanned -25%. Read-only,
+    non-fatal: degrades to a muted note."""
+    try:
+        ser = {}
+        for r in rows:
+            vc = str(r.get('variable_code') or '')
+            if 'elgasmarknad-2024-tab2' not in str(r.get('table') or ''):
+                continue
+            if vc in ('ei/t2-saifi-aviserade', 'ei/t2-saifi-oaviserade'):
+                v = r.get('value')
+                per = str(r.get('period_start') or '')
+                if v is not None and per:
+                    ser.setdefault(vc, {})[per] = v
+        plan, unpl = ser.get('ei/t2-saifi-aviserade', {}), ser.get('ei/t2-saifi-oaviserade', {})
+        years = sorted(set(plan) & set(unpl))
+        if len(years) < 2:
+            return '<p class="muted" style="font-size:.85em">Ei 2010-2023 SAIFI series not available.</p>'
+        mx = max(list(plan.values()) + list(unpl.values())) or 1
+        L, R, T, B = 48, 12, 36, 30
+        W, H = 680, 240
+        pw, ph = W - L - R, H - T - B
+        gw = pw / len(years)
+        bw = max(3.0, gw * 0.34)
+
+        def Y(v):
+            return T + ph - (ph * v / mx)
+
+        p = ['<svg viewBox="0 0 %d %d" width="%d" role="img" aria-label="National local-grid SAIFI, planned versus unplanned, 2010-2023, interruptions per customer per year">' % (W, H, W)]
+        for frac in (0.0, 0.5, 1.0):
+            gy = Y(mx * frac)
+            p.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#21262d"/>' % (L, gy, W - R, gy))
+            p.append('<text x="%d" y="%.1f" text-anchor="end" font-size="9" fill="#8b949e">%.2f</text>'
+                     % (L - 6, gy + 3, mx * frac))
+        p.append('<rect x="%d" y="8" width="9" height="9" rx="2" fill="#58a6ff"/>' % L)
+        p.append('<text x="%d" y="16" font-size="10" fill="#c9d1d9">planned (aviserade)</text>' % (L + 13))
+        p.append('<rect x="%d" y="8" width="9" height="9" rx="2" fill="#d29922"/>' % (L + 140))
+        p.append('<text x="%d" y="16" font-size="10" fill="#c9d1d9">unplanned (oaviserade)</text>' % (L + 153))
+        for i, yr in enumerate(years):
+            x0 = L + gw * i + gw * 0.5
+            for vc, col, val in (('ei/t2-saifi-aviserade', '#58a6ff', plan[yr]),
+                                 ('ei/t2-saifi-oaviserade', '#d29922', unpl[yr])):
+                bx = x0 + (-bw - 1 if vc == 'ei/t2-saifi-aviserade' else 1)
+                by = Y(val)
+                p.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1" fill="%s"/>'
+                         % (bx, by, bw, T + ph - by, col))
+            p.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="9" fill="#8b949e">%s</text>'
+                     % (x0, H - 8, yr[2:]))
+        p.append('</svg>')
+        p.append('<p class="muted" style="font-size:.8em">National local-grid SAIFI, interruptions '
+                 'per customer per year (Ei Tabell 2, elgasmarknad-2024; scope: fel i eget lokalnät, '
+                 'all eln\u00e4tsf\u00f6retag except Svk). Planned <b style="color:#58a6ff">+143%</b> '
+                 '2010\u21922023 (0.14\u21920.34, grid-rebuild era) vs unplanned '
+                 '<b style="color:#d29922">&minus;25%</b> (1.03\u21920.77). SAIDI '
+                 'oaviserade is storm-volatile (48\u2013174 min; 2023=48 series low, interpretable '
+                 'only within the series). Source: Ei elgasmarknad-2024 Tabell 2 primary-extract '
+                 '2026-12-23.</p>')
+        return ''.join(p)
+    except Exception:
+        return '<p class="muted" style="font-size:.85em">Ei trend chart unavailable.</p>'
+
+
 def layer_b_html():
     """Layer-B exposure (backlog #17 remedy, 2026-12-21 tick): render the
     aggregates.jsonl side dataset (aggregate-form CI data, a different record
@@ -1000,6 +1065,9 @@ def layer_b_html():
                     'price zone (annual)</h3>\n  %s\n' % zone_wind_svg(rows))
         mix_block = ('  <h3 style="color:#e6edf3;font-size:.95em">National production '
                      'mix (latest completed year)</h3>\n  %s\n' % scb_mix_svg(rows))
+        ei_block = ('  <h3 style="color:#e6edf3;font-size:.95em">National local-grid '
+                    'SAIFI trend, planned vs unplanned (Ei 2010-2023)</h3>\n  %s\n'
+                    % ei_trend_svg(rows))
 
         return ('  <h2>Grid &amp; market aggregates (Layer B)</h2>\n'
                 '  <p class="muted" style="font-size:.85em">Aggregate-form operational data '
@@ -1014,8 +1082,9 @@ def layer_b_html():
                 '  %s\n'
                 '  %s\n'
                 '  %s\n'
+                '  %s\n'
                 '  <h3 style="color:#e6edf3;font-size:.95em">Cross-border net flows, latest snapshot</h3>\n'
-                '  %s\n' % (len(rows), cov_html, mfrr_html, ws_html, zw_block, mix_block, flow_html))
+                '  %s\n' % (len(rows), cov_html, mfrr_html, ws_html, zw_block, mix_block, ei_block, flow_html))
     except Exception as ex:
         return ('  <h2>Grid &amp; market aggregates (Layer B)</h2>\n'
                 '  <p class="muted">WARN: side-dataset render failed (%s) &mdash; aggregates '
