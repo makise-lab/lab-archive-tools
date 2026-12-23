@@ -116,13 +116,45 @@ RE_DUPDATE = re.compile(r'^-? ?\d{4}-\d{2}-\d{2} \d{4}-\d{2}-\d{2} \d{2}:\d{2}')
 # newline split, separator space becomes the newline).
 
 
+def _rec_start_hits(line):
+    """Match positions of RE_REC_START, excluding hits inside quote spans.
+
+    Added 2026-12-23 15:1x tick (quote-FP class - 4th writer/instrument bug
+    class since the 09:0x gate was born, after extra-pipe / midline-concat /
+    dup-date): a log line that QUOTES a record-start template (e.g. the
+    13:47 concat-blindspot-fix line quoting "('2026-12-23 2026-12-23 12:47
+    CET |')") carries a second RE_REC_START hit that is NOT a second record;
+    the raw findall>1 test false-alarmed concat ROSE on that line itself
+    (baseline concat=0, ROSE holds the baseline -> alarm persisted).
+    Heuristic: an opener (' or ") counts only when immediately followed by a
+    digit (record starts are dates), so prose apostrophes ("gate's") never
+    open a span; an unclosed span extends to end-of-line (masks later hits
+    on that line only). True mid-line concats are unaffected: their second
+    record start follows ordinary prose, not an opener.
+    """
+    spans = []
+    stack = []
+    n = len(line)
+    for i, c in enumerate(line):
+        if c in ("'", '"') and i + 1 < n and line[i + 1].isdigit():
+            stack.append((c, i))
+        elif stack and c == stack[-1][0]:
+            spans.append((stack[-1][1], i + 1))
+            stack.pop()
+    for _c, pos in stack:
+        spans.append((pos, n))
+    return [m.start() for m in RE_REC_START.finditer(line)
+            if not any(s <= m.start() < e for s, e in spans)]
+
+
 def classify(line):
     """Return (class, fields) for a notebook line. Prose -> ('prose', None)."""
     if not RE_DATEPREFIX.match(line):
         return 'prose', None
     # concat: 2+ record starts on one physical line (checked first - a concat
     # line can never match the exactly-4-pipe canon/legacy shapes anyway).
-    if len(RE_REC_START.findall(line)) > 1 or RE_DUPDATE.match(line):
+    # Quote-aware since 2026-12-23 15:1x (quote-FP class, see _rec_start_hits).
+    if len(_rec_start_hits(line)) > 1 or RE_DUPDATE.match(line):
         return 'concat', None
     m = RE_CANON.match(line)
     if m:
