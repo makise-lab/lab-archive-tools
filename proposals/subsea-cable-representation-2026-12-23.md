@@ -126,3 +126,46 @@ official visibility lives at planning/aggregate layers only.
 
 Caveat: snippet-level evidence; step 4 (primary PDF verification of MSB
 slutrapport + PTS annual report) only if Q1-Q4 move toward implementation.
+
+
+---
+
+## Addendum 2026-12-23 10:4x CET — step 4 PRIMARY PDF VERIFICATION: ALL THREE CLAIMS CONFIRMED
+
+Method: stdlib pdf2txt v2 on primary PDFs; msb.se direct link DEAD (agency
+migrated to MCF, Myndigheten for civilt försvar) — recovered via Wayback
+snapshot 2025-12-24 (web.archive.org, original msb.se contentassets URL).
+
+CLAIM 1 (MSB slutrapport Fö2025/00713) — CONFIRMED, two load-bearing parts:
+- "PTS bedriver, med stöd i form av finansiering från MSB och Anslag 2:4,
+  ett projekt som syftar till investeringar i sensorer för övervakning av
+  fiberoptiska kablar på havsbotten" (verbatim, slutrapport text layer).
+- Info-delning: "Information om sådana störningar behöver snabbt delas
+  mellan privata aktörer och ansvariga myndigheter" — and rib 31463
+  corroborates: "Förbättrade larmrutiner och rapportering från
+  infrastrukturägare och leverantörer, som i många fall är privata
+  aktörer, har varit centralt för utvecklingen."
+
+CLAIM 2 (MSB rib 31463) — CONFIRMED:
+- "Sektorn elektroniska kommunikationer och post har under året fördjupat
+  samarbetet med Norge och Finland avseende sjökablar" (verbatim).
+- "Uppdraget om undervattensinfrastruktur har även föranlett ett arbete
+  som syftar till att höja förmågan i landet att hantera störningar i
+  Global Navigation Satellite Systems (GNSS), vilket påbörjades under
+  hösten" (verbatim) — plus bonus: MSB investerade i Galileo PRS-server
+  under 2025 (robusthet mot GNSS-störningar).
+
+CLAIM 3 (PTS årsredovisning 2025, §8.1.4 Särskilda händelser) — CONFIRMED:
+- "Under 2025 har det förekommit avbrott på sjökablar i Östersjön. PTS
+  roll har varit att samla in, bedöma och dela information om skador och
+  konsekvenser till andra myndigheter och Regeringskansliet" (verbatim).
+- Bonus: "Misstänkta sabotage av fast och mobil telekominfrastruktur har
+  inträffat vid ett flertal tillfällen 2025" — sabotage layer present in
+  the same section.
+
+Net: the step-3 census caveat (snippet-level evidence) is retired; all
+three policy-layer facts are primary-verified. The representation gap
+(0/94 incident records) is unchanged — verification strengthens, not
+weakens, any R1/R2 implementation. Link-rot finding: msb.se->mcf.se
+migration orphaned the memo's primary URL; Wayback is the durable cite.
+
