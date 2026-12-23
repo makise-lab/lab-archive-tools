@@ -71,6 +71,12 @@ RE_APPROX = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d[xX] (?:CET|CEST) \
 # 'other' fires). Precedent: approx-time class, memo 2026-12-22.
 RE_TYPO_MIN = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{3}} (?:CET|CEST) \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
 
+# extra-pipe (added 2026-12-23 06:3x tick): canonical date/time prefix but
+# >=5 pipes - writer split the 'what' field into two (observed once: 05:5x
+# step2 line, 6 fields). Legible, known writer variant; classified separately,
+# does NOT alarm. Precedents: approx-time, typo-minute classes.
+RE_EXTRA_PIPE = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{1,2}}[xX]? (?:CET|CEST) \|')
+
 
 def classify(line):
     """Return (class, fields) for a notebook line. Prose -> ('prose', None)."""
@@ -97,6 +103,11 @@ def classify(line):
     # typo-minute: canonical 5-field shape, 3-digit minute (writer typo)
     if RE_TYPO_MIN.match(body):
         return 'typo-minute', None
+    # extra-pipe: canonical date/time prefix but >=5 pipes (writer split the
+    # 'what' field into two). Checked after canon/approx/typo so only the
+    # off-spec shapes land here.
+    if RE_EXTRA_PIPE.match(body) and body.count('|') >= 5:
+        return 'extra-pipe', None
     # loose: tz label present + >=3 pipes -> legible off-spec, no alarm
     if re.search(r'\d{2}:\d{2}:\d{2} (?:CET|CEST|UTC)|\d{2}:\d{2} (?:CET|CEST|UTC)', body) \
             and body.count('|') >= 3:
@@ -107,7 +118,8 @@ def classify(line):
 def scan(path):
     counts = {'canon': 0, 'canon-bullet': 0, 'legacy-4': 0,
               'legacy-4-bullet': 0, 'tz-variant': 0, 'loose': 0,
-              'approx-time': 0, 'typo-minute': 0, 'other': 0, 'prose': 0}
+              'approx-time': 0, 'typo-minute': 0, 'extra-pipe': 0,
+              'other': 0, 'prose': 0}
     other_samples = []
     for ln in path.read_text().splitlines():
         if not ln.strip():
@@ -169,7 +181,7 @@ def main():
                  sum(counts[k] for k in ('canon', 'canon-bullet', 'legacy-4',
                                          'legacy-4-bullet', 'tz-variant',
                                          'loose', 'approx-time',
-                                         'typo-minute', 'other')),
+                                         'typo-minute', 'extra-pipe', 'other')),
                  counts['legacy-4'] + counts['legacy-4-bullet'],
                  counts['tz-variant'] + counts['loose'], counts['other'],
                  prev.get('other', '-')))
