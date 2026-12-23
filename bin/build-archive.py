@@ -2217,6 +2217,32 @@ def main():
     except Exception as _ecn:
         print('notebook-lint: WARN %s' % _ecn)
 
+    # notebook-lint selftest pre-gate (wired 2026-12-23 16:3x CET tick,
+    # project notebook-lint-selftest step 2): pins classify() behaviour
+    # (18 fixtures incl. all 4 blind-spot fix classes) so a 5th
+    # instrument regression is caught at build time, before the corpus
+    # drift shows it. rc!=0 -> WARN line, never fails the build
+    # (delta-alarm family pattern). --fixtures skips the live-notebook
+    # scan (notebook-lint gate already scans the corpus).
+    try:
+        import subprocess as _spst2
+        import sys as _sysst2
+        _jst2 = _spst2.run([_sysst2.executable,
+                            str(HOME / 'lab-archive' / 'bin' /
+                                'notebook-lint-selftest.py'),
+                            '--fixtures'],
+                           capture_output=True, text=True, timeout=60)
+        if _jst2.returncode != 0:
+            _fail_line = next((l for l in (_jst2.stdout or '').splitlines()
+                               if l.startswith('SELFTEST FAIL')),
+                              'rc=%d (no SELFTEST FAIL line)'
+                              % _jst2.returncode)
+            print('notebook-lint-selftest: WARN %s' % _fail_line)
+        else:
+            print('notebook-lint-selftest: ok 18/18 fixtures')
+    except Exception as _est2:
+        print('notebook-lint-selftest: WARN %s' % _est2)
+
     # backlog-audit INFO line (wired 2026-12-22 07:2x CET tick, project
     # backlog-reconciliation): phantom-lane guard - flags idea_backlog
     # entries with no status stamp. Non-fatal, same lint-gate pattern.
