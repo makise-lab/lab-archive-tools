@@ -51,3 +51,29 @@ an archive-worthy incident record.
 
 Decision requested: approve A (document boundary) + pre-commit C? One user call closes
 backlog #6 and the xz-backdoor-incident-scope thread together.
+
+
+## Addendum 2026-12-23 14:17 CET — live-corpus re-derivation (project: quantification-refresh step 2)
+
+Re-derived on the live 106-record corpus so the pending category-scope
+decision lands on current numbers.
+
+- Category vocab counts have grown but the distribution is stable:
+  `sweden` 13 -> 30, `government` 16 -> 35, `vuln` 20 -> 41 (106 total;
+  window extended 2026-12-08 .. 2026-12-22). Shares: 28% / 33% / 39%
+  vs 27% / 33% / 41% at memo time — no vocabulary drift class emerged.
+- All 106 records still FIT the current provenance-based vocabulary.
+  Environmental/physical keyword scan (GNSS/jamming/power-grid/subsea/
+  cable/anchor/flood/earthquake, titles): 0 true hits (one regex false
+  positive, rec-104 "Storm-3429" = Microsoft actor name, not a storm).
+  Section 2's candidate-not-fitting list is unchanged: still zero
+  appended environmental records.
+- The `vuln` sub-character stat moved: 6/20 CISA KEV-add template records
+  at memo time; still 6 template records but now 6/41 vuln recs — the KEV
+  mega-cluster (9 records (16, 17, 26, 27, 32, 33, 47, 64, 82)) is KEV-mention
+  class, not template class; 22/106 recs mention KEV anywhere. The
+  Option-A boundary documentation should note that `vuln` now carries a
+  40% share and an internal KEV sub-class.
+- Recommendation A (document the boundary, keep vocab) is unchanged; the
+  drift evidence base is now larger and still negative.
+- No data modified. Analysis only.

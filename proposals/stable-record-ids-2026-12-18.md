@@ -67,3 +67,31 @@ Cross-refs: backlog #13 (stable record ids); consolidation note 2026-12-18
 12:01 (record durability rises with cross-referencing); dup-pair-merge-decision
 open thread; proposals/citation-index-2026-12-18.md; proposals/title-anchor-
 layer-2026-12-18.md; bin/dataset-integrity.py (hash log); bin/title-anchor.py.
+
+
+## Addendum 2026-12-23 14:17 CET — live-corpus re-derivation (project: quantification-refresh step 2)
+
+Re-derived on the live 106-record corpus (window now 2026-12-08 .. 2026-12-22;
++57 records since this memo) so the pending stable-record-ids decision lands
+on current numbers. Reference surface: lab-notebook.md + proposals/*.md +
+site/*.html (wider than the 12-18 memo's notebook+proposals+decisions.html).
+
+- Reference census: 186 positional rec-NN refs across 29 docs, 55 distinct
+  tokens, max index 105, 0 ghost refs (the 12-18 memo counted 35 on a
+  49-record corpus; the 12-21 census counted 135 on 86 records). The
+  reference layer has grown ~5x with the corpus — refs are written per-tick
+  and never revised (append-only house rule).
+- Blast radius under the REVISED 13-drop merge plan (12-23 dedup-probe
+  advisory set: original six + Cisco 83 + KEV 64/82 + Polisen 68 + Cisco-66
+  + Payex 53 + Mitel 91; 106 -> 93 records): DANGLE 31 refs, SHIFT 155,
+  SAFE 0 => 186/186 = 100% of positional references disturbed by one
+  approved data edit (vs 83% under the 12-18 6-drop arithmetic). SAFE 0 is
+  structural: the minimum drop is idx 0, so every surviving ref sits above
+  at least one deletion.
+- The 12-21 ambiguity finding (114/135 = 84% convention-ambiguous without
+  content anchors) is NOT re-derived here; the resolution mechanism
+  (date+title anchor) is unchanged, so the ambiguity ratio is expected to
+  hold. The recommendation stands and is STRENGTHENED: stable ids (Option
+  C now + A backfill at merge execution) are now the only way the reference
+  layer survives the pending merge with any integrity at all.
+- No data modified. Analysis only.
