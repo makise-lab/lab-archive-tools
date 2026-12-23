@@ -35,6 +35,11 @@ Classes (date-prefixed lines only; prose/headers ignored):
                  historical artifacts (2026-12-23 census: lines 9, 501,
                  749, 801, 916, 953, 957, 1004); legible, baseline-
                  recorded, alarms only on RISE (new concat = writer bug)
+  role-drift     canon-shaped 5-field line whose ROLE field is outside the
+                 declared vocabulary {tick, deep-slot} (header convention
+                 line 2026-12-23). 2 historical ('policy', 'interactive')
+                 baseline-recorded; alarms on RISE only (new off-vocab
+                 role = producer drift or ad-hoc invention)
   other          date-prefixed but <3 pipes or NO tz label — true drift
                  (time-discipline class: missing CET/CEST/UTC marker)
 
@@ -83,6 +88,16 @@ RE_TYPO_MIN = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{3}} (?:CET|CEST
 # does NOT alarm. Precedents: approx-time, typo-minute classes.
 RE_EXTRA_PIPE = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{1,2}}[xX]? (?:CET|CEST) \|')
 
+# role-drift (added 2026-12-23 12:1x tick, format-spec-convergence step 2):
+# canon-shaped 5-field line whose ROLE field is outside the declared
+# vocabulary {tick, deep-slot} (header convention line, 2026-12-23 11:5x).
+# Census: 408 in-vocab, 2 historical off-vocab ('policy', 'interactive')
+# -> baseline-recorded, alarms only on RISE (delta-alarm rule; a NEW
+# off-vocab role means a producer prompt drifted or an ad-hoc writer
+# invented a slot). Checked inside canon classification, so such lines
+# leave the 'canon' counter and enter 'role-drift'.
+ROLE_VOCAB = {'tick', 'deep-slot'}
+
 # concat (added 2026-12-23 09:0x tick, notebook-lint-concat): two complete
 # log records on ONE physical line - writer dropped the newline (observed 8x
 # historically, e.g. line 1004 '...executed verbatim2026-12-23 08:17 CET').
@@ -103,6 +118,9 @@ def classify(line):
         return 'concat', None
     m = RE_CANON.match(line)
     if m:
+        # role-drift split (2026-12-23): canon shape but role outside vocab
+        if m.group(1) not in ROLE_VOCAB:
+            return 'role-drift', m.groups()
         return 'canon', m.groups()
     m = RE_TZ.match(line)
     if m:
@@ -111,6 +129,8 @@ def classify(line):
     body = RE_BULLET.sub('', line)
     m = RE_CANON.match(body)
     if m:
+        if m.group(1) not in ROLE_VOCAB:
+            return 'role-drift', m.groups()
         return 'canon-bullet', m.groups()
     m = RE_LEGACY4.match(body)
     if m:
@@ -138,9 +158,10 @@ def scan(path):
     counts = {'canon': 0, 'canon-bullet': 0, 'legacy-4': 0,
               'legacy-4-bullet': 0, 'tz-variant': 0, 'loose': 0,
               'approx-time': 0, 'typo-minute': 0, 'extra-pipe': 0,
-              'concat': 0, 'other': 0, 'prose': 0}
+              'concat': 0, 'role-drift': 0, 'other': 0, 'prose': 0}
     other_samples = []
     concat_samples = []
+    role_samples = []
     for ln in path.read_text().splitlines():
         if not ln.strip():
             continue
@@ -150,7 +171,9 @@ def scan(path):
             other_samples.append(ln[:100])
         if cls == 'concat' and len(concat_samples) < 5:
             concat_samples.append(ln[:100])
-    return counts, other_samples, concat_samples
+        if cls == 'role-drift' and len(role_samples) < 5:
+            role_samples.append(ln[:120])
+    return counts, other_samples, concat_samples, role_samples
 
 
 def main():
@@ -164,7 +187,7 @@ def main():
     if not nb.exists():
         print('notebook-lint: no notebook at %s' % nb)
         return 2
-    counts, samples, concat_samples = scan(nb)
+    counts, samples, concat_samples, role_samples = scan(nb)
 
     prev = {}
     if STATE.exists():
@@ -174,16 +197,20 @@ def main():
             prev = {}
 
     verdict = 'first-run'
-    d = dc = 0
+    d = dc = dr = 0
     if prev and not a.reset_baseline:
         d = counts['other'] - prev.get('other', counts['other'])
         # concat rise also alarms (2026-12-23): a NEW concat is a writer bug
         # (dropped newline). Missing 'concat' key in an old baseline defaults
         # to the current count -> no false ROSE on tool upgrade.
         dc = counts['concat'] - prev.get('concat', counts['concat'])
-        if d > 0 or dc > 0:
+        # role-drift rise also alarms (2026-12-23, format-spec-convergence):
+        # a NEW off-vocab role value means producer drift or ad-hoc invention.
+        # Missing key defaults to current count -> no false ROSE on upgrade.
+        dr = counts['role-drift'] - prev.get('role-drift', counts['role-drift'])
+        if d > 0 or dc > 0 or dr > 0:
             verdict = 'ROSE'
-        elif d < 0 or dc < 0:
+        elif d < 0 or dc < 0 or dr < 0:
             verdict = 'improved'
         else:
             verdict = 'ok'
@@ -195,6 +222,7 @@ def main():
         tmp = STATE.with_suffix('.json.tmp')
         tmp.write_text(json.dumps({'counts': counts, 'other_samples': samples,
                                    'concat_samples': concat_samples,
+                                   'role_samples': role_samples,
                                    'verdict': verdict}, indent=1))
         tmp.replace(STATE)  # atomic (tick-telemetry convention)
 
@@ -202,19 +230,22 @@ def main():
     if a.json:
         print(json.dumps({'counts': counts, 'verdict': verdict,
                           'other_samples': samples,
-                          'concat_samples': concat_samples}, indent=1))
+                          'concat_samples': concat_samples,
+                          'role_samples': role_samples}, indent=1))
     else:
         print('notebook-lint: %s — canon %d/%d log lines, legacy %d, '
-              'tz-variant %d, concat %d (baseline %s), OTHER %d (baseline %s)'
+              'tz-variant %d, concat %d (baseline %s), role-drift %d '
+              '(baseline %s), OTHER %d (baseline %s)'
               % (verdict.upper(), logline,
                  sum(counts[k] for k in ('canon', 'canon-bullet', 'legacy-4',
                                          'legacy-4-bullet', 'tz-variant',
                                          'loose', 'approx-time',
                                          'typo-minute', 'extra-pipe',
-                                         'concat', 'other')),
+                                         'concat', 'role-drift', 'other')),
                  counts['legacy-4'] + counts['legacy-4-bullet'],
                  counts['tz-variant'] + counts['loose'],
                  counts['concat'], prev.get('concat', '-'),
+                 counts['role-drift'], prev.get('role-drift', '-'),
                  counts['other'], prev.get('other', '-')))
         if verdict == 'ROSE':
             for s in samples:
@@ -222,6 +253,9 @@ def main():
             if dc > 0:
                 for s in concat_samples:
                     print('  CONCAT sample: %s' % s)
+            if dr > 0:
+                for s in role_samples:
+                    print('  ROLE-DRIFT sample: %s' % s)
     return 3 if verdict == 'ROSE' else 0
 
 
