@@ -104,3 +104,16 @@ clusters / 17 drops; D7: 37/106 KEV-linked. Everything else stable.
 Method: single stdlib pass over the canonical corpus + dedup-probe +
 validate-dataset (module semantics preserved); KEV count against the
 12-18 catalog cache. Append-only: this memo adds, changes nothing.
+## Addendum 2026-12-23 08:3x CET — R1 drift RESOLVED this tick
+
+The 38/40 R1 sidecar drift flagged in step 1 is closed: both new actor strings from the
+07:30 digest were adjudicated (low ambiguity, no user judgment call needed):
+- **Storm-3429** (rec idx 104, Microsoft-named cluster tracking an AI-powered attack on
+  Ivanti ITSM cloud) -> role: attacker.
+- **LeaderboardCoup** (rec idx 105, malicious AI-agent-skill campaign on Vercel stealing
+  Windows credentials) -> role: attacker.
+
+`proposals/actor-roles-draft-2026-12-23.json` updated in place (DRAFT status unchanged;
+drift_correction_20261223 field added; source note extended). Programmatic re-verification:
+40/40 distinct actor strings on the live 106-rec corpus covered, 0 missing. The R1
+approval decision itself is unchanged and still awaits the user.

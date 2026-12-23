@@ -1,148 +1,155 @@
 {
-  "note": "DRAFT sidecar role table for incidents.jsonl `actors` field. Pre-staged by autonomy tick 2026-12-23; seed target site/data/actor-roles.json ONLY on user approval of R1 (proposals/actor-role-typology-brief-2026-12-23.md). Zero incidents.jsonl edits; additive precedent = actors.json.",
-  "status": "DRAFT-pending-user-approval",
-  "schema": "actor-roles/1",
-  "generated": "2026-12-23",
-  "source": "proposals/actor-variant-census-2026-12-23.md + programmatic cross-check vs live corpus (94 recs, 38 distinct strings, 41 mentions)",
-  "census_correction": "census memo enumerates 13 threat-actor strings but claims 14; the omitted string 'ransomware operators (Sorry, Weaxor)' is included here as attacker (actors.json KEV map corroborates).",
-  "judgment_calls_pending_user": [
-    "Azur",
-    "Gatherwell"
-  ],
-  "roles": {
-    "8Base": {
-      "role": "attacker"
-    },
-    "ARTEX": {
-      "role": "attacker",
-      "family": "artex-family",
-      "note": "mapped in actors.json family"
-    },
-    "Acronis": {
-      "role": "vendor"
-    },
-    "Akira": {
-      "role": "attacker",
-      "family": "akira-family"
-    },
-    "Akira (suspected)": {
-      "role": "attacker",
-      "family": "akira-family",
-      "note": "hedge qualifier, not distinct actor"
-    },
-    "Artex operators (Chinese-speaking, per researchers)": {
-      "role": "attacker",
-      "family": "artex-family",
-      "note": "unmapped variant; substring-mergeable"
-    },
-    "Azur": {
-      "role": "attacker",
-      "note": "JUDGMENT CALL: attacker-probable per title; confirm vs vendor"
-    },
-    "Barracuda": {
-      "role": "vendor"
-    },
-    "Brain Cipher": {
-      "role": "attacker"
-    },
-    "Cabonline": {
-      "role": "victim"
-    },
-    "Chinese-speaking actor ('Artex')": {
-      "role": "attacker",
-      "family": "artex-family",
-      "note": "mapped variant"
-    },
-    "Chinese-speaking actor using 'Artex' AI attack framework": {
-      "role": "attacker",
-      "family": "artex-family",
-      "note": "mapped variant"
-    },
-    "Cisco": {
-      "role": "vendor"
-    },
-    "Claris": {
-      "role": "vendor"
-    },
-    "Drupal": {
-      "role": "vendor"
-    },
-    "ESET (observer)": {
-      "role": "observer",
-      "note": "explicitly annotated in string"
-    },
-    "Gatherwell": {
-      "role": "victim",
-      "note": "JUDGMENT CALL: supplier-victim per title; reclassify vendor if software supplier"
-    },
-    "Government of Alberta": {
-      "role": "victim"
-    },
-    "HMRC": {
-      "role": "victim"
-    },
-    "ICO": {
-      "role": "victim"
-    },
-    "IKEA Sweden": {
-      "role": "victim"
-    },
-    "Ingka Group": {
-      "role": "victim"
-    },
-    "National Academies of Sciences, Engineering, and Medicine panel": {
-      "role": "other",
-      "family": "advisory-body",
-      "note": "not an actor in any sense"
-    },
-    "Norce": {
-      "role": "victim"
-    },
-    "Onapsis (observer)": {
-      "role": "observer",
-      "note": "explicitly annotated in string"
-    },
-    "Orlen": {
-      "role": "victim"
-    },
-    "PayEx": {
-      "role": "victim"
-    },
-    "Ping Identity": {
-      "role": "vendor"
-    },
-    "SonicWall": {
-      "role": "vendor"
-    },
-    "State of Wyoming": {
-      "role": "victim"
-    },
-    "Tauron": {
-      "role": "victim"
-    },
-    "The Cabal": {
-      "role": "attacker"
-    },
-    "Thegentlemen": {
-      "role": "attacker"
-    },
-    "UNC3886 (historical exploitation)": {
-      "role": "attacker",
-      "note": "historical exploitation note in string"
-    },
-    "Ven0m": {
-      "role": "attacker"
-    },
-    "Yotpo": {
-      "role": "victim"
-    },
-    "bpost": {
-      "role": "victim"
-    },
-    "ransomware operators (Sorry, Weaxor)": {
-      "role": "attacker",
-      "family": "sorry-weaxor-family",
-      "note": "census enumeration omitted this string; attacker per actors.json KEV map"
-    }
+ "note": "DRAFT sidecar role table for incidents.jsonl `actors` field. Pre-staged by autonomy tick 2026-12-23; seed target site/data/actor-roles.json ONLY on user approval of R1 (proposals/actor-role-typology-brief-2026-12-23.md). Zero incidents.jsonl edits; additive precedent = actors.json.",
+ "status": "DRAFT-pending-user-approval",
+ "schema": "actor-roles/1",
+ "generated": "2026-12-23",
+ "source": "proposals/actor-variant-census-2026-12-23.md + programmatic cross-check vs live corpus (94 recs, 38 distinct strings, 41 mentions) + drift correction 2026-12-23 (106-rec corpus, 40 distinct strings)",
+ "census_correction": "census memo enumerates 13 threat-actor strings but claims 14; the omitted string 'ransomware operators (Sorry, Weaxor)' is included here as attacker (actors.json KEV map corroborates).",
+ "judgment_calls_pending_user": [
+  "Azur",
+  "Gatherwell"
+ ],
+ "roles": {
+  "8Base": {
+   "role": "attacker"
+  },
+  "ARTEX": {
+   "role": "attacker",
+   "family": "artex-family",
+   "note": "mapped in actors.json family"
+  },
+  "Acronis": {
+   "role": "vendor"
+  },
+  "Akira": {
+   "role": "attacker",
+   "family": "akira-family"
+  },
+  "Akira (suspected)": {
+   "role": "attacker",
+   "family": "akira-family",
+   "note": "hedge qualifier, not distinct actor"
+  },
+  "Artex operators (Chinese-speaking, per researchers)": {
+   "role": "attacker",
+   "family": "artex-family",
+   "note": "unmapped variant; substring-mergeable"
+  },
+  "Azur": {
+   "role": "attacker",
+   "note": "JUDGMENT CALL: attacker-probable per title; confirm vs vendor"
+  },
+  "Barracuda": {
+   "role": "vendor"
+  },
+  "Brain Cipher": {
+   "role": "attacker"
+  },
+  "Cabonline": {
+   "role": "victim"
+  },
+  "Chinese-speaking actor ('Artex')": {
+   "role": "attacker",
+   "family": "artex-family",
+   "note": "mapped variant"
+  },
+  "Chinese-speaking actor using 'Artex' AI attack framework": {
+   "role": "attacker",
+   "family": "artex-family",
+   "note": "mapped variant"
+  },
+  "Cisco": {
+   "role": "vendor"
+  },
+  "Claris": {
+   "role": "vendor"
+  },
+  "Drupal": {
+   "role": "vendor"
+  },
+  "ESET (observer)": {
+   "role": "observer",
+   "note": "explicitly annotated in string"
+  },
+  "Gatherwell": {
+   "role": "victim",
+   "note": "JUDGMENT CALL: supplier-victim per title; reclassify vendor if software supplier"
+  },
+  "Government of Alberta": {
+   "role": "victim"
+  },
+  "HMRC": {
+   "role": "victim"
+  },
+  "ICO": {
+   "role": "victim"
+  },
+  "IKEA Sweden": {
+   "role": "victim"
+  },
+  "Ingka Group": {
+   "role": "victim"
+  },
+  "National Academies of Sciences, Engineering, and Medicine panel": {
+   "role": "other",
+   "family": "advisory-body",
+   "note": "not an actor in any sense"
+  },
+  "Norce": {
+   "role": "victim"
+  },
+  "Onapsis (observer)": {
+   "role": "observer",
+   "note": "explicitly annotated in string"
+  },
+  "Orlen": {
+   "role": "victim"
+  },
+  "PayEx": {
+   "role": "victim"
+  },
+  "Ping Identity": {
+   "role": "vendor"
+  },
+  "SonicWall": {
+   "role": "vendor"
+  },
+  "State of Wyoming": {
+   "role": "victim"
+  },
+  "Tauron": {
+   "role": "victim"
+  },
+  "The Cabal": {
+   "role": "attacker"
+  },
+  "Thegentlemen": {
+   "role": "attacker"
+  },
+  "UNC3886 (historical exploitation)": {
+   "role": "attacker",
+   "note": "historical exploitation note in string"
+  },
+  "Ven0m": {
+   "role": "attacker"
+  },
+  "Yotpo": {
+   "role": "victim"
+  },
+  "bpost": {
+   "role": "victim"
+  },
+  "ransomware operators (Sorry, Weaxor)": {
+   "role": "attacker",
+   "family": "sorry-weaxor-family",
+   "note": "census enumeration omitted this string; attacker per actors.json KEV map"
+  },
+  "Storm-3429": {
+   "role": "attacker"
+  },
+  "LeaderboardCoup": {
+   "role": "attacker"
   }
+ },
+ "drift_correction_20261223": "07:30 digest grew corpus 94->106; 2 new actor strings adjudicated by 08:3x CET tick: Storm-3429 (Microsoft-named threat cluster, Ivanti ITSM AI-powered attack, rec idx 104) -> attacker; LeaderboardCoup (malicious AI-agent-skill campaign on Vercel stealing Windows creds, rec idx 105) -> attacker. Coverage now 40/40 distinct strings. Both adjudications are low-ambiguity; no user judgment call required beyond R1 approval itself."
 }
