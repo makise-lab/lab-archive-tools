@@ -55,6 +55,9 @@ def main():
                     help='YYYY-MM-DD the judgment is for (default: today, Stockholm)')
     ap.add_argument('--baseline', default=BASELINE_DEFAULT,
                     help='corpus mtime baseline, ISO Z (default: 12-22 snapshot)')
+    ap.add_argument('--baseline-recs', type=int, default=94,
+                    help='record count at the baseline snapshot (default: 94, '
+                         'runbook 12-22 ~12:55 CET); pass after any re-snapshot')
     ap.add_argument('--corpus', default=CORPUS_DEFAULT)
     ap.add_argument('--db', default=DB_DEFAULT)
     ap.add_argument('--json', action='store_true')
@@ -115,15 +118,29 @@ def main():
         out['reason'] = ('neither corpus growth nor digest-on-%s; judging now would be '
                          'VACUOUS - defer with rationale, re-check next tick' % target)
 
+    # Vacuity addendum (2026-12-23 holiday-vacuity-audit): branch (b) can open the
+    # gate on digest-completion alone; if the digest appended ZERO records the
+    # corpus-scoped checks have n=0 samples - "0 findings" is trivially true.
+    # Verdict/rc semantics unchanged; the runbook executor reads these fields.
+    postpin = recs - a.baseline_recs
+    out['baseline_recs'] = a.baseline_recs
+    out['postpin_recs'] = postpin
+    out['vacuous_risk'] = bool(gate_open and postpin <= 0)
+    if out['vacuous_risk']:
+        out['reason'] += ('; VACUOUS-RISK: gate opened on digest-completion only, '
+                          'zero post-pin samples - apply the runbook VACUOUS-NO-GROWTH '
+                          'clause (record outcome, do NOT flip to RESOLVED)')
+
     if a.json:
         print(json.dumps(out, indent=1))
     else:
         print('corpus-gate target=%s' % target)
-        print('  corpus   : %s mtime=%s recs=%d (baseline %s)' %
-              (out['corpus'], out['corpus_mtime'], recs, a.baseline))
+        print('  corpus   : %s mtime=%s recs=%d (baseline %s, %d recs)' %
+              (out['corpus'], out['corpus_mtime'], recs, a.baseline, a.baseline_recs))
         print('  mtime_advanced: %s' % mtime_advanced)
         print('  digest   : %s last-success=%s ran-on-target=%s' %
               (DIGEST_JOB, digest_last, digest_ran_on_target))
+        print('  postpin_recs=%d vacuous_risk=%s' % (postpin, out['vacuous_risk']))
         print('  VERDICT  : %s - %s' % (out['verdict'], out['reason']))
     sys.exit(0 if gate_open else 1)
 

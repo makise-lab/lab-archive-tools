@@ -141,3 +141,28 @@ GATE-CLOSED, defer with the printed reason; exit 2 = error). Default baseline =
 the 12-22 snapshot (mtime 06:32:32Z, 94 recs); pass --baseline after any
 re-snapshot. Selftested 5 branches incl. the second-precision mtime bug (fixed
 pre-ship). The executor's one-liner is now exactly this command.
+
+## Vacuity addendum (2026-12-23 04:1x CET, holiday-vacuity-audit)
+
+Second vacuity class, orthogonal to the timing deferral above: the digest COMPLETES
+on the target date but appends ZERO records. corpus-gate branch (b) opens the gate on
+digest-completion alone ("quiet day: baseline holds"); the PASS criteria above require
+no sample. On such a day n_postpin = 0 and "0 findings" is trivially true - the pin
+was never exercised. See proposals/holiday-vacuity-audit-2026-12-23.md.
+
+EXECUTOR RULE (applies 12-23 and every future due-day judgment): after GATE-OPEN,
+read corpus-gate's postpin_recs field (= recs - baseline 94; vacuous_risk=true when
+postpin_recs == 0).
+- postpin_recs >= 1: normal PASS/FALSIFIED judgment per the per-entry guide above.
+- postpin_recs == 0 (VACUOUS-NO-GROWTH): record the outcome for each corpus-scoped
+  entry (SECTOR-PIN / CONTRACT-PIN / DEDUP-RECOV / SUPPLIER-FANOUT) as
+  "VACUOUS (n=0 post-pin samples; digest ran, no appends)". Do NOT flip to RESOLVED;
+  leave PENDING with a deferral note; re-execute on the first day with
+  postpin_recs >= 1.
+- FALSI-WIRE: unaffected - a VACUOUS record satisfies its "resolved or
+  deferred-with-rationale" criterion; judge it normally.
+
+Rationale: n=0 is untested, not confirmed (memo #14 anti-vacuous-reactivation,
+applied to sample size); FALSI-WIRE precedent accepts deferred-with-rationale.
+RECURRENCE WARNING: KEV-DEC / FRR-RERUN / SC-CONC are due 2027-01-01 (New Year's
+Day - quietest day of the year); this clause applies to them unchanged.
