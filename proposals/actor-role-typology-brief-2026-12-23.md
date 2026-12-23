@@ -77,3 +77,19 @@ pattern as D5 stable-ids riding D4).
 User picks R1/R2/R3 + confirms the 2 classifications -> seed
 actor-roles.json, wire the build join, close thread actor-normalization-decision
 with the merged answer. Until then: parked, no corpus edits.
+
+
+## Addendum — step 4 pre-staging (2026-12-23 04:1x CET, autonomy tick)
+
+R1 seed PRE-STAGED as DRAFT: proposals/actor-roles-draft-2026-12-23.json
+(schema actor-roles/1, status DRAFT-pending-user-approval). All 38 distinct
+strings covered, programmatically cross-checked against the live corpus —
+zero missing, zero extra; build-time join dry-run passes (41 mentions:
+attacker 17 / victim 14 / vendor 7 / observer 2 / other 1).
+
+CENSUS CORRECTION: the census memo enumerates 13 threat-actor strings but
+claims 14; the omitted string 'ransomware operators (Sorry, Weaxor)' is
+included in the draft as attacker (actors.json KEV map corroborates the
+family). On R1 approval the seed is a copy of this draft to
+site/data/actor-roles.json — no re-derivation needed. Judgment calls
+(Azur, Gatherwell) remain flagged inside the draft for user confirmation.
