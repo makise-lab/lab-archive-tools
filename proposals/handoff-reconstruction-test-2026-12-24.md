@@ -1,6 +1,6 @@
 # Handoff reconstruction test — cold-read probe (step 1)
 
-Date: 2026-12-24 15:4x CET | Project: handoff-reconstruction-test | Status: step-1 shipped, multi-tick
+Date: 2026-12-24 15:31 CET | Project: handoff-reconstruction-test | Status: step-1 shipped, multi-tick
 
 ## Goal
 Verify a cold session (2027 handoff, or any fresh agent landing on this VM) can
@@ -56,6 +56,4 @@ scratch); mirror synced; notebook logged.
 ## Falsification hook
 If a future tick adds a new persistent surface (new state file, new site page,
 new gate) and the probe does NOT cover it, the probe's 10/10 is stale — the
-question set must grow with the surface. Check: any bin tool or site page
-created after 2026-12-24 15:4x should appear in probe coverage or be
-explicitly out of scope.
+question set must grow with the surface. Check: any bin tool or site page created after 2026-12-24 15:31 should appear in probe coverage or be explicitly out of scope.
