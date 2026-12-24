@@ -503,8 +503,13 @@ def day_svg(by_day):
         if v:
             bh = max(2, round(h * v / mx))
             y = h - bh
-            parts.append('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'.format(x=x, y=y, bw=bw, bh=bh))
-            parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>'.format(cx=x + bw / 2, ty=y - 5, v=v))
+            # crosslink (backlog #15 follow-up): each incident-day bar links
+            # to the per-day section anchor in timeline.html
+            bar = ('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'
+                   '<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>').format(
+                       x=x, y=y, bw=bw, bh=bh, cx=x + bw / 2, ty=y - 5, v=v)
+            parts.append('<a href="timeline.html#{d}"><title>{d}: {v} incident(s) - open in timeline</title>{bar}</a>'.format(
+                d=e(d), v=v, bar=bar))
         else:
             # gap day: dim hollow marker + classified reason (gap-day-annotation)
             reason, color = gap_class(d, today)
@@ -1520,8 +1525,8 @@ def build_timeline(rows, detail_names):
             title_html = '<a href="detail/{d}">{t}</a>'.format(d=e(det), t=e(title)) if det else e(title)
             cat = e(CAT_LABEL.get(r.get('category') or '?', r.get('category') or '?'))
             items.append('<li>{t} <span class="muted">({c})</span></li>'.format(t=title_html, c=cat))
-        sections.append('<h2>{d} <span class="muted">({n})</span></h2>\n<ul>{lis}</ul>'.format(
-            d=e(d.isoformat()), n=len(items), lis=''.join(items)))
+        sections.append('<h2 id="{id}">{d} <span class="muted">({n})</span></h2>\n<ul>{lis}</ul>'.format(
+            id=e(d.isoformat()), d=e(d.isoformat()), n=len(items), lis=''.join(items)))
     list_html = '\n'.join(sections)
 
     total = len(rows)
@@ -2196,6 +2201,22 @@ def main():
     except Exception as _ecd:
         print('digest-format-gate: WARN %s' % _ecd)
 
+    # contract-matrix build gate (wired 2026-12-23 16:5x CET tick, project
+    # contract-audit-gate step 4b, backlog #36 residual): delta-alarm on the
+    # prompt-validator contract matrix (contract-extract.matrix_check). Only
+    # NEW bad cells (UNPINNED/REGISTRY-DRIFT vs stored baseline) alarm;
+    # pre-existing drift is known-bad ok. Non-fatal, lint-gate pattern.
+    try:
+        import subprocess as _spg
+        import sys as _sysg
+        _jg = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'contract-matrix-gate.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_jg.stdout or _jg.stderr).strip()
+              or 'contract-matrix-gate: rc=%d' % _jg.returncode)
+    except Exception as _ecg:
+        print('contract-matrix-gate: WARN %s' % _ecg)
+
     # notebook-lint WARN line (wired 2026-12-22 05:1x CET tick, project
     # notebook-lint-gate, backlog #34 step 1): classifies lab-notebook.md
     # log lines (canon/legacy/loose/other) and alarms only when the
@@ -2216,6 +2237,64 @@ def main():
                     print(_ln)
     except Exception as _ecn:
         print('notebook-lint: WARN %s' % _ecn)
+
+    # notebook-lint selftest pre-gate (wired 2026-12-23 16:3x CET tick,
+    # project notebook-lint-selftest step 2): pins classify() behaviour
+    # (all documented classes + blind-spot fix classes; count parsed from
+    # the suite - a hardcoded '18/18' went stale when the suite grew to 19
+    # on 2026-12-24, backlog #39) so a further instrument regression is
+    # caught at build time, before the corpus drift shows it.
+    # rc!=0 -> WARN line, never fails the build (delta-alarm family
+    # pattern). --fixtures skips the live-notebook scan (notebook-lint
+    # gate already scans the corpus).
+    try:
+        import subprocess as _spst2
+        import sys as _sysst2
+        _jst2 = _spst2.run([_sysst2.executable,
+                            str(HOME / 'lab-archive' / 'bin' /
+                                'notebook-lint-selftest.py'),
+                            '--fixtures'],
+                           capture_output=True, text=True, timeout=60)
+        if _jst2.returncode != 0:
+            _fail_line = next((l for l in (_jst2.stdout or '').splitlines()
+                               if l.startswith('SELFTEST FAIL')),
+                              'rc=%d (no SELFTEST FAIL line)'
+                              % _jst2.returncode)
+            print('notebook-lint-selftest: WARN %s' % _fail_line)
+        else:
+            _pass_line = next((l for l in (_jst2.stdout or '').splitlines()
+                               if l.startswith('SELFTEST PASS')),
+                              'SELFTEST PASS: ?')
+            print('notebook-lint-selftest: ok %s'
+                  % _pass_line[len('SELFTEST PASS: '):])
+    except Exception as _est2:
+        print('notebook-lint-selftest: WARN %s' % _est2)
+
+    # site-link-check gate (wired 2026-12-24 04:2x CET tick, project
+    # site-link-audit): internal href/src audit of the generated site
+    # (relative files + fragment anchors; external URLs are
+    # check-source-links territory). rc!=0 -> WARN line, never fails the
+    # build (delta-alarm family pattern).
+    try:
+        import subprocess as _spslc
+        import sys as _syslc
+        _jlc = _spslc.run([_syslc.executable,
+                           str(HOME / 'lab-archive' / 'bin' /
+                               'site-link-check.py')],
+                          capture_output=True, text=True, timeout=60)
+        for _ln in (_jlc.stdout or '').splitlines():
+            if _ln.startswith('BROKEN'):
+                print('site-link-check: WARN %s' % _ln)
+        _sum = next((l for l in (_jlc.stdout or '').splitlines()
+                     if l.startswith('site-link-check:')), None)
+        if _jlc.returncode == 0 and _sum:
+            print('site-link-check: ok %s'
+                  % _sum[len('site-link-check: '):])
+        elif _jlc.returncode != 0 and not _sum:
+            print('site-link-check: WARN rc=%d (no summary line)'
+                  % _jlc.returncode)
+    except Exception as _eslc:
+        print('site-link-check: WARN %s' % _eslc)
 
     # backlog-audit INFO line (wired 2026-12-22 07:2x CET tick, project
     # backlog-reconciliation): phantom-lane guard - flags idea_backlog

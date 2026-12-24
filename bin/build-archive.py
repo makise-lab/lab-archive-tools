@@ -503,8 +503,13 @@ def day_svg(by_day):
         if v:
             bh = max(2, round(h * v / mx))
             y = h - bh
-            parts.append('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'.format(x=x, y=y, bw=bw, bh=bh))
-            parts.append('<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>'.format(cx=x + bw / 2, ty=y - 5, v=v))
+            # crosslink (backlog #15 follow-up): each incident-day bar links
+            # to the per-day section anchor in timeline.html
+            bar = ('<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" fill="#58a6ff"/>'
+                   '<text x="{cx}" y="{ty}" text-anchor="middle" font-size="11" fill="#c9d1d9">{v}</text>').format(
+                       x=x, y=y, bw=bw, bh=bh, cx=x + bw / 2, ty=y - 5, v=v)
+            parts.append('<a href="timeline.html#{d}"><title>{d}: {v} incident(s) - open in timeline</title>{bar}</a>'.format(
+                d=e(d), v=v, bar=bar))
         else:
             # gap day: dim hollow marker + classified reason (gap-day-annotation)
             reason, color = gap_class(d, today)
@@ -1520,8 +1525,8 @@ def build_timeline(rows, detail_names):
             title_html = '<a href="detail/{d}">{t}</a>'.format(d=e(det), t=e(title)) if det else e(title)
             cat = e(CAT_LABEL.get(r.get('category') or '?', r.get('category') or '?'))
             items.append('<li>{t} <span class="muted">({c})</span></li>'.format(t=title_html, c=cat))
-        sections.append('<h2>{d} <span class="muted">({n})</span></h2>\n<ul>{lis}</ul>'.format(
-            d=e(d.isoformat()), n=len(items), lis=''.join(items)))
+        sections.append('<h2 id="{id}">{d} <span class="muted">({n})</span></h2>\n<ul>{lis}</ul>'.format(
+            id=e(d.isoformat()), d=e(d.isoformat()), n=len(items), lis=''.join(items)))
     list_html = '\n'.join(sections)
 
     total = len(rows)
