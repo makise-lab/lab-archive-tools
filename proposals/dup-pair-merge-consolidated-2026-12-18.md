@@ -199,7 +199,7 @@ Ivanti paraphrase pair added manually = 16 drops -> 104 records. Option 3
 (subset approval) remains the attractive path; the advisory set is no longer
 static — it moved on its first live digest.
 
-## ADJUDICATION — Ivanti pair {105,119} (0-based 104/118): TRUE DUPLICATE (2026-12-24 08:5x CET tick)
+## ADJUDICATION — Ivanti pair {105,119} (0-based 104/118): TRUE DUPLICATE (2026-12-24 08:46 CET tick)
 
 The 08:33 addendum flagged this pair as a paraphrase MISS (sim 0.44, below
 the 0.60 gate) and a "manual candidate". Adjudicated this tick. VERDICT:
