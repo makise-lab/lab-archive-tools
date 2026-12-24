@@ -33,15 +33,36 @@ def main():
         print('backlog-audit: ERROR %s' % exc)
         return 2
     bl = state.get('idea_backlog', [])
+
+    # Shape normalization (2026-12-24 state-surface-contract-repair):
+    # idea_backlog is a MIXED-SHAPE list - most entries are strings, but
+    # some are dicts ({id, idea, status, resolution, ...}). The original
+    # tool assumed str and crashed with TypeError on the first dict,
+    # degrading the build gate to WARN. Normalize every entry to text:
+    # dict -> join of idea + status + resolution fields (content-bearing),
+    # str  -> as-is. Stamp detection runs on the normalized text.
+    def _to_text(b):
+        if isinstance(b, str):
+            return b
+        if isinstance(b, dict):
+            parts = []
+            for k in ('idea', 'status', 'resolution', 'completion_note', 'id'):
+                v = b.get(k)
+                if isinstance(v, str) and v:
+                    parts.append(v)
+            return ' | '.join(parts)
+        return str(b)
+
+    bl_t = [_to_text(b) for b in bl]
     unstamped, doubled = [], []
-    for i, b in enumerate(bl):
+    for i, b in enumerate(bl_t):
         if not STAMP_RE.search(b):
             unstamped.append(i)
         head = b[:160]
         if len(b) > 320 and head in b[160:]:
             doubled.append(i)
     classes = {}
-    for b in bl:
+    for b in bl_t:
         m = STAMP_RE.search(b)
         if m:
             k = m.group(0)

@@ -16,6 +16,13 @@ Exemptions:
   - USER-WAITING: goal or next_step contains 'await user' (case-fold) -
     the lane is blocked on a decision, not on us. Reported as exempt,
     never as stale.
+  - DORMANT: next_step or progress contains 'dormant' or 'CLOSED' or
+    'no further watch obligation' (case-fold) - the project's own text
+    declares it closed/parked; a 48h silence window is the expected
+    state, not abandonment. Added 2026-12-24 (state-surface-contract-
+    repair): 5 registry-watch projects carried 'project dormant unless
+    new falsification window' next_steps and were flagged STALE purely
+    because the exemption vocabulary lacked the closure class.
   - Entries whose name appears in any in-window notebook line.
 
 Checks (read-only):
@@ -44,7 +51,13 @@ DEFAULT_HOURS = 48
 # '## 2026-12-22 ~10:30 CET'. Only scan the first 40 chars so content
 # dates ('due 12-23') never count as line stamps.
 STAMP_RE = re.compile(r'(\d{4}-\d{2}-\d{2})\s*[~]?\s*(\d{2}:\d{2})?')
-EXEMPT_RE = re.compile(r'await user', re.IGNORECASE)
+# Exemption vocabulary (extended 2026-12-24, state-surface-contract-repair):
+#   'await user'  - lane blocked on a user decision (original class)
+#   'dormant' / 'closed' / 'no further watch obligation' - the project's
+#   own text declares closure; silence is expected, not abandonment.
+EXEMPT_RE = re.compile(
+    r'await user|dormant|closed|no further watch obligation',
+    re.IGNORECASE)
 
 
 def now_stockholm():
@@ -126,7 +139,8 @@ def check(state_path, notebook_path, hours):
         if not isinstance(p, dict):
             continue
         name = p.get('name') or '?'
-        blob = '%s %s' % (p.get('goal', ''), p.get('next_step', ''))
+        blob = '%s %s %s' % (p.get('goal', ''), p.get('next_step', ''),
+                             p.get('progress', '') or '')
         if EXEMPT_RE.search(blob):
             n_exempt += 1
             continue
