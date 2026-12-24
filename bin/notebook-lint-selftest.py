@@ -71,6 +71,30 @@ FIXTURES = [
     ('concat-dup-date',
      '2026-12-23 2026-12-23 12:47 CET | tick | menu-e | advance the instrument | rationale text',
      'concat'),
+    # literal-escape concat class (2026-12-24, literal-esc-concat-repair):
+    # writer emitted backslash-n as two characters instead of a newline.
+    # The line-894 shape: tz-less second record (would be absorbed as
+    # extra-pipe without the dedicated rule) + tz-labelled second record.
+    ('literal-esc-concat-tzless-second',
+     '2026-12-21 14:33 CET | tick | menu-e | first record ran to completion'
+     '\\n2026-12-21 14:36 | dashboard-tier3-watchlist-notify | second record | rationale text',
+     'concat'),
+    ('literal-esc-concat-tz-second',
+     '2026-12-24 06:31 CET | tick | menu-e | first record ran to completion'
+     '\\n2026-12-24 06:47 CET | tick | menu-e | second record | rationale text',
+     'concat'),
+    # negative controls: trailing backslash-n artifact and a quoted template
+    # are cosmetic/content, NOT concats. (The quoted-template opener must be
+    # digit-following per the _quote_spans heuristic, so the quoted content
+    # starts with a date.)
+    ('literal-esc-trailing-cosmetic',
+     '2026-12-23 16:15 CET | tick | menu-e | some record with trailing artifact\\n'
+     ' | rationale text',
+     'canon'),
+    ('literal-esc-quoted-template',
+     "2026-12-23 16:15 CET | tick | menu-e | the writer quoted"
+     " '2026 template\\n2026-12-24 06:00 CET' as content | rationale text",
+     'canon'),
     # quote-FP regressions (2026-12-23 15:1x fix):
     ('quote-fp-canon',
      "2026-12-23 14:31 CET | tick | menu-e | memo quoted '2026-12-23 15:02 CET' timestamp"

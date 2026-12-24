@@ -119,6 +119,19 @@ ROLE_VOCAB = {'tick', 'deep-slot'}
 # 2nd record start, content byte-identical, verified); baseline re-set concat=0.
 RE_REC_START = re.compile(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:CET|CEST|UTC) \|')
 RE_DUPDATE = re.compile(r'^-? ?\d{4}-\d{2}-\d{2} \d{4}-\d{2}-\d{2} \d{2}:\d{2}')
+# literal-escape concat (added 2026-12-24 07:3x tick, literal-esc-concat-repair):
+# a writer emitted the TWO-CHARACTER sequence backslash-n instead of a real
+# newline between two records. Occurred twice: line 894 (2026-12-21, second
+# record tz-less -> RE_REC_START blind -> silently absorbed as extra-pipe for
+# 3 days) and line 1068 (2026-12-24 06:31, detected only because the second
+# record carried a tz label -> concat ROSE alarm same day). Both repaired
+# content-preserving (literal \n removed, records split; line 894's missing
+# ' CET' restored per writer intent). This rule makes the class self-alarming:
+# a literal \n followed by a record-start date means two records on one
+# physical line, regardless of the second record's tz label. Trailing
+# literal-\n artifacts (end-of-line, no following date) are cosmetic and
+# deliberately NOT matched.
+RE_LIT_ESC_CONCAT = re.compile(r'\\n\d{4}-\d{2}-\d{2} \d{2}:\d{2}')
 # dup-date prefix (added 2026-12-23 13:5x tick, concat-blindspot-fix): writer
 # emits a bare date then re-emits the full record-start template ("2026-12-23
 # 2026-12-23 12:47 CET | ..."). RE_REC_START matches only ONCE here (first date
@@ -185,6 +198,20 @@ def _unquoted_pipes(line):
                if c == '|' and not any(s <= i < e for s, e in spans))
 
 
+def _lit_esc_concat(line):
+    """True if a literal backslash-n is followed by a record-start date
+    OUTSIDE quote spans (literal-escape concat class, 2026-12-24).
+
+    The writer emitted the two-character sequence backslash-n instead of a
+    newline, joining two records onto one physical line. Trailing artifacts
+    (backslash-n at end of line, no following date) do not match. Quote-aware:
+    a line quoting the template '...\\n2026-...' as content is not a concat.
+    """
+    spans = _quote_spans(line)
+    return any(not any(s <= m.start() < e for s, e in spans)
+               for m in RE_LIT_ESC_CONCAT.finditer(line))
+
+
 def classify(line):
     """Return (class, fields) for a notebook line. Prose -> ('prose', None)."""
     if not RE_DATEPREFIX.match(line):
@@ -192,7 +219,13 @@ def classify(line):
     # concat: 2+ record starts on one physical line (checked first - a concat
     # line can never match the exactly-4-pipe canon/legacy shapes anyway).
     # Quote-aware since 2026-12-23 15:1x (quote-FP class, see _rec_start_hits).
-    if len(_rec_start_hits(line)) > 1 or RE_DUPDATE.match(line):
+    # Literal-escape concat (2026-12-24): a writer emitted backslash-n as two
+    # characters instead of a newline. Checked HERE (before extra-pipe) and
+    # quote-aware, so a tz-less second record cannot be absorbed as extra-pipe
+    # (the line-894 blind spot: extra-pipe for 3 days before the 1068 alarm
+    # forced the class into view).
+    if len(_rec_start_hits(line)) > 1 or RE_DUPDATE.match(line) \
+            or _lit_esc_concat(line):
         return 'concat', None
     m = RE_CANON.match(line)
     if m:
