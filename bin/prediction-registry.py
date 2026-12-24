@@ -172,7 +172,7 @@ REGISTRY = [
         "statement": "Sweden joins the Nordic-Baltic Cyber Consortium (NBCC) by 2027-07-01; if not, a Nordic-Baltic exclusion line exists that the four-orders thesis never predicted.",
         "source": "baltic-ci-comparison-2026-12-21.md",
         "deadline": "2027-07-01",
-        "deadline_note": "NBCC 48-month clock (to ~Jan-2030); 2027-H1 membership decision is the informative window",
+        "deadline_note": "NBCC 48-month clock (to ~Jan-2030); 2027-H1 membership decision is the informative window. REHEARSAL 2026-12-24 (early execution, see proposals/balt-nbcc-se-rehearsal-2026-12-24.md): survey run pre-deadline - Sweden IS a documented NBCC member as of 2026-11-30 constituent meeting (Swedish NCSC 2026-12-02 lists SE among the eight; RIA/CERT.LV baseline 2025-12 = seven countries, SE 'expected later'; EU project NBCC-SE 101354453 = funded integration instrument). Prediction expected CONFIRMED; falsification branch already dead on the record. Status NOT flipped (early-flip discipline: 2027-H1 window stays informative). 2027-07-01 check = verify CONTINUED membership per pinned 4-step protocol in the memo (ncsc.se/ria.ee/cert.lv/samsik.dk/EU-portal survey + NBCC-SE progress + no withdrawal announcement); CONFIRMED iff Sweden listed in >=2 independent member-country sources.",
         "check": "manual source check: RIA, CERT.LV, Swedish MCF/DigMCF, NBCC channels (member-list/announcement survey)",
         "status": "PENDING",
     },
