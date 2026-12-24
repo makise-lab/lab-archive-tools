@@ -2163,6 +2163,20 @@ def main():
     except Exception as _eb:
         print('brief-numbers-check: WARN %s' % _eb)
 
+    # source-corroboration informational line (wired 2026-12-24 10:5x CET
+    # tick): distinct-domain corroboration census (memo
+    # proposals/source-corroboration-census-2026-12-24.md) - makes drift in
+    # the single-publisher share visible at every build. Informational only.
+    try:
+        import subprocess as _spcor
+        import sys as _syscor
+        _rc = _spcor.run([_syscor.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'source-corroboration.py')],
+                         capture_output=True, text=True, timeout=30)
+        print((_rc.stdout or _rc.stderr).strip() or 'source-corroboration: rc=%d' % _rc.returncode)
+    except Exception as _ebcor:
+        print('source-corroboration: WARN %s' % _ebcor)
+
     # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
     # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
     # synthesis memo #3; proposals/citation-index-2026-12-18.md). Prints how
