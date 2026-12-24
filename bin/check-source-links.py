@@ -100,7 +100,10 @@ def probe(url):
                 return 'DEAD?', f"{e.code}+parent-fail"
         # 401 included (backlog item 2026-12-17): auth-required is a gate,
         # not death - Reuters 401s even to browser UA (15:36 note).
-        if e.code not in (401, 403, 405, 429):
+        # 451 added 2026-12-24 (adhoc-fleet-smoke): Unavailable For Legal
+        # Reasons is a jurisdictional wall (same class as 401), not death -
+        # hastingstribune.com 451s the lab UA (verified 05:3x CET).
+        if e.code not in (401, 403, 405, 429, 451):
             return 'DEAD', e.code
     except Exception as e:
         # Timeout/connection error: retry with a real browser UA before
