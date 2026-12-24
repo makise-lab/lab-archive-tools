@@ -27,6 +27,21 @@ Modes:
                  step 3): compare candidate title T against the corpus;
                  rc=1 + best-match line if containment >= threshold, else
                  rc=0 CLEAN. Advisory only — corpus never modified.
+  --r2             secondary paraphrase channel (added 2026-12-24 09:2x,
+                 dedup-paraphrase-recall step 4): pairs that FAIL the
+                 containment gate but satisfy the R2 rule
+                   cont>=0.75 OR (cont>=0.60 AND diff>=0.40)
+                        OR (diff>=0.50 AND cont>=0.35)
+                 (diff = difflib SequenceRatio on normalized titles) are
+                 emitted as CHECK-TITLE-PARAPHRASE advisory lines with
+                 both scores. Containment stays PRIMARY: R2 never removes
+                 or downgrades a primary advisory, it only adds. In
+                 --check-title mode --r2 additionally scans for any R2
+                 match when the containment best is below threshold.
+                 Benchmarked on the 20-pair labeled set (bin/
+                 dedup-benchmark.py): fixes the Ivanti {104,118}
+                 paraphrase miss, kills the KEV-boilerplate {16,116} FP,
+                 drops only the user-judgment Akira edge (8,106).
 
 Exit codes (advisory gate semantics, same class as notebook-lint/vocab-drift):
   0 = clean (no advisory clusters)
@@ -38,6 +53,7 @@ Stdlib only. Read-only. Append-only data never modified.
 import json
 import re
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 HOME = Path.home()
@@ -67,6 +83,25 @@ def containment(a, b):
     return len(a & b) / min(len(a), len(b))
 
 
+def norm_title(title):
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', ' ', title.lower())).strip()
+
+
+def diff_ratio(ta, tb):
+    """difflib SequenceRatio on normalized titles (character-level
+    paraphrase signal; convention pinned in bin/dedup-benchmark.py)."""
+    return SequenceMatcher(None, norm_title(ta), norm_title(tb)).ratio()
+
+
+def r2(cont, diff):
+    """R2 combined rule (dedup-paraphrase-recall step 2, 2026-12-24):
+    flag iff cont>=0.75 OR (cont>=0.60 AND diff>=0.40) OR (diff>=0.50
+    AND cont>=0.35). Benchmark: fixes Ivanti {104,118} miss, kills KEV
+    boilerplate {16,116} FP, drops only user-judgment Akira edge."""
+    return cont >= 0.75 or (cont >= 0.60 and diff >= 0.40) \
+        or (diff >= 0.50 and cont >= 0.35)
+
+
 def main():
     args = sys.argv[1:]
     threshold = 0.6
@@ -74,6 +109,7 @@ def main():
     metric = containment
     metric_name = 'containment'
     check_title = None
+    r2_mode = False
     i = 0
     while i < len(args):
         if args[i] == '--threshold' and i + 1 < len(args):
@@ -82,6 +118,8 @@ def main():
             check_title = args[i + 1]; i += 2
         elif args[i] == '--since' and i + 1 < len(args):
             since = int(args[i + 1]); i += 2
+        elif args[i] == '--r2':
+            r2_mode = True; i += 1
         elif args[i] == '--metric' and i + 1 < len(args):
             if args[i + 1] == 'jaccard':
                 metric, metric_name = jaccard, 'jaccard'
@@ -118,6 +156,30 @@ def main():
             print('    cand: %s' % check_title[:90])
             print('    rec%d: %s' % (bi, recs[bi].get('title', '?')[:90]))
             return 1
+        # --r2 secondary scan (opt-in; default behavior unchanged):
+        # containment best is below threshold, but an R2 paraphrase match
+        # may exist. R2 can only fire at cont >= 0.35 (all three clauses
+        # require it), so skip difflib below that.
+        if r2_mode:
+            r2hits = []
+            for idx, ts in enumerate(tsets):
+                c = metric(ct, ts)
+                if c < 0.35:
+                    continue
+                d = diff_ratio(check_title, recs[idx].get('title', ''))
+                if r2(c, d):
+                    r2hits.append((idx, c, d))
+            if r2hits:
+                r2hits.sort(key=lambda h: -h[2])
+                print('dedup-probe: CHECK-TITLE-PARAPHRASE %d R2 match(es) '
+                      'below containment threshold %.2f [R2 secondary]'
+                      % (len(r2hits), threshold))
+                for idx, c, d in r2hits[:5]:
+                    print('    rec %d cont=%.2f diff=%.2f' % (idx, c, d))
+                    print('    cand: %s' % check_title[:90])
+                    print('    rec%d: %s' % (idx,
+                                             recs[idx].get('title', '?')[:90]))
+                return 1
         print('dedup-probe: CHECK-TITLE CLEAN (best sim %.2f < %.2f '
               'over %d recs)' % (best, threshold, n))
         return 0
@@ -141,13 +203,30 @@ def main():
                 if a != b:
                     parent[a] = b
 
+    # --r2 secondary channel (opt-in): pairs BELOW the containment
+    # threshold that satisfy R2. Given the R2 clauses, a sub-threshold
+    # pair can only fire via (diff >= 0.50 AND cont >= 0.35), so the
+    # scan window is 0.35 <= cont < threshold. These are reported as
+    # CHECK-TITLE-PARAPHRASE advisories; containment clusters above are
+    # never removed or downgraded (primary stays primary).
+    r2_pairs = []
+    if r2_mode:
+        for i in range(n):
+            for j in range(i + 1, n):
+                c = metric(tsets[i], tsets[j])
+                if c >= threshold or c < 0.35:
+                    continue
+                d = diff_ratio(recs[i].get('title', ''),
+                               recs[j].get('title', ''))
+                if r2(c, d):
+                    r2_pairs.append((i, j, c, d))
+
+    def in_scope_idx(idx):
+        return since is None or idx >= n - since
+
     clusters = {}
     for i, j, s in pairs:
         clusters.setdefault(find(i), []).append((i, j, s))
-    if not clusters:
-        print('dedup-probe: CLEAN %d recs, 0 advisory pairs '
-              '(threshold %.2f)' % (n, threshold))
-        return 0
 
     # membership per root (full transitive closure)
     members = {}
@@ -172,10 +251,27 @@ def main():
         tag = 'CLUSTER' if len(mem) > 2 else 'PAIR'
         print('dedup-probe: %s {%s} %s' % (tag, ','.join(map(str, mem)), ps))
         print('    %s' % titles)
+
+    r2_shown = 0
+    for i, j, c, d in r2_pairs:
+        if not (in_scope_idx(i) or in_scope_idx(j)):
+            continue
+        r2_shown += 1
+        print('dedup-probe: CHECK-TITLE-PARAPHRASE {%d,%d} cont=%.2f '
+              'diff=%.2f [R2 secondary, below containment %.2f]'
+              % (i, j, c, d, threshold))
+        print('    %s' % recs[i].get('title', '?')[:60])
+        print('    %s' % recs[j].get('title', '?')[:60])
+
+    if not shown and not r2_shown:
+        print('dedup-probe: CLEAN %d recs, 0 advisory pairs '
+              '(threshold %.2f)' % (n, threshold))
+        return 0
     scope = ('last %d recs' % since) if since is not None else 'full corpus'
-    print('dedup-probe: %d recs, %d advisory cluster(s) over %s '
-          '[metric=%s threshold=%.2f], merge arithmetic would drop %d'
-          % (n, shown, scope, metric_name, threshold, drops))
+    print('dedup-probe: %d recs, %d advisory cluster(s) + %d R2 '
+          'paraphrase advisory(ies) over %s [metric=%s threshold=%.2f], '
+          'merge arithmetic would drop %d'
+          % (n, shown, r2_shown, scope, metric_name, threshold, drops))
     return 1
 
 

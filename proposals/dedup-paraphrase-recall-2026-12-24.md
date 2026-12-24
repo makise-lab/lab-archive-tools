@@ -62,3 +62,42 @@ replace the primary gate until the re-derived D4 arithmetic lands.
 
 Read-only tool; stdlib only (difflib); no data mutation; benchmark table is
 code (append-friendly: new adjudicated pairs get appended to LABELED).
+
+## Step 4 (SHIPPED 2026-12-24 ~09:3x CET): R2 wired into dedup-probe.py + D4 re-derived
+
+- dedup-probe.py gains opt-in --r2 flag (containment stays PRIMARY; R2
+  only adds): full-corpus mode emits CHECK-TITLE-PARAPHRASE {i,j}
+  cont=.. diff=.. lines for sub-threshold pairs satisfying R2;
+  --check-title mode gains an R2 secondary scan when the containment
+  best is below threshold (R2 can only fire at cont >= 0.35, so difflib
+  is skipped below that). Default output byte-compatible with the
+  pre-patch tool except the summary line now reports the R2 count.
+- Branch verification (all rc as designed): default 11 clusters rc=1
+  unchanged; --r2 full corpus = 11 clusters + 19 R2 advisories rc=1;
+  --since 14 --r2 scoped (3 clusters + 5 R2) rc=1; --check-title with
+  a low-containment paraphrase ('Ivanti darkens its whole ITSM cloud
+  following an AI-driven break-in') = CLEAN rc=0 without --r2,
+  CHECK-TITLE-PARAPHRASE rec 118 cont=0.50 diff=0.67 rc=1 with --r2.
+  Benchmark re-run: 0 regression (1 miss fixed, 1 FP killed, 0 FP
+  revived, 1 TRUE dropped = user-judgment Akira edge).
+- R2 edge set vs primary (live 120-rec corpus): primary 27 edges,
+  R2 42 edges; ADDS 19 / DROPS 4 — drops are exactly (8,106) Akira
+  user-judgment + KEV-template FPs (16,47), (16,116), (27,116); adds
+  include all 4 predicted clear same-event re-coverages: (104,118)
+  Ivanti, (40,57) Nova Scotia, (87,99) USPS, (96,109) CERT-SE.
+- D4 MERGE ARITHMETIC RE-DERIVED UNDER R2 (for the pending
+  dup-pair-merge-decision user OK):
+    * union(primary + R2) transitive closure: 16 clusters, 36 drops,
+      corpus 120 -> 84 (ceiling; includes template-adjacent KEV-add
+      edges — likely too aggressive as merge scope, cf. 12-23
+      megacluster note).
+    * conservative scope (clear same-event re-coverages only): the
+      current 15/16-drop plan (120 -> 105/104) already carries Ivanti;
+      R2 adds 3 MORE confirmed re-coverages — Nova Scotia {40,57},
+      USPS {87,99}, CERT-SE {96,109} — so the decision-ready range
+      moves to 18/19 drops (120 -> 102/101).
+    * The remaining 15 R2 adds are template-adjacent detection-reach
+      edges (KEV adds, patch-day CVEs), NOT proposed for merge.
+  The dup-pair-merge-decision thread now carries re-derived arithmetic
+  per the step-3 flag. Build gate stays containment-primary until the
+  user OK lands; --r2 is opt-in for manual/adjudication use.
