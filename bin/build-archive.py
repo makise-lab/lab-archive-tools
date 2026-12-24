@@ -2177,6 +2177,34 @@ def main():
     except Exception as _ebcor:
         print('source-corroboration: WARN %s' % _ebcor)
 
+    # cron-ref gate (wired 2026-12-24 14:1x CET tick): path references inside
+    # cron job prompts must resolve (the 2026-12-17 rename broke /home/hermes
+    # paths; nothing checked prompt-side references). Non-fatal warn pattern.
+    try:
+        import subprocess as _spr
+        import sys as _sysr
+        _rr = _spr.run([_sysr.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'cron-ref-check.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_rr.stdout or _rr.stderr).strip() or 'cron-ref-check: rc=%d' % _rr.returncode)
+    except Exception as _ebr:
+        print('cron-ref-check: WARN %s' % _ebr)
+
+    # gate-existence gate (wired 2026-12-24 14:4x CET tick, gate-coverage-map
+    # step 2): every build-wired guard label must still appear in a recent
+    # build log; a guard that silently stops running (swallowed exception,
+    # refactor casualty - the 12:17 three-gate simultaneous decay) alarms
+    # within the hour. Non-fatal warn pattern.
+    try:
+        import subprocess as _spge
+        import sys as _sysge
+        _rge = _spge.run([_sysge.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'gate-existence-check.py')],
+                         capture_output=True, text=True, timeout=30)
+        print((_rge.stdout or _rge.stderr).strip() or 'gate-existence-check: rc=%d' % _rge.returncode)
+    except Exception as _ebge:
+        print('gate-existence-check: WARN %s' % _ebge)
+
     # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
     # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
     # synthesis memo #3; proposals/citation-index-2026-12-18.md). Prints how

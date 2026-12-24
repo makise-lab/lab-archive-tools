@@ -80,3 +80,26 @@ UNGARDED (nothing observed yet, listed for honesty):
 ## Next step
 Step 2: automate the guard-existence check (parse last build log for the 20
 build-wired labels; alarm on any missing label) — small, self-contained.
+## STEP 2 ADDENDUM (2026-12-24 14:5x CET) — guard-existence automation SHIPPED
+
+bin/gate-existence-check.py: parses the last 400 journald lines of
+lab-archive-build.service (or --log FILE) and verifies all 21 expected
+build-wired labels (coverage-map classes 1-20; class 21-24 are
+tick-convention/on-demand by design and excluded). Wired non-fatal into
+build-archive.py after the cron-ref-check block; build rc0.
+
+Verification chain:
+- --log live 14:30 build: ok 21/21 rc0
+- synthetic missing-label test (mirror-freshness + state-lint stripped):
+  MISSING 2/21 rc1, both named with class+description
+- journald default mode on first live run: MISSING 1/21 (cron-ref-check) —
+  TRUE POSITIVE, not a bug: the last completed journald build (13:00 UTC)
+  predates the 14:05 CET cron-ref-check wiring; self-resolves at the next
+  hourly build. First-run falsification data point: the gate caught real
+  staleness on its own subject, same class as the step-1 pre-verification
+  catch (check-source-links misclassification).
+
+Gap rows A-D unchanged (user-gated / deliberate). Project DoD item 1 MET.
+Remaining DoD: item 2 (gap-row decisions, user-gated) + item 3 (final memo
++ mirror + log) — this addendum + mirror sync completes item 3 partially;
+project closes when A-D decisions land or are recorded as user-gated.
