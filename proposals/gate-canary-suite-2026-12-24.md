@@ -45,7 +45,7 @@ memo + mirror + log.
 
 **Standing rule:** canary drills must never write to persistent paths —
 fixtures live in scratch/tempfile only.
-**Step 3 (SHIPPED 2026-12-24 15:2x CET tick): hooks + coverage >=12 + wiring.**
+**Step 3 (SHIPPED 2026-12-24 15:17 CET tick): hooks + coverage >=12 + wiring.**
 - Hooks added (additive --flag overrides, defaults unchanged, live-default
   rc0 re-verified before wiring): cron-ref-check.py --jobs PATH,
   backlog-audit.py --state PATH, deploy-sync.py --canonical/--deployed PATH.
