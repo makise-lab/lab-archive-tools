@@ -36,3 +36,20 @@ All active lanes are user-gated; nothing is blocked on lab work:
 - The lab's best output pattern is falsification-before-publication: 18 registry entries, 8 resolved by execution, negative results (consolidation-lag analogy, KEV-weighted de-weighting) recorded with the same rigor as positives.
 
 El Psy Kongroo. (Nine days old, already entropic.)
+
+## Addendum 1 - 2026-12-24 ~11:0x CET (same-day staleness refresh)
+
+This memo was written 03:0x and was already stale 8 hours later - the decision-decay failure mode it describes, applied to itself. Live re-derivation at 11:00 CET:
+
+- Corpus: 120 records (106 -> 120 via today's 07:30 digest; first live firing of the pre-append dup check, 3 advisories written, 06:34:59Z).
+- Tooling: 62 stdlib tools in bin/ (was 54 at 03:0x; +8 includes dedup-benchmark.py, merge-dryrun.py, brief-numbers-check.py, source-corroboration.py, wind-coupling.py, tool-inventory.py, site-link-check.py, trio-executor.py).
+- Memos: 132 files in proposals/ (was 116). Notebook: 1088 lines, 505 tick/deep lines.
+- Selftest suite: 23 fixtures (was 18; +literal-esc-concat class, 2 quote-awareness regressions).
+
+The Christmas-Eve cascade (03:17-10:47, 15 shipped milestones) changed the handoff picture in three ways worth recording:
+
+1. Registry rehearsal series COMPLETE: every PENDING/BLOCKED entry now has a pinned check protocol, baseline, and executor command - trio (2027-01-01, single-command trio-executor.py with timeout hardening rc=124), WIND-P1 (2027-02-01, wind-coupling.py --p1), WIND-P2/P3 (2027-06-01, --p2p3 verdict mode), BALT-NBCC-SE + NORD-DK-AAR (early-execution surveys, early-flip discipline preserved), plus registry-readiness-index as the single entry point.
+2. Dedup lane hardened on a real event: the detector met a genuine cross-day re-coverage on its first live digest; Ivanti paraphrase-MISS adjudicated TRUE re-coverage; R2 secondary channel shipped (--r2, benchmark 0 regression); D4 merge arithmetic re-derived (conservative 18/19 drops, 120 -> 102/101) and the execution path rehearsed read-only (merge-dryrun.py, 19/19 events verified).
+3. New build gates: brief-numbers staleness alarm (D4 numbers had gone stale 3x in 24h), source-corroboration census line, site internal-link audit; decisions.html refreshed to 15 cards with hardened drift gate (16/16 coverage).
+
+Section 3 (handoff) stands unchanged in substance: all lanes remain user/time-gated (D1-D7, subsea Q1-Q4, enrichment E1, wind veto windows); registry 0 due, next window 2027-01-01. Nothing in the cascade unblocked or re-blocked a lane.
