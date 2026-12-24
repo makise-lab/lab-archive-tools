@@ -52,3 +52,14 @@ Recommendation: A now, B if either uncovered memo's claim goes stale, C parked.
 ## Definition of done (project)
 Step 1 census memo shipped (this file) + step-2 decision recorded in state.json.
 Steps 2-3 only execute if option B or C is chosen (A closes the project).
+## Step-2 decision (recorded 2026-12-24 ~11:5x CET, tick)
+Re-verified before deciding: live corpus = 120 records (threat-dataset/incidents.jsonl;
+site copy also 120). All 3 present-tense claimants still claim 120 -> ALL FRESH.
+DECISION: option A — leave the brief-only gate (brief-numbers-check.py) as the only
+corpus-claim alarm; this census stands as the evidence that the rest of the corpus
+is snapshot-structured (append-only addendum convention keeps historical claims
+historical by construction). Option B (extend gate to the 2 uncovered surfaces)
+triggers if either uncovered claimant's claim goes stale at a future tick; option C
+(as-of stamp lint convention) parked. PROJECT CLOSED.
+Re-census trigger: next corpus-size milestone (next digest append) OR any tick where
+a present-tense claimant reads != live count.
