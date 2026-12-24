@@ -57,3 +57,32 @@ scratch); mirror synced; notebook logged.
 If a future tick adds a new persistent surface (new state file, new site page,
 new gate) and the probe does NOT cover it, the probe's 10/10 is stale — the
 question set must grow with the surface. Check: any bin tool or site page created after 2026-12-24 15:31 should appear in probe coverage or be explicitly out of scope.
+
+
+## Step 2 addendum (2026-12-24 15:5x CET) - Q9 class FIXED
+
+Fix implemented per the memo's second recommendation (seeded_at field, chosen
+over the exempt-by-absence variant because it is stamp-based and explicit):
+
+- bin/state-write.py add-project now stamps `seeded_at` (tz-aware ISO,
+  Europe/Stockholm) on every newly seeded project.
+- bin/projects-staleness.py: new `seeded-fresh` class - a project whose
+  `seeded_at` falls inside the staleness window counts as a fresh progress
+  signal (the seed IS the progress event) and is never reported STALE.
+  parse_seeded() normalizes tz-aware timestamps to Stockholm wall time;
+  garbage/None -> None (no grace).
+- Selftest extended 5 -> 7 branches, ALL PASS. New branches: branch 6
+  (seeded_at in-window, zero mentions -> rc0 seeded-fresh - the exact Q9
+  scenario) and branch 7 (seeded_at 72h old -> STALE - the grace cannot
+  become a permanent exemption).
+- End-to-end dogfood on a scratch state copy: add-project q9-dogfood-probe
+  rc0, gate immediately reports 1 seeded-fresh / 0 stale rc0 in the SAME
+  tick - the chicken-and-egg is closed. Garbage-tolerance verified
+  (parse_seeded of non-date -> None, None -> None).
+- Live gate: 43 active, 6 fresh, 0 seeded-fresh, 37 exempt, 0 stale, rc0.
+  Build rc0. Mirror e27071d pushed + gh-api verified (root+bin copies).
+
+DoD status: Q9 finding FIXED (not merely accepted); probe in bin/; mirror
+synced; notebook logged -> project CLOSED. Falsification hook stands: a
+future same-tick seed that STILL reads STALE falsifies this fix; check by
+seeding a scratch project and re-running the gate.
