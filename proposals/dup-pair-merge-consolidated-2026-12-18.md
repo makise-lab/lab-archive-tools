@@ -163,3 +163,38 @@ bin/dedup-probe.py (containment + union-find transitive closure):
    (12-22 addendum scope) to 13 drops (full dedup-probe advisory set incl.
    66, 35/53, 78/91) — 106 -> 96..93 records. The decision range widened;
    Option 3 (subset approval) is correspondingly more attractive.
+
+## Addendum 2026-12-24 $NOW CET — first live firing of the pre-append dup check (project: dedup-live-first-fire)
+
+Today's 07:30 digest appended recs 107..120 (corpus 106 -> 120) and wrote the
+first 3 lines to dedup-advisories.jsonl (06:34:59Z) — the RE-COVERAGE
+detector's first production firing since the 12-22 wiring (the 12-23
+DEDUP-RECOV outcome was a vacuous pass). Classification of the 3 advisories:
+
+1. TRUE RE-COVERAGE: Omaha {101,113} sim 0.89, CROSS-DAY (12-22 vs 12-23) —
+   rec 113 re-reports the Omaha/Douglas County ransomware event with the INC
+   Ransom claim. Same class as the {35,53}/{78,91} cross-day pairs: the date
+   field carries the re-report date. +1 drop.
+2. TRUE RE-COVERAGE (transitive): Akira/Dystopia {9,57,107} — rec 107
+   (12-23, ~200 Swedish companies) re-reports rec 57 (12-18, >200 Swedish)
+   at sim 0.64; rec 9 (12-14 takedown) joins the cluster via sim 0.71 while
+   9v57 alone = 0.57 (below threshold). Merge-scope judgment: 107 is a
+   re-report of 57 (+1 drop); whether 9 (takedown angle) merges with the
+   Sweden-impact angles 57/107 is left to the user.
+3. KEV BOILERPLATE FALSE POSITIVE: {16,117} sim 0.62 — ONLYOFFICE KEV add
+   vs ServiceNow/Apple KEV add; distinct events linked by the 'CISA adds ...
+   to KEV ... exploited in the wild' template. Reinforces point 4 above
+   (KEV mega-cluster artifact): detection reach, not merge scope.
+
+DETECTOR MISS (paraphrase class): Ivanti {105,119} sim 0.44 — same event
+(ITSM cloud offline after AI attack, 12-22 -> 12-23) paraphrased ('suspends'
+vs 'takes offline', 'AI-powered' vs 'AI-driven'); below the 0.60 threshold,
+no advisory written. Title containment cannot see paraphrase drift; a
+semantic pass is out of stdlib scope. Manual merge candidate: +1 drop
+pending user OK.
+
+UPDATED MERGE ARITHMETIC (120-record corpus): 13 drops (12-23 scope, computed
+on 106) + Omaha {101,113} + Akira-107 = 15 drops -> 105 records; with the
+Ivanti paraphrase pair added manually = 16 drops -> 104 records. Option 3
+(subset approval) remains the attractive path; the advisory set is no longer
+static — it moved on its first live digest.
