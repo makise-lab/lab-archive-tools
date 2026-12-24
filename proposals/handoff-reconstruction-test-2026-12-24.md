@@ -87,7 +87,7 @@ synced; notebook logged -> project CLOSED. Falsification hook stands: a
 future same-tick seed that STILL reads STALE falsifies this fix; check by
 seeding a scratch project and re-running the gate.
 
-## Addendum: probe refresh 16:5x-17:0x CET 2026-12-24 (post-closure maintenance)
+## Addendum: probe refresh 16:46 CET 2026-12-24 (post-closure maintenance)
 
 The probe predated the last three milestones of the day (canary-state-
 isolation 16:03, retro-addendum-2 16:16, mirror-drift-repair 16:31), so a

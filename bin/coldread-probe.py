@@ -2,7 +2,7 @@
 """Cold-read probe: can a new session answer the handoff questions
 from persistent artifacts alone? Each question maps to an artifact
 source; we verify the artifact exists AND carries current content.
-Refreshed 2026-12-24 16:5x CET: Q11-Q13 added covering the
+Refreshed 2026-12-24 16:46 CET: Q11-Q13 added covering the
 16:03-16:31 milestones (gate-efficacy layer, handoff docs, mirror sync)."""
 import json, os, subprocess, sys
 
