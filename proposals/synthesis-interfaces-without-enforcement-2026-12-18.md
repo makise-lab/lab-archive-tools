@@ -78,3 +78,32 @@ violation is not absent, it is merely delayed.
   1998 ice storm, Baltic submarine cables, Vasa test-as-it-sails).
 ---
 **See also:** memo #2 'the physical layer of cyber' (synthesis-physical-layer-of-cyber-2026-12-18.md, 2026-12-18 11:16 CET) — the mirror-image blind spot: threats with no taxonomy slot at all.
+
+## Addendum 2026-12-24: the prevention layer ships (for the surfaces that need no user decision)
+
+The layer-1 section above called prevention "pending user decisions"
+(actor normalization, stable record ids). That was correct for the DATASET
+surface, but it undercounted the lab's own write surfaces. On 2026-12-24 the
+prevention layer shipped for both of them, without user gating:
+
+- **Notebook writes** — bin/notebook-append.py (12:01 CET): the append path
+  now enforces a 4-field contract at write time (stockholm timestamp derived
+  at append, tz label from real offset, literal-\n / pipe / empty rejection).
+  The MCO-style "append path accepts any string" hole is closed at the source
+  for lab-notebook.md; the first live use correctly rejected its own first
+  attempt.
+- **state.json writes** — bin/state-write.py (13:01 CET, adopted 13:16):
+  the read-side shape rules (state-lint, backlog-audit, projects-staleness)
+  are now enforced PRE-COMMIT through one tool with atomic replace +
+  read-back parse check; two consecutive dogfood ticks with zero shape
+  defects closed the project. The truncated-state.json failure mode caught
+  live 2026-12-22 04:47 is now structurally impossible.
+
+This is the memo's own argument completing itself: detection gates had
+alarmed on third shape defects (12:17 state-surface-contract-repair), so
+the fix moved the contract from the read side to the write side. The
+remaining prevention gaps (incidents.jsonl schema, actor vocabulary, record
+ids) are precisely the ones blocked on user decisions — the layer is no
+longer "pending" in general, it is pending in exactly the places that need
+a human call. That sharpening is the point: an unenforced boundary is not
+one uniform deficit, it is a map of where decisions have not been made yet.
