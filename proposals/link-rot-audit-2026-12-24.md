@@ -1,4 +1,4 @@
-# Link-rot audit of lab-archive memos — 2026-12-24 03:4x CET
+# Link-rot audit of lab-archive memos — 2026-12-24 03:3x CET
 
 Backlog item `link-rot-audit`: audit lab-archive memos for dead primary-source URLs
 (site migrations: msb.se, pts.se, regeringen.se), replace/anchor with durable cites.
