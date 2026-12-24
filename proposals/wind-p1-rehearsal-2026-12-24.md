@@ -89,3 +89,56 @@ against ALL 12-21 memo numbers: level/first-diff/partial/detrended r per zone) p
 
 Registry recheck this tick: 0 DUE (next window 2027-01-01 trio; WIND-P1 in 39 d).
 No deferral rule engagement (nothing due before/after the 07:30 digest boundary).
+---
+
+## Step 2 addendum — 2026-12-24 ~06:0x CET (tick continuation): tool built + regression PASSED
+
+`bin/wind-coupling.py` built (stdlib, read-only, never writes). Default window = every month
+where wind share AND all 4 zones x up/down mFRR prices exist (auto-extends as fetchers add
+rows; --start/--end override; --json available).
+
+**Regression vs the 12-21 memo: 16/16 numbers reproduce exactly** (4 zones x level /
+first-diff / partial / detrended r, incl. all t-values and significance labels), window
+2025-12..2026-11 n=12. Per the 2026-12-23 convention this verifies the tool, it is NOT an
+independent-machinery check.
+
+Two conventions had to be recovered to reproduce the memo (both now documented in the tool
+docstring):
+1. **Load control uses the corrected `@60min` variant** for 2025-12 (load 12656.1 vs base
+   3164.0). Dedup = last-wins by `retrieved_utc` across base + @60min variants of
+   wind-share and load. With the base-only load series the partial correlations come out
+   SE1 +0.506 / SE2 +0.431 / SE3 +0.763 / SE4 -0.692 — wrong. With the @60min variant:
+   +0.540 / +0.439 / +0.862 / -0.656 — exact memo match. The 12-21 analysis evidently used
+   the corrected variant (consistent with its own note that the 2025-12 wind row "uses the
+   corrected @60min variant").
+2. **Partial-correlation t uses df = n-2** (the memo's recorded t-values 2.03 / 1.54 / 5.38
+   / -2.75 reproduce only with n-2; the textbook convention is n-3). Significance labels are
+   identical under either df on this corpus, so only the t-values were affected.
+
+**--p1 mode** implements the threshold check with the tool's literal-reading defaults:
+months = the two months after the last complete month (Dec-2026 + Jan-2027), each month
+evaluated only if wind share >35% (non-qualifying month = vacuous, not a fail); zones
+SE1+SE2 with require=ALL; threshold spread >= +10.0 EUR-MW strict. Flags override all four
+(--p1-months / --p1-zones / --p1-require ALL|EITHER / --p1-ge). Partial-month rows
+(retrieved before month end — e.g. the current 2026-12 wind row) are flagged and force
+VERDICT INCONCLUSIVE (rc 2), never PASS. Branch-tested live: PASS (2026-03 -> rc 0),
+FAIL (2026-11 -> rc 1), INCONCLUSIVE (missing/partial -> rc 2).
+
+## Step 3 addendum — operationalization stamp (PROVISIONAL, user veto window open)
+
+Stamped into the WIND-P1 registry `deadline_note` (append-only): the executor is the single
+command `python3 bin/wind-coupling.py --p1` with the defaults above; prerequisite = re-run
+`bin/ci-aggregates-fetch.py` AND `bin/svk-frr-backfill.py` after 2027-01-31 so complete
+2026-12/2027-01 rows exist on BOTH sides. The four step-1 open questions are resolved by
+the literal pre-registration reading (ALL-zones, strict >= +10, both months each gated at
+>35%); ALL-vs-EITHER is the one genuinely ambiguous point (SE2 is the fragile side per the
+in-sample half-falsification) and stays in open_threads for user override before 2027-02-01.
+The stamp is marked PROVISIONAL in the registry so the executor day cannot mistake it for a
+user decision.
+
+## Definition of done — status
+
+- [x] Single-command coupling check exists (`bin/wind-coupling.py`, regression 16/16).
+- [x] Operationalization pinned (provisional stamp; user veto window open until 2027-02-01).
+- [x] Baseline recorded (step-1 table, 12 complete months + partial 2026-12).
+- [x] Mirror sync (lab-archive-tools) — done with this addendum's commit.

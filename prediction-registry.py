@@ -26,8 +26,8 @@ REGISTRY = [
         "statement": "Dec-2026/Jan-2027 wind share >35% months keep SE1/SE2 down-spread at or above ~+10 EUR-MW (winter baseline elevation).",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-02-01",
-        "deadline_note": "re-run after 2027-01 completes",
-        "check": "monthly-wind-coupling re-run: aggregates.jsonl wind-share + SvK FRR spread",
+        "deadline_note": "re-run after 2027-01 completes | OPERATIONALIZATION STAMPED 2026-12-24 (wind-p1-rehearsal step 3, PROVISIONAL - user veto window open until 2027-02-01): executor = single command 'python3 bin/wind-coupling.py --p1' (stdlib, read-only; regression-verified 16/16 vs the 12-21 memo table 2026-12-24). Defaults = literal pre-registration reading: months Dec-2026+Jan-2027, each evaluated only if wind share >35% (non-qualifying month = vacuous); zones SE1+SE2 require=ALL; threshold down-spread >= +10.0 EUR-MW strict. PREREQUISITE after 2027-01-31: re-run bin/ci-aggregates-fetch.py AND bin/svk-frr-backfill.py so complete 2026-12/2027-01 rows exist on BOTH sides (2026-12 wind row currently PARTIAL - tool flags it, forces INCONCLUSIVE). Open question for user (ALL-vs-EITHER zones is the ambiguous point; SE2 is the fragile side per in-sample half-falsification): see open_threads wind-p1-ops-confirm.",
+        "check": "bin/wind-coupling.py --p1 (single command; see deadline_note)",
         "status": "PENDING",
     },
     {
