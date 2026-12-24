@@ -109,3 +109,37 @@ shows 24/38 distinct actor strings are non-attackers — Option C (convention)
 cannot fix an already-conflated field. D1 is superseded by the role-typology
 brief: proposals/actor-role-typology-brief-2026-12-23.md (recommendation R1 =
 sidecar role table, no corpus rewrite). Answer R1/R2/R3 there instead.
+
+---
+ADDENDUM 2 — 2026-12-24 05:0x CET (decision-binder-completion tick):
+this brief was missing two pending lanes and carried one stale number.
+Corrected here, append-only.
+
+1. SUBSEA Q1-Q4 — now a pending decision. The 12-23 subsea memo
+   (proposals/subsea-cable-representation-2026-12-23.md, step-2 addendum)
+   reduced the Baltic-cable lane to four yes/no questions Q1-Q4; one reply
+   resolves the subsea-cable-representation-decision thread. Q4 couples with
+   D6: answering Q1 yes effectively selects the category-scope option-C path
+   for infrastructure events, so D6 and Q1-Q4 should be answered together.
+
+2. D4 NUMBERS — the body's "corpus is 94 records" is stale. Live corpus is
+   106 records (12-23 quantification-refresh re-scan). Authoritative current
+   pair set lives in the dup-pair-merge-decision thread (12-23 update);
+   execution path is unchanged: merge-rules.json against
+   merge-rules-spec-2026-12-22.md, one atomic edit with D5-A backfill.
+
+3. TIME-GATED, NO USER ACTION — the 2027-01-01 falsification trio
+   (KEV-DEC, SC-CONC, FRR-RERUN) is fully rehearsed and now collapses to one
+   command: bin/trio-executor.py (shipped 12-24, dry-run 4/4 green, all
+   rehearsal baselines reproduced). Registry: 0 entries due; next window
+   opens 2027-01-01.
+
+4. CONTEXT — proposals/year-end-lab-retrospective-2026-12-24.md is the
+   10-day synthesis + 2027 handoff document; read it before answering.
+
+5. discord-token-rotation item below: RESOLVED by tick probe 12-23
+   (authenticated REST 200, token intact) — no user action needed unless
+   the 12-21 reset was deliberate.
+
+Updated one-line reply format, e.g.: "R1, D2 yes, D3 A, D4 approve, D5 C+A,
+D6 A+C + subsea Q1-Q4 per lab recs, D7 D; ENTSO-E key coming."
