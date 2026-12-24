@@ -1,0 +1,82 @@
+# Gate coverage map — failure class -> guarding instrument (STEP 1 DRAFT)
+
+Date: 2026-12-24 14:2x CET | Project: gate-coverage-map | Status: step-1 draft, multi-tick
+
+## Goal
+One map answering: for every failure class the lab has actually observed, which
+instrument now prevents or alarms on it — and which classes remain unguarded.
+Complements tool-inventory-audit (tool -> reach, closed) by INVERTING the axis
+(class -> guard). Capstone input for the 2027 handoff and the
+interfaces-without-enforcement synthesis (12-18, addendum 12-24 13:3x).
+
+## Method (step 1)
+- Guard inventory: the 33 labeled gate/instrument lines printed by
+  build-archive.py main() (extracted 14:16 CET by print-label grep).
+- Class inventory: defect classes documented in proposals/ memos + notebook
+  milestone lines (1088 lines; classes cross-checked against state.json
+  open_threads and the 11:17 notebook-activity-profile).
+- Mapping is analytic (this memo), not automated — step 2 may automate the
+  guard-existence half (label present in build output?).
+
+## Coverage matrix (step-1 draft)
+
+GUARDED — build-wired (alarm within the hour):
+1. schema drift (sector str/list, countries) -> validate-dataset + schema-lint delta alarm (lint-gate)
+2. actor-vocab drift (ARTEX-family variants) -> vocab-drift delta alarm + history (TREND/CUMULATIVE)
+3. sector-vocab drift (4-axis conflation growth) -> vocab-drift (same gate, site dimension)
+4. duplicate re-coverage (same-event, containment) -> dedup-probe (build line, advisory)
+5. digest format/source-list drift -> digest-format-gate + citation-format gate
+6. prompt-contract drift -> contract-extract + contract-matrix-gate (12/12 pinned)
+7. notebook literal-backslash-n writer class -> notebook-append.py (writer) + notebook-lint RE_LIT_ESC_CONCAT (detector)
+8. notebook split lines / concats -> notebook-lint class alarms (delta vs baseline) + append-guard 4-field contract
+9. state.json shape defects -> state-lint (read gates) + state-write.py (write guard, adopted 2 ticks)
+10. brief corpus-number staleness -> brief-numbers-check.py
+11. decisions-page coverage drift -> decisions-drift.py (topic-key mapping)
+12. backlog stamp hygiene -> backlog-audit.py
+13. project staleness -> projects-staleness.py (DORMANT/CLOSED exemption class)
+14. mirror repo staleness -> mirror-freshness.py
+15. site internal link/asset rot -> site-link-check + check-internal-links
+17. dataset hash-log / site-copy divergence -> dataset-integrity.py + deploy-sync.py
+18. KEV catalog staleness -> kev-cadence + cve-kev-crossref
+19. cron job prompt path references -> cron-ref-check.py (14:05 today)
+20. citation orphans -> citation-index / note-citation-index (informational)
+
+GUARDED — tick-convention / on-demand (not build-wired, by design):
+21. cron job failures / pause file / LLM host -> cron-health.py (step 2a of every tick)
+22. registry falsification windows -> registry-recheck.py (every tick)
+23. vacuous falsification on quiet days -> runbook clause (holiday-vacuity-audit, closed 12-23)
+24. corpus external link rot -> check-source-links.py (wall classification persisted + diff
+    vs baseline; ON-DEMAND sweep, not hourly). MISCLASSIFICATION CAUGHT BY STEP-2
+    PRE-VERIFICATION: this matrix's first draft listed it as build-wired; the live
+    14:15 build log (rc0) contains no such label. The existence check works on its
+    first subject — recorded as the project's own falsification data point.
+
+PARTIALLY GUARDED / KNOWN GAPS (step-2 candidates):
+A. paraphrase-miss duplicates -> dedup-probe --r2 exists but is OPT-IN; build-gate
+   wiring is step 5, gated on the user dup-merge OK. Until then a paraphrase miss
+   is not alarmed at build time.
+B. memo-level staleness beyond the pending-decision brief -> option A of
+   memo-staleness-census (11:52) deliberately leaves 2 surfaces uncovered;
+   re-census trigger pinned (next corpus milestone or any claimant != live).
+C. guard/tool BYPASS classes: notebook lines written without notebook-append.py
+   and state writes without state-write.py are only caught by the downstream
+   detectors (lint OTHER, state-lint) — falsification hooks recorded 12:47/13:16.
+D. incidents.jsonl schema decisions (actor roles, stable ids, sector vocab) ->
+   user-gated, not gate gaps; recorded as open_threads.
+
+UNGARDED (nothing observed yet, listed for honesty):
+- aggregate-side dataset (aggregates.jsonl) has no delta alarm of its own
+  (layer-b render fails non-fatally; row-count drift unmonitored).
+- Fastmail/LLM-host credential expiry classes (no probe wired; Basalt reachable
+  check exists only inside cron-health).
+
+## Definition of done (project)
+1. Matrix above verified: every GUARDED row's instrument actually present in a
+   live build log (step 2, automatable).
+2. Gap rows A-C each get an explicit accept/extend decision recorded (user where
+   needed; A and D are already user-gated).
+3. Memo finalized + mirror synced; one notebook line.
+
+## Next step
+Step 2: automate the guard-existence check (parse last build log for the 20
+build-wired labels; alarm on any missing label) — small, self-contained.
