@@ -295,6 +295,10 @@ def main():
     ap.add_argument('--notebook', default=str(NOTEBOOK))
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--reset-baseline', action='store_true')
+    ap.add_argument('--state-dir', default=None,
+                    help='alternate baseline directory; isolates fixture/'
+                         'canary runs from the live baseline '
+                         '(canary-state-isolation fix 2026-12-24)')
     a = ap.parse_args()
 
     nb = Path(a.notebook)
@@ -303,10 +307,18 @@ def main():
         return 2
     counts, samples, concat_samples, role_samples = scan(nb)
 
+    # --state-dir isolates fixture/canary runs from the live baseline:
+    # without it, any --notebook fixture run advances the SHARED baseline
+    # (canary-state-isolation fix 2026-12-24 16:1x CET: the gate-canary
+    # notebook-lint drill overwrote the live baseline with fixture counts,
+    # turning every subsequent hourly build ROSE).
+    state_path = (Path(a.state_dir) / 'notebook-lint.json'
+                  if a.state_dir else STATE)
+
     prev = {}
-    if STATE.exists():
+    if state_path.exists():
         try:
-            prev = json.loads(STATE.read_text()).get('counts', {})
+            prev = json.loads(state_path.read_text()).get('counts', {})
         except (json.JSONDecodeError, OSError):
             prev = {}
 
@@ -332,13 +344,13 @@ def main():
     # Baseline advances only on OK/improved/first-run (reference-signal rule);
     # on ROSE keep the old baseline until a human/tick re-baselines.
     if verdict in ('first-run', 'ok', 'improved') or a.reset_baseline:
-        STATE.parent.mkdir(parents=True, exist_ok=True)
-        tmp = STATE.with_suffix('.json.tmp')
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = state_path.with_suffix('.json.tmp')
         tmp.write_text(json.dumps({'counts': counts, 'other_samples': samples,
                                    'concat_samples': concat_samples,
                                    'role_samples': role_samples,
                                    'verdict': verdict}, indent=1))
-        tmp.replace(STATE)  # atomic (tick-telemetry convention)
+        tmp.replace(state_path)  # atomic (tick-telemetry convention)
 
     logline = counts['canon'] + counts['canon-bullet']
     if a.json:

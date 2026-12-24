@@ -104,10 +104,29 @@ def main():
     finally:
         os.unlink(bstate)
 
-    results.append(drill_detect(
-        'notebook-lint', 'notebook-lint.py',
-        '2026-12-24 15:00 CET | tick | menu-e | extra | pipe | six\n',
-        '.md', 'extra-pipe', ['--notebook']))
+    # notebook-lint drill runs ISOLATED (--state-dir tmp). Before the
+    # canary-state-isolation fix (2026-12-24 16:1x CET) this drill wrote
+    # the SHARED live baseline with fixture counts on every canary run
+    # (verdict 'improved' vs live baseline), turning the hourly build's
+    # notebook-lint gate ROSE from the 16:00 CET build onward. The
+    # canary docstring's "read-only against live data" claim now holds.
+    with tempfile.TemporaryDirectory() as _nltd:
+        with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False) as f:
+            f.write('2026-12-24 15:00 CET | tick | menu-e | extra | pipe '
+                    '| six\n')
+            _nlpath = f.name
+        try:
+            rc, out, err = run([os.path.join(BIN, 'notebook-lint.py'),
+                                '--notebook', _nlpath,
+                                '--state-dir', _nltd, '--json'])
+            try:
+                n = json.loads(out).get('counts', {}).get('extra-pipe', 0)
+            except Exception:
+                n = -1
+            results.append(('notebook-lint', 'detect:extra-pipe>0',
+                            n >= 1, 'count=%s' % n))
+        finally:
+            os.unlink(_nlpath)
 
     results.append(drill_rc(
         'digest-format-gate', 'digest-format-gate.py',
