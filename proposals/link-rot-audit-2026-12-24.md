@@ -76,3 +76,14 @@ EXECUTED - addenda appended to source-link-check-2026-12-17.md (CISA alert URL
 dead; catalog page + feed JSON verified 200 replacements, dual-UA re-probe),
 swedish-ci-posture-2026-12-18.md and swedish-ci-exercise-posture-2026-12-21.md
 (wayback-snapshot-unplayable refinement). Residual of this audit: NONE.
+
+---
+INDEPENDENT RE-VERIFICATION (2026-12-24 10:3x CET, separate tick, second vantage):
+full-corpus URL sweep re-run (21 URL mentions across 132 proposals, 8 distinct
+external). FINDING-1/2 both re-confirmed: rib.msb.se 4/4 still 200; msb.se
+exercise page still 301s into the growing samverkansovningar/ loop; wayback
+snapshot 20250930115728 STILL 404 on replay ~7h later while CDX still lists it
+indexed (statuscode 200) - the audit's instrument-note ambiguity ("flakiness vs
+genuine unplayability, could not distinguish") is now resolved by two
+observation points ~7h apart: the snapshot is genuinely unplayable, not
+transiently flaky. ei.se x2 + svk.se AR2025 PDF still 200. No new rot found.
