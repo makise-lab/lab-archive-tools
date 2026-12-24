@@ -45,3 +45,34 @@ memo + mirror + log.
 
 **Standing rule:** canary drills must never write to persistent paths —
 fixtures live in scratch/tempfile only.
+**Step 3 (SHIPPED 2026-12-24 15:2x CET tick): hooks + coverage >=12 + wiring.**
+- Hooks added (additive --flag overrides, defaults unchanged, live-default
+  rc0 re-verified before wiring): cron-ref-check.py --jobs PATH,
+  backlog-audit.py --state PATH, deploy-sync.py --canonical/--deployed PATH.
+- Pre-existing argv hooks discovered targetable without new code:
+  vocab-drift.py POSITIONAL_PATH, site-link-check.py POSITIONAL_SITE_DIR.
+- Fixture alarm semantics verified before wiring: cron-ref fixture
+  rc1 / default rc0; backlog fixture rc1 / default rc0; deploy-sync
+  diverged pair rc1 / live SYNC OK rc0; vocab-drift drift fixture rc1,
+  clean-control fixture rc0; site-link broken-link dir rc1.
+- gate-canary.py extended 8->13 drills over 12 distinct labels
+  (notebook-lint carries 2 drills). Live run 13/13 CANARY-OK rc0, 0.43 s.
+- DO D item 1 MET: 12/21 labels covered; NO-HOOK reduced 15->10
+  (validate-dataset, schema-lint, citation-index, mirror-freshness,
+  kev-cadence, decisions-drift, brief-numbers-check, dedup-probe,
+  dataset-integrity, citation-format - the remainder are genuinely
+  hardcoded or informational).
+- Wiring decision (DoD item 3): BUILD-WIRED non-fatal after the
+  gate-existence block in build-archive.py; summary line only
+  (canary: N/M + any CANARY-FAIL lines) to keep the build log tight.
+  Rationale: 0.43 s runtime, scratch fixtures only, no persistent writes.
+- gate-existence-check.py EXPECTED extended 21->22 labels
+  (gate-canary = class 21 'gate efficacy (canary drills)'); first
+  post-wiring run reports MISSING 1/22 = TRUE POSITIVE self-resolving
+  class (last journald build predated the wiring; resolves at the next
+  hourly timer build) - same class as the 14:31 cron-ref-check catch.
+- Build rc0; canary line prints in build output verified.
+
+**Project status: CLOSED - all three DoD items MET (coverage >=12,
+NO-HOOK reduced to by-design/hardcoded remainder, wiring decision
+recorded + wired + verified).**

@@ -43,6 +43,7 @@ EXPECTED = {
     'kev-cadence':           (18, 'KEV catalog staleness'),
     'cron-ref-check':        (19, 'cron prompt path references'),
     'citation-index':        (20, 'citation orphans (informational)'),
+    'gate-canary':           (21, 'gate efficacy (canary drills)'),
 }
 
 RE_LABEL = re.compile(r'^([a-z][a-z0-9-]*)(?:: |$)')

@@ -117,6 +117,65 @@ def main():
         'gate-existence-check', 'gate-existence-check.py',
         'validate: ok\nlint-gate: ok\n', '.log', ['--log']))
 
+    # --- step 3 drills (2026-12-24 15:2x tick): former NO-HOOK class ---
+    # Hooks added to the tools themselves (additive --flag overrides,
+    # defaults unchanged, live-default rc0 re-verified before wiring):
+    #   cron-ref-check --jobs PATH | backlog-audit --state PATH
+    #   deploy-sync --canonical PATH --deployed PATH
+    # Pre-existing argv hooks discovered targetable this tick:
+    #   vocab-drift POSITIONAL_PATH | site-link-check POSITIONAL_SITE_DIR
+
+    results.append(drill_rc(
+        'cron-ref-check', 'cron-ref-check.py',
+        '{"jobs":[{"id":"tick-1234567890abcdef",'
+        ' "prompt":"run /home/makise/lab-archive/bin/no-such-tool.py"}]}\n',
+        '.json', ['--jobs']))
+
+    results.append(drill_rc(
+        'backlog-audit', 'backlog-audit.py',
+        '{"idea_backlog":["an idea with no status stamp at all"]}\n',
+        '.json', ['--state']))
+
+    # deploy-sync needs a diverged PAIR -> custom two-path drill
+    with tempfile.NamedTemporaryFile('w', suffix='.jsonl',
+                                     delete=False) as f1:
+        f1.write('{"date":"2026-12-24","title":"A"}\n')
+        cpath = f1.name
+    with tempfile.NamedTemporaryFile('w', suffix='.jsonl',
+                                     delete=False) as f2:
+        f2.write('{"date":"2026-12-24","title":"B"}\n')
+        dpath = f2.name
+    try:
+        rc, out, err = run([os.path.join(BIN, 'deploy-sync.py'),
+                            '--canonical', cpath, '--deployed', dpath])
+        results.append(('deploy-sync', 'rc-nonzero', rc != 0,
+                        'rc=%d' % rc))
+    finally:
+        os.unlink(cpath)
+        os.unlink(dpath)
+
+    results.append(drill_rc(
+        'vocab-drift', 'vocab-drift.py',
+        '{"date":"2026-12-24","title":"t1","actors":["Akira"],'
+        '"sector":["finance"]}\n'
+        '{"date":"2026-12-24","title":"t2","actors":["Akira crew"],'
+        '"sector":["finance"]}\n',
+        '.jsonl'))
+
+    # site-link-check needs a DIRECTORY fixture -> custom drill
+    import shutil
+    sitedir = tempfile.mkdtemp()
+    try:
+        with open(os.path.join(sitedir, 'index.html'), 'w') as f:
+            f.write('<html><body><a href="missing-page.html">x</a>'
+                    '</body></html>\n')
+        rc, out, err = run([os.path.join(BIN, 'site-link-check.py'),
+                            sitedir])
+        results.append(('site-link-check', 'rc-nonzero', rc != 0,
+                        'rc=%d' % rc))
+    finally:
+        shutil.rmtree(sitedir, ignore_errors=True)
+
     # --- report ---
     fails = 0
     for label, expect, ok, detail in results:
@@ -126,12 +185,10 @@ def main():
         if not ok:
             fails += 1
 
-    nohook = ['validate-dataset', 'vocab-drift', 'schema-lint',
+    nohook = ['validate-dataset', 'schema-lint',
               'citation-index', 'mirror-freshness', 'kev-cadence',
-              'decisions-drift', 'site-link-check', 'dedup-probe',
-              'cron-ref-check', 'brief-numbers-check', 'backlog-audit',
-              'integrity (dataset-integrity)', 'sync (deploy-sync)',
-              'citation-format']
+              'decisions-drift', 'brief-numbers-check', 'dedup-probe',
+              'integrity (dataset-integrity)', 'citation-format']
     print('---')
     print('canary: %d/%d drills OK; %d labels NO-HOOK (hardcoded inputs;'
           ' hook additions = project step 3)' % (len(results) - fails,

@@ -40,21 +40,30 @@ def record_keys(path):
 
 
 def main():
+    # Hook (gate-canary-suite step 3): --canonical/--deployed PATH override
+    # the live pair for fixture drills; defaults unchanged. Additive.
+    canonical, deployed = CANONICAL, DEPLOYED
+    argv = sys.argv[1:]
+    if '--canonical' in argv:
+        canonical = argv[argv.index('--canonical') + 1]
+    if '--deployed' in argv:
+        deployed = argv[argv.index('--deployed') + 1]
+    CANONICAL_L, DEPLOYED_L = canonical, deployed
     try:
-        ch, dh = sha256(CANONICAL), sha256(DEPLOYED)
+        ch, dh = sha256(canonical), sha256(deployed)
     except OSError as e:
         print(f"ERROR: {e}")
         return 2
-    print(f"canonical: {CANONICAL}")
-    print(f"  sha256 {ch}  ({sum(1 for _ in open(CANONICAL))} lines)")
-    print(f"deployed:  {DEPLOYED}")
-    print(f"  sha256 {dh}  ({sum(1 for _ in open(DEPLOYED))} lines)")
+    print(f"canonical: {canonical}")
+    print(f"  sha256 {ch}  ({sum(1 for _ in open(canonical))} lines)")
+    print(f"deployed:  {deployed}")
+    print(f"  sha256 {dh}  ({sum(1 for _ in open(deployed))} lines)")
 
     if ch == dh:
         print("SYNC OK: deployed copy identical to canonical source.")
         return 0
 
-    ck, dk = record_keys(CANONICAL), record_keys(DEPLOYED)
+    ck, dk = record_keys(canonical), record_keys(deployed)
     only_deployed = dk - ck   # will be REVERTED by next hourly build
     only_canonical = ck - dk  # not yet deployed (build pending)
     print(f"DIVERGED: {len(only_canonical)} rec(s) only in canonical, "

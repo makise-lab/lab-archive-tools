@@ -2205,6 +2205,26 @@ def main():
     except Exception as _ebge:
         print('gate-existence-check: WARN %s' % _ebge)
 
+    # gate-canary gate (wired 2026-12-24 15:2x CET tick, gate-canary-suite
+    # step 3): presence (gate-existence) proves labels print; EFFICACY
+    # proves alarms fire. 13 drills over 12 labels run each gate against a
+    # synthetic stale/broken input (scratch fixtures only, read-only vs
+    # live data). Wiring decision: BUILD-WIRED non-fatal - runtime 0.43 s,
+    # no persistent writes. A gate whose alarm path dies shows CANARY-FAIL.
+    try:
+        import subprocess as _spgc
+        import sys as _sysgc
+        _rgc = _spgc.run([_sysgc.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'gate-canary.py')],
+                         capture_output=True, text=True, timeout=120)
+        _out = (_rgc.stdout or _rgc.stderr).strip()
+        # print only the summary line + any FAIL lines (keep build log tight)
+        _keep = [l for l in _out.splitlines()
+                 if 'CANARY-FAIL' in l or l.startswith('canary:')]
+        print('\n'.join(_keep) or 'gate-canary: rc=%d' % _rgc.returncode)
+    except Exception as _ebgc:
+        print('gate-canary: WARN %s' % _ebgc)
+
     # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
     # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
     # synthesis memo #3; proposals/citation-index-2026-12-18.md). Prints how

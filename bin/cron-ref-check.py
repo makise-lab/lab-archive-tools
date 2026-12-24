@@ -33,7 +33,12 @@ def norm(p):
 
 
 def main():
-    with open(JOBS) as f:
+    # Hook (gate-canary-suite step 3): --jobs PATH overrides the live jobs
+    # file for fixture drills; default unchanged. Additive, read-only.
+    jobs_path = JOBS
+    if '--jobs' in sys.argv:
+        jobs_path = sys.argv[sys.argv.index('--jobs') + 1]
+    with open(jobs_path) as f:
         jobs = json.load(f)
     jl = jobs if isinstance(jobs, list) else jobs.get('jobs', [])
     refs = {}

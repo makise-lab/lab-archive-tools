@@ -26,8 +26,13 @@ STAMP_RE = re.compile(
 
 
 def main():
+    # Hook (gate-canary-suite step 3): --state PATH overrides the live state
+    # file for fixture drills; default unchanged. Additive, read-only.
+    state_path = STATE
+    if '--state' in sys.argv:
+        state_path = sys.argv[sys.argv.index('--state') + 1]
     try:
-        with open(STATE) as f:
+        with open(state_path) as f:
             state = json.load(f)
     except Exception as exc:  # noqa: BLE001
         print('backlog-audit: ERROR %s' % exc)
