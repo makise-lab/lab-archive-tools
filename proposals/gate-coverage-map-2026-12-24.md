@@ -80,7 +80,7 @@ UNGARDED (nothing observed yet, listed for honesty):
 ## Next step
 Step 2: automate the guard-existence check (parse last build log for the 20
 build-wired labels; alarm on any missing label) — small, self-contained.
-## STEP 2 ADDENDUM (2026-12-24 14:5x CET) — guard-existence automation SHIPPED
+## STEP 2 ADDENDUM (2026-12-24 14:3x CET) — guard-existence automation SHIPPED
 
 bin/gate-existence-check.py: parses the last 400 journald lines of
 lab-archive-build.service (or --log FILE) and verifies all 21 expected

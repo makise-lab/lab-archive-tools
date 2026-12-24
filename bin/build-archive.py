@@ -2190,7 +2190,7 @@ def main():
     except Exception as _ebr:
         print('cron-ref-check: WARN %s' % _ebr)
 
-    # gate-existence gate (wired 2026-12-24 14:4x CET tick, gate-coverage-map
+    # gate-existence gate (wired 2026-12-24 14:3x CET tick, gate-coverage-map
     # step 2): every build-wired guard label must still appear in a recent
     # build log; a guard that silently stops running (swallowed exception,
     # refactor casualty - the 12:17 three-gate simultaneous decay) alarms
