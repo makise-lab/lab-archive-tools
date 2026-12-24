@@ -198,3 +198,52 @@ on 106) + Omaha {101,113} + Akira-107 = 15 drops -> 105 records; with the
 Ivanti paraphrase pair added manually = 16 drops -> 104 records. Option 3
 (subset approval) remains the attractive path; the advisory set is no longer
 static — it moved on its first live digest.
+
+## ADJUDICATION — Ivanti pair {105,119} (0-based 104/118): TRUE DUPLICATE (2026-12-24 08:5x CET tick)
+
+The 08:33 addendum flagged this pair as a paraphrase MISS (sim 0.44, below
+the 0.60 gate) and a "manual candidate". Adjudicated this tick. VERDICT:
+TRUE RE-COVERAGE — one event, two outlets, cross-day re-report. Not two
+incidents.
+
+Evidence:
+1. Same headline, two outlets: BleepingComputer "Ivanti shuts down ITSM
+   cloud services after AI-driven cyberattack" (rec 104, 12-22) vs
+   Computer Sweden "Ivanti stanger ner molntjanst efter AI-driven
+   cyberattack" (rec 118, 12-23). One-day gap = re-report-date drift,
+   the RE-COVERAGE signature. Both source URLs re-verified live this
+   tick (HTTP 200, headlines extracted from page bodies).
+2. Details complementary, not contradictory: rec 104 carries the actor
+   attribution (Storm-3429) and mechanism (stolen client secrets ->
+   Entra ID; mailbox search via Microsoft Graph); rec 118 carries the
+   timeline (suspicious activity Dec 17; China/Singapore logins three
+   days later), customer-auth-credential DB access, and rotate-credentials
+   guidance. Timeline is internally consistent: detected 12-17 -> logins
+   ~12-20 -> suspension 12-21.
+3. Why the detector missed it (mechanism pinned): title containment 0.44
+   (tool value; independent recompute with a different stopword set gives
+   0.50 — shared tokens {ai, attack, cloud, itsm, ivanti} only). The
+   paraphrase axes are 'suspends' vs 'takes ... offline' and 'AI-powered'
+   vs 'AI-driven'; summary containment 0.167 (Storm-3429/Entra vocabulary
+   vs Artext/logins vocabulary). Both axes under the gate — confirms the
+   standing note that title-token similarity cannot see this class and a
+   semantic pass is out of stdlib scope.
+
+Merge recommendation (user OK still required — dup-pair-merge-decision
+thread): KEEP rec 104 (richer: actors field populated, mechanism detail,
+primary English source); on merge fold rec 118's unique facts (Dec 17
+detection, China/Singapore logins, credential-rotation guidance,
+computersweden.se cite) into the kept record; DROP rec 118. This confirms
+the 16-drop branch of the arithmetic above (120 -> 104 records).
+
+Side signal for the actor-normalization thread: one event, two actor
+vocabularies — rec 104 actors=['Storm-3429'] with 'ARTEX-framework' in
+the summary; rec 118 actors=[] but 'Artext' named in the summary. Another
+ARTEX-family surface form for the actor-normalization-decision ledger.
+
+Arithmetic status: decision set unchanged — 15 drops (120 -> 105) without
+the Ivanti pair, 16 drops (120 -> 104) with it; this adjudication moves
+the Ivanti pair from "manual candidate, unjudged" to "judged TRUE,
+recommend keep-104/drop-118". The full-corpus advisory scan now reports
+11 clusters / 21 raw drops; the curated decision set above is what the
+user decision covers.
