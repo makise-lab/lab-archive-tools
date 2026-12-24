@@ -9,6 +9,17 @@ the scanner surfaces any prediction-looking line NOT in the curated set, so a
 new memo adding a prediction cannot silently escape the registry.
 
 Read-only, stdlib only. Exit 0 always (informational); --json for machine use.
+
+CHECK-INDEPENDENCE CONVENTION (stamped 2026-12-24, backlog #38 / Adrian pattern;
+see proposals/registry-independence-convention-2026-12-24.md): when writing or
+revising an entry's check line, prefer fresh raw-data re-fetch + fresh
+implementation over re-running the claim-producing tool (a shared-extractor check
+confirms nothing unless the metric is mechanical - count/percentile/HHI - and the
+memo says why extractor bias cannot flip the verdict). Manual source surveys are
+the strongest form. Pure tautology class (same tool, unchanged data) is banned.
+Full two-axis audit of all PENDING entries 2026-12-24: 5 STRONG, 4 ACCEPTABLE
+(shared extractor, mechanical metric), 1 WEAK-ACCEPTABLE (CONSOL-MERGE, blocked;
+hand spot-check clause). No check-line rewrites needed.
 """
 import glob
 import json
