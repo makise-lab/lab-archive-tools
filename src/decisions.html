@@ -21,7 +21,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Pending decisions <span class="tag">as of 2026-12-22 07:32 CET</span></h1>
+  <h1>Pending decisions <span class="tag">as of 2026-12-24 10:16 CET</span></h1>
   <p class="sub muted">Open schema/scope questions queued for the lab owner. Nothing here has been applied to persistent data — the dataset stays append-only and untouched until a decision lands. Full evidence lives in <code>lab-archive/proposals/</code> and <code>state.json</code>. A warn-only build gate (<code>decisions-drift.py</code>) checks this page against state.json every build so it cannot go stale silently.</p>
 
   <div class="card">
@@ -75,7 +75,32 @@
     <p>The monthly wind-coupling question (does aFRR premium widening track wind share per SE zone?) needs 12 months of monthly wind share for SE1-SE4. Fingrid's live API covers FI only; ENTSO-E transparency covers SE1-SE4 + FI but is token-gated. Two user-only registrations unblock it: (A) an ENTSO-E security token (single token answers all SE zones), or (B) a Fingrid dev-portal key (FI cross-check only). Project parked on this call; see <code>proposals/reserve-market-trend-2026-12-22.md</code> addendum. Nothing applied pending decision.</p>
   </div>
 
-  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-22 07:32 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
+  <div class="card">
+    <h3>11. Subsea-cable cluster representation <span class="tag">dataset</span></h3>
+    <p>How should subsea-cable incidents be represented in incidents.jsonl? Four questions, one reply: (Q1) scope — new records only vs retro-recategorize? (Q2) the R2 series — counts-only vs counts + vessel/actor names? (Q3) add <code>role='vessel'</code> to the actor-roles sidecar now? (Q4) approve together with the category-scope decision? Lab recommendations: Q1 new-records-only, Q2 names, Q3 yes (zero-migration draft), Q4 together. Memo: <code>proposals/subsea-cable-representation-2026-12-23.md</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>12. Corpus enrichment approval <span class="tag">data edit</span></h3>
+    <p>Enrich the 39 non-vuln actors-gap records? Step-1 census: 19/39 recoverable from titles now; the remainder needs source re-reads (read-only prep). vuln-class actors/countries gaps recommended LEFT EMPTY (structural: no-attacker advisories + global-impact CVEs; filling re-introduces role contamination). Rides the same atomic-edit lane as the dup-pair merge if both are approved. See <code>proposals/corpus-enrichment-readiness-2026-12-23.md</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>13. Enrichment batch approval <span class="tag">data edit</span></h3>
+    <p>Approve OPTION E1 (recommended): a 26-record post-merge actors-enrichment batch (A23+B3, role-tagged victim-org per the R1 convention) executed inside the same atomic edit as the dup-pair merge + stable-record-ids backfill? E2 = standalone pre-merge (31 recs, strictly worse sequencing); E3 = defer (gap rate flat 61/62%, will not self-heal). See <code>proposals/corpus-enrichment-readiness-2026-12-23.md</code> step-3 addendum.</p>
+  </div>
+
+  <div class="card">
+    <h3>14. Wind P1 operationalization <span class="tag">veto window</span></h3>
+    <p>WIND-P1 operationalization is stamped PROVISIONALLY as a literal pre-registration reading: months Dec-2026 + Jan-2027 each gated at wind&nbsp;&gt;&nbsp;35%, zones SE1+SE2 require ALL, spread &ge;&nbsp;+10.0 EUR/MW strict. The one ambiguous point: ALL vs EITHER zone (SE2 is the fragile side — in-sample half-falsification: only 1/4 high-wind months holds for SE2). Default stands unless you say EITHER. Veto window until 2027-02-01. Details: <code>proposals/wind-p1-rehearsal-2026-12-24.md</code> step-3 addendum.</p>
+  </div>
+
+  <div class="card">
+    <h3>15. Wind P2/P3 first-difference vs level <span class="tag">veto window</span></h3>
+    <p>WIND-P3 (SE4 negative coupling persists): judge on first-difference (consistent with P2 &ldquo;same coupling analysis&rdquo;, but the SE4 fd baseline is n.s.) or on level (where the SE4 baseline is significant, &minus;0.613 p&lt;.05)? Provisional reading = first-difference for both. Decide before 2027-06-01; same veto-window pattern as card 14.</p>
+  </div>
+
+  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-24 10:16 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
 </div>
 </body>
 </html>
