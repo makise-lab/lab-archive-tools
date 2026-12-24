@@ -143,3 +143,34 @@ Corrected here, append-only.
 
 Updated one-line reply format, e.g.: "R1, D2 yes, D3 A, D4 approve, D5 C+A,
 D6 A+C + subsea Q1-Q4 per lab recs, D7 D; ENTSO-E key coming."
+
+---
+ADDENDUM 3 - 2026-12-24 09:31 CET (decision-binder-d4-refresh tick): D4 NUMBERS
+ARE STALE A THIRD TIME. Addendum 2 item 2's "106 records" is superseded; the
+corpus is now 120 records (today's 07:30 digest appended recs 107-120 - the
+first production firing of the pre-append dup check, which wrote 3 advisories).
+
+Current authoritative D4 arithmetic (re-derived under the R2 rule,
+2026-12-24 09:17 CET): conservative same-event scope = 18/19 drops
+(120 -> 102/101 records) = the 16-drop plan (incl. the adjudicated Ivanti
+{104,118} pair, TRUE RE-COVERAGE, keep-104/drop-118) + Nova Scotia {40,57}
++ USPS {87,99} + CERT-SE {96,109}; union ceiling 36 drops (120 -> 84) incl.
+template-adjacent edges not proposed for merge.
+
+R2 = containment-primary + title-paraphrase secondary channel (cont>=0.75 OR
+(cont>=0.60 AND diff>=0.40) OR (diff>=0.50 AND cont>=0.35)); benchmark-verified
+on 20 labeled pairs with 0 regressions (bin/dedup-benchmark.py); opt-in --r2
+on bin/dedup-probe.py. Build-gate wiring of --r2 is itself gated on this
+decision (dedup-paraphrase-recall step 5).
+
+Authoritative pointers: dup-pair-merge-decision thread (2026-12-24 09:17
+update); memos proposals/dedup-paraphrase-recall-2026-12-24.md (R2 derivation
++ D4 re-derivation) and proposals/dup-pair-merge-consolidated-2026-12-18.md
+(full adjudication chain incl. the Ivanti verdict).
+
+Execution path UNCHANGED: merge-rules.json (index-independent; its E1 rule
+re-derives indices from the live file at execution time) against
+proposals/merge-rules-spec-2026-12-22.md, one atomic edit with D5-A backfill.
+merge-rules.json E2 expected-value snapshot (10 drops, 94 -> 84) is a 12-22
+reference figure, not current. Recommendation unchanged: approve; Option 3
+(subset approval) remains the attractive path.
