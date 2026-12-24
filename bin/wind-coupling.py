@@ -39,6 +39,28 @@ reading, NOT yet stamped):
 Reports per zone-month PASS/FAIL and a verdict line. Months with missing data
 are reported as MISSING, never silently skipped.
 
+--p2p3 mode: evaluate WIND-P2/P3 (due 2027-06-01) once the window closes.
+Default window 2026-12..2027-05 (overridable with --start/--end). Verdict
+semantics pinned in wind-p2p3-rehearsal step 2 (PROVISIONAL, user veto
+until 2027-06-01):
+  WIND-P2: FALSIFIED iff SE1+SE2+SE3 first-difference signs are ALL
+           negative ("if all three flip" - literal registry reading);
+           otherwise CONFIRMED with a partial-persistence note listing
+           which signs persisted.
+  WIND-P3: FALSIFIED iff SE4 first-difference sign is POSITIVE; otherwise
+           CONFIRMED. PROVISIONAL fd-vs-level: the registry says "same
+           coupling analysis, extended window"; P2 scopes to first-diff,
+           so fd is used for SE4 too for consistency - even though the
+           SE4 baseline significance was on LEVEL (-0.613 p<.05) while
+           its fd is -0.536 n.s. Open question for user (open_threads
+           wind-p2p3-fd-vs-level).
+  INCONCLUSIVE (rc 2) if any evaluated zone has fd n<3, or any window
+  month is PARTIAL (retrieved before month end - re-fetch first; matches
+  the --p1 convention).
+  Composite rc: 2 if either verdict INCONCLUSIVE, else 1 if either
+  FALSIFIED, else 0. Sign edge: r exactly 0.0 counts as NOT negative for
+  P2 and NOT positive for P3 (both confirmed, noted).
+
 Regression target: default window on the 12-24 corpus (2025-12..2026-11)
 must reproduce ALL numbers in the 12-21 memo result table (4 zones x 4
 transforms, incl. t-values and significance labels). Per the 2026-12-23
@@ -325,6 +347,88 @@ def run_p1(months_all, wind, price, p1_months, p1_zones, ge, require,
     return 0 if verdict else 1
 
 
+def _fd_sign(z, months, wind, price):
+    """Return (r, fd_n) for first-difference wind/spread in zone z."""
+    spread = [price[(z, "down")][m] - price[(z, "up")][m] for m in months]
+    w = [wind[m] for m in months]
+    r, _t, n = pearson(diff(w), diff(spread))
+    return r, n
+
+
+def run_p2p3(months, wind, price, partial):
+    print("== WIND-P2/P3 sign-persistence check ==")
+    if months:
+        print("window %s .. %s (n=%d complete months)" %
+              (months[0], months[-1], len(months)))
+    inconc_reasons = []
+    if not months:
+        inconc_reasons.append("empty window (pinned window data not yet "
+                              "ingested - run prerequisite fetchers first)")
+    part_months = [m for m in months if partial.get(m)]
+    if part_months:
+        inconc_reasons.append("PARTIAL month rows: %s (retrieved before "
+                              "month end - re-fetch before trusting)"
+                              % ",".join(part_months))
+    fd = {}
+    for z in ZONES:
+        if months:
+            r, n = _fd_sign(z, months, wind, price)
+            fd[z] = (r, n)
+            if r is None:
+                if n < 3:
+                    inconc_reasons.append("%s fd n=%d < 3 (window too"
+                                          " short)" % (z, n))
+                else:
+                    inconc_reasons.append("%s fd degenerate (zero variance"
+                                          " in one differenced series,"
+                                          " n=%d)" % (z, n))
+            else:
+                print("  %s fd r %+.3f (n=%d, sign %s)"
+                      % (z, r, n, "negative" if r < 0
+                         else ("zero" if r == 0 else "positive")))
+    if inconc_reasons:
+        for why in inconc_reasons:
+            print("  NOTE: %s" % why)
+        print("VERDICT P2: INCONCLUSIVE | VERDICT P3: INCONCLUSIVE")
+        print("VERDICT: INCONCLUSIVE (%s)" % inconc_reasons[0])
+        return 2
+    p2_zones = ["SE1", "SE2", "SE3"]
+    neg = [z for z in p2_zones if fd[z][0] < 0]
+    pos = [z for z in p2_zones if fd[z][0] > 0]
+    zero = [z for z in p2_zones if fd[z][0] == 0]
+    p2_falsified = len(neg) == 3
+    if p2_falsified:
+        print("WIND-P2: FALSIFIED (all three SE1/SE2/SE3 fd signs flipped"
+              " negative; the 12-month result was window-specific)")
+    else:
+        note = []
+        if pos:
+            note.append("persisted positive: %s" % ",".join(pos))
+        if neg:
+            note.append("flipped negative: %s" % ",".join(neg))
+        if zero:
+            note.append("zero (counted not-negative): %s" % ",".join(zero))
+        print("WIND-P2: CONFIRMED (not all three flipped; %s)"
+              % "; ".join(note))
+    r4, _n4 = fd["SE4"]
+    if r4 > 0:
+        print("WIND-P3: FALSIFIED (SE4 fd sign positive; import-market"
+              " mechanism not confirmed)")
+        p3_falsified = True
+    else:
+        extra = (" (SE4 fd r exactly 0.0 - counted not-positive, noted)"
+                 if r4 == 0 else "")
+        print("WIND-P3: CONFIRMED (SE4 fd r %+.3f not positive%s)"
+              % (r4, extra))
+        p3_falsified = False
+    if p2_falsified or p3_falsified:
+        print("VERDICT: %s" % ("FALSIFIED" if (p2_falsified and
+              p3_falsified) else "MIXED (see P2/P3 lines above)"))
+        return 1
+    print("VERDICT: CONFIRMED (both)")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__.splitlines()[1])
@@ -339,9 +443,19 @@ def main():
     ap.add_argument("--p1-zones", default="SE1,SE2")
     ap.add_argument("--p1-ge", type=float, default=10.0)
     ap.add_argument("--p1-require", choices=["ALL", "EITHER"], default="ALL")
+    ap.add_argument("--p2p3", action="store_true",
+                    help="run the WIND-P2/P3 sign-persistence check "
+                         "(default window 2026-12..2027-05)")
     args = ap.parse_args()
 
     wind, load, price, partial = load_series()
+
+    if args.p2p3:
+        start = args.start or "2026-12"
+        end = args.end or "2027-05"
+        months = complete_window(wind, price, start, end)
+        return run_p2p3(months, wind, price, partial)
+
     months = complete_window(wind, price, args.start, args.end)
     if not months:
         print("ERROR: empty window", file=sys.stderr)

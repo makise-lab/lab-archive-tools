@@ -35,8 +35,8 @@ REGISTRY = [
         "statement": "First-difference coupling sign (SE1/SE2/SE3 positive) persists in the 2026-12..2027-05 window; if all three flip, the 12-month result is window-specific.",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-06-01",
-        "deadline_note": "rolling window through 2027-05",
-        "check": "same coupling analysis, extended window",
+        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): executor = PREREQUISITE after 2027-05-31: 'python3 bin/ci-aggregates-fetch.py && python3 bin/svk-frr-backfill.py' (backfill default 12 covers the entire pinned window in one pass; neither fetcher is scheduled - ingestion is ad-hoc, verified 12-24), THEN single command 'python3 bin/wind-coupling.py --p2p3' (stdlib, read-only; default window 2026-12..2027-05; baseline signs regression-verified vs the 12-21 memo 12-24). Verdict semantics pinned: FALSIFIED iff SE1+SE2+SE3 fd signs ALL negative (literal 'if all three flip'); otherwise CONFIRMED w/ partial-persistence note; INCONCLUSIVE rc2 if fd n<3 or any PARTIAL month. Composite rc: 2 inconclusive > 1 falsified > 0 confirmed. Open question for user (fd-vs-level for SE4, affects P3 not P2): open_threads wind-p2p3-fd-vs-level.",
+        "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
         "status": "PENDING",
     },
     {
@@ -44,8 +44,8 @@ REGISTRY = [
         "statement": "SE4 negative coupling sign persists (import-market mechanism, not a wind artifact).",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-06-01",
-        "deadline_note": "rolling window through 2027-05",
-        "check": "same coupling analysis, extended window",
+        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): same prerequisite + same single command 'python3 bin/wind-coupling.py --p2p3' as WIND-P2 (one pass evaluates both). Verdict semantics pinned PROVISIONALLY: FALSIFIED iff SE4 fd sign POSITIVE, else CONFIRMED; fd used for consistency with P2's first-difference scope even though the SE4 baseline significance was on LEVEL (-0.613 p<.05; fd -0.536 n.s.) - fd-vs-level ambiguity flagged for user (open_threads wind-p2p3-fd-vs-level); under a level reading the executor would instead compare level signs (baseline -0.613).",
+        "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
         "status": "PENDING",
     },
     {

@@ -72,3 +72,34 @@ check lines are still vague ("same coupling analysis, extended window") with no 
 shape, no verdict semantics, and no data-path proof. Christmas Eve 2026-12-24, all
 substantive lanes user/time-gated; this rehearsal needs no user reply until the
 fd-vs-level question (which can wait until 2027-06 like wind-p1-ops-confirm).
+
+## Step 2+3 addendum (2026-12-24 06:2x CET, wind-p2p3-rehearsal SHIPPED + CLOSED)
+
+### Step 2: --p2p3 verdict mode BUILT (bin/wind-coupling.py)
+- Default window 2026-12..2027-05 (overridable via --start/--end); prints per-zone
+  fd sign + WIND-P2/WIND-P3 verdict lines + composite rc (2 inconclusive >
+  1 falsified > 0 confirmed). P2: FALSIFIED iff SE1+SE2+SE3 fd ALL negative
+  (literal 'if all three flip'), else CONFIRMED w/ partial-persistence note.
+  P3: FALSIFIED iff SE4 fd POSITIVE, else CONFIRMED (PROVISIONAL fd-vs-level,
+  flagged for user). INCONCLUSIVE rc2 if fd n<3 or any PARTIAL month.
+- Verification: 5/5 synthetic branch tests PASS (T1 P2-falsified/P3-confirmed
+  rc1; T2 both-falsified rc1; T3 zero-edge r=0.0 both-confirmed rc0 w/ notes;
+  T4 PARTIAL forces rc2; T5 3-month window rc2) + live A: default window
+  INCONCLUSIVE rc2 (pre-executor, correct) + live B: baseline window
+  2025-12..2026-11 reproduces the 12-21 memo signs EXACTLY (+0.650/+0.683/
+  +0.818/-0.536, CONFIRMED both, rc0) + --p1 and default-mode regressions
+  intact (rc unchanged). Degenerate-series branch (zero variance in a
+  differenced series) split out of the n<3 message during testing.
+- Step-1 memo note corrected: empty window already returns rc2 (not rc0 as
+  the 06:03 line recorded); the rc-semantics gap did not exist.
+
+### Step 3: registry stamped, DoD met
+- WIND-P2 + WIND-P3 deadline_note stamped PROVISIONAL 2026-12-24: prerequisite
+  fetch pass (ci-aggregates-fetch && svk-frr-backfill, after 2027-05-31) then
+  single command 'bin/wind-coupling.py --p2p3'; check lines upgraded from
+  'same coupling analysis, extended window' to the command shape.
+- open_threads: wind-p2p3-fd-vs-level added (SE4 fd-vs-level for P3; user
+  veto window open until 2027-06-01, same pattern as wind-p1-ops-confirm).
+- DoD: (1) data path proven [step 1], (2) baseline signs reproduced [step 1
+  + live B re-verified through the new mode], (3) verdict mode exists [step 2],
+  (4) operationalization stamped [step 3], (5) mirror synced [this tick].
