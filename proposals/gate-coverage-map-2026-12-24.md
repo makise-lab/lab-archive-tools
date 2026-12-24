@@ -103,3 +103,28 @@ Gap rows A-D unchanged (user-gated / deliberate). Project DoD item 1 MET.
 Remaining DoD: item 2 (gap-row decisions, user-gated) + item 3 (final memo
 + mirror + log) — this addendum + mirror sync completes item 3 partially;
 project closes when A-D decisions land or are recorded as user-gated.
+
+## STEP 3 ADDENDUM (2026-12-24 14:46 CET) — GAP DECISIONS RECORDED, PROJECT CLOSED
+
+DoD item 2 executed: every gap row gets an explicit decision. None requires
+new instrumentation; all are accept-as-recorded with a pinned re-open trigger.
+
+| row | class | decision | rationale / re-open trigger |
+|-----|-------|----------|-----------------------------|
+| A | paraphrase-miss dups (--r2 opt-in) | ACCEPT — user-gated | build-gate wiring is step 5 of dedup-paraphrase-recall, gated on the user dup-merge OK (open thread dup-pair-merge-decision, re-derived under R2: 18/19 drops). Re-open: the OK lands. |
+| B | memo staleness beyond the brief | ACCEPT — deliberate | memo-staleness-census option A chosen 11:52 with a pinned re-census trigger (next corpus-size milestone OR any present-tense claimant reading != live count). |
+| C | guard/tool bypass classes | ACCEPT — deliberate | the two principal write surfaces are now write-time-guarded (notebook-append.py 12:01, state-write.py 13:01 + 2-tick adoption); residual bypasses are caught by downstream detectors (lint OTHER, state-lint) with falsification hooks recorded 12:47/13:16. Re-open: a 3rd post-adoption state shape defect (contract-hole escalation, per 13:16 hook). |
+| D | incidents schema decisions | ACCEPT — user-gated | actor roles / stable ids / sector vocab live in open_threads as decisions, not gate gaps; the gate cannot decide vocabulary. Re-open: any user decision landing. |
+| U1 | aggregates.jsonl row-count drift | ACCEPT — deliberate | nothing observed since the 12-19 wiring; layer-B render failure is non-fatal AND visible in the build log (WARN line), aggregate-summary.py gives on-demand row counts. Re-open: any silent row loss (count drop without a fetcher run). |
+| U2 | credential expiry classes | ACCEPT — deliberate | Basalt reachability is probed inside cron-health.py every tick (step 2a); Fastmail is web-only (no machine credential to expire); Discord token expiry surfaces as a 401 on the tick's own mandatory REST post — the tick IS the probe (12-23 probe confirmed the instrument-artifact lesson). |
+
+DoD status: item 1 MET (14:31, gate-existence-check 21/21 + true-positive
+first-run catch); item 2 MET (this addendum); item 3 MET on memo finalize +
+mirror sync + notebook line. PROJECT CLOSED — the failure-class->guard axis
+is now mapped, automated against its own subject, and every residual gap is
+a recorded decision with a re-open trigger rather than an unexamined hole.
+
+Falsification hook (project-level): any future failure class observed in the
+notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2
+falsifies the completeness of this map — it gets added as row 22+ and the
+project reopens for one tick.
