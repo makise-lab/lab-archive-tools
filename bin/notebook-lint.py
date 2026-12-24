@@ -21,6 +21,9 @@ Classes (date-prefixed lines only; prose/headers ignored):
   loose          tz label present, >=3 pipes, but internal '|' inside a
                  field (rationale quoting) or extra spacing — legible,
                  off-spec; does NOT alarm (avoid FP on legitimate lines)
+                 quote-aware split enforced since 2026-12-24 (backlog
+                 #39): a canon-shaped line whose field QUOTES a
+                 pipe-containing template lands HERE, not in extra-pipe
   approx-time    canonical 5-field shape but the minute is abbreviated
                  HH:Mx (e.g. 12:1x) — known writer shorthand since
                  2026-12-22, legible, does NOT alarm (delta-alarm rule:
@@ -86,6 +89,15 @@ RE_TYPO_MIN = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{3}} (?:CET|CEST
 # >=5 pipes - writer split the 'what' field into two (observed once: 05:5x
 # step2 line, 6 fields). Legible, known writer variant; classified separately,
 # does NOT alarm. Precedents: approx-time, typo-minute classes.
+# Quote-aware since 2026-12-24 (backlog #39 re-canonical-quote-awareness):
+# the >=5 test counts UNQUOTED pipes only - pipes inside quote spans are
+# quoted content, not field separators. A canon-shaped line quoting a
+# pipe-containing template has >=5 total pipes but <5 unquoted, and belongs
+# to 'loose' per its docstring ('internal | inside a field'). No alarm
+# impact either way (both classes no-alarm); the fix corrects the
+# distribution split. Heuristic limitation: spans open only after
+# digit-following quotes (same rule as _rec_start_hits); worst case is a
+# cosmetic mislabel between two no-alarm classes.
 RE_EXTRA_PIPE = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{1,2}}[xX]? (?:CET|CEST) \|')
 
 # role-drift (added 2026-12-23 12:1x tick, format-spec-convergence step 2):
@@ -116,21 +128,14 @@ RE_DUPDATE = re.compile(r'^-? ?\d{4}-\d{2}-\d{2} \d{4}-\d{2}-\d{2} \d{2}:\d{2}')
 # newline split, separator space becomes the newline).
 
 
-def _rec_start_hits(line):
-    """Match positions of RE_REC_START, excluding hits inside quote spans.
+def _quote_spans(line):
+    """Quote spans under the quote-FP heuristic (added 2026-12-23 15:1x).
 
-    Added 2026-12-23 15:1x tick (quote-FP class - 4th writer/instrument bug
-    class since the 09:0x gate was born, after extra-pipe / midline-concat /
-    dup-date): a log line that QUOTES a record-start template (e.g. the
-    13:47 concat-blindspot-fix line quoting "('2026-12-23 2026-12-23 12:47
-    CET |')") carries a second RE_REC_START hit that is NOT a second record;
-    the raw findall>1 test false-alarmed concat ROSE on that line itself
-    (baseline concat=0, ROSE holds the baseline -> alarm persisted).
-    Heuristic: an opener (' or ") counts only when immediately followed by a
-    digit (record starts are dates), so prose apostrophes ("gate's") never
-    open a span; an unclosed span extends to end-of-line (masks later hits
-    on that line only). True mid-line concats are unaffected: their second
-    record start follows ordinary prose, not an opener.
+    An opener (' or ") counts only when immediately followed by a digit
+    (record starts are dates), so prose apostrophes ("gate's") never open a
+    span; an unclosed span extends to end-of-line (masks later content on
+    that line only). Shared by _rec_start_hits (concat detection) and
+    _unquoted_pipes (extra-pipe/loose split, backlog #39, 2026-12-24).
     """
     spans = []
     stack = []
@@ -143,8 +148,41 @@ def _rec_start_hits(line):
             stack.pop()
     for _c, pos in stack:
         spans.append((pos, n))
+    return spans
+
+
+def _rec_start_hits(line):
+    """Match positions of RE_REC_START, excluding hits inside quote spans.
+
+    Added 2026-12-23 15:1x tick (quote-FP class - 4th writer/instrument bug
+    class since the 09:0x gate was born, after extra-pipe / midline-concat /
+    dup-date): a log line that QUOTES a record-start template (e.g. the
+    13:47 concat-blindspot-fix line quoting "('2026-12-23 2026-12-23 12:47
+    CET |')") carries a second RE_REC_START hit that is NOT a second record;
+    the raw findall>1 test false-alarmed concat ROSE on that line itself
+    (baseline concat=0, ROSE holds the baseline -> alarm persisted).
+    True mid-line concats are unaffected: their second record start follows
+    ordinary prose, not an opener. Span machinery extracted to
+    _quote_spans() on 2026-12-24 (backlog #39) and shared.
+    """
+    spans = _quote_spans(line)
     return [m.start() for m in RE_REC_START.finditer(line)
             if not any(s <= m.start() < e for s, e in spans)]
+
+
+def _unquoted_pipes(line):
+    """Count '|' characters outside quote spans (_quote_spans heuristic).
+
+    Added 2026-12-24 (backlog #39 re-canonical-quote-awareness): a canon-
+    shaped line whose field QUOTES a pipe-containing string has >=5 total
+    pipes but <5 unquoted; the quoted pipe is content, not a field
+    separator. Used for the extra-pipe/loose split ONLY - both classes are
+    no-alarm, so the heuristic's limitation (spans open only after
+    digit-following quotes) can mislabel cosmetically at worst.
+    """
+    spans = _quote_spans(line)
+    return sum(1 for i, c in enumerate(line)
+               if c == '|' and not any(s <= i < e for s, e in spans))
 
 
 def classify(line):
@@ -182,10 +220,13 @@ def classify(line):
     # typo-minute: canonical 5-field shape, 3-digit minute (writer typo)
     if RE_TYPO_MIN.match(body):
         return 'typo-minute', None
-    # extra-pipe: canonical date/time prefix but >=5 pipes (writer split the
-    # 'what' field into two). Checked after canon/approx/typo so only the
-    # off-spec shapes land here.
-    if RE_EXTRA_PIPE.match(body) and body.count('|') >= 5:
+    # extra-pipe: canonical date/time prefix but >=5 UNQUOTED pipes (writer
+    # split the 'what' field into two). Quote-aware since 2026-12-24
+    # (backlog #39): pipes inside quote spans are quoted content; a canon-
+    # shaped line quoting a pipe template falls through to 'loose' (its
+    # docstring: internal '|' inside a field). Checked after canon/approx/
+    # typo so only the off-spec shapes land here.
+    if RE_EXTRA_PIPE.match(body) and _unquoted_pipes(body) >= 5:
         return 'extra-pipe', None
     # loose: tz label present + >=3 pipes -> legible off-spec, no alarm
     if re.search(r'\d{2}:\d{2}:\d{2} (?:CET|CEST|UTC)|\d{2}:\d{2} (?:CET|CEST|UTC)', body) \

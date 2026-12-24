@@ -84,12 +84,22 @@ FIXTURES = [
      "2026-12-23 16:15 CET | tick | menu-e | the gate's baseline absorbed it silently"
      '2026-12-23 16:20 CET | tick | menu-e | second record | rationale text',
      'concat'),
-    # the real line-1038 class: quoted template WITH a pipe inside the quote
-    # -> quote masks the concat hit, the extra pipe lands it in extra-pipe
-    # (no-alarm sibling), exactly as the 15:1x corpus diff recorded.
+    # the real line-1038 class: quoted template WITH a pipe inside the quote.
+    # Re-pinned 2026-12-24 (backlog #39 re-canonical-quote-awareness): the
+    # quoted pipe is content, not a separator -> 4 unquoted pipes < 5 ->
+    # 'loose' per its docstring ('internal | inside a field'), not
+    # extra-pipe. No alarm impact (both classes no-alarm); this fixture now
+    # pins the corrected distribution split.
     ('quote-fp-extra-pipe-sibling',
      "2026-12-23 13:47 CET | tick | menu-e | dup-date writer bug"
      " ('2026-12-23 2026-12-23 12:47 CET |') absorbed silently | rationale text",
+     'loose'),
+    # true field split STILL extra-pipe when the line also carries a quoted
+    # pipe (5 unquoted separators >= 5) and a prose apostrophe that must not
+    # open a span (backlog #39 regression, 2026-12-24).
+    ('extra-pipe-with-quoted-pipe',
+     "2026-12-23 16:15 CET | tick | menu-e | split one | split two"
+     " | the gate's quote '2026 template|pipe' | extra field",
      'extra-pipe'),
     ('prose',
      'This is a prose line with no date prefix at all.',

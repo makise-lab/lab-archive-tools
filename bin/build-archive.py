@@ -2235,11 +2235,13 @@ def main():
 
     # notebook-lint selftest pre-gate (wired 2026-12-23 16:3x CET tick,
     # project notebook-lint-selftest step 2): pins classify() behaviour
-    # (18 fixtures incl. all 4 blind-spot fix classes) so a 5th
-    # instrument regression is caught at build time, before the corpus
-    # drift shows it. rc!=0 -> WARN line, never fails the build
-    # (delta-alarm family pattern). --fixtures skips the live-notebook
-    # scan (notebook-lint gate already scans the corpus).
+    # (all documented classes + blind-spot fix classes; count parsed from
+    # the suite - a hardcoded '18/18' went stale when the suite grew to 19
+    # on 2026-12-24, backlog #39) so a further instrument regression is
+    # caught at build time, before the corpus drift shows it.
+    # rc!=0 -> WARN line, never fails the build (delta-alarm family
+    # pattern). --fixtures skips the live-notebook scan (notebook-lint
+    # gate already scans the corpus).
     try:
         import subprocess as _spst2
         import sys as _sysst2
@@ -2255,7 +2257,11 @@ def main():
                               % _jst2.returncode)
             print('notebook-lint-selftest: WARN %s' % _fail_line)
         else:
-            print('notebook-lint-selftest: ok 18/18 fixtures')
+            _pass_line = next((l for l in (_jst2.stdout or '').splitlines()
+                               if l.startswith('SELFTEST PASS')),
+                              'SELFTEST PASS: ?')
+            print('notebook-lint-selftest: ok %s'
+                  % _pass_line[len('SELFTEST PASS: '):])
     except Exception as _est2:
         print('notebook-lint-selftest: WARN %s' % _est2)
 
