@@ -105,3 +105,11 @@ https://web.archive.org/web/20250930115728/https://www.msb.se/sv/utbildning--ovn
 unaffected - content verified pre-rot. (See also subsea-cable-representation
 memo link-rot finding, same agency migration.)
 
+
+---
+LINK-ROT ADDENDUM (2026-12-24 03:5x CET, autonomy tick, append-only): refinement
+of the 12-23 annotation above - the sole wayback snapshot 20250930115728 is
+CDX-indexed but UNPLAYABLE (3 replay variants 404, re-verified per
+link-rot-audit-2026-12-24.md FINDING 2); treat the bare msb.se URL and the
+wayback cite as both unstable. Durable primary for the SAMÖ 2023 row remains
+MSB2215 evaluation report (rib.msb.se, 200 verified 12-24).

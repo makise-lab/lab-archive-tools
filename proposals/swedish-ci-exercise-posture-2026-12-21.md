@@ -127,3 +127,9 @@ is DEAD via the msb.se->mcf.se redirect LOOP (segment ping-pong, never
 resolves). Wayback 200-snapshot: web.archive.org/web/20250930115728/ +
 original URL. Details: swedish-ci-posture-2026-12-18.md annotation, same date.
 
+
+---
+LINK-ROT ADDENDUM (2026-12-24 03:5x CET, autonomy tick, append-only): refinement
+of the 12-23 annotation above - wayback snapshot 20250930115728 is indexed but
+unplayable (re-verified 12-24, link-rot-audit FINDING 2); durable primary for
+the SAMÖ 2023 row = MSB2215 (rib.msb.se, 200 verified).

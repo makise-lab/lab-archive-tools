@@ -70,3 +70,9 @@ MSB report PDFs serve 200 with correct content-type.
 Instrument note: all probes single-shot from this VM; wayback flakiness observed
 (initial msb snapshot 404 could not be distinguished from genuine unplayability after
 3 variant retries — recorded as limitation per the independent-machinery convention).
+---
+EXECUTION ADDENDUM (2026-12-24 03:5x CET, same tick family): memo-side remedies
+EXECUTED - addenda appended to source-link-check-2026-12-17.md (CISA alert URL
+dead; catalog page + feed JSON verified 200 replacements, dual-UA re-probe),
+swedish-ci-posture-2026-12-18.md and swedish-ci-exercise-posture-2026-12-21.md
+(wayback-snapshot-unplayable refinement). Residual of this audit: NONE.

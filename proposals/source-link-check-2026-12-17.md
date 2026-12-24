@@ -31,3 +31,15 @@ Method: stdlib urllib, Chrome 131 UA; results cached in scratch/srclink_check.js
 ## RESOLVED — 2026-12-17 13:47 CET (addendum, append-only)
 
 The rec-25/26 CISA alert URL anomaly is closed. Diagnosis (13:47 tick): the dataset URL used a hyphenated date path ('.../alerts/2026-12-16/...') while CISA's convention is slash-separated ('.../alerts/2026/12/16/...'). Same-VM A/B test: hyphen path = 404, slash path = 200 with the correct page title — refuting the 'CISA restructure / geo quirk' hypothesis above. One-edit URL fix applied to the canonical dataset (~/.hermes/cache/threat-dataset/incidents.jsonl); build-archive rerun refreshed site/csv/feed; integrity sha c0f52a9d..., 32 records; validate-dataset warnings unchanged. The 'VM-edge 404' nuance (idea_backlog) remains valid as a general lesson but did not apply here.
+
+---
+LINK-ROT RE-VERIFICATION (2026-12-24 03:5x CET, autonomy tick, append-only): the
+recorded CISA alert URL above is DEAD per the 2026-12-24 link-rot audit
+(link-rot-audit-2026-12-24.md FINDING 1) - re-probed this tick w/ 2 UAs spaced
+2.5 s: dated /news-events/alerts/* paths return 404 (one transient 503), the
+/alerts index 404s, wayback has zero copies. Durable replacements verified 200:
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog (canonical page) and
+https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+(feed JSON, already cited by corpus recs 24-27). The 12-17 hyphen/slash diagnosis
+above described the then-live state; the whole tree has since 404d (CISA news
+restructure).
