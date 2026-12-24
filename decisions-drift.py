@@ -38,7 +38,28 @@ COVERAGE = {
     'stable-record-ids-decision': 'Stable record ids',
     'category-scope-decision': 'Archive category scope',
     'entsoe-fingrid-api-keys': 'Wind-share data sources',  # added 2026-12-22: card 10
+    'subsea-cable-representation-decision': 'Subsea-cable cluster',  # added 2026-12-23: card 11
+    # added 2026-12-24 (decisions-page-refresh, backlog #41): cards 12-15
+    'corpus-enrichment-approval': 'Corpus enrichment',
+    'enrichment-batch-approval': 'Enrichment batch',
+    # FIX 2026-12-24 12:3x: lookup key is the thread TOPIC, not question text -
+    # the question-prefix key below can never match (key.startswith(k) backwards).
+    'wind-p1-ops-confirm': 'Wind P1 operationalization',
+    'USER DECISION (wind-p1-ops-confirm': 'Wind P1 operationalization',  # prefix (legacy, dead)
+    'wind-p2p3-fd-vs-level': 'Wind P2/P3',  # via id fallback (topic=None)
 }
+
+# Prefix-match support: a string open_thread whose full text is too long to
+# key verbatim (e.g. 'USER DECISION (wind-p1-ops-confirm, veto window ...)'
+# matches the key above by startswith). Added 2026-12-24.
+def _coverage_lookup(key, titles):
+    frag = COVERAGE.get(key)
+    if frag is not None:
+        return frag
+    for k, v in COVERAGE.items():
+        if key.startswith(k):
+            return v
+    return None
 
 
 def card_titles(html):
@@ -53,8 +74,8 @@ def coverage_check(state, titles):
     open_threads, uncovered, missing = [], [], []
     for t in state.get('open_threads', []):
         if isinstance(t, dict):
-            topic = t.get('topic', '?')
-            if 'resolved_at' in t or topic.startswith('RESOLVED'):
+            topic = t.get('topic') or t.get('id') or '?'  # id fallback 2026-12-24
+            if 'resolved_at' in t or str(topic).startswith('RESOLVED'):
                 continue
             key = topic
         else:
@@ -63,7 +84,7 @@ def coverage_check(state, titles):
                 continue
             key = 'CLOSED-CANDIDATE' if topic.startswith('CLOSED-CANDIDATE') else topic
         open_threads.append(topic)
-        frag = COVERAGE.get(key)
+        frag = _coverage_lookup(key, titles)
         if frag is None:
             uncovered.append(topic)
         elif not any(frag.lower() in ti.lower() for ti in titles):
@@ -129,9 +150,9 @@ def main():
     unresolved = []
     for t in (state.get('open_threads') or []):
         if isinstance(t, dict):
-            if 'resolved_at' in t or str(t.get('topic', '')).startswith('RESOLVED'):
+            if 'resolved_at' in t or str(t.get('topic') or t.get('id') or '').startswith('RESOLVED'):
                 continue
-            unresolved.append([t.get('topic', '?'), t.get('question', '')])
+            unresolved.append([t.get('topic') or t.get('id') or '?', t.get('question', '')])
         else:
             s = str(t)
             if s.startswith('RESOLVED'):

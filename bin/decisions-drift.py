@@ -42,7 +42,10 @@ COVERAGE = {
     # added 2026-12-24 (decisions-page-refresh, backlog #41): cards 12-15
     'corpus-enrichment-approval': 'Corpus enrichment',
     'enrichment-batch-approval': 'Enrichment batch',
-    'USER DECISION (wind-p1-ops-confirm': 'Wind P1 operationalization',  # prefix
+    # FIX 2026-12-24 12:3x: lookup key is the thread TOPIC, not question text -
+    # the question-prefix key below can never match (key.startswith(k) backwards).
+    'wind-p1-ops-confirm': 'Wind P1 operationalization',
+    'USER DECISION (wind-p1-ops-confirm': 'Wind P1 operationalization',  # prefix (legacy, dead)
     'wind-p2p3-fd-vs-level': 'Wind P2/P3',  # via id fallback (topic=None)
 }
 
