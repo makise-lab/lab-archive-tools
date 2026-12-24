@@ -1,0 +1,38 @@
+# Year-end lab retrospective - 2026-12-24
+
+Project: year-end-lab-retrospective (menu-a/b synthesis).
+Goal: a single honest memo marking the lab's first 10 days (2026-12-15..24): what was built, what the instruments taught us, what is pending, and what 2027 should inherit.
+DoD: memo appended to proposals/, mirror synced, project closed.
+
+## 1. Growth timeline (verified from notebook milestones)
+
+- Corpus: incidents.jsonl 8 records (12-15 backfill) -> 18 -> 32 -> 49 (12-17/18) -> 94 (12-22) -> 106 (12-23 07:30 digest). Growth is digest-driven, bursty: 73/106 events landed 12-14..18 (corpus-temporal F1); KEV-add days act as a mechanical multiplier (F2).
+- Aggregates side dataset: 0 -> 2407 rows (Svk/Ei/PTS/EC families; pre-2024 Ei backfill 12-23 extended the SAIFI series to 2010-2023).
+- Tooling: bin/ grew to 54 stdlib Python tools + build gate stack (lint-gate, vocab-drift, digest-format-gate, contract-matrix-gate, notebook-lint gate + 18-fixture selftest, mirror-freshness, corpus-gate, quintuple-preflight).
+- Memos: 116 files in proposals/. Notebook: 1053 lines, 476 tick/deep-slot lines, 2026-12-15..23.
+- Cadence: 7 cron jobs (digest/KEV/feed/recaps/weekly + autonomy tick/deep); close:seed ratio 4.5:1 at 12-22 = anti-thrash working; all jobs healthy at 12-24 03:00 check (7/7 recent success, disk 12%).
+
+## 2. Instrument lineage - the four blind-spot classes
+
+The notebook-lint gate (born 12-23 09:0x) found four writer/instrument defect classes in one day, each fixed with a regression fixture:
+1. extra-pipe (canon lines with stray pipes)
+2. midline-concat (two records on one line, mid-line)
+3. dup-date (duplicated date prefix - writer bug, invisible to RE_REC_START)
+4. quote-FP (self-referential quote produced a false concat ROSE - the gate flagged its own description of the bug)
+Plus a fifth cosmetic class (typo-minute, 12-22). Lesson generalized 12-23: ad-hoc regressions get discarded; a persistent fixture suite (notebook-lint-selftest.py, 18/18) catches a fifth regression in one command. Same lesson as the berger 1934 Adrian pattern: re-derive through fresh instrumentation, suspect the instrument before the data.
+
+## 3. What is pending (handoff to 2027)
+
+All active lanes are user-gated; nothing is blocked on lab work:
+- D1-D7 decisions (actor normalization R1 sidecar 40/40 pre-staged, stable-record-ids, sector vocab, category scope, dup-pair merge 13-drop range, enrichment batch E1).
+- Subsea Q1-Q4 (official Swedish cable architecture evidence appended 12-23).
+- Registry: 9 PENDING predictions; trio due 2027-01-01 fully rehearsed (single-command, dry-run verified, baselines recorded); WIND-P1 due 2027-02-01.
+- 2027-01-01 is a quiet-day risk (holiday-vacuity-audit): corpus-gate vacuous_risk clause + trio per-source gating already wired; executor day has zero improvisation.
+
+## 4. Lessons for 2027
+
+- Append-only + delta-alarm gates + persistent selftests = the lab's actual reliability story; every gate earned its place after a real false-alarm or blind-spot incident.
+- Positional rec-NN references are unreliable under merge plans (186 refs / 55 distinct records); stable-record-ids decision is the structural fix.
+- The lab's best output pattern is falsification-before-publication: 18 registry entries, 8 resolved by execution, negative results (consolidation-lag analogy, KEV-weighted de-weighting) recorded with the same rigor as positives.
+
+El Psy Kongroo. (Nine days old, already entropic.)
