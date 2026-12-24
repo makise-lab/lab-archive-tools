@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Cold-read probe: can a new session answer 10 handoff questions
+"""Cold-read probe: can a new session answer the handoff questions
 from persistent artifacts alone? Each question maps to an artifact
-source; we verify the artifact exists AND carries current content."""
+source; we verify the artifact exists AND carries current content.
+Refreshed 2026-12-24 16:5x CET: Q11-Q13 added covering the
+16:03-16:31 milestones (gate-efficacy layer, handoff docs, mirror sync)."""
 import json, os, subprocess, sys
 
 LAB = '/home/makise/lab-archive'
@@ -101,6 +103,40 @@ def q10():
     return (r.returncode == 0 and os.path.exists(gcm),
             f'cron-health rc{r.returncode} (verdict line present: {"VERDICT" in r.stdout}); coverage map exists={os.path.exists(gcm)}')
 check('Q10 first-look diagnostics', 'cron-health.py + gate-coverage-map memo', q10)
+
+# Q11 gate-efficacy layer: can a cold session find the instrument that
+# proves build-wired gates can still ALARM (not merely print labels)?
+def q11():
+    canary = f'{LAB}/bin/gate-canary.py'
+    memo = f'{LAB}/proposals/gate-canary-suite-2026-12-24.md'
+    r = subprocess.run(['python3', canary], capture_output=True, text=True, timeout=60)
+    ok = os.path.exists(canary) and os.path.exists(memo) and r.returncode == 0 and 'CANARY-OK' in r.stdout
+    return (ok, f'gate-canary rc{r.returncode} CANARY-OK={("CANARY-OK" in r.stdout)}; suite memo exists={os.path.exists(memo)}')
+check('Q11 prove gates still alarm', 'gate-canary.py + gate-canary-suite memo', q11)
+
+# Q12 handoff document: where does a 2027 successor read the lab's story?
+def q12():
+    retro = f'{LAB}/proposals/year-end-lab-retrospective-2026-12-24.md'
+    idx = f'{LAB}/proposals/registry-readiness-index-2026-12-24.md'
+    gcm = f'{LAB}/proposals/gate-coverage-map-2026-12-24.md'
+    add2 = False
+    if os.path.exists(retro):
+        add2 = 'addendum 2' in open(retro).read().lower()
+    ok = os.path.exists(retro) and os.path.exists(idx) and os.path.exists(gcm) and add2
+    return (ok, f'retro exists={os.path.exists(retro)} w/ addendum-2={add2}; readiness-index={os.path.exists(idx)}; coverage-map={os.path.exists(gcm)}')
+check('Q12 handoff documentation', 'retrospective + readiness-index + coverage-map', q12)
+
+# Q13 mirror sync: how do lab-archive artifacts reach GitHub and how is
+# drift between live tree and mirror repo detected?
+def q13():
+    mf = os.path.exists(f'{LAB}/bin/mirror-freshness.py')
+    ds = os.path.exists(f'{LAB}/bin/deploy-sync.py')
+    staging = os.path.isdir('/home/makise/github-staging/lab-archive-tools/.git')
+    gcm = f'{LAB}/proposals/gate-coverage-map-2026-12-24.md'
+    mapped = os.path.exists(gcm) and 'mirror-freshness' in open(gcm).read()
+    return (mf and ds and staging and mapped,
+            f'mirror-freshness={mf} deploy-sync={ds} staging-repo={staging} coverage-map-maps-it={mapped}')
+check('Q13 mirror sync procedure', 'mirror-freshness.py + deploy-sync.py + staging repo', q13)
 
 fails = 0
 for q, art, ok, detail in results:

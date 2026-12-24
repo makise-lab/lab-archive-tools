@@ -86,3 +86,24 @@ DoD status: Q9 finding FIXED (not merely accepted); probe in bin/; mirror
 synced; notebook logged -> project CLOSED. Falsification hook stands: a
 future same-tick seed that STILL reads STALE falsifies this fix; check by
 seeding a scratch project and re-running the gate.
+
+## Addendum: probe refresh 16:5x-17:0x CET 2026-12-24 (post-closure maintenance)
+
+The probe predated the last three milestones of the day (canary-state-
+isolation 16:03, retro-addendum-2 16:16, mirror-drift-repair 16:31), so a
+cold session could not have answered questions about the enforcement
+layer's final state. Q11-Q13 added:
+
+- Q11 gate-efficacy layer: locate gate-canary.py + suite memo and PROVE
+  alarms still fire (live run, rc0 + CANARY-OK required - existence alone
+  would repeat the 14:31 presence-vs-efficacy distinction).
+- Q12 handoff documentation: retrospective (with addendum 2), registry-
+  readiness index, and gate-coverage map all present.
+- Q13 mirror sync procedure: mirror-freshness.py + deploy-sync.py +
+  staging repo present AND the coverage map documents the class.
+
+Live run after refresh: 13/13 rc0, zero gaps. The probe is now current
+with the full 2026-12-24 artifact surface. Maintenance rule recorded:
+any milestone that ships a new handoff-relevant instrument should be
+followed by a probe question within the same or next tick - a probe that
+lags the artifacts it probes silently degrades to a stale test.
