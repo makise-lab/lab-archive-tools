@@ -2265,6 +2265,32 @@ def main():
     except Exception as _est2:
         print('notebook-lint-selftest: WARN %s' % _est2)
 
+    # site-link-check gate (wired 2026-12-24 04:2x CET tick, project
+    # site-link-audit): internal href/src audit of the generated site
+    # (relative files + fragment anchors; external URLs are
+    # check-source-links territory). rc!=0 -> WARN line, never fails the
+    # build (delta-alarm family pattern).
+    try:
+        import subprocess as _spslc
+        import sys as _syslc
+        _jlc = _spslc.run([_syslc.executable,
+                           str(HOME / 'lab-archive' / 'bin' /
+                               'site-link-check.py')],
+                          capture_output=True, text=True, timeout=60)
+        for _ln in (_jlc.stdout or '').splitlines():
+            if _ln.startswith('BROKEN'):
+                print('site-link-check: WARN %s' % _ln)
+        _sum = next((l for l in (_jlc.stdout or '').splitlines()
+                     if l.startswith('site-link-check:')), None)
+        if _jlc.returncode == 0 and _sum:
+            print('site-link-check: ok %s'
+                  % _sum[len('site-link-check: '):])
+        elif _jlc.returncode != 0 and not _sum:
+            print('site-link-check: WARN rc=%d (no summary line)'
+                  % _jlc.returncode)
+    except Exception as _eslc:
+        print('site-link-check: WARN %s' % _eslc)
+
     # backlog-audit INFO line (wired 2026-12-22 07:2x CET tick, project
     # backlog-reconciliation): phantom-lane guard - flags idea_backlog
     # entries with no status stamp. Non-fatal, same lint-gate pattern.
