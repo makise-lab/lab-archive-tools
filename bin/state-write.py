@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""state-write.py — WRITE-time contract guard for the autonomy state file.
+
+Origin: state-surface-contract-repair memo 2026-12-24 12:17. Three gate
+defects in one week (04:47 truncated read -> state-lint; 10:47 mislabeled
+projects -> projects-staleness; 12:17 mixed-shape backlog -> backlog-audit)
+all shared one pattern: state.json is written by ~60 ad-hoc tick recipes
+with no shape enforcement at WRITE time; the read-side gates (state-lint,
+backlog-audit, projects-staleness) catch drift one tick late. This tool is
+the writer layer: ticks update state.json THROUGH it, and the full document
+is validated against the contract before the atomic replace lands.
+
+Contract (same rules state-lint enforces on read, enforced here on write):
+  - last_tick          str | null
+  - recent             list[str], max 20 (oldest dropped with a notice)
+  - open_threads       list[dict] with str 'topic' + str 'question'
+  - active_projects    list[dict] with str 'name' + 'goal' + 'next_step'
+  - idea_backlog       list of str, or dict with 'id' + 'idea' (backlog-audit
+                       _to_text normalization contract)
+
+Subcommands:
+  validate [PATH]              validate an existing file (rc 0 / 3), default live state
+  set-last-tick ISO            set last_tick
+  push-recent LINE             append one line to recent (cap enforced)
+  update-project NAME JSON     merge JSON fields into the named active project
+  add-project NAME JSON        append a new active project (name/goal/next_step required)
+  add-thread TOPIC QUESTION    append an open_thread dict
+  add-backlog ENTRY            append a backlog entry (str or '{"id":...,"idea":...}')
+
+Every mutating subcommand: load -> apply -> validate -> atomic write
+(state.json.tmp + os.replace) -> read-back parse check. A rejected write
+leaves the file untouched (rc 2).
+
+Exit: 0 = ok, 2 = contract violation (write refused), 3 = validation findings.
+Usage: state-write.py <subcommand> [args] [--state PATH]
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+HOME = Path.home()
+STATE = HOME / '.hermes' / 'cache' / 'autonomy' / 'state.json'
+MAX_RECENT = 20
+
+REQUIRED_KEYS = ('last_tick', 'recent', 'open_threads', 'active_projects',
+                 'idea_backlog')
+
+
+def _is_str_list(x):
+    return isinstance(x, list) and all(isinstance(i, str) for i in x)
+
+
+def validate_state(doc):
+    """Return list of contract findings for a parsed state document."""
+    f = []
+    if not isinstance(doc, dict):
+        return ['TOP-LEVEL not a dict (%s)' % type(doc).__name__]
+    for k in REQUIRED_KEYS:
+        if k not in doc:
+            f.append('MISSING-KEY %s' % k)
+    lt = doc.get('last_tick')
+    if 'last_tick' in doc and not (lt is None or isinstance(lt, str)):
+        f.append('last_tick not str|null (%s)' % type(lt).__name__)
+    rec = doc.get('recent')
+    if 'recent' in doc:
+        if not _is_str_list(rec):
+            f.append('recent not list[str]')
+        elif len(rec) > MAX_RECENT:
+            f.append('recent over cap %d > %d' % (len(rec), MAX_RECENT))
+    th = doc.get('open_threads')
+    if 'open_threads' in doc:
+        if not isinstance(th, list):
+            f.append('open_threads not list')
+        else:
+            for i, t in enumerate(th):
+                if not isinstance(t, dict):
+                    f.append('open_threads[%d] not dict (%s)' % (i, type(t).__name__))
+                else:
+                    for key in ('topic', 'question'):
+                        if not isinstance(t.get(key), str):
+                            f.append('open_threads[%d] missing str %s' % (i, key))
+    ap = doc.get('active_projects')
+    if 'active_projects' in doc:
+        if not isinstance(ap, list):
+            f.append('active_projects not list')
+        else:
+            for i, p in enumerate(ap):
+                if not isinstance(p, dict):
+                    f.append('active_projects[%d] not dict (%s)' % (i, type(p).__name__))
+                else:
+                    for key in ('name', 'goal', 'next_step'):
+                        if not isinstance(p.get(key), str):
+                            f.append('active_projects[%d] missing str %s' % (i, key))
+    ib = doc.get('idea_backlog')
+    if 'idea_backlog' in doc:
+        if not isinstance(ib, list):
+            f.append('idea_backlog not list')
+        else:
+            for i, e in enumerate(ib):
+                if isinstance(e, str):
+                    continue
+                if isinstance(e, dict) and isinstance(e.get('id'), str) \
+                        and isinstance(e.get('idea'), str):
+                    continue
+                f.append('idea_backlog[%d] not str and not {id,idea} dict (%s)'
+                         % (i, type(e).__name__))
+    return f
+
+
+def load(path):
+    raw = path.read_text(encoding='utf-8')
+    return json.loads(raw)
+
+
+def atomic_write(path, doc):
+    tmp = path.with_suffix('.json.tmp')
+    text = json.dumps(doc, indent=1, ensure_ascii=False) + '\n'
+    fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+    try:
+        os.write(fd, text.encode('utf-8'))
+    finally:
+        os.close(fd)
+    os.replace(str(tmp), str(path))
+    # read-back parse check (truncation class, 2026-12-22 04:47)
+    json.loads(path.read_text(encoding='utf-8'))
+
+
+def commit(path, doc):
+    findings = validate_state(doc)
+    if findings:
+        for x in findings:
+            print('state-write: REFUSED %s' % x)
+        return 2
+    atomic_write(path, doc)
+    print('state-write: committed %s (validate ok)' % path)
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('sub', choices=['validate', 'set-last-tick', 'push-recent',
+                                    'update-project', 'add-project',
+                                    'add-thread', 'add-backlog'])
+    ap.add_argument('args', nargs='*')
+    ap.add_argument('--state', default=str(STATE))
+    a = ap.parse_args()
+    path = Path(a.state)
+    doc = load(path)
+
+    if a.sub == 'validate':
+        f = validate_state(doc)
+        if f:
+            for x in f:
+                print('state-write: %s' % x)
+            return 3
+        print('state-write: validate OK')
+        return 0
+
+    if a.sub == 'set-last-tick':
+        if len(a.args) != 1:
+            print('state-write: set-last-tick needs ISO arg'); return 2
+        doc['last_tick'] = a.args[0]
+
+    elif a.sub == 'push-recent':
+        if len(a.args) != 1:
+            print('state-write: push-recent needs LINE arg'); return 2
+        rec = doc.setdefault('recent', [])
+        rec.append(a.args[0])
+        if len(rec) > MAX_RECENT:
+            dropped = len(rec) - MAX_RECENT
+            doc['recent'] = rec[-MAX_RECENT:]
+            print('state-write: recent over cap, dropped %d oldest' % dropped)
+
+    elif a.sub == 'update-project':
+        if len(a.args) != 2:
+            print('state-write: update-project needs NAME JSON'); return 2
+        name, patch = a.args[0], json.loads(a.args[1])
+        if not isinstance(patch, dict):
+            print('state-write: patch must be a JSON object'); return 2
+        hit = False
+        for p in doc.get('active_projects', []):
+            if isinstance(p, dict) and p.get('name') == name:
+                p.update(patch)
+                hit = True
+        if not hit:
+            print('state-write: no active project named %r' % name); return 2
+
+    elif a.sub == 'add-project':
+        if len(a.args) != 2:
+            print('state-write: add-project needs NAME JSON'); return 2
+        name, spec = a.args[0], json.loads(a.args[1])
+        if not isinstance(spec, dict):
+            print('state-write: spec must be a JSON object'); return 2
+        spec.setdefault('name', name)
+        if any(isinstance(p, dict) and p.get('name') == name
+               for p in doc.get('active_projects', [])):
+            print('state-write: project %r already exists' % name); return 2
+        doc.setdefault('active_projects', []).append(spec)
+
+    elif a.sub == 'add-thread':
+        if len(a.args) != 2:
+            print('state-write: add-thread needs TOPIC QUESTION'); return 2
+        doc.setdefault('open_threads', []).append(
+            {'topic': a.args[0], 'question': a.args[1]})
+
+    elif a.sub == 'add-backlog':
+        if len(a.args) != 1:
+            print('state-write: add-backlog needs ENTRY'); return 2
+        entry = a.args[0]
+        try:
+            entry = json.loads(entry)
+        except json.JSONDecodeError:
+            pass  # plain string entry is valid
+        doc.setdefault('idea_backlog', []).append(entry)
+
+    return commit(path, doc)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
