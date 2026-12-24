@@ -39,7 +39,19 @@ import json
 import os
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+    _TZ = ZoneInfo('Europe/Stockholm')
+except Exception:  # documented December fallback pattern
+    from datetime import timezone, timedelta
+    _TZ = timezone(timedelta(hours=1))
+
+
+def _now_iso_stockholm():
+    return datetime.now(_TZ).isoformat(timespec='seconds')
 
 HOME = Path.home()
 STATE = HOME / '.hermes' / 'cache' / 'autonomy' / 'state.json'
@@ -195,6 +207,9 @@ def main():
         if not isinstance(spec, dict):
             print('state-write: spec must be a JSON object'); return 2
         spec.setdefault('name', name)
+        # seeded_at stamp (Q9 fix, 2026-12-24): projects-staleness.py reads
+        # this to suppress the same-tick false STALE on freshly seeded projects.
+        spec.setdefault('seeded_at', _now_iso_stockholm())
         if any(isinstance(p, dict) and p.get('name') == name
                for p in doc.get('active_projects', [])):
             print('state-write: project %r already exists' % name); return 2

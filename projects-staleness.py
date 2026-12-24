@@ -115,6 +115,36 @@ def last_mention(notebook_lines, name, cutoff):
     return latest_in, latest_any
 
 
+def parse_seeded(s):
+    """Parse a seeded_at ISO timestamp to naive Stockholm-comparable datetime.
+
+    Added 2026-12-24 (handoff-reconstruction-test step 2): fixes the Q9
+    chicken-and-egg class - a project seeded via state-write.py add-project
+    is flagged STALE in the SAME tick, before its notebook line can land.
+    state-write now stamps seeded_at; a seeded_at inside the window counts
+    as a fresh progress signal (the seed IS the progress event).
+    """
+    if not isinstance(s, str) or not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is not None:
+        # normalize to Stockholm wall time (state-write stamps tz-aware)
+        dt = dt.astimezone(_tzinfo_local()).replace(tzinfo=None)
+    return dt
+
+
+def _tzinfo_local():
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo('Europe/Stockholm')
+    except Exception:
+        from datetime import timezone, timedelta
+        return timezone(timedelta(hours=1))
+
+
 def check(state_path, notebook_path, hours):
     findings = []
     try:
@@ -134,7 +164,7 @@ def check(state_path, notebook_path, hours):
         print('projects-staleness: WARN notebook unreadable (%s)'
               % type(e).__name__)
         return 0
-    n_exempt = n_fresh = 0
+    n_exempt = n_fresh = n_seeded = 0
     for p in projects:
         if not isinstance(p, dict):
             continue
@@ -147,12 +177,20 @@ def check(state_path, notebook_path, hours):
         latest_in, latest_any = last_mention(nb_lines, name, cutoff)
         if latest_in:
             n_fresh += 1
-        else:
-            ref = latest_any.strftime('%Y-%m-%d %H:%M') if latest_any else 'NONE'
-            findings.append('STALE %s last-mention %s (>%dh)' % (name, ref, hours))
-    print('projects-staleness: %d active, %d fresh, %d user-waiting exempt, '
-          '%d stale (window %dh)' % (len(projects), n_fresh, n_exempt,
-                                     len(findings), hours))
+            continue
+        # seeded_at grace (Q9 fix, handoff-reconstruction-test step 2):
+        # a project seeded via state-write.py add-project carries seeded_at;
+        # the seed itself is a progress event, so a seeded_at inside the
+        # window suppresses the same-tick false STALE.
+        sa = parse_seeded(p.get('seeded_at'))
+        if sa and sa >= cutoff:
+            n_seeded += 1
+            continue
+        ref = latest_any.strftime('%Y-%m-%d %H:%M') if latest_any else 'NONE'
+        findings.append('STALE %s last-mention %s (>%dh)' % (name, ref, hours))
+    print('projects-staleness: %d active, %d fresh, %d seeded-fresh, '
+          '%d user-waiting exempt, %d stale (window %dh)'
+          % (len(projects), n_fresh, n_seeded, n_exempt, len(findings), hours))
     for f in findings:
         print('projects-staleness: %s' % f)
     return 3 if findings else 0
@@ -219,6 +257,33 @@ def selftest():
         good = (rc == 0 and 'WARN' in buf.getvalue())
         ok &= good
         print('selftest branch5 state-unreadable-degrades: %s' % ('PASS' if good else 'FAIL rc=%d' % rc))
+
+        # branch 6: seeded_at inside window, zero mentions -> rc0 seeded-fresh
+        # (Q9 fix: same-tick seed must not read as abandonment)
+        seeded_now = now_stockholm().isoformat(timespec='seconds')
+        sp.write_text(json.dumps({'active_projects': [
+            {'name': 'epsilon-proj', 'goal': 'g', 'next_step': 'advance',
+             'seeded_at': seeded_now}]}))
+        np_.write_text('%s CET | tick | menu-e | unrelated lane | x\n' % fresh)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = check(sp, np_, 48)
+        good = (rc == 0 and 'seeded-fresh' in buf.getvalue())
+        ok &= good
+        print('selftest branch6 seeded-fresh: %s' % ('PASS' if good else 'FAIL rc=%d out=%s' % (rc, buf.getvalue().strip())))
+
+        # branch 7: seeded_at OLD (outside window), zero mentions -> STALE
+        # (the grace must not become a permanent exemption)
+        seeded_old = (now_stockholm() - timedelta(hours=72)).isoformat(timespec='seconds')
+        sp.write_text(json.dumps({'active_projects': [
+            {'name': 'zeta-proj', 'goal': 'g', 'next_step': 'advance',
+             'seeded_at': seeded_old}]}))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = check(sp, np_, 48)
+        good = (rc == 3 and 'STALE zeta-proj' in buf.getvalue())
+        ok &= good
+        print('selftest branch7 seeded-at-expired-stale: %s' % ('PASS' if good else 'FAIL rc=%d out=%s' % (rc, buf.getvalue().strip())))
 
     print('selftest: %s' % ('ALL PASS' if ok else 'FAILURES'))
     return 0 if ok else 1
