@@ -91,7 +91,7 @@ REGISTRY = [
         "statement": "DK legal cadence (bekendtgorelse 248545 annual assessments from 2026 + biannual exercise obligation) produces >=1 PUBLISHED public exercise document or sector assessment from Energinet/Energistyrelsen by 2027-12-31; else codified cadence does not by itself restore Layer-A visibility.",
         "source": "nordic-ci-comparison-2026-12-21.md",
         "deadline": "2028-01-01",
-        "deadline_note": "check after 2027 closes",
+        "deadline_note": "check after 2027 closes. REHEARSAL 2026-12-24 (early execution, see proposals/nord-dk-aar-rehearsal-2026-12-24.md): pre-deadline survey - cadence verified verbatim (BEK 260 af 6/3-2025: S86/99 annual RVA first 2026, S89/101 biannual exercises, S90 five-year plan); 5 published artifact classes already exist (public Risk-Preparedness Plan ens.dk/media/26, Final RPP 2026-01-14, Redegorelse for elforsyningsikkerhed 2026, halvarsrapport 2026, ENS exercise vejledning) BUT cadence-attributable status of the first S86/99 RVA (due 2026-03-01) UNCONFIRMED - that distinction is the informative variable. Prediction expected CONFIRMED; status NOT flipped (early-flip discipline). 2028-01-01 check = pinned 4-step protocol in memo sec.5; CONFIRMED iff >=1 published+public document attributable to the S86/99/89/101 cadence.",
         "check": "manual source check: Energinet/Energistyrelsen/Brs published documents (web survey)",
         "status": "PENDING",
     },
