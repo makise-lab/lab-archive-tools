@@ -61,4 +61,4 @@ to behave as the 2026-12-18 comment in the tool predicts.
 
 - py_compile all 22: ok. Live runs: rc0 where noted.
 - 451 fix: probe() live-verified (BLOCKED 451; 404 regression intact).
-- Mirror sync: lab-archive-tools f4a41fd pushed, gh-api verified 05:3x CET.
+- Mirror sync: lab-archive-tools f4a41fd pushed, gh-api verified 05:2x CET.
