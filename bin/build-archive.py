@@ -2148,6 +2148,21 @@ def main():
     except Exception as _ed:
         print('decisions-drift: WARN %s' % _ed)
 
+    # brief-numbers gate (wired 2026-12-24 10:1x CET tick): the pending-
+    # decision brief's corpus-count claims went stale 3x in 24 h (94->106->
+    # 120) while the digest kept appending; the decision-decay memo (12-22)
+    # predicted the recurrence. This gate alarms when the live corpus has
+    # grown past the brief's latest claim. Same non-fatal pattern.
+    try:
+        import subprocess as _spb
+        import sys as _sysb
+        _rb = _spb.run([_sysb.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'brief-numbers-check.py')],
+                       capture_output=True, text=True, timeout=30)
+        print((_rb.stdout or _rb.stderr).strip() or 'brief-numbers-check: rc=%d' % _rb.returncode)
+    except Exception as _eb:
+        print('brief-numbers-check: WARN %s' % _eb)
+
     # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
     # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
     # synthesis memo #3; proposals/citation-index-2026-12-18.md). Prints how
