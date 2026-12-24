@@ -107,3 +107,19 @@ bin/kev-cadence.py; SC-CONC bin/source-concentration.py --recent-days 14;
 FRR-RERUN bin/svk-frr-backfill.py && bin/frr-trend.py), dry-run verified
 rc0, and baseline-recorded (51 / 0.0264 / full R1-R3 reproduction).
 Executor day 2027-01-01: zero improvisation remaining.
+
+## Addendum (2026-12-24 04:4x CET) — trio-executor.py: one-command executor day
+
+bin/trio-executor.py SHIPPED (menu-e): the 2027-01-01 executor day collapses
+from three manual tool invocations to ONE command:
+  python3 ~/lab-archive/bin/trio-executor.py
+Runs KEV-DEC (kev-cadence.py) -> SC-CONC (source-concentration.py --recent-days 14)
+-> FRR-RERUN (svk-frr-backfill.py && frr-trend.py), prints a structured
+EXECUTOR REPORT (per-check rc + verdict key-lines, Stockholm-time header),
+stops on first FAIL unless --keep-going; exit 0 = all green.
+Dry-run 2026-12-24 04:46 CET: 4 checks run, 0 failed, rc0 — and every
+baseline reproduced EXACTLY (Dec-2026 KEV count 51; SC-CONC HHI 0.0264 n=105
+NOISE; frr-trend SE1/up +1.10/mo, SE3/down 12/12 +0.62 — identical to the
+12-23 rehearsal and 12-19 memo numbers). Idempotent (backfill dedup-skips all
+2407-window rows). Registry status fields untouched; the curated check: lines
+remain valid — trio-executor is the executor-day ENTRY POINT that calls them.
