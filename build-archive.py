@@ -1864,6 +1864,30 @@ def main():
                   else 'surface-drift: ' + _last)
     except Exception as _esd:
         print('surface-drift: WARN %s' % _esd)
+    # tool-smoke gate (wired 2026-12-25 09:3x CET tick, tool-smoke-suite
+    # step 2): LOCAL-class execution-efficacy sweep (~5s, 25 tools). Asks
+    # whether instruments still RUN (counterpart to reach maps); alarm content
+    # is the gates' job, rc!=1 here is the FAIL/TIMEOUT/CRASH alarm. Non-fatal.
+    try:
+        import subprocess as _spt, sys as _syst
+        _ts = _spt.run([_syst.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'tool-smoke.py')],
+                       capture_output=True, text=True, timeout=120)
+        _ts_lines = ((_ts.stdout or '').strip().splitlines())
+        _ts_sum = _ts_lines[-1] if _ts_lines else '?'
+        if not _ts_sum.startswith('tool-smoke:'):
+            _ts_sum = 'tool-smoke: ' + _ts_sum
+        if _ts.returncode not in (0, 1):
+            print('tool-smoke: WARN ' + _ts_sum)
+        elif _ts.returncode == 1:
+            print(_ts_sum)
+            for _l in _ts_lines:
+                if 'FAIL' in _l or 'TIMEOUT' in _l or 'CRASH' in _l:
+                    print('tool-smoke:   ' + _l.strip())
+        else:
+            print(_ts_sum)
+    except Exception as _ets:
+        print('tool-smoke: WARN %s' % _ets)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.

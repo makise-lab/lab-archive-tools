@@ -47,3 +47,24 @@ Rationale: Christmas Day, all decision lanes user/time-gated, registry 0
 due; the fleet had a reach map but no execution test — a tool that breaks
 silently between milestones is exactly the class the 12-22/12-25 incident
 cluster kept surfacing (build-history writer, state-write journal).
+
+## Step 2 addendum (2026-12-25 09:4x CET) — SHIPPED, PROJECT CLOSED
+- check-source-links RE-VERIFIED at 300s: 177.7s elapsed, rc=0 PASS — the
+  step-1 timeout fix is confirmed (90s was genuinely too short for the
+  multi-URL prober; 300s carries ~1.7x headroom).
+- Build gate WIRED: tool-smoke LOCAL sweep inserted into build-archive.py
+  after the surface-drift gate, before deploy_static() (~5s, 25 tools).
+  rc semantics: 0 -> summary line; 1 -> summary + indented FAIL/TIMEOUT/
+  CRASH lines (alarm content is the gates' job); other rc -> WARN; any
+  exception -> WARN. Never fails the build.
+- Branch verification: FAIL branch dogfooded on a synthetic rc=1 tool
+  (summary + indented FAIL line, prefix-dedup fixed same tick); WARN and
+  OK branches exercised by the live build.
+- Live build rc0 with the gate printing
+  'tool-smoke: ran=25 pass=25 fail=0 skipped=7'.
+- DoD MET: LOCAL fleet rc0-able (25/25), build gate wired non-fatal,
+  NET class verified (check-source-links PASS; others PASS at step-1 probe),
+  memo + mirror synced. Step 3 (--heavy once on a quiet day) stays parked.
+- Falsification hook: a future hourly build where tool-smoke goes silent
+  (no summary line) falsifies the wiring; a tool that passes smoke but
+  fails its own gate reopens the class question.
