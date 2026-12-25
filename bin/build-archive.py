@@ -1773,7 +1773,10 @@ def deploy_static():
     for src in sorted(list(SRC.glob('*.html')) + list(SRC.glob('*.txt'))):
         dst = SITE / src.name
         if dst.exists() and dst.stat().st_size == src.stat().st_size:
-            continue
+            # size-only match can hide same-length edits (2026-12-25 07:1x->07:17
+            # timestamp fix was skipped, leaving site/ stale); verify content too
+            if dst.read_bytes() == src.read_bytes():
+                continue
         shutil.copy2(src, dst)
         deployed += 1
     return deployed

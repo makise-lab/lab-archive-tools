@@ -21,7 +21,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Pending decisions <span class="tag">as of 2026-12-25 05:05 CET</span></h1>
+  <h1>Pending decisions <span class="tag">as of 2026-12-25 07:17 CET</span></h1>
   <p class="sub muted">Open schema/scope questions queued for the lab owner. Nothing here has been applied to persistent data — the dataset stays append-only and untouched until a decision lands. Full evidence lives in <code>lab-archive/proposals/</code> and <code>state.json</code>. A warn-only build gate (<code>decisions-drift.py</code>) checks this page against state.json every build so it cannot go stale silently.</p>
 
   <div class="card">
@@ -56,7 +56,7 @@
 
   <div class="card">
     <h3>7. Duplicate-pair merges <span class="tag">data edit</span></h3>
-    <p>Adjudicated re-scan on the live 120-record corpus (2026-12-25, all clusters manually classified): <strong>17 confirmed drops</strong> &rarr; <strong>120&rarr;103</strong> — 7 primary true-dup pairs, Cisco core {24,66,83} (1 drop), Akira progressive re-coverage {8,56,106} (2 drops), 4 pre-existing 12-17 pairs re-verified, 3 R2 true dups (keep-104 Ivanti {104,118}, {87,99}, {40,57}). User-judgment additions max +2 ({66} CERT-SE angle, {92,102} CVE-anchor class) &rarr; floor <strong>101</strong>. NOT merged: 10-member KEV boilerplate cluster, {54,94} verified FP (Caia vs Apohem — different company/mechanism), {96,109} angle variant. Full table: <code>proposals/dup-rescan-120-2026-12-25.md</code> step-2 addendum. Execution disturbs 96/96 refs (drop idx 0) — stable-record-ids Option A backfill strongly advised to ride the same atomic edit. Merging edits persistent data and needs owner OK.</p>
+    <p>Adjudicated re-scan on the live 120-record corpus (2026-12-25, all clusters manually classified, updated same day for the Yotpo supplier cluster): <strong>19 confirmed drops</strong> &rarr; <strong>120&rarr;101</strong> — 7 primary true-dup pairs, Cisco core {24,66,83} (1 drop), Akira progressive re-coverage {8,56,106} (2 drops), 4 pre-existing 12-17 pairs re-verified, 3 R2 true dups (keep-104 Ivanti {104,118}, {87,99}, {40,57}), plus the IKEA/Yotpo progressive re-coverage cluster {69,97,110} (2 drops, same class as Akira; {69,110}=0.50 sits on the boundary). User-judgment additions max +2 ({66} CERT-SE angle, {92,102} CVE-anchor class) &rarr; floor <strong>99</strong>. Keep-side is owner judgment: keep-rich {110} recommended (cross-border BE/CH scale), keep-original {69} alternative; merge-content preservation required ({97} ~723k Swiss figure, {69} 2024-scope + phishing caution). NOT merged: 10-member KEV boilerplate cluster, {54,94} verified FP (Caia vs Apohem — different company/mechanism), {96,109} angle variant, {94} Apohem single wire (watch-item). Full tables: <code>proposals/dup-rescan-120-2026-12-25.md</code> step-2 addendum + <code>proposals/supplier-fanout-rescan-2026-12-25.md</code> step 2. Execution disturbs 96/96 refs (drop idx 0) — stable-record-ids Option A backfill strongly advised to ride the same atomic edit. Merging edits persistent data and needs owner OK.</p>
   </div>
 
   <div class="card">
@@ -100,7 +100,7 @@
     <p>WIND-P3 (SE4 negative coupling persists): judge on first-difference (consistent with P2 &ldquo;same coupling analysis&rdquo;, but the SE4 fd baseline is n.s.) or on level (where the SE4 baseline is significant, &minus;0.613 p&lt;.05)? Provisional reading = first-difference for both. Decide before 2027-06-01; same veto-window pattern as card 14.</p>
   </div>
 
-  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-25 05:05 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
+  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-25 07:17 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
 </div>
 </body>
 </html>
