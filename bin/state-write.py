@@ -150,13 +150,27 @@ def atomic_write(path, doc):
     json.loads(path.read_text(encoding='utf-8'))
 
 
-def commit(path, doc):
+def commit(path, doc, sub=''):
     findings = validate_state(doc)
     if findings:
         for x in findings:
             print('state-write: REFUSED %s' % x)
         return 2
     atomic_write(path, doc)
+    # write journal (adoption-bypass instrumentation, 2026-12-25 tick):
+    # append-only record of every tool-mediated write. state-lint.py
+    # compares state.json mtime against the last entry; a state file
+    # newer than the last journaled write means something wrote it
+    # outside this tool (the 08:18 dict-in-recent class).
+    try:
+        import time as _t
+        entry = {'ts': _now_iso_stockholm(), 'epoch': round(_t.time(), 3),
+                 'sub': sub, 'path': str(path)}
+        jpath = path.with_name('state-write-journal.jsonl')
+        with open(str(jpath), 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + '\n')
+    except OSError as e:
+        print('state-write: journal append failed (%s) - non-fatal' % e)
     print('state-write: committed %s (validate ok)' % path)
     return 0
 
@@ -264,7 +278,7 @@ def main():
             return 0
         print('state-write: fix-recent-shape: repaired %d entries' % repaired)
 
-    return commit(path, doc)
+    return commit(path, doc, a.sub)
 
 
 if __name__ == '__main__':

@@ -80,6 +80,35 @@ def lint(path):
             for k in ('name', 'goal', 'next_step'):
                 if not isinstance(p.get(k), str):
                     findings.append('active_projects[%d].%s missing/not-str' % (i, k))
+
+    # BYPASS-SUSPECTED (adoption-bypass instrumentation, 2026-12-25):
+    # if a write journal exists next to the state file and state.json's
+    # mtime is newer than the last journaled tool write (+5s tolerance),
+    # something wrote the state file outside state-write.py. Journal
+    # absent => skip (pre-instrumentation baseline, no false alarm).
+    try:
+        jpath = path.with_name('state-write-journal.jsonl')
+        if jpath.exists():
+            last_epoch = None
+            for line in jpath.read_text(encoding='utf-8').splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    e = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(e.get('epoch'), (int, float)):
+                    last_epoch = float(e['epoch'])
+            if last_epoch is not None:
+                sm = path.stat().st_mtime
+                if sm > last_epoch + 5.0:
+                    findings.append(
+                        'BYPASS-SUSPECTED state.json mtime %.0f newer than '
+                        'last journaled write %.0f (written outside '
+                        'state-write.py?)' % (sm, last_epoch))
+    except OSError:
+        pass
     return findings
 
 
