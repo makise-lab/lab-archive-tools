@@ -1,0 +1,456 @@
+{
+ "generated": "2026-12-25T14:48:44Z",
+ "tool": "hook-verdicts.py step3 (condition-level adjudication)",
+ "total": 36,
+ "counts_by_status": {
+  "FIRED": 3,
+  "FIRED-PARTIAL": 2,
+  "FIRED-ADJACENT": 1,
+  "NOT-FIRED": 1,
+  "PENDING": 13,
+  "PENDING-UNPINNED": 1,
+  "SUPERSEDED": 1,
+  "EXTRACTION-FP": 14
+ },
+ "coverage": {
+  "inventory_items": 36,
+  "verdicts": 36,
+  "missing_verdict": [],
+  "orphan_verdict": [],
+  "complete": true
+ },
+ "live_hooks": [
+  {
+   "key": "actor-vocab-drift-2026-12-22.md:30",
+   "status": "PENDING-UNPINNED",
+   "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook."
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:37",
+   "status": "PENDING",
+   "condition": "(a) a future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer; (b) a caller broken by verdict 'guard' falsifies the non-fatal design; (c) a symlinked notebook path resolving differently false-positives the provenance check."
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:126",
+   "status": "PENDING",
+   "condition": "A future coldread-probe failure whose root cause classifies as 'the memo layer carries information the artifact chain does not' falsifies the mapping's direction."
+  },
+  {
+   "key": "default-credential-longtail-2026-12-18.md:83",
+   "status": "PENDING",
+   "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane."
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:116",
+   "status": "PENDING",
+   "condition": "Row C re-open trigger: a 3rd post-adoption state shape defect (contract-hole escalation, per the 13:16 hook) re-opens the decision."
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:127",
+   "status": "PENDING",
+   "condition": "Project-level completeness: any future failure class observed in the notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2 falsifies the map's completeness; it gets added as row 22+ and the project reopens for one tick."
+  },
+  {
+   "key": "notebook-activity-profile-2026-12-24.md:57",
+   "status": "PENDING",
+   "condition": "Any future role-drift alarm firing on a post-12-23 line [with the specific profiled cause] falsifies the profile."
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:66",
+   "status": "PENDING",
+   "condition": "(1) any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing); (2) if R1 executes and the next dissolution-check still lists them ORPHAN-DEAD, the move was incomplete."
+  },
+  {
+   "key": "state-surface-contract-repair-2026-12-24.md:69",
+   "status": "PENDING",
+   "condition": "(a) backlog-audit printing a WARN line whose text is a Python exception name (not a verdict) = normalization regressed; (b) projects-staleness reporting 0 exempt while >=1 project text contains 'dormant'/'CLOSED' = EXEMPT_RE wiring broke."
+  },
+  {
+   "key": "state-write-adoption-bypass-2026-12-25.md:50",
+   "status": "PENDING",
+   "condition": "(1) any future tick writing a non-str `recent` entry AND state-lint passing it clean = read-side gate hole; (2) fix-recent-shape losing information = serialization unsound."
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:58",
+   "status": "PENDING",
+   "condition": "(1) a future site-only edit surviving a build UNDETECTED falsifies the mtime+hash comparison; (2) deploy_static() gaining a delete/reconcile direction changes ORPHAN-SITE-ONLY semantics; (3) a new build-derived page missing from DERIVED raises a false ORPHAN-SITE-ONLY alarm."
+  },
+  {
+   "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
+   "status": "PENDING",
+   "condition": "Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test."
+  },
+  {
+   "key": "tool-smoke-suite-2026-12-25.md:68",
+   "status": "PENDING",
+   "condition": "A future hourly build where tool-smoke goes silent [and the silence goes unnoticed] falsifies the suite's visibility."
+  },
+  {
+   "key": "tool-smoke-suite-2026-12-25.md:80",
+   "status": "PENDING",
+   "condition": "Falsification hooks unchanged: a future build where the tool-smoke line [is missing/silent]."
+  }
+ ],
+ "results": [
+  {
+   "key": "actor-vocab-drift-2026-12-22.md:30",
+   "file": "actor-vocab-drift-2026-12-22.md",
+   "line": 30,
+   "class": "section",
+   "status": "PENDING-UNPINNED",
+   "live": true,
+   "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook.",
+   "note": "Precondition false: digest prompt f4e3df0aaee7 still reads 'actors (array, may be empty)'; the Option-C convention was never pinned (lives only in the memo). Hook cannot fire until the pin lands. Open user thread."
+  },
+  {
+   "key": "alarm-ledger-instrument-2026-12-25.md:76",
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 76,
+   "class": "section",
+   "status": "FIRED-PARTIAL",
+   "live": false,
+   "condition": "A: any gate printing WARN/FAIL with NO ledger line for the same build falsifies wiring. B: ledger gate-count diverging from the gate-existence matrix falsifies inventory. C: a ledger-based census disagreeing with a notebook-regex census falsifies one method; adjudicate before trusting either.",
+   "note": "Closeout 14:04 CET: A (--gaps) ran clean, B (gate matrix) no-vanish PASS. C fired: alarm-census-crosscheck (12:16) found 5/6 structural + 1 GENUINE divergence (validate DRIFT-16-findings never narrated), adjudicated in favour of the ledger. Section composite FIRED-PARTIAL (only sub-hook C fired)."
+  },
+  {
+   "key": "alarm-ledger-instrument-2026-12-25.md:48",
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 48,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'its cross-check (falsification hook C below).'",
+   "note": "Prose fragment referencing hook C; not self-contained. Real hooks live at :76 (section) and the crosscheck instrument."
+  },
+  {
+   "key": "alarm-ledger-instrument-2026-12-25.md:103",
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 103,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'twin works on real pathology... Falsification hook A check deferred to the'",
+   "note": "Fragment deferring hook A; not a standalone condition."
+  },
+  {
+   "key": "alarm-ledger-instrument-2026-12-25.md:124",
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 124,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) '--gaps (falsification hook A:'",
+   "note": "Fragment; hook A lives at :76."
+  },
+  {
+   "key": "alarm-ledger-instrument-2026-12-25.md:131",
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 131,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'then hook-C cross-check vs any future census. Falsification hook A'",
+   "note": "Fragment; hooks live at :76."
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:14",
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 14,
+   "class": "inline",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "IF Step 2 finds yield ~= 100% for every gate THEN the alarm set is uniformly informative.",
+   "note": "Measured yield 54% (13/24), NOT ~100% -> antecedent false, hypothesis resolved against. Closed."
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:122",
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 122,
+   "class": "inline",
+   "status": "FIRED-PARTIAL",
+   "live": false,
+   "condition": "DoD falsification hook: any gate-family at raw yield 0.00 partially falsifies the DoD.",
+   "note": "5 gate-families at raw yield 0.00; recorded in memo close-out. Fired (partial)."
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:147",
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 147,
+   "class": "inline",
+   "status": "FIRED",
+   "live": false,
+   "condition": "Refined hook: watch for a rung-3 check that is permanently self-satisfying (the failure mode to watch).",
+   "note": "FIRED: the SELF-REFERENCE FP class is the confirmed instance - 6/7 FA alarm lines are instruments tripping on the lab's own output (alarm-yield close-out). Rung-3 self-satisfaction observed."
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:152",
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 152,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'Falsification hooks: (a) \"yield ~= 100% for every gate\" -'",
+   "note": "Restatement of hook (a) already tracked at :14. Duplicate fragment."
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:37",
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 37,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "(a) a future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer; (b) a caller broken by verdict 'guard' falsifies the non-fatal design; (c) a symlinked notebook path resolving differently false-positives the provenance check.",
+   "note": "Guard shipped 14:18 CET AFTER the #2 clobber (13:00 build, fixture run 12:31:43Z). No post-guard fixture-contamination ROSE, caller breakage, or symlink false-positive observed. All three sub-hooks live."
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:9",
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 9,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(DoD line) 'Definition of done: final memo shipped + mirror gh-api verified + falsification hook'",
+   "note": "DoD reference, not the hook itself."
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:64",
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 64,
+   "class": "inline",
+   "status": "SUPERSEDED",
+   "live": false,
+   "condition": "(preliminary) a future cold-read failure that a single-memo ... [replaced by FINAL at :126]",
+   "note": "Preliminary form superseded by the FINAL hook at :126 (registered CONSOL-CHAIN)."
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:119",
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 119,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(heading) '## Step 2 - FINAL prediction + falsification hook'",
+   "note": "Section heading; the hook is at :126."
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:126",
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 126,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "A future coldread-probe failure whose root cause classifies as 'the memo layer carries information the artifact chain does not' falsifies the mapping's direction.",
+   "note": "Registered as CONSOL-CHAIN (event-driven) in prediction-registry.py; check = bin/coldread-probe.py (rc0 = chain holds). Not yet due; blocked on event."
+  },
+  {
+   "key": "default-credential-longtail-2026-12-18.md:83",
+   "file": "default-credential-longtail-2026-12-18.md",
+   "line": 83,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane.",
+   "note": "Corpus check 15:5x CET: 132 recs, 0 default-credential / IoT-edge hits (post-12-18 and overall). Condition not observed; lane stays closed. Live."
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:63",
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 63,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(pointer) 'detectors (lint OTHER, state-lint) - falsification hooks recorded 12:47/13:16.'",
+   "note": "Pointer sentence, not a hook."
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:116",
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 116,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Row C re-open trigger: a 3rd post-adoption state shape defect (contract-hole escalation, per the 13:16 hook) re-opens the decision.",
+   "note": "The 14:04 raw unvalidated write left 3 contract defects (2x next_step None, backlog int-id vs str-contract) that state-write validate REFUSED. Candidate trigger, but the '3rd' ordinal is not cleanly established against prior defects. Live, ambiguous."
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:127",
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 127,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Project-level completeness: any future failure class observed in the notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2 falsifies the map's completeness; it gets added as row 22+ and the project reopens for one tick.",
+   "note": "The 12-25 incident classes need formal adjudication against the map: adoption-bypass -> row C (covered); self-reference class and baseline-clobber/fixture-contamination are NOT cleanly mapped. Formal check pending. Live."
+  },
+  {
+   "key": "handoff-reconstruction-test-2026-12-24.md:56",
+   "file": "handoff-reconstruction-test-2026-12-24.md",
+   "line": 56,
+   "class": "section",
+   "status": "FIRED",
+   "live": false,
+   "condition": "If a future tick adds a new persistent surface (state file, site page, gate) and the probe does NOT cover it, the probe's 10/10 is stale; the question set must grow with the surface.",
+   "note": "FIRED 12-25 07:38 CET: probe lagged 8 memos + 4 tools unprobed; repaired same tick 16/16 rc0 (NB L1132). Resolved."
+  },
+  {
+   "key": "handoff-reconstruction-test-2026-12-24.md:86",
+   "file": "handoff-reconstruction-test-2026-12-24.md",
+   "line": 86,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'synced; notebook logged -> project CLOSED. Falsification hook stands: a'",
+   "note": "Fragment; the standing hook lives at :56."
+  },
+  {
+   "key": "notebook-activity-profile-2026-12-24.md:57",
+   "file": "notebook-activity-profile-2026-12-24.md",
+   "line": 57,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Any future role-drift alarm firing on a post-12-23 line [with the specific profiled cause] falsifies the profile.",
+   "note": "Condition not observed since pinning. Live."
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:27",
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 27,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(heading) '**Falsification hooks (pinned):**'",
+   "note": "HEADING-ONLY EXTRACTION GAP: the 3 numbered hooks at :28-35 (journal-gap-at-repair; tolerance/epoch logic wrong if a purely tool-mediated pipeline fires BYPASS-SUSPECTED; repair-tool writes fire until next tool append) were collapsed into this heading line and not individually extracted. Sub-hooks effectively PENDING; flagged as an extraction-coverage finding."
+  },
+  {
+   "key": "notebook-split-line-repair-2026-12-24.md:41",
+   "file": "notebook-split-line-repair-2026-12-24.md",
+   "line": 41,
+   "class": "section",
+   "status": "FIRED-ADJACENT",
+   "live": false,
+   "condition": "If a future tick finds a date/time-split line newer than 12:01 CET 2026-12-24, the notebook-append guard is being bypassed (or has a hole for pre-formed timestamps).",
+   "note": "FIRED-ADJACENT 12-25 13:01 CET: post-12:01-guard bypass via literal-backslash-n concat (NB L1153); the exact date/time-split form did NOT recur. Adjacent firing recorded. Resolved."
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:66",
+   "file": "orphan-state-cleanup-2026-12-25.md",
+   "line": 66,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "(1) any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing); (2) if R1 executes and the next dissolution-check still lists them ORPHAN-DEAD, the move was incomplete.",
+   "note": "12:46 step1 re-run: 0 CONSUMER-ORPHAN, 8 ORPHAN-DEAD on-disk-3 -> no consumer found. R1 not yet executed (awaits user decision orphan-state-cleanup-decision). Both hooks live."
+  },
+  {
+   "key": "state-surface-contract-repair-2026-12-24.md:69",
+   "file": "state-surface-contract-repair-2026-12-24.md",
+   "line": 69,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "(a) backlog-audit printing a WARN line whose text is a Python exception name (not a verdict) = normalization regressed; (b) projects-staleness reporting 0 exempt while >=1 project text contains 'dormant'/'CLOSED' = EXEMPT_RE wiring broke.",
+   "note": "Conditions not observed since pinning. Live."
+  },
+  {
+   "key": "state-write-adoption-bypass-2026-12-25.md:50",
+   "file": "state-write-adoption-bypass-2026-12-25.md",
+   "line": 50,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "(1) any future tick writing a non-str `recent` entry AND state-lint passing it clean = read-side gate hole; (2) fix-recent-shape losing information = serialization unsound.",
+   "note": "The 08:18 dict was flagged (gate works); no clean-pass of a non-str recent observed. The 14:04 raw-write defects were caught by the WRITE-side (state-write validate refused), not a read-side clean-pass. Conditions live."
+  },
+  {
+   "key": "state-write-contract-2026-12-24.md:60",
+   "file": "state-write-contract-2026-12-24.md",
+   "line": 60,
+   "class": "inline",
+   "status": "FIRED",
+   "live": false,
+   "condition": "If a future tick finds state.json in a shape state-write would have refused AND that write did NOT go through the tool -> adoption failed (bypass); if it went through the tool and still landed bad -> the contract itself is incomplete.",
+   "note": "FIRED (bypass branch) 12-25 14:04 CET: the raw unvalidated write left state.json with 2x next_step None + backlog int-id (shapes state-write would refuse) and did NOT go through the tool -> adoption bypass confirmed; repaired 14:18. Resolved."
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:58",
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 58,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "(1) a future site-only edit surviving a build UNDETECTED falsifies the mtime+hash comparison; (2) deploy_static() gaining a delete/reconcile direction changes ORPHAN-SITE-ONLY semantics; (3) a new build-derived page missing from DERIVED raises a false ORPHAN-SITE-ONLY alarm.",
+   "note": "The 13:17 card-16 site-only edit was DETECTED (reverted by build deploy_static), not survived undetected -> hook 1 not fired, but the detection path (guard vs closeout-verifier) is ambiguous. All three hooks await future events. Live."
+  },
+  {
+   "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
+   "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "line": 68,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test.",
+   "note": "Memo shipped 12-25 with 8 confirming instances. No opposite-direction (rung-N pass masking a rung-(N-1) failure) instance observed since. The 14:32 audit-regex blind spot is another CONFIRMING instance, not opposite. Awaiting the 9th. Live."
+  },
+  {
+   "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:108",
+   "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "line": 108,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'the world's state. This refines the falsification hook: the failure mode to'",
+   "note": "Truncated refinement fragment of the :68 hook."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:197",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 197,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(index line) memo #15 entry restating 'falsification hook = any future rung-N pass masking a rung-(N-1) failure.'",
+   "note": "Index/addendum line restating the :68 ladder hook. Not a new hook."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:198",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 198,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(index line) memo #15 ADDENDUM restating 'watch for rung-3 checks that are permanently self-satisfying.'",
+   "note": "Index line mis-extracted as a hook (step-2 verdict confirmed). Carries the refined self-satisfaction hook tracked at alarm-yield-census:147."
+  },
+  {
+   "key": "tool-smoke-suite-2026-12-25.md:68",
+   "file": "tool-smoke-suite-2026-12-25.md",
+   "line": 68,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "A future hourly build where tool-smoke goes silent [and the silence goes unnoticed] falsifies the suite's visibility.",
+   "note": "Not observed since pinning; tool-smoke has been firing (the 13:00-build FAIL was noticed). Live."
+  },
+  {
+   "key": "tool-smoke-suite-2026-12-25.md:80",
+   "file": "tool-smoke-suite-2026-12-25.md",
+   "line": 80,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Falsification hooks unchanged: a future build where the tool-smoke line [is missing/silent].",
+   "note": "Same family as :68. Live."
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:57",
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 57,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(heading) 'Falsification hooks:'",
+   "note": "HEADING-ONLY EXTRACTION GAP: the 2 numbered hooks (KEV monotonicity drops <51 before Jan-1; Jan-1 SC-CONC window >=0.05 vs dry-run 0.0231) were collapsed into this heading. Both are time-gated to 2027-01-01 and pre-assessed by trio-preflight-0101 (KEV-DEC PRE-RESOLVED 57>=51; SC-CONC dry 0.0231 recorded). Cross-ref that memo."
+  }
+ ]
+}

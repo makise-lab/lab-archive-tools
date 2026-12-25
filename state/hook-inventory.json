@@ -1,0 +1,262 @@
+{
+ "generated": "2026-12-25T14:30:42Z",
+ "tool": "hook-inventory.py step1 (extraction only)",
+ "total": 36,
+ "sections": 10,
+ "inline": 26,
+ "fired_heuristic": 4,
+ "items": [
+  {
+   "file": "actor-vocab-drift-2026-12-22.md",
+   "line": 30,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "If the convention is pinned at the next digest (12-23 07:30), any subsequent actor-bearing append with a victim/vendor/observer string falsifies it; the fix lane is then a post-append normalize hook, not prompt text (same escalation pattern as SECTOR-PIN)."
+  },
+  {
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 76,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "A. WIRING GAP: any gate that prints a WARN/FAIL line in a build log while emitting NO ledger line\n   for the same build falsifies the wiring (step 2 or 3 incomplete or a gate bypassed the helper).\nB. MAP DRIFT: ledger gate-count diverging from the gate-existence gate's matrix falsifies the\n   inventory (a gate appeared or died between memo and wiring).\nC. METHOD DIVERGENCE: a future ledger-based census disagreeing with a notebook-regex census on the\n   same window falsifies one of the two methods; adjudicate which before trusting either."
+  },
+  {
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 48,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "its cross-check (falsification hook C below)."
+  },
+  {
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 103,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "twin works on real pathology, not only quiet builds. Falsification hook A check deferred to the"
+  },
+  {
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 124,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "alarm vs OK classes, corrupt-line count), --gaps (falsification hook A:"
+  },
+  {
+   "file": "alarm-ledger-instrument-2026-12-25.md",
+   "line": 131,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "UTC) then hook-C cross-check vs any future census. Falsification hook A"
+  },
+  {
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 14,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "mirror sync. Falsification hook: if Step 2 finds yield ~= 100% for every"
+  },
+  {
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 122,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "3. DoD falsification hook partially fires: 5 gate-families at raw yield 0.00 with"
+  },
+  {
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 147,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Refined falsification hook: the failure mode to watch is a rung-3 check"
+  },
+  {
+   "file": "alarm-yield-census-2026-12-25.md",
+   "line": 152,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "this tick. Falsification hooks: (a) \"yield ~= 100% for every gate\" -"
+  },
+  {
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 37,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "- A future live-baseline ROSE with cause 'fixture contamination' falsifies\n  the write-site layer (the stamp should have blocked comparison first).\n- A caller broken by verdict 'guard' (expects a baseline write from a\n  fixture scan) falsifies the non-fatal design choice.\n- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
+  },
+  {
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 9,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Definition of done: final memo shipped + mirror gh-api verified + falsification hook"
+  },
+  {
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 64,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook (preliminary): a future cold-read failure that a single-memo"
+  },
+  {
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 119,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "## Step 2 — FINAL prediction + falsification hook"
+  },
+  {
+   "file": "consolidation-synthesis-2026-12-25.md",
+   "line": 126,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "FALSIFICATION HOOK: a future coldread-probe failure whose root cause classifies as"
+  },
+  {
+   "file": "default-credential-longtail-2026-12-18.md",
+   "line": 83,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook: any future digest record dedicated to a default-credential"
+  },
+  {
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 63,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "detectors (lint OTHER, state-lint) — falsification hooks recorded 12:47/13:16."
+  },
+  {
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 116,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "| C | guard/tool bypass classes | ACCEPT — deliberate | the two principal write surfaces are now write-time-guarded (notebook-append.py 12:01, state-write.py 13:01 + 2-tick adoption); residual bypasses are caught by downstream detectors (lint OTHER, state-lint) with falsification hooks recorded 12:47/13:16. Re-open: a 3rd post-adoption state shape defect (contract-hole escalation, per 13:16 hook). |"
+  },
+  {
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 127,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook (project-level): any future failure class observed in the"
+  },
+  {
+   "file": "handoff-reconstruction-test-2026-12-24.md",
+   "line": 56,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "If a future tick adds a new persistent surface (new state file, new site page,\nnew gate) and the probe does NOT cover it, the probe's 10/10 is stale — the\nquestion set must grow with the surface. Check: any bin tool or site page created after 2026-12-24 15:31 should appear in probe coverage or be explicitly out of scope."
+  },
+  {
+   "file": "handoff-reconstruction-test-2026-12-24.md",
+   "line": 86,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "synced; notebook logged -> project CLOSED. Falsification hook stands: a"
+  },
+  {
+   "file": "notebook-activity-profile-2026-12-24.md",
+   "line": 57,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- Falsification hook: any future role-drift alarm firing on a post-12-23 line"
+  },
+  {
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 27,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "**Falsification hooks (pinned):**"
+  },
+  {
+   "file": "notebook-split-line-repair-2026-12-24.md",
+   "line": 41,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "If a future tick finds a date/time-split line newer than 12:01 CET\n2026-12-24, the notebook-append guard is being bypassed (or has a hole for\npre-formed timestamps)."
+  },
+  {
+   "file": "orphan-state-cleanup-2026-12-25.md",
+   "line": 66,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "1. If any future tick/build finds a LIVE consumer of any of the 3 files,\n   the consumer scan above is falsified and the decision must be revisited\n   (the files are then load-bearing, not orphaned).\n2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
+  },
+  {
+   "file": "state-surface-contract-repair-2026-12-24.md",
+   "line": 69,
+   "class": "section",
+   "fired_heuristic": true,
+   "text": "If a future tick finds backlog-audit printing a WARN line whose text\nis a Python exception name (not a verdict), the normalization has\nregressed. If projects-staleness reports 0 exempt while >=1 project\ntext contains 'dormant'/'CLOSED', the EXEMPT_RE wiring broke."
+  },
+  {
+   "file": "state-write-adoption-bypass-2026-12-25.md",
+   "line": 50,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "If any future tick writes a non-str `recent` entry AND state-lint passes it\nclean, the read-side gate has a hole (it currently does not — it flagged the\n08:18 dict). If fix-recent-shape ever loses information (a repaired line that\ndoes not contain the original dict's values), the serialization is unsound."
+  },
+  {
+   "file": "state-write-contract-2026-12-24.md",
+   "line": 60,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- Falsification hook: if a future tick finds state.json in a shape state-write"
+  },
+  {
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 58,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "1. A future site-only edit that survives a build UNDETECTED falsifies the\n   mtime+hash comparison (e.g. same-second writes) — reopen one tick.\n2. If deploy_static() ever gains a delete/reconcile direction (site→src),\n   ORPHAN-SITE-ONLY semantics change (orphans would be deleted, not merely\n   unmanaged) — re-derive the class table.\n3. A new build-derived page missing from DERIVED would raise a false\n   ORPHAN-SITE-ONLY alarm; the allowlist must be re-verified when build\n   gains/loses generated top-level pages."
+  },
+  {
+   "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "line": 68,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "The ladder claims monotone subsumption: an efficacy-level check (rung >= 1)\npassing implies the rungs below it hold. Falsified by any future incident\nwhere a rung-N check passes while a rung-(N-1) failure goes undetected — or by\na new failure class the ladder does not predict (e.g. a rung-3 check that is\ninformative but aimed at the wrong question). The 12-25 cluster gave eight\nindependent confirming instances in four days; a ninth in the OPPOSITE\ndirection would be the first real test."
+  },
+  {
+   "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "line": 108,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "the world's state. This refines the falsification hook: the failure mode to"
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 197,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- 2026-12-25: synthesis-presence-efficacy-ladder-2026-12-25.md — memo #15: the lab's 12-22..12-25 incident cluster read as ONE ladder (existence -> execution -> alarm-capacity -> informativeness); every incident is a lower rung certifying a higher one; 8 lab-internal confirming instances; hippocampal silent-synapse anchor (function must be demonstrated by a test that can fail); falsification hook = any future rung-N pass masking a rung-(N-1) failure. Unifies the recurring 'presence vs efficacy' residue from gate-canary-suite, tool-smoke-suite, build-history-restore, deploy-static, state-write-journal, prediction-ledger-retrospective, orphan-dead-split, delivery-chain-taxonomy memos."
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 198,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "- 2026-12-25: memo #15 ADDENDUM (alarm-yield-census close-out) - the informativeness rung quantified from the lab's own alarm ledger: 54% yield (13/24), 0-unresolved 10-day hygiene, DOMINANT FP CLASS = SELF-REFERENCE (6/7 FA lines are instruments tripping on lab's own output). Refined falsification hook: watch for rung-3 checks that are permanently self-satisfying. alarm-yield-census-2026-12-25.md CLOSED (all 3 steps)."
+  },
+  {
+   "file": "tool-smoke-suite-2026-12-25.md",
+   "line": 68,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- Falsification hook: a future hourly build where tool-smoke goes silent"
+  },
+  {
+   "file": "tool-smoke-suite-2026-12-25.md",
+   "line": 80,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- Falsification hooks unchanged: a future build where the tool-smoke line"
+  },
+  {
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 57,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hooks:"
+  }
+ ]
+}

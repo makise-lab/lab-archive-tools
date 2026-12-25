@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""hook-verdicts.py — step 3 of hook-registry-census.
+
+Condition-level adjudication of every falsification hook extracted by
+hook-inventory.py (step 1). The curated VERDICTS table below is AUTHORITATIVE
+(same convention as prediction-registry.py): each inventory item gets a status,
+an extracted condition (observable event + window + verdict rule), a `live`
+flag (is it still awaiting a falsification event?), and a note.
+
+This tool:
+  1. loads state/hook-inventory.json (step-1 extraction)
+  2. joins it with the curated VERDICTS table
+  3. cross-checks coverage both directions (inventory item without verdict,
+     verdict without inventory item) and reports any drift
+  4. writes state/hook-verdicts.json (atomic: tmp + os.replace)
+  5. prints a summary: counts by status, the LIVE-hook list (answers "which
+     falsification hooks are still live?" in one command), and any
+     extraction-coverage findings.
+
+Status vocabulary:
+  FIRED            - falsification condition observed; resolved
+  FIRED-PARTIAL    - section with multiple hooks; >=1 sub-hook fired
+  FIRED-ADJACENT   - adjacent (not exact) form of the condition observed
+  NOT-FIRED        - checked, condition did not occur; closed
+  PENDING          - condition not yet observed; still live
+  PENDING-UNPINNED - hook's precondition (a pin/convention) never satisfied
+  SUPERSEDED       - preliminary form replaced by a later final form
+  EXTRACTION-FP    - not a self-contained hook (fragment/heading/index/DoD ref)
+
+Exit codes: 0 = coverage complete (every item has a verdict, no orphans),
+            1 = coverage drift detected (items missing verdicts / orphan verdicts),
+            2 = inventory file missing.
+"""
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+STATE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state")
+INV_PATH = os.path.join(STATE_DIR, "hook-inventory.json")
+OUT_PATH = os.path.join(STATE_DIR, "hook-verdicts.json")
+
+# ---------------------------------------------------------------------------
+# CURATED VERDICT TABLE (authoritative). Keyed by "<file>:<line>".
+# status, condition (observable event + window + verdict rule), live, note.
+# ---------------------------------------------------------------------------
+VERDICTS = {
+    # --- actor-vocab-drift ---
+    "actor-vocab-drift-2026-12-22.md:30": dict(
+        status="PENDING-UNPINNED", live=True,
+        condition="IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook.",
+        note="Precondition false: digest prompt f4e3df0aaee7 still reads 'actors (array, may be empty)'; the Option-C convention was never pinned (lives only in the memo). Hook cannot fire until the pin lands. Open user thread."),
+
+    # --- alarm-ledger-instrument (section A/B/C + fragments) ---
+    "alarm-ledger-instrument-2026-12-25.md:76": dict(
+        status="FIRED-PARTIAL", live=False,
+        condition="A: any gate printing WARN/FAIL with NO ledger line for the same build falsifies wiring. B: ledger gate-count diverging from the gate-existence matrix falsifies inventory. C: a ledger-based census disagreeing with a notebook-regex census falsifies one method; adjudicate before trusting either.",
+        note="Closeout 14:04 CET: A (--gaps) ran clean, B (gate matrix) no-vanish PASS. C fired: alarm-census-crosscheck (12:16) found 5/6 structural + 1 GENUINE divergence (validate DRIFT-16-findings never narrated), adjudicated in favour of the ledger. Section composite FIRED-PARTIAL (only sub-hook C fired)."),
+    "alarm-ledger-instrument-2026-12-25.md:48": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'its cross-check (falsification hook C below).'",
+        note="Prose fragment referencing hook C; not self-contained. Real hooks live at :76 (section) and the crosscheck instrument."),
+    "alarm-ledger-instrument-2026-12-25.md:103": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'twin works on real pathology... Falsification hook A check deferred to the'",
+        note="Fragment deferring hook A; not a standalone condition."),
+    "alarm-ledger-instrument-2026-12-25.md:124": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) '--gaps (falsification hook A:'",
+        note="Fragment; hook A lives at :76."),
+    "alarm-ledger-instrument-2026-12-25.md:131": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'then hook-C cross-check vs any future census. Falsification hook A'",
+        note="Fragment; hooks live at :76."),
+
+    # --- alarm-yield-census ---
+    "alarm-yield-census-2026-12-25.md:14": dict(
+        status="NOT-FIRED", live=False,
+        condition="IF Step 2 finds yield ~= 100% for every gate THEN the alarm set is uniformly informative.",
+        note="Measured yield 54% (13/24), NOT ~100% -> antecedent false, hypothesis resolved against. Closed."),
+    "alarm-yield-census-2026-12-25.md:122": dict(
+        status="FIRED-PARTIAL", live=False,
+        condition="DoD falsification hook: any gate-family at raw yield 0.00 partially falsifies the DoD.",
+        note="5 gate-families at raw yield 0.00; recorded in memo close-out. Fired (partial)."),
+    "alarm-yield-census-2026-12-25.md:147": dict(
+        status="FIRED", live=False,
+        condition="Refined hook: watch for a rung-3 check that is permanently self-satisfying (the failure mode to watch).",
+        note="FIRED: the SELF-REFERENCE FP class is the confirmed instance - 6/7 FA alarm lines are instruments tripping on the lab's own output (alarm-yield close-out). Rung-3 self-satisfaction observed."),
+    "alarm-yield-census-2026-12-25.md:152": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'Falsification hooks: (a) \"yield ~= 100% for every gate\" -'",
+        note="Restatement of hook (a) already tracked at :14. Duplicate fragment."),
+
+    # --- baseline-clobber-guard ---
+    "baseline-clobber-guard-2026-12-25.md:37": dict(
+        status="PENDING", live=True,
+        condition="(a) a future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer; (b) a caller broken by verdict 'guard' falsifies the non-fatal design; (c) a symlinked notebook path resolving differently false-positives the provenance check.",
+        note="Guard shipped 14:18 CET AFTER the #2 clobber (13:00 build, fixture run 12:31:43Z). No post-guard fixture-contamination ROSE, caller breakage, or symlink false-positive observed. All three sub-hooks live."),
+
+    # --- consolidation-synthesis ---
+    "consolidation-synthesis-2026-12-25.md:9": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(DoD line) 'Definition of done: final memo shipped + mirror gh-api verified + falsification hook'",
+        note="DoD reference, not the hook itself."),
+    "consolidation-synthesis-2026-12-25.md:64": dict(
+        status="SUPERSEDED", live=False,
+        condition="(preliminary) a future cold-read failure that a single-memo ... [replaced by FINAL at :126]",
+        note="Preliminary form superseded by the FINAL hook at :126 (registered CONSOL-CHAIN)."),
+    "consolidation-synthesis-2026-12-25.md:119": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(heading) '## Step 2 - FINAL prediction + falsification hook'",
+        note="Section heading; the hook is at :126."),
+    "consolidation-synthesis-2026-12-25.md:126": dict(
+        status="PENDING", live=True,
+        condition="A future coldread-probe failure whose root cause classifies as 'the memo layer carries information the artifact chain does not' falsifies the mapping's direction.",
+        note="Registered as CONSOL-CHAIN (event-driven) in prediction-registry.py; check = bin/coldread-probe.py (rc0 = chain holds). Not yet due; blocked on event."),
+
+    # --- default-credential-longtail ---
+    "default-credential-longtail-2026-12-18.md:83": dict(
+        status="PENDING", live=True,
+        condition="Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane.",
+        note="Corpus check 15:5x CET: 132 recs, 0 default-credential / IoT-edge hits (post-12-18 and overall). Condition not observed; lane stays closed. Live."),
+
+    # --- gate-coverage-map ---
+    "gate-coverage-map-2026-12-24.md:63": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(pointer) 'detectors (lint OTHER, state-lint) - falsification hooks recorded 12:47/13:16.'",
+        note="Pointer sentence, not a hook."),
+    "gate-coverage-map-2026-12-24.md:116": dict(
+        status="PENDING", live=True,
+        condition="Row C re-open trigger: a 3rd post-adoption state shape defect (contract-hole escalation, per the 13:16 hook) re-opens the decision.",
+        note="The 14:04 raw unvalidated write left 3 contract defects (2x next_step None, backlog int-id vs str-contract) that state-write validate REFUSED. Candidate trigger, but the '3rd' ordinal is not cleanly established against prior defects. Live, ambiguous."),
+    "gate-coverage-map-2026-12-24.md:127": dict(
+        status="PENDING", live=True,
+        condition="Project-level completeness: any future failure class observed in the notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2 falsifies the map's completeness; it gets added as row 22+ and the project reopens for one tick.",
+        note="The 12-25 incident classes need formal adjudication against the map: adoption-bypass -> row C (covered); self-reference class and baseline-clobber/fixture-contamination are NOT cleanly mapped. Formal check pending. Live."),
+
+    # --- handoff-reconstruction-test ---
+    "handoff-reconstruction-test-2026-12-24.md:56": dict(
+        status="FIRED", live=False,
+        condition="If a future tick adds a new persistent surface (state file, site page, gate) and the probe does NOT cover it, the probe's 10/10 is stale; the question set must grow with the surface.",
+        note="FIRED 12-25 07:38 CET: probe lagged 8 memos + 4 tools unprobed; repaired same tick 16/16 rc0 (NB L1132). Resolved."),
+    "handoff-reconstruction-test-2026-12-24.md:86": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'synced; notebook logged -> project CLOSED. Falsification hook stands: a'",
+        note="Fragment; the standing hook lives at :56."),
+
+    # --- notebook-activity-profile ---
+    "notebook-activity-profile-2026-12-24.md:57": dict(
+        status="PENDING", live=True,
+        condition="Any future role-drift alarm firing on a post-12-23 line [with the specific profiled cause] falsifies the profile.",
+        note="Condition not observed since pinning. Live."),
+
+    # --- notebook-append-journal ---
+    "notebook-append-journal-2026-12-25.md:27": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(heading) '**Falsification hooks (pinned):**'",
+        note="HEADING-ONLY EXTRACTION GAP: the 3 numbered hooks at :28-35 (journal-gap-at-repair; tolerance/epoch logic wrong if a purely tool-mediated pipeline fires BYPASS-SUSPECTED; repair-tool writes fire until next tool append) were collapsed into this heading line and not individually extracted. Sub-hooks effectively PENDING; flagged as an extraction-coverage finding."),
+
+    # --- notebook-split-line-repair ---
+    "notebook-split-line-repair-2026-12-24.md:41": dict(
+        status="FIRED-ADJACENT", live=False,
+        condition="If a future tick finds a date/time-split line newer than 12:01 CET 2026-12-24, the notebook-append guard is being bypassed (or has a hole for pre-formed timestamps).",
+        note="FIRED-ADJACENT 12-25 13:01 CET: post-12:01-guard bypass via literal-backslash-n concat (NB L1153); the exact date/time-split form did NOT recur. Adjacent firing recorded. Resolved."),
+
+    # --- orphan-state-cleanup ---
+    "orphan-state-cleanup-2026-12-25.md:66": dict(
+        status="PENDING", live=True,
+        condition="(1) any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing); (2) if R1 executes and the next dissolution-check still lists them ORPHAN-DEAD, the move was incomplete.",
+        note="12:46 step1 re-run: 0 CONSUMER-ORPHAN, 8 ORPHAN-DEAD on-disk-3 -> no consumer found. R1 not yet executed (awaits user decision orphan-state-cleanup-decision). Both hooks live."),
+
+    # --- state-surface-contract-repair ---
+    "state-surface-contract-repair-2026-12-24.md:69": dict(
+        status="PENDING", live=True,
+        condition="(a) backlog-audit printing a WARN line whose text is a Python exception name (not a verdict) = normalization regressed; (b) projects-staleness reporting 0 exempt while >=1 project text contains 'dormant'/'CLOSED' = EXEMPT_RE wiring broke.",
+        note="Conditions not observed since pinning. Live."),
+
+    # --- state-write-adoption-bypass ---
+    "state-write-adoption-bypass-2026-12-25.md:50": dict(
+        status="PENDING", live=True,
+        condition="(1) any future tick writing a non-str `recent` entry AND state-lint passing it clean = read-side gate hole; (2) fix-recent-shape losing information = serialization unsound.",
+        note="The 08:18 dict was flagged (gate works); no clean-pass of a non-str recent observed. The 14:04 raw-write defects were caught by the WRITE-side (state-write validate refused), not a read-side clean-pass. Conditions live."),
+
+    # --- state-write-contract ---
+    "state-write-contract-2026-12-24.md:60": dict(
+        status="FIRED", live=False,
+        condition="If a future tick finds state.json in a shape state-write would have refused AND that write did NOT go through the tool -> adoption failed (bypass); if it went through the tool and still landed bad -> the contract itself is incomplete.",
+        note="FIRED (bypass branch) 12-25 14:04 CET: the raw unvalidated write left state.json with 2x next_step None + backlog int-id (shapes state-write would refuse) and did NOT go through the tool -> adoption bypass confirmed; repaired 14:18. Resolved."),
+
+    # --- surface-drift-guard ---
+    "surface-drift-guard-2026-12-25.md:58": dict(
+        status="PENDING", live=True,
+        condition="(1) a future site-only edit surviving a build UNDETECTED falsifies the mtime+hash comparison; (2) deploy_static() gaining a delete/reconcile direction changes ORPHAN-SITE-ONLY semantics; (3) a new build-derived page missing from DERIVED raises a false ORPHAN-SITE-ONLY alarm.",
+        note="The 13:17 card-16 site-only edit was DETECTED (reverted by build deploy_static), not survived undetected -> hook 1 not fired, but the detection path (guard vs closeout-verifier) is ambiguous. All three hooks await future events. Live."),
+
+    # --- synthesis-presence-efficacy-ladder ---
+    "synthesis-presence-efficacy-ladder-2026-12-25.md:68": dict(
+        status="PENDING", live=True,
+        condition="Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test.",
+        note="Memo shipped 12-25 with 8 confirming instances. No opposite-direction (rung-N pass masking a rung-(N-1) failure) instance observed since. The 14:32 audit-regex blind spot is another CONFIRMING instance, not opposite. Awaiting the 9th. Live."),
+    "synthesis-presence-efficacy-ladder-2026-12-25.md:108": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'the world's state. This refines the falsification hook: the failure mode to'",
+        note="Truncated refinement fragment of the :68 hook."),
+
+    # --- synthesis-series-index ---
+    "synthesis-series-index-2026-12-18.md:197": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(index line) memo #15 entry restating 'falsification hook = any future rung-N pass masking a rung-(N-1) failure.'",
+        note="Index/addendum line restating the :68 ladder hook. Not a new hook."),
+    "synthesis-series-index-2026-12-18.md:198": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(index line) memo #15 ADDENDUM restating 'watch for rung-3 checks that are permanently self-satisfying.'",
+        note="Index line mis-extracted as a hook (step-2 verdict confirmed). Carries the refined self-satisfaction hook tracked at alarm-yield-census:147."),
+
+    # --- tool-smoke-suite ---
+    "tool-smoke-suite-2026-12-25.md:68": dict(
+        status="PENDING", live=True,
+        condition="A future hourly build where tool-smoke goes silent [and the silence goes unnoticed] falsifies the suite's visibility.",
+        note="Not observed since pinning; tool-smoke has been firing (the 13:00-build FAIL was noticed). Live."),
+    "tool-smoke-suite-2026-12-25.md:80": dict(
+        status="PENDING", live=True,
+        condition="Falsification hooks unchanged: a future build where the tool-smoke line [is missing/silent].",
+        note="Same family as :68. Live."),
+
+    # --- trio-preflight-0101 ---
+    "trio-preflight-0101-2026-12-25.md:57": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(heading) 'Falsification hooks:'",
+        note="HEADING-ONLY EXTRACTION GAP: the 2 numbered hooks (KEV monotonicity drops <51 before Jan-1; Jan-1 SC-CONC window >=0.05 vs dry-run 0.0231) were collapsed into this heading. Both are time-gated to 2027-01-01 and pre-assessed by trio-preflight-0101 (KEV-DEC PRE-RESOLVED 57>=51; SC-CONC dry 0.0231 recorded). Cross-ref that memo."),
+}
+
+STATUS_ORDER = ["FIRED", "FIRED-PARTIAL", "FIRED-ADJACENT", "NOT-FIRED",
+                "PENDING", "PENDING-UNPINNED", "SUPERSEDED", "EXTRACTION-FP"]
+
+
+def main():
+    if not os.path.exists(INV_PATH):
+        print("hook-verdicts: inventory missing at %s (run hook-inventory.py first)" % INV_PATH)
+        return 2
+    inv = json.load(open(INV_PATH))
+    items = inv.get("items", [])
+
+    inv_keys = ["%s:%s" % (it["file"], it["line"]) for it in items]
+    inv_set = set(inv_keys)
+    ver_set = set(VERDICTS.keys())
+
+    missing_verdict = sorted(inv_set - ver_set)   # inventory item with no verdict
+    orphan_verdict = sorted(ver_set - inv_set)     # verdict with no inventory item
+
+    results = []
+    for it in items:
+        key = "%s:%s" % (it["file"], it["line"])
+        v = VERDICTS.get(key)
+        results.append({
+            "key": key,
+            "file": it["file"],
+            "line": it["line"],
+            "class": it.get("class"),
+            "status": (v or {}).get("status", "UN adjudicated"),
+            "live": (v or {}).get("live", None),
+            "condition": (v or {}).get("condition", ""),
+            "note": (v or {}).get("note", ""),
+        })
+
+    # counts
+    counts = {}
+    for r in results:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+
+    live = [r for r in results if r["live"]]
+    fired_resolved = [r for r in results if r["status"].startswith("FIRED") or r["status"] == "NOT-FIRED"]
+
+    out = {
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tool": "hook-verdicts.py step3 (condition-level adjudication)",
+        "total": len(results),
+        "counts_by_status": {s: counts.get(s, 0) for s in STATUS_ORDER},
+        "coverage": {
+            "inventory_items": len(inv_set),
+            "verdicts": len(ver_set),
+            "missing_verdict": missing_verdict,
+            "orphan_verdict": orphan_verdict,
+            "complete": not missing_verdict and not orphan_verdict,
+        },
+        "live_hooks": [{"key": r["key"], "status": r["status"], "condition": r["condition"]} for r in live],
+        "results": results,
+    }
+
+    tmp = OUT_PATH + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(out, f, indent=1)
+    os.replace(tmp, OUT_PATH)
+
+    # ---- report ----
+    print("hook-verdicts: %d inventory items, %d verdicts" % (len(inv_set), len(ver_set)))
+    print("coverage: %s" % ("COMPLETE" if out["coverage"]["complete"] else "DRIFT"))
+    if missing_verdict:
+        print("  MISSING VERDICT (inventory item w/o verdict): %s" % missing_verdict)
+    if orphan_verdict:
+        print("  ORPHAN VERDICT (verdict w/o inventory item): %s" % orphan_verdict)
+    print("\ncounts by status:")
+    for s in STATUS_ORDER:
+        if counts.get(s):
+            print("  %-18s %d" % (s, counts[s]))
+    print("\nLIVE hooks (still awaiting a falsification event): %d" % len(live))
+    for r in live:
+        print("  [%s] %s" % (r["status"], r["key"]))
+    print("\nresolved (FIRED*/NOT-FIRED): %d" % len(fired_resolved))
+    print("wrote %s" % OUT_PATH)
+    return 0 if out["coverage"]["complete"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

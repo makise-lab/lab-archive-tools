@@ -3063,5 +3063,30 @@ def main():
         print('kev-cadence: WARN %s' % _ekc)
 
 
+    # hook-verdicts coverage line (wired 2026-12-25 ~15:5x CET tick,
+    # hook-registry-census step 3): condition-level verdict coverage of the
+    # falsification-hook registry (bin/hook-verdicts.py; authoritative curated
+    # table in that file). Non-fatal: prints coverage + live-hook count;
+    # rc=1 (inventory/verdict drift - a new memo hook without a verdict, or an
+    # orphan verdict) is a WARN alarm, never a build failure.
+    try:
+        import subprocess as _shv
+        import sys as _syshv
+        _hv = _shv.run([_syshv.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'hook-verdicts.py')],
+                       capture_output=True, text=True, timeout=30)
+        if _hv.returncode == 0:
+            _hvlive = [l for l in _hv.stdout.splitlines() if l.startswith('LIVE hooks')]
+            _hvout = _hvlive[0] if _hvlive else 'no live-count line'
+            _alarm_ledger('hook-verdicts', 'OK', _hvout)
+        else:
+            _alarm_ledger('hook-verdicts', 'WARN',
+                          'coverage drift rc=%d' % _hv.returncode)
+            print('hook-verdicts: WARN rc=%d - %s' % (
+                _hv.returncode, _hv.stdout.strip().splitlines()[-1:]))
+    except Exception as _ehv:
+        print('hook-verdicts: WARN %s' % _ehv)
+
+
 if __name__ == '__main__':
     main()
