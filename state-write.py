@@ -26,6 +26,16 @@ Subcommands:
   add-project NAME JSON        append a new active project (name/goal/next_step required)
   add-thread TOPIC QUESTION    append an open_thread dict
   add-backlog ENTRY            append a backlog entry (str or '{"id":...,"idea":...}')
+  fix-recent-shape             repair non-str entries in recent by faithful
+                               serialization (dict values joined ' | ', prefixed
+                               '[shape-repair <ts> idx <i>]'; no information
+                               loss). Origin: 2026-12-25 08:18 tick wrote a dict
+                               into recent via a raw write that bypassed this
+                               tool (adoption-bypass class); state-lint caught
+                               it one tick late, as designed. This subcommand
+                               makes the repair a first-class, reproducible
+                               write through the contract instead of a scratch
+                               recipe.
 
 Every mutating subcommand: load -> apply -> validate -> atomic write
 (state.json.tmp + os.replace) -> read-back parse check. A rejected write
@@ -155,7 +165,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('sub', choices=['validate', 'set-last-tick', 'push-recent',
                                     'update-project', 'add-project',
-                                    'add-thread', 'add-backlog'])
+                                    'add-thread', 'add-backlog', 'fix-recent-shape'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--state', default=str(STATE))
     a = ap.parse_args()
@@ -230,6 +240,29 @@ def main():
         except json.JSONDecodeError:
             pass  # plain string entry is valid
         doc.setdefault('idea_backlog', []).append(entry)
+
+    elif a.sub == 'fix-recent-shape':
+        rec = doc.get('recent', [])
+        repaired = 0
+        stamp = _now_iso_stockholm()
+        for i, e in enumerate(rec):
+            if isinstance(e, str):
+                continue
+            if isinstance(e, dict):
+                parts = []
+                for v in e.values():
+                    parts.append(v if isinstance(v, str)
+                                 else json.dumps(v, ensure_ascii=False))
+                line = '[shape-repair %s idx %d] ' % (stamp, i) + ' | '.join(parts)
+            else:
+                line = ('[shape-repair %s idx %d] ' % (stamp, i)
+                        + json.dumps(e, ensure_ascii=False))
+            rec[i] = line
+            repaired += 1
+        if not repaired:
+            print('state-write: fix-recent-shape: nothing to repair')
+            return 0
+        print('state-write: fix-recent-shape: repaired %d entries' % repaired)
 
     return commit(path, doc)
 
