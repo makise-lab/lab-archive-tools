@@ -200,6 +200,23 @@ def main():
     if last != line:
         print('ERROR: read-back mismatch after append', file=sys.stderr)
         sys.exit(3)
+    # write journal (adoption-bypass instrumentation, backlog #47,
+    # 2026-12-25): mirrors state-write.py's journal. notebook-lint.py's
+    # BYPASS-SUSPECTED detector compares this notebook's mtime against the
+    # last journaled append; a notebook newer than the last journal entry
+    # means something wrote it outside this tool. Journal absent => lint
+    # stays silent (pre-instrumentation baseline). Non-fatal on failure.
+    try:
+        import json as _j
+        import time as _t
+        entry = {'ts': '%s %s' % (datestr, tzlabel),
+                 'epoch': round(_t.time(), 3),
+                 'role': fields[0], 'category': fields[1], 'path': str(path)}
+        jpath = path.with_name('notebook-append-journal.jsonl')
+        with open(str(jpath), 'a', encoding='utf-8') as fh:
+            fh.write(_j.dumps(entry, ensure_ascii=False) + '\n')
+    except OSError as e:
+        print('notebook-append: journal append failed (%s) - non-fatal' % e)
     print(f'APPENDED: {line[:80]}...')
     sys.exit(0)
 

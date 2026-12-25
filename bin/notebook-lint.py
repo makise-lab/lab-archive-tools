@@ -290,6 +290,45 @@ def scan(path):
     return counts, other_samples, concat_samples, role_samples
 
 
+def bypass_findings(nb):
+    """BYPASS-SUSPECTED detector (backlog #47, 2026-12-25): mirrors
+    state-lint.py's adoption-bypass instrumentation. If a journal exists
+    next to the notebook and the notebook's mtime is newer than the last
+    journaled tool-mediated append (+5s tolerance), something wrote the
+    notebook outside notebook-append.py. Journal absent => silent baseline
+    (no false alarm pre-instrumentation). Only entries whose recorded path
+    matches the linted notebook count (the --file scratch pattern shares
+    journal naming across directories)."""
+    findings = []
+    try:
+        jpath = nb.with_name('notebook-append-journal.jsonl')
+        if not jpath.exists():
+            return findings
+        last_epoch = None
+        for line in jpath.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (e.get('path') == str(nb)
+                    and isinstance(e.get('epoch'), (int, float))):
+                last_epoch = e['epoch']
+        if last_epoch is None:
+            return findings
+        nm = nb.stat().st_mtime
+        if nm > last_epoch + 5:
+            findings.append(
+                'BYPASS-SUSPECTED notebook mtime %.0f newer than last '
+                'journaled append %.0f (written outside '
+                'notebook-append.py?)' % (nm, last_epoch))
+    except OSError:
+        pass
+    return findings
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--notebook', default=str(NOTEBOOK))
@@ -352,12 +391,18 @@ def main():
                                    'verdict': verdict}, indent=1))
         tmp.replace(state_path)  # atomic (tick-telemetry convention)
 
+    # BYPASS-SUSPECTED (backlog #47, 2026-12-25): independent alarm class,
+    # orthogonal to the ROSE baseline; skipped for isolated fixture/canary
+    # runs (--state-dir) so drills cannot fire it spuriously.
+    bypass = [] if a.state_dir else bypass_findings(nb)
+
     logline = counts['canon'] + counts['canon-bullet']
     if a.json:
         print(json.dumps({'counts': counts, 'verdict': verdict,
                           'other_samples': samples,
                           'concat_samples': concat_samples,
-                          'role_samples': role_samples}, indent=1))
+                          'role_samples': role_samples,
+                          'bypass_findings': bypass}, indent=1))
     else:
         print('notebook-lint: %s — canon %d/%d log lines, legacy %d, '
               'tz-variant %d, concat %d (baseline %s), role-drift %d '
@@ -382,7 +427,9 @@ def main():
             if dr > 0:
                 for s in role_samples:
                     print('  ROLE-DRIFT sample: %s' % s)
-    return 3 if verdict == 'ROSE' else 0
+        for b in bypass:
+            print('  ' + b)
+    return 3 if (verdict == 'ROSE' or bypass) else 0
 
 
 if __name__ == '__main__':
