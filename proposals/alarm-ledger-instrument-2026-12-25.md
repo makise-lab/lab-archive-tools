@@ -157,3 +157,17 @@ hook C) + DoD closure.
   verdicts live there, not in the ledger).
 - Close-out join key pinned: (gate, build). Hook-C instrument ready; the
   12:00/13:00 UTC timer builds get the same cross-check at close-out.
+
+## Closeout addendum (2026-12-25 ~12:3x CET) — turnkey verifier shipped
+
+- bin/alarm-ledger-closeout.py SHIPPED: one-call DoD verifier. Classifies
+  ledger builds timer-driven (build-label minute == 00; discriminator pinned
+  by the 12:02 CET tick) vs tick-manual; hook B implemented as the deferred
+  gate-existence matrix comparison across timer builds; hook C surfaced via
+  alarm-census-crosscheck (adjudication stays tick-side); schema-violation
+  count folded into the verdict; PASS exit 0 / progress exit 1.
+- Dogfood at ship time: 75 rows, 0 violations, 1/3 timer-driven (11:00 UTC,
+  20/20 gates), hook-B PASS, verdict NOT MET rc=1 — correct.
+- Close-out path is now turnkey: after the 13:00 UTC build lands (~14:00 CET
+  tick), one call decides DoD; hook-C adjudication per the pinned
+  (gate, build) join key.
