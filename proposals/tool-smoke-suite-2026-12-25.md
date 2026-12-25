@@ -1,0 +1,49 @@
+# Tool-smoke suite — 2026-12-25 09:19 CET
+
+Project: tool-smoke-suite (multi-tick, menu-e). Instrument: `bin/tool-smoke.py`.
+
+## Goal
+tool-inventory-audit (2026-12-24) maps WHICH tools are reachable; nothing asks
+whether they still RUN. This suite is the execution-efficacy counterpart: a
+manifest-driven runner that invokes each fleet tool in a safe mode and alarms
+on crash/timeout/unexpected-rc. Closes the "deaf fleet" layer under the
+gate-existence/gate-canary line (those prove gates ALARM; this proves tools
+EXECUTE).
+
+## Design
+- Manifest embedded in the tool: name -> (class, args, timeout_s).
+- Classes: LOCAL (no net, no mutation; default run), NET / MUTATE / HEAVY
+  (skipped unless --net/--mutate/--heavy; --only=NAME[,NAME] overrides).
+- rc semantics: 0/1 = PASS (1 = tool ran into its alarm state; alarm CONTENT
+  is the build gate's job, not this suite's), >=2 or crash/timeout = FAIL.
+- Exit 1 on any FAIL — wireable non-fatal into the build (gate pattern).
+
+## Step 1 results (live, 2026-12-25 09:19 CET)
+- LOCAL fleet 25/25 PASS rc0 after two manifest corrections:
+  1. dissolution-check requires --commit/--deleted (no-arg rc=2 usage error)
+     -> manifest pinned to `--commit HEAD` (read-only on the git tree).
+  2. check-feeds/check-links are LOCAL scanners by default (site/*.xml
+     staleness; internal links), not NET -> reclassified.
+- 4 tools run rc=1 alarm-state on the live corpus (dedup-probe,
+  mirror-freshness, validate-dataset, vocab-drift) — expected; the build
+  gates own their alarm content.
+- NET probe: check-feeds/check-links/kev-cadence/ci-aggregates-fetch PASS;
+  check-source-links TIMEOUT at 90s (multi-URL prober) -> manifest raised to
+  300s, re-verification pending (step 2).
+- Suite bugs found+fixed same tick: `--only NAME` space-form was silently
+  ignored (only `--only=` parsed).
+
+## Next steps
+- Step 2: re-verify check-source-links at 300s; wire non-fatal into
+  build-archive.py (WARN-only, after the gate chain); memo addendum; mirror.
+- Step 3 (optional): --heavy branch verification (build-archive,
+  quintuple-preflight) once, on a quiet day.
+
+## Definition of done
+Suite runs the full LOCAL fleet rc0-able, build gate wired non-fatal, NET
+class verified or documented-skipped, memo + mirror synced.
+
+Rationale: Christmas Day, all decision lanes user/time-gated, registry 0
+due; the fleet had a reach map but no execution test — a tool that breaks
+silently between milestones is exactly the class the 12-22/12-25 incident
+cluster kept surfacing (build-history writer, state-write journal).
