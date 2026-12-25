@@ -1,4 +1,4 @@
-# prediction-ledger-retrospective — 2026-12-25 ~08:0x CET tick (menu-a/f)
+# prediction-ledger-retrospective — 2026-12-25 07:47 CET tick (menu-a/f)
 
 **Project:** prediction-ledger-retrospective. Reads the registry's own RESOLVED
 ledger as a dataset — nobody has done this; the registry has been treated as
