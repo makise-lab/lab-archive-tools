@@ -105,3 +105,29 @@ hourly-build window (DoD requires >=3 live hourly builds before closure).
 
 Next: step 3 — wire remaining ~17 gate families + bin/alarm-ledger.py reader (census cross-check,
 hook C) + DoD closure.
+## Step-3 addendum (2026-12-25 ~11:4x CET): wiring complete, reader shipped
+
+- `_alarm_ledger_auto(gate, msg)` class-derivation wrapper added next to
+  `_alarm_ledger`; derives cls from the gate's own emitted label
+  (CANARY-FAIL > FAIL > WARN-ROSE > WARN > TREND > CUMULATIVE > IMPROVED >
+  DRIFT, else OK) so all remaining gates wire with one call each.
+- Remaining 17 inventory gates wired at ALL emission points (24 anchored
+  edits, each verified count==1 before apply; py_compile OK):
+  tool-smoke, validate(schema-drift), decisions-drift, brief-numbers-check,
+  cron-ref-check, gate-existence-check, gate-canary, digest-format-gate,
+  contract-matrix-gate, notebook-lint (+NEW-CLASS), notebook-lint-selftest,
+  site-link-check, state-lint, projects-staleness, contract-extract,
+  dedup-probe, changelog.
+- Live build rc=0: ledger 5 -> 40 rows, 0 schema violations; the newest
+  build emits ALL 20 inventory gates (step-2 three + step-3 seventeen).
+- Reader bin/alarm-ledger.py shipped: --report [N] (per-gate yield table,
+  alarm vs OK classes, corrupt-line count), --gaps (falsification hook A:
+  builds-without-ledger-line + gate-vanish detector), --window filter.
+  Both modes exercised on live data: --gaps reports 0 silent builds, no
+  gate vanish.
+- DoD status: wiring DONE; ">=3 live hourly builds with rows for all
+  wired gates" partially met (1 full-wiring build at 10:32 UTC + 1 partial
+  at 10:16 UTC). Close-out needs 2 more hourly builds (next ~12:16/13:16
+  UTC) then hook-C cross-check vs any future census. Falsification hook A
+  instrumented in --gaps; hook B (map drift) deferred to gate-existence
+  matrix comparison at close-out.
