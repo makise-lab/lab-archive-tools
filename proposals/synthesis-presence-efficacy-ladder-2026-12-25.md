@@ -81,3 +81,33 @@ The phrase "presence vs efficacy" has appeared in at least six memos since
 12-24 as a recurring residue, never unified. The series index convention says
 new themes get a new entry, not a new project. This is entry #15: the lab's
 incident history, read as one ladder climbed eight times.
+
+## Addendum (2026-12-25 10:5x CET): the informativeness rung, quantified
+
+The alarm-yield-census (alarm-yield-census-2026-12-25.md, 10:2x-10:3x CET)
+closed the gap this memo left open: the ladder names the informativeness
+rung but never measured the lab's own yield on it. Result from adjudicating
+all 37 alarm-event lines in the notebook (12-16..12-25):
+
+- 24 events after splits: 13 real (54%) / 11 false / 0 UNRESOLVED. The
+  notebook-as-ledger discipline held for 10 days with zero unadjudicated
+  alarms - rung hygiene good, raw yield mediocre but not deaf.
+- Every gate-family at raw yield 0.00 had its false-alarm class remediated
+  within days. The "deaf class" is historical, not current - the two
+  genuinely deaf cases (an alarm that could not fire, staleness with no
+  alarm) were rung-2 capacity defects, both repaired the same tick.
+- DOMINANT FALSE-ALARM CLASS = SELF-REFERENCE: 6 of 7 FA lines are an
+  instrument tripping on the lab's OWN traces (own tool bugs, own ephemeral
+  ports, own historical residue). External-pathology FAs: 1. The
+  instruments false-alarm on lab residue more often than on external state.
+
+Ladder consequence: the informativeness rung is not binary. A 54%-yield
+alarm channel IS informative - it moves decisions - but the self-reference
+class shows rung-3 checks degrade toward rung-0 when aimed at the instrument
+maker's own output: the check certifies the checker's recent activity, not
+the world's state. This refines the falsification hook: the failure mode to
+watch is not a rung-N pass masking a rung-(N-1) failure, but a rung-3 check
+that is permanently self-satisfying (its alarms fire mostly on its own
+traces). The parked alarm-ledger instrument (structured append, verdict
+in-line) is the un-silencing assay for this rung: it makes each alarm's
+target distinguishable from the alarm's own provenance.

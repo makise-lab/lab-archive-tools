@@ -140,6 +140,26 @@ post-census appends - excerpts are the census record, live lines are authoritati
    line): the operational record (the line that did the repair) wins. Future
    alarm records should carry the verdict in-line.
 
-### Next (step 3)
-Memo finalization + memo-15 addendum (ladder rung-4 quantified: 54% yield,
-self-reference FP class, 0-unresolved hygiene) + mirror sync + close.
+### Finalization (step 3, 2026-12-25 10:5x CET) — PROJECT CLOSED
+
+- Memo #15 addendum appended: the informativeness rung is now QUANTIFIED
+  (54% yield, self-reference dominant FP class, 0-unresolved hygiene).
+  Refined falsification hook: the failure mode to watch is a rung-3 check
+  that is permanently self-satisfying - alarms firing mostly on the
+  instrument's own output.
+- DoD check: step 1 census shipped; step 2 adjudication complete with
+  per-gate yield table; step 3 finalization + addendum + mirror done in
+  this tick. Falsification hooks: (a) "yield ~= 100% for every gate" -
+  did NOT fire (54% overall, self-reference class dominant); (b) "gate with
+  yield 0 and nonzero alarms joins deaf class" - partially fired (5 families
+  at raw 0.00) but all remediated within days, so the deaf designation is
+  historical; the 2 true DEAF-CLASS-EVIDENCE entries were rung-2 defects.
+- Residual parked (not a DoD gap): the alarm-ledger instrument
+  (state/alarm-ledger.jsonl, verdict-in-line) would remove the 46%
+  regex-over-match noise class at the source; idea_backlog candidate.
+- Mirror: proposals synced to lab-archive-tools after commit.
+
+Method note: the notebook is the only persisted alarm record, so regex
+archaeology is the honest method until an alarm-ledger instrument exists.
+Result: 0 unadjudicated alarm events in 10 days - the discipline is the
+finding, the 54% is the instrument reading.
