@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25T14:30:56Z",
+ "generated": "2026-12-25T15:15:45Z",
  "tool": "hook-status.py step2 (notebook cross-ref)",
- "total": 36,
- "candidates": 36,
+ "total": 52,
+ "candidates": 52,
  "results": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -365,6 +365,17 @@
      "excerpt": "2026-12-25 10:32 CET | tick | menu-a/f | alarm-yield-census STEP2 SHIPPED (multi-tick): 37-line adjudication complete - 18 alarm-event lines (10 TP / 6 FA / 1 mixed-split / 1 super"
     },
     {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "alarm",
+      "census",
+      "gate-families",
+      "yield"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    },
+    {
      "line": 1143,
      "date": "2026-12-25",
      "tokens": [
@@ -373,16 +384,6 @@
       "yield"
      ],
      "excerpt": "2026-12-25 10:21 CET | tick | menu-a/f | alarm-yield-census SEEDED (multi-tick): step-1 keyword census shipped - 166 alarm-vocab lines / 37 adjudicable alarm events (12-16..12-25),"
-    },
-    {
-     "line": 1145,
-     "date": "2026-12-25",
-     "tokens": [
-      "alarm",
-      "census",
-      "yield"
-     ],
-     "excerpt": "2026-12-25 10:46 CET | tick | menu-a/f | alarm-yield-census STEP3 SHIPPED+PROJECT CLOSED (multi-tick): memo #15 addendum shipped - informativeness rung QUANTIFIED from own alarm le"
     }
    ],
    "hook_excerpt": "3. DoD falsification hook partially fires: 5 gate-families at raw yield 0.00 with"
@@ -481,15 +482,13 @@
   },
   {
    "file": "baseline-clobber-guard-2026-12-25.md",
-   "line": 37,
+   "line": 38,
    "memo_date": "2026-12-25",
    "tokens": [
     "baseline",
     "clobber",
-    "false-positive",
     "guard",
     "live-baseline",
-    "non-fatal",
     "write-site"
    ],
    "fired_heuristic_step1": false,
@@ -502,7 +501,6 @@
       "baseline",
       "clobber",
       "guard",
-      "non-fatal",
       "write-site"
      ],
      "excerpt": "2026-12-25 14:18 CET | tick | menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): 2-layer enforcement in notebook-lint.py - (1) write-site refusal: non-"
@@ -519,16 +517,110 @@
      "excerpt": "2026-12-25 14:46 CET | tick | menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident clus"
     },
     {
-     "line": 1122,
+     "line": 1162,
      "date": "2026-12-25",
      "tokens": [
+      "baseline",
+      "clobber",
+      "guard"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    }
+   ],
+   "hook_excerpt": "- A future live-baseline ROSE with cause 'fixture contamination' falsifies\n  the write-site layer (the stamp should have blocked comparison first)."
+  },
+  {
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 40,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "baseline",
+    "clobber",
+    "guard",
+    "non-fatal"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1157,
+     "date": "2026-12-25",
+     "tokens": [
+      "baseline",
+      "clobber",
       "guard",
       "non-fatal"
      ],
-     "excerpt": "2026-12-25 05:17 CET | tick | menu-e | surface-drift-guard STEPS1+2 SHIPPED+CLOSED (one-tick): bin/surface-drift-check.py guards src/(canonical) vs site/(deployed) split - DRIFT-SI"
+     "excerpt": "2026-12-25 14:18 CET | tick | menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): 2-layer enforcement in notebook-lint.py - (1) write-site refusal: non-"
+    },
+    {
+     "line": 1159,
+     "date": "2026-12-25",
+     "tokens": [
+      "baseline",
+      "clobber",
+      "guard"
+     ],
+     "excerpt": "2026-12-25 14:46 CET | tick | menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident clus"
+    },
+    {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "baseline",
+      "clobber",
+      "guard"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
     }
    ],
-   "hook_excerpt": "- A future live-baseline ROSE with cause 'fixture contamination' falsifies\n  the write-site layer (the stamp should have blocked comparison first).\n- A caller broken by verdict 'guard' (expects a base"
+   "hook_excerpt": "- A caller broken by verdict 'guard' (expects a baseline write from a\n  fixture scan) falsifies the non-fatal design choice."
+  },
+  {
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 42,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "baseline",
+    "clobber",
+    "false-positive",
+    "guard"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1157,
+     "date": "2026-12-25",
+     "tokens": [
+      "baseline",
+      "clobber",
+      "guard"
+     ],
+     "excerpt": "2026-12-25 14:18 CET | tick | menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): 2-layer enforcement in notebook-lint.py - (1) write-site refusal: non-"
+    },
+    {
+     "line": 1159,
+     "date": "2026-12-25",
+     "tokens": [
+      "baseline",
+      "clobber",
+      "guard"
+     ],
+     "excerpt": "2026-12-25 14:46 CET | tick | menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident clus"
+    },
+    {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "baseline",
+      "clobber",
+      "guard"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    }
+   ],
+   "hook_excerpt": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
   },
   {
    "file": "consolidation-synthesis-2026-12-25.md",
@@ -952,6 +1044,274 @@
    "hook_excerpt": "synced; notebook logged -> project CLOSED. Falsification hook stands: a"
   },
   {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 50,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "extraction",
+    "hardening",
+    "list-item",
+    "pre-change",
+    "set-diff"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1164,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    }
+   ],
+   "hook_excerpt": "1. If the hardened extractor LOSES any key that the 36-item inventory had\n   (other than the 5 intentional heading→list-item replacements), the\n   refactor regressed. Verified by set-diff against the "
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 53,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "build-gate",
+    "extraction",
+    "hardening",
+    "hook-verdicts",
+    "non-fatal"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1163,
+     "date": "2026-12-25",
+     "tokens": [
+      "build-gate",
+      "hook-verdicts",
+      "non-fatal"
+     ],
+     "excerpt": "2026-12-25 15:50 CET | tick | project | hook-registry-census step 3 SHIPPED: bin/hook-verdicts.py curated verdict table for all 36 extracted hooks (36/36 coverage, zero drift; 14 l"
+    },
+    {
+     "line": 1164,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    }
+   ],
+   "hook_excerpt": "2. If `hook-verdicts.py` ever reports coverage ≠ COMPLETE against the\n   47-item inventory, the verdict table and extractor have drifted apart\n   (build-gate alarm is wired non-fatal for exactly this)"
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 56,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "continuation-join",
+    "extraction",
+    "hardening",
+    "spot-checkable"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1164,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    }
+   ],
+   "hook_excerpt": "3. If a future memo's hook list is extracted with WRONG line attribution\n   (continuation-join bug), the item text will not match the memo at that\n   line — spot-checkable."
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 7,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "extraction",
+    "hardening",
+    "hook-inventory"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1164,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening",
+      "hook-inventory"
+     ],
+     "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    },
+    {
+     "line": 1161,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hook-inventory"
+     ],
+     "excerpt": "2026-12-25 15:16 CET | tick | menu-e | hook-registry-census step1 SHIPPED (new multi-tick project): bin/hook-inventory.py extracts all falsification hooks from proposals/*.md -> st"
+    }
+   ],
+   "hook_excerpt": "Make `bin/hook-inventory.py` extract every pinned falsification hook as its own"
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 9,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "extraction",
+    "hardening"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1164,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    }
+   ],
+   "hook_excerpt": "(bold `**Falsification hooks (pinned):**` and plain `Falsification hooks:`"
+  },
+  {
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 7,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "census",
+    "registry"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1124,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 05:46 CET | tick | menu-a | supplier-fanout-rescan SEEDED+step1 SHIPPED (multi-tick): 120-rec re-scan of the 12-22 supplier-breach census; 4 NEW supplier-mediated record"
+    },
+    {
+     "line": 1138,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 09:01 CET | tick | menu-a/f | default-creds-longtail duplicate-seed resolved + census REFRESH SHIPPED+CLOSED (one-tick): backlog #12 re-seeded at 09:00 tick but already "
+    },
+    {
+     "line": 1161,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 15:16 CET | tick | menu-e | hook-registry-census step1 SHIPPED (new multi-tick project): bin/hook-inventory.py extracts all falsification hooks from proposals/*.md -> st"
+    }
+   ],
+   "hook_excerpt": "Make the lab's falsification hooks queryable. Every hook pinned in a memo should"
+  },
+  {
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 9,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "census",
+    "re-reading",
+    "registry"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1124,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 05:46 CET | tick | menu-a | supplier-fanout-rescan SEEDED+step1 SHIPPED (multi-tick): 120-rec re-scan of the 12-22 supplier-breach census; 4 NEW supplier-mediated record"
+    },
+    {
+     "line": 1138,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 09:01 CET | tick | menu-a/f | default-creds-longtail duplicate-seed resolved + census REFRESH SHIPPED+CLOSED (one-tick): backlog #12 re-seeded at 09:00 tick but already "
+    },
+    {
+     "line": 1161,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 15:16 CET | tick | menu-e | hook-registry-census step1 SHIPPED (new multi-tick project): bin/hook-inventory.py extracts all falsification hooks from proposals/*.md -> st"
+    }
+   ],
+   "hook_excerpt": "falsification hooks are still live?\" in one command — instead of re-reading"
+  },
+  {
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 82,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "census",
+    "registry"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1124,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 05:46 CET | tick | menu-a | supplier-fanout-rescan SEEDED+step1 SHIPPED (multi-tick): 120-rec re-scan of the 12-22 supplier-breach census; 4 NEW supplier-mediated record"
+    },
+    {
+     "line": 1138,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 09:01 CET | tick | menu-a/f | default-creds-longtail duplicate-seed resolved + census REFRESH SHIPPED+CLOSED (one-tick): backlog #12 re-seeded at 09:00 tick but already "
+    },
+    {
+     "line": 1161,
+     "date": "2026-12-25",
+     "tokens": [
+      "census",
+      "registry"
+     ],
+     "excerpt": "2026-12-25 15:16 CET | tick | menu-e | hook-registry-census step1 SHIPPED (new multi-tick project): bin/hook-inventory.py extracts all falsification hooks from proposals/*.md -> st"
+    }
+   ],
+   "hook_excerpt": "- One command answers \"which falsification hooks are still live?\":"
+  },
+  {
    "file": "notebook-activity-profile-2026-12-24.md",
    "line": 57,
    "memo_date": "2026-12-24",
@@ -977,6 +1337,16 @@
      "excerpt": "2026-12-24 11:17 CET | tick | menu-a | notebook-activity-profile SHIPPED+CLOSED (one-tick): lab's OWN log profiled - 509 canonical lines/10 days; 12-20 trough (1 line) = only infra"
     },
     {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "activity",
+      "notebook",
+      "profile"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    },
+    {
      "line": 1108,
      "date": "2026-12-24",
      "tokens": [
@@ -984,25 +1354,17 @@
       "role-drift"
      ],
      "excerpt": "2026-12-24 16:03 CET | tick | menu-e | canary-state-isolation SHIPPED+CLOSED (one-tick) — baseline pollution by off-target run FIXED: notebook-lint.py gained --state-dir; gate-cana"
-    },
-    {
-     "line": 1157,
-     "date": "2026-12-25",
-     "tokens": [
-      "notebook",
-      "role-drift"
-     ],
-     "excerpt": "2026-12-25 14:18 CET | tick | menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): 2-layer enforcement in notebook-lint.py - (1) write-site refusal: non-"
     }
    ],
    "hook_excerpt": "- Falsification hook: any future role-drift alarm firing on a post-12-23 line"
   },
   {
    "file": "notebook-append-journal-2026-12-25.md",
-   "line": 27,
+   "line": 28,
    "memo_date": "2026-12-25",
    "tokens": [
     "append",
+    "content-repaired",
     "journal",
     "notebook"
    ],
@@ -1040,7 +1402,105 @@
      "excerpt": "2026-12-25 14:46 CET | tick | menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident clus"
     }
    ],
-   "hook_excerpt": "**Falsification hooks (pinned):**"
+   "hook_excerpt": "1. A bypass append that is later content-repaired leaves a journal gap at the\n   repair timestamp (detector fires between bypass and next tool append) -\n   expected, that is the signal."
+  },
+  {
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 31,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "append",
+    "bypass-suspected",
+    "journal",
+    "notebook",
+    "tool-mediated"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1137,
+     "date": "2026-12-25",
+     "tokens": [
+      "append",
+      "bypass-suspected",
+      "journal",
+      "tool-mediated"
+     ],
+     "excerpt": "2026-12-25 08:46 CET | tick | menu-e | state-write-journal STEPS1+2 SHIPPED+CLOSED (one-tick): closes the 08:32 adoption-bypass root-cause residual - state-write.py commit() journa"
+    },
+    {
+     "line": 1155,
+     "date": "2026-12-25",
+     "tokens": [
+      "append",
+      "bypass-suspected",
+      "journal",
+      "notebook"
+     ],
+     "excerpt": "2026-12-25 13:31 CET | tick | menu-e | notebook-append-journal SHIPPED (one-tick, backlog #47): writer-side journal {ts,epoch,role,category,path} in notebook-append.py + BYPASS-SUS"
+    },
+    {
+     "line": 1153,
+     "date": "2026-12-25",
+     "tokens": [
+      "append",
+      "journal",
+      "notebook"
+     ],
+     "excerpt": "2026-12-25 13:01 CET | tick | menu-e | literal-esc-concat-recurrence REPAIRED (one-tick): line 1151 held 12:31+12:46 records joined by literal backslash-n (3rd occurrence of the #4"
+    }
+   ],
+   "hook_excerpt": "2. If a purely tool-mediated pipeline (append -> lint) ever fires BYPASS-SUSPECTED,\n   the tolerance/epoch logic is wrong."
+  },
+  {
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 33,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "append",
+    "journal",
+    "known-and-accepted",
+    "notebook",
+    "out-of-band",
+    "repair-journal",
+    "repair-tool"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1153,
+     "date": "2026-12-25",
+     "tokens": [
+      "append",
+      "journal",
+      "notebook"
+     ],
+     "excerpt": "2026-12-25 13:01 CET | tick | menu-e | literal-esc-concat-recurrence REPAIRED (one-tick): line 1151 held 12:31+12:46 records joined by literal backslash-n (3rd occurrence of the #4"
+    },
+    {
+     "line": 1155,
+     "date": "2026-12-25",
+     "tokens": [
+      "append",
+      "journal",
+      "notebook"
+     ],
+     "excerpt": "2026-12-25 13:31 CET | tick | menu-e | notebook-append-journal SHIPPED (one-tick, backlog #47): writer-side journal {ts,epoch,role,category,path} in notebook-append.py + BYPASS-SUS"
+    },
+    {
+     "line": 1159,
+     "date": "2026-12-25",
+     "tokens": [
+      "append",
+      "journal",
+      "notebook"
+     ],
+     "excerpt": "2026-12-25 14:46 CET | tick | menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident clus"
+    }
+   ],
+   "hook_excerpt": "3. Repair-tool writes (patch/write_file) will fire the detector until the next\n   tool append - known-and-accepted (repairs ARE out-of-band writes); if this\n   becomes noisy, add a repair-journal inst"
   },
   {
    "file": "notebook-split-line-repair-2026-12-24.md",
@@ -1097,12 +1557,56 @@
   },
   {
    "file": "orphan-state-cleanup-2026-12-25.md",
-   "line": 66,
+   "line": 68,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "cleanup",
+    "load-bearing",
+    "orphan",
+    "state"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1152,
+     "date": "2026-12-25",
+     "tokens": [
+      "cleanup",
+      "orphan",
+      "state"
+     ],
+     "excerpt": "2026-12-25 12:46 CET | tick | menu-e | orphan-state-cleanup SEEDED+step1 SHIPPED (multi-tick): backlog #44 consumed by decision brief - 3 orphaned state files quantified (shodan-ca"
+    },
+    {
+     "line": 1154,
+     "date": "2026-12-25",
+     "tokens": [
+      "cleanup",
+      "orphan",
+      "state"
+     ],
+     "excerpt": "2026-12-25 13:17 CET | tick | menu-e | alarm-ledger-instrument: 12:00 UTC build VERIFIED (2/3 timer-driven, hook-B PASS, 0 schema viol) plus its two alarms ADJUDICATED: (1) decisio"
+    },
+    {
+     "line": 1129,
+     "date": "2026-12-25",
+     "tokens": [
+      "cleanup",
+      "orphan"
+     ],
+     "excerpt": "2026-12-25 06:47 CET | tick | menu-e | dissolution-checklist SEEDED+SHIPPED+CLOSED (one-tick): bin/dissolution-check.py - consumer-side integrity check for dissolutions; --commit m"
+    }
+   ],
+   "hook_excerpt": "1. If any future tick/build finds a LIVE consumer of any of the 3 files,\n   the consumer scan above is falsified and the decision must be revisited\n   (the files are then load-bearing, not orphaned)."
+  },
+  {
+   "file": "orphan-state-cleanup-2026-12-25.md",
+   "line": 71,
    "memo_date": "2026-12-25",
    "tokens": [
     "cleanup",
     "dissolution-check",
-    "load-bearing",
     "on-disk",
     "orphan",
     "orphan-dead",
@@ -1148,7 +1652,7 @@
      "excerpt": "2026-12-25 06:47 CET | tick | menu-e | dissolution-checklist SEEDED+SHIPPED+CLOSED (one-tick): bin/dissolution-check.py - consumer-side integrity check for dissolutions; --commit m"
     }
    ],
-   "hook_excerpt": "1. If any future tick/build finds a LIVE consumer of any of the 3 files,\n   the consumer scan above is falsified and the decision must be revisited\n   (the files are then load-bearing, not orphaned).\n"
+   "hook_excerpt": "2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
   },
   {
    "file": "state-surface-contract-repair-2026-12-24.md",
@@ -1311,17 +1815,109 @@
   },
   {
    "file": "surface-drift-guard-2026-12-25.md",
-   "line": 58,
+   "line": 59,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "drift",
+    "guard",
+    "same-second",
+    "site-only",
+    "surface"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1122,
+     "date": "2026-12-25",
+     "tokens": [
+      "drift",
+      "guard",
+      "site-only",
+      "surface"
+     ],
+     "excerpt": "2026-12-25 05:17 CET | tick | menu-e | surface-drift-guard STEPS1+2 SHIPPED+CLOSED (one-tick): bin/surface-drift-check.py guards src/(canonical) vs site/(deployed) split - DRIFT-SI"
+    },
+    {
+     "line": 1156,
+     "date": "2026-12-25",
+     "tokens": [
+      "drift",
+      "site-only",
+      "surface"
+     ],
+     "excerpt": "2026-12-25 14:04 CET | tick | menu-e | alarm-ledger-instrument CLOSED: closeout verifier PASS (3/3 timer-driven full-wiring builds 11:00/12:00/13:00 UTC, 20 gates each, 0 schema vi"
+    },
+    {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "drift",
+      "guard",
+      "surface"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    }
+   ],
+   "hook_excerpt": "1. A future site-only edit that survives a build UNDETECTED falsifies the\n   mtime+hash comparison (e.g. same-second writes) — reopen one tick."
+  },
+  {
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 61,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "drift",
+    "guard",
+    "orphan-site-only",
+    "re-derive",
+    "surface"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1122,
+     "date": "2026-12-25",
+     "tokens": [
+      "drift",
+      "guard",
+      "orphan-site-only",
+      "surface"
+     ],
+     "excerpt": "2026-12-25 05:17 CET | tick | menu-e | surface-drift-guard STEPS1+2 SHIPPED+CLOSED (one-tick): bin/surface-drift-check.py guards src/(canonical) vs site/(deployed) split - DRIFT-SI"
+    },
+    {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "drift",
+      "guard",
+      "surface"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    },
+    {
+     "line": 1121,
+     "date": "2026-12-25",
+     "tokens": [
+      "drift",
+      "surface"
+     ],
+     "excerpt": "2026-12-25 05:05 CET | tick | decisions-page-refresh-redo | decisions-drift WARN consumed - root cause: the 04:17 refresh landed on the DEPLOYED surface (site/) not the canonical s"
+    }
+   ],
+   "hook_excerpt": "2. If deploy_static() ever gains a delete/reconcile direction (site→src),\n   ORPHAN-SITE-ONLY semantics change (orphans would be deleted, not merely\n   unmanaged) — re-derive the class table."
+  },
+  {
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 64,
    "memo_date": "2026-12-25",
    "tokens": [
     "build-derived",
     "drift",
     "guard",
     "orphan-site-only",
-    "re-derive",
     "re-verified",
-    "same-second",
-    "site-only",
     "surface",
     "top-level"
    ],
@@ -1335,7 +1931,6 @@
       "drift",
       "guard",
       "orphan-site-only",
-      "site-only",
       "surface"
      ],
      "excerpt": "2026-12-25 05:17 CET | tick | menu-e | surface-drift-guard STEPS1+2 SHIPPED+CLOSED (one-tick): bin/surface-drift-check.py guards src/(canonical) vs site/(deployed) split - DRIFT-SI"
@@ -1351,17 +1946,17 @@
      "excerpt": "2026-12-25 09:34 CET | tick | menu-e | tool-smoke-suite STEP2 SHIPPED+CLOSED (multi-tick, menu-e): check-source-links RE-VERIFIED at 300s (177.7s rc0 PASS, ~1.7x headroom confirms "
     },
     {
-     "line": 1156,
+     "line": 1162,
      "date": "2026-12-25",
      "tokens": [
       "drift",
-      "site-only",
+      "guard",
       "surface"
      ],
-     "excerpt": "2026-12-25 14:04 CET | tick | menu-e | alarm-ledger-instrument CLOSED: closeout verifier PASS (3/3 timer-driven full-wiring builds 11:00/12:00/13:00 UTC, 20 gates each, 0 schema vi"
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
     }
    ],
-   "hook_excerpt": "1. A future site-only edit that survives a build UNDETECTED falsifies the\n   mtime+hash comparison (e.g. same-second writes) — reopen one tick.\n2. If deploy_static() ever gains a delete/reconcile dire"
+   "hook_excerpt": "3. A new build-derived page missing from DERIVED would raise a false\n   ORPHAN-SITE-ONLY alarm; the allowlist must be re-verified when build\n   gains/loses generated top-level pages."
   },
   {
    "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
@@ -1499,6 +2094,18 @@
      "excerpt": "2026-12-25 10:01 CET | tick | menu-b | presence-efficacy-synthesis SEEDED+CLOSED (one-tick): memo #15 synthesis-presence-efficacy-ladder-2026-12-25.md shipped - the 12-22..12-25 in"
     },
     {
+     "line": 1162,
+     "date": "2026-12-25",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis",
+      "tool-smoke",
+      "tool-smoke-suite"
+     ],
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
+    },
+    {
      "line": 972,
      "date": "2026-12-22",
      "tokens": [
@@ -1508,16 +2115,6 @@
       "synthesis"
      ],
      "excerpt": "2026-12-22 14:17 CET | tick | menu-b | delivery-chain-taxonomy seeded+CLOSED (one-tick): synthesis memo proposals/synthesis-delivery-chain-taxonomy-2026-12-22.md - controls are a f"
-    },
-    {
-     "line": 613,
-     "date": "2026-12-18",
-     "tokens": [
-      "index",
-      "series",
-      "synthesis"
-     ],
-     "excerpt": "2026-12-18 11:31 CET | tick | research-synthesis | shipped memo #3 'naming and folklore drift' + series index (cross-domain-synthesis-memos COMPLETE): 3 name-drift modes (naming-be"
     }
    ],
    "hook_excerpt": "- 2026-12-25: synthesis-presence-efficacy-ladder-2026-12-25.md — memo #15: the lab's 12-22..12-25 incident cluster read as ONE ladder (existence -> execution -> alarm-capacity -> informativeness); eve"
@@ -1565,14 +2162,15 @@
      "excerpt": "2026-12-25 14:46 CET | tick | menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident clus"
     },
     {
-     "line": 613,
-     "date": "2026-12-18",
+     "line": 1162,
+     "date": "2026-12-25",
      "tokens": [
+      "alarm-yield-census",
       "index",
       "series",
       "synthesis"
      ],
-     "excerpt": "2026-12-18 11:31 CET | tick | research-synthesis | shipped memo #3 'naming and folklore drift' + series index (cross-domain-synthesis-memos COMPLETE): 3 name-drift modes (naming-be"
+     "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
     }
    ],
    "hook_excerpt": "- 2026-12-25: memo #15 ADDENDUM (alarm-yield-census close-out) - the informativeness rung quantified from the lab's own alarm ledger: 54% yield (13/24), 0-unresolved 10-day hygiene, DOMINANT FP CLASS "
@@ -1677,10 +2275,11 @@
   },
   {
    "file": "trio-preflight-0101-2026-12-25.md",
-   "line": 57,
+   "line": 58,
    "memo_date": "2026-12-25",
    "tokens": [
     "0101",
+    "kev-dec",
     "preflight",
     "trio"
    ],
@@ -1692,13 +2291,71 @@
      "date": "2026-12-25",
      "tokens": [
       "0101",
+      "kev-dec",
       "preflight",
       "trio"
      ],
      "excerpt": "2026-12-25 15:02 CET | tick | menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the 2027-01-01 registry trio - KEV-DEC monotonic-PRE-RESOLVED (Dec count 5"
+    },
+    {
+     "line": 1126,
+     "date": "2026-12-25",
+     "tokens": [
+      "kev-dec",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 06:25 CET | tick | menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 registry window opens in 7 days; pre-verified all 4 due check commands dr"
     }
    ],
-   "hook_excerpt": "Falsification hooks:"
+   "hook_excerpt": "- If a KEV catalog correction REMOVES December entries before Jan 1 such\n  that the count drops below 51, the monotonicity argument in section 1 is\n  wrong and KEV-DEC reopens as genuinely open."
+  },
+  {
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 61,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "0101",
+    "corpus-growth",
+    "jan-1",
+    "preflight",
+    "sc-conc",
+    "trio"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1160,
+     "date": "2026-12-25",
+     "tokens": [
+      "0101",
+      "jan-1",
+      "preflight",
+      "sc-conc",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 15:02 CET | tick | menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the 2027-01-01 registry trio - KEV-DEC monotonic-PRE-RESOLVED (Dec count 5"
+    },
+    {
+     "line": 1126,
+     "date": "2026-12-25",
+     "tokens": [
+      "sc-conc",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 06:25 CET | tick | menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 registry window opens in 7 days; pre-verified all 4 due check commands dr"
+    },
+    {
+     "line": 1127,
+     "date": "2026-12-25",
+     "tokens": [
+      "sc-conc",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 06:31 CET | tick | menu-e | trio-check-dryrun step2 SHIPPED+PROJECT CLOSED (multi-tick): memo finalized - DoD verified item-by-item (4/4 checks rc0 recorded, 3 early sig"
+    }
+   ],
+   "hook_excerpt": "- If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231,\n  the 7-day gap materially moved concentration — note the corpus-growth\n  confound in the resolution record."
   }
  ]
 }

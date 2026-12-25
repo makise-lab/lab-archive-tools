@@ -139,9 +139,9 @@ VERDICTS = {
         condition="Row C re-open trigger: a 3rd post-adoption state shape defect (contract-hole escalation, per the 13:16 hook) re-opens the decision.",
         note="The 14:04 raw unvalidated write left 3 contract defects (2x next_step None, backlog int-id vs str-contract) that state-write validate REFUSED. Candidate trigger, but the '3rd' ordinal is not cleanly established against prior defects. Live, ambiguous."),
     "gate-coverage-map-2026-12-24.md:127": dict(
-        status="PENDING", live=True,
+        status="FIRED", live=False,
         condition="Project-level completeness: any future failure class observed in the notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2 falsifies the map's completeness; it gets added as row 22+ and the project reopens for one tick.",
-        note="The 12-25 incident classes need formal adjudication against the map: adoption-bypass -> row C (covered); self-reference class and baseline-clobber/fixture-contamination are NOT cleanly mapped. Formal check pending. Live."),
+        note="FIRED 12-25 16:2x CET: baseline-pollution class (12-24 16:00 canary, 12-25 12:31 fixture recurrence) and alarm-self-reference FP class (6/7 FA lines, census 10:32) both observed outside the map. Formal adjudication in STEP 4 addendum: rows 25-26 added, adoption-bypass specimens confirmed covered by rows 7/8/9/C, project reopened one tick and closed with the addendum. Resolved."),
 
     # --- handoff-reconstruction-test ---
     "handoff-reconstruction-test-2026-12-24.md:56": dict(

@@ -128,3 +128,55 @@ Falsification hook (project-level): any future failure class observed in the
 notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2
 falsifies the completeness of this map — it gets added as row 22+ and the
 project reopens for one tick.
+
+## STEP 4 ADDENDUM (2026-12-25 16:2x CET) — line-127 hook FORMAL ADJUDICATION: FIRED; rows 25-26 added; project reopens for one tick and closes with this addendum
+
+Executed under backlog #51 after hook-extraction-hardening delivered complete
+extraction (52/52 inventory items, verdict coverage COMPLETE rc0) — the
+prerequisite the 15:50 census memo pinned.
+
+**Method:** enumerate failure classes observed in the notebook since this map
+was drafted (12-24 14:50), test each against the 21 guarded labels + rows
+A-D/U1/U2 per the hook's own rule.
+
+**Class 1 — baseline pollution by an off-target run.** Observed 12-24 16:00
+(canary drill overwrote the live notebook-lint baseline; canary-state-
+isolation memo) and RECURRED 12-25 12:31 (fixture run -> 13:00-build
+tool-smoke FAIL). Present in NEITHER the labels NOR rows A-D/U1/U2.
+-> HOOK FIRED. Remedy already shipped and enforced (baseline-clobber-guard
+12-25 14:18: notebook-lint write-site refusal + read-side provenance stamp,
+--allow-fixture-baseline hatch). Added as row 25, GUARDED.
+
+**Class 2 — alarm self-reference FP class.** Quantified by alarm-yield-census
+12-25 10:32: 6 of 7 FA lines were instruments tripping on the lab's own
+traces. Observed in the notebook; outside the map. -> HOOK FIRED (strict
+reading of the hook text). Axis note: this is a property of the GUARD layer
+(alarm yield), not of the guarded subject — the map's original scope was
+subject failure classes. Disposition: added as row 26 with its remedy layer
+(alarm-ledger-instrument gate-class-at-source recording + hook-C census
+cross-check) so the completeness claim covers it explicitly rather than
+leaving it implicit. The yield measurement itself lives in the alarm ledger,
+not in this map.
+
+**Class 3 — adoption-bypass specimens (memo #16 class A).** All four map to
+EXISTING rows: notebook concats -> rows 7/8; state shape defects -> row 9;
+guard/tool bypass -> row C; baseline clobbers -> now row 25. COVERED, no new
+row needed. Row C's own re-open trigger (:116, '3rd post-adoption state shape
+defect') stays PENDING/LIVE — the 14:04 raw write's defect count does not
+cleanly establish the ordinal (hook-verdicts note); that hook is NOT
+adjudicated by this addendum.
+
+**Disposition:** rows 25-26 added below; project reopened for one tick per
+the hook's rule and closed with this addendum. Hook verdict flipped
+PENDING -> FIRED in bin/hook-verdicts.py (resolved, no longer live).
+
+### Added rows (post-addendum matrix extension)
+
+25. baseline pollution by off-target run -> notebook-lint write-site refusal
+    + read-side provenance stamp (baseline-clobber-guard; build-wired via the
+    notebook-lint gate; GUARDED). Specimens: 12-24 16:00 canary drill,
+    12-25 12:31 fixture run.
+26. alarm self-reference FP class -> alarm-ledger-instrument (gate-class-at-
+    source recording) + hook-C census cross-check (GUARDED at the alarm
+    layer). Axis: guard property, not subject failure; yield tracking lives
+    in the alarm ledger.
