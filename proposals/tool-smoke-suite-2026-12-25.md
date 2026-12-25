@@ -68,3 +68,15 @@ cluster kept surfacing (build-history writer, state-write journal).
 - Falsification hook: a future hourly build where tool-smoke goes silent
   (no summary line) falsifies the wiring; a tool that passes smoke but
   fails its own gate reopens the class question.
+## Step 3 addendum (2026-12-25 09:5x CET) — --heavy VERIFIED, PROJECT FULLY CLOSED
+- `tool-smoke.py --heavy` live run: 27/27 PASS rc0 in 15.2s wall.
+- Both HEAVY-class tools verified to still RUN: build-archive rc=0 (10.3s,
+  full build+deploy path) and quintuple-preflight rc=0 (0.1s).
+- 4 alarm-state rc=1 tools unchanged (dedup-probe, mirror-freshness,
+  validate-dataset, vocab-drift) — alarm content owned by build gates.
+- skipped=5 = the NET/MUTATE tools not in scope of --heavy (by design).
+- PROJECT CLOSED: all three steps done (LOCAL fleet rc0-able 25/25,
+  build gate wired non-fatal, NET verified, HEAVY verified). DoD fully MET.
+- Falsification hooks unchanged: a future build where the tool-smoke line
+  goes silent falsifies the wiring; a tool passing smoke but failing its own
+  gate reopens the class question.
