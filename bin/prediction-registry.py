@@ -114,6 +114,15 @@ REGISTRY = [
         "status": "BLOCKED-USER",
         "blocked_on": "dup-pair-merge-decision open thread",
     },
+    {
+        "id": "CONSOL-CHAIN",
+        "statement": "Lab continuity lives in the replayable artifact chain (notebook + state.json + registry + memos + tools), not in any single consolidated document; a coldread-probe failure classifying as 'memo layer carries information the artifact chain does not' falsifies the CLS mapping's direction.",
+        "source": "consolidation-synthesis-2026-12-25.md",
+        "deadline": None,
+        "deadline_note": "event-driven: re-check on any future coldread-probe FAIL; record the failure-class judgment in the notebook at execution time (convention ACCEPTABLE per registry-independence-convention rule 2: mechanical rc metric, probe independent of the memo it probes)",
+        "check": "bin/coldread-probe.py (single command; rc0 = chain holds)",
+        "status": "PENDING",
+    },
     # Resolved ledger (kept for completeness; append-only philosophy).
     {
         "id": "SNAP-PREMIUM",
