@@ -1865,6 +1865,22 @@ def _alarm_ledger(gate, cls, msg):
         print('alarm-ledger: WARN %s' % _eal)
 
 
+def _alarm_ledger_auto(gate, msg):
+    # class-derivation wrapper (step 3, wired 2026-12-25 ~11:4x CET):
+    # derive the ledger cls from the gate's own emitted label so every
+    # remaining gate wires with one call. Order matters: longer labels
+    # first (CANARY-FAIL before FAIL, WARN-ROSE before WARN).
+    _m = msg or ''
+    for _k, _c in (('CANARY-FAIL', 'CANARY-FAIL'), ('FAIL', 'FAIL'),
+                   ('WARN-ROSE', 'WARN-ROSE'), ('WARN', 'WARN'),
+                   ('TREND', 'TREND'), ('CUMULATIVE', 'CUMULATIVE'),
+                   ('IMPROVED', 'IMPROVED'), ('DRIFT', 'DRIFT')):
+        if _k in _m:
+            _alarm_ledger(gate, _c, _m)
+            return
+    _alarm_ledger(gate, 'OK', _m)
+
+
 def main():
     copied = collect_reports()
     # surface-drift gate (wired 2026-12-25 05:2x CET tick, surface-drift-guard
@@ -1909,15 +1925,19 @@ def main():
             _ts_sum = 'tool-smoke: ' + _ts_sum
         if _ts.returncode not in (0, 1):
             print('tool-smoke: WARN ' + _ts_sum)
+            _alarm_ledger_auto('tool-smoke', 'tool-smoke: WARN ' + _ts_sum)
         elif _ts.returncode == 1:
             print(_ts_sum)
+            _alarm_ledger('tool-smoke', 'FAIL', _ts_sum)
             for _l in _ts_lines:
                 if 'FAIL' in _l or 'TIMEOUT' in _l or 'CRASH' in _l:
                     print('tool-smoke:   ' + _l.strip())
         else:
             print(_ts_sum)
+            _alarm_ledger_auto('tool-smoke', _ts_sum)
     except Exception as _ets:
         print('tool-smoke: WARN %s' % _ets)
+        _alarm_ledger('tool-smoke', 'WARN', 'tool-smoke: WARN %s' % _ets)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.
@@ -2008,10 +2028,13 @@ def main():
                        capture_output=True, text=True, timeout=60)
         _out4 = (_r4.stdout or _r4.stderr) or ''
         _nfind = sum(1 for _l in _out4.splitlines() if _l.strip().startswith('- '))
-        print('validate: %s (%d findings)' % (
+        _v4 = ('validate: %s (%d findings)' % (
             'CLEAN' if _r4.returncode == 0 else 'DRIFT', _nfind))
+        print(_v4)
+        _alarm_ledger_auto('validate', _v4)
     except Exception as _e4:
         print('validate: WARN %s' % _e4)
+        _alarm_ledger('validate', 'WARN', 'validate: WARN %s' % _e4)
 
     # lint-gate (wired 2026-12-18 04:2x CET tick): schema-lint.py --json gives
     # a stable per-record issue count (validate-dataset double-counts rec-31
@@ -2244,9 +2267,12 @@ def main():
         _rd = _spd.run([_sysd.executable,
                         str(HOME / 'lab-archive' / 'bin' / 'decisions-drift.py')],
                        capture_output=True, text=True, timeout=30)
-        print((_rd.stdout or _rd.stderr).strip() or 'decisions-drift: rc=%d' % _rd.returncode)
+        _ddd = (_rd.stdout or _rd.stderr).strip() or 'decisions-drift: rc=%d' % _rd.returncode
+        print(_ddd)
+        _alarm_ledger_auto('decisions-drift', _ddd)
     except Exception as _ed:
         print('decisions-drift: WARN %s' % _ed)
+        _alarm_ledger('decisions-drift', 'WARN', 'decisions-drift: WARN %s' % _ed)
 
     # brief-numbers gate (wired 2026-12-24 10:1x CET tick): the pending-
     # decision brief's corpus-count claims went stale 3x in 24 h (94->106->
@@ -2259,9 +2285,12 @@ def main():
         _rb = _spb.run([_sysb.executable,
                         str(HOME / 'lab-archive' / 'bin' / 'brief-numbers-check.py')],
                        capture_output=True, text=True, timeout=30)
-        print((_rb.stdout or _rb.stderr).strip() or 'brief-numbers-check: rc=%d' % _rb.returncode)
+        _dbb = (_rb.stdout or _rb.stderr).strip() or 'brief-numbers-check: rc=%d' % _rb.returncode
+        print(_dbb)
+        _alarm_ledger_auto('brief-numbers-check', _dbb)
     except Exception as _eb:
         print('brief-numbers-check: WARN %s' % _eb)
+        _alarm_ledger('brief-numbers-check', 'WARN', 'brief-numbers-check: WARN %s' % _eb)
 
     # source-corroboration informational line (wired 2026-12-24 10:5x CET
     # tick): distinct-domain corroboration census (memo
@@ -2286,9 +2315,12 @@ def main():
         _rr = _spr.run([_sysr.executable,
                         str(HOME / 'lab-archive' / 'bin' / 'cron-ref-check.py')],
                        capture_output=True, text=True, timeout=30)
-        print((_rr.stdout or _rr.stderr).strip() or 'cron-ref-check: rc=%d' % _rr.returncode)
+        _dcr = (_rr.stdout or _rr.stderr).strip() or 'cron-ref-check: rc=%d' % _rr.returncode
+        print(_dcr)
+        _alarm_ledger_auto('cron-ref-check', _dcr)
     except Exception as _ebr:
         print('cron-ref-check: WARN %s' % _ebr)
+        _alarm_ledger('cron-ref-check', 'WARN', 'cron-ref-check: WARN %s' % _ebr)
 
     # gate-existence gate (wired 2026-12-24 14:3x CET tick, gate-coverage-map
     # step 2): every build-wired guard label must still appear in a recent
@@ -2301,9 +2333,12 @@ def main():
         _rge = _spge.run([_sysge.executable,
                           str(HOME / 'lab-archive' / 'bin' / 'gate-existence-check.py')],
                          capture_output=True, text=True, timeout=30)
-        print((_rge.stdout or _rge.stderr).strip() or 'gate-existence-check: rc=%d' % _rge.returncode)
+        _dge = (_rge.stdout or _rge.stderr).strip() or 'gate-existence-check: rc=%d' % _rge.returncode
+        print(_dge)
+        _alarm_ledger_auto('gate-existence-check', _dge)
     except Exception as _ebge:
         print('gate-existence-check: WARN %s' % _ebge)
+        _alarm_ledger('gate-existence-check', 'WARN', 'gate-existence-check: WARN %s' % _ebge)
 
     # gate-canary gate (wired 2026-12-24 15:2x CET tick, gate-canary-suite
     # step 3): presence (gate-existence) proves labels print; EFFICACY
@@ -2321,9 +2356,12 @@ def main():
         # print only the summary line + any FAIL lines (keep build log tight)
         _keep = [l for l in _out.splitlines()
                  if 'CANARY-FAIL' in l or l.startswith('canary:')]
-        print('\n'.join(_keep) or 'gate-canary: rc=%d' % _rgc.returncode)
+        _cgc = '\n'.join(_keep) or 'gate-canary: rc=%d' % _rgc.returncode
+        print(_cgc)
+        _alarm_ledger_auto('gate-canary', _cgc)
     except Exception as _ebgc:
         print('gate-canary: WARN %s' % _ebgc)
+        _alarm_ledger('gate-canary', 'WARN', 'gate-canary: WARN %s' % _ebgc)
 
     # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
     # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
@@ -2364,19 +2402,27 @@ def main():
             _dd = json.loads(_jd.stdout)
             _rr = _dd.get('results') or []
             _r0 = _rr[0] if _rr else {}
-            print('digest-format-gate: PASS %s (header=canonical, n=%s)' % (
-                _r0.get('file', '?'), _r0.get('n_sources', '?')))
+            _dpf = ('digest-format-gate: PASS %s (header=canonical, n=%s)'
+                    % (_r0.get('file', '?'), _r0.get('n_sources', '?')))
+            print(_dpf)
+            _alarm_ledger_auto('digest-format-gate', _dpf)
         elif _jd.returncode == 3 and _jd.stdout.strip():
             _dd = json.loads(_jd.stdout)
             _rr = _dd.get('results') or []
             _r0 = _rr[0] if _rr else {}
-            print('digest-format-gate: WARN %s drift - header=%s order=%s '
-                  '(pinned: ## Sources + [n] URL first)' % (
-                      _r0.get('file', '?'), _r0.get('header'), _r0.get('order')))
+            _dwf = ('digest-format-gate: WARN %s drift - header=%s order=%s '
+                    '(pinned: ## Sources + [n] URL first)' % (
+                        _r0.get('file', '?'), _r0.get('header'), _r0.get('order')))
+            print(_dwf)
+            _alarm_ledger_auto('digest-format-gate', _dwf)
         else:
             print('digest-format-gate: WARN rc=%d' % _jd.returncode)
+            _alarm_ledger('digest-format-gate', 'WARN',
+                          'digest-format-gate: WARN rc=%d' % _jd.returncode)
     except Exception as _ecd:
         print('digest-format-gate: WARN %s' % _ecd)
+        _alarm_ledger('digest-format-gate', 'WARN',
+                      'digest-format-gate: WARN %s' % _ecd)
 
     # contract-matrix build gate (wired 2026-12-23 16:5x CET tick, project
     # contract-audit-gate step 4b, backlog #36 residual): delta-alarm on the
@@ -2389,10 +2435,14 @@ def main():
         _jg = _spg.run([_sysg.executable,
                         str(HOME / 'lab-archive' / 'bin' / 'contract-matrix-gate.py')],
                        capture_output=True, text=True, timeout=30)
-        print((_jg.stdout or _jg.stderr).strip()
-              or 'contract-matrix-gate: rc=%d' % _jg.returncode)
+        _dcm = ((_jg.stdout or _jg.stderr).strip()
+                or 'contract-matrix-gate: rc=%d' % _jg.returncode)
+        print(_dcm)
+        _alarm_ledger_auto('contract-matrix-gate', _dcm)
     except Exception as _ecg:
         print('contract-matrix-gate: WARN %s' % _ecg)
+        _alarm_ledger('contract-matrix-gate', 'WARN',
+                      'contract-matrix-gate: WARN %s' % _ecg)
 
     # notebook-lint WARN line (wired 2026-12-22 05:1x CET tick, project
     # notebook-lint-gate, backlog #34 step 1): classifies lab-notebook.md
@@ -2408,12 +2458,15 @@ def main():
         for _ln in (_jn.stdout or '').splitlines():
             if _ln.startswith('notebook-lint:'):
                 print(_ln)
+                _alarm_ledger_auto('notebook-lint', _ln)
         if _jn.returncode == 3:
             for _ln in (_jn.stdout or '').splitlines():
                 if _ln.startswith('  NEW-CLASS'):
                     print(_ln)
+                    _alarm_ledger('notebook-lint', 'WARN', _ln)
     except Exception as _ecn:
         print('notebook-lint: WARN %s' % _ecn)
+        _alarm_ledger('notebook-lint', 'WARN', 'notebook-lint: WARN %s' % _ecn)
 
     # notebook-lint selftest pre-gate (wired 2026-12-23 16:3x CET tick,
     # project notebook-lint-selftest step 2): pins classify() behaviour
@@ -2438,14 +2491,20 @@ def main():
                               'rc=%d (no SELFTEST FAIL line)'
                               % _jst2.returncode)
             print('notebook-lint-selftest: WARN %s' % _fail_line)
+            _alarm_ledger('notebook-lint-selftest', 'WARN',
+                          'notebook-lint-selftest: WARN %s' % _fail_line)
         else:
             _pass_line = next((l for l in (_jst2.stdout or '').splitlines()
                                if l.startswith('SELFTEST PASS')),
                               'SELFTEST PASS: ?')
-            print('notebook-lint-selftest: ok %s'
-                  % _pass_line[len('SELFTEST PASS: '):])
+            _nls_ok = ('notebook-lint-selftest: ok %s'
+                        % _pass_line[len('SELFTEST PASS: '):])
+            print(_nls_ok)
+            _alarm_ledger_auto('notebook-lint-selftest', _nls_ok)
     except Exception as _est2:
         print('notebook-lint-selftest: WARN %s' % _est2)
+        _alarm_ledger('notebook-lint-selftest', 'WARN',
+                      'notebook-lint-selftest: WARN %s' % _est2)
 
     # site-link-check gate (wired 2026-12-24 04:2x CET tick, project
     # site-link-audit): internal href/src audit of the generated site
@@ -2462,16 +2521,24 @@ def main():
         for _ln in (_jlc.stdout or '').splitlines():
             if _ln.startswith('BROKEN'):
                 print('site-link-check: WARN %s' % _ln)
+                _alarm_ledger('site-link-check', 'WARN',
+                              'site-link-check: WARN %s' % _ln)
         _sum = next((l for l in (_jlc.stdout or '').splitlines()
                      if l.startswith('site-link-check:')), None)
         if _jlc.returncode == 0 and _sum:
-            print('site-link-check: ok %s'
-                  % _sum[len('site-link-check: '):])
+            _slc_ok = ('site-link-check: ok %s'
+                        % _sum[len('site-link-check: '):])
+            print(_slc_ok)
+            _alarm_ledger_auto('site-link-check', _slc_ok)
         elif _jlc.returncode != 0 and not _sum:
             print('site-link-check: WARN rc=%d (no summary line)'
                   % _jlc.returncode)
+            _alarm_ledger('site-link-check', 'WARN',
+                          'site-link-check: WARN rc=%d (no summary line)'
+                          % _jlc.returncode)
     except Exception as _eslc:
         print('site-link-check: WARN %s' % _eslc)
+        _alarm_ledger('site-link-check', 'WARN', 'site-link-check: WARN %s' % _eslc)
 
     # backlog-audit INFO line (wired 2026-12-22 07:2x CET tick, project
     # backlog-reconciliation): phantom-lane guard - flags idea_backlog
@@ -2502,8 +2569,10 @@ def main():
         for _ln in (_jst.stdout or '').splitlines():
             if _ln.startswith('state-lint:'):
                 print(_ln)
+                _alarm_ledger_auto('state-lint', _ln)
     except Exception as _est:
         print('state-lint: WARN %s' % _est)
+        _alarm_ledger('state-lint', 'WARN', 'state-lint: WARN %s' % _est)
 
     # projects-staleness gate (wired 2026-12-22 11:1x CET tick, project
     # active-projects-hygiene step 2): semantic staleness of the active
@@ -2519,8 +2588,11 @@ def main():
         for _ln in (_jsg.stdout or '').splitlines():
             if _ln.startswith('projects-staleness:'):
                 print(_ln)
+                _alarm_ledger_auto('projects-staleness', _ln)
     except Exception as _esg:
         print('projects-staleness: WARN %s' % _esg)
+        _alarm_ledger('projects-staleness', 'WARN',
+                      'projects-staleness: WARN %s' % _esg)
 
     # contract-extract gate (wired 2026-12-22 09:2x CET tick, project
     # prompt-validator-contract-audit step 4): machine-readable validator
@@ -2536,10 +2608,14 @@ def main():
         for _ln in (_jc.stdout or '').splitlines():
             if _ln.startswith(('contract-extract:', 'contract-matrix:')):
                 print(_ln)
+                _alarm_ledger_auto('contract-extract', _ln)
         if _jc.returncode not in (0,):
             print('contract-extract: WARN rc=%d' % _jc.returncode)
+            _alarm_ledger('contract-extract', 'WARN',
+                          'contract-extract: WARN rc=%d' % _jc.returncode)
     except Exception as _ecc:
         print('contract-extract: WARN %s' % _ecc)
+        _alarm_ledger('contract-extract', 'WARN', 'contract-extract: WARN %s' % _ecc)
 
     # dedup-probe advisory line (wired 2026-12-22 08:4x CET tick, project
     # dedup-at-ingest, backlog #35): near-duplicate clusters over the live
@@ -2556,10 +2632,14 @@ def main():
         for _ln in (_jdp.stdout or '').splitlines():
             if _ln.startswith('dedup-probe:'):
                 print(_ln)
+                _alarm_ledger_auto('dedup-probe', _ln)
         if _jdp.returncode not in (0, 1):
             print('dedup-probe: WARN rc=%d' % _jdp.returncode)
+            _alarm_ledger('dedup-probe', 'WARN',
+                          'dedup-probe: WARN rc=%d' % _jdp.returncode)
     except Exception as _edp:
         print('dedup-probe: WARN %s' % _edp)
+        _alarm_ledger('dedup-probe', 'WARN', 'dedup-probe: WARN %s' % _edp)
 
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
@@ -2570,9 +2650,12 @@ def main():
         _gc = _spg.run([_sysg.executable,
                         str(HOME / 'lab-archive' / 'bin' / 'build-changelog.py')],
                        capture_output=True, text=True, timeout=30)
-        print((_gc.stdout or _gc.stderr).strip() or 'changelog: rc=%d' % _gc.returncode)
+        _dcl = (_gc.stdout or _gc.stderr).strip() or 'changelog: rc=%d' % _gc.returncode
+        print(_dcl)
+        _alarm_ledger_auto('changelog', _dcl)
     except Exception as _eg:
         print('changelog: WARN %s' % _eg)
+        _alarm_ledger('changelog', 'WARN', 'changelog: WARN %s' % _eg)
 
     # build-history writer (restored 2026-12-25 05:4x CET tick, project
     # build-history-restore): the original writer lived in build-dashboard.py

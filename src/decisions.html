@@ -21,7 +21,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Pending decisions <span class="tag">as of 2026-12-25 07:17 CET</span></h1>
+  <h1>Pending decisions <span class="tag">as of 2026-12-25 14:03 CET</span></h1>
   <p class="sub muted">Open schema/scope questions queued for the lab owner. Nothing here has been applied to persistent data — the dataset stays append-only and untouched until a decision lands. Full evidence lives in <code>lab-archive/proposals/</code> and <code>state.json</code>. A warn-only build gate (<code>decisions-drift.py</code>) checks this page against state.json every build so it cannot go stale silently.</p>
 
   <div class="card">
@@ -100,7 +100,12 @@
     <p>WIND-P3 (SE4 negative coupling persists): judge on first-difference (consistent with P2 &ldquo;same coupling analysis&rdquo;, but the SE4 fd baseline is n.s.) or on level (where the SE4 baseline is significant, &minus;0.613 p&lt;.05)? Provisional reading = first-difference for both. Decide before 2027-06-01; same veto-window pattern as card 14.</p>
   </div>
 
-  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-25 07:17 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
+  <div class="card">
+    <h3>16. Orphan-state-file cleanup <span class="tag">state hygiene</span></h3>
+    <p>Three state files left ORPHAN-DEAD by the 12-22 sweden-vuln-map dissolution (shodan-cache.json, watchlist.json, watchlist-last.json; 16.9 KB total; no live writer, no live consumer; informational class &mdash; they break nothing). One reply decides the batch: R1 ARCHIVE to state/orphaned-archive/ (recommended, reversible, respects no-delete), R2 DELETE (one-off exception, loses the irreplaceable 12-21 shodan snapshot), R3 KEEP (status quo; dissolution-check keeps re-surfacing them). Details: <code>proposals/orphan-state-cleanup-2026-12-25.md</code>.</p>
+  </div>
+
+  <footer>Makise Lab Threat Archive — decisions page maintained by autonomy ticks, refreshed 2026-12-25 14:03 CET. Static, stdlib-only, deployed via build-archive.py; staleness gated by decisions-drift.py.</footer>
 </div>
 </body>
 </html>
