@@ -1773,7 +1773,10 @@ def deploy_static():
     for src in sorted(list(SRC.glob('*.html')) + list(SRC.glob('*.txt'))):
         dst = SITE / src.name
         if dst.exists() and dst.stat().st_size == src.stat().st_size:
-            continue
+            # size-only match can hide same-length edits (2026-12-25 07:1x->07:17
+            # timestamp fix was skipped, leaving site/ stale); verify content too
+            if dst.read_bytes() == src.read_bytes():
+                continue
         shutil.copy2(src, dst)
         deployed += 1
     return deployed
@@ -1843,6 +1846,24 @@ def _today_utc():
 
 def main():
     copied = collect_reports()
+    # surface-drift gate (wired 2026-12-25 05:2x CET tick, surface-drift-guard
+    # step 2): MUST run BEFORE deploy_static(), which overwrites site/ from
+    # src/ and would silently revert any site-only edit. Non-fatal: alarms
+    # print a WARN line, never fail the build.
+    try:
+        import subprocess as _spd, sys as _sysd
+        _sd = _spd.run([_sysd.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'surface-drift-check.py')],
+                       capture_output=True, text=True, timeout=30)
+        if _sd.returncode != 0:
+            print('surface-drift: WARN ' + ((_sd.stdout or _sd.stderr).strip()
+                                            .replace('\n', ' | ')))
+        else:
+            _last = ((_sd.stdout or '').strip().splitlines() or ['?'])[-1]
+            print(_last if _last.startswith('surface-drift:')
+                  else 'surface-drift: ' + _last)
+    except Exception as _esd:
+        print('surface-drift: WARN %s' % _esd)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.
@@ -2190,6 +2211,41 @@ def main():
     except Exception as _ebr:
         print('cron-ref-check: WARN %s' % _ebr)
 
+    # gate-existence gate (wired 2026-12-24 14:3x CET tick, gate-coverage-map
+    # step 2): every build-wired guard label must still appear in a recent
+    # build log; a guard that silently stops running (swallowed exception,
+    # refactor casualty - the 12:17 three-gate simultaneous decay) alarms
+    # within the hour. Non-fatal warn pattern.
+    try:
+        import subprocess as _spge
+        import sys as _sysge
+        _rge = _spge.run([_sysge.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'gate-existence-check.py')],
+                         capture_output=True, text=True, timeout=30)
+        print((_rge.stdout or _rge.stderr).strip() or 'gate-existence-check: rc=%d' % _rge.returncode)
+    except Exception as _ebge:
+        print('gate-existence-check: WARN %s' % _ebge)
+
+    # gate-canary gate (wired 2026-12-24 15:2x CET tick, gate-canary-suite
+    # step 3): presence (gate-existence) proves labels print; EFFICACY
+    # proves alarms fire. 13 drills over 12 labels run each gate against a
+    # synthetic stale/broken input (scratch fixtures only, read-only vs
+    # live data). Wiring decision: BUILD-WIRED non-fatal - runtime 0.43 s,
+    # no persistent writes. A gate whose alarm path dies shows CANARY-FAIL.
+    try:
+        import subprocess as _spgc
+        import sys as _sysgc
+        _rgc = _spgc.run([_sysgc.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'gate-canary.py')],
+                         capture_output=True, text=True, timeout=120)
+        _out = (_rgc.stdout or _rgc.stderr).strip()
+        # print only the summary line + any FAIL lines (keep build log tight)
+        _keep = [l for l in _out.splitlines()
+                 if 'CANARY-FAIL' in l or l.startswith('canary:')]
+        print('\n'.join(_keep) or 'gate-canary: rc=%d' % _rgc.returncode)
+    except Exception as _ebgc:
+        print('gate-canary: WARN %s' % _ebgc)
+
     # citation-index informational line (wired 2026-12-18 ~15:2x CET tick):
     # consolidation framing (notebook 2026-12-18 12:01 Ribot-gradient note;
     # synthesis memo #3; proposals/citation-index-2026-12-18.md). Prints how
@@ -2438,6 +2494,139 @@ def main():
         print((_gc.stdout or _gc.stderr).strip() or 'changelog: rc=%d' % _gc.returncode)
     except Exception as _eg:
         print('changelog: WARN %s' % _eg)
+
+    # build-history writer (restored 2026-12-25 05:4x CET tick, project
+    # build-history-restore): the original writer lived in build-dashboard.py
+    # (tier-3 exposure panel); the 12-22 sweden-vuln-map dissolution
+    # (mirror commit 539a8b9) removed it with the project, and
+    # build-changelog.py kept rendering the last row - a 3-day-stale
+    # "Current build snapshot" line on the public changelog page with no
+    # alarm. Minimal append-only restoration: one metrics row per build.
+    # The reader side (build-changelog.py) now WARNs when the row ages
+    # past 2h, so a future writer death announces itself.
+    try:
+        import datetime as _dtbh
+        import re as _rebh
+        _recsbh = read_dataset()
+        _daybh = _dtbh.datetime.utcnow().date()
+        _week0bh = (_daybh - _dtbh.timedelta(days=7)).isoformat()
+        # KEV catalog: prefer the live kev-watch cache (daily 08:00Z job),
+        # fall back to the cve-kev-crossref candidate list.
+        _kevbh = {}
+        for _kbh in (HOME / '.hermes/cache/kev-watch/kev.json',
+                     HOME / '.hermes/cache/scratch/kev.json',
+                     HOME / 'lab-recon/cache/kev.json'):
+            try:
+                _kdb = json.loads(_kbh.read_text(encoding='utf-8'))
+                _vl = (_kdb.get('vulnerabilities')
+                       or (_kdb.get('result') or {}).get('vulnerabilities')
+                       or [])
+                _kevbh = {v.get('cveID'): v for v in _vl if v.get('cveID')}
+                if _kevbh:
+                    break
+            except (OSError, ValueError, AttributeError):
+                continue
+        _kevsetbh = set(_kevbh)
+        try:
+            _epssbh = json.loads((HOME / 'lab-archive' / 'state'
+                                  / 'epss-cache.json').read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            _epssbh = {}
+        try:
+            _vrbh = json.loads((HOME / 'lab-archive' / 'state'
+                                / 'vulnrichment-cache.json')
+                               .read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            _vrbh = {}
+        _allcvesbh = set()
+        _scoresbh = []
+        _epsshotbh = _ssvchotbh = 0
+        _erankbh = {'none': 0, 'poc': 1, 'active': 2}
+        for _rbh in _recsbh:
+            _ci = [x for x in (_rbh.get('cve_ids') or []) if x]
+            _allcvesbh.update(_ci)
+            _score = 0
+            if _kevsetbh & set(_ci):
+                _score += 3
+            _kw = ((_rbh.get('title') or '') + ' '
+                   + (_rbh.get('summary') or '')).lower()
+            if any((_kevbh.get(c) or {}).get(
+                    'knownRansomwareCampaignUse') == 'Known' for c in _ci):
+                _score += 2
+            elif 'ransom' in _kw:
+                _score += 1
+            _mcv = _rebh.search(
+                r'CVSS\s*(?:v?[23](?:\.\d+)?)?\s*:?\s*(\d{1,2}(?:\.\d+)?)',
+                (_rbh.get('title') or '') + ' ' + (_rbh.get('summary') or ''),
+                _rebh.I)
+            if _mcv:
+                try:
+                    _cv = float(_mcv.group(1))
+                except ValueError:
+                    _cv = None
+                if (_cv is not None and _cv not in (2.0, 3.1)
+                        and 0.0 <= _cv <= 10.0):
+                    if _cv >= 9.0:
+                        _score += 2
+                    elif _cv >= 7.0:
+                        _score += 1
+            _ces = [(_epssbh.get(c) or {}).get('epss') for c in _ci
+                    if c in _epssbh]
+            _ces = [float(x) for x in _ces if x is not None]
+            _ep = max(_ces) if _ces else None
+            if _ep is not None:
+                if _ep >= 0.5:
+                    _score += 2
+                    _epsshotbh += 1
+                elif _ep >= 0.2:
+                    _score += 1
+            _vrr = [_vrbh[c] for c in _ci if c in _vrbh]
+            if _vrr:
+                _act = max((x.get('ssvc', {}).get('exploitation', 'none')
+                            for x in _vrr),
+                           key=lambda v: _erankbh.get(v, 0)) == 'active'
+                _auto = any(x.get('ssvc', {}).get('automatable') == 'yes'
+                            for x in _vrr)
+                if _act and _auto:
+                    _score += 2
+                    _ssvchotbh += 1
+                elif _act or _auto:
+                    _score += 1
+            _age = 999
+            try:
+                _age = (_daybh - _dtbh.date.fromisoformat(
+                    (_rbh.get('date') or '')[:10])).days
+            except ValueError:
+                pass
+            if _age <= 7:
+                _score += 2
+            elif _age <= 30:
+                _score += 1
+            if len(_rbh.get('sources') or []) >= 3:
+                _score += 1
+            _scoresbh.append(_score)
+        _nweekbh = sum(1 for _rbh in _recsbh
+                       if (_rbh.get('date') or '')[:10] >= _week0bh)
+        _rowbh = {
+            'ts': _dtbh.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'),
+            'n_incidents': len(_recsbh),
+            'n_week': _nweekbh,
+            'n_cves': len(_allcvesbh),
+            'n_kev': len(_kevsetbh & _allcvesbh),
+            'exp_mean': round(sum(_scoresbh) / len(_scoresbh), 2)
+                        if _scoresbh else 0.0,
+            'exp_max': max(_scoresbh) if _scoresbh else 0,
+            'n_epss_hot': _epsshotbh,
+            'n_ssvc_hot': _ssvchotbh,
+        }
+        with open(HOME / 'lab-archive' / 'state' / 'build-history.jsonl',
+                  'a', encoding='utf-8') as _fbh:
+            _fbh.write(json.dumps(_rowbh, sort_keys=True) + '\n')
+        print('build-history: appended row ts=%s n=%d/%d/%d exp_mean=%.2f'
+              % (_rowbh['ts'], _rowbh['n_incidents'], _rowbh['n_cves'],
+                 _rowbh['n_kev'], _rowbh['exp_mean']))
+    except Exception as _ebh:
+        print('build-history: WARN %s' % _ebh)
 
     # title-anchor informational line (wired 2026-12-18 ~15:4x CET tick):
     # second citation layer - exact title fragments survive record
