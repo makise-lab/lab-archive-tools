@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-25T14:30:42Z",
+ "generated": "2026-12-25T15:04:23Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 36,
- "sections": 10,
- "inline": 26,
+ "total": 52,
+ "sections": 7,
+ "inline": 29,
  "fired_heuristic": 4,
  "items": [
   {
@@ -78,10 +78,24 @@
   },
   {
    "file": "baseline-clobber-guard-2026-12-25.md",
-   "line": 37,
-   "class": "section",
+   "line": 38,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "- A future live-baseline ROSE with cause 'fixture contamination' falsifies\n  the write-site layer (the stamp should have blocked comparison first).\n- A caller broken by verdict 'guard' (expects a baseline write from a\n  fixture scan) falsifies the non-fatal design choice.\n- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
+   "text": "- A future live-baseline ROSE with cause 'fixture contamination' falsifies\n  the write-site layer (the stamp should have blocked comparison first)."
+  },
+  {
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 40,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- A caller broken by verdict 'guard' (expects a baseline write from a\n  fixture scan) falsifies the non-fatal design choice."
+  },
+  {
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 42,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
   },
   {
    "file": "consolidation-synthesis-2026-12-25.md",
@@ -154,6 +168,62 @@
    "text": "synced; notebook logged -> project CLOSED. Falsification hook stands: a"
   },
   {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 50,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "1. If the hardened extractor LOSES any key that the 36-item inventory had\n   (other than the 5 intentional heading→list-item replacements), the\n   refactor regressed. Verified by set-diff against the pre-change snapshot."
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 53,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. If `hook-verdicts.py` ever reports coverage ≠ COMPLETE against the\n   47-item inventory, the verdict table and extractor have drifted apart\n   (build-gate alarm is wired non-fatal for exactly this)."
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 56,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "3. If a future memo's hook list is extracted with WRONG line attribution\n   (continuation-join bug), the item text will not match the memo at that\n   line — spot-checkable."
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 7,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Make `bin/hook-inventory.py` extract every pinned falsification hook as its own"
+  },
+  {
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 9,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "(bold `**Falsification hooks (pinned):**` and plain `Falsification hooks:`"
+  },
+  {
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 7,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Make the lab's falsification hooks queryable. Every hook pinned in a memo should"
+  },
+  {
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 9,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "falsification hooks are still live?\" in one command — instead of re-reading"
+  },
+  {
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 82,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- One command answers \"which falsification hooks are still live?\":"
+  },
+  {
    "file": "notebook-activity-profile-2026-12-24.md",
    "line": 57,
    "class": "inline",
@@ -162,10 +232,24 @@
   },
   {
    "file": "notebook-append-journal-2026-12-25.md",
-   "line": 27,
-   "class": "inline",
+   "line": 28,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "**Falsification hooks (pinned):**"
+   "text": "1. A bypass append that is later content-repaired leaves a journal gap at the\n   repair timestamp (detector fires between bypass and next tool append) -\n   expected, that is the signal."
+  },
+  {
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 31,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. If a purely tool-mediated pipeline (append -> lint) ever fires BYPASS-SUSPECTED,\n   the tolerance/epoch logic is wrong."
+  },
+  {
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 33,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "3. Repair-tool writes (patch/write_file) will fire the detector until the next\n   tool append - known-and-accepted (repairs ARE out-of-band writes); if this\n   becomes noisy, add a repair-journal instead of widening tolerance."
   },
   {
    "file": "notebook-split-line-repair-2026-12-24.md",
@@ -176,10 +260,17 @@
   },
   {
    "file": "orphan-state-cleanup-2026-12-25.md",
-   "line": 66,
-   "class": "section",
+   "line": 68,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "1. If any future tick/build finds a LIVE consumer of any of the 3 files,\n   the consumer scan above is falsified and the decision must be revisited\n   (the files are then load-bearing, not orphaned).\n2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
+   "text": "1. If any future tick/build finds a LIVE consumer of any of the 3 files,\n   the consumer scan above is falsified and the decision must be revisited\n   (the files are then load-bearing, not orphaned)."
+  },
+  {
+   "file": "orphan-state-cleanup-2026-12-25.md",
+   "line": 71,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
   },
   {
    "file": "state-surface-contract-repair-2026-12-24.md",
@@ -204,10 +295,24 @@
   },
   {
    "file": "surface-drift-guard-2026-12-25.md",
-   "line": 58,
-   "class": "section",
+   "line": 59,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "1. A future site-only edit that survives a build UNDETECTED falsifies the\n   mtime+hash comparison (e.g. same-second writes) — reopen one tick.\n2. If deploy_static() ever gains a delete/reconcile direction (site→src),\n   ORPHAN-SITE-ONLY semantics change (orphans would be deleted, not merely\n   unmanaged) — re-derive the class table.\n3. A new build-derived page missing from DERIVED would raise a false\n   ORPHAN-SITE-ONLY alarm; the allowlist must be re-verified when build\n   gains/loses generated top-level pages."
+   "text": "1. A future site-only edit that survives a build UNDETECTED falsifies the\n   mtime+hash comparison (e.g. same-second writes) — reopen one tick."
+  },
+  {
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. If deploy_static() ever gains a delete/reconcile direction (site→src),\n   ORPHAN-SITE-ONLY semantics change (orphans would be deleted, not merely\n   unmanaged) — re-derive the class table."
+  },
+  {
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 64,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "3. A new build-derived page missing from DERIVED would raise a false\n   ORPHAN-SITE-ONLY alarm; the allowlist must be re-verified when build\n   gains/loses generated top-level pages."
   },
   {
    "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
@@ -253,10 +358,17 @@
   },
   {
    "file": "trio-preflight-0101-2026-12-25.md",
-   "line": 57,
-   "class": "inline",
+   "line": 58,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "Falsification hooks:"
+   "text": "- If a KEV catalog correction REMOVES December entries before Jan 1 such\n  that the count drops below 51, the monotonicity argument in section 1 is\n  wrong and KEV-DEC reopens as genuinely open."
+  },
+  {
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231,\n  the 7-day gap materially moved concentration — note the corpus-growth\n  confound in the resolution record."
   }
  ]
 }

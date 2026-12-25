@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-25T14:48:44Z",
+ "generated": "2026-12-25T15:04:29Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 36,
+ "total": 52,
  "counts_by_status": {
   "FIRED": 3,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 13,
+  "PENDING": 26,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 14
+  "EXTRACTION-FP": 17
  },
  "coverage": {
-  "inventory_items": 36,
-  "verdicts": 36,
+  "inventory_items": 52,
+  "verdicts": 52,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -26,9 +26,19 @@
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook."
   },
   {
-   "key": "baseline-clobber-guard-2026-12-25.md:37",
+   "key": "baseline-clobber-guard-2026-12-25.md:38",
    "status": "PENDING",
-   "condition": "(a) a future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer; (b) a caller broken by verdict 'guard' falsifies the non-fatal design; (c) a symlinked notebook path resolving differently false-positives the provenance check."
+   "condition": "A future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer."
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:40",
+   "status": "PENDING",
+   "condition": "A caller broken by verdict 'guard' (expects a baseline write from a fixture scan) falsifies the non-fatal design."
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:42",
+   "status": "PENDING",
+   "condition": "The stamp compare uses Path.resolve(); a symlinked notebook path that resolves differently false-positives the provenance check."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:126",
@@ -51,14 +61,49 @@
    "condition": "Project-level completeness: any future failure class observed in the notebook that appears in NEITHER the 21 guarded labels NOR rows A-D/U1/U2 falsifies the map's completeness; it gets added as row 22+ and the project reopens for one tick."
   },
   {
+   "key": "hook-extraction-hardening-2026-12-25.md:50",
+   "status": "PENDING",
+   "condition": "If the hardened extractor LOSES any key the 36-item inventory had (other than the 5 intentional heading->list-item replacements), the refactor regressed."
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:53",
+   "status": "PENDING",
+   "condition": "If hook-verdicts.py ever reports coverage != COMPLETE against the current inventory, the verdict table and extractor have drifted apart."
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:56",
+   "status": "PENDING",
+   "condition": "If a future memo's hook list is extracted with WRONG line attribution (continuation-join bug), the item text will not match the memo at that line."
+  },
+  {
    "key": "notebook-activity-profile-2026-12-24.md:57",
    "status": "PENDING",
    "condition": "Any future role-drift alarm firing on a post-12-23 line [with the specific profiled cause] falsifies the profile."
   },
   {
-   "key": "orphan-state-cleanup-2026-12-25.md:66",
+   "key": "notebook-append-journal-2026-12-25.md:28",
    "status": "PENDING",
-   "condition": "(1) any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing); (2) if R1 executes and the next dissolution-check still lists them ORPHAN-DEAD, the move was incomplete."
+   "condition": "A bypass append that is later content-repaired leaves a journal gap at the repair timestamp (detector fires between bypass and next tool append) - expected, that is the signal."
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:31",
+   "status": "PENDING",
+   "condition": "If a purely tool-mediated pipeline (append -> lint) ever fires BYPASS-SUSPECTED, the tolerance/epoch logic is wrong."
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:33",
+   "status": "PENDING",
+   "condition": "Repair-tool writes (patch/write_file) will fire the detector until the next tool append - known-and-accepted; if noisy, add a repair-journal instead of widening tolerance."
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:68",
+   "status": "PENDING",
+   "condition": "Any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing)."
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:71",
+   "status": "PENDING",
+   "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete."
   },
   {
    "key": "state-surface-contract-repair-2026-12-24.md:69",
@@ -71,9 +116,19 @@
    "condition": "(1) any future tick writing a non-str `recent` entry AND state-lint passing it clean = read-side gate hole; (2) fix-recent-shape losing information = serialization unsound."
   },
   {
-   "key": "surface-drift-guard-2026-12-25.md:58",
+   "key": "surface-drift-guard-2026-12-25.md:59",
    "status": "PENDING",
-   "condition": "(1) a future site-only edit surviving a build UNDETECTED falsifies the mtime+hash comparison; (2) deploy_static() gaining a delete/reconcile direction changes ORPHAN-SITE-ONLY semantics; (3) a new build-derived page missing from DERIVED raises a false ORPHAN-SITE-ONLY alarm."
+   "condition": "A future site-only edit that survives a build UNDETECTED falsifies the mtime+hash comparison."
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:61",
+   "status": "PENDING",
+   "condition": "If deploy_static() ever gains a delete/reconcile direction (site->src), ORPHAN-SITE-ONLY semantics change."
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:64",
+   "status": "PENDING",
+   "condition": "A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm."
   },
   {
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
@@ -89,6 +144,16 @@
    "key": "tool-smoke-suite-2026-12-25.md:80",
    "status": "PENDING",
    "condition": "Falsification hooks unchanged: a future build where the tool-smoke line [is missing/silent]."
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:58",
+   "status": "PENDING",
+   "condition": "If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens."
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:61",
+   "status": "PENDING",
+   "condition": "If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound."
   }
  ],
  "results": [
@@ -193,14 +258,34 @@
    "note": "Restatement of hook (a) already tracked at :14. Duplicate fragment."
   },
   {
-   "key": "baseline-clobber-guard-2026-12-25.md:37",
+   "key": "baseline-clobber-guard-2026-12-25.md:38",
    "file": "baseline-clobber-guard-2026-12-25.md",
-   "line": 37,
-   "class": "section",
+   "line": 38,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "(a) a future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer; (b) a caller broken by verdict 'guard' falsifies the non-fatal design; (c) a symlinked notebook path resolving differently false-positives the provenance check.",
-   "note": "Guard shipped 14:18 CET AFTER the #2 clobber (13:00 build, fixture run 12:31:43Z). No post-guard fixture-contamination ROSE, caller breakage, or symlink false-positive observed. All three sub-hooks live."
+   "condition": "A future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer.",
+   "note": "Split out of heading-only :37 by hook-inventory hardening (backlog #50, 16:05 CET). Guard shipped 14:18 CET AFTER the #2 clobber (13:00 build, fixture run 12:31:43Z). No post-guard fixture-contamination ROSE observed. Live."
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:40",
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 40,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "A caller broken by verdict 'guard' (expects a baseline write from a fixture scan) falsifies the non-fatal design.",
+   "note": "Split out of heading-only :37 by hook-inventory hardening (backlog #50). No post-guard caller breakage observed. Live."
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:42",
+   "file": "baseline-clobber-guard-2026-12-25.md",
+   "line": 42,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "The stamp compare uses Path.resolve(); a symlinked notebook path that resolves differently false-positives the provenance check.",
+   "note": "Split out of heading-only :37 by hook-inventory hardening (backlog #50). No symlink false-positive observed. Live."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:9",
@@ -303,6 +388,86 @@
    "note": "Fragment; the standing hook lives at :56."
   },
   {
+   "key": "hook-extraction-hardening-2026-12-25.md:50",
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 50,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If the hardened extractor LOSES any key the 36-item inventory had (other than the 5 intentional heading->list-item replacements), the refactor regressed.",
+   "note": "Set-diff vs pre-change snapshot run at ship time: only the 5 intentional replacements removed, 16+3 keys added, 0 unexpected losses. Condition not fired. Live."
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:53",
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 53,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If hook-verdicts.py ever reports coverage != COMPLETE against the current inventory, the verdict table and extractor have drifted apart.",
+   "note": "Build-gate drift alarm wired non-fatal covers this. Live."
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:56",
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 56,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a future memo's hook list is extracted with WRONG line attribution (continuation-join bug), the item text will not match the memo at that line.",
+   "note": "Spot-checkable. Live."
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:7",
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 7,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(Goal prose) Make bin/hook-inventory.py extract every pinned falsification hook as its own item",
+   "note": "Prose mention in Goal, not a pinned hook. FP."
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:9",
+   "file": "hook-extraction-hardening-2026-12-25.md",
+   "line": 9,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(Goal prose) bold/plain heading forms mentioned in Goal",
+   "note": "Prose mention in Goal, not a pinned hook. FP."
+  },
+  {
+   "key": "hook-registry-census-2026-12-25.md:7",
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 7,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(Goal prose) Make the lab's falsification hooks queryable.",
+   "note": "Prose mention of the phrase in the Goal section, not a pinned hook. Newly extracted after the memo landed post-14:48-build inventory. FP."
+  },
+  {
+   "key": "hook-registry-census-2026-12-25.md:9",
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 9,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(Goal prose) falsification hooks are still live? in one command",
+   "note": "Prose mention in Goal section, not a pinned hook. FP."
+  },
+  {
+   "key": "hook-registry-census-2026-12-25.md:82",
+   "file": "hook-registry-census-2026-12-25.md",
+   "line": 82,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(DoD prose) One command answers which falsification hooks are still live?",
+   "note": "Prose mention in the DoD section, not a pinned hook. FP."
+  },
+  {
    "key": "notebook-activity-profile-2026-12-24.md:57",
    "file": "notebook-activity-profile-2026-12-24.md",
    "line": 57,
@@ -313,14 +478,34 @@
    "note": "Condition not observed since pinning. Live."
   },
   {
-   "key": "notebook-append-journal-2026-12-25.md:27",
+   "key": "notebook-append-journal-2026-12-25.md:28",
    "file": "notebook-append-journal-2026-12-25.md",
-   "line": 27,
-   "class": "inline",
-   "status": "EXTRACTION-FP",
-   "live": false,
-   "condition": "(heading) '**Falsification hooks (pinned):**'",
-   "note": "HEADING-ONLY EXTRACTION GAP: the 3 numbered hooks at :28-35 (journal-gap-at-repair; tolerance/epoch logic wrong if a purely tool-mediated pipeline fires BYPASS-SUSPECTED; repair-tool writes fire until next tool append) were collapsed into this heading line and not individually extracted. Sub-hooks effectively PENDING; flagged as an extraction-coverage finding."
+   "line": 28,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "A bypass append that is later content-repaired leaves a journal gap at the repair timestamp (detector fires between bypass and next tool append) - expected, that is the signal.",
+   "note": "Split out of heading-only :27 by hook-inventory hardening (backlog #50, 16:05 CET). Live by design (expected-behaviour prediction)."
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:31",
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 31,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a purely tool-mediated pipeline (append -> lint) ever fires BYPASS-SUSPECTED, the tolerance/epoch logic is wrong.",
+   "note": "Split out of heading-only :27 by hook-inventory hardening (backlog #50). ADJUDICATED 16:05 CET: the 15:50 CET BYPASS-SUSPECTED firing (nb mtime 14:50:13Z vs last journal 14:31:41Z) was a RAW non-tool write (no journal entry exists for it) - true positive, detector logic intact, NOT falsified. Live."
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:33",
+   "file": "notebook-append-journal-2026-12-25.md",
+   "line": 33,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Repair-tool writes (patch/write_file) will fire the detector until the next tool append - known-and-accepted; if noisy, add a repair-journal instead of widening tolerance.",
+   "note": "Split out of heading-only :27 by hook-inventory hardening (backlog #50). Known-and-accepted class. Live."
   },
   {
    "key": "notebook-split-line-repair-2026-12-24.md:41",
@@ -333,14 +518,24 @@
    "note": "FIRED-ADJACENT 12-25 13:01 CET: post-12:01-guard bypass via literal-backslash-n concat (NB L1153); the exact date/time-split form did NOT recur. Adjacent firing recorded. Resolved."
   },
   {
-   "key": "orphan-state-cleanup-2026-12-25.md:66",
+   "key": "orphan-state-cleanup-2026-12-25.md:68",
    "file": "orphan-state-cleanup-2026-12-25.md",
-   "line": 66,
-   "class": "section",
+   "line": 68,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "(1) any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing); (2) if R1 executes and the next dissolution-check still lists them ORPHAN-DEAD, the move was incomplete.",
-   "note": "12:46 step1 re-run: 0 CONSUMER-ORPHAN, 8 ORPHAN-DEAD on-disk-3 -> no consumer found. R1 not yet executed (awaits user decision orphan-state-cleanup-decision). Both hooks live."
+   "condition": "Any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing).",
+   "note": "Split out of heading-only :66 by hook-inventory hardening (backlog #50). 12:46 step1 re-run: 0 CONSUMER-ORPHAN. Live."
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:71",
+   "file": "orphan-state-cleanup-2026-12-25.md",
+   "line": 71,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete.",
+   "note": "Split out of heading-only :66 by hook-inventory hardening (backlog #50). R1 not yet executed (awaits user decision). Live."
   },
   {
    "key": "state-surface-contract-repair-2026-12-24.md:69",
@@ -373,14 +568,34 @@
    "note": "FIRED (bypass branch) 12-25 14:04 CET: the raw unvalidated write left state.json with 2x next_step None + backlog int-id (shapes state-write would refuse) and did NOT go through the tool -> adoption bypass confirmed; repaired 14:18. Resolved."
   },
   {
-   "key": "surface-drift-guard-2026-12-25.md:58",
+   "key": "surface-drift-guard-2026-12-25.md:59",
    "file": "surface-drift-guard-2026-12-25.md",
-   "line": 58,
-   "class": "section",
+   "line": 59,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "(1) a future site-only edit surviving a build UNDETECTED falsifies the mtime+hash comparison; (2) deploy_static() gaining a delete/reconcile direction changes ORPHAN-SITE-ONLY semantics; (3) a new build-derived page missing from DERIVED raises a false ORPHAN-SITE-ONLY alarm.",
-   "note": "The 13:17 card-16 site-only edit was DETECTED (reverted by build deploy_static), not survived undetected -> hook 1 not fired, but the detection path (guard vs closeout-verifier) is ambiguous. All three hooks await future events. Live."
+   "condition": "A future site-only edit that survives a build UNDETECTED falsifies the mtime+hash comparison.",
+   "note": "Split out of heading-only :58 by hook-inventory hardening (backlog #50). The 13:17 card-16 site-only edit was DETECTED (reverted by deploy_static), not survived undetected. Live."
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:61",
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 61,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If deploy_static() ever gains a delete/reconcile direction (site->src), ORPHAN-SITE-ONLY semantics change.",
+   "note": "Split out of heading-only :58 by hook-inventory hardening (backlog #50). No delete/reconcile direction observed. Live."
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:64",
+   "file": "surface-drift-guard-2026-12-25.md",
+   "line": 64,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm.",
+   "note": "Split out of heading-only :58 by hook-inventory hardening (backlog #50). No false alarm observed. Live."
   },
   {
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
@@ -443,14 +658,24 @@
    "note": "Same family as :68. Live."
   },
   {
-   "key": "trio-preflight-0101-2026-12-25.md:57",
+   "key": "trio-preflight-0101-2026-12-25.md:58",
    "file": "trio-preflight-0101-2026-12-25.md",
-   "line": 57,
-   "class": "inline",
-   "status": "EXTRACTION-FP",
-   "live": false,
-   "condition": "(heading) 'Falsification hooks:'",
-   "note": "HEADING-ONLY EXTRACTION GAP: the 2 numbered hooks (KEV monotonicity drops <51 before Jan-1; Jan-1 SC-CONC window >=0.05 vs dry-run 0.0231) were collapsed into this heading. Both are time-gated to 2027-01-01 and pre-assessed by trio-preflight-0101 (KEV-DEC PRE-RESOLVED 57>=51; SC-CONC dry 0.0231 recorded). Cross-ref that memo."
+   "line": 58,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens.",
+   "note": "Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live."
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:61",
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 61,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound.",
+   "note": "Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live."
   }
  ]
 }

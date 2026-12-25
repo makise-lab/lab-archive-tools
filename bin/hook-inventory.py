@@ -26,6 +26,47 @@ FIRED_PAT = re.compile(
     re.I,
 )
 
+def _is_hook_heading(ln):
+    """True for '## Falsification hooks', '**Falsification hooks (pinned):**',
+    'Falsification hooks:' - phrase (+ optional parenthetical + optional colon)
+    after stripping markdown decoration. Hardening 2026-12-25 (backlog #50):
+    bold/plain heading forms were previously missed and collapsed to a single
+    inline item."""
+    s = ln.strip()
+    s = re.sub(r"^#{1,6}\s*", "", s)
+    s = s.replace("**", "")
+    return bool(re.match(r"^(Falsification hooks?)(?:\s*\([^)]*\))?\s*:?\s*$", s, re.I))
+
+
+_LIST_ITEM_RE = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+\S")
+
+
+def _split_list_items(body):
+    """body: list of (lineno, text). Return [(start_lineno, [lines])] for each
+    top-level list item, joining indented continuation lines."""
+    out = []
+    cur = None
+    k = 0
+    while k < len(body):
+        lineno, bln = body[k]
+        if _LIST_ITEM_RE.match(bln) and not bln.lstrip().startswith("#"):
+            if cur:
+                out.append(cur)
+            cur = [lineno, [bln]]
+        elif cur is not None:
+            if bln.startswith((" ", "\t")):
+                cur[1].append(bln)
+            elif bln.strip() == "" and k + 1 < len(body) and body[k + 1][1].startswith((" ", "\t")):
+                cur[1].append(bln)
+            else:
+                out.append(cur)
+                cur = None
+        k += 1
+    if cur:
+        out.append(cur)
+    return out
+
+
 def extract():
     items = []
     for fn in sorted(os.listdir(PROPOSALS)):
@@ -37,34 +78,43 @@ def extract():
         except OSError:
             continue
         lines = text.split("\n")
-        # section-mode: capture lines under a falsification-hook heading
-        in_sec = False
-        sec_buf = []
-        sec_start = None
-        for i, ln in enumerate(lines, 1):
-            heading = re.match(r"^#{2,3}\s*(Falsification hooks?)\b", ln, re.I)
-            if heading:
-                # flush previous section
-                if in_sec and sec_buf:
-                    items.append(mk(fn, sec_start, "section", "\n".join(sec_buf)))
-                in_sec, sec_buf, sec_start = True, [], i
-                continue
-            if in_sec:
-                if re.match(r"^#{1,3}\s", ln) and not re.match(r"^#{2,3}\s*Falsification", ln, re.I):
-                    items.append(mk(fn, sec_start, "section", "\n".join(sec_buf)))
-                    in_sec = False
-                    continue
-                sec_buf.append(ln)
-        if in_sec and sec_buf:
-            items.append(mk(fn, sec_start, "section", "\n".join(sec_buf)))
-        # inline-mode: lines mentioning the phrase, not inside a captured section
+        n = len(lines)
         covered = set()
-        for it in items:
-            if it["file"] == fn:
-                covered.update(range(it["line"], it["line"] + it["text"].count("\n") + 1))
-        for i, ln in enumerate(lines, 1):
-            if re.search(r"falsification hook", ln, re.I) and i not in covered:
-                items.append(mk(fn, i, "inline", ln.strip()))
+        i = 0
+        while i < n:
+            ln = lines[i]
+            if _is_hook_heading(ln):
+                # collect section body until next heading or bold-label line
+                body = []
+                j = i + 1
+                while j < n:
+                    l2 = lines[j]
+                    if re.match(r"^\s*#{1,6}\s", l2):
+                        break
+                    if re.match(r"^\s*\*\*[^*]+\*\*", l2):
+                        break
+                    body.append((j + 1, l2))
+                    j += 1
+                list_items = _split_list_items(body)
+                if list_items:
+                    # hardening: emit each list item as its own hook
+                    for start, buf in list_items:
+                        items.append(mk(fn, start, "list-item", "\n".join(buf)))
+                        covered.update(range(start, start + len(buf)))
+                    covered.add(i + 1)  # heading line consumed
+                elif body:
+                    items.append(mk(fn, i + 1, "section", "\n".join(b for _, b in body)))
+                    covered.update(range(i + 1, i + 1 + len(body)))
+                else:
+                    items.append(mk(fn, i + 1, "section", ln))
+                    covered.add(i + 1)
+                i = j
+                continue
+            i += 1
+        # inline-mode: lines mentioning the phrase, not covered above
+        for idx, ln2 in enumerate(lines, 1):
+            if re.search(r"falsification hook", ln2, re.I) and idx not in covered:
+                items.append(mk(fn, idx, "inline", ln2.strip()))
     return items
 
 def mk(fn, line, klass, text):

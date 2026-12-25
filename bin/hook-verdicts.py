@@ -92,10 +92,18 @@ VERDICTS = {
         note="Restatement of hook (a) already tracked at :14. Duplicate fragment."),
 
     # --- baseline-clobber-guard ---
-    "baseline-clobber-guard-2026-12-25.md:37": dict(
+    "baseline-clobber-guard-2026-12-25.md:38": dict(
         status="PENDING", live=True,
-        condition="(a) a future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer; (b) a caller broken by verdict 'guard' falsifies the non-fatal design; (c) a symlinked notebook path resolving differently false-positives the provenance check.",
-        note="Guard shipped 14:18 CET AFTER the #2 clobber (13:00 build, fixture run 12:31:43Z). No post-guard fixture-contamination ROSE, caller breakage, or symlink false-positive observed. All three sub-hooks live."),
+        condition="A future live-baseline ROSE with cause 'fixture contamination' falsifies the write-site layer.",
+        note="Split out of heading-only :37 by hook-inventory hardening (backlog #50, 16:05 CET). Guard shipped 14:18 CET AFTER the #2 clobber (13:00 build, fixture run 12:31:43Z). No post-guard fixture-contamination ROSE observed. Live."),
+    "baseline-clobber-guard-2026-12-25.md:40": dict(
+        status="PENDING", live=True,
+        condition="A caller broken by verdict 'guard' (expects a baseline write from a fixture scan) falsifies the non-fatal design.",
+        note="Split out of heading-only :37 by hook-inventory hardening (backlog #50). No post-guard caller breakage observed. Live."),
+    "baseline-clobber-guard-2026-12-25.md:42": dict(
+        status="PENDING", live=True,
+        condition="The stamp compare uses Path.resolve(); a symlinked notebook path that resolves differently false-positives the provenance check.",
+        note="Split out of heading-only :37 by hook-inventory hardening (backlog #50). No symlink false-positive observed. Live."),
 
     # --- consolidation-synthesis ---
     "consolidation-synthesis-2026-12-25.md:9": dict(
@@ -152,10 +160,18 @@ VERDICTS = {
         note="Condition not observed since pinning. Live."),
 
     # --- notebook-append-journal ---
-    "notebook-append-journal-2026-12-25.md:27": dict(
-        status="EXTRACTION-FP", live=False,
-        condition="(heading) '**Falsification hooks (pinned):**'",
-        note="HEADING-ONLY EXTRACTION GAP: the 3 numbered hooks at :28-35 (journal-gap-at-repair; tolerance/epoch logic wrong if a purely tool-mediated pipeline fires BYPASS-SUSPECTED; repair-tool writes fire until next tool append) were collapsed into this heading line and not individually extracted. Sub-hooks effectively PENDING; flagged as an extraction-coverage finding."),
+    "notebook-append-journal-2026-12-25.md:28": dict(
+        status="PENDING", live=True,
+        condition="A bypass append that is later content-repaired leaves a journal gap at the repair timestamp (detector fires between bypass and next tool append) - expected, that is the signal.",
+        note="Split out of heading-only :27 by hook-inventory hardening (backlog #50, 16:05 CET). Live by design (expected-behaviour prediction)."),
+    "notebook-append-journal-2026-12-25.md:31": dict(
+        status="PENDING", live=True,
+        condition="If a purely tool-mediated pipeline (append -> lint) ever fires BYPASS-SUSPECTED, the tolerance/epoch logic is wrong.",
+        note="Split out of heading-only :27 by hook-inventory hardening (backlog #50). ADJUDICATED 16:05 CET: the 15:50 CET BYPASS-SUSPECTED firing (nb mtime 14:50:13Z vs last journal 14:31:41Z) was a RAW non-tool write (no journal entry exists for it) - true positive, detector logic intact, NOT falsified. Live."),
+    "notebook-append-journal-2026-12-25.md:33": dict(
+        status="PENDING", live=True,
+        condition="Repair-tool writes (patch/write_file) will fire the detector until the next tool append - known-and-accepted; if noisy, add a repair-journal instead of widening tolerance.",
+        note="Split out of heading-only :27 by hook-inventory hardening (backlog #50). Known-and-accepted class. Live."),
 
     # --- notebook-split-line-repair ---
     "notebook-split-line-repair-2026-12-24.md:41": dict(
@@ -164,10 +180,14 @@ VERDICTS = {
         note="FIRED-ADJACENT 12-25 13:01 CET: post-12:01-guard bypass via literal-backslash-n concat (NB L1153); the exact date/time-split form did NOT recur. Adjacent firing recorded. Resolved."),
 
     # --- orphan-state-cleanup ---
-    "orphan-state-cleanup-2026-12-25.md:66": dict(
+    "orphan-state-cleanup-2026-12-25.md:68": dict(
         status="PENDING", live=True,
-        condition="(1) any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing); (2) if R1 executes and the next dissolution-check still lists them ORPHAN-DEAD, the move was incomplete.",
-        note="12:46 step1 re-run: 0 CONSUMER-ORPHAN, 8 ORPHAN-DEAD on-disk-3 -> no consumer found. R1 not yet executed (awaits user decision orphan-state-cleanup-decision). Both hooks live."),
+        condition="Any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing).",
+        note="Split out of heading-only :66 by hook-inventory hardening (backlog #50). 12:46 step1 re-run: 0 CONSUMER-ORPHAN. Live."),
+    "orphan-state-cleanup-2026-12-25.md:71": dict(
+        status="PENDING", live=True,
+        condition="If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete.",
+        note="Split out of heading-only :66 by hook-inventory hardening (backlog #50). R1 not yet executed (awaits user decision). Live."),
 
     # --- state-surface-contract-repair ---
     "state-surface-contract-repair-2026-12-24.md:69": dict(
@@ -188,10 +208,18 @@ VERDICTS = {
         note="FIRED (bypass branch) 12-25 14:04 CET: the raw unvalidated write left state.json with 2x next_step None + backlog int-id (shapes state-write would refuse) and did NOT go through the tool -> adoption bypass confirmed; repaired 14:18. Resolved."),
 
     # --- surface-drift-guard ---
-    "surface-drift-guard-2026-12-25.md:58": dict(
+    "surface-drift-guard-2026-12-25.md:59": dict(
         status="PENDING", live=True,
-        condition="(1) a future site-only edit surviving a build UNDETECTED falsifies the mtime+hash comparison; (2) deploy_static() gaining a delete/reconcile direction changes ORPHAN-SITE-ONLY semantics; (3) a new build-derived page missing from DERIVED raises a false ORPHAN-SITE-ONLY alarm.",
-        note="The 13:17 card-16 site-only edit was DETECTED (reverted by build deploy_static), not survived undetected -> hook 1 not fired, but the detection path (guard vs closeout-verifier) is ambiguous. All three hooks await future events. Live."),
+        condition="A future site-only edit that survives a build UNDETECTED falsifies the mtime+hash comparison.",
+        note="Split out of heading-only :58 by hook-inventory hardening (backlog #50). The 13:17 card-16 site-only edit was DETECTED (reverted by deploy_static), not survived undetected. Live."),
+    "surface-drift-guard-2026-12-25.md:61": dict(
+        status="PENDING", live=True,
+        condition="If deploy_static() ever gains a delete/reconcile direction (site->src), ORPHAN-SITE-ONLY semantics change.",
+        note="Split out of heading-only :58 by hook-inventory hardening (backlog #50). No delete/reconcile direction observed. Live."),
+    "surface-drift-guard-2026-12-25.md:64": dict(
+        status="PENDING", live=True,
+        condition="A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm.",
+        note="Split out of heading-only :58 by hook-inventory hardening (backlog #50). No false alarm observed. Live."),
 
     # --- synthesis-presence-efficacy-ladder ---
     "synthesis-presence-efficacy-ladder-2026-12-25.md:68": dict(
@@ -224,10 +252,50 @@ VERDICTS = {
         note="Same family as :68. Live."),
 
     # --- trio-preflight-0101 ---
-    "trio-preflight-0101-2026-12-25.md:57": dict(
+    "trio-preflight-0101-2026-12-25.md:58": dict(
+        status="PENDING", live=True,
+        condition="If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens.",
+        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live."),
+    "trio-preflight-0101-2026-12-25.md:61": dict(
+        status="PENDING", live=True,
+        condition="If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound.",
+        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live."),
+
+    # --- hook-registry-census (prose mentions in Goal/DoD, not pinned hooks) ---
+    "hook-registry-census-2026-12-25.md:7": dict(
         status="EXTRACTION-FP", live=False,
-        condition="(heading) 'Falsification hooks:'",
-        note="HEADING-ONLY EXTRACTION GAP: the 2 numbered hooks (KEV monotonicity drops <51 before Jan-1; Jan-1 SC-CONC window >=0.05 vs dry-run 0.0231) were collapsed into this heading. Both are time-gated to 2027-01-01 and pre-assessed by trio-preflight-0101 (KEV-DEC PRE-RESOLVED 57>=51; SC-CONC dry 0.0231 recorded). Cross-ref that memo."),
+        condition="(Goal prose) Make the lab's falsification hooks queryable.",
+        note="Prose mention of the phrase in the Goal section, not a pinned hook. Newly extracted after the memo landed post-14:48-build inventory. FP."),
+    "hook-registry-census-2026-12-25.md:9": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(Goal prose) falsification hooks are still live? in one command",
+        note="Prose mention in Goal section, not a pinned hook. FP."),
+    "hook-registry-census-2026-12-25.md:82": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(DoD prose) One command answers which falsification hooks are still live?",
+        note="Prose mention in the DoD section, not a pinned hook. FP."),
+
+    # --- hook-extraction-hardening (self-referential: this memo's own hooks) ---
+    "hook-extraction-hardening-2026-12-25.md:50": dict(
+        status="PENDING", live=True,
+        condition="If the hardened extractor LOSES any key the 36-item inventory had (other than the 5 intentional heading->list-item replacements), the refactor regressed.",
+        note="Set-diff vs pre-change snapshot run at ship time: only the 5 intentional replacements removed, 16+3 keys added, 0 unexpected losses. Condition not fired. Live."),
+    "hook-extraction-hardening-2026-12-25.md:53": dict(
+        status="PENDING", live=True,
+        condition="If hook-verdicts.py ever reports coverage != COMPLETE against the current inventory, the verdict table and extractor have drifted apart.",
+        note="Build-gate drift alarm wired non-fatal covers this. Live."),
+    "hook-extraction-hardening-2026-12-25.md:56": dict(
+        status="PENDING", live=True,
+        condition="If a future memo's hook list is extracted with WRONG line attribution (continuation-join bug), the item text will not match the memo at that line.",
+        note="Spot-checkable. Live."),
+    "hook-extraction-hardening-2026-12-25.md:7": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(Goal prose) Make bin/hook-inventory.py extract every pinned falsification hook as its own item",
+        note="Prose mention in Goal, not a pinned hook. FP."),
+    "hook-extraction-hardening-2026-12-25.md:9": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(Goal prose) bold/plain heading forms mentioned in Goal",
+        note="Prose mention in Goal, not a pinned hook. FP."),
 }
 
 STATUS_ORDER = ["FIRED", "FIRED-PARTIAL", "FIRED-ADJACENT", "NOT-FIRED",
