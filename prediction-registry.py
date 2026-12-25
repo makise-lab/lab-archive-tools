@@ -9,6 +9,17 @@ the scanner surfaces any prediction-looking line NOT in the curated set, so a
 new memo adding a prediction cannot silently escape the registry.
 
 Read-only, stdlib only. Exit 0 always (informational); --json for machine use.
+
+CHECK-INDEPENDENCE CONVENTION (stamped 2026-12-24, backlog #38 / Adrian pattern;
+see proposals/registry-independence-convention-2026-12-24.md): when writing or
+revising an entry's check line, prefer fresh raw-data re-fetch + fresh
+implementation over re-running the claim-producing tool (a shared-extractor check
+confirms nothing unless the metric is mechanical - count/percentile/HHI - and the
+memo says why extractor bias cannot flip the verdict). Manual source surveys are
+the strongest form. Pure tautology class (same tool, unchanged data) is banned.
+Full two-axis audit of all PENDING entries 2026-12-24: 5 STRONG, 4 ACCEPTABLE
+(shared extractor, mechanical metric), 1 WEAK-ACCEPTABLE (CONSOL-MERGE, blocked;
+hand spot-check clause). No check-line rewrites needed.
 """
 import glob
 import json
@@ -35,8 +46,8 @@ REGISTRY = [
         "statement": "First-difference coupling sign (SE1/SE2/SE3 positive) persists in the 2026-12..2027-05 window; if all three flip, the 12-month result is window-specific.",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-06-01",
-        "deadline_note": "rolling window through 2027-05",
-        "check": "same coupling analysis, extended window",
+        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): executor = PREREQUISITE after 2027-05-31: 'python3 bin/ci-aggregates-fetch.py && python3 bin/svk-frr-backfill.py' (backfill default 12 covers the entire pinned window in one pass; neither fetcher is scheduled - ingestion is ad-hoc, verified 12-24), THEN single command 'python3 bin/wind-coupling.py --p2p3' (stdlib, read-only; default window 2026-12..2027-05; baseline signs regression-verified vs the 12-21 memo 12-24). Verdict semantics pinned: FALSIFIED iff SE1+SE2+SE3 fd signs ALL negative (literal 'if all three flip'); otherwise CONFIRMED w/ partial-persistence note; INCONCLUSIVE rc2 if fd n<3 or any PARTIAL month. Composite rc: 2 inconclusive > 1 falsified > 0 confirmed. Open question for user (fd-vs-level for SE4, affects P3 not P2): open_threads wind-p2p3-fd-vs-level.",
+        "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
         "status": "PENDING",
     },
     {
@@ -44,8 +55,8 @@ REGISTRY = [
         "statement": "SE4 negative coupling sign persists (import-market mechanism, not a wind artifact).",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-06-01",
-        "deadline_note": "rolling window through 2027-05",
-        "check": "same coupling analysis, extended window",
+        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): same prerequisite + same single command 'python3 bin/wind-coupling.py --p2p3' as WIND-P2 (one pass evaluates both). Verdict semantics pinned PROVISIONALLY: FALSIFIED iff SE4 fd sign POSITIVE, else CONFIRMED; fd used for consistency with P2's first-difference scope even though the SE4 baseline significance was on LEVEL (-0.613 p<.05; fd -0.536 n.s.) - fd-vs-level ambiguity flagged for user (open_threads wind-p2p3-fd-vs-level); under a level reading the executor would instead compare level signs (baseline -0.613).",
+        "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
         "status": "PENDING",
     },
     {
@@ -80,7 +91,7 @@ REGISTRY = [
         "statement": "DK legal cadence (bekendtgorelse 248545 annual assessments from 2026 + biannual exercise obligation) produces >=1 PUBLISHED public exercise document or sector assessment from Energinet/Energistyrelsen by 2027-12-31; else codified cadence does not by itself restore Layer-A visibility.",
         "source": "nordic-ci-comparison-2026-12-21.md",
         "deadline": "2028-01-01",
-        "deadline_note": "check after 2027 closes",
+        "deadline_note": "check after 2027 closes. REHEARSAL 2026-12-24 (early execution, see proposals/nord-dk-aar-rehearsal-2026-12-24.md): pre-deadline survey - cadence verified verbatim (BEK 260 af 6/3-2025: S86/99 annual RVA first 2026, S89/101 biannual exercises, S90 five-year plan); 5 published artifact classes already exist (public Risk-Preparedness Plan ens.dk/media/26, Final RPP 2026-01-14, Redegorelse for elforsyningsikkerhed 2026, halvarsrapport 2026, ENS exercise vejledning) BUT cadence-attributable status of the first S86/99 RVA (due 2026-03-01) UNCONFIRMED - that distinction is the informative variable. Prediction expected CONFIRMED; status NOT flipped (early-flip discipline). 2028-01-01 check = pinned 4-step protocol in memo sec.5; CONFIRMED iff >=1 published+public document attributable to the S86/99/89/101 cadence.",
         "check": "manual source check: Energinet/Energistyrelsen/Brs published documents (web survey)",
         "status": "PENDING",
     },
@@ -102,6 +113,15 @@ REGISTRY = [
         "check": "build line 'citation-index: N recs - consolidated=X thin=Y orphan=Z'",
         "status": "BLOCKED-USER",
         "blocked_on": "dup-pair-merge-decision open thread",
+    },
+    {
+        "id": "CONSOL-CHAIN",
+        "statement": "Lab continuity lives in the replayable artifact chain (notebook + state.json + registry + memos + tools), not in any single consolidated document; a coldread-probe failure classifying as 'memo layer carries information the artifact chain does not' falsifies the CLS mapping's direction.",
+        "source": "consolidation-synthesis-2026-12-25.md",
+        "deadline": None,
+        "deadline_note": "event-driven: re-check on any future coldread-probe FAIL; record the failure-class judgment in the notebook at execution time (convention ACCEPTABLE per registry-independence-convention rule 2: mechanical rc metric, probe independent of the memo it probes)",
+        "check": "bin/coldread-probe.py (single command; rc0 = chain holds)",
+        "status": "PENDING",
     },
     # Resolved ledger (kept for completeness; append-only philosophy).
     {
@@ -161,7 +181,7 @@ REGISTRY = [
         "statement": "Sweden joins the Nordic-Baltic Cyber Consortium (NBCC) by 2027-07-01; if not, a Nordic-Baltic exclusion line exists that the four-orders thesis never predicted.",
         "source": "baltic-ci-comparison-2026-12-21.md",
         "deadline": "2027-07-01",
-        "deadline_note": "NBCC 48-month clock (to ~Jan-2030); 2027-H1 membership decision is the informative window",
+        "deadline_note": "NBCC 48-month clock (to ~Jan-2030); 2027-H1 membership decision is the informative window. REHEARSAL 2026-12-24 (early execution, see proposals/balt-nbcc-se-rehearsal-2026-12-24.md): survey run pre-deadline - Sweden IS a documented NBCC member as of 2026-11-30 constituent meeting (Swedish NCSC 2026-12-02 lists SE among the eight; RIA/CERT.LV baseline 2025-12 = seven countries, SE 'expected later'; EU project NBCC-SE 101354453 = funded integration instrument). Prediction expected CONFIRMED; falsification branch already dead on the record. Status NOT flipped (early-flip discipline: 2027-H1 window stays informative). 2027-07-01 check = verify CONTINUED membership per pinned 4-step protocol in the memo (ncsc.se/ria.ee/cert.lv/samsik.dk/EU-portal survey + NBCC-SE progress + no withdrawal announcement); CONFIRMED iff Sweden listed in >=2 independent member-country sources.",
         "check": "manual source check: RIA, CERT.LV, Swedish MCF/DigMCF, NBCC channels (member-list/announcement survey)",
         "status": "PENDING",
     },
