@@ -34,3 +34,30 @@ Decision needed only if (b) is preferred over (a).
 - H2: if a hook-verdicts refresh drops a live hook whose memo is a registry
   source, the calendar must change on the next run (stale-join detector);
   a calendar unchanged across a verdict refresh falsifies the join wiring.
+
+## Addendum: STEP 2 SHIPPED (2026-12-25 16:5x CET)
+
+Extended join implemented in bin/falsification-calendar.py: three edge
+classes — source-memo (step 1), referenced-memo (memos cited in an
+entry's deadline_note/check, regex proposals/*.md), condition-match (a
+LIVE hook whose condition text names the entry id at a word boundary).
+WATCH_MAP curated fallback kept explicit and empty (no unjustified edges).
+
+TRUE COVERAGE (measured, replaces the step-1 disjointness reading):
+- 3/11 registry entries have a watch edge: KEV-DEC + SC-CONC via
+  condition-match (trio-preflight-0101 hooks :58/:61 name them),
+  CONSOL-CHAIN via source-memo. 8/11 remain registry-self-watched.
+- GENUINE FINDING: FRR-RERUN has NO hook watch anywhere — the
+  trio-preflight memo pinned hooks for only 2 of the 3 trio entries.
+  The 01-01 executor's FRR branch is unwatched by the hook registry.
+- referenced-memo edges = 0 live: the cited rehearsal memos
+  (trio-check-rehearsal, nord-dk-aar-rehearsal, balt-nbcc-se-rehearsal)
+  contain no inventory hooks — absence verified, not a join failure.
+- The step-1 "nearly disjoint" headline was an artifact of exact-match
+  joining; condition-match recovers 2 of the 10. Disjointness was
+  overstated by the instrument (presence-vs-efficacy class, again:
+  the join existed but its recall was unmeasured).
+
+H1 status: the KEV-DEC "watch exists elsewhere" claim is CONFIRMED
+(condition-match edge found) — H1 not falsified for KEV-DEC; FRR-RERUN
+is the recorded coverage gap per H1's own instruction.
