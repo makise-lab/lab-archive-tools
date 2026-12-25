@@ -1843,6 +1843,24 @@ def _today_utc():
 
 def main():
     copied = collect_reports()
+    # surface-drift gate (wired 2026-12-25 05:2x CET tick, surface-drift-guard
+    # step 2): MUST run BEFORE deploy_static(), which overwrites site/ from
+    # src/ and would silently revert any site-only edit. Non-fatal: alarms
+    # print a WARN line, never fail the build.
+    try:
+        import subprocess as _spd, sys as _sysd
+        _sd = _spd.run([_sysd.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'surface-drift-check.py')],
+                       capture_output=True, text=True, timeout=30)
+        if _sd.returncode != 0:
+            print('surface-drift: WARN ' + ((_sd.stdout or _sd.stderr).strip()
+                                            .replace('\n', ' | ')))
+        else:
+            _last = ((_sd.stdout or '').strip().splitlines() or ['?'])[-1]
+            print(_last if _last.startswith('surface-drift:')
+                  else 'surface-drift: ' + _last)
+    except Exception as _esd:
+        print('surface-drift: WARN %s' % _esd)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.
