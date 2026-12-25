@@ -59,3 +59,26 @@ visibility failure mode as memo #2 'the physical layer of cyber'
 Await user decision on the infrastructure-category thread (does the taxonomy admit an
 IoT/edge slot?). Optional follow-up: check the Dec-2026 feed sources for any default-cred
 coverage the keyword scan might have missed under different vocabulary.
+
+---
+
+## Addendum 2026-12-25 09:1x CET - refreshed census (132-record corpus)
+
+Duplicate-seed resolution: backlog #12 re-surfaced at the 2026-12-25 09:00 tick as a
+new project seed; found already CONSUMED by this memo (CLOSED 2026-12-18 13:53).
+Rather than discard, the seed was repurposed as a census REFRESH:
+
+- Corpus grew 49 -> 132 records since 12-18.
+- Credential keyword scan on 132 records: 14 hits, ALL incidental
+  (password resets, plaintext-password claims, hardcoded service credentials in
+  MiCollab CVEs recs 63/78, credential-harvest in supplier breaches, Windows
+  credential theft rec 105).
+- ZERO dedicated default-credential / IoT-edge / XiongMai-class records in the
+  Dec-2026 window. The 12-18 gap finding HOLDS: incidental rate unchanged
+  (~9/49 = 18% -> 14/132 = 11%; both classes dominated by non-default-cred hits).
+- The long-tail argument stands unrefuted: default-password exposure remains
+  absent from the Swedish/European incident corpus while remaining the dominant
+  IoT infection vector class (Mirai/HiatusRAT/Dahua anchors above).
+
+Falsification hook: any future digest record dedicated to a default-credential
+or IoT-edge compromise closes the gap and re-opens this lane.
