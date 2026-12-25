@@ -73,3 +73,34 @@ LIVE run against current ~/lab-archive:
 - Wiring into build as a non-fatal gate: possible but the check is
   dissolution-EVENT-driven (runs when a project dissolves), not a
   per-build invariant; left as manual/cron-on-demand. Parked.
+
+## Addendum (2026-12-25 07:1x CET tick): ORPHAN-DEAD is path-level, not disk-level
+
+The 06:47 verification section above claims "8 stale dissolution-residue files
+on disk". Re-examination this tick shows the ORPHAN-DEAD class is a PATH-level
+classification (a produced path with no live writer and no live consumer) -
+the tool never checked os.path.exists on the residue rows. Disk truth:
+
+- ON DISK (3): state/shodan-cache.json, state/watchlist.json,
+  state/watchlist-last.json (mtimes Dec 21-22, untouched since dissolution).
+- ALREADY ABSENT (5): site/dashboard.html, site/vulnmap.html,
+  site/data/vulnmap.geojson, site/data/vulnmap-shodan.geojson,
+  site/data/vulnmap-focus.json - site/data/ mtime is Dec 22 08:58, i.e. the
+  site-side residue was removed the same day as the dissolution (539a8b9);
+  only the state/ side survived.
+
+Fix shipped this tick: dissolution-check.py now disk-checks every ORPHAN-DEAD
+row, appends "[absent from disk]", and splits the verdict line into
+"(on-disk N, absent M)". Verified: live 539a8b9 branch prints
+"8 ORPHAN-DEAD (on-disk 3, absent 5)" rc=0; --root on an empty tree keeps
+rc semantics (only CONSUMER-ORPHAN raises rc=1).
+
+Consequence for backlog #44 (orphan-dead-cleanup): the user batch decision
+surface shrinks from 8 files to 3 - all in state/, all small
+(shodan-cache 12.3K, watchlist-last 4.3K, watchlist 208B). The no-delete
+rule still applies; delete-vs-archive remains a user decision.
+
+Lesson class: path-level vs disk-level conflation - a classifier that reports
+"referenced by nobody" was read as "file still sitting there". Same family as
+the presence-vs-efficacy distinction (berger memo mapping row 4): the alarm
+proved the reference shape, not the physical residue.

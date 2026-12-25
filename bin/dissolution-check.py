@@ -29,7 +29,9 @@ Heuristics (documented, stdlib-only):
 Alarm classes:
   CONSUMER-ORPHAN  path referenced by >=1 live file but written by NO live file
                    (rc=1). This is the 12-22 failure shape.
-  ORPHAN-DEAD      path referenced by nobody in the live tree (informational).
+  ORPHAN-DEAD      path referenced by nobody in the live tree (informational);
+                   each row is disk-checked - [absent from disk] means the file
+                   is already gone (path-level classification only).
   OK               writer present.
 
 Exit codes: 0 = no alarms, 1 = >=1 CONSUMER-ORPHAN, 2 = usage/error.
@@ -206,11 +208,16 @@ def main():
     for path, tools, cons in alarms:
         print("  CONSUMER-ORPHAN  %-40s writer-gone (removed: %s) "
               "consumers=%s" % (path, ",".join(tools), ",".join(cons[:5])))
+    on_disk, off_disk = [], []
     for path, tools in deads:
-        print("  ORPHAN-DEAD      %-40s no live writer, no live consumer" % path)
+        exists = os.path.exists(os.path.join(args.root, path))
+        (on_disk if exists else off_disk).append(path)
+        print("  ORPHAN-DEAD      %-40s no live writer, no live consumer%s"
+              % (path, "" if exists else "  [absent from disk]"))
 
-    print("VERDICT: %d OK, %d CONSUMER-ORPHAN, %d ORPHAN-DEAD" %
-          (len(oks), len(alarms), len(deads)))
+    print("VERDICT: %d OK, %d CONSUMER-ORPHAN, %d ORPHAN-DEAD "
+          "(on-disk %d, absent %d)" %
+          (len(oks), len(alarms), len(deads), len(on_disk), len(off_disk)))
     sys.exit(1 if alarms else 0)
 
 
