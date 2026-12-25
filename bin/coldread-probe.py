@@ -3,7 +3,10 @@
 from persistent artifacts alone? Each question maps to an artifact
 source; we verify the artifact exists AND carries current content.
 Refreshed 2026-12-24 16:46 CET: Q11-Q13 added covering the
-16:03-16:31 milestones (gate-efficacy layer, handoff docs, mirror sync)."""
+16:03-16:31 milestones (gate-efficacy layer, handoff docs, mirror sync).
+Refreshed 2026-12-25 07:3x CET: Q14-Q16 added covering the 12-25
+milestone cluster (surface-drift-guard, dissolution-check +
+build-history-restore, trio-check-dryrun execution path)."""
 import json, os, subprocess, sys
 
 LAB = '/home/makise/lab-archive'
@@ -137,6 +140,44 @@ def q13():
     return (mf and ds and staging and mapped,
             f'mirror-freshness={mf} deploy-sync={ds} staging-repo={staging} coverage-map-maps-it={mapped}')
 check('Q13 mirror sync procedure', 'mirror-freshness.py + deploy-sync.py + staging repo', q13)
+
+# Q14 two-surface problem (12-25 milestone cluster): where do hand-written
+# page edits land so the hourly build cannot revert them, and which
+# instrument catches a violation? (surface-drift-guard, 05:17 CET)
+def q14():
+    tool = f'{LAB}/bin/surface-drift-check.py'
+    memo = f'{LAB}/proposals/surface-drift-guard-2026-12-25.md'
+    wired = os.path.exists(f'{LAB}/bin/build-archive.py') and \
+        'surface-drift-check' in open(f'{LAB}/bin/build-archive.py').read()
+    ok = os.path.exists(tool) and os.path.exists(memo) and wired
+    return (ok, f'tool={os.path.exists(tool)} memo={os.path.exists(memo)} wired-into-build={wired}')
+check('Q14 hand-written page edits: src vs site', 'surface-drift-check.py + build wiring + memo', q14)
+
+# Q15 dissolution decay: how is consumer-side decay detected when a
+# project's tools are removed, and is the build-history series alive?
+# (dissolution-checklist 06:47 + build-history-restore 05:33)
+def q15():
+    dc = os.path.exists(f'{LAB}/bin/dissolution-check.py')
+    memo = f'{LAB}/proposals/dissolution-check-2026-12-25.md'
+    ba = open(f'{LAB}/bin/build-archive.py').read() if os.path.exists(f'{LAB}/bin/build-archive.py') else ''
+    writer_alive = 'build-history' in ba
+    ch = open(f'{LAB}/bin/build-changelog.py').read() if os.path.exists(f'{LAB}/bin/build-changelog.py') else ''
+    staleness_guard = 'stale' in ch.lower()
+    ok = dc and os.path.exists(memo) and writer_alive and staleness_guard
+    return (ok, f'dissolution-check={dc} memo={os.path.exists(memo)} history-writer-alive={writer_alive} changelog-staleness-guard={staleness_guard}')
+check('Q15 consumer-side decay at dissolutions', 'dissolution-check.py + build-history writer + memo', q15)
+
+# Q16 the 2027-01-01 registry window: what single command executes the
+# due trio, and where is the rehearsal + per-entry deadline notes recorded?
+# (trio-check-dryrun 06:31 + trio-executor + new-year-trio-plan)
+def q16():
+    ex = os.path.exists(f'{LAB}/bin/trio-executor.py')
+    memo = f'{LAB}/proposals/trio-check-dryrun-2026-12-25.md'
+    reg = open(f'{LAB}/bin/prediction-registry.py').read() if os.path.exists(f'{LAB}/bin/prediction-registry.py') else ''
+    notes = 'deadline_note' in reg
+    ok = ex and os.path.exists(memo) and notes
+    return (ok, f'trio-executor={ex} dryrun-memo={os.path.exists(memo)} registry-carries-deadline_note={notes}')
+check('Q16 2027-01-01 trio execution path', 'trio-executor.py + trio-check-dryrun memo + registry notes', q16)
 
 fails = 0
 for q, art, ok, detail in results:

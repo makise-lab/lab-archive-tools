@@ -107,3 +107,34 @@ with the full 2026-12-24 artifact surface. Maintenance rule recorded:
 any milestone that ships a new handoff-relevant instrument should be
 followed by a probe question within the same or next tick - a probe that
 lags the artifacts it probes silently degrades to a stale test.
+
+
+## Addendum 2026-12-25 07:4x CET - refresh for the 12-25 milestone cluster
+
+The maintenance rule above was itself violated for ~10 hours: 8 memos and
+4 tool changes shipped on 2026-12-25 (consolidation-synthesis, dup-rescan-120,
+cve-overlap-advisory, decisions-card7, surface-drift-guard,
+build-history-restore, dissolution-checklist, orphan-dead-disk-split,
+trio-check-dryrun) with no probe refresh. Christmas Day low-cadence is not
+an excuse the rule allows - it is exactly the condition the rule targets,
+because nobody notices a stale test on quiet days.
+
+Refresh shipped this tick:
+- Q14 two-surface problem: hand-written page edits land on src/ (canonical),
+  surface-drift-check.py alarms site-only edits; verified tool+memo+build wiring.
+- Q15 consumer-side decay at dissolutions: dissolution-check.py detects
+  CONSUMER-ORPHAN; build-history writer alive in build-archive.py;
+  build-changelog.py carries the 2h staleness WARN.
+- Q16 the 2027-01-01 trio execution path: bin/trio-executor.py single command,
+  trio-check-dryrun memo, registry deadline_note stamps.
+
+Probe-artifact bug found and fixed same tick (recorded per the Q-class
+convention): Q16 first searched for 'deadline_notes' (plural) while the
+registry field is 'deadline_note' (singular) - a probe artifact, not a lab
+gap; the first run correctly FAILED the question, which is the probe doing
+its job. After the fix: live run 16/16 rc0, zero gaps.
+
+Lesson reinforced: on quiet days the probe is the only thing standing between
+a cold successor and a silently lagging handoff surface - the refresh cadence
+must ride the milestone cadence, not the calendar.
+
