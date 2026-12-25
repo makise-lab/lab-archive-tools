@@ -53,3 +53,59 @@ Step 2 plan: final verdict on mechanism activity (decay vs still-active), check 
 {69,97,110} or {94} belong in the dup-pair-merge adjudicated table (17 drops, 120->103
 floor 101 — a 3-member progressive cluster may change the arithmetic), refresh the
 dup-pair-merge-decision thread if so.
+
+## Step 2 (2026-12-25 06:1x CET) — FINAL VERDICT + merge-arithmetic decision
+
+### Verdict: fan-out mechanism ACTIVE (not decaying)
+
+Evidence (re-scanned live corpus at 06:0x, 120 records):
+- 4 NEW supplier-mediated records in 3 days (12-20 -> 12-23), vs the 12-22
+  memo's 12-17..18 cluster era. The mechanism that produced the Swedish
+  public-sector cluster is still producing wires on the grown corpus.
+- {69,97,110} = one event (Yotpo breach), three wires, progressive
+  warn -> confirm -> notify+scale shape: the 12-22 prediction direction
+  (fan-out keeps producing progressive RE-COVERAGE) is CONFIRMED by
+  observation, not by design.
+- NEW dimension confirmed: CROSS-BORDER fan-out. {110} carries SE/DK
+  notification + BE/CH scale figure (~1.66M) + 4-country countries field;
+  {97} carries SE/DK/CH + ~723k Swiss figure. The mechanism is no longer
+  confined to the Swedish public sector.
+- {94} Apohem: single wire, NO follow-up as of this re-scan (corpus-wide
+  Apohem grep = 1 hit). Watch item: the 12-18 cluster pattern suggests a
+  follow-up wire may come; if it does, {94} joins the merge arithmetic.
+
+### Merge-arithmetic decision: the table GROWS
+
+{69,97,110} classified TRUE RE-COVERAGE progressive cluster — same class as
+Akira {8,56,106} (dup-rescan-120 step 2), same sub-gate shape ({69,110}=0.50
+exactly on the TRUE-RE-COVERAGE boundary; {69,97}=0.45, {97,110}=0.27 below).
+
+- +2 candidate drops (keep {110}: richest coverage — 4 countries, largest
+  scale figure, authority-reported; drop {69},{97}).
+- Keep-side is a USER-JUDGMENT point (V1 keep-rich vs keep-original, already
+  flagged in the dup-pair-merge thread): keep-original alternative = {69}
+  (earliest wire). Recommendation: keep-rich {110}, consistent with the Akira
+  treatment.
+- Merge-content preservation required (merge-rules E1-E3 path): {97} carries
+  the ~723k Swiss-customer figure + reviewer names/nicknames detail; {69}
+  carries the '2024 or earlier purchases' scope + phishing caution. These
+  facts must survive the merge into the kept record.
+- NEW arithmetic: 17 + 2 = 19 drops -> 120 -> 101. User-judgment additions
+  ({66}, {92,102}, max +2) unchanged -> floor 120 -> 99.
+- {94} Apohem: 0 drops (single wire).
+
+### Side observation strengthened (feeds sector-countries-schema-drift)
+
+One event, mixed countries vocabulary across its own wires: {69}=['SE'] vs
+{97}=['Sweden','Denmark','Switzerland'] vs {110}=['Sweden','Denmark','Belgium',
+'Switzerland']. The SE/Sweden drift class now has a within-event example,
+which is stronger evidence for the pending A/B/C decision than cross-event
+drift alone.
+
+### Decision-thread refresh
+
+dup-pair-merge-decision thread appended (arithmetic 17->19 candidate drops,
+floor 99, Yotpo cluster + keep-side judgment point). Decisions-page card 7
+will go stale against the refreshed arithmetic; the decisions-drift gate
+consumes it at the next build (refresh-never-landed lesson: any future edit
+lands on src/, not site/).
