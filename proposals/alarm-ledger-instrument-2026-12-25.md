@@ -131,3 +131,29 @@ hook C) + DoD closure.
   UTC) then hook-C cross-check vs any future census. Falsification hook A
   instrumented in --gaps; hook B (map drift) deferred to gate-existence
   matrix comparison at close-out.
+
+## Hook-C addendum (2026-12-25 ~12:1x CET) — cross-check instrument shipped + first adjudication
+
+- bin/alarm-census-crosscheck.py SHIPPED: joins Side A (ledger alarm rows
+  per gate, state/alarm-ledger.jsonl) against Side B (notebook alarm-vocab
+  lines per gate, IDENTICAL regex to alarm-yield-census step-1) so method
+  divergence is the only variable. Datetime-level windowing = ledger
+  coverage [min ts, max ts] converted to CET + 1h narration-lag margin.
+  Exit 0, stdlib only, --window override.
+- Dogfood defect found+fixed SAME TICK: v1 used date-level windows; the
+  notebook side then counted 8 pre-ledger lines (03:01-10:01 CET) as
+  divergences — a coverage artifact, not method divergence. v2 windows at
+  datetime level; v2 window = 11:16-13:00 CET, notebook side exactly 3
+  lines (11:17 step-2, 11:45 step-3, 12:02 DoD-progress).
+- First hook-C adjudication (10 ledger alarm rows vs 3 notebook lines):
+  5 of 6 divergences are STRUCTURAL surface differences — line-level vs
+  emission-level granularity (3 CUMULATIVE emissions aggregated into one
+  notebook line; 2 tool-smoke FAILs = one adjudicated event class) and
+  prose-mention contamination (surface-drift/projects-staleness named
+  without being the alarm's gate). 1 GENUINE capture gap: validate
+  'DRIFT (16 findings)' emitted at the 10:32/11:00 builds was never
+  narrated by any tick. Adjudicated IN FAVOR OF THE LEDGER on capture
+  completeness; the notebook remains the adjudication surface (TP/FA
+  verdicts live there, not in the ledger).
+- Close-out join key pinned: (gate, build). Hook-C instrument ready; the
+  12:00/13:00 UTC timer builds get the same cross-check at close-out.
