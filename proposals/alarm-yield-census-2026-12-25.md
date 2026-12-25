@@ -63,3 +63,83 @@ UNRESOLVED > 0 get a debt line.
   notebook IS the alarm ledger for this census. (Future instrument idea,
   parked: state/alarm-ledger.jsonl appended by build-archive.py on any
   non-OK gate line - would replace regex archaeology with ground truth.)
+
+## Step-2 adjudication (shipped 2026-12-25 10:32 CET)
+Method: per-line adjudication of the 37-line adjudicable subset against the pinned
+scheme. Multi-alarm lines split at sub-alarm level where the line explicitly
+enumerates distinct events ([00], [01], [07], [21], [29]). Verdicts grounded in
+each line's own text plus linked companion lines; every cited line re-verified by
+grep against the live notebook (census scratch line numbers drifted +1..+3 after
+post-census appends - excerpts are the census record, live lines are authoritative).
+
+### Line-level outcomes (37)
+- Alarm-event lines: 18
+  - TRUE-POSITIVE: 10 (idx 05,06,10,13,18,20,24,30,32,33)
+  - FALSE-ALARM: 6 (idx 00,01,04,07,21,23)
+  - MIXED (split recorded): 1 (idx 29 -> 2 TP sub-events [backlog-audit
+    WARN-exception crash; state-lint malformed entries] + 5 FA sub-events
+    [projects-staleness false STALE x5])
+  - SUPERSEDED: 1 (idx 31 - the WARN 142/143 event was REAL per the companion
+    operational record (tick line 1110: 'gate had correctly flagged it', synced
+    6e35bf2); this deep-slot line's 'stale-read race' characterization is
+    corrected; counted once as real)
+- DEAF-CLASS-EVIDENCE: 2 (idx 12: shipped citation DRIFT ALARM was UNREACHABLE -
+  rung-2 capacity defect, repaired same tick; idx 35: build-history.jsonl 3-day
+  stale with NO alarm - writer died 12-22, restored + staleness WARN added)
+- NO-ALARM-EVENT (vocabulary-only match): 17 (idx 02,03,08,09,11,14,15,16,17,19,
+  22,25,26,27,28,34,36 - gate-construction/synthesis/research lines where alarm
+  vocabulary is incidental; excluded from yield denominator)
+
+### Event-level tally (after splits)
+- 24 alarm events: 13 real (54%), 11 false (46%), 0 UNRESOLVED.
+- Sensitivity: excluding superseded-as-real [31]: 12/23 = 52%. Headline keeps
+  13/24 = 54% because the operational record confirms the alarm was real.
+- Repeat-firing accounting: [05]/[06] = two firings of one drift event (counted
+  both, noted); [32]/[33] = two firings of one defect (counted both, noted);
+  [31] = re-investigation of an already-recorded firing (counted once).
+
+### Per-gate yield table (yield = TP/(TP+FA); line-level attribution)
+- selfaudit-actor-drift: 2 TP / 0 FA = 1.00 (repeat firing; user-decision-blocked)
+- mirror-freshness: 3 TP / 0 FA = 1.00 (incl. superseded-as-real [31])
+- notebook-lint family: 2 TP / 1 FA = 0.67 ([18],[30] real rises; [23]
+  self-referential quote FP)
+- vocab-drift: 1/0 = 1.00; cron-health: 1/0 = 1.00 (35-fail burst real);
+- decisions-drift: 2/0 = 1.00 (recurrence recorded);
+- backlog-audit: 1/0 = 1.00; state-lint: 1/0 = 1.00 (both from [29] splits)
+- selfaudit-ports: 0/3 = 0.00 (ephemeral-port FP class x3; ALL remediated -
+  OK-with-note class + baseline refresh)
+- selfaudit-errlog / actor-hygiene-baseline: 0/2 = 0.00 (historical residue +
+  stale baseline; remediated)
+- manifest-check: 0/1 = 0.00 (2 mid-check FAs = own tool bugs; final 21/21 pass)
+- cve-kev-crossref: 0/1 = 0.00 (5 known warns = expected-shape; encoded)
+- projects-staleness: 0/5 = 0.00 (false STALE x5; EXEMPT_RE extended)
+
+### Findings
+1. Overall yield 54% (13/24): informative but not perfect. No firing gate is
+   systematically deaf; the yield-0 families are historical (below).
+2. 0 UNRESOLVED in 10 days: every alarm event carries a verdict (same-line or
+   companion-line). The notebook-as-ledger discipline held - rung-4 hygiene good.
+3. DoD falsification hook partially fires: 5 gate-families at raw yield 0.00 with
+   nonzero alarms - BUT every one had its FA class remediated within days
+   (gate-fp-audit pattern). The 'deaf class' designation is historical, not
+   current. The genuinely deaf gates are the 2 DEAF-CLASS-EVIDENCE entries
+   (an alarm that could not fire; staleness with no alarm) - both rung-2
+   capacity defects, both repaired the same tick they were found.
+4. DOMINANT FALSE-ALARM CLASS = SELF-REFERENCE: 6 of 7 FA lines (idx 00,01,04,
+   21,23 + superseded 31) involve an instrument tripping on the lab's OWN
+   traces (own tool bugs, own agent ephemeral ports, own historical error
+   residue, lint quoting its own bug template, own push race). External-
+   pathology FAs: 1 (cve-kev expected-shape). The lab's instruments false-alarm
+   on lab residue more often than on external state - connects to memo #15
+   rung-4 and the interfaces-without-enforcement series.
+5. Census precision: 17/37 (46%) of regex-'adjudicable' matches carry no alarm
+   event at all. The alarm-vocabulary regex over-matches construction lines;
+   the parked alarm-ledger instrument (state/alarm-ledger.jsonl appended by
+   build-archive.py) would remove this noise class at the source.
+6. Contradictory adjudications exist in the corpus ([31] vs companion tick
+   line): the operational record (the line that did the repair) wins. Future
+   alarm records should carry the verdict in-line.
+
+### Next (step 3)
+Memo finalization + memo-15 addendum (ladder rung-4 quantified: 54% yield,
+self-reference FP class, 0-unresolved hygiene) + mirror sync + close.
