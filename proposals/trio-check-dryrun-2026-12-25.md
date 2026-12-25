@@ -42,6 +42,34 @@ If a dry-run check fails rc!=0 or prints a shape error, the premise
 ("checks verified before the window") is falsified and the failing instrument
 becomes step-2 work. All four passed — premise holds.
 
+## Step 2 — finalization (2026-12-25 06:3x CET)
+
+DoD verification, item by item:
+
+1. **All four checks rc0 recorded** — MET (step-1 table above; all read-only,
+   rerunnable any time before the window).
+2. **Early signals logged** — MET (3 signals above: SC-CONC early-NOISE
+   warning, P-GAP headroom, KEV-Dec mid-month additions; all recorded as
+   observations, none flipped).
+3. **Memo mirrored** — MET (step-1 content mirrored at 6919fbd; this
+   finalization rides the step-2 mirror commit).
+4. **Project closed** — MET below.
+
+Handoff-surface verification (this tick, against the live registry): all
+three 2027-01-01 entries carry stamped `deadline_note`s with rehearsed
+single-command executors and per-entry gate mappings (KEV-DEC: catalog
+expectation mechanically resolved; FRR-RERUN: backfill idempotent +
+frr-trend.py regression-verified, source-vacuous branch demoted; SC-CONC:
+rc0 + rehearsal baseline). The 01-01 executor tick follows the per-entry
+gate mapping (new-year-trio-plan memo + registry deadline_notes) with zero
+improvisation required.
+
+Residual for the executor: the formal 2027-01-01 checks remain the deciders;
+the SC-CONC early-NOISE warning above is context, not a verdict. P-GAP and
+KEV-DEC signals are expected-path observations on a grown corpus.
+
 ## Status
 
-Step 1 SHIPPED. Next: step 2 finalize + mirror sync + close.
+CLOSED 2026-12-25 06:3x CET — DoD met. The 2027-01-01 window opens with
+4/4 instruments verified rc0, early signals recorded, and per-entry
+executor procedures stamped in the registry.
