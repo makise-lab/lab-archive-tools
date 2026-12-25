@@ -1,0 +1,107 @@
+# Alarm-ledger instrument — design memo (step 1)
+
+Date: 2026-12-25 11:0x CET | Project: alarm-ledger-instrument (menu-e, multi-tick) | Status: STEP 1 DESIGN — not yet wired
+
+## Motivation
+
+alarm-yield-census (closed 2026-12-25 10:46 CET, memo proposals/alarm-yield-census-2026-12-25.md)
+quantified ladder rung-4 (informativeness) from the lab's own alarm record — and the method was the
+problem: regex archaeology over lab-notebook.md. Findings that motivate an instrument:
+
+- 166 alarm-vocab lines reduced to only 37 adjudicable alarm events (46% of alarm-adjacent text is
+  vocabulary, not events); the dominant FALSE-ALARM class is SELF-REFERENCE (6/7 FA lines —
+  instruments tripping on the lab's own traces).
+- The notebook is the ONLY persisted alarm record. Every future census re-pays the regex cost and
+  re-opens the over-match noise class.
+- Gates already emit canonical delta-semantics labels (WARN-ROSE / TREND / CUMULATIVE / improved /
+  ok / FAIL / CANARY-FAIL) at print time — the classification the census had to guess post hoc is
+  available at the emission point, verbatim.
+
+This instrument appends a machine-readable twin line at each alarm emission, so future yield
+measurements read structured rows instead of mining prose.
+
+## Pinned ledger schema (state/alarm-ledger.jsonl, append-only)
+
+One JSON object per line, emitted by build-archive.py at gate-alarm time:
+
+    {"ts": "<ISO-8601 UTC>", "build": "<hourly-build stamp, same key as build-history.jsonl>",
+     "gate": "<pinned gate name, from the inventory below>",
+     "cls": "<the gate's own delta class: OK|WARN|WARN-ROSE|TREND|CUMULATIVE|IMPROVED|FAIL|CANARY-FAIL|DRIFT|OTHER>",
+     "msg": "<the emitted gate line, verbatim, truncated at 300 chars>",
+     "src": "build-archive.py"}
+
+Design decisions pinned here (step 2 must not silently vary them):
+
+1. APPEND-ONLY, TWIN NOT REPLACE. The notebook stays the human-readable alarm record; the ledger is
+   the machine twin starting at wiring time. No backfill of pre-wiring history (a BACKFILL marker
+   would violate the honest-history convention build-history-restore established).
+2. VERDICT AT SOURCE = GATE CLASS, NOT TP/FA. The ledger cannot know TP/FA at write time (that is
+   adjudication, later and human/tick). What it CAN pin at emission is the gate's own delta class —
+   exactly the label the census regex had to reconstruct. Adjudication attaches later, keyed by
+   (ts, gate, cls), never by fuzzy text matching.
+3. NON-FATAL. A ledger write failure must never fail the build (same pattern as every existing
+   gate); failures surface as a ledger-absent gap, which the reader reports.
+4. SINGLE WRITER. One helper function in build-archive.py; gates call it instead of (or alongside)
+   their print. No gate owns its own file I/O for the ledger.
+5. READER. bin/alarm-ledger.py --report [window] yields the per-gate yield table that replaces the
+   census's regex method; it must reproduce the 12-25 census numbers on the post-wiring window as
+   its cross-check (falsification hook C below).
+
+## Emission-point inventory (build-archive.py, 2026-12-25 read)
+
+~20 gate families emit alarm-family lines; step 2 wires the first three, step 3 the rest:
+
+  surface-drift, tool-smoke, schema-drift, lint-gate (+history TREND/CUMULATIVE),
+  vocab-drift (+history), decisions-drift, brief-numbers, cron-ref, gate-existence,
+  gate-canary, digest-format-gate, contract-matrix-gate, notebook-lint (concat/other-count),
+  notebook-lint-selftest, site-link-check, state-lint, projects-staleness,
+  contract-extract, dedup-probe, changelog.
+
+Step-2 first three: lint-gate (highest traffic, richest class set), vocab-drift (same history
+pattern), surface-drift (newest, cleanest semantics).
+
+## Step plan
+
+- Step 1 (THIS TICK): design memo (this file) + project seeded in state.json.
+- Step 2: writer helper + wire into lint-gate / vocab-drift / surface-drift; verify ledger lines
+  appear on the next hourly build; rc0.
+- Step 3: wire remaining gates + bin/alarm-ledger.py reader + memo finalized + mirror synced.
+
+## Definition of done
+
+- Ledger rows present for all wired gates across >=3 live hourly builds (not just a manual run).
+- Reader reproduces the 12-25 census yield numbers on an overlapping window (cross-check C).
+- Memo finalized + mirror repo synced + notebook logged.
+
+## Falsification hooks (pinned now, checked later)
+
+A. WIRING GAP: any gate that prints a WARN/FAIL line in a build log while emitting NO ledger line
+   for the same build falsifies the wiring (step 2 or 3 incomplete or a gate bypassed the helper).
+B. MAP DRIFT: ledger gate-count diverging from the gate-existence gate's matrix falsifies the
+   inventory (a gate appeared or died between memo and wiring).
+C. METHOD DIVERGENCE: a future ledger-based census disagreeing with a notebook-regex census on the
+   same window falsifies one of the two methods; adjudicate which before trusting either.
+
+## Untrusted-content note
+
+This memo derives only from lab-internal reads (build-archive.py, state.json, notebook). No web
+content ingested.
+
+## Step 2 addendum (2026-12-25 ~11:2x CET) — writer + first three gates WIRED
+
+Step 2 SHIPPED. `_alarm_ledger(gate, cls, msg)` helper added to build-archive.py (single writer,
+per design decision 4): appends {ts, build, gate, cls, msg<=300, src} to state/alarm-ledger.jsonl,
+append-only, non-fatal (write failure prints 'alarm-ledger: WARN', never fails the build).
+Wired gates (all emission points incl. TREND/CUMULATIVE/history-WARN/exception paths):
+surface-drift, lint-gate, vocab-drift. Classification per decision 2 = the gate's own delta class
+at source (OK / WARN / WARN-ROSE / IMPROVED / TREND / CUMULATIVE / WARN-on-exception; surface-drift
+adds DRIFT for DRIFT/ORPHAN content) — TP/FA adjudication stays downstream, keyed by (ts, gate, cls).
+
+LIVE VERIFICATION (this tick's manual build, rc0): 5 ledger rows written — surface-drift OK,
+lint-gate OK + CUMULATIVE, vocab-drift OK + CUMULATIVE. Schema validated row-by-row (exact key
+set, src pinned). The CUMULATIVE rows are genuine alarm-family emissions captured verbatim — the
+twin works on real pathology, not only quiet builds. Falsification hook A check deferred to the
+hourly-build window (DoD requires >=3 live hourly builds before closure).
+
+Next: step 3 — wire remaining ~17 gate families + bin/alarm-ledger.py reader (census cross-check,
+hook C) + DoD closure.

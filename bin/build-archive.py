@@ -1844,6 +1844,27 @@ def _today_utc():
     return _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%d')
 
 
+def _alarm_ledger(gate, cls, msg):
+    # alarm-ledger instrument (wired 2026-12-25 ~11:2x CET, project
+    # alarm-ledger-instrument step 2): append-only machine twin of gate
+    # alarm emissions. Pinned design: proposals/alarm-ledger-instrument-
+    # 2026-12-25.md (schema, single-writer, non-fatal, verdict-at-source
+    # = gate class not TP/FA). A ledger failure must never fail the build.
+    try:
+        import datetime as _dtal
+        _now = _dtal.datetime.now(_dtal.timezone.utc)
+        _row = {'ts': _now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                'build': _now.strftime('%Y-%m-%d %H:%M UTC'),
+                'gate': gate, 'cls': cls,
+                'msg': (msg or '')[:300],
+                'src': 'build-archive.py'}
+        with open(HOME / 'lab-archive' / 'state' / 'alarm-ledger.jsonl',
+                  'a', encoding='utf-8') as _fal:
+            _fal.write(json.dumps(_row, sort_keys=True) + '\n')
+    except Exception as _eal:
+        print('alarm-ledger: WARN %s' % _eal)
+
+
 def main():
     copied = collect_reports()
     # surface-drift gate (wired 2026-12-25 05:2x CET tick, surface-drift-guard
@@ -1856,14 +1877,23 @@ def main():
                         str(HOME / 'lab-archive' / 'bin' / 'surface-drift-check.py')],
                        capture_output=True, text=True, timeout=30)
         if _sd.returncode != 0:
-            print('surface-drift: WARN ' + ((_sd.stdout or _sd.stderr).strip()
-                                            .replace('\n', ' | ')))
+            _sdl = ('surface-drift: WARN '
+                    + ((_sd.stdout or _sd.stderr).strip()
+                       .replace('\n', ' | ')))
+            print(_sdl)
+            _alarm_ledger('surface-drift', 'WARN', _sdl)
         else:
             _last = ((_sd.stdout or '').strip().splitlines() or ['?'])[-1]
-            print(_last if _last.startswith('surface-drift:')
-                  else 'surface-drift: ' + _last)
+            _sdl = (_last if _last.startswith('surface-drift:')
+                    else 'surface-drift: ' + _last)
+            print(_sdl)
+            _sdc = ('DRIFT' if ('DRIFT' in _sdl or 'ORPHAN' in _sdl)
+                    else 'WARN' if 'WARN' in _sdl else 'OK')
+            _alarm_ledger('surface-drift', _sdc, _sdl)
     except Exception as _esd:
         print('surface-drift: WARN %s' % _esd)
+        _alarm_ledger('surface-drift', 'WARN',
+                      'surface-drift: WARN %s' % _esd)
     # tool-smoke gate (wired 2026-12-25 09:3x CET tick, tool-smoke-suite
     # step 2): LOCAL-class execution-efficacy sweep (~5s, 25 tools). Asks
     # whether instruments still RUN (counterpart to reach maps); alarm content
@@ -2009,15 +2039,19 @@ def main():
         _now5 = datetime.datetime.now(datetime.timezone.utc).strftime(
             '%Y-%m-%dT%H:%M:%SZ')
         if _base is None:
+            _cls5 = 'OK'
             _msg = 'lint-gate: baseline %d issues (%d records)' % (
                 _cur['issues'], _cur['records'])
         elif _cur['issues'] > _base:
+            _cls5 = 'WARN-ROSE'
             _msg = 'lint-gate: WARN ROSE %d -> %d (+%d)' % (
                 _base, _cur['issues'], _cur['issues'] - _base)
         elif _cur['issues'] < _base:
+            _cls5 = 'IMPROVED'
             _msg = 'lint-gate: improved %d -> %d (-%d)' % (
                 _base, _cur['issues'], _base - _cur['issues'])
         else:
+            _cls5 = 'OK'
             _msg = 'lint-gate: ok %d issues (%d records)' % (
                 _cur['issues'], _cur['records'])
         _tmp5 = _base_path.with_suffix('.json.tmp')
@@ -2026,6 +2060,7 @@ def main():
              'ts': _now5}) + '\n')
         _tmp5.replace(_base_path)  # atomic write (tick-telemetry convention)
         print(_msg)
+        _alarm_ledger('lint-gate', _cls5, _msg)
         # drift-history remedy (2026-12-21, interfaces-without-enforcement
         # step 3): append-only history + memory alarms. Detection semantics
         # above are unchanged (baseline still refreshed every build); this
@@ -2054,23 +2089,31 @@ def main():
                 else:
                     break
             if _streak >= 3:
-                print('lint-gate: TREND %d consecutive rises %s '
-                      '(first build in chain %s)' % (
-                          _streak,
-                          ' -> '.join(str(x) for x in _seq[-(_streak + 1):]),
-                          _hist[-(_streak + 1)].get('ts', '?')
-                          if len(_hist) >= _streak + 1 else 'n/a'))
+                _msgt = ('lint-gate: TREND %d consecutive rises %s '
+                         '(first build in chain %s)' % (
+                             _streak,
+                             ' -> '.join(str(x) for x in
+                                         _seq[-(_streak + 1):]),
+                             _hist[-(_streak + 1)].get('ts', '?')
+                             if len(_hist) >= _streak + 1 else 'n/a'))
+                print(_msgt)
+                _alarm_ledger('lint-gate', 'TREND', _msgt)
             if _hist and _hist[0].get('issues') is not None:
                 _first = _hist[0]['issues']
                 if _cur['issues'] > _first + 10:
-                    print('lint-gate: CUMULATIVE +%d vs original baseline '
-                          '%d (%s, %d builds ago)' % (
-                              _cur['issues'] - _first, _first,
-                              _hist[0].get('ts', '?'), len(_hist)))
+                    _msgc = ('lint-gate: CUMULATIVE +%d vs original '
+                             'baseline %d (%s, %d builds ago)' % (
+                                 _cur['issues'] - _first, _first,
+                                 _hist[0].get('ts', '?'), len(_hist)))
+                    print(_msgc)
+                    _alarm_ledger('lint-gate', 'CUMULATIVE', _msgc)
         except Exception as _eh:
             print('lint-gate: history WARN %s' % _eh)
+            _alarm_ledger('lint-gate', 'WARN',
+                          'lint-gate: history WARN %s' % _eh)
     except Exception as _e5:
         print('lint-gate: WARN %s' % _e5)
+        _alarm_ledger('lint-gate', 'WARN', 'lint-gate: WARN %s' % _e5)
 
     # vocab-drift gate (wired 2026-12-18 13:0x CET tick): vocab-drift.py
     # --json summary gives a stable drift-site count (actor-variant
@@ -2098,6 +2141,7 @@ def main():
         _now6 = datetime.datetime.now(datetime.timezone.utc).strftime(
             '%Y-%m-%dT%H:%M:%SZ')
         if _base6 is None:
+            _cls6 = 'OK'
             _msg6 = ('vocab-drift: baseline %d issues '
                      '(actor=%d, sector-variants=%d, unmapped=%d, '
                      '%d records)' % (
@@ -2105,15 +2149,18 @@ def main():
                          _s6['sector_variants'], _s6['sector_unmapped'],
                          _s6['records']))
         elif _s6['issues'] > _base6:
+            _cls6 = 'WARN-ROSE'
             _msg6 = ('vocab-drift: WARN ROSE %d -> %d (+%d) '
                      '[actor=%d, sector-variants=%d, unmapped=%d]' % (
                          _base6, _s6['issues'], _s6['issues'] - _base6,
                          _s6['actor_drift'], _s6['sector_variants'],
                          _s6['sector_unmapped']))
         elif _s6['issues'] < _base6:
+            _cls6 = 'IMPROVED'
             _msg6 = ('vocab-drift: improved %d -> %d (-%d)' % (
                 _base6, _s6['issues'], _base6 - _s6['issues']))
         else:
+            _cls6 = 'OK'
             _msg6 = ('vocab-drift: ok %d issues '
                      '(actor=%d, sector-variants=%d, unmapped=%d)' % (
                          _s6['issues'], _s6['actor_drift'],
@@ -2128,6 +2175,7 @@ def main():
             'ts': _now6}) + '\n')
         _tmp6.replace(_base6_path)  # atomic write (tick-telemetry convention)
         print(_msg6)
+        _alarm_ledger('vocab-drift', _cls6, _msg6)
         # drift-history remedy (2026-12-21, backlog #27, mirrors the
         # lint-gate history block shipped by interfaces-without-enforcement
         # step 3): append-only history + memory alarms. Detection semantics
@@ -2159,24 +2207,31 @@ def main():
                 else:
                     break
             if _vstreak >= 3:
-                print('vocab-drift: TREND %d consecutive rises %s '
-                      '(first build in chain %s)' % (
-                          _vstreak,
-                          ' -> '.join(str(x) for x in
-                                      _vseq[-(_vstreak + 1):]),
-                          _vhist[-(_vstreak + 1)].get('ts', '?')
-                          if len(_vhist) >= _vstreak + 1 else 'n/a'))
+                _msgt6 = ('vocab-drift: TREND %d consecutive rises %s '
+                          '(first build in chain %s)' % (
+                              _vstreak,
+                              ' -> '.join(str(x) for x in
+                                          _vseq[-(_vstreak + 1):]),
+                              _vhist[-(_vstreak + 1)].get('ts', '?')
+                              if len(_vhist) >= _vstreak + 1 else 'n/a'))
+                print(_msgt6)
+                _alarm_ledger('vocab-drift', 'TREND', _msgt6)
             if _vhist and _vhist[0].get('issues') is not None:
                 _vfirst = _vhist[0]['issues']
                 if _s6['issues'] > _vfirst + 10:
-                    print('vocab-drift: CUMULATIVE +%d vs original '
-                          'baseline %d (%s, %d builds ago)' % (
-                              _s6['issues'] - _vfirst, _vfirst,
-                              _vhist[0].get('ts', '?'), len(_vhist)))
+                    _msgc6 = ('vocab-drift: CUMULATIVE +%d vs original '
+                              'baseline %d (%s, %d builds ago)' % (
+                                  _s6['issues'] - _vfirst, _vfirst,
+                                  _vhist[0].get('ts', '?'), len(_vhist)))
+                    print(_msgc6)
+                    _alarm_ledger('vocab-drift', 'CUMULATIVE', _msgc6)
         except Exception as _evh:
             print('vocab-drift: history WARN %s' % _evh)
+            _alarm_ledger('vocab-drift', 'WARN',
+                          'vocab-drift: history WARN %s' % _evh)
     except Exception as _e6:
         print('vocab-drift: WARN %s' % _e6)
+        _alarm_ledger('vocab-drift', 'WARN', 'vocab-drift: WARN %s' % _e6)
 
     # decisions-page drift gate (wired 2026-12-18 14:0x CET tick): the
     # decisions page went ~30 h stale once while a notebook entry claimed a
