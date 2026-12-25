@@ -118,6 +118,26 @@ def render(entries, total, metrics):
     return ''.join(parts)
 
 
+def snapshot_stale_hours(metrics):
+    """Age in hours of the newest build-history row; None if absent/unparsable.
+
+    Added 2026-12-25 05:4x CET tick (project build-history-restore): the
+    build-history writer died silently with the 12-22 sweden-vuln-map
+    dissolution and this page rendered a 3-day-stale 'Current build
+    snapshot' line with no alarm. The reader side now announces writer
+    death: >2h without a new row = WARN on the build line.
+    """
+    if not metrics:
+        return None
+    import datetime as _dt
+    try:
+        ts = _dt.datetime.strptime(str(metrics.get('ts', '')),
+                                   '%Y-%m-%d %H:%M UTC')
+    except ValueError:
+        return None
+    return (_dt.datetime.utcnow() - ts).total_seconds() / 3600.0
+
+
 def main():
     as_json = '--json' in sys.argv
     entries, total = parse_entries()
@@ -133,6 +153,11 @@ def main():
     print('changelog: %d entries (%d journal lines, %d dupes collapsed) -> %s%s'
           % (len(entries), total, total - len(entries), out.name,
              '' if doc != old else ' [unchanged]'))
+    _stale = snapshot_stale_hours(metrics)
+    if _stale is not None and _stale > 2.0:
+        print('changelog: WARN build-snapshot stale %.1fh (ts %s) - '
+              'build-history writer missing or idle?'
+              % (_stale, metrics.get('ts')))
     return 0
 
 
