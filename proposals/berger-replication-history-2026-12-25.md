@@ -66,3 +66,52 @@ entries for any entry whose check machinery would confound the two.
 - DoD: memo live with verified anchors + mirror gh-api verified + notebook log.
 
 Checkpoint: anchors verified 04:3x CET; step 2 = finalize mapping + mirror.
+
+## Step 2 addendum (2026-12-25 04:5x CET) — mapping FINAL, claim LOCKED
+
+### Finalized mapping table (history -> lab verification culture)
+
+| # | Berger-history datum | Lab analogue | Evidence anchor |
+|---|---|---|---|
+| 1 | Berger's 5-year self-skepticism; designed controls (1/10 s time scale, EKG/muscle exclusion, electrode evolution) BEFORE publication | instrument-suspect-first rule (redaction 401 incident 12-15: suspect the header construction before the credential) + second-vantage convention (VM-edge 404 != dead; ALIVE-WB class) | 12-23 memo s2a; scielo appraisal |
+| 2 | Adrian & Matthews confirmed through their OWN amplifier chain (Matthews' independent portable-ECG amplifier design), not by calibrating against Berger's apparatus | registry independence convention (stamped 12-24): prefer fresh raw-data re-fetch + fresh implementation; pure-tautology class banned; 2-axis audit of PENDING entries: 5 STRONG / 4 ACCEPTABLE / 1 WEAK-ACCEPTABLE | prediction-registry.py docstring; registry-independence-convention-2026-12-24.md |
+| 3 | The 1934 DISAGREEMENT survived replication: A&M confirmed the alpha rhythm but disputed Berger's diffuse-cortical origin (occipital/visual claim; 3 blind subjects absent alpha) | the rule that rc0 proves the chain REPLAYS, not what it MEANS — CONSOL-CHAIN entry text encodes exactly this separation ("rc0 = chain holds"; interpretation lives in the memo layer) | registry entry CONSOL-CHAIN; scielo/PMC9542866 |
+| 4 | Replication LEGITIMIZED the discovery (May 1934 Cambridge demonstration = turning point, Borck) even though the legitimizing replication disagreed on interpretation | presence-vs-efficacy distinction (12-24 14:31 presence-check lesson): a gate canary proves the label alarms, not that the alarm is meaningful; legitimization and interpretation are separate verdicts | 12-24 notebook line; Borck 2006 |
+
+### Locked falsifiable claim
+
+> A replication that confirms a result but disputes its interpretation is still a
+> successful replication; the lab's falsification registry therefore records
+> interpretation-contestedness as metadata (memo layer), never as check failure.
+
+### Scan result (the claim's own test, executed this tick)
+
+Programmatic scan of all 19 curated registry entries (`prediction-registry.py --json`):
+each entry's check line classified mechanical-metric vs interpretation-laden.
+Result: **0/19 conflate the two.** 11 are single-command mechanical checks
+(wind-coupling, kev-cadence, inclusion-lag, source-concentration, coldread-probe,
+svk-frr/frr-trend, build-line counts), 2 are explicit manual source surveys with
+verdict rules (NORD-DK-AAR, BALT-NBCC-SE), 6 resolved entries carry mechanical
+verdicts (validate-dataset counts, dedup-probe advisories, grep cadence, tier
+counts, trend results). No check verdict anywhere depends on a contested reading.
+
+**Verdict: CONFIRMED-BY-SCAN.** The claim holds as a description of existing
+convention — it functions as a GUARDRAIL against future conflation, not a
+new requirement. Consistent with the step-1 prediction (ACCEPT-as-recorded).
+
+### Registry-hook decision: NO new entry
+
+Rationale: (a) the claim is convention-level, already carried by the 12-24
+independence convention docstring + the CONSOL-CHAIN entry's explicit
+replay-vs-meaning separation; (b) a new event-driven entry would be tautology
+class (same machinery, unchanged data) — banned by the convention itself;
+(c) the scan is one command (`prediction-registry.py --json` + classify) and
+re-runnable at any future registry-edit window, so the guardrail is enforceable
+without a deadline. Recorded here so a future tick does not re-litigate.
+
+### DoD status
+
+- memo live with verified anchors: DONE (step 1 + this addendum)
+- mirror gh-api verified: this tick
+- notebook log: this tick
+PROJECT CLOSES at mirror push if rc0.
