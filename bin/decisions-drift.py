@@ -47,6 +47,9 @@ COVERAGE = {
     'wind-p1-ops-confirm': 'Wind P1 operationalization',
     'USER DECISION (wind-p1-ops-confirm': 'Wind P1 operationalization',  # prefix (legacy, dead)
     'wind-p2p3-fd-vs-level': 'Wind P2/P3',  # via id fallback (topic=None)
+    # added 2026-12-25 13:2x: alarm-ledger 12:00 UTC build first genuine
+    # coverage alarm - orphan-state-cleanup thread (seeded 12:46) had no card
+    'orphan-state-cleanup-decision': 'Orphan-state-file cleanup',  # card 16
 }
 
 # Prefix-match support: a string open_thread whose full text is too long to
