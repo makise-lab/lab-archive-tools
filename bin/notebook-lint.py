@@ -52,6 +52,7 @@ OK with distribution. Baseline advances only when 'other' does not rise
 (noise never moves the reference; gate-fp-audit rule).
 
 Usage: notebook-lint.py [--notebook PATH] [--json] [--reset-baseline]
+                        [--state-dir DIR] [--allow-fixture-baseline]
 Exit: 0 = OK/improved, 3 = ROSE (drift found; details on stdout).
 """
 import argparse
@@ -338,6 +339,10 @@ def main():
                     help='alternate baseline directory; isolates fixture/'
                          'canary runs from the live baseline '
                          '(canary-state-isolation fix 2026-12-24)')
+    ap.add_argument('--allow-fixture-baseline', action='store_true',
+                    help='override the baseline-clobber guard: write the '
+                         'baseline even when scanning a non-live notebook '
+                         'without --state-dir')
     a = ap.parse_args()
 
     nb = Path(a.notebook)
@@ -354,16 +359,41 @@ def main():
     state_path = (Path(a.state_dir) / 'notebook-lint.json'
                   if a.state_dir else STATE)
 
+    # baseline-clobber-guard (backlog #49, 2026-12-25): a fixture notebook
+    # scanned WITHOUT --state-dir compares fixture counts against the LIVE
+    # baseline and overwrites it on ok/improved/first-run. Occurred twice:
+    # canary drill (12-24, fixed via --state-dir in gate-canary) and a
+    # 12-25 12:31:43Z fixture run that zeroed the live baseline ->
+    # tool-smoke FAIL at the 13:00 build. --state-dir adoption is
+    # voluntary, so the guard is enforced here at the write site: when
+    # the scanned notebook is not the live one and no --state-dir was
+    # given, refuse BOTH the delta comparison and the baseline write
+    # (verdict 'guard') unless --allow-fixture-baseline overrides.
+    fixture_clobber = (nb.resolve() != NOTEBOOK.resolve()
+                       and not a.state_dir
+                       and not a.allow_fixture_baseline)
+
     prev = {}
     if state_path.exists():
         try:
-            prev = json.loads(state_path.read_text()).get('counts', {})
+            _blob = json.loads(state_path.read_text())
+            # guard layer 2 (read-side provenance): a baseline stamped
+            # with a different notebook path is not comparable -> skip
+            # prev entirely (first-run semantics; the next write re-pins
+            # with the correct stamp, self-healing). Missing stamp =
+            # legacy baseline, assume live (backward compatible).
+            _stamp = _blob.get('notebook')
+            if (_stamp is None
+                    or Path(_stamp).resolve() == nb.resolve()):
+                prev = _blob.get('counts', {})
         except (json.JSONDecodeError, OSError):
             prev = {}
 
     verdict = 'first-run'
     d = dc = dr = 0
-    if prev and not a.reset_baseline:
+    if fixture_clobber:
+        verdict = 'guard'
+    elif prev and not a.reset_baseline:
         d = counts['other'] - prev.get('other', counts['other'])
         # concat rise also alarms (2026-12-23): a NEW concat is a writer bug
         # (dropped newline). Missing 'concat' key in an old baseline defaults
@@ -382,13 +412,17 @@ def main():
 
     # Baseline advances only on OK/improved/first-run (reference-signal rule);
     # on ROSE keep the old baseline until a human/tick re-baselines.
-    if verdict in ('first-run', 'ok', 'improved') or a.reset_baseline:
+    # The clobber guard additionally refuses the write for non-live
+    # notebooks scanned without --state-dir (verdict 'guard').
+    if ((verdict in ('first-run', 'ok', 'improved')
+         or a.reset_baseline) and not fixture_clobber):
         state_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = state_path.with_suffix('.json.tmp')
         tmp.write_text(json.dumps({'counts': counts, 'other_samples': samples,
                                    'concat_samples': concat_samples,
                                    'role_samples': role_samples,
-                                   'verdict': verdict}, indent=1))
+                                   'verdict': verdict,
+                                   'notebook': str(nb.resolve())}, indent=1))
         tmp.replace(state_path)  # atomic (tick-telemetry convention)
 
     # BYPASS-SUSPECTED (backlog #47, 2026-12-25): independent alarm class,
@@ -402,7 +436,9 @@ def main():
                           'other_samples': samples,
                           'concat_samples': concat_samples,
                           'role_samples': role_samples,
-                          'bypass_findings': bypass}, indent=1))
+                          'bypass_findings': bypass,
+                          'baseline_write_refused': fixture_clobber},
+                         indent=1))
     else:
         print('notebook-lint: %s — canon %d/%d log lines, legacy %d, '
               'tz-variant %d, concat %d (baseline %s), role-drift %d '
@@ -418,6 +454,12 @@ def main():
                  counts['concat'], prev.get('concat', '-'),
                  counts['role-drift'], prev.get('role-drift', '-'),
                  counts['other'], prev.get('other', '-')))
+        if fixture_clobber:
+            print('notebook-lint: WARN baseline-clobber-guard — %s is not '
+                  'the live notebook and --state-dir is absent; delta '
+                  'comparison and baseline write REFUSED (use --state-dir '
+                  'for fixture runs, or --allow-fixture-baseline to force)'
+                  % nb)
         if verdict == 'ROSE':
             for s in samples:
                 print('  NEW-CLASS sample: %s' % s)
