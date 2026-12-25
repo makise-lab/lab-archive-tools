@@ -51,12 +51,16 @@ DEFAULT_HOURS = 48
 # '## 2026-12-22 ~10:30 CET'. Only scan the first 40 chars so content
 # dates ('due 12-23') never count as line stamps.
 STAMP_RE = re.compile(r'(\d{4}-\d{2}-\d{2})\s*[~]?\s*(\d{2}:\d{2})?')
-# Exemption vocabulary (extended 2026-12-24, state-surface-contract-repair):
-#   'await user'  - lane blocked on a user decision (original class)
+# Exemption vocabulary (extended 2026-12-24, state-surface-contract-repair;
+# inflection extended 2026-12-25, alarm-ledger first-true-positive):
+#   'await user' / 'awaiting user' / 'awaits user' - lane blocked on a
+#   user decision (original class; inflections added 12-25 after the
+#   subsea-cable-representation 'awaiting user' next_step was flagged
+#   STALE purely on verb inflection - false alarm, not abandonment).
 #   'dormant' / 'closed' / 'no further watch obligation' - the project's
 #   own text declares closure; silence is expected, not abandonment.
 EXEMPT_RE = re.compile(
-    r'await user|dormant|closed|no further watch obligation',
+    r'await(?:s|ing)? user|dormant|closed|no further watch obligation',
     re.IGNORECASE)
 
 
