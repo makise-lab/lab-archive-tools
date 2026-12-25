@@ -43,6 +43,18 @@ Modes:
                  paraphrase miss, kills the KEV-boilerplate {16,116} FP,
                  drops only the user-judgment Akira edge (8,106).
 
+  --cve            CVE-overlap channel (added 2026-12-25 04:1x CET,
+                 dup-rescan-120 residual): pairs sharing >=1 cve_id AND
+                 dates within 2 days AND containment >= 0.3 are emitted
+                 as CVE-OVERLAP advisories. Catches the CROSS-DATE
+                 CVE-ANCHORED PARAPHRASE class ({92,102} Apple
+                 MobileBackup, containment 0.36 - below both primary
+                 and R2 gates; found only by an ad-hoc CVE scan on
+                 2026-12-25 03:4x). Additive like R2: never removes or
+                 downgrades primary advisories. In --check-title mode
+                 --cve extracts CVE ids from the candidate title (regex)
+                 and reports corpus records sharing any of them (date
+                 window not applicable pre-append; noted in output).
 Exit codes (advisory gate semantics, same class as notebook-lint/vocab-drift):
   0 = clean (no advisory clusters)
   1 = advisory clusters found (WARN, never fails a build)
@@ -53,6 +65,7 @@ Stdlib only. Read-only. Append-only data never modified.
 import json
 import re
 import sys
+from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -93,6 +106,26 @@ def diff_ratio(ta, tb):
     return SequenceMatcher(None, norm_title(ta), norm_title(tb)).ratio()
 
 
+def parse_date(s):
+    """ISO date -> date object; None on missing/garbage (never raises)."""
+    if not s or not isinstance(s, str):
+        return None
+    try:
+        y, m, d = s.strip()[:10].split('-')
+        return date(int(y), int(m), int(d))
+    except (ValueError, TypeError):
+        return None
+
+
+def shared_cves(a, b):
+    """Intersection of cve_ids lists; tolerant of missing/garbage fields."""
+    ca, cb = a.get('cve_ids') or [], b.get('cve_ids') or []
+    if not isinstance(ca, list) or not isinstance(cb, list):
+        return set()
+    return {c for c in ca if isinstance(c, str)} & \
+           {c for c in cb if isinstance(c, str)}
+
+
 def r2(cont, diff):
     """R2 combined rule (dedup-paraphrase-recall step 2, 2026-12-24):
     flag iff cont>=0.75 OR (cont>=0.60 AND diff>=0.40) OR (diff>=0.50
@@ -110,6 +143,7 @@ def main():
     metric_name = 'containment'
     check_title = None
     r2_mode = False
+    cve_mode = False
     i = 0
     while i < len(args):
         if args[i] == '--threshold' and i + 1 < len(args):
@@ -120,6 +154,8 @@ def main():
             since = int(args[i + 1]); i += 2
         elif args[i] == '--r2':
             r2_mode = True; i += 1
+        elif args[i] == '--cve':
+            cve_mode = True; i += 1
         elif args[i] == '--metric' and i + 1 < len(args):
             if args[i + 1] == 'jaccard':
                 metric, metric_name = jaccard, 'jaccard'
@@ -160,6 +196,7 @@ def main():
         # containment best is below threshold, but an R2 paraphrase match
         # may exist. R2 can only fire at cont >= 0.35 (all three clauses
         # require it), so skip difflib below that.
+        fired = False
         if r2_mode:
             r2hits = []
             for idx, ts in enumerate(tsets):
@@ -178,8 +215,37 @@ def main():
                     print('    rec %d cont=%.2f diff=%.2f' % (idx, c, d))
                     print('    cand: %s' % check_title[:90])
                     print('    rec%d: %s' % (idx,
-                                             recs[idx].get('title', '?')[:90]))
-                return 1
+                                             recs[idx].get('title',
+                                                           '?')[:90]))
+                fired = True
+        # --cve channel (opt-in): CVE ids extracted from the candidate
+        # title matched against corpus cve_ids. Date window is NOT
+        # applicable pre-append (the candidate's date is unknown here);
+        # output says so. Additive: cannot downgrade a primary hit.
+        if cve_mode:
+            cand_cves = set(re.findall(r'CVE-\d{4}-\d+', check_title))
+            if cand_cves:
+                cvehits = []
+                for idx, rec in enumerate(recs):
+                    shared = cand_cves & {c for c in (rec.get('cve_ids') or [])
+                                          if isinstance(c, str)}
+                    if shared:
+                        cvehits.append((idx, sorted(shared),
+                                        metric(ct, tsets[idx])))
+                if cvehits:
+                    cvehits.sort(key=lambda h: -h[2])
+                    print('dedup-probe: CHECK-TITLE-CVE %d corpus record(s) '
+                          'share CVE id(s) with candidate [no date window '
+                          'pre-append]' % len(cvehits))
+                    for idx, shared, c in cvehits[:5]:
+                        print('    rec %d shares %s cont=%.2f'
+                              % (idx, ','.join(shared), c))
+                        print('    rec%d: %s' % (idx,
+                                                 recs[idx].get('title',
+                                                               '?')[:90]))
+                    fired = True
+        if fired:
+            return 1
         print('dedup-probe: CHECK-TITLE CLEAN (best sim %.2f < %.2f '
               'over %d recs)' % (best, threshold, n))
         return 0
@@ -220,6 +286,32 @@ def main():
                                recs[j].get('title', ''))
                 if r2(c, d):
                     r2_pairs.append((i, j, c, d))
+
+    # --cve channel (opt-in): pairs sharing >=1 cve_id AND dates within
+    # 2 days AND containment >= 0.3 (rule pinned in
+    # proposals/dup-rescan-120-2026-12-25.md). Catches the CROSS-DATE
+    # CVE-ANCHORED PARAPHRASE class that token methods miss. Pairs
+    # already above the containment threshold are marked primary-covered
+    # (additive channel: never removes or downgrades a primary advisory).
+    cve_pairs = []
+    if cve_mode:
+        cve_min_cont = 0.3
+        cve_date_window = 2
+        dates = [parse_date(r.get('date')) for r in recs]
+        for i in range(n):
+            for j in range(i + 1, n):
+                shared = shared_cves(recs[i], recs[j])
+                if not shared:
+                    continue
+                di, dj = dates[i], dates[j]
+                if di is not None and dj is not None:
+                    if abs((di - dj).days) > cve_date_window:
+                        continue
+                c = metric(tsets[i], tsets[j])
+                if c < cve_min_cont:
+                    continue
+                cve_pairs.append((i, j, c, sorted(shared),
+                                  c >= threshold))
 
     def in_scope_idx(idx):
         return since is None or idx >= n - since
@@ -263,15 +355,27 @@ def main():
         print('    %s' % recs[i].get('title', '?')[:60])
         print('    %s' % recs[j].get('title', '?')[:60])
 
-    if not shown and not r2_shown:
+    cve_shown = 0
+    for i, j, c, shared, primary_covered in cve_pairs:
+        if not (in_scope_idx(i) or in_scope_idx(j)):
+            continue
+        cve_shown += 1
+        tag = 'primary-covered' if primary_covered else 'below both gates'
+        print('dedup-probe: CVE-OVERLAP {%d,%d} shares %s cont=%.2f '
+              '[%s]' % (i, j, ','.join(shared), c, tag))
+        print('    %s' % recs[i].get('title', '?')[:60])
+        print('    %s' % recs[j].get('title', '?')[:60])
+
+    if not shown and not r2_shown and not cve_shown:
         print('dedup-probe: CLEAN %d recs, 0 advisory pairs '
               '(threshold %.2f)' % (n, threshold))
         return 0
     scope = ('last %d recs' % since) if since is not None else 'full corpus'
     print('dedup-probe: %d recs, %d advisory cluster(s) + %d R2 '
-          'paraphrase advisory(ies) over %s [metric=%s threshold=%.2f], '
-          'merge arithmetic would drop %d'
-          % (n, shown, r2_shown, scope, metric_name, threshold, drops))
+          'paraphrase + %d CVE-overlap advisory(ies) over %s '
+          '[metric=%s threshold=%.2f], merge arithmetic would drop %d'
+          % (n, shown, r2_shown, cve_shown, scope, metric_name, threshold,
+             drops))
     return 1
 
 
