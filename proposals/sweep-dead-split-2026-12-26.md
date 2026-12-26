@@ -60,3 +60,22 @@ verdicts, writes state atomically, memo filed. Backlog #59 consumed.
 None blocking. Optional follow-ups (idea_backlog): adjudicate the two
 MOVED-CAND siblings; wire sweep-dead-split into the build pipeline's
 advisory stage alongside dedup-probe (non-fatal, rc0).
+## Addendum (11:4x CET): sibling adjudication SHIPPED + build wiring
+
+The two parked MOVED-CAND siblings are ADJUDICATED via the memo's own rule
+(read sibling content, confirm topical continuity) - upgraded
+GONE-UNARCHIVED -> MOVED-ADJUDICATED in state/dead-vantage-classification.json
+(append-only addendum key; prior verdicts preserved):
+
+1. api.svk.se -> data.svk.se: http 200, title 'Svenska Kraftnät Data Service',
+   CKAN 2.11.7. Same org + same open-data function as the former open-API host.
+2. statistikdnb.pts.se -> api.pts.se is a 101-byte meta-refresh STUB ->
+   catalog.pts.se -> www.dataportal.se ('Sveriges dataportal', DIGG graphql).
+   The PTS data-catalog function consolidated into the national dataportal.
+   statistikdnb's own CDX remains 0 rows: MOVED is a destination verdict,
+   not a snapshot claim.
+
+Also shipped (this memo's parked follow-up #2): --summary freshness mode on
+sweep-dead-split.py (persisted-state read, never re-probe; rc0 fresh / rc1
+stale >7d / rc1 missing - memo-link-sweep convention) + build-archive.py
+informational wiring (ledger-census pattern, non-fatal).

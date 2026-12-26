@@ -255,7 +255,43 @@ def check_state(results):
     return rows
 
 
+STALE_DAYS = 7  # split state older than this vs now -> WARN rc1
+
+
+def summary_mode():
+    """--summary: read persisted state (NEVER re-probe), print one freshness
+    line. rc0 fresh, rc1 stale (>STALE_DAYS) or missing. memo-link-sweep
+    --summary convention (10:32 tick pattern)."""
+    if not os.path.exists(OUT):
+        print("sweep-dead-split: no persisted state at %s - run the tool once"
+              % OUT)
+        sys.exit(1)
+    doc = json.load(open(OUT))
+    gen = doc.get("generated") or ""
+    counts = {}
+    for r in doc.get("results", []):
+        counts[r.get("verdict", "?")] = counts.get(r.get("verdict", "?"), 0) + 1
+    age_note = ""
+    stale = False
+    try:
+        ts = datetime.datetime.strptime(gen, "%Y-%m-%dT%H:%M:%SZ")
+        ts = ts.replace(tzinfo=datetime.timezone.utc)
+        age = (datetime.datetime.now(datetime.timezone.utc) - ts).days
+        if age > STALE_DAYS:
+            stale = True
+            age_note = " STALE (%dd > %dd) - re-run to refresh" % (age, STALE_DAYS)
+    except ValueError:
+        age_note = " (unparseable generated ts)"
+    dist = " ".join("%s=%d" % (k, v) for k, v in sorted(counts.items()))
+    print("sweep-dead-split: %s DEAD rows (%s), generated %s%s"
+          % (doc.get("n_dead", len(doc.get("results", []))), dist or "empty",
+             gen or "?", age_note))
+    sys.exit(1 if stale else 0)
+
+
 def main():
+    if "--summary" in sys.argv:
+        summary_mode()
     check = "--check-state" in sys.argv
     if not os.path.exists(SWEEP_STATE):
         print("no sweep state at %s - run memo-link-sweep.py first" % SWEEP_STATE)

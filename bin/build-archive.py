@@ -2463,6 +2463,25 @@ def main():
     except Exception as _epl:
         print('memo-link-sweep: WARN %s' % _epl)
 
+    # sweep-dead-split informational line (wired 2026-12-26 ~11:4x CET tick,
+    # project sweep-dead-class-split follow-up): the DEAD-class classifier's
+    # --summary mode reads persisted state (never re-probes) and prints verdict
+    # distribution + freshness once per build - staleness (>7d) becomes
+    # hourly-visible without a tick (memo-link-sweep --summary pattern).
+    try:
+        import subprocess as _spsd
+        import sys as _syssd
+        _jsd = _spsd.run([_syssd.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'sweep-dead-split.py'), '--summary'],
+                         capture_output=True, text=True, timeout=30)
+        if _jsd.stdout.strip():
+            print(_jsd.stdout.strip())
+        elif _jsd.returncode != 0:
+            print('sweep-dead-split: WARN rc=%d' % _jsd.returncode)
+    except Exception as _esd:
+        print('sweep-dead-split: WARN %s' % _esd)
+
     # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
     # project falsification-board): renders state/falsification-calendar.json
     # into site/falsify.html - the calendar closed 03:0x with 11/11 watch

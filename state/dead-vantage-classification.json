@@ -64,5 +64,20 @@
   "new_vantage": "3rd resolver (cloudflare DoH, Status=3 both hosts) + domain-scoped wayback CDX + prior 12-19 investigation",
   "dod": "every DEAD row now carries an evidence-backed verdict: DEAD-CONFIRMED 1, MOVED 1, ALIVE-UPSTREAM 1, ALIVE-MISCLASSIFIED 1, GONE-UNARCHIVED 2, ARTIFACT 2",
   "caveat": "pts.se domain CDX 503 (3 attempts) - svk.se evidence stands independently; svk.se CDX hit the 8000-row limit so zero-hit is suggestive not exhaustive"
+ },
+ "addendum_11_40_cet": {
+  "action": "MOVED-CAND sibling adjudication: 2 upgrades GONE-UNARCHIVED -> MOVED-ADJUDICATED",
+  "method": "sibling content probe per sweep-dead-split memo rule (read content, confirm topical continuity)",
+  "api.svk.se": {
+   "successor": "https://data.svk.se",
+   "verdict": "MOVED-ADJUDICATED",
+   "evidence": "http 200, title 'Svenska Kraftn\u00e4t Data Service', CKAN 2.11.7 generator meta - same org (SvK) and same open-data function as the former api.svk.se open-API host"
+  },
+  "statistikdnb.pts.se": {
+   "successor_chain": "https://api.pts.se (101-byte meta-refresh stub, IIS, Last-Modified 2024-01) -> https://catalog.pts.se -> https://www.dataportal.se/datasets",
+   "verdict": "MOVED-ADJUDICATED",
+   "evidence": "www.dataportal.se 200 'Sveriges dataportal' (DIGG graphql backend) - PTS data-catalog function consolidated into the national dataportal; statistikdnb's own CDX still 0 rows (MOVED verdict is about destination, not a snapshot)"
+  },
+  "note": "prior GONE-UNARCHIVED verdicts (11:02) said 'not rediscovered'; rediscovered via sibling chain this pass. Original verdicts preserved above (append-only)."
  }
 }
