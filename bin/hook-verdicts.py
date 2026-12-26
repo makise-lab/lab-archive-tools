@@ -51,6 +51,20 @@ VERDICTS = {
         condition="IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook.",
         note="Precondition false: digest prompt f4e3df0aaee7 still reads 'actors (array, may be empty)'; the Option-C convention was never pinned (lives only in the memo). Hook cannot fire until the pin lands. Open user thread."),
 
+    # --- actor-vocab-drift STEP2 memo (2026-12-26 09:4x backfill) ---
+    "actor-vocab-drift-2026-12-26.md:60": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'estimate - the falsification hook below is the real test.'",
+        note="Caveats-section fragment pointing at the hooks below; not self-contained. Real hooks live at :70 and :74."),
+    "actor-vocab-drift-2026-12-26.md:70": dict(
+        status="PENDING", live=True,
+        condition="Re-run bin/actor-vocab-drift.py at >= 172 records; if heaps_beta_full < 0.7 or a clear plateau appears in the window table, the no-saturation reading is FALSIFIED and the decay argument for R1 loses its quantitative leg.",
+        note="Shipped 09:4x CET 12-26 with the STEP2 synthesis memo. Corpus at 142 recs; hook arms at +30 recs (~2027-01 digest cadence)."),
+    "actor-vocab-drift-2026-12-26.md:74": dict(
+        status="PENDING", live=True,
+        condition="If a corpus re-run at >= 172 records fails to reproduce the 49-distinct baseline on the first 142 records, the arrival-order axis is fragile and every number in the memo must be re-derived.",
+        note="Instrument-stability hook; fires only if append-only history changed under the instrument."),
+
     # --- alarm-ledger-instrument (section A/B/C + fragments) ---
     "alarm-ledger-instrument-2026-12-25.md:76": dict(
         status="FIRED-PARTIAL", live=False,
@@ -232,6 +246,10 @@ VERDICTS = {
         note="Truncated refinement fragment of the :68 hook."),
 
     # --- synthesis-series-index ---
+    "synthesis-series-index-2026-12-18.md:214": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent'",
+        note="Roster-addendum recap line restating the two layer-map hooks; not self-contained. Real hooks live at synthesis-series-layer-map-2026-12-26.md:49 and :52."),
     "synthesis-series-index-2026-12-18.md:197": dict(
         status="EXTRACTION-FP", live=False,
         condition="(index line) memo #15 entry restating 'falsification hook = any future rung-N pass masking a rung-(N-1) failure.'",
@@ -240,6 +258,16 @@ VERDICTS = {
         status="EXTRACTION-FP", live=False,
         condition="(index line) memo #15 ADDENDUM restating 'watch for rung-3 checks that are permanently self-satisfying.'",
         note="Index line mis-extracted as a hook (step-2 verdict confirmed). Carries the refined self-satisfaction hook tracked at alarm-yield-census:147."),
+
+    # --- synthesis-series-layer-map STEP4 (2026-12-26 09:4x backfill) ---
+    "synthesis-series-layer-map-2026-12-26.md:49": dict(
+        status="PENDING", live=True,
+        condition="If any synthesis-* stem on disk is absent from the index roster addendum, the hub is stale again (rerun: compare ls proposals/synthesis-*.md stems against the addendum list).",
+        note="Shipped 09:16 CET 12-26 STEP4; backfilled 09:4x after hook-inventory grew 86->92. Live."),
+    "synthesis-series-layer-map-2026-12-26.md:52": dict(
+        status="PENDING", live=True,
+        condition="If a future memo joins the ENFORCEMENT or MEMORY chain without citing the index, the star convention has a silent defector (check: member in-degrees from memo-citation-graph --stats hub list).",
+        note="Shipped 09:16 CET 12-26 STEP4; backfilled 09:4x. Live."),
 
     # --- tool-smoke-suite ---
     "tool-smoke-suite-2026-12-25.md:68": dict(
