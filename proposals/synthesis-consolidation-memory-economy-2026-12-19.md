@@ -86,3 +86,20 @@ category-scope-decision (rec A); memos #3 (names as unenforced identifiers),
 - citation-index numbers are from the 2026-12-18 build (49 recs); the pending
   merge would change them (expected: consolidated count rises, orphan count
   falls — falsifiable prediction, check at next build after merge execution).
+---
+
+## Falsification hooks (registry-watch-completion addendum, 2026-12-26)
+
+Pinned by the registry-watch-completion project to close the falsification-
+calendar residual (CONSOL-MERGE was registry-only, 0 watch edges). The
+condition names the registry entry id, so the calendar join yields a
+condition-match watch edge.
+
+1. CONSOL-MERGE (decision-decay branch): if the dup-pair-merge decision
+   thread stays open 30+ days past its brief, the decision-decay class
+   applies (~1 new candidate pair per 11 records) and the memo's option
+   set must be re-scored against the newer corpus before any decision.
+2. CONSOL-MERGE (merge-execution branch): if the first post-merge build
+   shows the consolidated record count NOT rising (dup pairs still present),
+   the entry's own check falsifies the merge premise directly.
+

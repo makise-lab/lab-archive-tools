@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T02:01:43Z",
+ "generated": "2026-12-26T03:01:18Z",
  "tool": "falsification-calendar.py step1 (registry x hook-registry join)",
  "timeline": [
   {
@@ -63,9 +63,26 @@
    "blocked_on": null,
    "source": "wind-coupling-test-2026-12-21.md",
    "check": "bin/wind-coupling.py --p1 (single command; see deadline_note)",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "wind-coupling-test-2026-12-21.md:133",
+    "wind-coupling-test-2026-12-21.md:137",
+    "wind-coupling-test-2026-12-21.md:141"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:133"
+    },
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:137"
+    },
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:141"
+    }
+   ],
+   "watch_coverage": "hook"
   },
   {
    "deadline": "2027-06-01",
@@ -74,9 +91,26 @@
    "blocked_on": null,
    "source": "wind-coupling-test-2026-12-21.md",
    "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "wind-coupling-test-2026-12-21.md:133",
+    "wind-coupling-test-2026-12-21.md:137",
+    "wind-coupling-test-2026-12-21.md:141"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:133"
+    },
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:137"
+    },
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:141"
+    }
+   ],
+   "watch_coverage": "hook"
   },
   {
    "deadline": "2027-06-01",
@@ -85,9 +119,26 @@
    "blocked_on": null,
    "source": "wind-coupling-test-2026-12-21.md",
    "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "wind-coupling-test-2026-12-21.md:133",
+    "wind-coupling-test-2026-12-21.md:137",
+    "wind-coupling-test-2026-12-21.md:141"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:133"
+    },
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:137"
+    },
+    {
+     "class": "source-memo",
+     "hook": "wind-coupling-test-2026-12-21.md:141"
+    }
+   ],
+   "watch_coverage": "hook"
   },
   {
    "deadline": "2027-07-01",
@@ -96,9 +147,16 @@
    "blocked_on": null,
    "source": "baltic-ci-comparison-2026-12-21.md",
    "check": "manual source check: RIA, CERT.LV, Swedish MCF/DigMCF, NBCC channels (member-list/announcement survey)",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "baltic-ci-comparison-2026-12-21.md:132"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "baltic-ci-comparison-2026-12-21.md:132"
+    }
+   ],
+   "watch_coverage": "hook"
   },
   {
    "deadline": "2028-01-01",
@@ -107,9 +165,16 @@
    "blocked_on": null,
    "source": "nordic-ci-comparison-2026-12-21.md",
    "check": "manual source check: Energinet/Energistyrelsen/Brs published documents (web survey)",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "nordic-ci-comparison-2026-12-21.md:129"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "nordic-ci-comparison-2026-12-21.md:129"
+    }
+   ],
+   "watch_coverage": "hook"
   }
  ],
  "event_driven": [
@@ -118,18 +183,37 @@
    "status": "PENDING",
    "source": "coverage-inclusion-lag-2026-12-21.md",
    "check": "bin/inclusion-lag.py (single command; prints P-GAP PASS/FAIL)",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "coverage-inclusion-lag-2026-12-21.md:148"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "coverage-inclusion-lag-2026-12-21.md:148"
+    }
+   ],
+   "watch_coverage": "hook"
   },
   {
    "id": "CONSOL-MERGE",
    "status": "BLOCKED-USER",
    "source": "synthesis-consolidation-memory-economy-2026-12-19.md",
    "check": "build line 'citation-index: N recs - consolidated=X thin=Y orphan=Z'",
-   "watching_hooks": [],
-   "watch_edges": [],
-   "watch_coverage": "registry-only"
+   "watching_hooks": [
+    "synthesis-consolidation-memory-economy-2026-12-19.md:102",
+    "synthesis-consolidation-memory-economy-2026-12-19.md:98"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "synthesis-consolidation-memory-economy-2026-12-19.md:102"
+    },
+    {
+     "class": "source-memo",
+     "hook": "synthesis-consolidation-memory-economy-2026-12-19.md:98"
+    }
+   ],
+   "watch_coverage": "hook"
   },
   {
    "id": "CONSOL-CHAIN",
@@ -148,31 +232,36 @@
    "watch_coverage": "hook"
   }
  ],
- "live_hook_count": 28,
+ "live_hook_count": 36,
  "hooks_by_memo": {
   "actor-vocab-drift-2026-12-22.md": 1,
+  "baltic-ci-comparison-2026-12-21.md": 1,
   "baseline-clobber-guard-2026-12-25.md": 3,
   "consolidation-synthesis-2026-12-25.md": 1,
+  "coverage-inclusion-lag-2026-12-21.md": 1,
   "default-credential-longtail-2026-12-18.md": 1,
   "falsification-calendar-2026-12-25.md": 1,
   "gate-coverage-map-2026-12-24.md": 1,
   "hook-extraction-hardening-2026-12-25.md": 3,
+  "nordic-ci-comparison-2026-12-21.md": 1,
   "notebook-activity-profile-2026-12-24.md": 1,
   "notebook-append-journal-2026-12-25.md": 3,
   "orphan-state-cleanup-2026-12-25.md": 2,
   "state-surface-contract-repair-2026-12-24.md": 1,
   "state-write-adoption-bypass-2026-12-25.md": 1,
   "surface-drift-guard-2026-12-25.md": 3,
+  "synthesis-consolidation-memory-economy-2026-12-19.md": 2,
   "synthesis-presence-efficacy-ladder-2026-12-25.md": 1,
   "tool-smoke-suite-2026-12-25.md": 2,
-  "trio-preflight-0101-2026-12-25.md": 3
+  "trio-preflight-0101-2026-12-25.md": 3,
+  "wind-coupling-test-2026-12-21.md": 3
  },
  "coverage_summary": {
-  "entries_with_watch": 4,
+  "entries_with_watch": 11,
   "entries_total": 11,
   "edge_class_counts": {
    "condition-match": 3,
-   "source-memo": 1
+   "source-memo": 15
   }
  }
 }

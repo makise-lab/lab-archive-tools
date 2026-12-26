@@ -120,3 +120,17 @@ idea_backlog, not started this tick.
 - Comparison memo: THIS FILE.
 - Registry check: DONE (BALT-NBCC-SE registered + verified).
 - Project baltic-ci-posture: CLOSED on acceptance of this memo.
+---
+
+## Falsification hooks (registry-watch-completion addendum, 2026-12-26)
+
+Pinned by the registry-watch-completion project to close the falsification-
+calendar residual (BALT-NBCC-SE was registry-only, 0 watch edges). The
+condition names the registry entry id, so the calendar join yields a
+condition-match watch edge.
+
+1. BALT-NBCC-SE: if >=2 independent member-country sources drop Sweden from
+   the NBCC member list before 2027-07-01, membership has lapsed - the
+   exclusion-line branch that the four-orders thesis never predicted revives
+   as live falsification and the entry flips NOT-CONFIRMED.
+

@@ -316,7 +316,38 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay.",
         note="Pinned 2026-12-26 by registry-watch-completion step 1 to close the falsification-calendar P-GAP gap (was registry-only, 0 watch edges). Names P-GAP -> condition-match watch edge. Event-driven; re-check after corpus growth. Live."),
+
+    # --- registry-watch-completion step 2: pins at source memos (2026-12-26) ---
+    "wind-coupling-test-2026-12-21.md:133": dict(
+        status="PENDING", live=True,
+        condition="If the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class).",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P1 was registry-only, 0 watch edges). Names WIND-P1 -> condition-match watch edge. Time-gated 2027-01-31. Live."),
+    "wind-coupling-test-2026-12-21.md:137": dict(
+        status="PENDING", live=True,
+        condition="If --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P2). Names WIND-P2 -> condition-match watch edge. Time-gated 2027-05-31. Live."),
+    "wind-coupling-test-2026-12-21.md:141": dict(
+        status="PENDING", live=True,
+        condition="If --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P3). Names WIND-P3 -> condition-match watch edge. Time-gated 2027-06-01. Live."),
+    "nordic-ci-comparison-2026-12-21.md:129": dict(
+        status="PENDING", live=True,
+        condition="If at the 2028-01-01 check the first S86/99 RVA (due 2026-03-01) is still UNCONFIRMED on cadence-attributability, attribution must be resolved before any CONFIRMED/NOT verdict or the verdict is vacuous on the informative variable.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (NORD-DK-AAR). Names NORD-DK-AAR -> condition-match watch edge. Time-gated 2028-01-01. Live."),
+    "baltic-ci-comparison-2026-12-21.md:132": dict(
+        status="PENDING", live=True,
+        condition="If >=2 independent member-country sources drop Sweden from the NBCC member list before 2027-07-01, membership lapsed - the exclusion-line branch revives as live falsification, entry flips NOT-CONFIRMED.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (BALT-NBCC-SE). Names BALT-NBCC-SE -> condition-match watch edge. Event-driven before 2027-07-01. Live."),
+    "synthesis-consolidation-memory-economy-2026-12-19.md:98": dict(
+        status="PENDING", live=True,
+        condition="If the dup-pair-merge decision thread stays open 30+ days past its brief, decision-decay class applies (~1 new pair per 11 recs) and the option set must be re-scored against the newer corpus.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE decision-decay branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."),
+    "synthesis-consolidation-memory-economy-2026-12-19.md:102": dict(
+        status="PENDING", live=True,
+        condition="If the first post-merge build shows the consolidated record count NOT rising (dup pairs still present), the entry's own check falsifies the merge premise directly.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE merge-execution branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."),
 }
+
 
 STATUS_ORDER = ["FIRED", "FIRED-PARTIAL", "FIRED-ADJACENT", "NOT-FIRED",
                 "PENDING", "PENDING-UNPINNED", "SUPERSEDED", "EXTRACTION-FP"]

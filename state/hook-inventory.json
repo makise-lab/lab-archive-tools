@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-26T02:01:18Z",
+ "generated": "2026-12-26T03:01:27Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 55,
+ "total": 63,
  "sections": 7,
  "inline": 29,
- "fired_heuristic": 4,
+ "fired_heuristic": 6,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -77,6 +77,13 @@
    "text": "this tick. Falsification hooks: (a) \"yield ~= 100% for every gate\" -"
   },
   {
+   "file": "baltic-ci-comparison-2026-12-21.md",
+   "line": 132,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "1. BALT-NBCC-SE: if >=2 independent member-country sources drop Sweden from\n   the NBCC member list before 2027-07-01, membership has lapsed - the\n   exclusion-line branch that the four-orders thesis never predicted revives\n   as live falsification and the entry flips NOT-CONFIRMED."
+  },
+  {
    "file": "baseline-clobber-guard-2026-12-25.md",
    "line": 38,
    "class": "list-item",
@@ -124,6 +131,13 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "FALSIFICATION HOOK: a future coldread-probe failure whose root cause classifies as"
+  },
+  {
+   "file": "coverage-inclusion-lag-2026-12-21.md",
+   "line": 148,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "1. If inclusion-lag.py prints FAIL (fewer than 80% of records entering the\n   corpus at lag <=2 d) at the first post-growth re-check, the P-GAP premise\n   is falsified - the <=2 d inclusion habit decayed; a second consecutive\n   FAIL converts the falsification from outage-artifact to structural decay."
   },
   {
    "file": "default-credential-longtail-2026-12-18.md",
@@ -238,6 +252,13 @@
    "text": "- One command answers \"which falsification hooks are still live?\":"
   },
   {
+   "file": "nordic-ci-comparison-2026-12-21.md",
+   "line": 129,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "1. NORD-DK-AAR: if at the 2028-01-01 check the first S86/99 RVA (due\n   2026-03-01) is still UNCONFIRMED on cadence-attributability, the\n   attribution must be resolved before any CONFIRMED/NOT verdict - otherwise\n   the verdict is vacuous on the informative variable and the entry's\n   falsification branch fires as UNRESOLVED."
+  },
+  {
    "file": "notebook-activity-profile-2026-12-24.md",
    "line": 57,
    "class": "inline",
@@ -329,6 +350,20 @@
    "text": "3. A new build-derived page missing from DERIVED would raise a false\n   ORPHAN-SITE-ONLY alarm; the allowlist must be re-verified when build\n   gains/loses generated top-level pages."
   },
   {
+   "file": "synthesis-consolidation-memory-economy-2026-12-19.md",
+   "line": 98,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "1. CONSOL-MERGE (decision-decay branch): if the dup-pair-merge decision\n   thread stays open 30+ days past its brief, the decision-decay class\n   applies (~1 new candidate pair per 11 records) and the memo's option\n   set must be re-scored against the newer corpus before any decision."
+  },
+  {
+   "file": "synthesis-consolidation-memory-economy-2026-12-19.md",
+   "line": 102,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. CONSOL-MERGE (merge-execution branch): if the first post-merge build\n   shows the consolidated record count NOT rising (dup pairs still present),\n   the entry's own check falsifies the merge premise directly."
+  },
+  {
    "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
    "line": 68,
    "class": "section",
@@ -390,6 +425,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +\n  frr-trend) shows the December 2026 window still empty or unchanged after\n  the production fetcher has run, the \"December window expected to GROW\"\n  premise is falsified — record it and reopen the demoted SOURCE-VACUOUS\n  branch for adjudication. (Pinned 2026-12-26 by falsification-calendar\n  step 3: this memo previously covered only 2 of the 3 trio entries;\n  FRR-RERUN had no hook watch anywhere.)"
+  },
+  {
+   "file": "wind-coupling-test-2026-12-21.md",
+   "line": 133,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "1. WIND-P1: if the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01\n   PARTIAL on either side (SE or FI monthly wind shares), wind-coupling-test\n   --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS\n   class) - the entry's check never saw the data its premise requires."
+  },
+  {
+   "file": "wind-coupling-test-2026-12-21.md",
+   "line": 137,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. WIND-P2: if --p2p3 after the 2027-05-31 prerequisite pass returns\n   INCONCLUSIVE (first-difference n<3 or a PARTIAL month) the window closes\n   vacuously; an all-three-negative first-difference result is the entry's own\n   falsification branch (coupling does not generalise)."
+  },
+  {
+   "file": "wind-coupling-test-2026-12-21.md",
+   "line": 141,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "3. WIND-P3: if --p2p3 is executed under the fd reading while the\n   wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional;\n   the hook watches thread resolution before the 2027-06-01 execution."
   }
  ]
 }

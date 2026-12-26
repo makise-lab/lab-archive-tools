@@ -120,3 +120,25 @@ Verdict: the 12-21 spread-based coupling verdict STANDS and is now cross-product
 consistent (mFRR spread + aFRR up-erosion in SE2). The aFRR down-LEVEL alone is a
 weaker instrument — the coupling lives in the spread, as pre-registered.
 P1-P3 (re-run after 2027-01) unchanged.
+
+---
+
+## Falsification hooks (registry-watch-completion addendum, 2026-12-26)
+
+Pinned by the registry-watch-completion project to close the falsification-
+calendar residual (WIND-P1/P2/P3 were registry-only, 0 watch edges). Each
+condition names its registry entry id, so the calendar join yields a
+condition-match watch edge.
+
+1. WIND-P1: if the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01
+   PARTIAL on either side (SE or FI monthly wind shares), wind-coupling-test
+   --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS
+   class) - the entry's check never saw the data its premise requires.
+2. WIND-P2: if --p2p3 after the 2027-05-31 prerequisite pass returns
+   INCONCLUSIVE (first-difference n<3 or a PARTIAL month) the window closes
+   vacuously; an all-three-negative first-difference result is the entry's own
+   falsification branch (coupling does not generalise).
+3. WIND-P3: if --p2p3 is executed under the fd reading while the
+   wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional;
+   the hook watches thread resolution before the 2027-06-01 execution.
+

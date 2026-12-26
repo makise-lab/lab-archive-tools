@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-26T02:01:43Z",
+ "generated": "2026-12-26T03:01:27Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 55,
+ "total": 63,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 27,
+  "PENDING": 35,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 17
  },
  "coverage": {
-  "inventory_items": 55,
-  "verdicts": 55,
+  "inventory_items": 63,
+  "verdicts": 63,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -24,6 +24,11 @@
    "key": "actor-vocab-drift-2026-12-22.md:30",
    "status": "PENDING-UNPINNED",
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook."
+  },
+  {
+   "key": "baltic-ci-comparison-2026-12-21.md:132",
+   "status": "PENDING",
+   "condition": "If >=2 independent member-country sources drop Sweden from the NBCC member list before 2027-07-01, membership lapsed - the exclusion-line branch revives as live falsification, entry flips NOT-CONFIRMED."
   },
   {
    "key": "baseline-clobber-guard-2026-12-25.md:38",
@@ -44,6 +49,11 @@
    "key": "consolidation-synthesis-2026-12-25.md:126",
    "status": "PENDING",
    "condition": "A future coldread-probe failure whose root cause classifies as 'the memo layer carries information the artifact chain does not' falsifies the mapping's direction."
+  },
+  {
+   "key": "coverage-inclusion-lag-2026-12-21.md:148",
+   "status": "PENDING",
+   "condition": "If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay."
   },
   {
    "key": "default-credential-longtail-2026-12-18.md:83",
@@ -74,6 +84,11 @@
    "key": "hook-extraction-hardening-2026-12-25.md:56",
    "status": "PENDING",
    "condition": "If a future memo's hook list is extracted with WRONG line attribution (continuation-join bug), the item text will not match the memo at that line."
+  },
+  {
+   "key": "nordic-ci-comparison-2026-12-21.md:129",
+   "status": "PENDING",
+   "condition": "If at the 2028-01-01 check the first S86/99 RVA (due 2026-03-01) is still UNCONFIRMED on cadence-attributability, attribution must be resolved before any CONFIRMED/NOT verdict or the verdict is vacuous on the informative variable."
   },
   {
    "key": "notebook-activity-profile-2026-12-24.md:57",
@@ -131,6 +146,16 @@
    "condition": "A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm."
   },
   {
+   "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",
+   "status": "PENDING",
+   "condition": "If the dup-pair-merge decision thread stays open 30+ days past its brief, decision-decay class applies (~1 new pair per 11 recs) and the option set must be re-scored against the newer corpus."
+  },
+  {
+   "key": "synthesis-consolidation-memory-economy-2026-12-19.md:102",
+   "status": "PENDING",
+   "condition": "If the first post-merge build shows the consolidated record count NOT rising (dup pairs still present), the entry's own check falsifies the merge premise directly."
+  },
+  {
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
    "status": "PENDING",
    "condition": "Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test."
@@ -159,6 +184,21 @@
    "key": "trio-preflight-0101-2026-12-25.md:64",
    "status": "PENDING",
    "condition": "If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch."
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:133",
+   "status": "PENDING",
+   "condition": "If the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class)."
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:137",
+   "status": "PENDING",
+   "condition": "If --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch."
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:141",
+   "status": "PENDING",
+   "condition": "If --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution."
   }
  ],
  "results": [
@@ -263,6 +303,16 @@
    "note": "Restatement of hook (a) already tracked at :14. Duplicate fragment."
   },
   {
+   "key": "baltic-ci-comparison-2026-12-21.md:132",
+   "file": "baltic-ci-comparison-2026-12-21.md",
+   "line": 132,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If >=2 independent member-country sources drop Sweden from the NBCC member list before 2027-07-01, membership lapsed - the exclusion-line branch revives as live falsification, entry flips NOT-CONFIRMED.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (BALT-NBCC-SE). Names BALT-NBCC-SE -> condition-match watch edge. Event-driven before 2027-07-01. Live."
+  },
+  {
    "key": "baseline-clobber-guard-2026-12-25.md:38",
    "file": "baseline-clobber-guard-2026-12-25.md",
    "line": 38,
@@ -331,6 +381,16 @@
    "live": true,
    "condition": "A future coldread-probe failure whose root cause classifies as 'the memo layer carries information the artifact chain does not' falsifies the mapping's direction.",
    "note": "Registered as CONSOL-CHAIN (event-driven) in prediction-registry.py; check = bin/coldread-probe.py (rc0 = chain holds). Not yet due; blocked on event."
+  },
+  {
+   "key": "coverage-inclusion-lag-2026-12-21.md:148",
+   "file": "coverage-inclusion-lag-2026-12-21.md",
+   "line": 148,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 1 to close the falsification-calendar P-GAP gap (was registry-only, 0 watch edges). Names P-GAP -> condition-match watch edge. Event-driven; re-check after corpus growth. Live."
   },
   {
    "key": "default-credential-longtail-2026-12-18.md:83",
@@ -493,6 +553,16 @@
    "note": "Prose mention in the DoD section, not a pinned hook. FP."
   },
   {
+   "key": "nordic-ci-comparison-2026-12-21.md:129",
+   "file": "nordic-ci-comparison-2026-12-21.md",
+   "line": 129,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If at the 2028-01-01 check the first S86/99 RVA (due 2026-03-01) is still UNCONFIRMED on cadence-attributability, attribution must be resolved before any CONFIRMED/NOT verdict or the verdict is vacuous on the informative variable.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (NORD-DK-AAR). Names NORD-DK-AAR -> condition-match watch edge. Time-gated 2028-01-01. Live."
+  },
+  {
    "key": "notebook-activity-profile-2026-12-24.md:57",
    "file": "notebook-activity-profile-2026-12-24.md",
    "line": 57,
@@ -623,6 +693,26 @@
    "note": "Split out of heading-only :58 by hook-inventory hardening (backlog #50). No false alarm observed. Live."
   },
   {
+   "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",
+   "file": "synthesis-consolidation-memory-economy-2026-12-19.md",
+   "line": 98,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If the dup-pair-merge decision thread stays open 30+ days past its brief, decision-decay class applies (~1 new pair per 11 recs) and the option set must be re-scored against the newer corpus.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE decision-decay branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."
+  },
+  {
+   "key": "synthesis-consolidation-memory-economy-2026-12-19.md:102",
+   "file": "synthesis-consolidation-memory-economy-2026-12-19.md",
+   "line": 102,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If the first post-merge build shows the consolidated record count NOT rising (dup pairs still present), the entry's own check falsifies the merge premise directly.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE merge-execution branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."
+  },
+  {
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
    "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
    "line": 68,
@@ -711,6 +801,36 @@
    "live": true,
    "condition": "If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch.",
    "note": "Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live."
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:133",
+   "file": "wind-coupling-test-2026-12-21.md",
+   "line": 133,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class).",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P1 was registry-only, 0 watch edges). Names WIND-P1 -> condition-match watch edge. Time-gated 2027-01-31. Live."
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:137",
+   "file": "wind-coupling-test-2026-12-21.md",
+   "line": 137,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P2). Names WIND-P2 -> condition-match watch edge. Time-gated 2027-05-31. Live."
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:141",
+   "file": "wind-coupling-test-2026-12-21.md",
+   "line": 141,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution.",
+   "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P3). Names WIND-P3 -> condition-match watch edge. Time-gated 2027-06-01. Live."
   }
  ]
 }

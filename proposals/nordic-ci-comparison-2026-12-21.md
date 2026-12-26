@@ -116,3 +116,19 @@ three-layer map across cadence, sector coverage, and exercise-vs-resilience
 evidence, with tie-ins to backlog #17, category-scope rec A, and the Baltic-cable
 notes. Prediction NORD-DK-AAR recorded for the prediction-registry. Project
 nordic-ci-posture: 3/3 steps done.
+
+---
+
+## Falsification hooks (registry-watch-completion addendum, 2026-12-26)
+
+Pinned by the registry-watch-completion project to close the falsification-
+calendar residual (NORD-DK-AAR was registry-only, 0 watch edges). The
+condition names the registry entry id, so the calendar join yields a
+condition-match watch edge.
+
+1. NORD-DK-AAR: if at the 2028-01-01 check the first S86/99 RVA (due
+   2026-03-01) is still UNCONFIRMED on cadence-attributability, the
+   attribution must be resolved before any CONFIRMED/NOT verdict - otherwise
+   the verdict is vacuous on the informative variable and the entry's
+   falsification branch fires as UNRESOLVED.
+
