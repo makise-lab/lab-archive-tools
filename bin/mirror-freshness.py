@@ -23,6 +23,14 @@ Exit codes: 0 = clean; 1 = drift/stale/unpushed detected.
 The build wires this as a NON-FATAL informational line (same pattern as
 citation-format / prediction-registry / source-concentration).
 
+2026-12-26 14:0x CET tick fix: REGEN-TRANSIENT class. field-coverage.py
+regenerates proposals/field-coverage-2026-12-17.md with a fresh header
+timestamp every hourly build, so byte-compare vs the mirror flags DRIFTED
+hourly - the same 'transient drift is expected' situation data/ exclusions
+document. A diff confined to lines that differ ONLY in a
+YYYY-MM-DD HH:MM stamp is classified REGEN-TRANSIENT (info line, counted
+matched, rc-neutral). Genuine content drift still classifies DRIFTED.
+
 Usage: mirror-freshness.py [--stale-hours N] [--json]
 """
 import json
@@ -56,6 +64,33 @@ def git(*args):
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
 
+# 2026-12-26 14:0x CET: REGEN-TRANSIENT classifier. True when two texts
+# differ ONLY in lines whose difference is confined to a date-time stamp
+# (YYYY-MM-DD HH:MM or YYYY-MM-DD). Regenerated reports (field-coverage.py
+# header, future similar tools) flip their stamp every build; that is
+# expected churn, not mirror staleness. A stamp-equal-but-content-different
+# pair returns False and classifies DRIFTED as before.
+_STAMP_RE = re.compile(r'\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?')
+
+
+def _stamp_norm(line):
+    return _STAMP_RE.sub('<TS>', line)
+
+
+def regen_only(lb, mb):
+    try:
+        la = lb.decode('utf-8', 'replace').splitlines()
+        lb2 = mb.decode('utf-8', 'replace').splitlines()
+    except Exception:
+        return False
+    if len(la) != len(lb2):
+        return False
+    diff = [i for i in range(len(la)) if la[i] != lb2[i]]
+    if not diff:
+        return False  # identical bytes handled by caller
+    return all(_stamp_norm(la[i]) == _stamp_norm(lb2[i]) for i in diff)
+
+
 def main():
     stale_hours = 96
     as_json = '--json' in sys.argv
@@ -71,6 +106,7 @@ def main():
         return 1
 
     findings = []          # list of (class, path)
+    regen = []             # REGEN-TRANSIENT paths (info, rc-neutral)
     per_dir = {}
     for lsub, msub, suffix in CHECK_DIRS:
         live_dir = LIVE / lsub
@@ -87,8 +123,18 @@ def main():
                 findings.append(('MISSING-IN-MIRROR', '%s/%s' % (lsub, name)))
             else:
                 try:
-                    if lp.read_bytes() == mp.read_bytes():
+                    lb = lp.read_bytes()
+                    mb = mp.read_bytes()
+                    if lb == mb:
                         matched += 1
+                    elif regen_only(lb, mb):
+                        # 2026-12-26 fix: diff confined to YYYY-MM-DD HH:MM
+                        # stamps = regenerated file (e.g. field-coverage.py
+                        # rewrites its header timestamp every hourly build).
+                        # Expected transient, not a defect - same principle
+                        # as the data/ exclusions above.
+                        matched += 1
+                        regen.append('%s/%s' % (lsub, name))
                     else:
                         findings.append(('DRIFTED', '%s/%s' % (lsub, name)))
                 except OSError as e:
@@ -155,10 +201,14 @@ def main():
         print(json.dumps({'summary': summary, 'per_dir': per_dir,
                           'unpushed': len(unpushed),
                           'age_hours': age_h, 'idle_clean': idle_clean,
+                          'regen_transient': regen,
                           'findings': [{'class': c, 'path': p}
                                        for c, p in findings]},
                          indent=1))
     else:
+        for p in regen:
+            print('mirror-freshness: REGEN-TRANSIENT %s '
+                  '(stamp-only diff vs mirror; regenerated file, expected)' % p)
         if findings:
             for c, p in findings:
                 print('mirror-freshness: %s %s' % (c, p))
