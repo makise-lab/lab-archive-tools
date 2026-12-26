@@ -41,3 +41,7 @@ ledger instrument is measured, not just present.
 - Build prints the line every hour (verified once manually; hourly
   timer is the standing proof). DONE when next scheduled build log
   contains it.
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: alarm-ledger-instrument-2026-12-25.md, alarm-ledger-census-2026-12-26.md. gives state/alarm-ledger.jsonl its continuous reader; alarm-ledger-instrument owns the ledger, alarm-ledger-census the counting convention this wiring reports.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)

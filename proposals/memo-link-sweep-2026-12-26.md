@@ -75,3 +75,7 @@ table. Aggregate pattern from the smoke + early full pass:
   than filtering it away.
 
 DoD: tool shipped + first full sweep recorded + memo + hooks. Met this tick.
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: memo-citation-graph-2026-12-26.md, site-link-audit-2026-12-24.md. the URL-layer counterpart to memo-citation-graph's filename layer; site-link-audit is the earlier site-internal analogue this sweep generalizes to memos/notebook.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)

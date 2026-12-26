@@ -46,3 +46,8 @@ treating it as noise — the alarm signal stays reserved for true drift
 (missing tz label, <3 pipes).
 
 Logged: 2026-12-22 16:33 CET
+
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: notebook-lint-gate-2026-12-22.md, notebook-append-guard-2026-12-24.md. the approx-time class is a lint-gate false-positive taxonomy (same day, same gate); notebook-append-guard later formalized the append discipline this class measures.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)

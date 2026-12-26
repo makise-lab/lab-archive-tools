@@ -83,3 +83,8 @@ undercount (surface variants split a single actor across 'distinct' actors)
 and country/sector recurrence overcounts.
 
 Project status: DONE (step 1 tool+memo+mirror; step 2 verdict recorded).
+
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: coverage-inclusion-lag-2026-12-21.md, vocab-drift-quantification-2026-12-18.md. first TEMPORAL analysis of incidents.jsonl; its day-comparability premise is exactly the inclusion-lag finding, and vocab-drift-quantification is the earlier non-temporal vocab analysis it extends.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)

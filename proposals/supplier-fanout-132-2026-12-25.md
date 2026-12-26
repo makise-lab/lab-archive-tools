@@ -77,3 +77,7 @@ Probe (132-rec, full corpus): no advisory cluster contains 123 or 124 → watch-
 - Next: this lane is COMPLETE pending the user's merge decision; the
   dup-pair-merge-decision open thread carries the refreshed table. No further
   step unless the corpus grows (next digest 07:30 tomorrow) or the user rules.
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: supplier-fanout-rescan-2026-12-25.md, dup-pair-merge-consolidated-2026-12-18.md. step-2 Norce-pair adjudication continues supplier-fanout-rescan's lane; its merge arithmetic feeds the dup-pair-merge-consolidated decision memo.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)

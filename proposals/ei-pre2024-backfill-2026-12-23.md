@@ -38,3 +38,7 @@ Do not mix tab2 rows with ei/saifi-local* headline rows in one chart without the
 
 ## Definition of done
 Backfill rows live + validated by build + scope caveat documented + mirrored. MET this tick.
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: swedish-ci-coverage-2026-12-19.md, nordic-ci-comparison-2026-12-21.md. pre-2024 national-outage backfill (Tabell 2, 2010-2023) extends the Swedish coverage baseline documented in swedish-ci-coverage and feeds the nordic comparison.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)

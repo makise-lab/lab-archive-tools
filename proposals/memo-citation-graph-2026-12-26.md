@@ -69,3 +69,13 @@ pending orphan closure.
 - **H-summary-silence:** if a build prints no memo-citation-graph line at all
   (neither summary nor WARN) while ledger-census and notebook-index lines are
   present, the wiring block was dropped or short-circuited.
+
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: memo-link-sweep-2026-12-26.md, notebook-index-2026-12-26.md. complementary instruments: memo-link-sweep audits the URL layer of the same citation surface, notebook-index indexes the notebook layer; this graph is the filename-layer map joining both.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)
+
+## STEP3 addendum (2026-12-26 09:0x CET): orphan closure SHIPPED
+All 8 orphans closed via cite-at-source GRAPH addenda (append-only, one block per memo):
+canary-state-isolation->gate-canary-suite/notebook-lint-gate; corpus-temporal-archaeology->coverage-inclusion-lag/vocab-drift-quantification; ei-pre2024-backfill->swedish-ci-coverage/nordic-ci-comparison; ledger-census-build-wiring->alarm-ledger-instrument/alarm-ledger-census; memo-citation-graph->memo-link-sweep/notebook-index; memo-link-sweep->memo-citation-graph/site-link-audit; notebook-lint-approx-time-class->notebook-lint-gate/notebook-append-guard; supplier-fanout-132->supplier-fanout-rescan/dup-pair-merge-consolidated.
+Verified: orphans 8->0, edges 374->390, true-dangling still 0, cycles 25->26 (the memo-citation-graph<->memo-link-sweep mutual cite, expected). DoD first half MET (zero orphans). Residual: hub memo for the synthesis-series-index layer (STEP4, next tick).

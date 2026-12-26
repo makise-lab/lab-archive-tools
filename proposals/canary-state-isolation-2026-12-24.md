@@ -55,3 +55,7 @@ assumes the run measured the same corpus as the baseline; with a movable
 `--notebook` that assumption needs an explicit guard. Detection note: the
 pollution was visible only because the build prints baseline values next
 to live counts — keep that pairing in any future delta-alarm gate.
+
+## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
+Related memos: gate-canary-suite-2026-12-24.md, notebook-lint-gate-2026-12-22.md. state-leak defect found on the canary suite's first post-wiring run; the gate-canary-suite memo owns the suite this drill guards, and notebook-lint-gate is the drill's origin.
+(Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)
