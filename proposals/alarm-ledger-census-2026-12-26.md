@@ -75,3 +75,52 @@ python3 ~/lab-archive/bin/alarm-ledger-census.py --json   # machine output
 ```
 
 Read-only; never appends to the ledger.
+## Addendum 2026-12-26 03:4x CET — v2 delta-constancy classifier SHIPPED, H2 CONFIRMED
+
+The parked residual (v2 delta-constancy classifier) shipped same-morning as
+project `ledger-census-v2`. `alarm-ledger-census.py --v2` now classifies
+CUMULATIVE-style alarms by delta-value constancy instead of OK-presence:
+
+- v2 groups repeats by metric shape with the delta value stripped, then:
+  all-same delta -> FROZEN (delta-constancy); differing deltas -> TRANSIENT
+  (delta-moving); shapes without delta info or singletons -> v1 fallback.
+- Synthetic 4-branch verification (scratch): delta-constancy reclassified
+  TRANSIENT->FROZEN; delta-moving reclassified NOVEL->TRANSIENT; non-delta
+  repeat and singleton delta both fall back to v1. An earlier v2 draft had a
+  real defect the synthetic battery caught: different delta values produced
+  different normalized shapes, so the delta-MOVING branch could never fire
+  (grouped as singletons -> silent v1 fallback). Fixed by stripping the
+  delta from the grouping key. Lesson: the classifier's own boundary cases
+  need the same adversarial battery as any gate.
+
+### Live run (20 builds, 712 rows, 80 non-OK)
+
+| class | v1 | v2 |
+|---|---|---|
+| TRANSIENT | 55 | 15 |
+| FROZEN | 22 | 62 |
+| NOVEL | 3 | 3 |
+
+Reclassified shapes: 2 — lint-gate CUMULATIVE +79 x21 and vocab-drift
+CUMULATIVE +34 x21, both TRANSIENT -> FROZEN (delta-constancy). v1 output
+unchanged (regression clean vs the 03:16 census).
+
+**H2 CONFIRMED**: the v1 OK-presence rule is the wrong boundary for delta
+alarms — a gate can oscillate OK/alarm across builds while the underlying
+delta never moves; the condition is frozen, not transient.
+
+### Side-finding (v1 row-split artifact)
+
+v1 classified row-by-row, so the SAME frozen CUMULATIVE condition was split
+across two classes by the position of the last build: 20 rows booked
+TRANSIENT (later OK existed) + 1 row booked FROZEN (no later OK). v2's
+shape-level grouping repairs this: 21 FROZEN per gate, one condition, one
+verdict. The v1 split was an artifact of row-granularity, not of the data —
+same family as the 12-25 line-vs-emission granularity divergences.
+
+### Reproduce
+
+```
+python3 ~/lab-archive/bin/alarm-ledger-census.py --v2
+```
+
