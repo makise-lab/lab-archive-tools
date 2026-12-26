@@ -62,11 +62,40 @@ def sidecar_keys():
     return {norm(k): k for k in roles.keys()}, d.get("status", "?")
 
 
+def evidence_for(strings, counts):
+    """Per-record evidence for uncovered strings: the 13:03 12-26 hand
+    procedure needs evidence-per-record vs the existing role vocabulary.
+    Returns {string: [ {date,title,sector,countries,summary_snip}, ... ]}."""
+    out = {s: [] for s in strings}
+    with open(CANON) as f:
+        for i, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            a = rec.get("actors", [])
+            if isinstance(a, str):
+                a = [a]
+            hit = {norm(x) for x in a if norm(x)} & set(strings)
+            for s in hit:
+                if len(out[s]) < 8:
+                    out[s].append({
+                        "rec": i, "date": rec.get("date"),
+                        "title": rec.get("title"), "sector": rec.get("sector"),
+                        "countries": rec.get("countries"),
+                        "summary_snip": str(rec.get("summary", ""))[:140],
+                    })
+    return out
+
+
 def main():
     global CANON, SIDECAR
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--evidence", action="store_true",
+                    help="per-record evidence for each UNCOVERED string "
+                         "(step-3 adjudication assist)")
     ap.add_argument("--corpus", default=CANON, help="override corpus path (testing)")
     ap.add_argument("--sidecar", default=SIDECAR, help="override sidecar path (testing)")
     args = ap.parse_args()
@@ -104,6 +133,9 @@ def main():
     }
     rc = 1 if pure_new else 0
 
+    if args.evidence and pure_new:
+        result["evidence"] = evidence_for(pure_new, counts)
+
     if args.json:
         print(json.dumps(result, indent=1))
     elif args.quiet:
@@ -120,6 +152,18 @@ def main():
             print("UNCOVERED (%d) - drift needing adjudication:" % len(pure_new))
             for s in pure_new:
                 print("  + %r (x%d)" % (s, counts[s]))
+        if args.evidence and pure_new:
+            ev = result.get("evidence", {})
+            print("EVIDENCE per uncovered string (adjudicate vs vocabulary "
+                  "{attacker,victim,vendor,observer,other}):")
+            for s in pure_new:
+                print("  * %r" % s)
+                for e in ev.get(s, []):
+                    print("      rec#%d %s [%s/%s] %s" %
+                          (e["rec"], e["date"], e["sector"], e["countries"],
+                           e["title"]))
+                    if e["summary_snip"]:
+                        print("        %s" % e["summary_snip"])
         if variants:
             print("VARIANT-CAND (%d) - normalization candidates, not failures:" % len(variants))
             for s, h in variants:

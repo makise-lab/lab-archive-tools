@@ -66,3 +66,18 @@ adjudication half.
   Complementary, not redundant.
 - alarm-ledger instrument (12-25): the WARN row is verdict-at-source
   (gate class), consistent with the pinned design.
+## Addendum — step 3 adjudication assist SHIPPED (14:4x CET, same-day tick)
+
+--evidence mode added to bin/sidecar-coverage.py: for each UNCOVERED string,
+emits per-record evidence rows (rec#, date, sector/countries, title, summary
+snip, cap 8/string) — the 13:03 12-26 hand procedure ("evidence-per-record vs
+existing vocabulary") is now one command instead of corpus grep archaeology.
+Also carried in --json (evidence key) so a digest-batch tick can adjudicate
+same-tick from machine output. Verification: 4-branch synthetic battery
+(drift rc1 / evidence rows present with rec+snip / json evidence key /
+clean rc0 evidence-section silent) + live regression CLEAN 49/49 rc0 and
+--evidence adds nothing on a clean sidecar (correct: evidence only rides
+UNCOVERED). Remaining step-3 residue: the adjudication itself is still a
+human/user act (sidecar is DRAFT-pending-user-approval); the instrument now
+makes same-tick adjudication cheap enough that parking is the only failure
+mode left. H3 (WARN without adjudication in 24h) is the standing check.
