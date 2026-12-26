@@ -485,7 +485,11 @@ VERDICTS = {
     "physical-layer-blindspot-census-2026-12-26.md:58": dict(
         status="PENDING", live=True,
         condition='H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal.',
-        note='Pinned at step 2 (2026-12-26 12:0x CET tick); keeps the GIC~WebLogic correction auditable.'),
+        note='Pinned at step 2 (2026-12-26 12:0x CET); keeps the GIC~WebLogic correction auditable.'),
+    "category-scope-2026-12-18.md:125": dict(
+        status="EXTRACTION-FP", live=False,
+        condition='Prose cross-reference at memo line 125 to the H1/H2 hooks pinned at physical-layer-blindspot-census-2026-12-26.md:55/58; not a self-contained hook of its own.',
+        note='Coverage-drift repair #5 (2026-12-26 14:5x CET tick): the 12:0x addendum text was itself extracted as a hook item one tick after the verdict table was finalized - the addendum-about-pin class; the pinned H1/H2 verdicts at :55/:58 are the live ones.'),
 }
 
 
