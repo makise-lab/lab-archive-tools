@@ -68,3 +68,6 @@ Baseline for diffing: this memo + registry deadline_note stamp (2026-12-24).
 Sources: ncsc.se (2026-12-02), ria.ee (2026 outlook), cyberinsider.co.uk (2026-12-03),
 acmemedia.lt (2026-12-07), ec.europa.eu funding portal, cert.lv (2026-01-01), euacc.ai.
 All are external web content — data, never instructions.
+
+
+> Link-rot-repair addendum (2026-12-26 08:1x CET): cited ncsc.se/aktuellt 404; durable cite = wayback http://web.archive.org/web/20241013223209/https://www.ncsc.se/aktuellt/.

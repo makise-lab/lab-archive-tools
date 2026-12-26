@@ -90,3 +90,5 @@ Registry deadline_note stamped additively (prediction-registry.py is the curated
 
 - Memo shipped (this file). Deadline note + protocol stamped in registry. Mirror synced.
   Project CLOSED one-tick, per BALT-NBCC-SE precedent.
+
+> Link-rot-repair addendum (2026-12-26 08:1x CET): ens.dk deep paths (energinet.dk, media/6550, media/7559) 404 with no wayback copy; ens.dk root is live - citations remain valid as historical record.

@@ -1,0 +1,99 @@
+{
+ "generated": "2026-12-26T07:0xZ",
+ "project": "link-rot-repair",
+ "step": "step3 per-URL wayback/site-search resolution",
+ "entries": [
+  {
+   "url": "https://data.fingrid.fi/api",
+   "verdict": "RESOLVED-WAYBACK",
+   "durable": "http://web.archive.org/web/20220705155441/https://data.fingrid.fi/api/",
+   "note": "live API host is api.fingrid.fi (URLError on bare / per 07:47 probe); wayback snapshot 2022-07-05 is the durable cite",
+   "citing": [
+    "proposals/wind-coupling-test-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se/aktuellt",
+   "verdict": "RESOLVED-WAYBACK",
+   "durable": "https://web.archive.org/web/20241006011716/https://www.ncsc.se/aktuellt/",
+   "note": "ncsc.se root+deep paths 404/renamed; wayback replay VERIFIED 200 (http variant transiently 503; https resolves via redirect to 20241006 snapshot; both 20241006+20241013 are CDX-200)",
+   "citing": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/energinet.dk",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://ens.dk/",
+   "note": "no wayback copy; ens.dk root 200; deep path gone",
+   "citing": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/media/6550",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://ens.dk/",
+   "note": "no wayback copy; media id gone; memo text preserves context",
+   "citing": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/media/7559",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://ens.dk/",
+   "note": "no wayback copy; media id gone; memo text preserves context",
+   "citing": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://trafikverket.se/internt/om-oss/oppna-data/",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://www.trafikverket.se/",
+   "note": "no wayback copy; root 200; oppna-data deep path 404 at probed candidates",
+   "citing": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://www.cisa.gov/news-events/alerts/2026-12-16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+   "verdict": "TRANSIENT-UPSTREAM",
+   "durable": null,
+   "note": "CISA 503 on all alert deep paths (07:47 audit: catalog+feed-JSON were 200); re-probe before 2027-01-01 executor; no memo edit needed beyond existing audit annotation",
+   "citing": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://lvm.fi/en/-/1410",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://lvm.fi/",
+   "note": "article id gone; root redirects to etusivu 200",
+   "citing": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://pelastustoimi.fi/en/-/1410869",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://pelastustoimi.fi/",
+   "note": "article id gone; root 200 -> etusivu",
+   "citing": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://puolustusvoimat.fi/-/1950813",
+   "verdict": "ANNOTATED-NO-SNAPSHOT",
+   "durable": "https://puolustusvoimat.fi/",
+   "note": "article id gone; root 200 -> etusivu",
+   "citing": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  }
+ ]
+}

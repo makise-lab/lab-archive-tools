@@ -74,3 +74,6 @@ Swedish exchange is included. Per-zone nets are therefore NOT international-exch
 figures for SE zones; treat FI/DK/NO/LT/PL/DELU nets as the cross-border signal.
 External cross-check vs Entso-E deferred (requires registered token); the raw
 conservation check above is the stronger internal-consistency evidence.
+
+
+> Link-rot-repair addendum (2026-12-26 08:1x CET): trafikverket.se/internt/om-oss/oppna-data/ 404, no wayback copy; trafikverket.se root live - citation remains valid as historical record.

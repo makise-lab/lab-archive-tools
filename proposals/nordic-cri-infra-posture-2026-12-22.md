@@ -57,3 +57,6 @@ The current 5-bucket proposal (government/finance/technology/manufacturing/other
 Recommendation: N1. The 49% public-admin dominance also means D2's 'government' bucket will keep growing structurally (NIS2 reporting pulls public-sector incidents into the advisory stream).
 
 Sources: riksdagen.se (SFS 2025:1506, SFS 2026:2144), rkrattsbaser.gov.se, regeringen.se (cybersakerhet; prop PDF 2025/26:303), data.riksdagen.se hd0328, ncsc.se/aktuellt, ffii.se/nis2, msb.se 2025-13324, mcf.se konsekvensutredning PDF, fi.se/nis.
+
+
+> Link-rot-repair addendum (2026-12-26 08:1x CET): cited ncsc.se/aktuellt 404; durable cite = wayback http://web.archive.org/web/20241013223209/https://www.ncsc.se/aktuellt/.

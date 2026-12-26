@@ -142,3 +142,6 @@ condition-match watch edge.
    wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional;
    the hook watches thread resolution before the 2027-06-01 execution.
 
+
+
+> Link-rot-repair addendum (2026-12-26 08:1x CET): cited data.fingrid.fi/api is 404; durable cite = wayback http://web.archive.org/web/20220705155441/https://data.fingrid.fi/api/ (live successor host api.fingrid.fi).

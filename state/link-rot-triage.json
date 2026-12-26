@@ -1,0 +1,355 @@
+{
+ "generated": "2026-12-26T06:5xZ",
+ "sweep_stamp": "2026-12-26T06:35:21Z",
+ "buckets": {
+  "BARE-HOST": [
+   {
+    "url": "https://api.energy-charts.info",
+    "class": "WEIRD",
+    "code": 503,
+    "sources": [
+     "proposals/link-rot-audit-2026-12-24.md",
+     "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://api.svk.se",
+    "class": "DEAD",
+    "code": "URLError",
+    "sources": [
+     "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+    ]
+   },
+   {
+    "url": "https://hastingstribune.com",
+    "class": "WEIRD",
+    "code": 451,
+    "sources": [
+     "proposals/adhoc-fleet-smoke-2026-12-24.md"
+    ]
+   },
+   {
+    "url": "https://j.no",
+    "class": "DEAD",
+    "code": "URLError",
+    "sources": [
+     "proposals/nord-dk-aar-rehearsal-2026-12-24.md",
+     "proposals/nordic-ci-source-survey-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://rkrattsbaser.gov.se",
+    "class": "DEAD",
+    "code": "URLError",
+    "sources": [
+     "proposals/nordic-cri-infra-posture-2026-12-22.md",
+     "proposals/swedish-ci-coverage-2026-12-19.md",
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://statistikdnb.pts.se",
+    "class": "DEAD",
+    "code": "URLError",
+    "sources": [
+     "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+    ]
+   },
+   {
+    "url": "https://svk.prod.derilinx.com",
+    "class": "DEAD",
+    "code": "URLError",
+    "sources": [
+     "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+    ]
+   }
+  ],
+  "REAL-ROT-CAND": [
+   {
+    "url": "https://api.energy-charts.info/v2/public_power?country",
+    "class": "WEIRD",
+    "code": 503,
+    "sources": [
+     "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://api.energy-charts.info/v2/public_power?country=se&start=YYYY-MM-DD&end=YYYY-MM-DD",
+    "class": "WEIRD",
+    "code": 503,
+    "sources": [
+     "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://data.fingrid.fi/api",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/wind-coupling-test-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://ens.dk/energinet.dk",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+    ]
+   },
+   {
+    "url": "https://ens.dk/media/6550",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+    ]
+   },
+   {
+    "url": "https://ens.dk/media/7559",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+    ]
+   },
+   {
+    "url": "https://github.com/makise-lab/sweden-vuln-map",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/teardown-residual-audit-2026-12-22.md"
+    ]
+   },
+   {
+    "url": "https://lvm.fi/en/-/1410",
+    "class": "DEAD-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nordic-ci-source-survey-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://ncsc.se/aktuellt",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/balt-nbcc-se-rehearsal-2026-12-24.md",
+     "proposals/nordic-cri-infra-posture-2026-12-22.md"
+    ]
+   },
+   {
+    "url": "https://pelastustoimi.fi/en/-/1410869",
+    "class": "DEAD-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nordic-ci-source-survey-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://puolustusvoimat.fi/-/1950813",
+    "class": "DEAD-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nordic-ci-source-survey-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://rib.msb.se/bib/Search/Document?id",
+    "class": "WEIRD",
+    "code": 500,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://trafikverket.se/internt/om-oss/oppna-data/",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+    ]
+   },
+   {
+    "url": "https://www.cisa.gov/news-events/alerts/2026-12-16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+    "class": "WEIRD",
+    "code": 503,
+    "sources": [
+     "proposals/link-rot-audit-2026-12-24.md",
+     "proposals/source-link-check-2026-12-17.md"
+    ]
+   }
+  ],
+  "TRUNCATED-NOISE": [
+   {
+    "url": "https://ei.se/download/.../Leveranss",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/link-rot-audit-2026-12-24.md"
+    ]
+   },
+   {
+    "url": "https://fi.se/contentassets/.../forst-digital-motstndskraft-ftg-fin-sektor.pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://fra.se/.../29020.pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/swedish-ci-posture-2026-12-18.md"
+    ]
+   },
+   {
+    "url": "https://fra.se/download/.../29020.pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://huoltovarmuuskeskus.fi/files/.../exercise-guide-for-the-energy-sector-2024-2.pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nordic-ci-source-survey-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://intermin.fi/en/national-security/.../frequently-asked-questions-about-the-cer-act",
+    "class": "DEAD-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/nordic-ci-source-survey-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://mcf.se/sv/.../ovning-av-totalforsvar---otf/om-otf/",
+    "class": "WEIRD",
+    "code": 500,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://msb.se/contentassets/.../slutrapport---atgarder-for-att-starka-det-civila-forsvarets-formageutveckling",
+    "class": "WEIRD",
+    "code": 500,
+    "sources": [
+     "proposals/subsea-cable-representation-2026-12-23.md"
+    ]
+   },
+   {
+    "url": "https://msb.se/sv/utbildning--ovning/.../om-var-ovningsverksamhet/",
+    "class": "WEIRD",
+    "code": 500,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://ncsc.se/siteassets/publikationer/nationell-operativ-plan-...pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://regeringen.se/contentassets/.../bilaga-1-handlingsplan-uppdaterad-2026.pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+    ]
+   },
+   {
+    "url": "https://www.ncsc.se/siteassets/publikationer/nationell-operativ-plan-...pdf",
+    "class": "MOVED-CAND",
+    "code": 404,
+    "sources": [
+     "proposals/swedish-ci-posture-2026-12-18.md"
+    ]
+   },
+   {
+    "url": "https://\u2026",
+    "class": "DEAD",
+    "code": "UnicodeEncodeError",
+    "sources": [
+     "proposals/coverage-inclusion-lag-2026-12-21.md"
+    ]
+   }
+  ]
+ },
+ "resolution_probe": [
+  {
+   "old": "https://data.fingrid.fi/api",
+   "old_status": 404,
+   "candidate": "https://api.fingrid.fi/",
+   "candidate_status": "URLError",
+   "candidate_final": "https://api.fingrid.fi/"
+  },
+  {
+   "old": "https://ncsc.se/aktuellt",
+   "old_status": 404,
+   "candidate": "https://www.ncsc.se/nyheter/",
+   "candidate_status": 404,
+   "candidate_final": null
+  },
+  {
+   "old": "https://trafikverket.se/internt/om-oss/oppna-data/",
+   "old_status": 404,
+   "candidate": "https://www.trafikverket.se/",
+   "candidate_status": 200,
+   "candidate_final": "https://www.trafikverket.se/"
+  },
+  {
+   "old": "https://ens.dk/energinet.dk",
+   "old_status": 404,
+   "candidate": "https://ens.dk/",
+   "candidate_status": 200,
+   "candidate_final": "https://ens.dk/"
+  },
+  {
+   "old": "https://ens.dk/media/6550",
+   "old_status": 404,
+   "candidate": "https://ens.dk/",
+   "candidate_status": 200,
+   "candidate_final": "https://ens.dk/"
+  },
+  {
+   "old": "https://lvm.fi/en/-/1410",
+   "old_status": 404,
+   "candidate": "https://www.lvm.fi/",
+   "candidate_status": 200,
+   "candidate_final": "https://lvm.fi/etusivu"
+  },
+  {
+   "old": "https://pelastustoimi.fi/en/-/1410869",
+   "old_status": 404,
+   "candidate": "https://pelastustoimi.fi/",
+   "candidate_status": 200,
+   "candidate_final": "https://pelastustoimi.fi/etusivu"
+  },
+  {
+   "old": "https://puolustusvoimat.fi/-/1950813",
+   "old_status": 404,
+   "candidate": "https://puolustusvoimat.fi/",
+   "candidate_status": 200,
+   "candidate_final": "https://puolustusvoimat.fi/etusivu"
+  },
+  {
+   "old": "https://rib.msb.se/bib/Search/Document?id",
+   "old_status": 500,
+   "candidate": "https://rib.msb.se/",
+   "candidate_status": 200,
+   "candidate_final": "https://rib.msb.se/"
+  }
+ ]
+}

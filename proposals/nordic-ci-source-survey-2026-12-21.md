@@ -280,3 +280,6 @@ All 5 step-2 gaps resolved. Quality marks as before. Corrections to step-1 text 
 Next (step 3): comparison memo vs Swedish three-layer map (exercise cadence, sector
 coverage, exercise-vs-resilience evidence; tie to backlog #17 Layer-B exposure thread).
 
+
+
+> Link-rot-repair addendum (2026-12-26 08:1x CET): article-id deep paths lvm.fi/en/-/1410, pelastustoimi.fi/en/-/1410869, puolustusvoimat.fi/-/1950813 are 404 (no wayback); agency roots live - citations remain valid as historical record.
