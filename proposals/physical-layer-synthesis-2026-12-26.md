@@ -1,9 +1,9 @@
-# Memo #17 (draft, STEP 1): the physical layer of cyber — measured
+# Memo #17 (draft, STEP 2): the physical layer of cyber — measured
 
 Project: physical-layer-synthesis (multi-tick, seeded 2026-12-26 16:16 CET)
-Status: STEP 1 SHIPPED (source inventory + outline + thesis + hooks).
-STEP 2 (next tick): full memo body — evidence table + decision coupling.
-STEP 3: series-index addendum + hooks pinned in hook-verdicts.py + mirror sync.
+Status: STEP 2 SHIPPED (evidence table from census json + vessel classification
+rows + 2x2 decision-coupling matrix + recommendation paragraph).
+STEP 3 (next tick): series-index addendum + hooks pinned in hook-verdicts.py + mirror sync.
 
 Goal: unify the physical-layer evidence chain into ONE decision-grade memo.
 Memo #2 (2026-12-18) asserted the taxonomy blind spot; five artifacts have
@@ -80,3 +80,72 @@ so the user's single reply can resolve both lanes.
 
 All sources local (notebook, proposals/, state/), read-only. No web fetch
 in STEP 1.
+
+---
+
+## STEP 2 — Evidence table + decision coupling (shipped 2026-12-26 16:4x CET)
+
+### 2.1 Evidence table (built from state/physical-layer-census.json, NOT prose memory)
+
+| Event | Notebook hits | In archive | Physical vector | Census note |
+|---|---|---|---|---|
+| Vasa 1628 (hydrostatics) | 2 | NO | hydrostatic/water ingress (pre-modern) | - |
+| Hydro-Quebec 1989 GIC storm | 20 | NO | geomagnetic (space weather) -> transformer saturation | regex 'GIC' substring-FP x2 corrected |
+| Hydro-Quebec 1998 ice storm | 3 | NO | ice loading -> tower/line failure | same FP correction |
+| Balticconnector cut (Newnew Polar Bear) | 2 | NO | anchor drag on seabed | - |
+| C-Lion1/BCS cut (Yi Peng 3) | 5 | NO | anchor drag on seabed | - |
+| EstLink/C-Lion1 recut (Eagle S) | 4 | NO | anchor drag on seabed | - |
+| Ventspils-Gotland cut (Bjornlas) | 2 | NO | anchor released in storm -> yaw onto cable | - |
+| Baltic GNSS jamming/spoofing | 13 | NO | RF jamming/spoof (timing layer) | - |
+| anchor drag mechanism | 3 | NO | mechanism class (4 incidents) | - |
+| subsea cable faults (global ~150/yr) | 1 | NO | base-rate context | - |
+| shadow fleet | 4 | NO | actor class (platform layer) | - |
+| stockholm blackouts / elomrade physical | 5 | NO | grid physical | - |
+
+Measurement: 12/12 events researched (63 notebook hits total), 0/12 holdable under
+the closed taxonomy {sweden:45, government:42, vuln:55}; 1 FP corrected during census.
+
+### 2.2 Vessel classification rows (from shadow-fleet-actor-class-2026-12-26.md step 1)
+
+| Vessel | Mechanism | Intent adjudication | Role-class fit |
+|---|---|---|---|
+| Newnew Polar Bear | anchor drag | UNADJUDICATED | vessel (4th role) |
+| Yi Peng 3 | anchor drag ~160 km | investigated-alleged; DE/SE/FI/DK boarding; Swedish probe closed ACCIDENT 2025-10 | vessel |
+| Eagle S | anchor drag ~90 km | CONVICTED (Helsinki Dist. Court R 706/12270, 2025-10-03, aggravated criminal mischief) | vessel |
+| Bjornlas | anchor released in storm, yaw onto cable | closed ACCIDENT 2025-10 (SE), handed to LV spring 2025 | vessel |
+
+All four share ONE mechanism (unsecured/dragging anchor) and ONE geography (Baltic
+approaches). None fits attacker / victim / observer / vendor: forcing 'attacker'
+overstates intent, forcing 'victim' inverts causality. Role=vessel enum is the
+sixth value the R1 sidecar DRAFT lacks (coverage gate 49/49 roles verified 13:1x,
+vessel absent).
+
+### 2.3 Decision-coupling 2x2 (category-scope x R1 role=vessel)
+
+Cells derived from the 12-26 12:0x priced matrix (category-scope addendum) + the
+shadow-fleet classification. "Representable" = the event class can be appended to
+the incident corpus AND its actors typed without force-fit.
+
+|  | R1 role=vessel NOT approved | R1 role=vessel approved |
+|---|---|---|
+| **Category A (keep vocab, document boundary)** | 0/12 + 4 vessels unrepresentable. Status quo ratified: physical layer lives in memo/notebook layer only. Coherent, zero-cost, but the actor sidecar still force-fits vessels. | 0/12 in archive (unchanged - A keeps the vocab), BUT the actor lane is clean: vessels typed without force-fit. The only asymmetry: archive blind spot stays documented, actor taxonomy fixed. |
+| **Category B (add `infrastructure`)** | Illusion of resolution: 0/12 appendable TODAY anyway (window-scope Dec-2026 blocks all 12 historic refs), and the 4 vessel events STILL need role=vessel. B standalone buys nothing. | The only cell where the full class is representable - and even then only for FUTURE in-window physical events; the 12 historic refs remain blocked by window-scope regardless. B+vessel is the "fix the lane for tomorrow" cell. |
+
+Coupling claim, now legible: (1) B alone is inert today (window-scope) AND
+incomplete (vessel role missing); (2) vessel role alone fixes the actor lane but
+leaves the archive blind spot; (3) the two decisions are NOT independent for the
+vessel class - no single approval makes the 4 vessel events fully representable.
+
+### 2.4 Recommendation paragraph (decision-binder reply format)
+
+One user reply can resolve both lanes coherently: approve **A** (document the
+boundary; keep {sweden, government, vuln}; physical-layer output stays in the
+memo layer - this ratifies the measured status quo at zero schema cost) AND
+approve **R1 role=vessel** (single enum value, no migration; un-forces the actor
+typology for the 4 vessel events and any future ones). B/C/D stay parked: C is
+a pre-commit that fires at the first non-cyber record; D is the largest lift and
+the census doubles as its eventual seed corpus; B becomes viable only if
+window-scope ever relaxes for historic references. If the user instead wants
+future in-window physical events archivable NOW, the coherent pair is
+B + role=vessel (cell 2.2 bottom-right), accepting that the 12 historic refs
+stay notebook-only under either choice.
