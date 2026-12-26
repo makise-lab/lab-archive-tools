@@ -2018,6 +2018,29 @@ def main():
     except Exception as _e4:
         print('sidecar-coverage: WARN %s' % _e4)
 
+    # state-backup ring (wired 2026-12-26 15:2x CET tick, project
+    # state-backup-ring step 1): hourly snapshot of the autonomy state.json;
+    # the 14:51 corruption class (raw bypass write, backlog declared
+    # unrecoverable) becomes a one-command restore. Non-fatal: rc!=0 or
+    # exception prints a WARN line only.
+    try:
+        import subprocess as _sp5
+        import sys as _sys5
+        _r5 = _sp5.run([_sys5.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'state-backup.py')],
+                       capture_output=True, text=True, timeout=30)
+        _out5 = (_r5.stdout or _r5.stderr).strip() or 'rc=%d' % _r5.returncode
+        if not _out5.startswith('state-backup:'):
+            _out5 = 'state-backup: ' + _out5
+        if _r5.returncode == 0 and 'CORRUPT-snapshot' not in _out5:
+            print(_out5)
+        else:
+            _w5 = _out5.replace('state-backup: ', 'state-backup: WARN ', 1)
+            print(_w5)
+            _alarm_ledger('state-backup', 'WARN', _w5)
+    except Exception as _e5:
+        print('state-backup: WARN %s' % _e5)
+
     # post-build sync guard (wired 2026-12-17 21:1x CET tick): build() copies
     # the canonical dataset to site/data/incidents.jsonl; deploy-sync.py
     # verifies the copy landed byte-identical. Catches a swallowed copy failure
