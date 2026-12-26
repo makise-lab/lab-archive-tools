@@ -2,7 +2,7 @@
  "note": "DRAFT sidecar role table for incidents.jsonl `actors` field. Pre-staged by autonomy tick 2026-12-23; seed target site/data/actor-roles.json ONLY on user approval of R1 (proposals/actor-role-typology-brief-2026-12-23.md). Zero incidents.jsonl edits; additive precedent = actors.json.",
  "status": "DRAFT-pending-user-approval",
  "schema": "actor-roles/1",
- "generated": "2026-12-23",
+ "generated": "2026-12-23 (drift-corrected 2026-12-26)",
  "source": "proposals/actor-variant-census-2026-12-23.md + programmatic cross-check vs live corpus (94 recs, 38 distinct strings, 41 mentions) + drift correction 2026-12-23 (106-rec corpus, 40 distinct strings)",
  "census_correction": "census memo enumerates 13 threat-actor strings but claims 14; the omitted string 'ransomware operators (Sorry, Weaxor)' is included here as attacker (actors.json KEV map corroborates).",
  "judgment_calls_pending_user": [
@@ -149,7 +149,44 @@
   },
   "LeaderboardCoup": {
    "role": "attacker"
+  },
+  "INC Ransom": {
+   "role": "attacker",
+   "evidence": "rec-112: ransomware group took credit Dec 22 w/ leak countdown; entry via NemesIIS flaw"
+  },
+  "IKEA": {
+   "role": "victim",
+   "evidence": "rec-110: IKEA Family customers notified of Yotpo supplier leak; STRING-VARIANT of 'IKEA Sweden' (already victim) + 'Ingka Group' - normalization evidence"
+  },
+  "Synapxe": {
+   "role": "victim",
+   "evidence": "rec-127: operator of NHG Health survey app; ~1.1M records accessed through their internet-facing app"
+  },
+  "ServiceNow": {
+   "role": "vendor",
+   "evidence": "rec-130/140: vendor whose AI Platform had zero-day CVE-2026-138442 (cf Cisco/SonicWall/Barracuda vendor precedent)"
+  },
+  "Trellix": {
+   "role": "vendor",
+   "evidence": "rec-141: vendor whose HX appliances actively exploited CVE-2026-107101"
+  },
+  "CISA": {
+   "role": "observer",
+   "evidence": "rec-139/140: KEV publisher/advisory body - neither attacker nor victim nor product vendor (cf ESET/Onapsis observer precedent)"
+  },
+  "DGSI": {
+   "role": "observer",
+   "evidence": "rec-125: French interior ministry intelligence agency INVESTIGATING the breach (foreign-interest group probe)"
+  },
+  "Google": {
+   "role": "observer",
+   "evidence": "rec-137: DISCOVERER of Anacron backdoor (bleepingcomputer 'Google finds...'); not vendor of affected Debian/Ubuntu/Kali packages"
+  },
+  "NCSC": {
+   "role": "observer",
+   "evidence": "rec-133: Swedish NCSC warning issuer / advisory body (relayed via Osthammar kommun)"
   }
  },
- "drift_correction_20261223": "07:30 digest grew corpus 94->106; 2 new actor strings adjudicated by 08:3x CET tick: Storm-3429 (Microsoft-named threat cluster, Ivanti ITSM AI-powered attack, rec idx 104) -> attacker; LeaderboardCoup (malicious AI-agent-skill campaign on Vercel stealing Windows creds, rec idx 105) -> attacker. Coverage now 40/40 distinct strings. Both adjudications are low-ambiguity; no user judgment call required beyond R1 approval itself."
+ "drift_correction_20261223": "07:30 digest grew corpus 94->106; 2 new actor strings adjudicated by 08:3x CET tick: Storm-3429 (Microsoft-named threat cluster, Ivanti ITSM AI-powered attack, rec idx 104) -> attacker; LeaderboardCoup (malicious AI-agent-skill campaign on Vercel stealing Windows creds, rec idx 105) -> attacker. Coverage now 40/40 distinct strings. Both adjudications are low-ambiguity; no user judgment call required beyond R1 approval itself.",
+ "drift_correction_20261226": "4th drift occurrence of the sidecar class (cf drift_correction_20261223, 38->40). Corpus grew 106->142 (12-23..12-25 digest batches); 9 NEW actor strings adjudicated 2026-12-26 13:1x CET by evidence-per-record against the existing vocabulary {attacker,victim,vendor,observer,other}: INC Ransom=attacker; IKEA=victim (variant of IKEA Sweden - normalization evidence); Synapxe=victim; ServiceNow=vendor; Trellix=vendor; CISA/DGSI/Google/NCSC=observer (agency-investigator / agency-advisory / discoverer classes). Coverage re-verified 49/49 distinct corpus strings. DRAFT remains pending user R1 approval; no incidents.jsonl edits; seed target unchanged (site/data/actor-roles.json on approval only)."
 }

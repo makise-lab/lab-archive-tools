@@ -102,3 +102,19 @@ the draft's 'other' class is defined non-agent (advisory bodies); vessels are an
 vessel records into attacker (overstates intent) or victim (inverts causality). Per-event
 sub-classification (accident/suspected/platform) rides the existing qualifier convention
 (cf. 'Akira (suspected)'), not the enum. Evidence: proposals/shadow-fleet-actor-class-2026-12-26.md.
+
+---
+
+ADDENDUM 2026-12-26 13:1x CET (sidecar-drift-refresh): 4th occurrence of the sidecar-drift
+class. The corpus grew 106->142 (12-23..12-25 digest batches); 9 NEW actor strings appeared
+that the 12-23 draft (40 roles) did not cover. All 9 adjudicated per-record against the
+existing vocabulary and appended to the DRAFT (now 49 roles, coverage 49/49 verified
+programmatically): INC Ransom=attacker (rec-112 credit-claim + leak countdown);
+IKEA=victim (rec-110; STRING-VARIANT of 'IKEA Sweden' already in the draft - direct
+evidence for the normalization lane, cf ARTEX 4-variant family); Synapxe=victim (rec-127
+app operator); ServiceNow=vendor (rec-130/140 zero-day in their platform); Trellix=vendor
+(rec-141 exploited appliances); CISA/DGSI/Google/NCSC=observer (KEV publisher /
+investigating agency / backdoor discoverer / advisory body respectively). The observer
+class now carries three distinct sub-shapes (publisher, investigator, discoverer) - if R1
+is approved, these stay collapsed under 'observer' per the qualifier convention.
+DRAFT remains pending user approval; no incidents.jsonl edits.
