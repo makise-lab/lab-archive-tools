@@ -129,12 +129,24 @@ def main():
     ap.add_argument("--since")
     ap.add_argument("--grep")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--summary", action="store_true",
+                    help="single info line for build wiring (non-fatal pattern)")
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--limit", type=int, default=20)
     a = ap.parse_args()
 
     idx, rebuilt = build(force=a.rebuild)
     entries = idx["entries"]
+
+    if a.summary:
+        # single line for build-archive.py info wiring (ledger-census pattern,
+        # notebook-index STEP2 2026-12-26): makes index staleness hourly-visible
+        parsed = sum(1 for e in entries if e["parsed"])
+        dates = sorted(e["date"] for e in entries if e["date"])
+        rng = "%s..%s" % (dates[0], dates[-1]) if dates else "n/a"
+        print("notebook-index: %d entries (%d parsed, %d unparsed), %s, rebuilt=%s"
+              % (len(entries), parsed, len(entries) - parsed, rng, rebuilt))
+        return 0
 
     if a.stats:
         parsed = [e for e in entries if e["parsed"]]

@@ -59,3 +59,20 @@ remembering phrasings. This instruments the ledger itself.
 - Optional step 2: wire an informational line into build-archive.py printing
   index stats (non-fatal, same pattern as lint-gate), so staleness is visible
   hourly. Parked — the tool is useful standalone.
+## Addendum — STEP2 SHIPPED (2026-12-26 07:16 CET tick)
+
+Optional step 2 executed and the project is CLOSED:
+
+- `notebook-index.py --summary`: single info line (`N entries (P parsed,
+  U unparsed), date-range, rebuilt=bool`), rc0.
+- `build-archive.py` wiring (ledger-census pattern, non-fatal, 30s timeout):
+  the line prints once per hourly build, so index staleness — and whether
+  the incremental rebuild fires — is hourly-visible without a tick.
+- Verified: manual build rc0 prints
+  `notebook-index: 1061 entries (564 parsed, 497 unparsed),
+  2026-12-15..2026-12-26, rebuilt=False`; `--stats` and query modes
+  regression-clean.
+- Falsification hooks (both directions of the same alarm): if a future
+  build prints `notebook-index: WARN` while the notebook grew, the
+  incremental trigger is broken; if the line's rebuilt=True appears every
+  hour with no notebook edit, the mtime/size trigger is over-sensitive.
