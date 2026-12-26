@@ -66,3 +66,43 @@ limits, before the 2027-06-01 executor.
   the verified recipe in Finding 2 breaks — re-verify shape before wiring.
 - H3: If energy-charts recovers before 2027-06 and serves the P2/P3 window,
   the fallback is demoted to cross-check role (recorded, not deleted).
+## Step 4 (2026-12-26 06:4x CET) — fallback branch WIRED into ci-aggregates-fetch.py
+
+`fetch_wind_monthly_scb_fallback()` + `fetch_wind_monthly_with_fallback()`
+added; main() now routes energy-charts-wind-monthly through the wrapper.
+On EC failure the wrapper logs to stderr and fetches SCB EN0108/EN0108A:
+wind = Elprod Vindkraft (ContentsCode 000004DF), load = ElEO Anvandning
+summed SE1-SE4 (ContentsCode 00000023), share = wind/load internally.
+Rows carry source 'scb-fallback' + table 'EN0108/EN0108A' but REUSE the
+energy-charts variable_code scheme, so (a) dedup keys stay distinct from
+EC rows (append-only guaranteed; verified: 258 new rows, 0 collisions,
+full fetcher rc0 rows 2446->2704, validate 0 problems) and (b)
+wind-coupling.py consumes them unmodified.
+
+DEVIATION FROM MEMO EXAMPLE: the 06:04 memo illustrated share as
+wind/Elprod-Total-production (2026M10: 36.8%). The shipped implementation
+uses ElEO Anvandning (CONSUMPTION) as the load analogue, because EC
+'load' is demand-side; 2026M10 therefore computes 4879/11025 = 44.3%.
+Both numbers are correct for their denominators; the executor must know
+which convention the corpus rows carry (notes field says 'Anvandning
+SE1-4 sum').
+
+REGRESSION OBSERVATION: wind-coupling.py default window after the
+fallback rows landed (2025-12..2026-11, mixed sources: SCB wins
+2025-12..2026-10 by retrieved_utc last-wins, EC retains 2026-11):
+SE1 fd +0.635 p<.05 (baseline +0.650), SE2 fd +0.670 p<.05 (baseline
++0.683), SE3 level +0.772 / fd +0.795 / partial +0.854 all p<.01
+(baseline +0.779/+0.818/+0.862), SE4 level -0.679 p<.05 (baseline
+-0.613), SE4 fd -0.586 n.s. (baseline -0.536 n.s.). Signs and the
+significance structure are PRESERVED; magnitudes shift ~0.02-0.07
+because SCB metered statistics replace ISE-modeled reconstruction for
+the overlap months. The 12-24 16/16 regression was verified on the
+EC-only corpus; re-verification against the memo table is no longer
+exact-match once fallback rows exist - future regression checks must
+compare SIGN/SIGNIFICANCE structure, not literal values.
+
+Falsification hook (pinned): H-fallback-drift - if a future fetcher run
+produces scb-fallback rows whose wind-share for a month where EC rows
+ALSO exist differs by >15 percentage points, the two sources disagree
+beyond reconstruction noise and the mixed-source window needs an
+explicit source-stratified analysis before any WIND-Px verdict.

@@ -627,6 +627,130 @@ def fetch_wind_monthly(retrieved):
     return out
 
 
+SCB_EO_PRODURL = ("https://api.scb.se/OV0104/v1/doris/sv/ssd/EN/"
+                  "EN0108/EN0108A/Elprod")
+SCB_EO_URL = ("https://api.scb.se/OV0104/v1/doris/sv/ssd/EN/"
+              "EN0108/EN0108A/ElEO")
+
+
+def _scb_month_to_tag(period):
+    """'2026M10' -> '2026-10'; None if shape unexpected."""
+    try:
+        y, m = period.split("M")
+        return "%04d-%02d" % (int(y), int(m))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def fetch_wind_monthly_scb_fallback(retrieved):
+    """SCB EN0108 fallback for the national wind/load lane (energy-charts
+    outage branch; verified live 2026-12-26, see
+    proposals/energy-data-fallback-2026-12-26.md).
+
+    wind-energy: Elprod 'Vindkraft' GWh (ContentsCode 000004DF).
+    load:        ElEO 'Användning' summed over SE1-SE4 (ContentsCode
+                 00000023) - consumption, closest SCB analogue to EC 'load'.
+    wind-share:  Vindkraft / (Användning sum) * 100, internally consistent.
+
+    Rows reuse the energy-charts variable_code scheme with source
+    'scb-fallback' + a distinct table, so (a) the dedup key keeps them
+    separate from EC rows (append-only, never overwrites), and (b)
+    wind-coupling.py consumes them unmodified (last-wins by retrieved_utc).
+    SCB monthly lags ~2 months, so recent months are simply absent - never
+    fabricated. Legacy DORIS filter shape (modern selection shape 400s).
+    """
+    wind = {}
+    j = get_json(SCB_EO_PRODURL, {
+        "query": [
+            {"code": "Produktionsslag", "selection": {"filter": "item",
+                                                      "values": ["Vindkraft"]}},
+            {"code": "ContentsCode", "selection": {"filter": "item",
+                                                   "values": ["000004DF"]}},
+            {"code": "Tid", "selection": {"filter": "all", "values": ["*"]}},
+        ],
+        "response": {"format": "json"},
+    })
+    for row in j.get("data", []):
+        key = row.get("key", [])
+        vals = row.get("values", [])
+        if len(key) < 2 or not vals:
+            continue
+        tag = _scb_month_to_tag(str(key[1]))
+        if tag is None:
+            continue
+        try:
+            v = float(vals[0])
+        except (TypeError, ValueError):
+            continue
+        wind[tag] = v
+    load = {}
+    j2 = get_json(SCB_EO_URL, {
+        "query": [
+            {"code": "ProdAnv", "selection": {"filter": "item",
+                                              "values": ["Användning"]}},
+            {"code": "Elomrade", "selection": {"filter": "all",
+                                               "values": ["*"]}},
+            {"code": "ContentsCode", "selection": {"filter": "item",
+                                                   "values": ["00000023"]}},
+            {"code": "Tid", "selection": {"filter": "all", "values": ["*"]}},
+        ],
+        "response": {"format": "json"},
+    })
+    for row in j2.get("data", []):
+        key = row.get("key", [])
+        vals = row.get("values", [])
+        if len(key) < 3 or not vals:
+            continue
+        tag = _scb_month_to_tag(str(key[2]))
+        if tag is None:
+            continue
+        try:
+            v = float(vals[0])
+        except (TypeError, ValueError):
+            continue
+        load[tag] = load.get(tag, 0.0) + v
+    out = []
+    note = ("SCB fallback (energy-charts outage): wind=EN0108A/Elprod "
+            "Vindkraft, load=EN0108A/ElEO Anvandning SE1-4 sum; SCB "
+            "metered statistics, ~2mo lag, recent months absent by design")
+    base = {
+        "source": "scb-fallback",
+        "table": "EN0108/EN0108A",
+        "frequency": "monthly",
+        "retrieved_utc": retrieved,
+        "record_type": "series",
+        "notes": note,
+    }
+    for tag, wg in sorted(wind.items()):
+        lg = round(load.get(tag, 0.0), 1)
+        out.append(dict(base, variable_code="energy-charts/wind-energy/se-national",
+                        period_start=tag, period_end=tag,
+                        value=round(wg, 1), unit="GWh", url=SCB_EO_PRODURL))
+        if lg:
+            out.append(dict(base, variable_code="energy-charts/load/se-national",
+                            period_start=tag, period_end=tag,
+                            value=lg, unit="GWh", url=SCB_EO_URL))
+            share = round(wg / lg * 100.0, 1)
+            out.append(dict(base,
+                            variable_code="energy-charts/wind-share/se-national",
+                            period_start=tag, period_end=tag,
+                            value=share, unit="%", url=SCB_EO_URL))
+    return out
+
+
+def fetch_wind_monthly_with_fallback(retrieved):
+    """Primary energy-charts path; on failure, the SCB EN0108 fallback.
+    Non-destructive: the fallback only APPENDS rows (distinct dedup keys);
+    existing EC rows are never touched. Logged to stderr so a build ledger
+    shows when the fallback fired."""
+    try:
+        return fetch_wind_monthly(retrieved)
+    except Exception as e:  # noqa: BLE001
+        sys.stderr.write("energy-charts primary failed (%s); "
+                         "trying SCB EN0108 fallback\n" % e)
+        return fetch_wind_monthly_scb_fallback(retrieved)
+
+
 def validate():
     """Re-read OUT; every line must parse and carry REQUIRED fields."""
     problems = []
@@ -662,7 +786,8 @@ def main():
                      ("svk-ckan", fetch_svk),
                      ("svk-flows-daily", fetch_svk_flows_daily),
                      ("svk-reserves-monthly", fetch_svk_reserves_monthly),
-                     ("energy-charts-wind-monthly", fetch_wind_monthly)):
+                     ("energy-charts-wind-monthly",
+                      fetch_wind_monthly_with_fallback)):
         try:
             rows = fn(retrieved)
             added = 0
