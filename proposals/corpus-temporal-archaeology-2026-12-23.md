@@ -88,3 +88,33 @@ Project status: DONE (step 1 tool+memo+mirror; step 2 verdict recorded).
 ## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
 Related memos: coverage-inclusion-lag-2026-12-21.md, vocab-drift-quantification-2026-12-18.md. first TEMPORAL analysis of incidents.jsonl; its day-comparability premise is exactly the inclusion-lag finding, and vocab-drift-quantification is the earlier non-temporal vocab analysis it extends.
 (Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)
+
+## Step-3 addendum — TEMPORAL REFRESH at 142 recs (2026-12-26 12:2x CET)
+
+Re-ran bin/corpus-temporal.py on the grown corpus (106 -> 142 recs; +36 since
+12-22, of which 32 dated 12-23..12-25). Deltas vs the 12-23 baseline:
+
+- F1 BURST DILUTION: the 12-14..12-18 window still holds 73 recs, but its
+  share fell 69% -> 51% as the corpus grew outside the burst. The news-cycle
+  burst was a STARTUP artifact; post-startup ingestion is more evenly spread.
+  Mean inter-arrival stable (1.27 -> 1.21 d); gap days unchanged (12-09/12/13).
+- F3 BACKFILL STABLE: 40% -> 37% (53/142). The RE-COVERAGE late-append class
+  persists at a constant RATE - it is a structural property of the digest
+  pipeline, not a burst-window artifact. D5 (stable-record-ids) argument
+  strengthened, not weakened.
+- F4 PARTLY FALSIFIED: 'recurrence is actor-sparse; persistence signal too
+  sparse to track' was true at n=106 (4 two-day actors). At n=142: 7 actors
+  on >=2 distinct days; Akira and Yotpo now THREE-day (12-14/18/23 and
+  12-20/22/23); new entrants Azur (12-17/22), Norce (12-20/24), CISA
+  (12-24/25). The persistence signal is no longer too sparse - it is becoming
+  trackable. Caveat unchanged: counts include un-normalized vocab variants
+  (ARTEX family), so the actor-normalization R1 decision gains a NEW evidence
+  line: recurrence tracking is now decision-relevant, not merely aspirational.
+  Norce recurrence independently corroborates the supplier-fanout-132 finding
+  ({70,122} Norce pair) from the RE-COVERAGE side.
+- F2 unchanged mechanically (KEV-add days still inflate; de-weight verdict
+  from step 2 stands).
+
+Method note: this addendum is a pure delta report; state/corpus-temporal.json
+was overwritten by the 12-26 run (the tool's design), baseline numbers live
+here in the memo - the memo is the durable comparison record, as intended.
