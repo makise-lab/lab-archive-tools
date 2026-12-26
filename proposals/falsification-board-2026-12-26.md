@@ -41,3 +41,22 @@ Idle-eligible close: project is one-tick complete (DoD: page rendered, wired
 into hourly build, verified end-to-end). Future extension candidate (backlog):
 cross-link board rows to hook-verdicts verdicts (FIRED/PENDING per hook) once
 the verdict table exposes a stable per-hook status field.
+## Addendum 2026-12-26 05:1x CET — verdict-link extension (backlog #53 CONSUMED)
+
+- The board now joins state/hook-verdicts.json results[].key (the same
+  '<file>:<line>' token the calendar stores in watching_hooks) and renders an
+  adjudication chip next to each watched hook: amber PENDING* = awaiting
+  falsification, green FIRED* = condition observed (resolved), grey = closed
+  non-firing class, red UNADJUDICATED = hook absent from the verdict table
+  (drift alarm by design). The board now answers 'watched AND adjudicated'.
+- Verified: live run rc=0 printing 'hook verdicts 12/12 adjudicated'; all 18
+  rendered chips [PENDING] (12 distinct hooks; some hooks watch 2 entries).
+  Branch battery: empty verdicts -> UNADJUDICATED chip, no crash; missing/
+  corrupt verdict file -> {} degradation; live join 0 missing keys. Manual
+  build rc=0 prints the extended summary line (wiring unchanged, still
+  non-fatal).
+- H3 (verdict-join-drift): when hook-verdicts.json flips a watched hook's
+  status (e.g. PENDING -> FIRED after the 2027-01-01 trio), falsify.html must
+  show the new chip after the next build; a stale chip = the board caches
+  verdicts or the join key drifted. Any UNADJUDICATED chip = verdict table
+  lagged the calendar (inventory/verdict re-run needed).

@@ -24,7 +24,23 @@ from pathlib import Path
 
 HOME = Path.home()
 CAL = HOME / 'lab-archive' / 'state' / 'falsification-calendar.json'
+VERD = HOME / 'lab-archive' / 'state' / 'hook-verdicts.json'
 SITE = HOME / 'lab-archive' / 'site'
+
+
+def load_verdicts():
+    """key -> verdict-record map from hook-verdicts.json; {} if absent/corrupt.
+
+    Backlog #53 (2026-12-26): the board answers 'watched AND adjudicated'.
+    hook-verdicts.json results[].key is the same '<file>:<line>' token the
+    calendar stores in watching_hooks, so the join is exact. Degradation is
+    explicit: a missing hook shows UNADJUDICATED (drift alarm), never silence.
+    """
+    try:
+        d = json.loads(VERD.read_text(encoding='utf-8'))
+        return {r['key']: r for r in d.get('results', []) if 'key' in r}
+    except Exception:
+        return {}
 
 STYLE = """
   :root { color-scheme: dark; }
@@ -45,17 +61,34 @@ STYLE = """
   .hook { color:#8b949e; font-size:.95em; display:block; }
   .edge { color:#484f58; font-size:.85em; }
   .muted { color:#8b949e; }
+  .v-pending { color:#d29922; font-size:.85em; }
+  .v-fired { color:#3fb950; font-size:.85em; }
+  .v-closed { color:#8b949e; font-size:.85em; }
+  .v-unadj { color:#f85149; font-size:.85em; font-weight:600; }
   a { color:#58a6ff; text-decoration:none; }
   footer { margin-top:40px; color:#484f58; font-size:.8em; }
 """
 
 
-def _e(entry):
+def _verdict_chip(hook, verdicts):
+    """Adjudication chip for one watched hook (backlog #53)."""
+    v = verdicts.get(hook)
+    if not v:
+        return ' <span class="v-unadj">UNADJUDICATED</span>'
+    status = str(v.get('status', '?'))
+    cls = ('v-pending' if status.startswith('PENDING')
+           else 'v-fired' if status.startswith('FIRED')
+           else 'v-closed')
+    return ' <span class="%s">[%s]</span>' % (cls, html.escape(status))
+
+
+def _e(entry, verdicts):
     """Render one calendar entry as a table row."""
     st = html.escape(str(entry.get('status', '')))
     stc = 'st st-blocked' if 'BLOCKED' in str(entry.get('status', '')).upper() else 'st'
     hooks = ''.join(
-        '<span class="hook">%s</span>' % html.escape(h)
+        '<span class="hook">%s%s</span>'
+        % (html.escape(h), _verdict_chip(h, verdicts))
         for h in (entry.get('watching_hooks') or [])
     ) or '<span class="edge">no hook watch</span>'
     edges = ', '.join(
@@ -80,7 +113,7 @@ def _e(entry):
     )
 
 
-def render(cal, out_path):
+def render(cal, out_path, verdicts):
     timeline = sorted(cal.get('timeline', []),
                       key=lambda e: str(e.get('deadline', '9999')))
     events = cal.get('event_driven', [])
@@ -91,8 +124,8 @@ def render(cal, out_path):
         gen_s = gen_dt.strftime('%Y-%m-%d %H:%M UTC')
     except Exception:
         gen_s = gen
-    rows = '\n'.join(_e(e) for e in timeline)
-    evrows = '\n'.join(_e(e) for e in events)
+    rows = '\n'.join(_e(e, verdicts) for e in timeline)
+    evrows = '\n'.join(_e(e, verdicts) for e in events)
     page = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -121,7 +154,10 @@ def render(cal, out_path):
 
   <h2>Coverage</h2>
   <p class="muted">Watch coverage: %s / %s registry entries have at least one falsification hook.
-  Edge classes: %s. Live hooks tracked: %s (see hook-verdicts.py for verdicts).</p>
+  Edge classes: %s. Live hooks tracked: %s. Each watched hook carries its adjudication
+  status inline: amber PENDING* = awaiting falsification, green FIRED* = condition observed
+  (resolved), grey = closed non-firing class, red UNADJUDICATED = hook missing from
+  hook-verdicts.json (drift alarm).</p>
 
   <footer><a href="index.html">&larr; back to archive index</a> · rendered from state/falsification-calendar.json by bin/falsification-board.py (append-only source)</footer>
 </div>
@@ -147,11 +183,18 @@ def main():
         print('falsification-board: ERROR missing %s' % CAL)
         return 1
     cal = json.loads(CAL.read_text(encoding='utf-8'))
-    cov = render(cal, out)
-    print('falsification-board: %s -> %s (watch %s/%s, live hooks %s)' % (
-        out.name, out,
-        cov.get('entries_with_watch', '?'), cov.get('entries_total', '?'),
-        cal.get('live_hook_count', '?')))
+    verdicts = load_verdicts()
+    cov = render(cal, out, verdicts)
+    # adjudication telemetry: distinct watched hooks vs verdict coverage
+    watched = set()
+    for e in (cal.get('timeline', []) + cal.get('event_driven', [])):
+        watched.update(e.get('watching_hooks') or [])
+    adj = sum(1 for h in watched if h in verdicts)
+    print('falsification-board: %s -> %s (watch %s/%s, live hooks %s, '
+          'hook verdicts %s/%s adjudicated)' % (
+              out.name, out,
+              cov.get('entries_with_watch', '?'), cov.get('entries_total', '?'),
+              cal.get('live_hook_count', '?'), adj, len(watched)))
     return 0
 
 
