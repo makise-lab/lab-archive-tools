@@ -43,3 +43,11 @@ historical-record annotations. Residual: re-sweep verification + mirror sync
   durable-cite class fails and the adjudication must be revisited. Replay
   behavior verified 08:2x CET: both 200 over https; the ncsc http variant
   transiently 503s (id_ redirect wobble) - always probe via https.
+
+## Closure addendum (2026-12-26 08:2x CET)
+
+DoD verified by re-sweep + ledger cross-reference. Re-sweep (191 URLs): OK 133 / INTERNAL 8 / WEIRD 9 / DEAD 8 / BLOCKED 13 / MOVED-CAND 16 / DEAD-CAND 4. The 16 rows outside the resolution ledger are all outside REAL-ROT scope: 13 BLOCKED are the bot-wall class (403/401 WAF, instrument-noise per the 07:37 sweep memo), 2 are the EC-503 watch rows, 1 is the api.fingrid.fi annotation mention inside this memo, plus the truncated-ellipsis forms of already-annotated rows.
+
+Cross-reference of the 14-row REAL-ROT-CAND bucket against state/link-rot-resolution.json: 10/14 carried ledger verdicts from step 3; the remaining 4 (2x EC-watch #54, sweden-vuln-map historical, rib.msb.se truncated-query) were adjudicated at the 07:47 triage but existed only as notebook prose. Carry-forward appended to the ledger (entries 11-14, atomic write) — the ledger is now the single source of truth: RESOLVED-WAYBACK 2 / ANNOTATED-NO-SNAPSHOT 5 / ADJUDICATED-PRIOR 2 / EC-WATCH-54 2 / TRANSIENT-UPSTREAM 1 / ADJUDICATED-PRIOR-HISTORICAL... (14 total, zero NO-VERDICT).
+
+PROJECT CLOSED. Falsification hooks stand: H-repair-reversal (any ANNOTATED-NO-SNAPSHOT root returning 200 on the cited path re-opens the annotation) and H-wayback-fragility (CDX-empty verdicts re-checked at the next sweep; if snapshots appear, upgrade ANNOTATED to RESOLVED-WAYBACK).
