@@ -135,3 +135,17 @@ conclusion unchanged: whole-file extraction + boilerplate filter.
   'bracket': 101, 'numbered': 13}); synthetic bullet+label transcript ->
   rc=1 'DRIFT ALARM: naive-parser loss in unacknowledged form(s):
   {bullet: 2, label: 1}'; full build-archive.py rc=0.
+
+---
+
+## Falsification hooks (registry-watch-completion addendum, 2026-12-26)
+
+Pinned by the registry-watch-completion project to close the falsification-
+calendar residual (P-GAP was registry-only, 0 watch edges). The condition
+names the registry entry id, so the calendar join yields a condition-match
+watch edge.
+
+1. If inclusion-lag.py prints FAIL (fewer than 80% of records entering the
+   corpus at lag <=2 d) at the first post-growth re-check, the P-GAP premise
+   is falsified - the <=2 d inclusion habit decayed; a second consecutive
+   FAIL converts the falsification from outage-artifact to structural decay.

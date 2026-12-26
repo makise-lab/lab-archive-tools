@@ -310,6 +310,12 @@ VERDICTS = {
         status="EXTRACTION-FP", live=False,
         condition="(Goal prose) bold/plain heading forms mentioned in Goal",
         note="Prose mention in Goal, not a pinned hook. FP."),
+
+    # --- registry-watch-completion step 1: P-GAP pin (coverage-inclusion-lag) ---
+    "coverage-inclusion-lag-2026-12-21.md:148": dict(
+        status="PENDING", live=True,
+        condition="If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay.",
+        note="Pinned 2026-12-26 by registry-watch-completion step 1 to close the falsification-calendar P-GAP gap (was registry-only, 0 watch edges). Names P-GAP -> condition-match watch edge. Event-driven; re-check after corpus growth. Live."),
 }
 
 STATUS_ORDER = ["FIRED", "FIRED-PARTIAL", "FIRED-ADJACENT", "NOT-FIRED",
