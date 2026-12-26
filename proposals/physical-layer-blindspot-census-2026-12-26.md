@@ -75,3 +75,17 @@ category), each priced against the 0/12 measurement; pin hooks; cross-ref memo #
 - proposals/shadow-fleet-actor-class-2026-12-26.md (fourth actor role, 10:1x)
 - proposals/synthesis-physical-layer-baltic-addendum-2026-12-21.md (exercise anchor)
 - state/physical-layer-census.json (this tick's census, FP-corrected)
+
+## Addendum 2026-12-26 12:0x CET — STEP 2 SHIPPED
+
+Decision memo for the category-scope-decision thread: option matrix (A document-boundary /
+B infrastructure-category / C kind-field pre-commit / D reference-dataset) priced against
+the 0/12 measurement, appended to proposals/category-scope-2026-12-18.md. Recommendation
+unchanged (A now + pre-commit C) with two measurement upgrades: A is now an explicit choice
+to keep 12 events in the memo layer; B is the cheapest follow-on IF window-scope relaxes
+for historic references (R1 role=vessel prerequisite for the 4 vessel events under any
+option). Hooks H1/H2 PINNED in bin/hook-verdicts.py (coverage 97/97 restored, incl. 3
+missed dead-link-vantage HC hooks — 4th occurrence of the coverage-drift class).
+Cross-ref addenda appended to memo #2 + shadow-fleet memo. Mirror synced.
+DoD of this project: MET (decision memo shipped w/ option matrix tied to census; hooks
+pinned; cross-refs appended; mirror gh-api verified; notebook logged).

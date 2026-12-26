@@ -104,3 +104,11 @@ problem from memo #1 — drift is the same disease at a different layer.
 - 2026-12-18 10:01/10:02 — Baltic cable cluster + correction note
 - 2026-12-18 02:16 — May 2024 space-weather/GNSS note (pairs 01:01 GNSS note)
 - 2026-12-18 07:31 — NISÖ exercise-posture note
+
+## Addendum 2026-12-26 12:0x CET — thesis now measured (physical-layer-blindspot-census project)
+
+This memo's structural-blindspot assertion is no longer an assertion: the 11:55 census
+(state/physical-layer-census.json; memo physical-layer-blindspot-census-2026-12-26.md)
+measured 12/12 physical-layer events researched in the notebook vs 0/12 holdable in the
+archive under the closed taxonomy. The decision surface (category-scope-2026-12-18.md)
+now carries an addendum pricing every option against that measurement; hooks H1/H2 pinned.

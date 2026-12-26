@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-26T03:01:27Z",
+ "generated": "2026-12-26T11:01:22Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 63,
+ "total": 97,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 35,
+  "PENDING": 66,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 17
+  "EXTRACTION-FP": 20
  },
  "coverage": {
-  "inventory_items": 63,
-  "verdicts": 63,
+  "inventory_items": 97,
+  "verdicts": 97,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -24,6 +24,16 @@
    "key": "actor-vocab-drift-2026-12-22.md:30",
    "status": "PENDING-UNPINNED",
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook."
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:70",
+   "status": "PENDING",
+   "condition": "Re-run bin/actor-vocab-drift.py at >= 172 records; if heaps_beta_full < 0.7 or a clear plateau appears in the window table, the no-saturation reading is FALSIFIED and the decay argument for R1 loses its quantitative leg."
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:74",
+   "status": "PENDING",
+   "condition": "If a corpus re-run at >= 172 records fails to reproduce the 49-distinct baseline on the first 142 records, the arrival-order axis is fragile and every number in the memo must be re-derived."
   },
   {
    "key": "baltic-ci-comparison-2026-12-21.md:132",
@@ -56,9 +66,54 @@
    "condition": "If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay."
   },
   {
+   "key": "dead-link-vantage-classification-2026-12-26.md:30",
+   "status": "PENDING",
+   "condition": "HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS."
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:31",
+   "status": "PENDING",
+   "condition": "HC-2: if Wayback CDX for rkrattsbaser.gov.se goes stale >90 d AND VM TCP still times out, reclassify DEAD."
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:32",
+   "status": "PENDING",
+   "condition": "HC-3: if the sweep tool is re-run and rkrattsbaser/derilinx still classify DEAD, the tool needs a cert-tolerant + Wayback-aware reclassification pass before its DEAD class is trusted again. (Partially consumed: bin/sweep-dead-split.py shipped 11:29 with cert-tolerant + Wayback-aware classes; residual = rkrattsbaser/derilinx rows in any future memo-link-sweep DEAD class.)"
+  },
+  {
    "key": "default-credential-longtail-2026-12-18.md:83",
    "status": "PENDING",
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:62",
+   "status": "PENDING",
+   "condition": "H1: If SCB repaths/renames ElEO or drops the Elomrade dim, the DORIS GET on the URL above returns non-200 or the meta loses 'Elomrade' \u2014 detectable by re-running the meta probe before the 2027-06 executor."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:65",
+   "status": "PENDING",
+   "condition": "H2: If the legacy-filter query shape starts returning 400 (API migration), the verified recipe in Finding 2 breaks \u2014 re-verify shape before wiring."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:67",
+   "status": "PENDING",
+   "condition": "H3: If energy-charts recovers before 2027-06 and serves the P2/P3 window, the fallback is demoted to cross-check role (recorded, not deleted)."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:104",
+   "status": "PENDING",
+   "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run"
+  },
+  {
+   "key": "falsification-board-2026-12-26.md:30",
+   "status": "PENDING",
+   "condition": "H1 (board-render-staleness): if the calendar JSON schema changes (timeline entry field renamed/dropped) and falsify.html still renders all rows after the next hourly build, the renderer is silently dropping fields \u2014 check row content vs calendar JSON, not just row count."
+  },
+  {
+   "key": "falsification-board-2026-12-26.md:34",
+   "status": "PENDING",
+   "condition": "H2 (registry-flip-propagation): when registry-watch flips an entry status (e.g. KEV-DEC resolved 2027-01-01), falsify.html must show the new status after the next build; a stale status = the render or the calendar re-run skipped. Detectable by diffing falsify.html status cells across builds."
   },
   {
    "key": "falsification-calendar-2026-12-25.md:34",
@@ -86,6 +141,56 @@
    "condition": "If a future memo's hook list is extracted with WRONG line attribution (continuation-join bug), the item text will not match the memo at that line."
   },
   {
+   "key": "ledger-census-build-wiring-2026-12-26.md:34",
+   "status": "PENDING",
+   "condition": "H1: a future build whose output lacks the ledger-census line (silence falsifies the wiring - same semantics as the tool-smoke wiring hook)."
+  },
+  {
+   "key": "ledger-census-build-wiring-2026-12-26.md:36",
+   "status": "PENDING",
+   "condition": "H2: the --summary line's non-OK count diverging from a direct grep -c of non-OK ledger rows falsifies the summary counter."
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:38",
+   "status": "PENDING",
+   "condition": "H-repair-reversal: any future memo-link-sweep run that still reports a REAL-ROT-CAND row WITHOUT a verdict in state/link-rot-resolution.json falsifies this repair pass (the sweep surface grew past what was triaged)."
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:41",
+   "status": "PENDING",
+   "condition": "H-wayback-fragility: if the two pinned wayback replays (fingrid 20220705, ncsc 20241006) stop serving 200 on the archive.org replay endpoint, the durable-cite class fails and the adjudication must be revisited. Replay behavior verified 08:2x CET: both 200 over https; the ncsc http variant ..."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:43",
+   "status": "PENDING",
+   "condition": "H-graph-parser-miss: after any new memo ships, re-running the tool with n_nodes != count of proposals/*.md falsifies the node-set parser."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:45",
+   "status": "PENDING",
+   "condition": "H-resolver-regression: a future re-run reporting true-dangling-cand > 0 with no newly-added dangling citations falsifies the classification ladder (wrap-fragment/external-exists branches broken)."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:65",
+   "status": "PENDING",
+   "condition": "**H-build-warn-while-grown:** if the hourly build prints 'memo-citation-graph: WARN' while the memo/notebook corpus has grown since the last OK build, the wiring or the graph tool regressed (the tool must degrade gracefully on a growing corpus)."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:69",
+   "status": "PENDING",
+   "condition": "**H-summary-silence:** if a build prints no memo-citation-graph line at all (neither summary nor WARN) while ledger-census and notebook-index lines are present, the wiring block was dropped or short-circuited."
+  },
+  {
+   "key": "memo-link-sweep-2026-12-26.md:61",
+   "status": "PENDING",
+   "condition": "H-sweep-staleness: if state/memo-link-sweep.json generated stamp is >14 days old at the next sweep-seeded tick, the instrument went unwired \u2014 re-run or dissolve the claim."
+  },
+  {
+   "key": "memo-link-sweep-2026-12-26.md:64",
+   "status": "PENDING",
+   "condition": "H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND classification with no memo line explaining it, the convention (candidates never auto-edited) was bypassed."
+  },
+  {
    "key": "nordic-ci-comparison-2026-12-21.md:129",
    "status": "PENDING",
    "condition": "If at the 2028-01-01 check the first S86/99 RVA (due 2026-03-01) is still UNCONFIRMED on cadence-attributability, attribution must be resolved before any CONFIRMED/NOT verdict or the verdict is vacuous on the informative variable."
@@ -111,6 +216,21 @@
    "condition": "Repair-tool writes (patch/write_file) will fire the detector until the next tool append - known-and-accepted; if noisy, add a repair-journal instead of widening tolerance."
   },
   {
+   "key": "notebook-index-2026-12-26.md:50",
+   "status": "PENDING",
+   "condition": "**H-index-stale:** if a tick consumes the index for an anti-thrash check and the index mtime is older than the newest notebook line it should cover, the incremental check is broken (source-meta comparison failed)."
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:53",
+   "status": "PENDING",
+   "condition": "**H-index-miss:** any future notebook line matching a query that the index demonstrably should have returned (verified by direct grep) falsifies the lenient-parser coverage claim."
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:75",
+   "status": "PENDING",
+   "condition": "Falsification hooks (both directions of the same alarm): if a future"
+  },
+  {
    "key": "orphan-state-cleanup-2026-12-25.md:68",
    "status": "PENDING",
    "condition": "Any future tick/build finding a LIVE consumer of the 3 files falsifies the consumer scan (files are load-bearing)."
@@ -119,6 +239,21 @@
    "key": "orphan-state-cleanup-2026-12-25.md:71",
    "status": "PENDING",
    "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete."
+  },
+  {
+   "key": "physical-layer-blindspot-census-2026-12-26.md:55",
+   "status": "PENDING",
+   "condition": "H1 blindspot-ratio: if a future census finds >=1 of the 12 events representable in the current taxonomy {sweden,government,vuln} without stretch, the 0/12 claim falsifies."
+  },
+  {
+   "key": "physical-layer-blindspot-census-2026-12-26.md:58",
+   "status": "PENDING",
+   "condition": "H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal."
+  },
+  {
+   "key": "registry-watch-completion-2026-12-26.md:69",
+   "status": "PENDING",
+   "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
   },
   {
    "key": "state-surface-contract-repair-2026-12-24.md:69",
@@ -161,6 +296,16 @@
    "condition": "Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test."
   },
   {
+   "key": "synthesis-series-layer-map-2026-12-26.md:49",
+   "status": "PENDING",
+   "condition": "If any synthesis-* stem on disk is absent from the index roster addendum, the hub is stale again (rerun: compare ls proposals/synthesis-*.md stems against the addendum list)."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:52",
+   "status": "PENDING",
+   "condition": "If a future memo joins the ENFORCEMENT or MEMORY chain without citing the index, the star convention has a silent defector (check: member in-degrees from memo-citation-graph --stats hub list)."
+  },
+  {
    "key": "tool-smoke-suite-2026-12-25.md:68",
    "status": "PENDING",
    "condition": "A future hourly build where tool-smoke goes silent [and the silence goes unnoticed] falsifies the suite's visibility."
@@ -188,17 +333,27 @@
   {
    "key": "wind-coupling-test-2026-12-21.md:133",
    "status": "PENDING",
-   "condition": "If the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class)."
+   "condition": "WIND-P1: if the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class)."
   },
   {
    "key": "wind-coupling-test-2026-12-21.md:137",
    "status": "PENDING",
-   "condition": "If --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch."
+   "condition": "WIND-P2: if --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch."
   },
   {
    "key": "wind-coupling-test-2026-12-21.md:141",
    "status": "PENDING",
-   "condition": "If --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution."
+   "condition": "WIND-P3: if --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution."
+  },
+  {
+   "key": "wind-structure-check-2026-12-26.md:37",
+   "status": "PENDING",
+   "condition": "H-structure-blindness: if a future wind-coupling output change moves ONLY magnitudes (no sign/sig change), this tool must stay rc0 \u2014 a rc1 there would mean the structure definition leaked into literals."
+  },
+  {
+   "key": "wind-structure-check-2026-12-26.md:40",
+   "status": "PENDING",
+   "condition": "H-parse-completeness: any wind-coupling output-format change that drops cells below 16 must be caught by the pin step's cell count (the 06:5x defect shape), not pass silently."
   }
  ],
  "results": [
@@ -211,6 +366,36 @@
    "live": true,
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook.",
    "note": "Precondition false: digest prompt f4e3df0aaee7 still reads 'actors (array, may be empty)'; the Option-C convention was never pinned (lives only in the memo). Hook cannot fire until the pin lands. Open user thread."
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:70",
+   "file": "actor-vocab-drift-2026-12-26.md",
+   "line": 70,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Re-run bin/actor-vocab-drift.py at >= 172 records; if heaps_beta_full < 0.7 or a clear plateau appears in the window table, the no-saturation reading is FALSIFIED and the decay argument for R1 loses its quantitative leg.",
+   "note": "Shipped 09:4x CET 12-26 with the STEP2 synthesis memo. Corpus at 142 recs; hook arms at +30 recs (~2027-01 digest cadence)."
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:74",
+   "file": "actor-vocab-drift-2026-12-26.md",
+   "line": 74,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a corpus re-run at >= 172 records fails to reproduce the 49-distinct baseline on the first 142 records, the arrival-order axis is fragile and every number in the memo must be re-derived.",
+   "note": "Instrument-stability hook; fires only if append-only history changed under the instrument."
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:60",
+   "file": "actor-vocab-drift-2026-12-26.md",
+   "line": 60,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'estimate - the falsification hook below is the real test.'",
+   "note": "Caveats-section fragment pointing at the hooks below; not self-contained. Real hooks live at :70 and :74."
   },
   {
    "key": "alarm-ledger-instrument-2026-12-25.md:76",
@@ -393,6 +578,36 @@
    "note": "Pinned 2026-12-26 by registry-watch-completion step 1 to close the falsification-calendar P-GAP gap (was registry-only, 0 watch edges). Names P-GAP -> condition-match watch edge. Event-driven; re-check after corpus growth. Live."
   },
   {
+   "key": "dead-link-vantage-classification-2026-12-26.md:30",
+   "file": "dead-link-vantage-classification-2026-12-26.md",
+   "line": 30,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS.",
+   "note": "Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair: HC hooks pinned in the 10:48 memo but table entries missed; same class as the 08:48/09:48 backfills)."
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:31",
+   "file": "dead-link-vantage-classification-2026-12-26.md",
+   "line": 31,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "HC-2: if Wayback CDX for rkrattsbaser.gov.se goes stale >90 d AND VM TCP still times out, reclassify DEAD.",
+   "note": "Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair; see :30 note)."
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:32",
+   "file": "dead-link-vantage-classification-2026-12-26.md",
+   "line": 32,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "HC-3: if the sweep tool is re-run and rkrattsbaser/derilinx still classify DEAD, the tool needs a cert-tolerant + Wayback-aware reclassification pass before its DEAD class is trusted again. (Partially consumed: bin/sweep-dead-split.py shipped 11:29 with cert-tolerant + Wayback-aware classes; residual = rkrattsbaser/derilinx rows in any future memo-link-sweep DEAD class.)",
+   "note": "Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair; see :30 note)."
+  },
+  {
    "key": "default-credential-longtail-2026-12-18.md:83",
    "file": "default-credential-longtail-2026-12-18.md",
    "line": 83,
@@ -401,6 +616,66 @@
    "live": true,
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane.",
    "note": "Corpus check 15:5x CET: 132 recs, 0 default-credential / IoT-edge hits (post-12-18 and overall). Condition not observed; lane stays closed. Live."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:62",
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 62,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H1: If SCB repaths/renames ElEO or drops the Elomrade dim, the DORIS GET on the URL above returns non-200 or the meta loses 'Elomrade' \u2014 detectable by re-running the meta probe before the 2027-06 executor.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:65",
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 65,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H2: If the legacy-filter query shape starts returning 400 (API migration), the verified recipe in Finding 2 breaks \u2014 re-verify shape before wiring.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:67",
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 67,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H3: If energy-charts recovers before 2027-06 and serves the P2/P3 window, the fallback is demoted to cross-check role (recorded, not deleted).",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:104",
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 104,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "falsification-board-2026-12-26.md:30",
+   "file": "falsification-board-2026-12-26.md",
+   "line": 30,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H1 (board-render-staleness): if the calendar JSON schema changes (timeline entry field renamed/dropped) and falsify.html still renders all rows after the next hourly build, the renderer is silently dropping fields \u2014 check row content vs calendar JSON, not just row count.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "falsification-board-2026-12-26.md:34",
+   "file": "falsification-board-2026-12-26.md",
+   "line": 34,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H2 (registry-flip-propagation): when registry-watch flips an entry status (e.g. KEV-DEC resolved 2027-01-01), falsify.html must show the new status after the next build; a stale status = the render or the calendar re-run skipped. Detectable by diffing falsify.html status cells across builds.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
    "key": "falsification-calendar-2026-12-25.md:31",
@@ -553,6 +828,116 @@
    "note": "Prose mention in the DoD section, not a pinned hook. FP."
   },
   {
+   "key": "ledger-census-build-wiring-2026-12-26.md:34",
+   "file": "ledger-census-build-wiring-2026-12-26.md",
+   "line": 34,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H1: a future build whose output lacks the ledger-census line (silence falsifies the wiring - same semantics as the tool-smoke wiring hook).",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "ledger-census-build-wiring-2026-12-26.md:36",
+   "file": "ledger-census-build-wiring-2026-12-26.md",
+   "line": 36,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H2: the --summary line's non-OK count diverging from a direct grep -c of non-OK ledger rows falsifies the summary counter.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:38",
+   "file": "link-rot-repair-2026-12-26.md",
+   "line": 38,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-repair-reversal: any future memo-link-sweep run that still reports a REAL-ROT-CAND row WITHOUT a verdict in state/link-rot-resolution.json falsifies this repair pass (the sweep surface grew past what was triaged).",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:41",
+   "file": "link-rot-repair-2026-12-26.md",
+   "line": 41,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-wayback-fragility: if the two pinned wayback replays (fingrid 20220705, ncsc 20241006) stop serving 200 on the archive.org replay endpoint, the durable-cite class fails and the adjudication must be revisited. Replay behavior verified 08:2x CET: both 200 over https; the ncsc http variant ...",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:53",
+   "file": "link-rot-repair-2026-12-26.md",
+   "line": 53,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "PROJECT CLOSED. Falsification hooks stand: H-repair-reversal (any ANNOTATED-NO-SNAPSHOT root returning 200 on the cited path re-opens the annotation) and H-wayback-fragility (CDX-empty verdicts re-checked at the next sweep; if snapshots appear, upgrade ANNOTATED to RESOLVED-WAYBACK).",
+   "note": "Restatement of the pinned hooks at :38/:41 of the same memo (PROJECT-CLOSED summary line); not a new hook."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:43",
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 43,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-graph-parser-miss: after any new memo ships, re-running the tool with n_nodes != count of proposals/*.md falsifies the node-set parser.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:45",
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 45,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-resolver-regression: a future re-run reporting true-dangling-cand > 0 with no newly-added dangling citations falsifies the classification ladder (wrap-fragment/external-exists branches broken).",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:65",
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 65,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "**H-build-warn-while-grown:** if the hourly build prints 'memo-citation-graph: WARN' while the memo/notebook corpus has grown since the last OK build, the wiring or the graph tool regressed (the tool must degrade gracefully on a growing corpus).",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:69",
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 69,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "**H-summary-silence:** if a build prints no memo-citation-graph line at all (neither summary nor WARN) while ledger-census and notebook-index lines are present, the wiring block was dropped or short-circuited.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "memo-link-sweep-2026-12-26.md:61",
+   "file": "memo-link-sweep-2026-12-26.md",
+   "line": 61,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-sweep-staleness: if state/memo-link-sweep.json generated stamp is >14 days old at the next sweep-seeded tick, the instrument went unwired \u2014 re-run or dissolve the claim.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "memo-link-sweep-2026-12-26.md:64",
+   "file": "memo-link-sweep-2026-12-26.md",
+   "line": 64,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND classification with no memo line explaining it, the convention (candidates never auto-edited) was bypassed.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
    "key": "nordic-ci-comparison-2026-12-21.md:129",
    "file": "nordic-ci-comparison-2026-12-21.md",
    "line": 129,
@@ -603,6 +988,36 @@
    "note": "Split out of heading-only :27 by hook-inventory hardening (backlog #50). Known-and-accepted class. Live."
   },
   {
+   "key": "notebook-index-2026-12-26.md:50",
+   "file": "notebook-index-2026-12-26.md",
+   "line": 50,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "**H-index-stale:** if a tick consumes the index for an anti-thrash check and the index mtime is older than the newest notebook line it should cover, the incremental check is broken (source-meta comparison failed).",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:53",
+   "file": "notebook-index-2026-12-26.md",
+   "line": 53,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "**H-index-miss:** any future notebook line matching a query that the index demonstrably should have returned (verified by direct grep) falsifies the lenient-parser coverage claim.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:75",
+   "file": "notebook-index-2026-12-26.md",
+   "line": 75,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Falsification hooks (both directions of the same alarm): if a future",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
    "key": "notebook-split-line-repair-2026-12-24.md:41",
    "file": "notebook-split-line-repair-2026-12-24.md",
    "line": 41,
@@ -631,6 +1046,36 @@
    "live": true,
    "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete.",
    "note": "Split out of heading-only :66 by hook-inventory hardening (backlog #50). R1 not yet executed (awaits user decision). Live."
+  },
+  {
+   "key": "physical-layer-blindspot-census-2026-12-26.md:55",
+   "file": "physical-layer-blindspot-census-2026-12-26.md",
+   "line": 55,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H1 blindspot-ratio: if a future census finds >=1 of the 12 events representable in the current taxonomy {sweden,government,vuln} without stretch, the 0/12 claim falsifies.",
+   "note": "Pinned at step 2 (2026-12-26 12:0x CET tick) as the census memo directs; draft hooks in the 11:55 memo moved to the curated table."
+  },
+  {
+   "key": "physical-layer-blindspot-census-2026-12-26.md:58",
+   "file": "physical-layer-blindspot-census-2026-12-26.md",
+   "line": 58,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal.",
+   "note": "Pinned at step 2 (2026-12-26 12:0x CET tick); keeps the GIC~WebLogic correction auditable."
+  },
+  {
+   "key": "registry-watch-completion-2026-12-26.md:69",
+   "file": "registry-watch-completion-2026-12-26.md",
+   "line": 69,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
    "key": "state-surface-contract-repair-2026-12-24.md:69",
@@ -753,6 +1198,36 @@
    "note": "Index line mis-extracted as a hook (step-2 verdict confirmed). Carries the refined self-satisfaction hook tracked at alarm-yield-census:147."
   },
   {
+   "key": "synthesis-series-index-2026-12-18.md:214",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 214,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent'",
+   "note": "Roster-addendum recap line restating the two layer-map hooks; not self-contained. Real hooks live at synthesis-series-layer-map-2026-12-26.md:49 and :52."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:49",
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 49,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If any synthesis-* stem on disk is absent from the index roster addendum, the hub is stale again (rerun: compare ls proposals/synthesis-*.md stems against the addendum list).",
+   "note": "Shipped 09:16 CET 12-26 STEP4; backfilled 09:4x after hook-inventory grew 86->92. Live."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:52",
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 52,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a future memo joins the ENFORCEMENT or MEMORY chain without citing the index, the star convention has a silent defector (check: member in-degrees from memo-citation-graph --stats hub list).",
+   "note": "Shipped 09:16 CET 12-26 STEP4; backfilled 09:4x. Live."
+  },
+  {
    "key": "tool-smoke-suite-2026-12-25.md:68",
    "file": "tool-smoke-suite-2026-12-25.md",
    "line": 68,
@@ -809,7 +1284,7 @@
    "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "If the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class).",
+   "condition": "WIND-P1: if the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class).",
    "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P1 was registry-only, 0 watch edges). Names WIND-P1 -> condition-match watch edge. Time-gated 2027-01-31. Live."
   },
   {
@@ -819,7 +1294,7 @@
    "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "If --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch.",
+   "condition": "WIND-P2: if --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch.",
    "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P2). Names WIND-P2 -> condition-match watch edge. Time-gated 2027-05-31. Live."
   },
   {
@@ -829,8 +1304,28 @@
    "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "If --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution.",
+   "condition": "WIND-P3: if --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution.",
    "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P3). Names WIND-P3 -> condition-match watch edge. Time-gated 2027-06-01. Live."
+  },
+  {
+   "key": "wind-structure-check-2026-12-26.md:37",
+   "file": "wind-structure-check-2026-12-26.md",
+   "line": 37,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-structure-blindness: if a future wind-coupling output change moves ONLY magnitudes (no sign/sig change), this tool must stay rc0 \u2014 a rc1 there would mean the structure definition leaked into literals.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "wind-structure-check-2026-12-26.md:40",
+   "file": "wind-structure-check-2026-12-26.md",
+   "line": 40,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-parse-completeness: any wind-coupling output-format change that drops cells below 16 must be caught by the pin step's cell count (the 06:5x defect shape), not pass silently.",
+   "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   }
  ]
 }

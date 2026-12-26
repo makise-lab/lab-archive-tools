@@ -127,3 +127,11 @@ stands, now backed by the classification: ADD NOW.
 
 DoD met: memo complete with integrated Q3/R1 evidence; HC-1/HC-2 pinned; cross-refs appended;
 mirror synced (commit verified via gh api); notebook logged. PROJECT CLOSED.
+
+## Addendum 2026-12-26 12:0x CET — archive-representation link (census project step 2)
+
+The physical-layer-blindspot-census (11:55/12:0x) shows the 4 vessel events here are
+doubly unrepresentable today: no taxonomy category AND no actor-role slot. The
+category-scope decision addendum (category-scope-2026-12-18.md) records that role=vessel
+(R1 sidecar, this memo's Q3 evidence) is a prerequisite for these events under ANY
+category option — the two pending user decisions are coupled, not independent.

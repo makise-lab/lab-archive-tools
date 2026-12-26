@@ -466,6 +466,26 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H-parse-completeness: any wind-coupling output-format change that drops cells below 16 must be caught by the pin step's cell count (the 06:5x defect shape), not pass silently.",
         note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "dead-link-vantage-classification-2026-12-26.md:30": dict(
+        status="PENDING", live=True,
+        condition='HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS.',
+        note='Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair: HC hooks pinned in the 10:48 memo but table entries missed; same class as the 08:48/09:48 backfills).'),
+    "dead-link-vantage-classification-2026-12-26.md:31": dict(
+        status="PENDING", live=True,
+        condition='HC-2: if Wayback CDX for rkrattsbaser.gov.se goes stale >90 d AND VM TCP still times out, reclassify DEAD.',
+        note='Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair; see :30 note).'),
+    "dead-link-vantage-classification-2026-12-26.md:32": dict(
+        status="PENDING", live=True,
+        condition='HC-3: if the sweep tool is re-run and rkrattsbaser/derilinx still classify DEAD, the tool needs a cert-tolerant + Wayback-aware reclassification pass before its DEAD class is trusted again. (Partially consumed: bin/sweep-dead-split.py shipped 11:29 with cert-tolerant + Wayback-aware classes; residual = rkrattsbaser/derilinx rows in any future memo-link-sweep DEAD class.)',
+        note='Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair; see :30 note).'),
+    "physical-layer-blindspot-census-2026-12-26.md:55": dict(
+        status="PENDING", live=True,
+        condition='H1 blindspot-ratio: if a future census finds >=1 of the 12 events representable in the current taxonomy {sweden,government,vuln} without stretch, the 0/12 claim falsifies.',
+        note='Pinned at step 2 (2026-12-26 12:0x CET tick) as the census memo directs; draft hooks in the 11:55 memo moved to the curated table.'),
+    "physical-layer-blindspot-census-2026-12-26.md:58": dict(
+        status="PENDING", live=True,
+        condition='H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal.',
+        note='Pinned at step 2 (2026-12-26 12:0x CET tick); keeps the GIC~WebLogic correction auditable.'),
 }
 
 

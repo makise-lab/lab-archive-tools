@@ -77,3 +77,52 @@ decision lands on current numbers.
 - Recommendation A (document the boundary, keep vocab) is unchanged; the
   drift evidence base is now larger and still negative.
 - No data modified. Analysis only.
+
+
+## Addendum 2026-12-26 12:0x CET — step 2: option matrix priced against the 0/12 census
+
+(project: physical-layer-blindspot-census STEP2; decision surface = this memo +
+open thread category-scope-decision)
+
+The census (state/physical-layer-census.json, 11:55) converts this memo's
+prospective gap ("the vocabulary only bites when scope widens") into a measured
+backlog: 12/12 physical-layer events researched in the notebook, 0/12 holdable
+under the closed taxonomy {sweden, government, vuln}. Each option is now priced
+against that measurement:
+
+- **A (document boundary, keep vocab, physical-layer lives in memos):** CONSISTENT
+  with the measurement — the 12 events already live in the memo/notebook layer, so
+  A ratifies the status quo rather than changing it. The cost of A is now QUANTIFIED:
+  100% of physical-layer research output (~40 notebook lines, 12 events, 12-16..12-26)
+  stays outside the archive by construction, and the memo layer is only partially
+  covered by the citation-graph/link-sweep/notebook-index instruments built 12-26.
+  Zero schema change, zero migration.
+- **B (add `infrastructure` category now):** the census is the demand-side evidence
+  B was missing on 12-18 ("0 records would use it today" was true then; 12 researched
+  events wait now). Still 0 appendable TODAY: window-scope (Dec-2026) blocks all 12
+  historic/reference events, and the 4 vessel events additionally need role=vessel
+  (R1 sidecar, not yet approved — shadow-fleet-actor-class memo 10:1x). So B is
+  "cheapest path IF window-scope ever relaxes for historic references" (single enum
+  extension; all downstream tools enumerate categories), but buys nothing standalone.
+- **C (`kind` field at first non-cyber record):** timing unchanged by the census —
+  still 0 in-window records, so C remains a pre-commit, not an action.
+- **D (separate reference dataset):** the census is also evidence FOR D — the 12
+  events are exactly a reference corpus. But D is the largest lift: lint, build,
+  citation-index, link-sweep and notebook-index all assume a single corpus; D forks
+  every instrument. Not justified by 12 events alone.
+
+**Recommendation unchanged: A now + pre-commit C**, with two upgrades from the
+measurement: (1) the decision is no longer abstract — approving A is an explicit
+choice to keep 12 events (and future physical-layer research) in the memo layer;
+(2) if the xz-backdoor thread later relaxes window-scope for historic references,
+B is the lowest-friction follow-on for exactly this backlog, and the R1 role=vessel
+sidecar is a prerequisite for the 4 vessel events under ANY option.
+
+Cross-refs: synthesis-physical-layer-of-cyber-2026-12-18.md (thesis now measured);
+shadow-fleet-actor-class-2026-12-26.md (role=vessel prerequisite);
+category-scope addendum 12-23 (drift evidence still negative — unchanged).
+
+Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py
+this tick; coverage restored 97/97 (also backfilled the 3 dead-link-vantage HC
+hooks missed at its 11:0x close — the same coverage-drift class the 08:48 and
+09:48 backfills fixed).
