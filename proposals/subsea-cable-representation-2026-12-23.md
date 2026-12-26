@@ -169,3 +169,12 @@ three policy-layer facts are primary-verified. The representation gap
 weakens, any R1/R2 implementation. Link-rot finding: msb.se->mcf.se
 migration orphaned the memo's primary URL; Wayback is the durable cite.
 
+
+---
+
+ADDENDUM 2026-12-26 ~10:2x CET (shadow-fleet-actor-class step 2): Q3 now carries
+classification evidence — proposals/shadow-fleet-actor-class-2026-12-26.md classifies all
+4 vessel-mediated Baltic incidents as a distinct AGENT role class; 'other' in the R1 draft
+is non-agent, so role='vessel' must be a sixth enum value, not absorbed into existing
+classes. Q3 lab rec upgraded from 'add now' to 'add now, backed by classification'.
+Hooks HC-1/HC-2 pinned there.

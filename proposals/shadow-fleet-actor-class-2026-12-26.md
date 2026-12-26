@@ -72,3 +72,58 @@ threads (append-only); mirror sync + report.
 
 Memo complete with integrated decision evidence for Q3/R1; hooks pinned; cross-refs added
 append-only; mirror gh-api verified; notebook logged.
+
+---
+
+## STEP-2 ADDENDUM (2026-12-26 ~10:2x CET, same-day follow-up tick) — integration + hooks pinned
+
+### A. Integration with the R1 sidecar draft (actor-roles-draft-2026-12-23.json)
+
+The draft's role enum, as of this addendum, is {attacker, victim, observer, vendor, other}
+across 40 adjudicated strings. The 'other' class is populated by exactly one string
+('National Academies of Sciences, Engineering, and Medicine panel', family
+advisory-body) and is explicitly defined as NOT-an-actor-in-any-sense — a NON-AGENT class.
+
+The step-1 finding therefore yields a precise enum consequence: vessels are an AGENT class
+(the damaging party in the causal chain), so 'other' cannot absorb them. The R1 sidecar
+needs a sixth enum value role='vessel'. Sub-class structure (accident agent / suspected
+agent / platform-only) does NOT belong in the enum: it varies per adjudication state and
+per incident, so it rides the existing qualifier convention already used in the draft
+(cf. 'Akira (suspected)' = family member + hedge note; vessels would carry e.g.
+'Eagle S (shadow-fleet, convicted)' as string-level qualifiers with role='vessel' fixed).
+No draft rows change today (0 vessel strings in the corpus yet — all 4 vessels are notebook
+research notes, not incidents.jsonl actors); the integration is enum-shape evidence only.
+
+### B. Integration with subsea-cable-representation Q3
+
+Q3 (subsea memo, lines 71-77) asked: approve role='vessel' now (lab rec: add now, sidecar
+is pre-decision DRAFT) or defer? The step-1 classification supplies the missing decision
+evidence: (1) the corpus will need the class — 4 vessels classified, actors.json census 0
+hits, so a user approval of R1 without role='vessel' would force-fit every future vessel
+record into attacker (overstates intent per step-1) or victim (inverts causality); (2) the
+cost argument holds — the sidecar is still DRAFT, adding one enum value now is zero-migration
+whereas retrofitting after live records exist touches the hash-log convention. Q3 lab rec
+stands, now backed by the classification: ADD NOW.
+
+### C. Hooks pinned (draft -> pinned)
+
+- HC-1 (PINNED): if the corpus later gains a vessel-mediated Baltic incident whose mechanism
+  is NOT anchor drag (trawl gear, dredging, deliberate cutting), the 'one mechanism, four
+  vessels' inventory is falsified as complete-for-Baltic-2023+ — re-census required.
+- HC-2 (PINNED): if role='vessel' is approved for the R1 sidecar and a future digest record's
+  actors field names a vessel, the R1 join must classify it as 'vessel'; a vessel classified
+  as attacker/victim/observer/vendor/other by the sidecar falsifies the four-role finding.
+
+### D. Cross-ref addenda (append-only, this tick)
+
+- subsea-cable-representation-2026-12-23.md: addendum line appended (Q3 now carries
+  classification evidence; pointer to this memo).
+- actor-role-typology-brief-2026-12-23.md: addendum line appended (enum-shape consequence:
+  'other' is non-agent, vessel is agent, sixth enum value needed).
+- state.json open_threads: actor-normalization-decision + subsea-cable-representation-decision
+  threads updated with pointers (text append).
+
+### E. Project status
+
+DoD met: memo complete with integrated Q3/R1 evidence; HC-1/HC-2 pinned; cross-refs appended;
+mirror synced (commit verified via gh api); notebook logged. PROJECT CLOSED.

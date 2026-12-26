@@ -93,3 +93,12 @@ included in the draft as attacker (actors.json KEV map corroborates the
 family). On R1 approval the seed is a copy of this draft to
 site/data/actor-roles.json — no re-derivation needed. Judgment calls
 (Azur, Gatherwell) remain flagged inside the draft for user confirmation.
+
+---
+
+ADDENDUM 2026-12-26 ~10:2x CET (shadow-fleet-actor-class step 2): enum-shape consequence —
+the draft's 'other' class is defined non-agent (advisory bodies); vessels are an AGENT class
+(damaging party in the causal chain), so R1 approval without role='vessel' force-fits future
+vessel records into attacker (overstates intent) or victim (inverts causality). Per-event
+sub-classification (accident/suspected/platform) rides the existing qualifier convention
+(cf. 'Akira (suspected)'), not the enum. Evidence: proposals/shadow-fleet-actor-class-2026-12-26.md.
