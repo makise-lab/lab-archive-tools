@@ -26,6 +26,10 @@ BIN = Path(__file__).resolve().parent
 MANIFEST = {
     # LOCAL read-only fleet (fast, no network, no mutation)
     "state-lint":            ("LOCAL", (), 30),
+    # state-backup-ring step 2 (2026-12-26): ring integrity in the smoke
+    # suite, not only the build gate. --verify is read-only (parse newest
+    # ring member + key-count diff vs live); H1 hook of the ring memo.
+    "state-backup":          ("LOCAL", ("--verify",), 30),
     "notebook-lint":         ("LOCAL", (), 30),
     "schema-lint":           ("LOCAL", (), 30),
     "validate-dataset":      ("LOCAL", (), 30),
