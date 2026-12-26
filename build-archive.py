@@ -1996,6 +1996,28 @@ def main():
     except Exception as _e:
         print(f'integrity: WARN {_e}')
 
+    # sidecar-coverage gate (wired 2026-12-26 14:2x CET tick, project
+    # sidecar-coverage-gate step 2): corpus-vs-sidecar actor drift detector;
+    # the 4x-hand-repaired sidecar drift class becomes hourly-observable.
+    # Non-fatal: rc1 (DRIFT) prints a WARN line; failures degrade to a note.
+    try:
+        import subprocess as _sp4
+        import sys as _sys4
+        _r4 = _sp4.run([_sys4.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'sidecar-coverage.py'),
+                        '--quiet'],
+                       capture_output=True, text=True, timeout=30)
+        _out4 = (_r4.stdout or _r4.stderr).strip() or 'rc=%d' % _r4.returncode
+        if not _out4.startswith('sidecar-coverage:'):
+            _out4 = 'sidecar-coverage: ' + _out4
+        if _r4.returncode == 0:
+            print(_out4)
+        else:
+            print(_out4.replace('sidecar-coverage: ', 'sidecar-coverage: WARN ', 1))
+            _alarm_ledger('sidecar-coverage', 'WARN', _out4.replace('sidecar-coverage: ', 'sidecar-coverage: WARN ', 1))
+    except Exception as _e4:
+        print('sidecar-coverage: WARN %s' % _e4)
+
     # post-build sync guard (wired 2026-12-17 21:1x CET tick): build() copies
     # the canonical dataset to site/data/incidents.jsonl; deploy-sync.py
     # verifies the copy landed byte-identical. Catches a swallowed copy failure
@@ -2462,6 +2484,25 @@ def main():
             print('memo-link-sweep: WARN rc=%d' % _jml.returncode)
     except Exception as _epl:
         print('memo-link-sweep: WARN %s' % _epl)
+
+    # sweep-dead-split informational line (wired 2026-12-26 ~11:4x CET tick,
+    # project sweep-dead-class-split follow-up): the DEAD-class classifier's
+    # --summary mode reads persisted state (never re-probes) and prints verdict
+    # distribution + freshness once per build - staleness (>7d) becomes
+    # hourly-visible without a tick (memo-link-sweep --summary pattern).
+    try:
+        import subprocess as _spsd
+        import sys as _syssd
+        _jsd = _spsd.run([_syssd.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'sweep-dead-split.py'), '--summary'],
+                         capture_output=True, text=True, timeout=30)
+        if _jsd.stdout.strip():
+            print(_jsd.stdout.strip())
+        elif _jsd.returncode != 0:
+            print('sweep-dead-split: WARN rc=%d' % _jsd.returncode)
+    except Exception as _esd:
+        print('sweep-dead-split: WARN %s' % _esd)
 
     # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
     # project falsification-board): renders state/falsification-calendar.json
