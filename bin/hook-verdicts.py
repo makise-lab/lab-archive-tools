@@ -320,15 +320,15 @@ VERDICTS = {
     # --- registry-watch-completion step 2: pins at source memos (2026-12-26) ---
     "wind-coupling-test-2026-12-21.md:133": dict(
         status="PENDING", live=True,
-        condition="If the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class).",
+        condition="WIND-P1: if the 2027-01-31 prerequisite fetch leaves 2026-12 or 2027-01 PARTIAL on either side (SE/FI wind shares), --p1 returns INCONCLUSIVE and the window closes vacuously (SOURCE-VACUOUS class).",
         note="Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P1 was registry-only, 0 watch edges). Names WIND-P1 -> condition-match watch edge. Time-gated 2027-01-31. Live."),
     "wind-coupling-test-2026-12-21.md:137": dict(
         status="PENDING", live=True,
-        condition="If --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch.",
+        condition="WIND-P2: if --p2p3 after the 2027-05-31 prerequisite pass returns INCONCLUSIVE (fd n<3 or PARTIAL month) the window closes vacuously; all-three-negative fd result is the entry's own falsification branch.",
         note="Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P2). Names WIND-P2 -> condition-match watch edge. Time-gated 2027-05-31. Live."),
     "wind-coupling-test-2026-12-21.md:141": dict(
         status="PENDING", live=True,
-        condition="If --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution.",
+        condition="WIND-P3: if --p2p3 executes under the fd reading while wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional; hook watches thread resolution before 2027-06-01 execution.",
         note="Pinned 2026-12-26 by registry-watch-completion step 2 (WIND-P3). Names WIND-P3 -> condition-match watch edge. Time-gated 2027-06-01. Live."),
     "nordic-ci-comparison-2026-12-21.md:129": dict(
         status="PENDING", live=True,

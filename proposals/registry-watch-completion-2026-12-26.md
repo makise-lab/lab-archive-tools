@@ -44,3 +44,29 @@ in the hook text (WIND-P1/P2/P3 named in their conditions), which the
 condition-level verdict table records. This is adequate for "watched by
 whom"; tightening to per-entry edges is a possible future refinement, not a
 gap.
+
+## Addendum 2026-12-26 04:2x CET — per-entry edge refinement SHIPPED
+
+The "possible future refinement" named above is now implemented:
+
+1. hook-verdicts.py: the three WIND condition strings now LEAD with their
+   registry entry id (WIND-P1:/WIND-P2:/WIND-P3:), matching the source-memo
+   hook text. The verdict table is the calendar's condition source, so the
+   id must live in the condition field, not only in the note field.
+2. falsification-calendar.py watch_edges(): edge-class priority changed from
+   source-memo-first to specificity-first (curated > condition-match >
+   referenced-memo > source-memo) via cls_of() prefix matching. Previously a
+   hook arriving via BOTH source-memo and condition-match was labelled
+   source-memo (dedupe kept the first-seen class), hiding the per-entry edge.
+
+Result: WIND-P1/P2/P3 each carry a condition-match edge to their OWN hook
+(:133/:137/:141); sibling WIND hooks remain source-memo edges (correct —
+they watch the other entries). Coverage summary moved from
+{condition-match: 3, source-memo: 15} to {condition-match: 7, source-memo:
+11}; 11/11 coverage unchanged. All 7 condition-match edges verified
+per-entry precise (KEV-DEC/FRR-RERUN/SC-CONC/P-GAP untouched).
+
+Falsification hook: if a future verdict-table edit drops the entry-id prefix
+from a condition that the source memo names, the calendar's condition-match
+count for that entry falls back to source-memo — detectable by diffing
+edge_class_counts between runs.

@@ -67,13 +67,21 @@ def watch_edges(entry, hooks_by_memo, live):
             raw.append(("condition-match", h["key"]))
     for hkey, why in WATCH_MAP.get(entry["id"], []):
         raw.append(("curated:" + why, hkey))
-    order = {"source-memo": 0}
+    # Specificity priority: curated > condition-match > referenced-memo > source-memo.
+    # When the same hook key arrives via multiple classes, the most specific wins
+    # (2026-12-26 registry-watch refinement: WIND hooks live in the entry's source
+    # memo AND name the entry id; labelling them source-memo hid the per-entry edge).
+    order = {"curated": -3, "condition-match": -2, "referenced-memo": -1, "source-memo": 0}
     seen, edges = set(), []
-    for cls, key in sorted(raw, key=lambda t: (order.get(t[0], 1), t[0], t[1])):
+    for cls, key in sorted(raw, key=lambda t: (order.get(cls_of(t[0]), 1), t[0], t[1])):
         if key not in seen:
             seen.add(key)
             edges.append((cls, key))
     return edges, ("hook" if edges else "registry-only")
+
+
+def cls_of(c):
+    return c.split(":", 1)[0]
 
 BIN = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BIN)
