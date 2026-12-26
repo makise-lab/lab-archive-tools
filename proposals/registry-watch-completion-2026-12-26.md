@@ -45,7 +45,7 @@ condition-level verdict table records. This is adequate for "watched by
 whom"; tightening to per-entry edges is a possible future refinement, not a
 gap.
 
-## Addendum 2026-12-26 04:2x CET — per-entry edge refinement SHIPPED
+## Addendum 2026-12-26 04:17 CET — per-entry edge refinement SHIPPED
 
 The "possible future refinement" named above is now implemented:
 
