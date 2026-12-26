@@ -63,3 +63,28 @@ triggers if either uncovered claimant's claim goes stale at a future tick; optio
 (as-of stamp lint convention) parked. PROJECT CLOSED.
 Re-census trigger: next corpus-size milestone (next digest append) OR any tick where
 a present-tense claimant reads != live count.
+
+
+## Step-2 RE-CENSUS at corpus-size milestone (appended 2026-12-26 13:46 CET, tick)
+Trigger: live corpus grew 120 -> 142 (+22, +18%) on 12-26 digest batches - the
+"next corpus-size milestone" this memo's option-A decision reserved for re-census.
+
+Findings (one-command, bin/brief-numbers-check.py --all-memos, rc=0):
+- Surface #1 pending-decision-brief-2026-12-22.md: latest claim 120, live 142 -> STALE by 22
+  (already alarmed hourly by the build-wired brief gate since this morning - working as designed).
+- Surface #2 dup-pair-merge-consolidated-2026-12-18.md: latest claim 120 -> STALE by 22.
+- Surface #3 note-matcher-shortnote-calibration-2026-12-21.md: claim "current corpus (120 docs)"
+  -> STALE by 22. NOTE: at the 12-24 census this surface was checked by hand; the claim form
+  "(N docs)" was NOT in CLAIM_RES, so it is now covered by a new regex (option B shipped).
+
+Action taken: OPTION B IMPLEMENTED (memo step-2 recommendation was "A now, B if either
+uncovered memo's claim goes stale" - both did). brief-numbers-check.py extended with
+--all-memos mode: checks all 3 census surfaces in one pass; default mode regression
+byte-identical (diff vs pre-change baseline clean). Warn-only convention preserved
+(rc=0; rc=2 only on missing target/corpus).
+
+Residual (next tick or user-gated): the brief's own STALE-by-22 arithmetic refresh
+(dup-pair drop counts vs 142) is a separate content job - the gate has been telling
+us since ~08:0x; it belongs with the dup-pair-merge-decision thread, not this census.
+Falsification hook: if a future --all-memos run reports NO-CLAIMS for surface #3,
+the (N docs) regex was silently dropped.
