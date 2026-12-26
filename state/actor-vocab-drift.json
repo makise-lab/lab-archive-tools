@@ -1,0 +1,107 @@
+{
+ "corpus": "/home/makise/.hermes/cache/threat-dataset/incidents.jsonl",
+ "records": 142,
+ "records_with_actors": 53,
+ "total_mentions": 60,
+ "distinct_strings": 49,
+ "date_range": [
+  "2026-12-08",
+  "2026-12-25"
+ ],
+ "heaps_beta_full": 1.0014,
+ "heaps_K_full": 0.327,
+ "heaps_beta_n20plus": 1.2064,
+ "heaps_K_n20plus": 0.134,
+ "variant_families_ge2": [
+  [
+   "ARTEX",
+   "Artex operators (Chinese-speaking, per researchers)",
+   "Chinese-speaking actor ('Artex')",
+   "Chinese-speaking actor using 'Artex' AI attack framework"
+  ],
+  [
+   "Akira",
+   "Akira (suspected)"
+  ],
+  [
+   "IKEA",
+   "IKEA Sweden"
+  ]
+ ],
+ "arrival_windows": [
+  {
+   "recs": "0-20",
+   "new_strings": 6
+  },
+  {
+   "recs": "20-40",
+   "new_strings": 4
+  },
+  {
+   "recs": "40-60",
+   "new_strings": 5
+  },
+  {
+   "recs": "60-80",
+   "new_strings": 16
+  },
+  {
+   "recs": "80-100",
+   "new_strings": 7
+  },
+  {
+   "recs": "100-120",
+   "new_strings": 4
+  },
+  {
+   "recs": "120-140",
+   "new_strings": 6
+  },
+  {
+   "recs": "140-141",
+   "new_strings": 1
+  }
+ ],
+ "first_appear_top10_latest": [
+  {
+   "rec_index": 105,
+   "string": "LeaderboardCoup"
+  },
+  {
+   "rec_index": 110,
+   "string": "IKEA"
+  },
+  {
+   "rec_index": 112,
+   "string": "INC Ransom"
+  },
+  {
+   "rec_index": 125,
+   "string": "DGSI"
+  },
+  {
+   "rec_index": 127,
+   "string": "Synapxe"
+  },
+  {
+   "rec_index": 130,
+   "string": "ServiceNow"
+  },
+  {
+   "rec_index": 133,
+   "string": "NCSC"
+  },
+  {
+   "rec_index": 137,
+   "string": "Google"
+  },
+  {
+   "rec_index": 139,
+   "string": "CISA"
+  },
+  {
+   "rec_index": 141,
+   "string": "Trellix"
+  }
+ ]
+}
