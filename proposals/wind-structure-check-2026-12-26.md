@@ -45,3 +45,18 @@ executable ahead of the 2027-01-31 WIND-P1 executor.
 - The 2027 WIND-P1/P2/P3 executors should run this gate before
   interpreting correlation changes (recommendation; the WIND hooks in
   hook-verdicts.py are the natural place to record adoption).
+
+## Addendum 2026-12-26 12:4x CET — ADOPTION STAMPED (backlog #56 CONSUMED)
+
+The Residual recommendation is now executed: all three WIND registry
+entries (WIND-P1, WIND-P2, WIND-P3) carry a 'GATE ADOPTED 2026-12-26'
+stamp in their deadline_note in bin/prediction-registry.py (the curated
+table is authoritative). Stamp content: executor MUST first run
+'python3 bin/wind-structure-check.py'; STRUCTURE-FLIP alarm (rc1) blocks
+verdict interpretation until adjudicated; magnitude-only drift is INFO.
+WIND-P2's stamp additionally pins the mixed-source expectation (scb-fallback
+rows shift magnitudes 0.02-0.07 without structure change; compare STRUCTURE
+not literals, per the 06:32 energy-fallback STEP4 finding) and cross-refs
+the H-fallback-drift hook (>15pp disagreement triggers source-stratified
+analysis). Registry re-parse rc0 (19 entries), registry-recheck unchanged
+(0 due). Append-only: prior deadline_note text preserved verbatim.
