@@ -2407,6 +2407,62 @@ def main():
     except Exception as _ecl:
         print('ledger-census: WARN %s' % _ecl)
 
+    # notebook-index informational line (wired 2026-12-26 ~07:2x CET tick,
+    # project notebook-index STEP2): the ledger query index prints its own
+    # freshness once per build - the instrument's staleness becomes
+    # hourly-visible without a tick (ledger-census pattern, non-fatal).
+    try:
+        import subprocess as _spn
+        import sys as _sysn
+        _inj = _spn.run([_sysn.executable,
+                         str(HOME / 'lab-archive' / 'bin' /
+                             'notebook-index.py'), '--summary'],
+                        capture_output=True, text=True, timeout=30)
+        if _inj.returncode == 0 and _inj.stdout.strip():
+            print(_inj.stdout.strip())
+        else:
+            print('notebook-index: WARN rc=%d' % _inj.returncode)
+    except Exception as _enj:
+        print('notebook-index: WARN %s' % _enj)
+
+    # memo-citation-graph informational line (wired 2026-12-26 ~08:5x CET
+    # tick, project memo-citation-graph STEP2): the memo citation graph
+    # prints its own one-line summary (nodes/edges/hubs/orphans) once per
+    # build - graph drift becomes hourly-visible without a tick
+    # (ledger-census pattern, non-fatal).
+    try:
+        import subprocess as _spmc
+        import sys as _sysmc
+        _jmc = _spmc.run([_sysmc.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'memo-citation-graph.py'), '--summary'],
+                         capture_output=True, text=True, timeout=60)
+        if _jmc.returncode == 0 and _jmc.stdout.strip():
+            print(_jmc.stdout.strip())
+        else:
+            print('memo-citation-graph: WARN rc=%d' % _jmc.returncode)
+    except Exception as _emc:
+        print('memo-citation-graph: WARN %s' % _emc)
+
+    # memo-link-sweep informational line (wired 2026-12-26 ~10:4x CET tick,
+    # project memo-link-sweep-build-wiring): the sweep's --summary mode reads
+    # persisted state (never re-probes) and prints URL-rot freshness once per
+    # build - staleness (>14d, H-sweep-staleness hook) becomes hourly-visible
+    # without a tick (ledger-census pattern, non-fatal).
+    try:
+        import subprocess as _spml
+        import sys as _sysml
+        _jml = _spml.run([_sysml.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'memo-link-sweep.py'), '--summary'],
+                         capture_output=True, text=True, timeout=30)
+        if _jml.stdout.strip():
+            print(_jml.stdout.strip())
+        elif _jml.returncode != 0:
+            print('memo-link-sweep: WARN rc=%d' % _jml.returncode)
+    except Exception as _epl:
+        print('memo-link-sweep: WARN %s' % _epl)
+
     # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
     # project falsification-board): renders state/falsification-calendar.json
     # into site/falsify.html - the calendar closed 03:0x with 11/11 watch

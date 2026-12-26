@@ -102,8 +102,44 @@ def classify(url):
     return "WEIRD", st
 
 
+STALE_DAYS = 14  # H-sweep-staleness hook (memo-link-sweep-2026-12-26.md)
+
+
+def summary_mode():
+    """Read-only freshness line for the hourly build (ledger-census pattern,
+    wired 2026-12-26 ~10:4x CET tick, project memo-link-sweep-build-wiring).
+    Prints one line from the persisted state; NEVER re-probes (a full sweep
+    is ~180 network probes, too slow for an hourly build). WARNs when the
+    state is older than STALE_DAYS - that is the H-sweep-staleness hook
+    firing inside the instrument itself."""
+    if not os.path.exists(OUT):
+        print("memo-link-sweep: WARN no state file - run a full sweep")
+        return 1
+    try:
+        doc = json.load(open(OUT))
+    except Exception as e:
+        print("memo-link-sweep: WARN unreadable state (%s)" % e)
+        return 1
+    gen = doc.get("generated", "?")
+    try:
+        ts = datetime.datetime.strptime(gen, "%Y-%m-%dT%H:%M:%SZ")
+        age_d = (datetime.datetime.utcnow() - ts).total_seconds() / 86400.0
+    except Exception:
+        age_d = -1
+    s = doc.get("summary", {})
+    line = ("memo-link-sweep: generated=%s age=%.1fd n=%d %s"
+            % (gen, age_d, doc.get("n_urls", 0),
+               " ".join("%s=%d" % (k, v) for k, v in sorted(s.items()))))
+    if age_d > STALE_DAYS:
+        line += " | WARN STALE (> %dd) - H-sweep-staleness FIRED" % STALE_DAYS
+    print(line)
+    return 1 if age_d > STALE_DAYS else 0
+
+
 def main():
     args = sys.argv[1:]
+    if "--summary" in args:
+        sys.exit(summary_mode())
     limit = None
     if "--limit" in args:
         limit = int(args[args.index("--limit") + 1])

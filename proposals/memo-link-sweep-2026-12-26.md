@@ -79,3 +79,20 @@ DoD: tool shipped + first full sweep recorded + memo + hooks. Met this tick.
 ## GRAPH (STEP3 orphan closure, 2026-12-26 09:0x CET)
 Related memos: memo-citation-graph-2026-12-26.md, site-link-audit-2026-12-24.md. the URL-layer counterpart to memo-citation-graph's filename layer; site-link-audit is the earlier site-internal analogue this sweep generalizes to memos/notebook.
 (Orphan-status closure per memo-citation-graph STEP3: cite-at-source.)
+
+## BUILD-WIRING (STEP2, 2026-12-26 10:3x CET)
+Residual step-2 consumed as project memo-link-sweep-build-wiring (one-tick):
+--summary mode added to bin/memo-link-sweep.py - reads persisted
+state/memo-link-sweep.json, prints one freshness line (generated/age/n/
+class counts), NEVER re-probes (a full sweep is ~190 network probes, too
+slow for the hourly build). WARNs rc=1 when the state exceeds 14 days:
+the H-sweep-staleness hook now fires inside the instrument itself, and
+staleness is hourly-visible without a tick. Wired into build-archive.py
+after the memo-citation-graph block (ledger-census pattern, non-fatal).
+Verified: three-branch battery (fresh rc0 / stale rc1 WARN / missing rc1
+WARN) + real build rc=0 prints the info line. The wiring also surfaced
+the current rot census (DEAD=8 incl api.fingrid.fi/api.svk.se URLError -
+likely VM egress or transient; MOVED-CAND=16 unchanged candidates) -
+classification of those DEAD entries is a candidate for the next
+second-vantage tick, not acted here (candidates never auto-edited).
+Related memo: memo-citation-graph-2026-12-26.md (same wiring pattern).

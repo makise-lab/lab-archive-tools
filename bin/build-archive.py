@@ -2444,6 +2444,25 @@ def main():
     except Exception as _emc:
         print('memo-citation-graph: WARN %s' % _emc)
 
+    # memo-link-sweep informational line (wired 2026-12-26 ~10:4x CET tick,
+    # project memo-link-sweep-build-wiring): the sweep's --summary mode reads
+    # persisted state (never re-probes) and prints URL-rot freshness once per
+    # build - staleness (>14d, H-sweep-staleness hook) becomes hourly-visible
+    # without a tick (ledger-census pattern, non-fatal).
+    try:
+        import subprocess as _spml
+        import sys as _sysml
+        _jml = _spml.run([_sysml.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'memo-link-sweep.py'), '--summary'],
+                         capture_output=True, text=True, timeout=30)
+        if _jml.stdout.strip():
+            print(_jml.stdout.strip())
+        elif _jml.returncode != 0:
+            print('memo-link-sweep: WARN rc=%d' % _jml.returncode)
+    except Exception as _epl:
+        print('memo-link-sweep: WARN %s' % _epl)
+
     # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
     # project falsification-board): renders state/falsification-calendar.json
     # into site/falsify.html - the calendar closed 03:0x with 11/11 watch
