@@ -363,6 +363,7 @@ def build(rows, detail_names=None):
   <p><a href="countries.html">countries.html</a> \u2014 per-country drill-down: every incident grouped by country, linked to detail pages</p>
   <p><a href="actors.html">actors.html</a> — per-actor drill-down: incidents grouped by actor, variant spellings clustered via the alias table, linked to detail pages</p>
   <p><a href="timeline.html">timeline.html</a> \u2014 incidents plotted on a date axis, colored by category, linked to detail pages</p>
+  <p><a href="falsify.html">falsify.html</a> \u2014 the falsification board: every pending prediction, its due date, check command, and which hooks watch it</p>
   <p><a href="new.html">new.html</a> \u2014 incidents not yet covered by the latest cyber-digest report</p>
   <p><a href="camel.html">camel.html</a> \u2014 the Camel Division\u2019s spinning specimen (WebGL, three.js)</p>
   <p><a href="about.html">about.html</a> \u2014 how this lab works (pipeline, components, operating rules)</p>
@@ -2386,6 +2387,45 @@ def main():
     except Exception as _ec:
         print('citation-index: WARN %s' % _ec)
 
+    # ledger-census informational line (wired 2026-12-26 ~04:4x CET tick,
+    # project ledger-census-build-wiring): gives state/alarm-ledger.jsonl a
+    # continuous reader - the 03:16 memo named 'an instrument without a
+    # reader is an unmeasured instrument'. Prints the v2 delta-constancy
+    # class counts (authoritative boundary per ledger-census-v2 memo H2).
+    # Informational only - never fails the build (citation-index pattern).
+    try:
+        import subprocess as _spl
+        import sys as _sysl
+        _jcl = _spl.run([_sysl.executable,
+                         str(HOME / 'lab-archive' / 'bin' /
+                             'alarm-ledger-census.py'), '--summary'],
+                        capture_output=True, text=True, timeout=30)
+        if _jcl.returncode == 0 and _jcl.stdout.strip():
+            print(_jcl.stdout.strip())
+        else:
+            print('ledger-census: WARN rc=%d' % _jcl.returncode)
+    except Exception as _ecl:
+        print('ledger-census: WARN %s' % _ecl)
+
+    # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
+    # project falsification-board): renders state/falsification-calendar.json
+    # into site/falsify.html - the calendar closed 03:0x with 11/11 watch
+    # coverage but lived only as a JSON state file. Informational only -
+    # never fails the build (ledger-census pattern).
+    try:
+        import subprocess as _spfb
+        import sys as _sysfb
+        _jfb = _spfb.run([_sysfb.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'falsification-board.py')],
+                         capture_output=True, text=True, timeout=30)
+        if _jfb.returncode == 0 and _jfb.stdout.strip():
+            print(_jfb.stdout.strip())
+        else:
+            print('falsification-board: WARN rc=%d' % _jfb.returncode)
+    except Exception as _efb:
+        print('falsification-board: WARN %s' % _efb)
+
     # digest-format-gate WARN line (wired 2026-12-22 03:2x CET tick, project
     # digest-source-format-pin step 2 escalation): checks the LATEST 07:30
     # digest transcript's Sources block against the PINNED format (## Sources
@@ -3061,6 +3101,31 @@ def main():
             print('kev-cadence: WARN rc=%d' % _kc.returncode)
     except Exception as _ekc:
         print('kev-cadence: WARN %s' % _ekc)
+
+
+    # hook-verdicts coverage line (wired 2026-12-25 ~15:5x CET tick,
+    # hook-registry-census step 3): condition-level verdict coverage of the
+    # falsification-hook registry (bin/hook-verdicts.py; authoritative curated
+    # table in that file). Non-fatal: prints coverage + live-hook count;
+    # rc=1 (inventory/verdict drift - a new memo hook without a verdict, or an
+    # orphan verdict) is a WARN alarm, never a build failure.
+    try:
+        import subprocess as _shv
+        import sys as _syshv
+        _hv = _shv.run([_syshv.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'hook-verdicts.py')],
+                       capture_output=True, text=True, timeout=30)
+        if _hv.returncode == 0:
+            _hvlive = [l for l in _hv.stdout.splitlines() if l.startswith('LIVE hooks')]
+            _hvout = _hvlive[0] if _hvlive else 'no live-count line'
+            _alarm_ledger('hook-verdicts', 'OK', _hvout)
+        else:
+            _alarm_ledger('hook-verdicts', 'WARN',
+                          'coverage drift rc=%d' % _hv.returncode)
+            print('hook-verdicts: WARN rc=%d - %s' % (
+                _hv.returncode, _hv.stdout.strip().splitlines()[-1:]))
+    except Exception as _ehv:
+        print('hook-verdicts: WARN %s' % _ehv)
 
 
 if __name__ == '__main__':
