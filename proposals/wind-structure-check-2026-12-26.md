@@ -46,7 +46,7 @@ executable ahead of the 2027-01-31 WIND-P1 executor.
   interpreting correlation changes (recommendation; the WIND hooks in
   hook-verdicts.py are the natural place to record adoption).
 
-## Addendum 2026-12-26 12:4x CET — ADOPTION STAMPED (backlog #56 CONSUMED)
+## Addendum 2026-12-26 12:3x CET — ADOPTION STAMPED (backlog #56 CONSUMED)
 
 The Residual recommendation is now executed: all three WIND registry
 entries (WIND-P1, WIND-P2, WIND-P3) carry a 'GATE ADOPTED 2026-12-26'
