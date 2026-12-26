@@ -130,6 +130,19 @@ def main():
             if v2cls != v1cls:
                 reclass.append((g, nm, len(rows_), sorted(deltas), v1cls, v2cls, reason))
 
+    # --summary: single machine-readable line for the hourly build's
+    # informational ledger-census line (project ledger-census-build-wiring,
+    # 2026-12-26). v2 counts are the authoritative class boundary (H2
+    # confirmed, ledger-census-v2 memo). Exit 0; findings are printed.
+    if '--summary' in sys.argv:
+        _vc = {c: len(v2_findings[c]) for c in ('TRANSIENT', 'FROZEN', 'NOVEL')}
+        print('ledger-census: %d builds, %d rows, %d non-OK | '
+              'v2: TRANSIENT=%d FROZEN=%d NOVEL=%d'
+              % (len(builds), len(rows),
+                 sum(1 for r in rows if r.get('cls') != 'OK'),
+                 _vc['TRANSIENT'], _vc['FROZEN'], _vc['NOVEL']))
+        return 0
+
     n_builds = len(builds)
     n_rows = len(rows)
     n_nonok = sum(1 for r in rows if r.get('cls') != 'OK')

@@ -2386,6 +2386,26 @@ def main():
     except Exception as _ec:
         print('citation-index: WARN %s' % _ec)
 
+    # ledger-census informational line (wired 2026-12-26 ~04:4x CET tick,
+    # project ledger-census-build-wiring): gives state/alarm-ledger.jsonl a
+    # continuous reader - the 03:16 memo named 'an instrument without a
+    # reader is an unmeasured instrument'. Prints the v2 delta-constancy
+    # class counts (authoritative boundary per ledger-census-v2 memo H2).
+    # Informational only - never fails the build (citation-index pattern).
+    try:
+        import subprocess as _spl
+        import sys as _sysl
+        _jcl = _spl.run([_sysl.executable,
+                         str(HOME / 'lab-archive' / 'bin' /
+                             'alarm-ledger-census.py'), '--summary'],
+                        capture_output=True, text=True, timeout=30)
+        if _jcl.returncode == 0 and _jcl.stdout.strip():
+            print(_jcl.stdout.strip())
+        else:
+            print('ledger-census: WARN rc=%d' % _jcl.returncode)
+    except Exception as _ecl:
+        print('ledger-census: WARN %s' % _ecl)
+
     # digest-format-gate WARN line (wired 2026-12-22 03:2x CET tick, project
     # digest-source-format-pin step 2 escalation): checks the LATEST 07:30
     # digest transcript's Sources block against the PINNED format (## Sources
