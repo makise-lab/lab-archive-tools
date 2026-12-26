@@ -36,3 +36,9 @@
 - link-sweep tool: DEAD class should split into DEAD-CONFIRMED / MOVED / TLS-ARTIFACT / NO-EVIDENCE. Candidate backlog item.
 
 Machine-readable verdicts: state/dead-vantage-classification.json (same tick, written alongside this memo).
+## Addendum 11:0x CET — residual closure (PROJECT CLOSED, DoD MET)
+The two parked NO-EVIDENCE rows (api.svk.se, statistikdnb.pts.se) now carry verdicts:
+
+- **GONE-UNARCHIVED** for both. New evidence: (1) a THIRD independent resolver — Cloudflare DoH — returns NXDOMAIN (Status=3) for both hosts; (2) domain-scoped Wayback CDX for svk.se (matchType=domain, 8000 captures) contains ZERO api.svk hits — the subdomain was never publicly archived despite heavy parent-domain capture (caveat: 8000-row limit hit, so suggestive not exhaustive; pts.se domain CDX 503'd x3 this pass, so pts rests on resolvers + the 12-19 investigation); (3) the 12-19 ci-aggregate-ingestion-sources memo had already independently found both NXDOMAIN ('old open-API host gone' / 'portal moved/renamed, not rediscovered').
+- Verdict census now complete: DEAD-CONFIRMED 1 / MOVED 1 / ALIVE-UPSTREAM 1 / ALIVE-MISCLASSIFIED 1 / GONE-UNARCHIVED 2 / ARTIFACT 2 — every DEAD row evidence-backed. DoD MET, project CLOSED.
+- Residual backlog candidate (unchanged): split the sweep tool DEAD class into DEAD-CONFIRMED / MOVED / TLS-ARTIFACT / GONE-UNARCHIVED / NO-EVIDENCE before trusting the class again (HC-3).

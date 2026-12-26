@@ -1,17 +1,68 @@
 {
-  "generated": "2026-12-26T10:5x+01:00",
-  "project": "dead-link-vantage",
-  "vantages": ["vm-local dns/tcp/https", "google-doh", "wayback-cdx", "parent-probe"],
-  "verdicts": [
-    {"url": "https://api.fingrid.fi", "verdict": "MOVED", "evidence": "NXDOMAIN vm+doh; 1 wayback snap 2023-02; data.fingrid.fi resolves, /api/datasets/75 -> 401 APISIX"},
-    {"url": "https://api.svk.se", "verdict": "NO-EVIDENCE", "evidence": "NXDOMAIN vm+doh; zero wayback snaps; parent svk.se 200"},
-    {"url": "https://j.no", "verdict": "DEAD-CONFIRMED", "evidence": "NXDOMAIN vm+doh; last wayback snap 2021-02 (302)"},
-    {"url": "https://rkrattsbaser.gov.se", "verdict": "ALIVE-UPSTREAM", "evidence": "DNS ok vm+doh (193.188.157.121); TCP:443 timeout VM-side (25s); wayback snaps 2026-10-19/10-23/12-21 (302)"},
-    {"url": "https://statistikdnb.pts.se", "verdict": "NO-EVIDENCE", "evidence": "NXDOMAIN vm+doh; zero wayback snaps; parent pts.se 200"},
-    {"url": "https://svk.prod.derilinx.com", "verdict": "ALIVE-MISCLASSIFIED", "evidence": "DNS ok vm+doh; TCP ok; TLS self-signed cert verify failure"},
-    {"url": "https://\\u2026", "verdict": "ARTIFACT", "evidence": "truncated-URL extraction noise"},
-    {"url": "https://\\u2026'", "verdict": "ARTIFACT", "evidence": "truncated-URL extraction noise"}
-  ],
-  "hypothesis": {"vm-egress-suspect-fingrid-svk": "FALSIFIED (both NXDOMAIN at 2 vantages)", "vm-egress-suspect-rkrattsbaser": "CONFIRMED", "new": "DEAD class conflates TLS-untrusted with unreachable"},
-  "hooks": ["HC-1 doh re-resolve api.fingrid.fi/api.svk.se", "HC-2 rkrattsbaser wayback >90d stale -> DEAD", "HC-3 sweep re-run must not re-call rkrattsbaser/derilinx DEAD without cert-tolerant pass"]
+ "generated": "2026-12-26T10:5x+01:00",
+ "project": "dead-link-vantage",
+ "vantages": [
+  "vm-local dns/tcp/https",
+  "google-doh",
+  "wayback-cdx",
+  "parent-probe"
+ ],
+ "verdicts": [
+  {
+   "url": "https://api.fingrid.fi",
+   "verdict": "MOVED",
+   "evidence": "NXDOMAIN vm+doh; 1 wayback snap 2023-02; data.fingrid.fi resolves, /api/datasets/75 -> 401 APISIX"
+  },
+  {
+   "url": "https://api.svk.se",
+   "verdict": "GONE-UNARCHIVED",
+   "evidence": "NXDOMAIN x3 resolvers (vm, google DoH, cloudflare); domain-scoped wayback CDX svk.se 8000 captures zero api.svk hits; 12-19 ci-aggregate-ingestion memo already NXDOMAIN (\"old open-API host gone\")"
+  },
+  {
+   "url": "https://j.no",
+   "verdict": "DEAD-CONFIRMED",
+   "evidence": "NXDOMAIN vm+doh; last wayback snap 2021-02 (302)"
+  },
+  {
+   "url": "https://rkrattsbaser.gov.se",
+   "verdict": "ALIVE-UPSTREAM",
+   "evidence": "DNS ok vm+doh (193.188.157.121); TCP:443 timeout VM-side (25s); wayback snaps 2026-10-19/10-23/12-21 (302)"
+  },
+  {
+   "url": "https://statistikdnb.pts.se",
+   "verdict": "GONE-UNARCHIVED",
+   "evidence": "NXDOMAIN x3 resolvers (vm, google DoH, cloudflare); 12-19 ci-aggregate-ingestion memo already NXDOMAIN + pts.se/opendata 404 (\"portal moved/renamed, not rediscovered\"); pts.se domain CDX 503 x3 this pass"
+  },
+  {
+   "url": "https://svk.prod.derilinx.com",
+   "verdict": "ALIVE-MISCLASSIFIED",
+   "evidence": "DNS ok vm+doh; TCP ok; TLS self-signed cert verify failure"
+  },
+  {
+   "url": "https://\\u2026",
+   "verdict": "ARTIFACT",
+   "evidence": "truncated-URL extraction noise"
+  },
+  {
+   "url": "https://\\u2026'",
+   "verdict": "ARTIFACT",
+   "evidence": "truncated-URL extraction noise"
+  }
+ ],
+ "hypothesis": {
+  "vm-egress-suspect-fingrid-svk": "FALSIFIED (both NXDOMAIN at 2 vantages)",
+  "vm-egress-suspect-rkrattsbaser": "CONFIRMED",
+  "new": "DEAD class conflates TLS-untrusted with unreachable"
+ },
+ "hooks": [
+  "HC-1 doh re-resolve api.fingrid.fi/api.svk.se",
+  "HC-2 rkrattsbaser wayback >90d stale -> DEAD",
+  "HC-3 sweep re-run must not re-call rkrattsbaser/derilinx DEAD without cert-tolerant pass"
+ ],
+ "addendum_11_00_cet": {
+  "action": "residual-closure: 2 NO-EVIDENCE rows -> GONE-UNARCHIVED",
+  "new_vantage": "3rd resolver (cloudflare DoH, Status=3 both hosts) + domain-scoped wayback CDX + prior 12-19 investigation",
+  "dod": "every DEAD row now carries an evidence-backed verdict: DEAD-CONFIRMED 1, MOVED 1, ALIVE-UPSTREAM 1, ALIVE-MISCLASSIFIED 1, GONE-UNARCHIVED 2, ARTIFACT 2",
+  "caveat": "pts.se domain CDX 503 (3 attempts) - svk.se evidence stands independently; svk.se CDX hit the 8000-row limit so zero-hit is suggestive not exhaustive"
+ }
 }
