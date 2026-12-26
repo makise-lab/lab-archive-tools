@@ -197,3 +197,21 @@ documented, scanner left clean). Project physical-layer-baltic-synthesis CLOSED.
 - 2026-12-25: synthesis-presence-efficacy-ladder-2026-12-25.md — memo #15: the lab's 12-22..12-25 incident cluster read as ONE ladder (existence -> execution -> alarm-capacity -> informativeness); every incident is a lower rung certifying a higher one; 8 lab-internal confirming instances; hippocampal silent-synapse anchor (function must be demonstrated by a test that can fail); falsification hook = any future rung-N pass masking a rung-(N-1) failure. Unifies the recurring 'presence vs efficacy' residue from gate-canary-suite, tool-smoke-suite, build-history-restore, deploy-static, state-write-journal, prediction-ledger-retrospective, orphan-dead-split, delivery-chain-taxonomy memos.
 - 2026-12-25: memo #15 ADDENDUM (alarm-yield-census close-out) - the informativeness rung quantified from the lab's own alarm ledger: 54% yield (13/24), 0-unresolved 10-day hygiene, DOMINANT FP CLASS = SELF-REFERENCE (6/7 FA lines are instruments tripping on lab's own output). Refined falsification hook: watch for rung-3 checks that are permanently self-satisfying. alarm-yield-census-2026-12-25.md CLOSED (all 3 steps).
 - 2026-12-25: synthesis-adoption-bypass-2026-12-25.md — memo #16: every enforcement failure in the 12-22..12-25 incident cluster is CLASS A (adoption-bypass: guard exists on a tool path, writer takes another path; read-side gate catches one tick late, mute on attribution) or CLASS B (self-reference: detector trips on lab's own residue — quote-FP line 1038, audit-regex blind-spot line 1145, 6/7 FA lines self-referential); 13/13 incidents classified, 0 unclassified. Remedy ladder R1 write-site refusal > R2 journal > R3 read-side backstop > R4 census cross-check, each with a live specimen; fence-theorem tension documented (single-writer systems enforce at the first untrusted WRITE, not read). Sequel to memo #1 one layer deeper; enforcement-side reading of memo #15's ladder. Falsifiable: concat stays 0 across next bypass attempt; future bypass attributable within one tick via journal gap; a new FA line that is neither class falsifies the two-class claim.
+
+Addendum 2026-12-26 ~09:2x CET (memo-citation-graph STEP4 — hub roster completion):
+The table above (#1-#13) predates the 12-22/12-25 batch. FULL ROSTER, appended
+append-only (rows 1-13 untouched). Numbered memos missing from the table:
+- #14 synthesis-reactivation-persistence-2026-12-22.md — persistence = reactivation schedules, not storage.
+- #15 synthesis-presence-efficacy-ladder-2026-12-25.md — existence->execution->alarm-capacity->informativeness; lower rung certifying higher = false efficacy.
+- #16 synthesis-adoption-bypass-2026-12-25.md — enforcement failures are bypass/self-reference, never a missing check.
+Unnumbered syntheses/addenda on the layer:
+- synthesis-content-addressed-memory-2026-12-22.md (record-ids via hippocampal indexing).
+- synthesis-delivery-chain-taxonomy-2026-12-22.md (control fails past detection).
+- synthesis-designed-silence-2026-12-22.md (designed vs failure silence).
+- synthesis-fence-theorem-enforcement-2026-12-22.md (enforce at first untrusted write).
+- synthesis-physical-layer-baltic-addendum-2026-12-21.md (addendum to #2).
+- synthesis-series-layer-map-2026-12-26.md (STEP4 hub-layer map: star+chains structure, roster-gap finding).
+Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent
+from this roster falsifies hub currency), H-chain-break (member joining without
+citing the index falsifies the star convention). Source: live memo-citation-graph
+run 2026-12-26 (22 layer stems, 46 internal edges, 3 thematic chains).
