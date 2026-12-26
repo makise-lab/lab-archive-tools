@@ -2425,6 +2425,25 @@ def main():
     except Exception as _enj:
         print('notebook-index: WARN %s' % _enj)
 
+    # memo-citation-graph informational line (wired 2026-12-26 ~08:5x CET
+    # tick, project memo-citation-graph STEP2): the memo citation graph
+    # prints its own one-line summary (nodes/edges/hubs/orphans) once per
+    # build - graph drift becomes hourly-visible without a tick
+    # (ledger-census pattern, non-fatal).
+    try:
+        import subprocess as _spmc
+        import sys as _sysmc
+        _jmc = _spmc.run([_sysmc.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'memo-citation-graph.py'), '--summary'],
+                         capture_output=True, text=True, timeout=60)
+        if _jmc.returncode == 0 and _jmc.stdout.strip():
+            print(_jmc.stdout.strip())
+        else:
+            print('memo-citation-graph: WARN rc=%d' % _jmc.returncode)
+    except Exception as _emc:
+        print('memo-citation-graph: WARN %s' % _emc)
+
     # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
     # project falsification-board): renders state/falsification-calendar.json
     # into site/falsify.html - the calendar closed 03:0x with 11/11 watch

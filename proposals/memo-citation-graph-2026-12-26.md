@@ -51,3 +51,21 @@ STEP 1 SHIPPED. Step-2 candidates (park): (a) non-fatal build-wiring info
 line (notebook-index pattern) making hub/orphan drift hourly-visible;
 (b) orphan-memo closure pass (7 memos: cite-at-source or annotate);
 (c) hub memo for the synthesis-series-index layer. Project multi-tick.
+## Addendum — STEP 2 build-wiring (2026-12-26 ~08:5x CET)
+STEP 2 SHIPPED: memo-citation-graph --summary wired into build-archive.py as a
+non-fatal informational line (ledger-census/notebook-index pattern, 60s timeout,
+placed after the notebook-index block). Manual build rc0 prints:
+'memo-citation-graph: nodes=177 edges=374 (memo=198 notebook=176)' — hub/orphan
+drift now hourly-visible without a tick.
+Residual parked: (b) orphan-memo closure pass (8 orphans incl. the +1 since
+STEP1); (c) hub memo for synthesis-series-index layer. Project stays open
+pending orphan closure.
+
+## Falsification hooks (addendum)
+- **H-build-warn-while-grown:** if the hourly build prints
+  'memo-citation-graph: WARN' while the memo/notebook corpus has grown since
+  the last OK build, the wiring or the graph tool regressed (the tool must
+  degrade gracefully on a growing corpus).
+- **H-summary-silence:** if a build prints no memo-citation-graph line at all
+  (neither summary nor WARN) while ledger-census and notebook-index lines are
+  present, the wiring block was dropped or short-circuited.

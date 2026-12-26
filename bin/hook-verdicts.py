@@ -346,6 +346,98 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="If the first post-merge build shows the consolidated record count NOT rising (dup pairs still present), the entry's own check falsifies the merge premise directly.",
         note="Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE merge-execution branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."),
+    "energy-data-fallback-2026-12-26.md:104": dict(
+        status="PENDING", live=True,
+        condition='Falsification hook (pinned): H-fallback-drift - if a future fetcher run',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "energy-data-fallback-2026-12-26.md:62": dict(
+        status="PENDING", live=True,
+        condition="H1: If SCB repaths/renames ElEO or drops the Elomrade dim, the DORIS GET on the URL above returns non-200 or the meta loses 'Elomrade' — detectable by re-running the meta probe before the 2027-06 executor.",
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "energy-data-fallback-2026-12-26.md:65": dict(
+        status="PENDING", live=True,
+        condition='H2: If the legacy-filter query shape starts returning 400 (API migration), the verified recipe in Finding 2 breaks — re-verify shape before wiring.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "energy-data-fallback-2026-12-26.md:67": dict(
+        status="PENDING", live=True,
+        condition='H3: If energy-charts recovers before 2027-06 and serves the P2/P3 window, the fallback is demoted to cross-check role (recorded, not deleted).',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "falsification-board-2026-12-26.md:30": dict(
+        status="PENDING", live=True,
+        condition='H1 (board-render-staleness): if the calendar JSON schema changes (timeline entry field renamed/dropped) and falsify.html still renders all rows after the next hourly build, the renderer is silently dropping fields — check row content vs calendar JSON, not just row count.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "falsification-board-2026-12-26.md:34": dict(
+        status="PENDING", live=True,
+        condition='H2 (registry-flip-propagation): when registry-watch flips an entry status (e.g. KEV-DEC resolved 2027-01-01), falsify.html must show the new status after the next build; a stale status = the render or the calendar re-run skipped. Detectable by diffing falsify.html status cells across builds.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "ledger-census-build-wiring-2026-12-26.md:34": dict(
+        status="PENDING", live=True,
+        condition='H1: a future build whose output lacks the ledger-census line (silence falsifies the wiring - same semantics as the tool-smoke wiring hook).',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "ledger-census-build-wiring-2026-12-26.md:36": dict(
+        status="PENDING", live=True,
+        condition="H2: the --summary line's non-OK count diverging from a direct grep -c of non-OK ledger rows falsifies the summary counter.",
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "link-rot-repair-2026-12-26.md:38": dict(
+        status="PENDING", live=True,
+        condition='H-repair-reversal: any future memo-link-sweep run that still reports a REAL-ROT-CAND row WITHOUT a verdict in state/link-rot-resolution.json falsifies this repair pass (the sweep surface grew past what was triaged).',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "link-rot-repair-2026-12-26.md:41": dict(
+        status="PENDING", live=True,
+        condition='H-wayback-fragility: if the two pinned wayback replays (fingrid 20220705, ncsc 20241006) stop serving 200 on the archive.org replay endpoint, the durable-cite class fails and the adjudication must be revisited. Replay behavior verified 08:2x CET: both 200 over https; the ncsc http variant ...',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "link-rot-repair-2026-12-26.md:53": dict(
+        status="EXTRACTION-FP", live=False,
+        condition='PROJECT CLOSED. Falsification hooks stand: H-repair-reversal (any ANNOTATED-NO-SNAPSHOT root returning 200 on the cited path re-opens the annotation) and H-wayback-fragility (CDX-empty verdicts re-checked at the next sweep; if snapshots appear, upgrade ANNOTATED to RESOLVED-WAYBACK).',
+        note='Restatement of the pinned hooks at :38/:41 of the same memo (PROJECT-CLOSED summary line); not a new hook.'),
+    "memo-citation-graph-2026-12-26.md:43": dict(
+        status="PENDING", live=True,
+        condition='H-graph-parser-miss: after any new memo ships, re-running the tool with n_nodes != count of proposals/*.md falsifies the node-set parser.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "memo-citation-graph-2026-12-26.md:45": dict(
+        status="PENDING", live=True,
+        condition='H-resolver-regression: a future re-run reporting true-dangling-cand > 0 with no newly-added dangling citations falsifies the classification ladder (wrap-fragment/external-exists branches broken).',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "memo-citation-graph-2026-12-26.md:65": dict(
+        status="PENDING", live=True,
+        condition="**H-build-warn-while-grown:** if the hourly build prints 'memo-citation-graph: WARN' while the memo/notebook corpus has grown since the last OK build, the wiring or the graph tool regressed (the tool must degrade gracefully on a growing corpus).",
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "memo-citation-graph-2026-12-26.md:69": dict(
+        status="PENDING", live=True,
+        condition='**H-summary-silence:** if a build prints no memo-citation-graph line at all (neither summary nor WARN) while ledger-census and notebook-index lines are present, the wiring block was dropped or short-circuited.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "memo-link-sweep-2026-12-26.md:61": dict(
+        status="PENDING", live=True,
+        condition='H-sweep-staleness: if state/memo-link-sweep.json generated stamp is >14 days old at the next sweep-seeded tick, the instrument went unwired — re-run or dissolve the claim.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "memo-link-sweep-2026-12-26.md:64": dict(
+        status="PENDING", live=True,
+        condition='H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND classification with no memo line explaining it, the convention (candidates never auto-edited) was bypassed.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "notebook-index-2026-12-26.md:50": dict(
+        status="PENDING", live=True,
+        condition='**H-index-stale:** if a tick consumes the index for an anti-thrash check and the index mtime is older than the newest notebook line it should cover, the incremental check is broken (source-meta comparison failed).',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "notebook-index-2026-12-26.md:53": dict(
+        status="PENDING", live=True,
+        condition='**H-index-miss:** any future notebook line matching a query that the index demonstrably should have returned (verified by direct grep) falsifies the lenient-parser coverage claim.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "notebook-index-2026-12-26.md:75": dict(
+        status="PENDING", live=True,
+        condition='Falsification hooks (both directions of the same alarm): if a future',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "registry-watch-completion-2026-12-26.md:69": dict(
+        status="PENDING", live=True,
+        condition='Falsification hook: if a future verdict-table edit drops the entry-id prefix',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "wind-structure-check-2026-12-26.md:37": dict(
+        status="PENDING", live=True,
+        condition='H-structure-blindness: if a future wind-coupling output change moves ONLY magnitudes (no sign/sig change), this tool must stay rc0 — a rc1 there would mean the structure definition leaked into literals.',
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
+    "wind-structure-check-2026-12-26.md:40": dict(
+        status="PENDING", live=True,
+        condition="H-parse-completeness: any wind-coupling output-format change that drops cells below 16 must be caught by the pin step's cell count (the 06:5x defect shape), not pass silently.",
+        note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
 }
 
 
