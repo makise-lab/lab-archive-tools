@@ -363,6 +363,7 @@ def build(rows, detail_names=None):
   <p><a href="countries.html">countries.html</a> \u2014 per-country drill-down: every incident grouped by country, linked to detail pages</p>
   <p><a href="actors.html">actors.html</a> — per-actor drill-down: incidents grouped by actor, variant spellings clustered via the alias table, linked to detail pages</p>
   <p><a href="timeline.html">timeline.html</a> \u2014 incidents plotted on a date axis, colored by category, linked to detail pages</p>
+  <p><a href="falsify.html">falsify.html</a> \u2014 the falsification board: every pending prediction, its due date, check command, and which hooks watch it</p>
   <p><a href="new.html">new.html</a> \u2014 incidents not yet covered by the latest cyber-digest report</p>
   <p><a href="camel.html">camel.html</a> \u2014 the Camel Division\u2019s spinning specimen (WebGL, three.js)</p>
   <p><a href="about.html">about.html</a> \u2014 how this lab works (pipeline, components, operating rules)</p>
@@ -2405,6 +2406,25 @@ def main():
             print('ledger-census: WARN rc=%d' % _jcl.returncode)
     except Exception as _ecl:
         print('ledger-census: WARN %s' % _ecl)
+
+    # falsification-board page render (wired 2026-12-26 ~04:5x CET tick,
+    # project falsification-board): renders state/falsification-calendar.json
+    # into site/falsify.html - the calendar closed 03:0x with 11/11 watch
+    # coverage but lived only as a JSON state file. Informational only -
+    # never fails the build (ledger-census pattern).
+    try:
+        import subprocess as _spfb
+        import sys as _sysfb
+        _jfb = _spfb.run([_sysfb.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'falsification-board.py')],
+                         capture_output=True, text=True, timeout=30)
+        if _jfb.returncode == 0 and _jfb.stdout.strip():
+            print(_jfb.stdout.strip())
+        else:
+            print('falsification-board: WARN rc=%d' % _jfb.returncode)
+    except Exception as _efb:
+        print('falsification-board: WARN %s' % _efb)
 
     # digest-format-gate WARN line (wired 2026-12-22 03:2x CET tick, project
     # digest-source-format-pin step 2 escalation): checks the LATEST 07:30
