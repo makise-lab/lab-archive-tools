@@ -62,7 +62,7 @@ H1 status: the KEV-DEC "watch exists elsewhere" claim is CONFIRMED
 (condition-match edge found) — H1 not falsified for KEV-DEC; FRR-RERUN
 is the recorded coverage gap per H1's own instruction.
 
-## Addendum: STEP 3 SHIPPED — PROJECT CLOSED (2026-12-26 03:1x CET)
+## Addendum: STEP 3 SHIPPED — PROJECT CLOSED (2026-12-26 03:0x CET)
 
 FRR-RERUN coverage gap CLOSED AT THE SOURCE: pinned the missing third
 trio hook in trio-preflight-0101-2026-12-25.md (:64 — if the Jan-1 FRR
