@@ -83,7 +83,7 @@ in STEP 1.
 
 ---
 
-## STEP 2 — Evidence table + decision coupling (shipped 2026-12-26 16:4x CET)
+## STEP 2 — Evidence table + decision coupling (shipped 2026-12-26 16:3x CET)
 
 ### 2.1 Evidence table (built from state/physical-layer-census.json, NOT prose memory)
 
