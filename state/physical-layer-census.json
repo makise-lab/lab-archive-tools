@@ -1,0 +1,138 @@
+{
+ "generated": "2026-12-26T11:5xZ",
+ "notebook_lines_total": 1205,
+ "corpus_records": 142,
+ "corpus_categories": {
+  "sweden": 45,
+  "government": 42,
+  "vuln": 55
+ },
+ "events": {
+  "Vasa 1628 (hydrostatics)": {
+   "notebook_hits": [
+    584,
+    611
+   ],
+   "n_notebook_hits": 2,
+   "in_archive": false
+  },
+  "Hydro-Quebec 1989 GIC storm": {
+   "notebook_hits": [
+    69,
+    94,
+    117,
+    291,
+    337,
+    338,
+    345,
+    374
+   ],
+   "n_notebook_hits": 20,
+   "in_archive": false,
+   "fp_note": "regex 'GIC' matched substring of 'WebLogic' (x2); no true GIC/Quebec record in corpus"
+  },
+  "Hydro-Quebec 1998 ice storm": {
+   "notebook_hits": [
+    581,
+    593,
+    611
+   ],
+   "n_notebook_hits": 3,
+   "in_archive": false,
+   "fp_note": "regex 'GIC' matched substring of 'WebLogic' (x2); no true GIC/Quebec record in corpus"
+  },
+  "Balticconnector cut (Newnew Polar Bear)": {
+   "notebook_hits": [
+    407,
+    1197
+   ],
+   "n_notebook_hits": 2,
+   "in_archive": false
+  },
+  "C-Lion1/BCS cut (Yi Peng 3)": {
+   "notebook_hits": [
+    318,
+    407,
+    605,
+    606,
+    1197
+   ],
+   "n_notebook_hits": 5,
+   "in_archive": false
+  },
+  "EstLink/C-Lion1 recut (Eagle S)": {
+   "notebook_hits": [
+    407,
+    605,
+    606,
+    1197
+   ],
+   "n_notebook_hits": 4,
+   "in_archive": false
+  },
+  "Ventspils-Gotland cut (Bj\\+ornlas)": {
+   "notebook_hits": [
+    318,
+    1197
+   ],
+   "n_notebook_hits": 2,
+   "in_archive": false
+  },
+  "Baltic GNSS jamming/spoofing": {
+   "notebook_hits": [
+    342,
+    350,
+    354,
+    369,
+    566,
+    568,
+    570,
+    571
+   ],
+   "n_notebook_hits": 13,
+   "in_archive": false
+  },
+  "anchor drag mechanism": {
+   "notebook_hits": [
+    318,
+    407,
+    1197
+   ],
+   "n_notebook_hits": 3,
+   "in_archive": false
+  },
+  "subsea cable faults (global ~150/yr)": {
+   "notebook_hits": [
+    318
+   ],
+   "n_notebook_hits": 1,
+   "in_archive": false
+  },
+  "shadow fleet": {
+   "notebook_hits": [
+    605,
+    1010,
+    1197,
+    1198
+   ],
+   "n_notebook_hits": 4,
+   "in_archive": false
+  },
+  "stockholm blackouts / elomrade physical": {
+   "notebook_hits": [
+    571,
+    593,
+    1159,
+    1181,
+    1182
+   ],
+   "n_notebook_hits": 5,
+   "in_archive": false
+  }
+ },
+ "summary": {
+  "events_researched_in_notebook": 12,
+  "events_holdable_in_archive": 0,
+  "fp_corrected": "1 initial archive hit (Quebec/GIC) was substring FP; corrected to 0"
+ }
+}
