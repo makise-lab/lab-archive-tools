@@ -55,6 +55,37 @@ def endpoint_ok(url='http://192.168.1.10:8080/', timeout=5):
         return 'UNREACHABLE (%s)' % type(e).__name__
 
 
+def disk_ok(path='/', threshold=85):
+    """STEP 2a check: root disk over threshold? (stdlib only, no subprocess)"""
+    try:
+        st = os.statvfs(path)
+        total = st.f_blocks * st.f_frsize
+        free = st.f_bfree * st.f_frsize
+        used_pct = 100.0 * (total - free) / total if total else 0.0
+        flag = 'OVER' if used_pct > threshold else 'ok'
+        return 'root %.0f%% used (%s >%d%%)' % (used_pct, flag, threshold), used_pct > threshold
+    except OSError as e:
+        return 'UNREADABLE (%s)' % type(e).__name__, True
+
+
+def services_ok(units=('lab-archive.service', 'lab-archive-build.timer')):
+    """STEP 2a check: are the lab-archive units active? Reads systemctl output."""
+    import subprocess
+    out = []
+    bad = False
+    for u in units:
+        try:
+            r = subprocess.run(['systemctl', 'is-active', u],
+                               capture_output=True, text=True, timeout=10)
+            state = r.stdout.strip()
+        except Exception as e:
+            state = 'ERR:%s' % type(e).__name__
+        out.append('%s=%s' % (u, state))
+        if state != 'active':
+            bad = True
+    return ', '.join(out), bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--db', default=DB_DEFAULT)
@@ -63,6 +94,10 @@ def main():
 
     print('pause file :', pause_state(a.pause))
     print('llm host   :', endpoint_ok())
+    dmsg, dbad = disk_ok()
+    print('disk       :', dmsg)
+    smessage, sbad = services_ok()
+    print('services   :', smessage)
     print()
 
     if not os.path.exists(a.db):
@@ -102,6 +137,17 @@ def main():
             (rows[0][1][:16] + 'Z') if rows else 'never',
             streak,
             ('  last err: ' + last_err[:40]) if streak and last_err else ''))
+    print()
+    health_msgs = []
+    if dbad:
+        health_msgs.append('disk over threshold')
+    if sbad:
+        health_msgs.append('service(s) not active')
+    if health_msgs:
+        print('VERDICT:', 'ALL JOBS FAILING — provider/network down?' if failing == len(JOBS)
+              else ('%d/%d jobs with open failure streaks' % (failing, len(JOBS))) if failing
+              else 'all jobs have a recent success', '| HEALTH:', '; '.join(health_msgs))
+        return 1
     print()
     print('VERDICT:', 'ALL JOBS FAILING — provider/network down?' if failing == len(JOBS)
           else ('%d/%d jobs with open failure streaks' % (failing, len(JOBS)))
