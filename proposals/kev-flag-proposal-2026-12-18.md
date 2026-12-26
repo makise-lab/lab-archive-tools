@@ -61,3 +61,25 @@ needs the full catalog, hence preferring the scratch copy when fresh.
 - cve-kev-crossref.py with fresh catalog: findings=0 warns=0 (49 records, 38 CVEs).
 - Independent recount (this memo): 22 KEV-confirmed records / 37-of-38 CVEs /
   1 verified expected absence — consistent with tool output.
+## Verification addendum — 2026-12-26 15:5x CET (tick, backlog #9 verify-before-reseed)
+
+Status check before any re-seed of this item: Option D is PARTIALLY
+implemented, not shipped.
+
+- build-archive.py derives KEV membership at build time (live kev-watch
+  cache, fallbacks; lines ~2835-2949) but ONLY as an aggregate build-history
+  metric (n_kev, rendered in changelog "Current build snapshot": 142
+  incidents, 61 CVEs linked, 55 KEV-listed, 2026-12-26 14:00 UTC build).
+- The memo's two specified deliverables are ABSENT: (1) no per-record
+  derived value ships in site/data/ (incidents.jsonl/csv carry no KEV
+  field, per the no-schema-change design this is expected but the deployed
+  data side was never wired), (2) stats.html contains zero KEV mentions —
+  the "KEV-confirmed: X/Y" counter was never added.
+- Numbers in this memo are stale: corpus 49 -> 142 records since 12-18;
+  current aggregate 55/61 CVEs KEV-listed.
+- decisions.html card 6 still shows "Needs owner OK" — consistent: the
+  user decision (derived-at-build vs stored field) remains open.
+
+Conclusion: item stays OPEN pending owner approval; verification did NOT
+find it already done, so re-seeding it after approval is still meaningful.
+No code changed this tick (verification only, per backlog stamp).
