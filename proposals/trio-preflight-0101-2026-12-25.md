@@ -68,3 +68,27 @@ Falsification hooks:
   branch for adjudication. (Pinned 2026-12-26 by falsification-calendar
   step 3: this memo previously covered only 2 of the 3 trio entries;
   FRR-RERUN had no hook watch anywhere.)
+
+## Addendum: 2026-12-26 12:46 CET — full-chain rehearsal 6 days out (project trio-executor-rehearsal-0101)
+
+Live `python3 trio-executor.py` (default fail-loud mode) on the CURRENT corpus
+and CURRENT endpoints: **rc0, 4/4 checks green, 20.8s**.
+
+- KEV-DEC rc0: Dec-2026 = 57 additions (monotonic growth from the 51 recorded
+  at the 12-24 dry-run; preflight already recorded 57 at 12-25). YTD 383 vs
+  20 same-window last year. Falsification branch (<51) still unreachable.
+- SC-CONC rc0: HHI 0.0236 over 112 domains, verdict NOISE — third consecutive
+  reading inside the NOISE class (0.0264 12-24 / 0.0231 12-25 / 0.0236 today).
+  Stable; the Jan-1 window reading remains the formal verdict.
+- FRR-RERUN rc0: backfill idempotent (all computed months dedup-skipped,
+  0 new — correct, December completes Jan 1); frr-trend reproduces the
+  12-24 baseline EXACTLY (SE1/up +1.10/mo etc.).
+- Endpoint audit: cif SVK_DATASET_URL already points at data.svk.se (the
+  11:36 MOVED-ADJUDICATED finding landed at source via the energy-fallback
+  project); the EC 503 outage touches the wind-share lane only, not the FRR
+  fetch path. No endpoint drift found.
+
+Verdict: executor day 2027-01-01 is a formality — one command, verified
+end-to-end twice (12-24 dry-run, 12-26 live) on growing corpora with zero
+defect-class drift. Registry untouched (read-only by design; recheck still
+11 pending / 0 due after the run).
