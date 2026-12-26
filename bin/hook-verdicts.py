@@ -490,6 +490,54 @@ VERDICTS = {
         status="EXTRACTION-FP", live=False,
         condition='Prose cross-reference at memo line 125 to the H1/H2 hooks pinned at physical-layer-blindspot-census-2026-12-26.md:55/58; not a self-contained hook of its own.',
         note='Coverage-drift repair #5 (2026-12-26 14:5x CET tick): the 12:0x addendum text was itself extracted as a hook item one tick after the verdict table was finalized - the addendum-about-pin class; the pinned H1/H2 verdicts at :55/:58 are the live ones.'),
+
+    # --- coverage-drift repair #6 (2026-12-26 16:5x CET tick): 11 items shipped
+    #     today without pins; pinned here per the physical-layer-synthesis STEP3
+    #     plan + residue backfill. ---
+    "physical-layer-synthesis-2026-12-26.md:15": dict(
+        status="EXTRACTION-FP", live=False,
+        condition='DoD-sentence fragment "a measurement (not an assertion); falsification hooks pinned; series-index" - not self-contained.',
+        note='The DoD line at memo :15 mentions "falsification hooks pinned"; the real hooks are H17-1/2/3 at :54/:58/:63.'),
+    "physical-layer-synthesis-2026-12-26.md:54": dict(
+        status="PENDING", live=True,
+        condition='H17-1 chain-completeness: if any artifact #1-#7 in the STEP-1 inventory is found to contain a physical-layer claim NOT covered by the memo inventory, the chain inventory is stale (rerun: grep notebook for physical-layer event notes vs the census event list).',
+        note='Pinned at STEP 3 (2026-12-26 16:5x CET tick) as the memo directs; draft hooks at :54/:58/:63 moved to the curated table.'),
+    "physical-layer-synthesis-2026-12-26.md:58": dict(
+        status="PENDING", live=True,
+        condition='H17-2 coupling-survival: if a future corpus growth makes any physical-layer event archivable under the CURRENT taxonomy {sweden,government,vuln} without a category decision (e.g. a digest incident both vuln-shaped AND physical), the 0/12 measurement is falsified and the representation-capacity claim weakens to "mostly unarchivable".',
+        note='Pinned at STEP 3 (2026-12-26 16:5x CET tick).'),
+    "physical-layer-synthesis-2026-12-26.md:63": dict(
+        status="PENDING", live=True,
+        condition='H17-3 decision-decoupling: if the user approves R1 role=vessel but the category-scope thread stays parked and a later tick shows vessel events STILL unarchivable, the coupling claim is confirmed in the strong form (role alone insufficient). Fires on observation, not action.',
+        note='Pinned at STEP 3 (2026-12-26 16:5x CET tick).'),
+    "sidecar-coverage-gate-2026-12-26.md:49": dict(
+        status="PENDING", live=True,
+        condition='H1 wiring: if a future digest batch adds a new actor string and the next hourly build prints NO sidecar-coverage line, the build-archive wiring is broken.',
+        note='Residue backfill (2026-12-26 16:5x CET tick): memo shipped 14:17 with hooks unpinned; the 13:17 DRIFT-branch dogfood proved the wiring once, this hook keeps it honest.'),
+    "sidecar-coverage-gate-2026-12-26.md:51": dict(
+        status="PENDING", live=True,
+        condition='H2 matching-bug: if the tool reports CLEAN while a hand count of corpus actors vs sidecar keys disagrees, the normalization/matching is buggy (VARIANT-CAND containment requires len>=4 and one-way substring - check misses there first).',
+        note='Residue backfill (2026-12-26 16:5x CET tick).'),
+    "sidecar-coverage-gate-2026-12-26.md:54": dict(
+        status="PENDING", live=True,
+        condition='H3 24h-SLA: a WARN ledger row with gate="sidecar-coverage" never followed by an adjudication within 24h means the detect-without-enforce pattern has moved one layer (alarm exists, executor does not) - same class as the 12-22 falsification-delivery-wiring finding.',
+        note='Residue backfill (2026-12-26 16:5x CET tick); this is the memo\'s standing check.'),
+    "state-backup-ring-2026-12-26.md:49": dict(
+        status="PENDING", live=True,
+        condition='H1 ring-integrity: at any build, `state-backup.py --verify` rc0. A build where verify FAILs while the build itself rc0\'d = wiring defect.',
+        note='Residue backfill (2026-12-26 16:5x CET tick); H1 was operationalized in tool-smoke LOCAL manifest at STEP 2 (15:31), this verdict keeps the memo-side hook trackable.'),
+    "state-backup-ring-2026-12-26.md:51": dict(
+        status="PENDING", live=True,
+        condition='H2 corrupt-capture: break state.json between builds -> next build\'s ring contains a -CORRUPT member AND the corrupt/ dir grows. If corrupt/ stays empty after a known-bad write, the branch is dead.',
+        note='Residue backfill (2026-12-26 16:5x CET tick).'),
+    "state-backup-ring-2026-12-26.md:54": dict(
+        status="PENDING", live=True,
+        condition='H3 restore-fidelity: after any real restore, key counts of the restored file == pre-incident values from the notebook line that logged it.',
+        note='Residue backfill (2026-12-26 16:5x CET tick).'),
+    "memo-staleness-census-2026-12-24.md:89": dict(
+        status="PENDING", live=True,
+        condition='If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the "(N docs)" claim regex was silently dropped.',
+        note='Residue backfill (2026-12-26 16:5x CET tick): hook predates the 13:46 all-memos run; that run reported STALE-by-22 on all 3 surfaces (not NO-CLAIMS), so the condition has not fired. The 13:46 notebook line already records the NO-CLAIMS=regex-dropped reading.'),
 }
 
 

@@ -1,9 +1,10 @@
-# Memo #17 (draft, STEP 2): the physical layer of cyber — measured
+# Memo #17 (STEP 3 SHIPPED): the physical layer of cyber — measured
 
 Project: physical-layer-synthesis (multi-tick, seeded 2026-12-26 16:16 CET)
-Status: STEP 2 SHIPPED (evidence table from census json + vessel classification
-rows + 2x2 decision-coupling matrix + recommendation paragraph).
-STEP 3 (next tick): series-index addendum + hooks pinned in hook-verdicts.py + mirror sync.
+Status: COMPLETE. STEP 2 (16:32): evidence table + vessel rows + 2x2 coupling
+matrix + recommendation. STEP 3 (16:5x): series-index addendum appended +
+hooks H17-1/2/3 pinned in hook-verdicts.py (coverage-drift repair #6,
+109/109 COMPLETE rc0) + mirror synced + gh-api verified.
 
 Goal: unify the physical-layer evidence chain into ONE decision-grade memo.
 Memo #2 (2026-12-18) asserted the taxonomy blind spot; five artifacts have

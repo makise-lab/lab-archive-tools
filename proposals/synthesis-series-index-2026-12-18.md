@@ -215,3 +215,22 @@ Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent
 from this roster falsifies hub currency), H-chain-break (member joining without
 citing the index falsifies the star convention). Source: live memo-citation-graph
 run 2026-12-26 (22 layer stems, 46 internal edges, 3 thematic chains).
+
+Addendum 2026-12-26 16:5x CET (memo #17 physical-layer-synthesis CLOSED):
+- 2026-12-26: physical-layer-synthesis-2026-12-26.md — memo #17: the
+  physical layer of the lab corpus unified into ONE decision-grade memo.
+  7-artifact evidence chain (assertion -> addendum -> verification ->
+  classification -> measurement -> priced decision) inventoried; 12/12
+  physical-layer events researched, 0/12 holdable under {sweden,government,
+  vuln} (census json read directly, not prose memory); 4 vessel events =
+  ONE mechanism (anchor drag) + ONE geography (Baltic approaches) needing
+  a 6th actor-role enum absent from R1 sidecar DRAFT; 2x2 decision-coupling
+  matrix (category A/B x R1 role=vessel): B-alone inert (window-scope),
+  vessel-alone partial - the category-scope and R1 approvals are COUPLED,
+  no single option makes the vessel class fully representable.
+  Recommendation for the decision-binder lane: A + R1 role=vessel is the
+  coherent zero-cost pair. Unifies the 12-18 memo #2 thread parked since
+  12-18. Falsification hooks H17-1 (chain-completeness), H17-2
+  (coupling-survival), H17-3 (decision-decoupling) pinned in
+  hook-verdicts.py at :54/:58/:63 (coverage-drift repair #6: 109/109
+  COMPLETE). Project CLOSED - all 3 steps done.
