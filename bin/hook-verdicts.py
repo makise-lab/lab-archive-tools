@@ -260,6 +260,20 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound.",
         note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live."),
+    "trio-preflight-0101-2026-12-25.md:64": dict(
+        status="PENDING", live=True,
+        condition="If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch.",
+        note="Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live."),
+
+    # --- falsification-calendar (H1/H2 pinned in the step-1 memo) ---
+    "falsification-calendar-2026-12-25.md:31": dict(
+        status="FIRED", live=False,
+        condition="If step 2 shows ANY pending registry entry with zero watchers under the extended join, the 'watch exists elsewhere' claim is falsified for that entry; record as coverage gap.",
+        note="FIRED 2026-12-25 16:5x: FRR-RERUN found with zero watchers under the extended join; recorded as coverage gap per the hook's own instruction (not papered over). KEV-DEC branch CONFIRMED (condition-match edge found). Gap closed 2026-12-26 by pinning trio-preflight:64."),
+    "falsification-calendar-2026-12-25.md:34": dict(
+        status="PENDING", live=True,
+        condition="If a hook-verdicts refresh drops a live hook whose memo is a registry source, the calendar must change on the next run; a calendar unchanged across a verdict refresh falsifies the join wiring.",
+        note="Pinned 2026-12-25 step 1. Verification owed by falsification-calendar step 3: verdict refresh + calendar re-run must visibly change output (live_hook_count, watch edges, coverage)."),
 
     # --- hook-registry-census (prose mentions in Goal/DoD, not pinned hooks) ---
     "hook-registry-census-2026-12-25.md:7": dict(

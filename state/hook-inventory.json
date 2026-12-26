@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-25T15:04:23Z",
+ "generated": "2026-12-26T02:01:18Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 52,
+ "total": 55,
  "sections": 7,
  "inline": 29,
  "fired_heuristic": 4,
@@ -131,6 +131,20 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook: any future digest record dedicated to a default-credential"
+  },
+  {
+   "file": "falsification-calendar-2026-12-25.md",
+   "line": 31,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1: if step 2 shows ANY pending registry entry with zero watchers under the\n  extended join, the \"watch exists elsewhere\" claim is falsified for that\n  entry; record as coverage gap, do not paper over."
+  },
+  {
+   "file": "falsification-calendar-2026-12-25.md",
+   "line": 34,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H2: if a hook-verdicts refresh drops a live hook whose memo is a registry\n  source, the calendar must change on the next run (stale-join detector);\n  a calendar unchanged across a verdict refresh falsifies the join wiring."
   },
   {
    "file": "gate-coverage-map-2026-12-24.md",
@@ -369,6 +383,13 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231,\n  the 7-day gap materially moved concentration — note the corpus-growth\n  confound in the resolution record."
+  },
+  {
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 64,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +\n  frr-trend) shows the December 2026 window still empty or unchanged after\n  the production fetcher has run, the \"December window expected to GROW\"\n  premise is falsified — record it and reopen the demoted SOURCE-VACUOUS\n  branch for adjudication. (Pinned 2026-12-26 by falsification-calendar\n  step 3: this memo previously covered only 2 of the 3 trio entries;\n  FRR-RERUN had no hook watch anywhere.)"
   }
  ]
 }

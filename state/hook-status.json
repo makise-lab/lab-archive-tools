@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25T15:15:45Z",
+ "generated": "2026-12-26T02:01:38Z",
  "tool": "hook-status.py step2 (notebook cross-ref)",
- "total": 52,
- "candidates": 52,
+ "total": 55,
+ "candidates": 54,
  "results": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -816,6 +816,42 @@
    "hook_excerpt": "Falsification hook: any future digest record dedicated to a default-credential"
   },
   {
+   "file": "falsification-calendar-2026-12-25.md",
+   "line": 31,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "calendar"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "NO-EVIDENCE",
+   "evidence_top3": [],
+   "hook_excerpt": "- H1: if step 2 shows ANY pending registry entry with zero watchers under the\n  extended join, the \"watch exists elsewhere\" claim is falsified for that\n  entry; record as coverage gap, do not paper ov"
+  },
+  {
+   "file": "falsification-calendar-2026-12-25.md",
+   "line": 34,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "calendar",
+    "hook-verdicts",
+    "stale-join"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1167,
+     "date": "2026-12-25",
+     "tokens": [
+      "calendar",
+      "hook-verdicts"
+     ],
+     "excerpt": "2026-12-25 16:32 CET | tick | project | falsification-calendar STEP1 SHIPPED (new multi-tick project, menu-e/f): bin/falsification-calendar.py joins prediction-registry (11 pending"
+    }
+   ],
+   "hook_excerpt": "- H2: if a hook-verdicts refresh drops a live hook whose memo is a registry\n  source, the calendar must change on the next run (stale-join detector);\n  a calendar unchanged across a verdict refresh fa"
+  },
+  {
    "file": "gate-coverage-map-2026-12-24.md",
    "line": 63,
    "memo_date": "2026-12-24",
@@ -1065,6 +1101,15 @@
       "hardening"
      ],
      "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    },
+    {
+     "line": 1165,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:16 CET | tick | menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution cla"
     }
    ],
    "hook_excerpt": "1. If the hardened extractor LOSES any key that the 36-item inventory had\n   (other than the 5 intentional heading→list-item replacements), the\n   refactor regressed. Verified by set-diff against the "
@@ -1101,6 +1146,15 @@
       "hardening"
      ],
      "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    },
+    {
+     "line": 1165,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:16 CET | tick | menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution cla"
     }
    ],
    "hook_excerpt": "2. If `hook-verdicts.py` ever reports coverage ≠ COMPLETE against the\n   47-item inventory, the verdict table and extractor have drifted apart\n   (build-gate alarm is wired non-fatal for exactly this)"
@@ -1126,6 +1180,15 @@
       "hardening"
      ],
      "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    },
+    {
+     "line": 1165,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:16 CET | tick | menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution cla"
     }
    ],
    "hook_excerpt": "3. If a future memo's hook list is extracted with WRONG line attribution\n   (continuation-join bug), the item text will not match the memo at that\n   line — spot-checkable."
@@ -1160,6 +1223,15 @@
       "hook-inventory"
      ],
      "excerpt": "2026-12-25 15:16 CET | tick | menu-e | hook-registry-census step1 SHIPPED (new multi-tick project): bin/hook-inventory.py extracts all falsification hooks from proposals/*.md -> st"
+    },
+    {
+     "line": 1165,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:16 CET | tick | menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution cla"
     }
    ],
    "hook_excerpt": "Make `bin/hook-inventory.py` extract every pinned falsification hook as its own"
@@ -1183,6 +1255,15 @@
       "hardening"
      ],
      "excerpt": "2026-12-25 16:04 CET | tick | project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now ex"
+    },
+    {
+     "line": 1165,
+     "date": "2026-12-25",
+     "tokens": [
+      "extraction",
+      "hardening"
+     ],
+     "excerpt": "2026-12-25 16:16 CET | tick | menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution cla"
     }
    ],
    "hook_excerpt": "(bold `**Falsification hooks (pinned):**` and plain `Falsification hooks:`"
@@ -2298,6 +2379,16 @@
      "excerpt": "2026-12-25 15:02 CET | tick | menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the 2027-01-01 registry trio - KEV-DEC monotonic-PRE-RESOLVED (Dec count 5"
     },
     {
+     "line": 1168,
+     "date": "2026-12-25",
+     "tokens": [
+      "kev-dec",
+      "preflight",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 16:46 CET | tick | project | falsification-calendar STEP2 SHIPPED (multi-tick): extended join in falsification-calendar.py - 3 watch-edge classes (source-memo / referenc"
+    },
+    {
      "line": 1126,
      "date": "2026-12-25",
      "tokens": [
@@ -2337,6 +2428,16 @@
      "excerpt": "2026-12-25 15:02 CET | tick | menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the 2027-01-01 registry trio - KEV-DEC monotonic-PRE-RESOLVED (Dec count 5"
     },
     {
+     "line": 1168,
+     "date": "2026-12-25",
+     "tokens": [
+      "preflight",
+      "sc-conc",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 16:46 CET | tick | project | falsification-calendar STEP2 SHIPPED (multi-tick): extended join in falsification-calendar.py - 3 watch-edge classes (source-memo / referenc"
+    },
+    {
      "line": 1126,
      "date": "2026-12-25",
      "tokens": [
@@ -2344,18 +2445,64 @@
       "trio"
      ],
      "excerpt": "2026-12-25 06:25 CET | tick | menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 registry window opens in 7 days; pre-verified all 4 due check commands dr"
-    },
-    {
-     "line": 1127,
-     "date": "2026-12-25",
-     "tokens": [
-      "sc-conc",
-      "trio"
-     ],
-     "excerpt": "2026-12-25 06:31 CET | tick | menu-e | trio-check-dryrun step2 SHIPPED+PROJECT CLOSED (multi-tick): memo finalized - DoD verified item-by-item (4/4 checks rc0 recorded, 3 early sig"
     }
    ],
    "hook_excerpt": "- If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231,\n  the 7-day gap materially moved concentration — note the corpus-growth\n  confound in the resolution record."
+  },
+  {
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 64,
+   "memo_date": "2026-12-25",
+   "tokens": [
+    "0101",
+    "falsification-calendar",
+    "frr-rerun",
+    "frr-trend",
+    "preflight",
+    "re-run",
+    "source-vacuous",
+    "svk-frr-backfill",
+    "trio"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1160,
+     "date": "2026-12-25",
+     "tokens": [
+      "0101",
+      "frr-rerun",
+      "frr-trend",
+      "preflight",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 15:02 CET | tick | menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the 2027-01-01 registry trio - KEV-DEC monotonic-PRE-RESOLVED (Dec count 5"
+    },
+    {
+     "line": 1126,
+     "date": "2026-12-25",
+     "tokens": [
+      "frr-rerun",
+      "frr-trend",
+      "svk-frr-backfill",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 06:25 CET | tick | menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 registry window opens in 7 days; pre-verified all 4 due check commands dr"
+    },
+    {
+     "line": 1167,
+     "date": "2026-12-25",
+     "tokens": [
+      "falsification-calendar",
+      "preflight",
+      "re-run",
+      "trio"
+     ],
+     "excerpt": "2026-12-25 16:32 CET | tick | project | falsification-calendar STEP1 SHIPPED (new multi-tick project, menu-e/f): bin/falsification-calendar.py joins prediction-registry (11 pending"
+    }
+   ],
+   "hook_excerpt": "- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +\n  frr-trend) shows the December 2026 window still empty or unchanged after\n  the production fetcher has run, the \"December window ex"
   }
  ]
 }

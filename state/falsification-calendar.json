@@ -1,0 +1,178 @@
+{
+ "generated": "2026-12-26T02:01:43Z",
+ "tool": "falsification-calendar.py step1 (registry x hook-registry join)",
+ "timeline": [
+  {
+   "deadline": "2027-01-01",
+   "id": "KEV-DEC",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "kev-cadence-archaeology-2026-12-19.md",
+   "check": "bin/kev-cadence.py (single command)",
+   "watching_hooks": [
+    "trio-preflight-0101-2026-12-25.md:58"
+   ],
+   "watch_edges": [
+    {
+     "class": "condition-match",
+     "hook": "trio-preflight-0101-2026-12-25.md:58"
+    }
+   ],
+   "watch_coverage": "hook"
+  },
+  {
+   "deadline": "2027-01-01",
+   "id": "FRR-RERUN",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "reserve-market-trend-test-2026-12-19.md",
+   "check": "bin/svk-frr-backfill.py && bin/frr-trend.py (single command; frr-trend default window auto-extends to include 2026-12 once the production fetcher ingests it)",
+   "watching_hooks": [
+    "trio-preflight-0101-2026-12-25.md:64"
+   ],
+   "watch_edges": [
+    {
+     "class": "condition-match",
+     "hook": "trio-preflight-0101-2026-12-25.md:64"
+    }
+   ],
+   "watch_coverage": "hook"
+  },
+  {
+   "deadline": "2027-01-01",
+   "id": "SC-CONC",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "source-concentration-audit-2026-12-21.md",
+   "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
+   "watching_hooks": [
+    "trio-preflight-0101-2026-12-25.md:61"
+   ],
+   "watch_edges": [
+    {
+     "class": "condition-match",
+     "hook": "trio-preflight-0101-2026-12-25.md:61"
+    }
+   ],
+   "watch_coverage": "hook"
+  },
+  {
+   "deadline": "2027-02-01",
+   "id": "WIND-P1",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "wind-coupling-test-2026-12-21.md",
+   "check": "bin/wind-coupling.py --p1 (single command; see deadline_note)",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  },
+  {
+   "deadline": "2027-06-01",
+   "id": "WIND-P2",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "wind-coupling-test-2026-12-21.md",
+   "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  },
+  {
+   "deadline": "2027-06-01",
+   "id": "WIND-P3",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "wind-coupling-test-2026-12-21.md",
+   "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  },
+  {
+   "deadline": "2027-07-01",
+   "id": "BALT-NBCC-SE",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "baltic-ci-comparison-2026-12-21.md",
+   "check": "manual source check: RIA, CERT.LV, Swedish MCF/DigMCF, NBCC channels (member-list/announcement survey)",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  },
+  {
+   "deadline": "2028-01-01",
+   "id": "NORD-DK-AAR",
+   "status": "PENDING",
+   "blocked_on": null,
+   "source": "nordic-ci-comparison-2026-12-21.md",
+   "check": "manual source check: Energinet/Energistyrelsen/Brs published documents (web survey)",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  }
+ ],
+ "event_driven": [
+  {
+   "id": "P-GAP",
+   "status": "PENDING",
+   "source": "coverage-inclusion-lag-2026-12-21.md",
+   "check": "bin/inclusion-lag.py (single command; prints P-GAP PASS/FAIL)",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  },
+  {
+   "id": "CONSOL-MERGE",
+   "status": "BLOCKED-USER",
+   "source": "synthesis-consolidation-memory-economy-2026-12-19.md",
+   "check": "build line 'citation-index: N recs - consolidated=X thin=Y orphan=Z'",
+   "watching_hooks": [],
+   "watch_edges": [],
+   "watch_coverage": "registry-only"
+  },
+  {
+   "id": "CONSOL-CHAIN",
+   "status": "PENDING",
+   "source": "consolidation-synthesis-2026-12-25.md",
+   "check": "bin/coldread-probe.py (single command; rc0 = chain holds)",
+   "watching_hooks": [
+    "consolidation-synthesis-2026-12-25.md:126"
+   ],
+   "watch_edges": [
+    {
+     "class": "source-memo",
+     "hook": "consolidation-synthesis-2026-12-25.md:126"
+    }
+   ],
+   "watch_coverage": "hook"
+  }
+ ],
+ "live_hook_count": 28,
+ "hooks_by_memo": {
+  "actor-vocab-drift-2026-12-22.md": 1,
+  "baseline-clobber-guard-2026-12-25.md": 3,
+  "consolidation-synthesis-2026-12-25.md": 1,
+  "default-credential-longtail-2026-12-18.md": 1,
+  "falsification-calendar-2026-12-25.md": 1,
+  "gate-coverage-map-2026-12-24.md": 1,
+  "hook-extraction-hardening-2026-12-25.md": 3,
+  "notebook-activity-profile-2026-12-24.md": 1,
+  "notebook-append-journal-2026-12-25.md": 3,
+  "orphan-state-cleanup-2026-12-25.md": 2,
+  "state-surface-contract-repair-2026-12-24.md": 1,
+  "state-write-adoption-bypass-2026-12-25.md": 1,
+  "surface-drift-guard-2026-12-25.md": 3,
+  "synthesis-presence-efficacy-ladder-2026-12-25.md": 1,
+  "tool-smoke-suite-2026-12-25.md": 2,
+  "trio-preflight-0101-2026-12-25.md": 3
+ },
+ "coverage_summary": {
+  "entries_with_watch": 4,
+  "entries_total": 11,
+  "edge_class_counts": {
+   "condition-match": 3,
+   "source-memo": 1
+  }
+ }
+}

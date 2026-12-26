@@ -61,3 +61,10 @@ Falsification hooks:
 - If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231,
   the 7-day gap materially moved concentration — note the corpus-growth
   confound in the resolution record.
+- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +
+  frr-trend) shows the December 2026 window still empty or unchanged after
+  the production fetcher has run, the "December window expected to GROW"
+  premise is falsified — record it and reopen the demoted SOURCE-VACUOUS
+  branch for adjudication. (Pinned 2026-12-26 by falsification-calendar
+  step 3: this memo previously covered only 2 of the 3 trio entries;
+  FRR-RERUN had no hook watch anywhere.)

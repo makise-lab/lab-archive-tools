@@ -61,3 +61,39 @@ TRUE COVERAGE (measured, replaces the step-1 disjointness reading):
 H1 status: the KEV-DEC "watch exists elsewhere" claim is CONFIRMED
 (condition-match edge found) — H1 not falsified for KEV-DEC; FRR-RERUN
 is the recorded coverage gap per H1's own instruction.
+
+## Addendum: STEP 3 SHIPPED — PROJECT CLOSED (2026-12-26 03:1x CET)
+
+FRR-RERUN coverage gap CLOSED AT THE SOURCE: pinned the missing third
+trio hook in trio-preflight-0101-2026-12-25.md (:64 — if the Jan-1 FRR
+re-run shows the December window still empty/unchanged after the
+production fetcher has run, the "expected to GROW" premise is falsified
+and the demoted SOURCE-VACUOUS branch reopens). Inventory re-extracted
+(52->55: +FRR hook, +the two hooks this memo had pinned at :31/:34 that
+were never verdict-covered), verdicts added for all three
+(falsification-calendar:31 = FIRED — H1's own instruction was executed
+on 12-25; :34 = PENDING live; trio-preflight:64 = PENDING live),
+coverage COMPLETE rc0, hook-status refreshed.
+
+TRUE COVERAGE NOW 4/11: FRR-RERUN joins KEV-DEC and SC-CONC via
+condition-match (the new hook names the entry id), CONSOL-CHAIN via
+source-memo. The 2027-01-01 trio is now FULLY watched by the hook
+registry — the preflight memo's 2/3 coverage defect is repaired, not
+worked around.
+
+H2 STALE-JOIN DETECTOR VERIFIED BOTH DIRECTIONS:
+- ADD direction: the verdict refresh above changed the calendar on the
+  next run (26->28 live hooks; coverage 3/11->4/11; FRR-RERUN gained
+  its edge). A calendar unchanged across that refresh would have
+  falsified the wiring; it changed. H2 not falsified.
+- DROP direction (the literal H2 scenario): removing the live
+  consolidation-synthesis hook (a registry source memo) from
+  hook-verdicts.json dropped CONSOL-CHAIN to registry-only and coverage
+  to 3/11; restoring via hook-verdicts.py (the authoritative table)
+  restored 4/11. The join re-reads its sources on every run; no stale
+  cache exists.
+
+DoD met: calendar joins both surfaces with true coverage per entry;
+zero-watcher entries recorded as gaps (H1 fired and was resolved);
+hook-status refresh visibly changes calendar output (H2 verified);
+memo + mirror synced. PROJECT CLOSED.
