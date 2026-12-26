@@ -38,9 +38,15 @@ LIVE = HOME / 'lab-archive'
 MIRROR = HOME / 'github-staging' / 'lab-archive-tools'
 
 # (live subdir, mirror subdir, file suffix)
+# 2026-12-26 13:2x CET tick: added .json to proposals - the R1 sidecar
+# JSON (actor-roles-draft) drifted 40->49 roles at the 13:03 sidecar-
+# drift-refresh milestone while the gate only watched .md/.py, so the
+# drift was invisible to the hourly build line. Lesson: every file class
+# a milestone ships must be in CHECK_DIRS, not just the prose class.
 CHECK_DIRS = [
     ('bin', 'bin', '.py'),
     ('proposals', 'proposals', '.md'),
+    ('proposals', 'proposals', '.json'),
 ]
 
 
@@ -93,7 +99,11 @@ def main():
                          if p.suffix == suffix and p.is_file()}
             for name in sorted(mir_files - set(live_files)):
                 findings.append(('ORPHAN-IN-MIRROR', '%s/%s' % (msub, name)))
-        per_dir[lsub] = {'live': len(live_files), 'matched': matched}
+        # key must be suffix-qualified: two CHECK_DIRS entries can share
+        # one lsub (proposals .md + .json since 2026-12-26); a bare lsub
+        # key let the second entry clobber the first in the summary.
+        per_dir['%s%s' % (lsub, suffix)] = {'live': len(live_files),
+                                            'matched': matched}
 
     # ---- Pages repo (sweden-vuln-map): dissolved 2026-12-22, checks removed
     # (builder byte-compare + index feed-payload compare are gone with it)
