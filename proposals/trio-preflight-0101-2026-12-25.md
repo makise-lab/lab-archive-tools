@@ -92,3 +92,28 @@ Verdict: executor day 2027-01-01 is a formality — one command, verified
 end-to-end twice (12-24 dry-run, 12-26 live) on growing corpora with zero
 defect-class drift. Registry untouched (read-only by design; recheck still
 11 pending / 0 due after the run).
+
+### Addendum 2 2026-12-27 15:3x CET — five-days-out re-verification (tick)
+
+All three check commands re-run live (fresh corpus + endpoints):
+
+- KEV-DEC rc0: Dec-2026 = 57 (flat vs 12-25/12-26 readings; monotonic;
+  threshold >=51 met, "highest month" holds vs Nov 44). Falsification
+  branch (<51) remains unreachable.
+- SC-CONC rc0: HHI 0.0228 over 118 domains, n=148 records — FOURTH
+  consecutive NOISE-class reading (0.0264 / 0.0231 / 0.0236 / 0.0228).
+  Vacuity clause (>=1 post-baseline record in the trailing window) is
+  satisfied by the trailing-window n itself.
+- FRR-RERUN rc0: backfill idempotent (2704->2704 rows, Dec correctly absent
+  as in-progress month); frr-trend rc0.
+
+Ingestion-path clarification (NEW, resolves deadline_note ambiguity): the
+registry deadline_note says the "production fetcher picks December up
+automatically" and the 12-24 audit recorded "neither fetcher is scheduled —
+ingestion is ad-hoc". Verified this tick: svk-frr-backfill.py is
+SELF-CONTAINED — it queries data.svk.se live via cif.datastore_query
+(CKAN datastore_search) and computes monthly aggregates itself;
+ci-aggregates-fetch.py is NOT a prerequisite for the FRR check. The
+single-command registry check line is accurate as written; no fetcher
+scheduling is needed before Jan 1. The backfill's completed-month window
+auto-includes December on 2027-01-01.
