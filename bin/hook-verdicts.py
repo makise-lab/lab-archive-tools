@@ -494,19 +494,19 @@ VERDICTS = {
     # --- coverage-drift repair #6 (2026-12-26 16:4x CET tick): 11 items shipped
     #     today without pins; pinned here per the physical-layer-synthesis STEP3
     #     plan + residue backfill. ---
-    "physical-layer-synthesis-2026-12-26.md:15": dict(
+    "physical-layer-synthesis-2026-12-26.md:16": dict(
         status="EXTRACTION-FP", live=False,
         condition='DoD-sentence fragment "a measurement (not an assertion); falsification hooks pinned; series-index" - not self-contained.',
-        note='The DoD line at memo :15 mentions "falsification hooks pinned"; the real hooks are H17-1/2/3 at :54/:58/:63.'),
-    "physical-layer-synthesis-2026-12-26.md:54": dict(
+        note='The DoD line at memo :15 mentions "falsification hooks pinned"; the real hooks are H17-1/2/3 at :55/:59/:64 (re-pin 2026-12-27: memo header edit shifted lines +1).'),
+    "physical-layer-synthesis-2026-12-26.md:55": dict(
         status="PENDING", live=True,
         condition='H17-1 chain-completeness: if any artifact #1-#7 in the STEP-1 inventory is found to contain a physical-layer claim NOT covered by the memo inventory, the chain inventory is stale (rerun: grep notebook for physical-layer event notes vs the census event list).',
         note='Pinned at STEP 3 (2026-12-26 16:4x CET tick) as the memo directs; draft hooks at :54/:58/:63 moved to the curated table.'),
-    "physical-layer-synthesis-2026-12-26.md:58": dict(
+    "physical-layer-synthesis-2026-12-26.md:59": dict(
         status="PENDING", live=True,
         condition='H17-2 coupling-survival: if a future corpus growth makes any physical-layer event archivable under the CURRENT taxonomy {sweden,government,vuln} without a category decision (e.g. a digest incident both vuln-shaped AND physical), the 0/12 measurement is falsified and the representation-capacity claim weakens to "mostly unarchivable".',
         note='Pinned at STEP 3 (2026-12-26 16:4x CET tick).'),
-    "physical-layer-synthesis-2026-12-26.md:63": dict(
+    "physical-layer-synthesis-2026-12-26.md:64": dict(
         status="PENDING", live=True,
         condition='H17-3 decision-decoupling: if the user approves R1 role=vessel but the category-scope thread stays parked and a later tick shows vessel events STILL unarchivable, the coupling claim is confirmed in the strong form (role alone insufficient). Fires on observation, not action.',
         note='Pinned at STEP 3 (2026-12-26 16:4x CET tick).'),
@@ -538,6 +538,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition='If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the "(N docs)" claim regex was silently dropped.',
         note='Residue backfill (2026-12-26 16:4x CET tick): hook predates the 13:46 all-memos run; that run reported STALE-by-22 on all 3 surfaces (not NO-CLAIMS), so the condition has not fired. The 13:46 notebook line already records the NO-CLAIMS=regex-dropped reading.'),
+    # --- drift-recurrence-census memo #18 (2026-12-27) ---
+    "drift-recurrence-census-2026-12-27.md:58": dict(
+        status="PENDING", live=True,
+        condition='H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED. H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified. H18-3: sidecar-actor class (INCONCLUSIVE <13h) — a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.',
+        note='Section item bundles all three H18 hooks (extractor class=section). Pinned 2026-12-27 03:3x CET with memo #18 step-3. All three live.'),
+    "synthesis-series-index-2026-12-18.md:233": dict(
+        status="EXTRACTION-FP", live=False,
+        condition='(fragment) index addendum text "Falsification hooks H17-1 (chain-completeness), H17-2..." - an index reference to already-pinned hooks, not self-contained.',
+        note='Pinned 2026-12-27 03:3x CET: memo #17 addendum line surfaced as inline extraction after inventory regen; real hooks live in the memo at :55/:59/:64 (re-pinned this tick after the 12-26 header edit shifted lines +1).',),
 }
 
 

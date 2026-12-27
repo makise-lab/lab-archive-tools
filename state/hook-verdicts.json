@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-26T11:01:22Z",
+ "generated": "2026-12-27T02:31:53Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 97,
+ "total": 111,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 66,
+  "PENDING": 77,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 20
+  "EXTRACTION-FP": 23
  },
  "coverage": {
-  "inventory_items": 97,
-  "verdicts": 97,
+  "inventory_items": 111,
+  "verdicts": 111,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -84,6 +84,11 @@
    "key": "default-credential-longtail-2026-12-18.md:83",
    "status": "PENDING",
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane."
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:58",
+   "status": "PENDING",
+   "condition": "H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED. H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified. H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example."
   },
   {
    "key": "energy-data-fallback-2026-12-26.md:62",
@@ -191,6 +196,11 @@
    "condition": "H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND classification with no memo line explaining it, the convention (candidates never auto-edited) was bypassed."
   },
   {
+   "key": "memo-staleness-census-2026-12-24.md:89",
+   "status": "PENDING",
+   "condition": "If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the \"(N docs)\" claim regex was silently dropped."
+  },
+  {
    "key": "nordic-ci-comparison-2026-12-21.md:129",
    "status": "PENDING",
    "condition": "If at the 2028-01-01 check the first S86/99 RVA (due 2026-03-01) is still UNCONFIRMED on cadence-attributability, attribution must be resolved before any CONFIRMED/NOT verdict or the verdict is vacuous on the informative variable."
@@ -251,9 +261,54 @@
    "condition": "H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal."
   },
   {
+   "key": "physical-layer-synthesis-2026-12-26.md:55",
+   "status": "PENDING",
+   "condition": "H17-1 chain-completeness: if any artifact #1-#7 in the STEP-1 inventory is found to contain a physical-layer claim NOT covered by the memo inventory, the chain inventory is stale (rerun: grep notebook for physical-layer event notes vs the census event list)."
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:59",
+   "status": "PENDING",
+   "condition": "H17-2 coupling-survival: if a future corpus growth makes any physical-layer event archivable under the CURRENT taxonomy {sweden,government,vuln} without a category decision (e.g. a digest incident both vuln-shaped AND physical), the 0/12 measurement is falsified and the representation-capacity claim weakens to \"mostly unarchivable\"."
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:64",
+   "status": "PENDING",
+   "condition": "H17-3 decision-decoupling: if the user approves R1 role=vessel but the category-scope thread stays parked and a later tick shows vessel events STILL unarchivable, the coupling claim is confirmed in the strong form (role alone insufficient). Fires on observation, not action."
+  },
+  {
    "key": "registry-watch-completion-2026-12-26.md:69",
    "status": "PENDING",
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:49",
+   "status": "PENDING",
+   "condition": "H1 wiring: if a future digest batch adds a new actor string and the next hourly build prints NO sidecar-coverage line, the build-archive wiring is broken."
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:51",
+   "status": "PENDING",
+   "condition": "H2 matching-bug: if the tool reports CLEAN while a hand count of corpus actors vs sidecar keys disagrees, the normalization/matching is buggy (VARIANT-CAND containment requires len>=4 and one-way substring - check misses there first)."
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:54",
+   "status": "PENDING",
+   "condition": "H3 24h-SLA: a WARN ledger row with gate=\"sidecar-coverage\" never followed by an adjudication within 24h means the detect-without-enforce pattern has moved one layer (alarm exists, executor does not) - same class as the 12-22 falsification-delivery-wiring finding."
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:49",
+   "status": "PENDING",
+   "condition": "H1 ring-integrity: at any build, `state-backup.py --verify` rc0. A build where verify FAILs while the build itself rc0'd = wiring defect."
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:51",
+   "status": "PENDING",
+   "condition": "H2 corrupt-capture: break state.json between builds -> next build's ring contains a -CORRUPT member AND the corrupt/ dir grows. If corrupt/ stays empty after a known-bad write, the branch is dead."
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:54",
+   "status": "PENDING",
+   "condition": "H3 restore-fidelity: after any real restore, key counts of the restored file == pre-incident values from the notebook line that logged it."
   },
   {
    "key": "state-surface-contract-repair-2026-12-24.md:69",
@@ -528,6 +583,16 @@
    "note": "Split out of heading-only :37 by hook-inventory hardening (backlog #50). No symlink false-positive observed. Live."
   },
   {
+   "key": "category-scope-2026-12-18.md:125",
+   "file": "category-scope-2026-12-18.md",
+   "line": 125,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "Prose cross-reference at memo line 125 to the H1/H2 hooks pinned at physical-layer-blindspot-census-2026-12-26.md:55/58; not a self-contained hook of its own.",
+   "note": "Coverage-drift repair #5 (2026-12-26 14:5x CET tick): the 12:0x addendum text was itself extracted as a hook item one tick after the verdict table was finalized - the addendum-about-pin class; the pinned H1/H2 verdicts at :55/:58 are the live ones."
+  },
+  {
    "key": "consolidation-synthesis-2026-12-25.md:9",
    "file": "consolidation-synthesis-2026-12-25.md",
    "line": 9,
@@ -616,6 +681,16 @@
    "live": true,
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane.",
    "note": "Corpus check 15:5x CET: 132 recs, 0 default-credential / IoT-edge hits (post-12-18 and overall). Condition not observed; lane stays closed. Live."
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:58",
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 58,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED. H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified. H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.",
+   "note": "Section item bundles all three H18 hooks (extractor class=section). Pinned 2026-12-27 03:3x CET with memo #18 step-3. All three live."
   },
   {
    "key": "energy-data-fallback-2026-12-26.md:62",
@@ -938,6 +1013,16 @@
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
+   "key": "memo-staleness-census-2026-12-24.md:89",
+   "file": "memo-staleness-census-2026-12-24.md",
+   "line": 89,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the \"(N docs)\" claim regex was silently dropped.",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick): hook predates the 13:46 all-memos run; that run reported STALE-by-22 on all 3 surfaces (not NO-CLAIMS), so the condition has not fired. The 13:46 notebook line already records the NO-CLAIMS=regex-dropped reading."
+  },
+  {
    "key": "nordic-ci-comparison-2026-12-21.md:129",
    "file": "nordic-ci-comparison-2026-12-21.md",
    "line": 129,
@@ -1065,7 +1150,47 @@
    "status": "PENDING",
    "live": true,
    "condition": "H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal.",
-   "note": "Pinned at step 2 (2026-12-26 12:0x CET tick); keeps the GIC~WebLogic correction auditable."
+   "note": "Pinned at step 2 (2026-12-26 12:0x CET); keeps the GIC~WebLogic correction auditable."
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:55",
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 55,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H17-1 chain-completeness: if any artifact #1-#7 in the STEP-1 inventory is found to contain a physical-layer claim NOT covered by the memo inventory, the chain inventory is stale (rerun: grep notebook for physical-layer event notes vs the census event list).",
+   "note": "Pinned at STEP 3 (2026-12-26 16:4x CET tick) as the memo directs; draft hooks at :54/:58/:63 moved to the curated table."
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:59",
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 59,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H17-2 coupling-survival: if a future corpus growth makes any physical-layer event archivable under the CURRENT taxonomy {sweden,government,vuln} without a category decision (e.g. a digest incident both vuln-shaped AND physical), the 0/12 measurement is falsified and the representation-capacity claim weakens to \"mostly unarchivable\".",
+   "note": "Pinned at STEP 3 (2026-12-26 16:4x CET tick)."
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:64",
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 64,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H17-3 decision-decoupling: if the user approves R1 role=vessel but the category-scope thread stays parked and a later tick shows vessel events STILL unarchivable, the coupling claim is confirmed in the strong form (role alone insufficient). Fires on observation, not action.",
+   "note": "Pinned at STEP 3 (2026-12-26 16:4x CET tick)."
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:16",
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 16,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "DoD-sentence fragment \"a measurement (not an assertion); falsification hooks pinned; series-index\" - not self-contained.",
+   "note": "The DoD line at memo :15 mentions \"falsification hooks pinned\"; the real hooks are H17-1/2/3 at :55/:59/:64 (re-pin 2026-12-27: memo header edit shifted lines +1)."
   },
   {
    "key": "registry-watch-completion-2026-12-26.md:69",
@@ -1076,6 +1201,66 @@
    "live": true,
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:49",
+   "file": "sidecar-coverage-gate-2026-12-26.md",
+   "line": 49,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H1 wiring: if a future digest batch adds a new actor string and the next hourly build prints NO sidecar-coverage line, the build-archive wiring is broken.",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick): memo shipped 14:17 with hooks unpinned; the 13:17 DRIFT-branch dogfood proved the wiring once, this hook keeps it honest."
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:51",
+   "file": "sidecar-coverage-gate-2026-12-26.md",
+   "line": 51,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H2 matching-bug: if the tool reports CLEAN while a hand count of corpus actors vs sidecar keys disagrees, the normalization/matching is buggy (VARIANT-CAND containment requires len>=4 and one-way substring - check misses there first).",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick)."
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:54",
+   "file": "sidecar-coverage-gate-2026-12-26.md",
+   "line": 54,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H3 24h-SLA: a WARN ledger row with gate=\"sidecar-coverage\" never followed by an adjudication within 24h means the detect-without-enforce pattern has moved one layer (alarm exists, executor does not) - same class as the 12-22 falsification-delivery-wiring finding.",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick); this is the memo's standing check."
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:49",
+   "file": "state-backup-ring-2026-12-26.md",
+   "line": 49,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H1 ring-integrity: at any build, `state-backup.py --verify` rc0. A build where verify FAILs while the build itself rc0'd = wiring defect.",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick); H1 was operationalized in tool-smoke LOCAL manifest at STEP 2 (15:31), this verdict keeps the memo-side hook trackable."
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:51",
+   "file": "state-backup-ring-2026-12-26.md",
+   "line": 51,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H2 corrupt-capture: break state.json between builds -> next build's ring contains a -CORRUPT member AND the corrupt/ dir grows. If corrupt/ stays empty after a known-bad write, the branch is dead.",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick)."
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:54",
+   "file": "state-backup-ring-2026-12-26.md",
+   "line": 54,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H3 restore-fidelity: after any real restore, key counts of the restored file == pre-incident values from the notebook line that logged it.",
+   "note": "Residue backfill (2026-12-26 16:4x CET tick)."
   },
   {
    "key": "state-surface-contract-repair-2026-12-24.md:69",
@@ -1206,6 +1391,16 @@
    "live": false,
    "condition": "(fragment) 'Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent'",
    "note": "Roster-addendum recap line restating the two layer-map hooks; not self-contained. Real hooks live at synthesis-series-layer-map-2026-12-26.md:49 and :52."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:233",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 233,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) index addendum text \"Falsification hooks H17-1 (chain-completeness), H17-2...\" - an index reference to already-pinned hooks, not self-contained.",
+   "note": "Pinned 2026-12-27 03:3x CET: memo #17 addendum line surfaced as inline extraction after inventory regen; real hooks live in the memo at :55/:59/:64 (re-pinned this tick after the 12-26 header edit shifted lines +1)."
   },
   {
    "key": "synthesis-series-layer-map-2026-12-26.md:49",

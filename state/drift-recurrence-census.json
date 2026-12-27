@@ -371,5 +371,260 @@
    }
   }
  },
- "next_step": "STEP 2: curate raw hits per class into recurrence events; per-class timeline (first detection, recurrence count, instrument-built date, recurrence rate pre vs post instrument); verdict per class; STEP 3: memo + hooks + mirror sync + series-index addendum"
+ "next_step": "STEP 3: memo proposals/drift-recurrence-census-2026-12-27.md (thesis, per-class timeline table, refinement of memo #1, design rule) + falsification hooks + series-index addendum + mirror sync",
+ "step2": {
+  "curated_at": "2026-12-27T03:2x CET",
+  "method": "manual adjudication of all 52 raw hits (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVENTION/REFINEMENT/MENTION/AUDIT); raw_hits left intact",
+  "per_class": {
+   "hook-verdicts-coverage-drift": {
+    "instrument_date": "2026-12-25 (hook-inventory extraction hardening)",
+    "events": [
+     {
+      "line": 1192,
+      "date": "2026-12-26 08:48",
+      "kind": "REPAIR",
+      "note": "verdict-table backfill after memo-citation-graph shipped hooks unpinned"
+     },
+     {
+      "line": 1196,
+      "date": "2026-12-26 09:48",
+      "kind": "MENTION",
+      "note": "actor-vocab memo references verdict coverage"
+     },
+     {
+      "line": 1218,
+      "date": "2026-12-26 14:51",
+      "kind": "REPAIR",
+      "note": "coverage backfill #5 inside gate-trio repair"
+     },
+     {
+      "line": 1227,
+      "date": "2026-12-26 16:46",
+      "kind": "REPAIR",
+      "note": "backfill #6; H17-1/2/3 pinned same-tick as memo #17 ship = prevention pattern emerging"
+     }
+    ],
+    "pre_instrument_recurrences": ">=4 (repairs #1-#4 before 12-25 per instrument note)",
+    "post_instrument_recurrences": "2+ (backfills #5/#6 on 12-26)",
+    "verdict": "RECURRENCE CONTINUES POST-DETECTION. Each memo-ship re-opens the verdict-table gap; detection catches it within hours but never prevents it. The 16:46 same-tick pinning is the prevention shape arriving organically."
+   },
+   "sidecar-actor-drift": {
+    "instrument_date": "2026-12-26 14:17 (sidecar-coverage.py detector + build gate)",
+    "events": [
+     {
+      "line": 1210,
+      "date": "2026-12-26 13:03",
+      "kind": "REPAIR",
+      "note": "4th hand-repair, PRE-instrument (~15 min each)"
+     },
+     {
+      "line": 1211,
+      "date": "2026-12-26 13:16",
+      "kind": "MENTION",
+      "note": "mirror catch-up"
+     }
+    ],
+    "pre_instrument_recurrences": "4 hand repairs (12-25..12-26)",
+    "post_instrument_recurrences": "0 observed (window <13h at census time)",
+    "verdict": "INCONCLUSIVE - window too short. Pre-instrument burden quantified (4x ~15min hand repairs); H3 24h SLA in the sidecar memo is the standing check."
+   },
+   "state-write-bypass-corruption": {
+    "instrument_date": "contract 2026-12-24; journal 2026-12-25 08:46; backup ring 2026-12-26 15:17",
+    "events": [
+     {
+      "line": 1097,
+      "date": "2026-12-24 13:16",
+      "kind": "INSTRUMENT",
+      "note": "state-write contract adopted"
+     },
+     {
+      "line": 1136,
+      "date": "2026-12-25 08:32",
+      "kind": "RECURRENCE",
+      "note": "08:18 bypass #1, post-contract; journal shipped 08:46 same day"
+     },
+     {
+      "line": 1137,
+      "date": "2026-12-25 08:46",
+      "kind": "INSTRUMENT",
+      "note": "write journal + BYPASS-SUSPECTED"
+     },
+     {
+      "line": 1218,
+      "date": "2026-12-26 14:51",
+      "kind": "RECURRENCE",
+      "note": "14:31 raw bypass #2, schema corruption; caught by gate, hand-repaired"
+     },
+     {
+      "line": 1220,
+      "date": "2026-12-26 15:17",
+      "kind": "INSTRUMENT",
+      "note": "state-backup ring (recovery, not prevention)"
+     },
+     {
+      "line": 1155,
+      "date": "2026-12-25 13:31",
+      "kind": "MENTION"
+     },
+     {
+      "line": 1157,
+      "date": "2026-12-25 14:18",
+      "kind": "MENTION"
+     },
+     {
+      "line": 1159,
+      "date": "2026-12-25 14:46",
+      "kind": "MENTION",
+      "note": "memo #16 synthesis"
+     },
+     {
+      "line": 1164,
+      "date": "2026-12-25 16:04",
+      "kind": "MENTION"
+     },
+     {
+      "line": 1165,
+      "date": "2026-12-25 16:16",
+      "kind": "MENTION"
+     },
+     {
+      "line": 1177,
+      "date": "2026-12-26 05:03",
+      "kind": "MENTION"
+     }
+    ],
+    "pre_instrument_recurrences": "1 (08:18 12-25, first observed bypass)",
+    "post_instrument_recurrences": "1 more within 30h of journal (14:31 12-26)",
+    "verdict": "DETECTION-CAUGHT, PREVENTION-ABSENT. Both recurrences caught by gates within the hour, writer behavior unchanged: 2 bypasses in 2 days after the first instrument. Paper contract did not hold; only write-time enforcement would."
+   },
+   "mirror-freshness-drift": {
+    "instrument_date": "2026-12-21 12:52 (mirror-freshness.py gate)",
+    "events": [
+     {
+      "line": 833,
+      "date": "2026-12-21 13:33",
+      "kind": "DETECTION",
+      "note": "gate caught 2-file drift 41min after seed"
+     },
+     {
+      "line": 912,
+      "date": "2026-12-21 16:32",
+      "kind": "REPAIR",
+      "note": "build-vulnmap drift resolved"
+     },
+     {
+      "line": 918,
+      "date": "2026-12-22 03:38",
+      "kind": "REFINEMENT",
+      "note": "PAGES-INDEX FP audit seeded"
+     },
+     {
+      "line": 920,
+      "date": "2026-12-22 04:01",
+      "kind": "REFINEMENT",
+      "note": "STALE-on-quiet fix"
+     },
+     {
+      "line": 1052,
+      "date": "2026-12-23 16:32",
+      "kind": "REPAIR",
+      "note": "2-bin drift after tick"
+     },
+     {
+      "line": 1110,
+      "date": "2026-12-24 16:31",
+      "kind": "REPAIR",
+      "note": "proposals gap caught"
+     },
+     {
+      "line": 1166,
+      "date": "2026-12-25 16:31",
+      "kind": "REPAIR",
+      "note": "field-coverage regen drift"
+     },
+     {
+      "line": 1211,
+      "date": "2026-12-26 13:16",
+      "kind": "REFINEMENT",
+      "note": "CHECK_DIRS widened to .json after a missed class"
+     }
+    ],
+    "pre_instrument_recurrences": "0 (instrument existed from day one)",
+    "post_instrument_recurrences": "~5 over 6 days, rate flat; every drift caught within ~1h",
+    "verdict": "DETECTION WORKING AS INTENDED. Recurrence is workflow-INHERENT (every milestone push desyncs the mirror); flat rate is expected, not failure. Refinement to memo #1: for workflow-inherent drift, detection-only is the RIGHT shape - 'stop recurrence' is the wrong success metric."
+   },
+   "notebook-line-format-drift": {
+    "instrument_date": "2026-12-22 05:02 (notebook-lint.py) + class refinements 12-23..12-25",
+    "events": [
+     {
+      "line": 806,
+      "date": "2026-12-21 10:16",
+      "kind": "PRE-INSTRUMENT",
+      "note": "drift catalog: genuine format drift quantified"
+     },
+     {
+      "line": 1039,
+      "date": "2026-12-23 13:47",
+      "kind": "RECURRENCE",
+      "note": "dup-date-prefix writer bug, caught post-lint"
+     },
+     {
+      "line": 1074,
+      "date": "2026-12-24 07:39",
+      "kind": "RECURRENCE",
+      "note": "literal-esc concat, 2 lines repaired"
+     },
+     {
+      "line": 1157,
+      "date": "2026-12-25 14:18",
+      "kind": "PREVENTION",
+      "note": "baseline-clobber-guard (writer-side enforcement)"
+     },
+     {
+      "line": 1218,
+      "date": "2026-12-26 14:51",
+      "kind": "RECURRENCE-CAUGHT",
+      "note": "role-drift line repaired by lint"
+     }
+    ],
+    "pre_instrument_recurrences": "2 in 3 days (12-23, 12-24) after lint existed",
+    "post_instrument_recurrences": "1 in 2 days post-prevention-layer (12-26); declining but n too small",
+    "verdict": "DETECTION CAUGHT ALL; recurrence declined after the 12-25 prevention layer. Ladder weakly supported (small n)."
+   },
+   "sector-field-schema-drift": {
+    "instrument_date": "2026-12-18 03:01 (schema-lint.py); prevention 2026-12-22 (dedup-at-ingest --check-title)",
+    "events": [
+     {
+      "line": 99,
+      "date": "2026-12-16 08:01",
+      "kind": "PRE-INSTRUMENT",
+      "note": "10 records violated schema within 4h of batch add"
+     },
+     {
+      "line": 320,
+      "date": "2026-12-16 20:31",
+      "kind": "AUDIT",
+      "note": "completeness audit clean"
+     },
+     {
+      "line": 574,
+      "date": "2026-12-18 03:01",
+      "kind": "INSTRUMENT",
+      "note": "schema-lint found 43 legacy issues"
+     },
+     {
+      "line": 941,
+      "date": "2026-12-22 08:46",
+      "kind": "PREVENTION",
+      "note": "dedup-at-ingest: check at write time"
+     }
+    ],
+    "pre_instrument_recurrences": "1 violation burst (12-16)",
+    "post_instrument_recurrences": "0 in 9 days (12-18..12-27)",
+    "verdict": "STRONGEST PREVENTION EVIDENCE. Class ended after write-time enforcement; 9 clean days vs a violation burst within hours of batch adds pre-instrument. Ladder supported."
+   }
+  },
+  "overall_verdict": "Memo #1 ladder (prevention>detection>archaeology) SUPPORTED WITH ONE REFINEMENT: (1) detection-only never stops recurrence for writer-behavior classes (hook-verdicts 2+ post-instrument, state-write 2 bypasses in 2 days) - it catches fast but the behavior persists; prevention requires write-time enforcement. (2) For workflow-inherent classes (mirror-freshness: every push desyncs the mirror) flat recurrence is EXPECTED and detection-only is the correct shape - 'stop recurrence' is the wrong success metric. (3) The only class with prevention-at-source (sector schema via dedup-at-ingest) is the only one with a clean 9-day post-instrument record. DECISION IMPLICATION: next instruments should be prevention-shaped where the root cause is writer behavior; detection remains correct where drift is workflow-inherent.",
+  "decision_relevance": "Shapes the design rule for future gate work: classify drift as writer-behavior vs workflow-inherent BEFORE building the instrument; writer-behavior classes get enforcement, workflow-inherent classes get detection + FP hygiene."
+ }
 }

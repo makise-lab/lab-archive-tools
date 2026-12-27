@@ -234,3 +234,16 @@ Addendum 2026-12-26 16:5x CET (memo #17 physical-layer-synthesis CLOSED):
   (coupling-survival), H17-3 (decision-decoupling) pinned in
   hook-verdicts.py at :54/:58/:63 (coverage-drift repair #6: 109/109
   COMPLETE). Project CLOSED - all 3 steps done.
+
+Addendum 2026-12-27 03:4x CET (memo #18 drift-recurrence-census CLOSED):
+- 2026-12-27: drift-recurrence-census-2026-12-27.md — memo #18: the lab's own
+  10-day history as a natural experiment on memo #1's ladder (prevention >
+  detection > archaeology). 52 notebook events across 6 drift classes
+  adjudicated; verdict: ladder SUPPORTED WITH REFINEMENT — detection-only never
+  stops writer-behavior classes (hook-verdicts 2+ post-instrument, state-write
+  2 bypasses/2days) but is the CORRECT shape for workflow-inherent classes
+  (mirror-freshness flat rate); only prevention-at-source (sector schema,
+  dedup-at-ingest) has a clean 9-day record. Design rule shipped: classify
+  writer-behavior vs workflow-inherent BEFORE building any gate. Hooks H18-1/2/3
+  pinned in hook-verdicts.py at :58 (section-bundled). Project CLOSED — all 3
+  steps done.

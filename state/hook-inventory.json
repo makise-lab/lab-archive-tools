@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-26T03:01:27Z",
+ "generated": "2026-12-27T02:30:58Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 63,
- "sections": 7,
- "inline": 29,
- "fired_heuristic": 6,
+ "total": 111,
+ "sections": 8,
+ "inline": 39,
+ "fired_heuristic": 8,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -12,6 +12,27 @@
    "class": "section",
    "fired_heuristic": false,
    "text": "If the convention is pinned at the next digest (12-23 07:30), any subsequent actor-bearing append with a victim/vendor/observer string falsifies it; the fix lane is then a post-append normalize hook, not prompt text (same escalation pattern as SECTOR-PIN)."
+  },
+  {
+   "file": "actor-vocab-drift-2026-12-26.md",
+   "line": 70,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-vocab-saturation:** re-run bin/actor-vocab-drift.py at >= 172 records;\n  if heaps_beta_full < 0.7 (or a clear plateau appears in the window table),\n  the no-saturation reading is FALSIFIED and the decay argument for R1 loses\n  its quantitative leg."
+  },
+  {
+   "file": "actor-vocab-drift-2026-12-26.md",
+   "line": 74,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-arrival-fragility:** if a corpus re-run at >= 172 records fails to\n  reproduce the 49-distinct baseline on the first 142 records (i.e. the\n  append-only corpus changed history under the instrument), the arrival-order\n  axis is fragile and every number in this memo must be re-derived."
+  },
+  {
+   "file": "actor-vocab-drift-2026-12-26.md",
+   "line": 60,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "estimate — the falsification hook below is the real test."
   },
   {
    "file": "alarm-ledger-instrument-2026-12-25.md",
@@ -105,6 +126,13 @@
    "text": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
   },
   {
+   "file": "category-scope-2026-12-18.md",
+   "line": 125,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py"
+  },
+  {
    "file": "consolidation-synthesis-2026-12-25.md",
    "line": 9,
    "class": "inline",
@@ -140,11 +168,81 @@
    "text": "1. If inclusion-lag.py prints FAIL (fewer than 80% of records entering the\n   corpus at lag <=2 d) at the first post-growth re-check, the P-GAP premise\n   is falsified - the <=2 d inclusion habit decayed; a second consecutive\n   FAIL converts the falsification from outage-artifact to structural decay."
   },
   {
+   "file": "dead-link-vantage-classification-2026-12-26.md",
+   "line": 30,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS. Re-run: `python3 bin/dead-link-vantage.py` (if promoted to tool) or the DoH one-liner in this memo."
+  },
+  {
+   "file": "dead-link-vantage-classification-2026-12-26.md",
+   "line": 31,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- HC-2: if Wayback CDX for rkrattsbaser.gov.se goes stale >90 d AND VM TCP still times out, reclassify DEAD."
+  },
+  {
+   "file": "dead-link-vantage-classification-2026-12-26.md",
+   "line": 32,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- HC-3: if the sweep tool is re-run and rkrattsbaser/derilinx still classify DEAD, the tool needs a cert-tolerant + Wayback-aware reclassification pass before its DEAD class is trusted again."
+  },
+  {
    "file": "default-credential-longtail-2026-12-18.md",
    "line": 83,
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook: any future digest record dedicated to a default-credential"
+  },
+  {
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 58,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H18-1: If the next writer-behavior class receives write-time enforcement and still\nrecurs at its pre-instrument rate over a 14-day window, the refinement is\nFALSIFIED — enforcement is not sufficient for writer-behavior classes and the\ndesign rule loses its enforcement branch.\n\nH18-2: If a class with NO detection instrument ever shows zero recurrence while a\nsimilarly-situated instrumented class keeps recurring, the instrument-causality\nreading is falsified (the classes differ for reasons unrelated to gates).\n\nH18-3: If the sidecar-actor class (INCONCLUSIVE, window <13h) shows a post-\ninstrument hand-repair by 2026-12-28 14:17 CET, the class moves to\nDETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavior count grows; if the\nH3 24h SLA fires cleanly with no hand repair, the class becomes the second\nclean-record example and the refinement's item 1 weakens."
+  },
+  {
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 62,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1: If SCB repaths/renames ElEO or drops the Elomrade dim, the DORIS GET on\n  the URL above returns non-200 or the meta loses 'Elomrade' — detectable by\n  re-running the meta probe before the 2027-06 executor."
+  },
+  {
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 65,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H2: If the legacy-filter query shape starts returning 400 (API migration),\n  the verified recipe in Finding 2 breaks — re-verify shape before wiring."
+  },
+  {
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 67,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H3: If energy-charts recovers before 2027-06 and serves the P2/P3 window,\n  the fallback is demoted to cross-check role (recorded, not deleted)."
+  },
+  {
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 104,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run"
+  },
+  {
+   "file": "falsification-board-2026-12-26.md",
+   "line": 30,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1 (board-render-staleness): if the calendar JSON schema changes (timeline\n  entry field renamed/dropped) and falsify.html still renders all rows after\n  the next hourly build, the renderer is silently dropping fields — check\n  row content vs calendar JSON, not just row count."
+  },
+  {
+   "file": "falsification-board-2026-12-26.md",
+   "line": 34,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H2 (registry-flip-propagation): when registry-watch flips an entry status\n  (e.g. KEV-DEC resolved 2027-01-01), falsify.html must show the new status\n  after the next build; a stale status = the render or the calendar re-run\n  skipped. Detectable by diffing falsify.html status cells across builds."
   },
   {
    "file": "falsification-calendar-2026-12-25.md",
@@ -252,6 +350,90 @@
    "text": "- One command answers \"which falsification hooks are still live?\":"
   },
   {
+   "file": "ledger-census-build-wiring-2026-12-26.md",
+   "line": 34,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1: a future build whose output lacks the ledger-census line (silence\n  falsifies the wiring - same semantics as the tool-smoke wiring hook)."
+  },
+  {
+   "file": "ledger-census-build-wiring-2026-12-26.md",
+   "line": 36,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H2: the --summary line's non-OK count diverging from a direct\n  grep -c of non-OK ledger rows falsifies the summary counter."
+  },
+  {
+   "file": "link-rot-repair-2026-12-26.md",
+   "line": 38,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-repair-reversal: any future memo-link-sweep run that still reports a\n  REAL-ROT-CAND row WITHOUT a verdict in state/link-rot-resolution.json\n  falsifies this repair pass (the sweep surface grew past what was triaged)."
+  },
+  {
+   "file": "link-rot-repair-2026-12-26.md",
+   "line": 41,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-wayback-fragility: if the two pinned wayback replays (fingrid 20220705,\n  ncsc 20241006) stop serving 200 on the archive.org replay endpoint, the\n  durable-cite class fails and the adjudication must be revisited. Replay\n  behavior verified 08:2x CET: both 200 over https; the ncsc http variant\n  transiently 503s (id_ redirect wobble) - always probe via https."
+  },
+  {
+   "file": "link-rot-repair-2026-12-26.md",
+   "line": 53,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "PROJECT CLOSED. Falsification hooks stand: H-repair-reversal (any ANNOTATED-NO-SNAPSHOT root returning 200 on the cited path re-opens the annotation) and H-wayback-fragility (CDX-empty verdicts re-checked at the next sweep; if snapshots appear, upgrade ANNOTATED to RESOLVED-WAYBACK)."
+  },
+  {
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 43,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-graph-parser-miss: after any new memo ships, re-running the tool with\n  n_nodes != count of proposals/*.md falsifies the node-set parser."
+  },
+  {
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 45,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-resolver-regression: a future re-run reporting true-dangling-cand > 0\n  with no newly-added dangling citations falsifies the classification\n  ladder (wrap-fragment/external-exists branches broken)."
+  },
+  {
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 65,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-build-warn-while-grown:** if the hourly build prints\n  'memo-citation-graph: WARN' while the memo/notebook corpus has grown since\n  the last OK build, the wiring or the graph tool regressed (the tool must\n  degrade gracefully on a growing corpus)."
+  },
+  {
+   "file": "memo-citation-graph-2026-12-26.md",
+   "line": 69,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-summary-silence:** if a build prints no memo-citation-graph line at all\n  (neither summary nor WARN) while ledger-census and notebook-index lines are\n  present, the wiring block was dropped or short-circuited."
+  },
+  {
+   "file": "memo-link-sweep-2026-12-26.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-sweep-staleness: if state/memo-link-sweep.json generated stamp is >14 days\n  old at the next sweep-seeded tick, the instrument went unwired — re-run or\n  dissolve the claim."
+  },
+  {
+   "file": "memo-link-sweep-2026-12-26.md",
+   "line": 64,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND\n  classification with no memo line explaining it, the convention (candidates\n  never auto-edited) was bypassed."
+  },
+  {
+   "file": "memo-staleness-census-2026-12-24.md",
+   "line": 89,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook: if a future --all-memos run reports NO-CLAIMS for surface #3,"
+  },
+  {
    "file": "nordic-ci-comparison-2026-12-21.md",
    "line": 129,
    "class": "list-item",
@@ -287,6 +469,27 @@
    "text": "3. Repair-tool writes (patch/write_file) will fire the detector until the next\n   tool append - known-and-accepted (repairs ARE out-of-band writes); if this\n   becomes noisy, add a repair-journal instead of widening tolerance."
   },
   {
+   "file": "notebook-index-2026-12-26.md",
+   "line": 50,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-index-stale:** if a tick consumes the index for an anti-thrash check and\n  the index mtime is older than the newest notebook line it should cover, the\n  incremental check is broken (source-meta comparison failed)."
+  },
+  {
+   "file": "notebook-index-2026-12-26.md",
+   "line": 53,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-index-miss:** any future notebook line matching a query that the index\n  demonstrably should have returned (verified by direct grep) falsifies the\n  lenient-parser coverage claim."
+  },
+  {
+   "file": "notebook-index-2026-12-26.md",
+   "line": 75,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- Falsification hooks (both directions of the same alarm): if a future"
+  },
+  {
    "file": "notebook-split-line-repair-2026-12-24.md",
    "line": 41,
    "class": "section",
@@ -306,6 +509,97 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
+  },
+  {
+   "file": "physical-layer-blindspot-census-2026-12-26.md",
+   "line": 55,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1 blindspot-ratio: if a future census finds >=1 of the 12 events representable\n  in the current taxonomy without stretch (e.g. a 'sweden'-category record that\n  genuinely covers a cable cut), the 0/12 claim falsifies."
+  },
+  {
+   "file": "physical-layer-blindspot-census-2026-12-26.md",
+   "line": 58,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H2 FP-class: if the corrected census is re-run with word-boundary regexes and\n  still reports 0, the FP-correction note was noise, not signal (recorded here so\n  the correction is auditable, not silently load-bearing)."
+  },
+  {
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 55,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H17-1 (chain-completeness): if any artifact #1-#7 above is found to contain\n  a physical-layer claim NOT covered by this memo's inventory, the chain\n  inventory is stale (rerun: grep notebook for physical-layer event notes\n  vs the census event list)."
+  },
+  {
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 59,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H17-2 (coupling-survival): if a future corpus growth makes any physical-\n  layer event archivable under the CURRENT taxonomy {sweden, government,\n  vuln} without a category decision (e.g. a digest incident that is both\n  vuln-shaped AND physical), the 0/12 measurement is falsified and the\n  memo's 'representation capacity' claim weakens to 'mostly unarchivable'."
+  },
+  {
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 64,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H17-3 (decision-decoupling): if the user approves R1 role=vessel but the\n  category-scope thread stays parked, and a later tick shows vessel events\n  STILL unarchivable, the coupling claim is confirmed in the strong form\n  (role alone insufficient) - this hook fires on observation, not action."
+  },
+  {
+   "file": "physical-layer-synthesis-2026-12-26.md",
+   "line": 16,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "a measurement (not an assertion); falsification hooks pinned; series-index"
+  },
+  {
+   "file": "registry-watch-completion-2026-12-26.md",
+   "line": 69,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
+  },
+  {
+   "file": "sidecar-coverage-gate-2026-12-26.md",
+   "line": 49,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1: a future digest batch adds a new actor string and the next hourly\n  build prints NO sidecar-coverage line -> wiring broken."
+  },
+  {
+   "file": "sidecar-coverage-gate-2026-12-26.md",
+   "line": 51,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H2: the tool reports CLEAN while a hand count of corpus actors vs sidecar\n  keys disagrees -> normalization/matching bug (check VARIANT-CAND misses:\n  containment requires len>=4 and one-way substring)."
+  },
+  {
+   "file": "sidecar-coverage-gate-2026-12-26.md",
+   "line": 54,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H3: a WARN ledger row with gate='sidecar-coverage' never followed by an\n  adjudication within 24h -> the detect-without-enforce pattern has simply\n  moved one layer (alarm exists, executor does not) — same class as the\n  12-22 falsification-delivery-wiring finding."
+  },
+  {
+   "file": "state-backup-ring-2026-12-26.md",
+   "line": 49,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H1 (ring-integrity): at any build, `state-backup.py --verify` rc0.\n  A build where verify FAILs while the build itself rc0'd = wiring defect."
+  },
+  {
+   "file": "state-backup-ring-2026-12-26.md",
+   "line": 51,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H2 (corrupt-capture): break state.json between builds -> next build's\n  ring contains a -CORRUPT member AND the corrupt/ dir grows. If the\n  corrupt/ dir stays empty after a known-bad write, the branch is dead."
+  },
+  {
+   "file": "state-backup-ring-2026-12-26.md",
+   "line": 54,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H3 (restore-fidelity): after any real restore, key counts of restored\n  file == pre-incident values from the notebook line that logged it."
   },
   {
    "file": "state-surface-contract-repair-2026-12-24.md",
@@ -392,6 +686,34 @@
    "text": "- 2026-12-25: memo #15 ADDENDUM (alarm-yield-census close-out) - the informativeness rung quantified from the lab's own alarm ledger: 54% yield (13/24), 0-unresolved 10-day hygiene, DOMINANT FP CLASS = SELF-REFERENCE (6/7 FA lines are instruments tripping on lab's own output). Refined falsification hook: watch for rung-3 checks that are permanently self-satisfying. alarm-yield-census-2026-12-25.md CLOSED (all 3 steps)."
   },
   {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 214,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent"
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 233,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "12-18. Falsification hooks H17-1 (chain-completeness), H17-2"
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 49,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-layer-roster-drift:** if any synthesis-* stem on disk is absent from\n  the index roster addendum, the hub is stale again (rerun: compare\n  `ls proposals/synthesis-*.md` stems against the addendum list)."
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 52,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-chain-break:** if a future memo joins the ENFORCEMENT or MEMORY chain\n  without citing the index, the star convention has a silent defector\n  (check: member in-degrees from memo-citation-graph --stats hub list)."
+  },
+  {
    "file": "tool-smoke-suite-2026-12-25.md",
    "line": 68,
    "class": "inline",
@@ -446,6 +768,20 @@
    "class": "list-item",
    "fired_heuristic": true,
    "text": "3. WIND-P3: if --p2p3 is executed under the fd reading while the\n   wind-p2p3-fd-vs-level thread is unresolved, the verdict is provisional;\n   the hook watches thread resolution before the 2027-06-01 execution."
+  },
+  {
+   "file": "wind-structure-check-2026-12-26.md",
+   "line": 37,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-structure-blindness: if a future wind-coupling output change moves\n  ONLY magnitudes (no sign/sig change), this tool must stay rc0 — a\n  rc1 there would mean the structure definition leaked into literals."
+  },
+  {
+   "file": "wind-structure-check-2026-12-26.md",
+   "line": 40,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H-parse-completeness: any wind-coupling output-format change that\n  drops cells below 16 must be caught by the pin step's cell count\n  (the 06:5x defect shape), not pass silently."
   }
  ]
 }
