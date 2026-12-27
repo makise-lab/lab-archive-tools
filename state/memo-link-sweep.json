@@ -1,0 +1,1633 @@
+{
+ "generated": "2026-12-26T07:17:12Z",
+ "n_urls": 191,
+ "summary": {
+  "OK": 133,
+  "INTERNAL": 8,
+  "WEIRD": 9,
+  "DEAD": 8,
+  "BLOCKED": 13,
+  "MOVED-CAND": 16,
+  "DEAD-CAND": 4
+ },
+ "results": [
+  {
+   "url": "http://10.20.0.10:8080",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "notebook"
+   ]
+  },
+  {
+   "url": "http://10.20.0.10:8080/camel.html",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "notebook"
+   ]
+  },
+  {
+   "url": "http://10.20.0.10:8080/reports/ghsa-8w5p-shell-escape-poc-2026-12-17.html",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "notebook"
+   ]
+  },
+  {
+   "url": "http://10.20.0.10:8080/reports/recon-blog.lmcache.ai-2026-12-16.html",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "notebook"
+   ]
+  },
+  {
+   "url": "http://127.0.0.1:8080",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "notebook"
+   ]
+  },
+  {
+   "url": "http://127.0.0.1:8080/stats.html",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/layer-b-zone-charts-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "http://web.archive.org/web/20220705155441/https://data.fingrid.fi/api/",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/wind-coupling-test-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "http://web.archive.org/web/20241013223209/https://www.ncsc.se/aktuellt/",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://72tuntia.fi",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://api.energy-charts.info",
+   "class": "WEIRD",
+   "code": 503,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/memo-link-sweep-2026-12-26.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://api.energy-charts.info/v2/public_power?country",
+   "class": "WEIRD",
+   "code": 503,
+   "sources": [
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://api.energy-charts.info/v2/public_power?country=se&start=YYYY-MM-DD&end=YYYY-MM-DD",
+   "class": "WEIRD",
+   "code": 503,
+   "sources": [
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://api.fingrid.fi",
+   "class": "DEAD",
+   "code": "URLError",
+   "sources": [
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/wind-coupling-test-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/EN/EN0108/EN0108A/ElEO",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/energy-data-fallback-2026-12-26.md"
+   ]
+  },
+  {
+   "url": "https://api.svk.se",
+   "class": "DEAD",
+   "code": "URLError",
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md",
+    "proposals/memo-link-sweep-2026-12-26.md"
+   ]
+  },
+  {
+   "url": "https://appqora.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://archive.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/link-rot-repair-2026-12-26.md"
+   ]
+  },
+  {
+   "url": "https://aset.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/berger-replication-instrument-artifacts-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://atlascopcogroup.com/se/media/statements",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/adhoc-fleet-smoke-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://berec.europa.eu",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://bleepingcomputer.com",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://blog.cloudflare.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/default-credential-longtail-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://blog.zaramis.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://bransch.trafikverket.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://breachticker.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://brs.dk",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://cbss.org/2026/11/30/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ccdcoe.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/baltic-ci-posture-2026-12-21.md",
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://cert.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-rescan-120-2026-12-25.md",
+    "proposals/source-concentration-audit-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://cisa.gov",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/corpus-temporal-archaeology-2026-12-23.md",
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md",
+    "proposals/source-concentration-audit-2026-12-21.md",
+    "proposals/source-corroboration-census-2026-12-24.md",
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://cisco.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://computersweden.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-pair-merge-consolidated-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://cyberattacktracker.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://cybersecuritydatabase.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/baltic-ci-posture-2026-12-21.md",
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://cybersecuritydatabase.org/en/countries/fi/feed.xml",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://cybersecuritydatabase.org/pdf/transposition-cer-en.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://cybersixt.com",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://dagensjuridik.se",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://dailynorthern.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/supplier-fanout-132-2026-12-25.md"
+   ]
+  },
+  {
+   "url": "https://data.fingrid.fi/api",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/memo-link-sweep-2026-12-26.md",
+    "proposals/wind-coupling-test-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://data.fingrid.fi/api/",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/wind-coupling-test-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://data.riksdagen.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://data.svk.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md",
+    "proposals/energy-data-fallback-2026-12-26.md",
+    "proposals/memo-link-sweep-2026-12-26.md",
+    "proposals/new-year-trio-plan-2026-12-23.md",
+    "proposals/svk-aggregation-design-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://defence24.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://digdir.no/media/7045",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://dn.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-rescan-120-2026-12-25.md",
+    "proposals/supplier-fanout-132-2026-12-25.md"
+   ]
+  },
+  {
+   "url": "https://dsb.no",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ebigraph.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://ec.europa.eu",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://ec.europa.eu/echo/files/civil_protection/national_disaster_management_system/iceland/",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ei.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-sources-2026-12-23.md",
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ei.se/download/.../Leveranss",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/memo-link-sweep-2026-12-26.md"
+   ]
+  },
+  {
+   "url": "https://ei.se/download/18.2329e9331a24f8deef4714f/1796889834586/Leveranss%C3%A4kerhet-i-Sveriges-eln%C3%A4t-2025-Ei-R2026-15.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-sources-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://ei.se/download/18.3f4d315019a0f5489b07296/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ei-pre2024-backfill-2026-12-23.md",
+    "proposals/link-rot-audit-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://en.highnorthnews.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mirai_",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/default-credential-longtail-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://energimyndigheten.se/.../ovningspaket-vagledning-for-ovning-2025.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://energinet.dk",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://energy.ec.europa.eu",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://enisa.europa.eu/sites/default/files/2024-10/roger-holfeldt-msb-sweden-the-national-cyber.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md",
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/energinet.dk",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/media/26/download",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/media/6550",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/media/6550/download",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ens.dk/media/7559",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://enseccoe.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/baltic-ci-posture-2026-12-21.md",
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://eurotoday.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/corpus-enrichment-readiness-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://fao.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ffii.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://ffii.se/nis2",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://fi.se/contentassets/.../forst-digital-motstndskraft-ftg-fin-sektor.pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://fi.se/nis",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://fimea.fi/en/supervision/resilience-of-critical-entities",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://fingrid.fi",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://fmcybersecurity.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/corpus-enrichment-readiness-2026-12-23.md",
+    "proposals/source-corroboration-census-2026-12-24.md",
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://fmcybersecurity.com/en/insights/attacks/sweden",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/near-duplicate-analysis-2026-12-16.md"
+   ]
+  },
+  {
+   "url": "https://foi.se/rest-api/report/FOI-R--3679--SE",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://forbes.com",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://fra.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://fra.se/.../29020.pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://fra.se/download/.../29020.pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://github.com/makise-lab/sweden-vuln-map",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/memo-link-sweep-2026-12-26.md",
+    "proposals/teardown-residual-audit-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://grosswald.org",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://gsfleet.io",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://gsfleet.io/nordic-critical-infrastructure-response/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://hastingstribune.com",
+   "class": "WEIRD",
+   "code": 451,
+   "sources": [
+    "proposals/adhoc-fleet-smoke-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://home-affairs.ec.europa.eu",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://huoltovarmuuskeskus.fi/files/.../exercise-guide-for-the-energy-sector-2024-2.pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ic3.gov/CSA/2024/241216.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/default-credential-longtail-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://intermin.fi/en/cer-handbook/cer-directive-and-national-cer-act",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://intermin.fi/en/national-security/.../frequently-asked-questions-about-the-cer-act",
+   "class": "DEAD-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://interoperable-europe.ec.europa.eu",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://isitahack.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://j.no",
+   "class": "DEAD",
+   "code": "URLError",
+   "sources": [
+    "proposals/memo-link-sweep-2026-12-26.md",
+    "proposals/nord-dk-aar-rehearsal-2026-12-24.md",
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://journals.physiology.org",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/berger-replication-instrument-artifacts-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://journals.physiology.org/doi/pdf/10.1152/advan.00119.2024",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/berger-replication-instrument-artifacts-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://live.euronext.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/corpus-enrichment-readiness-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://lovdata.no/dokument/LTI/forskrift/2026-05-04-717",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://lvm.fi",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-repair-2026-12-26.md"
+   ]
+  },
+  {
+   "url": "https://lvm.fi/en/-/1410",
+   "class": "DEAD-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://market.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-rescan-120-2026-12-25.md"
+   ]
+  },
+  {
+   "url": "https://mcf.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md",
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/memo-link-sweep-2026-12-26.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md",
+    "proposals/subsea-cable-representation-2026-12-23.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://mcf.se/sv/.../ovning-av-totalforsvar---otf/om-otf/",
+   "class": "WEIRD",
+   "code": 500,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://mcf.se/sv/aktuellt/nyheter/2025/december/msb-blir-myndigheten-for-civilt-forsvar-fran-den-11-2026/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://mcf.se/sv/om-oss/vart-uppdrag/msb-ar-myndigheten-for-civilt-forsvar/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://msb.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md",
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md",
+    "proposals/subsea-cable-representation-2026-12-23.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://msb.se/contentassets/.../slutrapport---atgarder-for-att-starka-det-civila-forsvarets-formageutveckling",
+   "class": "WEIRD",
+   "code": 500,
+   "sources": [
+    "proposals/subsea-cable-representation-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://msb.se/sv/utbildning--ovning/.../om-var-ovningsverksamhet/",
+   "class": "WEIRD",
+   "code": 500,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://msb.se/sv/utbildning--ovning/ovningar/om-var-ovningsverksamhet/",
+   "class": "OK",
+   "code": 301,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://mssb.dk",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://na.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-rescan-120-2026-12-25.md"
+   ]
+  },
+  {
+   "url": "https://namiq.io",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md",
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://ncc.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md",
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se/aktuellt",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md",
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se/siteassets/publikationer/en-kraftsamling-for-sveriges-cybersakerhet-2025.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se/siteassets/publikationer/nationell-operativ-plan-...pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se/siteassets/radgivning-och-stod/cybersakerhetskollen-publikationer/cybersakerhetskollen-2025.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://ncsc.se/sv/aktuellt/norden-och-baltikum-i-nytt-samarbete/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://news.cision.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/near-duplicate-analysis-2026-12-16.md"
+   ]
+  },
+  {
+   "url": "https://nordenerginet.dk",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://nsa.gov",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/synthesis-cipher-seams-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://nvd.nist.gov",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://nvd.nist.gov/vuln/detail/cve-2021-33044",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/default-credential-longtail-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://pelastustoimi.fi",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-repair-2026-12-26.md"
+   ]
+  },
+  {
+   "url": "https://pelastustoimi.fi/en/-/1410869",
+   "class": "DEAD-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://polisen.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-rescan-120-2026-12-25.md",
+    "proposals/source-concentration-audit-2026-12-21.md",
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/corpus-enrichment-readiness-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://pts.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://pts.se/opendata/",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://pts.se/regeringen.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://pub.norden.org",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://puolustusvoimat.fi",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://puolustusvoimat.fi/-/1950813",
+   "class": "DEAD-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://regeringen.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://regeringen.se/contentassets/.../bilaga-1-handlingsplan-uppdaterad-2026.pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://regjeringen.no",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://regjeringen.no/en/documents/meld.-st.-9-20242025/id3082364/",
+   "class": "BLOCKED",
+   "code": 403,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://reserv-onprem.polisen.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-concentration-audit-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://retsinformation.dk/api/pdf/249467",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-ci-source-survey-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://reuters.com",
+   "class": "BLOCKED",
+   "code": 401,
+   "sources": [
+    "proposals/corpus-enrichment-readiness-2026-12-23.md",
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://ri.se/sv/cybersakerhet/berattelse/klarar-du-och-dina-kritiska-system-en-cyberattack",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/link-rot-repair-2026-12-26.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-exercise-synthesis-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/Filer/pdf/27486.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/bib/Search/Document?id",
+   "class": "WEIRD",
+   "code": 500,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/25653.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/27066.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/27271.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-coverage-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/27931.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-coverage-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/28775.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/28776.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/29514.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/29905.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/30938.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/31176.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-coverage-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://rib.msb.se/filer/pdf/31275.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://riksdagen.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://rkrattsbaser.gov.se",
+   "class": "DEAD",
+   "code": "URLError",
+   "sources": [
+    "proposals/nordic-cri-infra-posture-2026-12-22.md",
+    "proposals/swedish-ci-coverage-2026-12-19.md",
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://samsik.dk",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://securityonline.info",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://statistikdnb.pts.se",
+   "class": "DEAD",
+   "code": "URLError",
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://stralsakerhetsmyndigheten.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/synthesis-sweden-alarm-institution-loop-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://svk.prod.derilinx.com",
+   "class": "DEAD",
+   "code": "URLError",
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://svk.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://svt.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/dup-rescan-120-2026-12-25.md",
+    "proposals/source-concentration-audit-2026-12-21.md",
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://theregister.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/corpus-enrichment-readiness-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://thewarrecord.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://threatmap24.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://tidsskriftet.no",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/berger-replication-history-2026-12-25.md"
+   ]
+  },
+  {
+   "url": "https://trafikverket.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://trafikverket.se/internt/om-oss/oppna-data/",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/ci-aggregate-ingestion-sources-2026-12-19.md"
+   ]
+  },
+  {
+   "url": "https://uspasecurity.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md"
+   ]
+  },
+  {
+   "url": "https://viltolycka.se",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/supplier-breach-clustering-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://web.archive.org",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/monthly-wind-source-feasibility-2026-12-21.md",
+    "proposals/subsea-cable-representation-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20220705155441/https",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/wind-coupling-test-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20241013223209/https",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/balt-nbcc-se-rehearsal-2026-12-24.md",
+    "proposals/nordic-cri-infra-posture-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20250930115728/",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/swedish-ci-exercise-posture-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20250930115728/https",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20250930115728/https://www.msb.se/sv/utbildning--ovning/ovningar/om-var-ovningsverksamhet/",
+   "class": "INTERNAL",
+   "code": null,
+   "sources": [
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://www.cisa.gov/news-events/alerts/2026-12-16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+   "class": "WEIRD",
+   "code": 503,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-link-check-2026-12-17.md"
+   ]
+  },
+  {
+   "url": "https://www.msb.se/sv/utbildning--ovning/ovningar/om-var-ovningsverksamhet/",
+   "class": "OK",
+   "code": 301,
+   "sources": [
+    "proposals/link-rot-audit-2026-12-24.md",
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://www.ncsc.se/siteassets/publikationer/nationell-operativ-plan-...pdf",
+   "class": "MOVED-CAND",
+   "code": 404,
+   "sources": [
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://www.pts.se/contentassets/c28ea5aeeda64b58b27bd4ca924e1bb6/...pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/swedish-ci-posture-2026-12-18.md"
+   ]
+  },
+  {
+   "url": "https://www.svk.se/492cb4/siteassets/om-oss/organisation/finansiell-information/arsredovisning-2025-affarsverket-svenska-kraftnat.pdf",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/ci-aggregate-sources-2026-12-23.md"
+   ]
+  },
+  {
+   "url": "https://zerodayfeed.com",
+   "class": "OK",
+   "code": 200,
+   "sources": [
+    "proposals/source-corroboration-census-2026-12-24.md",
+    "proposals/source-topology-census-2026-12-22.md"
+   ]
+  },
+  {
+   "url": "https://\u2026",
+   "class": "DEAD",
+   "code": "UnicodeEncodeError",
+   "sources": [
+    "proposals/coverage-inclusion-lag-2026-12-21.md"
+   ]
+  },
+  {
+   "url": "https://\u2026'",
+   "class": "DEAD",
+   "code": "UnicodeEncodeError",
+   "sources": [
+    "proposals/memo-link-sweep-2026-12-26.md"
+   ]
+  }
+ ]
+}

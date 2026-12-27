@@ -1,0 +1,86 @@
+{
+ "cells": {
+  "SE1/detrended": {
+   "sig": "n.s.",
+   "sign": 1,
+   "value": 0.391
+  },
+  "SE1/fd": {
+   "sig": "p<.05",
+   "sign": 1,
+   "value": 0.635
+  },
+  "SE1/level": {
+   "sig": "n.s.",
+   "sign": 1,
+   "value": 0.508
+  },
+  "SE1/partial": {
+   "sig": "n.s.",
+   "sign": 1,
+   "value": 0.486
+  },
+  "SE2/detrended": {
+   "sig": "n.s.",
+   "sign": 1,
+   "value": 0.365
+  },
+  "SE2/fd": {
+   "sig": "p<.05",
+   "sign": 1,
+   "value": 0.67
+  },
+  "SE2/level": {
+   "sig": "n.s.",
+   "sign": 1,
+   "value": 0.441
+  },
+  "SE2/partial": {
+   "sig": "n.s.",
+   "sign": 1,
+   "value": 0.384
+  },
+  "SE3/detrended": {
+   "sig": "p<.05",
+   "sign": 1,
+   "value": 0.666
+  },
+  "SE3/fd": {
+   "sig": "p<.01",
+   "sign": 1,
+   "value": 0.795
+  },
+  "SE3/level": {
+   "sig": "p<.01",
+   "sign": 1,
+   "value": 0.772
+  },
+  "SE3/partial": {
+   "sig": "p<.01",
+   "sign": 1,
+   "value": 0.854
+  },
+  "SE4/detrended": {
+   "sig": "n.s.",
+   "sign": -1,
+   "value": -0.544
+  },
+  "SE4/fd": {
+   "sig": "n.s.",
+   "sign": -1,
+   "value": -0.586
+  },
+  "SE4/level": {
+   "sig": "p<.05",
+   "sign": -1,
+   "value": -0.679
+  },
+  "SE4/partial": {
+   "sig": "p<.01",
+   "sign": -1,
+   "value": -0.715
+  }
+ },
+ "note": "structure = sign + significance class per (zone,lane); literals drift with source mixing",
+ "pinned_at_utc": "2026-12-26T05:47:10Z"
+}

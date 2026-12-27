@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "watches": {
+  "IKEA (supply-chain watch)": {
+   "ids": [
+    "2026-12-20|IKEA warns customers after Yotpo review-supplier breach"
+   ],
+   "updated": "2026-12-22T08:05:15+00:00"
+  },
+  "Swedish incidents": {
+   "ids": [
+    "2026-12-14|Atlas Copco ongoing cyber incident: internet-facing applications disconnected worldwide; attack type, actor and data impact undisclosed",
+    "2026-12-14|Atlas Copco ongoing cyber security incident",
+    "2026-12-14|Operation Dystopia: international takedown of Akira ransomware group",
+    "2026-12-14|Sundsvall Municipality (public sector) email-system intrusion; municipality unreachable by email, no signs of other IT affected",
+    "2026-12-14|Sundsvalls kommun email system intrusion",
+    "2026-12-15|Göta Court of Appeal upholds insider data-access conviction (Karlskoga Municipality)",
+    "2026-12-15|Karlskoga Municipality insider data-access conviction upheld",
+    "2026-12-16|Payex intrusion affects ~200,000 Coop Matkonto customers",
+    "2026-12-16|Sjöbo kommun data intrusion under investigation",
+    "2026-12-17|Atlas Copco engages external specialists after cyberattack",
+    "2026-12-17|IMY data-breach notification surge; public sector among affected",
+    "2026-12-17|Retain24 gift-card outage still hitting ~130 Swedish chains",
+    "2026-12-17|Thegentlemen ransomware claims against SAS and NORR Group",
+    "2026-12-18|Akira ransomware: Operation Dystopia; >200 Swedish companies complainant in national preliminary investigation",
+    "2026-12-18|Ale kommun: dataintrång at school-taxi supplier Cabonline affects ~180 students",
+    "2026-12-18|Caia Cosmetics: customer data exposed via external review platform",
+    "2026-12-18|Coop: dataintrång at PayEx system supplier may expose ~200,000 Matkonto customers",
+    "2026-12-18|Holy Greens: supplier breach exposes customer and order data",
+    "2026-12-18|Nykvarns kommun: ransomware in waste-management system, ransom demanded",
+    "2026-12-18|Oskarshamns kommun: newsletter subscriber data possibly exposed via supplier breach",
+    "2026-12-18|Suspected ransomware attack at Polisen system supplier (jaktregister)",
+    "2026-12-18|Suspected ransomware attack at Polismyndigheten system supplier (NVR eftersöksjägare register)",
+    "2026-12-20|IKEA warns customers after Yotpo review-supplier breach",
+    "2026-12-20|Norce halts AI-driven attack with AI-based monitoring",
+    "2026-12-21|Bank-ID DDoS attack disrupts national digital ID"
+   ],
+   "updated": "2026-12-22T08:05:15+00:00"
+  },
+  "Ransomware mentions": {
+   "ids": [
+    "2026-12-08|NemesIIS: critical unauthenticated RCE in classic ASP.NET on Microsoft IIS (CVSS 9.8), patched 8 Dec, exploited within hours of public PoC; ransomware deployment and machine-key theft follow-on observed",
+    "2026-12-14|Operation Dystopia: international takedown of Akira ransomware group",
+    "2026-12-16|NemesIIS exploitation scale: 3,722+ servers compromised globally (Huntress)",
+    "2026-12-16|VMware Tools CVE-2023-20867 tagged as used in ransomware campaigns",
+    "2026-12-17|Alberta confirms personal data access; ~500 GB published online",
+    "2026-12-17|CISA adds 3 KEV entries: PingAM, Barracuda ESG, Drupal Core",
+    "2026-12-17|Nova Scotia: 17,000+ files accessed in cyberattack; Brain Cipher claims responsibility",
+    "2026-12-17|Nova Scotia: 17,007 files accessed across 18 departments",
+    "2026-12-17|Switzerland indicts two Russian nationals as suspected 8Base members",
+    "2026-12-17|Thegentlemen ransomware claims against SAS and NORR Group",
+    "2026-12-18|Akira ransomware: Operation Dystopia; >200 Swedish companies complainant in national preliminary investigation",
+    "2026-12-18|NemesIIS wave: self-replicating worm exploiting three Microsoft IIS flaws",
+    "2026-12-18|Nykvarns kommun: ransomware in waste-management system, ransom demanded",
+    "2026-12-18|Orlen ransomware disrupts operations in four countries; Tauron warns of data theft",
+    "2026-12-18|Poland: Tauron data breach and Orlen cyberattack on 17 Dec; Akira suspected at Orlen",
+    "2026-12-18|Suspected ransomware attack at Polisen system supplier (jaktregister)",
+    "2026-12-18|Suspected ransomware attack at Polismyndigheten system supplier (NVR eftersöksjägare register)"
+   ],
+   "updated": "2026-12-22T08:05:15+00:00"
+  }
+ }
+}

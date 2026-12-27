@@ -1,0 +1,671 @@
+{
+ "CVE-2022-0342": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-0342"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:27.787Z"
+ },
+ "CVE-2022-26771": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 8.4,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26771"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-15T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:51.748Z"
+ },
+ "CVE-2022-32793": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 7.5,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-15T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:50.841Z"
+ },
+ "CVE-2023-20867": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2023-06-23",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2025-02-04T19:00:03.914893Z",
+  "updated": "2025-10-21T23:05:46.160Z"
+ },
+ "CVE-2023-34048": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2024-01-22",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-34048"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2024-03-11T16:43:59.468773Z",
+  "updated": "2025-10-21T23:05:33.739Z"
+ },
+ "CVE-2023-45648": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 5.3,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-45648"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:29.730Z"
+ },
+ "CVE-2024-25608": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:32.520Z"
+ },
+ "CVE-2024-3157": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 8.3,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-3157"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-15T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:52.670Z"
+ },
+ "CVE-2024-37152": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-37152"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:30.647Z"
+ },
+ "CVE-2024-38474": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 8.1,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-38474"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:34.384Z"
+ },
+ "CVE-2025-29927": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-29927"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2025-03-25T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:44.779Z"
+ },
+ "CVE-2025-4123": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4123"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:39.131Z"
+ },
+ "CVE-2025-4388": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:38.225Z"
+ },
+ "CVE-2025-4576": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:33.428Z"
+ },
+ "CVE-2025-46337": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-46337"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:36.323Z"
+ },
+ "CVE-2025-54249": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54249"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:31.606Z"
+ },
+ "CVE-2026-0342": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-10",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-0342"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-10T00:00:00+00:00",
+  "updated": "2026-12-11T04:55:59.724Z"
+ },
+ "CVE-2026-102255": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 10.0,
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "none",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-10-07T15:50:57.013778Z",
+  "updated": "2026-10-07T15:51:00.007Z"
+ },
+ "CVE-2026-105519": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-10T00:00:00+00:00",
+  "updated": "2026-12-11T04:56:27.551Z"
+ },
+ "CVE-2026-120017": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-17T04:55:49.607504Z",
+  "updated": "2026-12-17T15:55:31.640Z"
+ },
+ "CVE-2026-123903": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-15",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-11-24T00:00:00+00:00",
+  "updated": "2026-12-16T04:55:20.483Z"
+ },
+ "CVE-2026-127507": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "none",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-15T00:00:00+00:00",
+  "updated": "2026-12-16T04:55:58.090Z"
+ },
+ "CVE-2026-131524": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:57:32.451Z"
+ },
+ "CVE-2026-133146": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-17",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-17T00:00:00+00:00",
+  "updated": "2026-12-18T04:55:38.333Z"
+ },
+ "CVE-2026-136858": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-10",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-02T00:00:00+00:00",
+  "updated": "2026-12-11T04:55:55.684Z"
+ },
+ "CVE-2026-140097": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-11",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-12T04:55:16.629345Z",
+  "updated": "2026-12-14T13:59:12.274Z"
+ },
+ "CVE-2026-142119": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-15",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-15T00:00:00+00:00",
+  "updated": "2026-12-16T04:55:21.688Z"
+ },
+ "CVE-2026-142383": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-10T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:49.921Z"
+ },
+ "CVE-2026-142748": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-09",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-07T00:00:00+00:00",
+  "updated": "2026-12-11T04:55:56.962Z"
+ },
+ "CVE-2026-144435": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-09",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-09T00:00:00+00:00",
+  "updated": "2026-12-10T04:57:00.537Z"
+ },
+ "CVE-2026-145459": {
+  "_fetched": 1797923114.400137,
+  "cvss_cisa": 7.0,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "none",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-21T00:00:00+00:00",
+  "updated": "2026-12-22T04:56:38.620Z"
+ },
+ "CVE-2026-145705": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:59:11.493Z"
+ },
+ "CVE-2026-145717": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-09",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145717"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-09T00:00:00+00:00",
+  "updated": "2026-12-10T04:57:01.538Z"
+ },
+ "CVE-2026-146857": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:30.169Z"
+ },
+ "CVE-2026-146859": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:29.521Z"
+ },
+ "CVE-2026-146868": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:28.872Z"
+ },
+ "CVE-2026-146879": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:28.206Z"
+ },
+ "CVE-2026-146888": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:27.549Z"
+ },
+ "CVE-2026-147577": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-10",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-08T00:00:00+00:00",
+  "updated": "2026-12-11T04:55:57.882Z"
+ },
+ "CVE-2026-151754": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-17",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-18T04:55:23.617Z"
+ },
+ "CVE-2026-152070": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:26.190Z"
+ },
+ "CVE-2026-152079": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:26.848Z"
+ },
+ "CVE-2026-154269": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 5.3,
+  "kev": {
+   "dateAdded": "2026-12-17",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "partial"
+  },
+  "ssvc_ts": "2026-12-17T00:00:00+00:00",
+  "updated": "2026-12-18T04:55:24.570Z"
+ },
+ "CVE-2026-155111": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:31.538Z"
+ },
+ "CVE-2026-155112": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:32.189Z"
+ },
+ "CVE-2026-155117": {
+  "_fetched": 1797859761.2291157,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-18T00:00:00+00:00",
+  "updated": "2026-12-19T04:55:30.849Z"
+ },
+ "CVE-2026-156441": {
+  "_fetched": 1797923114.400137,
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "none",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-21T00:00:00+00:00",
+  "updated": "2026-12-22T04:56:37.385Z"
+ },
+ "CVE-2026-156442": {
+  "_fetched": 1797923114.400137,
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "none",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-21T00:00:00+00:00",
+  "updated": "2026-12-22T04:56:36.755Z"
+ },
+ "CVE-2026-41225": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41225"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-05-13T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:46.124Z"
+ },
+ "CVE-2026-58072": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-08-04T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:47.054Z"
+ },
+ "CVE-2026-58073": {
+  "_fetched": 1797859761.2291157,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073"
+  },
+  "ssvc": {
+   "automatable": "no",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-08-04T00:00:00+00:00",
+  "updated": "2026-12-17T04:55:47.974Z"
+ },
+ "CVE-2026-86934": {
+  "_fetched": 1797859761.2291157,
+  "cvss_cisa": 9.1,
+  "kev": {
+   "dateAdded": "2026-12-16",
+   "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-86934"
+  },
+  "ssvc": {
+   "automatable": "yes",
+   "exploitation": "active",
+   "technical_impact": "total"
+  },
+  "ssvc_ts": "2026-12-16T00:00:00+00:00",
+  "updated": "2026-12-17T04:56:28.730Z"
+ }
+}

@@ -1,0 +1,800 @@
+{
+ "run": "2026-12-25T08:33:42Z",
+ "urls": {
+  "http://www.atlascopcogroup.com/se/media/statements": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Atlas Copco engages external specialists"
+  },
+  "https://appqora.com/news/who-got-hacked/2026-12-17/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Orlen cyberattack halts gas trading; Slo"
+  },
+  "https://ar.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities": {
+   "status": "OK",
+   "detail": "200",
+   "record": "PaperCut NG/MF: undisclosed zero-days ex"
+  },
+  "https://blog.detectify.com/product-updates/critical-vulnerability-oracle24shell-cve-2026-127507-in-oracle-database": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Oracle24Shell (CVE-2026-127507) patched "
+  },
+  "https://blog.zaramis.se/2026/12/20/forsok-till-utpressning-mot-en-av-polisens-it-leverantorer/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Suspected ransomware attack at Polisen s"
+  },
+  "https://breachnews.com/breaches/swiss-canton-valais-cyberattack-exposes-data-police-judges-civil-servants/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Canton of Valais civil-service database "
+  },
+  "https://breachnews.com/cyber-attacks/critical-trellix-hx-vulnerabilities-linked-to-active-zero-day-exploitation/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Trellix HX: three critical flaws patched"
+  },
+  "https://breachticker.com/day/2026-12-23": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA adds four KEV entries Dec 23: Movab"
+  },
+  "https://ca.finance.yahoo.com/news/nova-scotia-officials-no-personal-194800759.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Nova Scotia: 17,000+ files accessed in c"
+  },
+  "https://cert.ug/fortinet-fortiweb-authentication-bypass-exploited-create-rogue-admin-accounts": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Fortinet FortiWeb auth bypass CVE-2026-1"
+  },
+  "https://computersweden.se/article/4264854/ivanti-stanger-ner-molntjanst-efter-ai-driven-cyberattack.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Ivanti takes entire ITSM cloud platform "
+  },
+  "https://cowboystatedaily.com/2026/12/20/wyoming-state-systems-target-of-second-cyberattack-in-less-than-two-weeks/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Wyoming state web servers hit by second "
+  },
+  "https://csirt.ncc.gov.ng/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Nigeria NCC-CSIRT advisories: Exchange S"
+  },
+  "https://cyberattacktracker.com/data-breaches/spain-tax-agency-modelo-289-data-exposure-2026-12-04/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Spain's AEAT discloses mass identity loo"
+  },
+  "https://cybersixt.com/originals/omaha-cyberattack": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "Omaha and Douglas County confirm ransomw"
+  },
+  "https://ebuildersecurity.se/cyber-news/datalacka-hos-ikea-yotpo-svenska-kunder/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IKEA Sweden/Denmark customers notified o"
+  },
+  "https://ebuildersecurity.se/en/cyber-news": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Second IIS zero-day: path-equivalence RC"
+  },
+  "https://ebuildersecurity.se/en/cyber-news/bankid-ddos-attack-swedish-logins-36-minutes/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "BankID DDoS disrupts Swedish logins for "
+  },
+  "https://edition.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Chinese-speaking actor ('Artex' AI attac"
+  },
+  "https://en.sedaily.com/society/2026/12/14/hackers-breach-koreas-k-eta-site-leaking-12000-foreigners": {
+   "status": "OK",
+   "detail": "200",
+   "record": "South Korea K-ETA travel-authorization w"
+  },
+  "https://en.yna.co.kr/view/AEN20261218002651320": {
+   "status": "OK",
+   "detail": "200",
+   "record": "South Korea: anti-hacking package after "
+  },
+  "https://eurotoday.org/cyberattack-on-belgiums-spf-finance-exposes-data-of-600000-taxpayers-in-2026/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Belgium SPF Finance breach exposes ~600,"
+  },
+  "https://fmcybersecurity.com/en/insights/attacks/scandinavia": {
+   "status": "OK",
+   "detail": "200",
+   "record": "G\u00f6ta Court of Appeal upholds insider dat"
+  },
+  "https://fmcybersecurity.com/en/insights/attacks/scandinavia/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Spelpaus self-exclusion service restored"
+  },
+  "https://fmcybersecurity.com/en/insights/attacks/sweden": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Atlas Copco ongoing cyber incident: inte"
+  },
+  "https://fmcybersecurity.com/en/insights/attacks/sweden.md": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Karlskoga Municipality insider data-acce"
+  },
+  "https://globalnews.ca/news/12196743/nova-scotia-health-cyberattack/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Nova Scotia: 17,007 files accessed acros"
+  },
+  "https://globalnews.ca/news/12199783/alberta-government-cyberattack-impacts-350k/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Alberta government cyberattack impacts ~"
+  },
+  "https://ici.radio-canada.ca/rci/en/news/2309070/who-is-azur-the-hacking-group-claiming-responsibility-for-albertas-cyberattack": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Azur claims Alberta cyberattack; ~350,00"
+  },
+  "https://info-gov.uk/security/security-news/supplier-breach-linked-to-microsoft-vulnerability-affects-gloucester-council-lottery-players": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Gloucester City Council: supplier Gather"
+  },
+  "https://insight.tmcnet.com/insight/australia-home-affairs-contains-cyberattack-pulls-forms-offline-aec510": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Australia Dept of Home Affairs contains "
+  },
+  "https://isitahack.com/incidents/2026-12-bpost-cyber-incident.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "bpost confirms unauthorized access; post"
+  },
+  "https://itdaily.com/news/security/f5-big-ip-apm-flaws-exploited": {
+   "status": "OK",
+   "detail": "200",
+   "record": "F5 BIG-IP APM unauthenticated RCE via TM"
+  },
+  "https://jark.me/blog/french-treasury-breached-as-its-sanctions-register-goes-dark/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "French Treasury (DG Tr\u00e9sor) cyberattack"
+  },
+  "https://kvartal.se/goranfrojdh/artiklar/experten-om-cyberangreppen-bara-borjan/cG9zdDoyOTc4NDA": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY: Swedish private-sector data-breach "
+  },
+  "https://live.euronext.com/en/financial-news/cyberattack-hits-orlen-gas-trading-plus-czech-and-lithuanian-operations": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Orlen cyberattack halts gas trading; Slo"
+  },
+  "https://lokalpolitiker.se/nyheter/dataintrang-hos-skoltaxileverantor-beror-cirka-180-elever-i-ale": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Ale kommun: dataintr\u00e5ng at school-taxi s"
+  },
+  "https://meem.news/sv/tech/dataintrang-drabbar-omkring-200-000-coop-kunder-2287242": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Coop: dataintr\u00e5ng at PayEx system suppli"
+  },
+  "https://morgonbladet.se/politik/minister-uppmanar-till-cyberatgarder-efter-kraftig-okning-av-anmalda-attacker": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Civil defence minister urges companies t"
+  },
+  "https://namiq.io/insights/daily-threat-watch-2026-12-14": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Second IIS zero-day: path-equivalence RC"
+  },
+  "https://nebraskaexaminer.com/2026-12-22/omaha-and-douglas-county-confirm-data-stolen-and-ransom-demanded-in-criminal-cyberattack": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "Omaha and Douglas County confirm ransomw"
+  },
+  "https://news.cision.com/atlas-copco/r/cyber-security-incident-remediation-actions-have-been-activated,c4436325": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Atlas Copco ongoing cyber security incid"
+  },
+  "https://nvd.nist.gov/vuln/detail/CVE-2026-0342": {
+   "status": "OK",
+   "detail": "200",
+   "record": "PAN-OS SAML signature-verification flaw "
+  },
+  "https://nvd.nist.gov/vuln/detail/CVE-2026-136858": {
+   "status": "OK",
+   "detail": "200",
+   "record": "TeamCity build-agent registration bypass"
+  },
+  "https://nvd.nist.gov/vuln/detail/cve-2026-145459": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Apple iOS 27.3.1 patches zero-day CVE-20"
+  },
+  "https://omni.se/anmalningar-om-dataintrang-mot-svenska-bolag-rusar/a/bkzm6k?page=6377": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY data-breach notification surge; publ"
+  },
+  "https://omni.se/myndighet-befinner-oss-i-ett-exceptionellt-lage/a/7P5319?page=18418": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY data-breach notification surge; publ"
+  },
+  "https://polisen.se/aktuellt/nyheter/nationell/2026/december/misstankt-ransomwareattack-hos-en-av-polisens-systemleverantorer/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Suspected ransomware attack at Polisen s"
+  },
+  "https://polisen.se/aktuellt/nyheter/syd/2026/december/internationell-insats-mot-cyberkriminella-gruppen-akira/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Operation Dystopia: international takedo"
+  },
+  "https://portal.ct.gov/dol/knowledge-base/articles/reemployct-cyberattack-recovery": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Connecticut ReEmployCT relaunches after "
+  },
+  "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "French Treasury (DG Tr\u00e9sor) cyberattack"
+  },
+  "https://protego.me/news/2026-12-20": {
+   "status": "OK-G",
+   "detail": "200",
+   "record": "Orlen ransomware disrupts operations in "
+  },
+  "https://ransomnews.com/nemesiis-cve-2026-142748-ransomware-iis-2026": {
+   "status": "OK",
+   "detail": "200",
+   "record": "NemesIIS: critical unauthenticated RCE i"
+  },
+  "https://reserv-onprem.polisen.se/aktuellt/nyheter/nationell/2026/december/misstankt-ransomwareattack-hos-en-av-polisens-systemleverantorer": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Suspected ransomware attack at Polismynd"
+  },
+  "https://reuters.com/business/energy/polands-orlen-confirms-cyberattack-halts-gas-trading-exchange-2026-12-17": {
+   "status": "BLOCKED",
+   "detail": "401",
+   "record": "Orlen cyberattack halts gas trading; Slo"
+  },
+  "https://ripostesec.com/insights/nhg-health-data-breach/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Singapore NHG Health: data of ~1.1 milli"
+  },
+  "https://rukus.news/htddv0706k": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Libya: cyberattack disrupts government w"
+  },
+  "https://securityaffairs.com/205827/hacking/u-s-cisa-adds-barracuda-drupal-and-ping-identity-pingam-flaws-to-its-known-exploited-vulnerabilities-catalog.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA KEV adds three: PingAM CVE-2026-133"
+  },
+  "https://securityonline.info/cisa-kev-catalog-pingam-barracuda-drupal/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA KEV adds three: PingAM CVE-2026-133"
+  },
+  "https://skylancesecurity.com/briefings/data-breach": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Alberta confirms personal data access; ~"
+  },
+  "https://support.apple.com/en-us/150281": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Apple iOS 27.3.1 patches zero-day CVE-20"
+  },
+  "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites": {
+   "status": "OK",
+   "detail": "200",
+   "record": "AI-led hacking wave hits 80+ US governme"
+  },
+  "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "AI-led NemesIIS/ARTEX hack wave hits 80+"
+  },
+  "https://techsverige.se/2026/12/ai-drivna-cyberattacker-provar-sakerheten-i-stor-skala/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY record wave of AI-driven data intran"
+  },
+  "https://thecyberwire.com/podcasts/daily-podcast/2698/notes": {
+   "status": "OK",
+   "detail": "200",
+   "record": "National Academies panel advises against"
+  },
+  "https://thereader.com/2026/12/23/ransomware-group-takes-credit-for-cyberattack-on-omaha-city-county-systems/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Omaha and Douglas County confirm ransomw"
+  },
+  "https://therecord.media/omaha-cyberattack-ransomware-nebraska": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Omaha and Douglas County confirm ransomw"
+  },
+  "https://thewarrecord.com/cyber-war/day/2026-12-17/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "US State Department takes systems offlin"
+  },
+  "https://threatmap24.com/incidents/2026-12-21-apohem-via-it-supplier": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Apohem data leak via external IT supplie"
+  },
+  "https://threatmap24.com/incidents/2026-12-21-bankid": {
+   "status": "OK",
+   "detail": "200",
+   "record": "BankID DDoS disrupts Swedish logins for "
+  },
+  "https://uspasecurity.com/news/cisa-mitel-micollab-eight-zero-days-emergency-directive": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Mitel MiCollab/MiVoice: eight exploited "
+  },
+  "https://watchtower.io/insights/barracuda-email-security-gateway-cve-2026-151754": {
+   "status": "DEAD",
+   "detail": "526",
+   "record": "CISA KEV adds three: PingAM CVE-2026-133"
+  },
+  "https://www.aa.com.tr/en/europe/cyberattack-disrupts-swedens-digital-id-services-for-users-abroad/4170026": {
+   "status": "OK",
+   "detail": "200",
+   "record": "BankID hit by second DDoS on julafton; g"
+  },
+  "https://www.aftonbladet.se/nyheter/a/Vx111r/ullareds-vd-om-presentkortskaoset-efter-hackerattacken-mot-retain24": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Retain24 gift-card outage still hitting "
+  },
+  "https://www.asiae.co.kr/en/article/2026121810455779036": {
+   "status": "OK",
+   "detail": "200",
+   "record": "South Korea: anti-hacking package after "
+  },
+  "https://www.barometern.se/oskarshamn/personuppgifter-kan-ha-lackt-vid-intrang": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Oskarshamns kommun: newsletter subscribe"
+  },
+  "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Apple patches MobileBackup zero-day expl"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks": {
+   "status": "OK",
+   "detail": "200",
+   "record": "VMware Tools CVE-2023-20867 tagged as us"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks": {
+   "status": "OK",
+   "detail": "200",
+   "record": "SAP NetWeaver max-severity SAML flaw CVE"
+  },
+  "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Ivanti suspends ITSM cloud after AI-powe"
+  },
+  "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA adds ServiceNow AI Platform CVE-202"
+  },
+  "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "Trend Micro discloses Partner Portal bre"
+  },
+  "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "USPS confirms cyberattack after The Caba"
+  },
+  "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "Vercel removes 9,100 malicious AI agent "
+  },
+  "https://www.bnnbloomberg.ca/business/2026/12/16/alberta-says-cyberattack-leaves-roughly-500-gb-of-data-online/": {
+   "status": "DEAD?",
+   "detail": "404+parent-fail",
+   "record": "Alberta confirms personal data access; ~"
+  },
+  "https://www.brusselstimes.com/2463182/french-interior-ministry-probes-breach-targeting-staff-mail-system": {
+   "status": "OK",
+   "detail": "200",
+   "record": "France: Interior Ministry probes breach "
+  },
+  "https://www.byteseu.com/2611828/": {
+   "status": "DEAD",
+   "detail": "URLError",
+   "record": "Spelpaus self-exclusion service restored"
+  },
+  "https://www.cbc.ca/9.7466321": {
+   "status": "OK-B",
+   "detail": "200",
+   "record": "Alberta confirms personal data access; ~"
+  },
+  "https://www.cert.se/2026/12/ncsc-cert-se-veckobrev-v51.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Akira ransomware: Operation Dystopia; >2"
+  },
+  "https://www.cert.se/2026/12/sakerstall-beredskap-for-cyberhot-infor-jul-och-nyarshelgerna.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CERT-SE holiday-readiness advisory for c"
+  },
+  "https://www.cisa.gov/known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA KEV adds CVE-2026-142119 (ONLYOFFIC"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026-12-17/cisa-adds-three-known-exploited-vulnerabilities-catalog": {
+   "status": "DEAD?",
+   "detail": "404+parent-fail",
+   "record": "CISA KEV adds three: PingAM CVE-2026-133"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026-12-22/cisa-adds-two-known-exploited-vulnerabilities-catalog": {
+   "status": "DEAD?",
+   "detail": "404+parent-fail",
+   "record": "CISA adds ServiceNow AI Platform CVE-202"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026-12-23/cisa-adds-four-known-exploited-vulnerabilities-catalog": {
+   "status": "DEAD?",
+   "detail": "404+parent-fail",
+   "record": "CISA adds four KEV entries Dec 23: Movab"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA KEV adds VMware vCenter Server CVE-"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA KEV adds 22 vulnerabilities (federa"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA adds 3 KEV entries: PingAM, Barracu"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA adds 10 KEV entries: Mitel MiCollab"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA adds two KEVs: ServiceNow AI Platfo"
+  },
+  "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Quantum CatDV zero-days CVE-2026-156441 "
+  },
+  "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Cisco ASA/FTD CVE-2026-131524: critical "
+  },
+  "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-asaftd-vpn-rce-r4rHZ4QV.html": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Cisco ASA/FTD CVE-2026-131524: critical "
+  },
+  "https://www.cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1273": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Cisco ASA/FTD CVE-2026-131524: critical "
+  },
+  "https://www.dagensjuridik.se/ovrig-straffratt/dataintrang-nar-kommunanstalld-gjorde-slagningar-i-tidigare-klients-personakt/": {
+   "status": "OK-G",
+   "detail": "200",
+   "record": "Karlskoga Municipality insider data-acce"
+  },
+  "https://www.dailynorthern.com/42992/norce-used-ai-to-stop-an-ai-powered-cyberattack/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Norce halts AI-driven attack with AI-bas"
+  },
+  "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "NemesIIS: critical unauthenticated RCE i"
+  },
+  "https://www.di.se/live/atlas-copco-tar-hjalp-for-att-hantera-cyberattacken/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Atlas Copco engages external specialists"
+  },
+  "https://www.dn.se/direkt/2026-12-23/minister-manar-foretag-att-agera-mot-dataintrang/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Civil defence minister urges companies t"
+  },
+  "https://www.dn.se/direkt/2026-12-24/dataintrang-drabbar-teknikmagasinet/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Teknikmagasinet customer order data expo"
+  },
+  "https://www.dn.se/ekonomi/omansklig-intrangsvag-har-ar-de-drabbade-foretagen-i-ai-hackarattackerna/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY record wave of AI-driven data intran"
+  },
+  "https://www.dn.se/sverige/stort-tillslag-mot-hackergruppen-akira-misstanks-ha-utpressat-hundratals-svenska-mal/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Akira ransomware group hit by Operation "
+  },
+  "https://www.dynatrace.com/news/security-alert/oracle24shell-oracle-database-vulnerability-cve-2026-127507": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Oracle24Shell (CVE-2026-127507) patched "
+  },
+  "https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave": {
+   "status": "BLOCKED",
+   "detail": "403",
+   "record": "US DOJ emergency-alert system breached i"
+  },
+  "https://www.hastingstribune.com/news/state/nebraska/omaha-and-douglas-county-confirm-data-stolen-and-ransom-demanded-in-criminal-cyberattack/article_ec45dba3-39bd-58eb-8ae7-2fd5d9a01b9e.html": {
+   "status": "BLOCKED",
+   "detail": "451",
+   "record": "Omaha and Douglas County confirm ransomw"
+  },
+  "https://www.heraldonline.com/news/nation-world/national/article318674932.html": {
+   "status": "DEAD",
+   "detail": "TimeoutError",
+   "record": "USPS confirms incident after The Cabal c"
+  },
+  "https://www.imy.se/nyheter/kraftig-okning-av-personuppgiftsincidenter-som-beror-pa-dataintrang": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY: Swedish private-sector data-breach "
+  },
+  "https://www.intellinews.com/corpwatch-poland-sees-no-link-between-tauron-data-breach-and-orlen-cyberattack": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Poland: Tauron data breach and Orlen cyb"
+  },
+  "https://www.jaktjournalen.se/nyheter/polisen-uppgifter-om-eftersoeksjaegare-kan-ha-stulits/1583321": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Suspected ransomware attack at Polismynd"
+  },
+  "https://www.ksnblocal4.com/2026-12-23/report-sources-omaha-douglas-county-ransomware-attack-dark-web-site/": {
+   "status": "DEAD?",
+   "detail": "404+parent-fail",
+   "record": "Omaha and Douglas County confirm ransomw"
+  },
+  "https://www.lt.se/nykvarn/hackare-forsokte-pressa-kommunen-pa-pengar": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Nykvarns kommun: ransomware in waste-man"
+  },
+  "https://www.malaymail.com/news/world/2026/12/18/spain-hit-by-cyberattacks-on-tax-authority-airports-operator-and-payment-platform/247746": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Spain: cluster of cyber incidents; inter"
+  },
+  "https://www.market.se/detaljhandelsfragor/sakerhet/apohem-drabbat-av-datalacka/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Apohem data leak via external IT supplie"
+  },
+  "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "NemesIIS (CVE-2026-142748) self-propagat"
+  },
+  "https://www.mynewsdesk.com/se/sjobo/pressreleases/utredning-av-saekerhetsincident-i-it-miljoen-3488708": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Sj\u00f6bo kommun data intrusion under invest"
+  },
+  "https://www.na.se/sverige/dataintrang-hos-bianca-ingrossos-sminkbolag": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Caia Cosmetics: customer data exposed vi"
+  },
+  "https://www.nsk.se/osby/osbyforetag-utsatt-for-dataintrang-kravdes-pa-pengar": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Osby company hit by data intrang, ransom"
+  },
+  "https://www.ransomware.live/group/thegentlemen": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Thegentlemen ransomware claims against S"
+  },
+  "https://www.ransomware.live/map/SE": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Thegentlemen ransomware claims against S"
+  },
+  "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14": {
+   "status": "BLOCKED",
+   "detail": "401",
+   "record": "AI-led hacking wave hits 80+ US governme"
+  },
+  "https://www.reuters.com/world/us-justice-department-targeted-ai-powered-cyberattacks-forbes-reports-2026-12-16": {
+   "status": "BLOCKED",
+   "detail": "401",
+   "record": "US DOJ emergency-alert system breached i"
+  },
+  "https://www.risknet.xyz/nyheter/bankid-ny-overbelastningsattack-julafton-20261224/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "BankID hit by second DDoS on julafton; g"
+  },
+  "https://www.risknet.xyz/nyheter/bankid-overbelastningsattack-julhandeln-december-2026/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Bank-ID DDoS attack disrupts national di"
+  },
+  "https://www.risknet.xyz/nyheter/ikea-dataintrang-yotpo-recensioner/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IKEA warns customers after Yotpo review-"
+  },
+  "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks": {
+   "status": "OK",
+   "detail": "200",
+   "record": "New Zealand: Taumata Arowai contacts ~5,"
+  },
+  "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Quantum CatDV zero-days CVE-2026-156441 "
+  },
+  "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication": {
+   "status": "OK-B",
+   "detail": "200",
+   "record": "Vite dev-server RCE (CVSS 9.1) exploited"
+  },
+  "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks": {
+   "status": "OK-B",
+   "detail": "200",
+   "record": "Chinese-speaking actor ('Artex' AI attac"
+  },
+  "https://www.silicon.co.uk/cybersecurity/apple-iphone-flaw-632777": {
+   "status": "OK",
+   "detail": "200",
+   "record": "CISA adds ServiceNow AI Platform CVE-202"
+  },
+  "https://www.spelinspektionen.se/nyhetsarkiv/Spelpaus.se-fungerar-igen": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Spelpaus self-exclusion service restored"
+  },
+  "https://www.sverigesradio.se/artikel/spotify-och-volvo-bland-hackerdrabbade-svenska-foretag": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY data-breach notification surge; publ"
+  },
+  "https://www.svt.se/nyheter/inrikes/200-000-coopkunder-drabbade-av-dataintrang": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Payex intrusion affects ~200,000 Coop Ma"
+  },
+  "https://www.svt.se/nyheter/inrikes/driftstorning-hos-bankid": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Bank-ID DDoS attack disrupts national di"
+  },
+  "https://www.svt.se/nyheter/lokalt/skane/embargo-15-polisen-har-slagit-till-mot-rysk-hackergrupp-over-200-svenska-bolag-utsatta": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Operation Dystopia: international takedo"
+  },
+  "https://www.svt.se/nyheter/lokalt/vasternorrland/sundsvalls-kommun-utsatt-for-digitalt-intrang": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Sundsvalls kommun email system intrusion"
+  },
+  "https://www.swissinfo.ch/eng/various/ikea-data-breach-affects-723000-customers-in-switzerland/92585198": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IKEA data breach via third-party reviews"
+  },
+  "https://www.techradar.com/pro/security/nemesiis-attacks-hit-trend-micro-security-firm-admits-japanese-operation-was-affected-in-widespread-attack": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Trend Micro discloses Partner Portal bre"
+  },
+  "https://www.thaicert.or.th/en/2026/12/21/mitel-discloses-eight-actively-exploited-micollab-and-mivb-svi-vulnerabilities-as-cisa-orders-urgent-remediation/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Mitel MiCollab/MiVB SVI: eight CVEs acti"
+  },
+  "https://www.thaicert.or.th/en/2026/12/24/servicenow-warns-of-critical-zero-day-vulnerability-in-ai-platform-exploited-in-attacks-risking-system-takeover/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "ServiceNow AI Platform zero-day CVE-2026"
+  },
+  "https://www.thelocal.dk/20261222/hack-exposes-data-of-ikea-customers-in-denmark": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IKEA data breach via third-party reviews"
+  },
+  "https://www.thelocal.se/20261218/today-in-sweden-pm-serves-saffron-buns-to-soldiers-and-food-chain-hit-by-data-breach": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Holy Greens: supplier breach exposes cus"
+  },
+  "https://www.theregister.com/cyber-crime/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-in/5316408": {
+   "status": "OK",
+   "detail": "200",
+   "record": "NemesIIS: critical unauthenticated RCE i"
+  },
+  "https://www.theregister.com/security/2026/12/18/three-uk-councils-suffer-disruption-amid-suspected-nemesiis-fallout/5317639": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Three Cambridgeshire UK councils disrupt"
+  },
+  "https://www.thetelegraphandargus.co.uk/news/national/uk-today/26830346.dwp-major-cyber-attack-update-online-services-return": {
+   "status": "OK",
+   "detail": "200",
+   "record": "UK DWP: services returning after 26 Nov "
+  },
+  "https://www.tn.se/article/50616/experten-enda-sattet-att-stoppa-it-attackerna-ai-hittar-alla-nalar-i-hostacken/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "IMY record wave of AI-driven data intran"
+  },
+  "https://www.uptycs.com/resources/threat-bulletins/20261221/cve-2026-156441-and-1-more-quantum-catdv-server-fixes-two-actively-exploited-zero-days": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Quantum CatDV Server: two chained zero-d"
+  },
+  "https://www.waterisac.org/tlpclear-weekly-vulnerabilities-to-prioritize-december-23-2026": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Trellix HX: three critical flaws patched"
+  },
+  "https://www.ystadsallehanda.se/sjobo/dataintrang-mot-kommunen-inga-personuppgifter-lackta/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Sj\u00f6bo kommun data intrusion under invest"
+  },
+  "https://www.ystadsallehanda.se/ystad/drabbad-av-presentkortskaoset-hor-av-dig/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "Retain24 gift-card outage still hitting "
+  },
+  "https://zerodayfeed.com/": {
+   "status": "OK",
+   "detail": "200",
+   "record": "ICO reprimands HMRC over unpatched WebLo"
+  }
+ }
+}

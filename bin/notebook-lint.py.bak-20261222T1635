@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""notebook-lint.py — format-class gate for lab-notebook.md log lines.
+
+Origin: tick-telemetry memo (proposals/tick-telemetry-2026-12-22.md) found
+~49% of notebook log lines resist a single canonical parse. Census
+(2026-12-22 05:0x) shows the "drift" is mostly KNOWN classes: the notebook
+header declares a 4-field format, the 2026-12-18 directive added a role
+field, and bullets/UTC variants accumulate. A gate that alarms on any
+non-canonical line would fire forever on history; it must alarm on NEW
+drift classes only (delta-alarm pattern: lint-gate / vocab-drift /
+digest-format-gate family; gate-fp-audit root-cause rule — the reference
+signal advances only with the asserted property).
+
+Classes (date-prefixed lines only; prose/headers ignored):
+  canon          'YYYY-MM-DD HH:MM CET | role | cat | what | rationale'
+                 (5 fields, no bullet)  — the 2026-12-18 canonical spec
+  canon-bullet   '- ' + canon           (bullet-prefix artifact)
+  legacy-4       'date | cat | what | rationale' (4 fields, +/- bullet)
+                 (header-declared pre-directive format)
+  tz-variant     date-prefixed with a UTC clock, 5 fields strictly
+  loose          tz label present, >=3 pipes, but internal '|' inside a
+                 field (rationale quoting) or extra spacing — legible,
+                 off-spec; does NOT alarm (avoid FP on legitimate lines)
+  other          date-prefixed but <3 pipes or NO tz label — true drift
+                 (time-discipline class: missing CET/CEST/UTC marker)
+
+State: state/notebook-lint.json (baseline counts). Alarm iff 'other' count
+RISES vs baseline (new unclassifiable lines); falls -> 'improved'; equal ->
+OK with distribution. Baseline advances only when 'other' does not rise
+(noise never moves the reference; gate-fp-audit rule).
+
+Usage: notebook-lint.py [--notebook PATH] [--json] [--reset-baseline]
+Exit: 0 = OK/improved, 3 = ROSE (drift found; details on stdout).
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+NOTEBOOK = HOME / 'lab-notebook.md'
+STATE = HOME / 'lab-archive' / 'state' / 'notebook-lint.json'
+
+DATE = r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:CET|CEST|UTC)'
+F = r'[^|\n]+'
+
+RE_CANON = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{2}} (?:CET|CEST) \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
+RE_TZ = re.compile(rf'^\d{{4}}-\d{{2}}-\d{{2}} \d{{2}}:\d{{2}} UTC \| ({F}) \| ({F}) \| ({F}) \| ({F})$')
+RE_BULLET = re.compile(r'^- +')
+RE_LEGACY4 = re.compile(rf'^{DATE} \| ({F}) \| ({F}) \| ({F})$')
+RE_DATEPREFIX = re.compile(r'^-? ?\d{4}-\d{2}-\d{2}')
+
+
+def classify(line):
+    """Return (class, fields) for a notebook line. Prose -> ('prose', None)."""
+    if not RE_DATEPREFIX.match(line):
+        return 'prose', None
+    m = RE_CANON.match(line)
+    if m:
+        return 'canon', m.groups()
+    m = RE_TZ.match(line)
+    if m:
+        return 'tz-variant', m.groups()
+    bullet = bool(RE_BULLET.match(line))
+    body = RE_BULLET.sub('', line)
+    m = RE_CANON.match(body)
+    if m:
+        return 'canon-bullet', m.groups()
+    m = RE_LEGACY4.match(body)
+    if m:
+        return ('legacy-4-bullet' if bullet else 'legacy-4'), m.groups()
+    # loose: tz label present + >=3 pipes -> legible off-spec, no alarm
+    if re.search(r'\d{2}:\d{2}:\d{2} (?:CET|CEST|UTC)|\d{2}:\d{2} (?:CET|CEST|UTC)', body) \
+            and body.count('|') >= 3:
+        return 'loose', None
+    return 'other', None
+
+
+def scan(path):
+    counts = {'canon': 0, 'canon-bullet': 0, 'legacy-4': 0,
+              'legacy-4-bullet': 0, 'tz-variant': 0, 'loose': 0,
+              'other': 0, 'prose': 0}
+    other_samples = []
+    for ln in path.read_text().splitlines():
+        if not ln.strip():
+            continue
+        cls, _ = classify(ln)
+        counts[cls] += 1
+        if cls == 'other' and len(other_samples) < 5:
+            other_samples.append(ln[:100])
+    return counts, other_samples
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--notebook', default=str(NOTEBOOK))
+    ap.add_argument('--json', action='store_true')
+    ap.add_argument('--reset-baseline', action='store_true')
+    a = ap.parse_args()
+
+    nb = Path(a.notebook)
+    if not nb.exists():
+        print('notebook-lint: no notebook at %s' % nb)
+        return 2
+    counts, samples = scan(nb)
+
+    prev = {}
+    if STATE.exists():
+        try:
+            prev = json.loads(STATE.read_text()).get('counts', {})
+        except (json.JSONDecodeError, OSError):
+            prev = {}
+
+    verdict = 'first-run'
+    if prev and not a.reset_baseline:
+        d = counts['other'] - prev.get('other', counts['other'])
+        if d > 0:
+            verdict = 'ROSE'
+        elif d < 0:
+            verdict = 'improved'
+        else:
+            verdict = 'ok'
+
+    # Baseline advances only on OK/improved/first-run (reference-signal rule);
+    # on ROSE keep the old baseline until a human/tick re-baselines.
+    if verdict in ('first-run', 'ok', 'improved') or a.reset_baseline:
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = STATE.with_suffix('.json.tmp')
+        tmp.write_text(json.dumps({'counts': counts, 'other_samples': samples,
+                                   'verdict': verdict}, indent=1))
+        tmp.replace(STATE)  # atomic (tick-telemetry convention)
+
+    logline = counts['canon'] + counts['canon-bullet']
+    if a.json:
+        print(json.dumps({'counts': counts, 'verdict': verdict,
+                          'other_samples': samples}, indent=1))
+    else:
+        print('notebook-lint: %s — canon %d/%d log lines, legacy %d, '
+              'tz-variant %d, OTHER %d (baseline %s)'
+              % (verdict.upper(), logline,
+                 sum(counts[k] for k in ('canon', 'canon-bullet', 'legacy-4',
+                                         'legacy-4-bullet', 'tz-variant',
+                                         'loose', 'other')),
+                 counts['legacy-4'] + counts['legacy-4-bullet'],
+                 counts['tz-variant'] + counts['loose'], counts['other'],
+                 prev.get('other', '-')))
+        if verdict == 'ROSE':
+            for s in samples:
+                print('  NEW-CLASS sample: %s' % s)
+    return 3 if verdict == 'ROSE' else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

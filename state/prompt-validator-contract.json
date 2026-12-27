@@ -1,0 +1,58 @@
+{
+ "_sha256": "1b0a27435c7935692b0445e70f535fe918d08c9e18b79365b7bd551b954480d0",
+ "cve_pattern": "^CVE-\\d{4}-\\d+$",
+ "date_pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+ "extracted_by": "bin/contract-extract.py",
+ "list_fields": [
+  "actors",
+  "sector",
+  "countries",
+  "cve_ids",
+  "sources"
+ ],
+ "neardup_threshold": 0.6,
+ "nonempty_string_fields": [
+  "title",
+  "summary",
+  "category"
+ ],
+ "prompt_pins": {
+  "cve_ids": {
+   "pin": "2026-12-22 09:0x",
+   "shape": "CVE-YYYY-NNNNN",
+   "watch": "CONTRACT-PIN due 2026-12-23"
+  },
+  "omit_clause": {
+   "convention": "empty-array",
+   "pin": "2026-12-22 09:0x",
+   "watch": "CONTRACT-PIN due 2026-12-23"
+  },
+  "sector": {
+   "pin": "2026-12-22 08:1x",
+   "type": "array",
+   "watch": "SECTOR-PIN due 2026-12-23"
+  },
+  "title": {
+   "pin": "2026-12-22 09:0x",
+   "type": "string",
+   "watch": "CONTRACT-PIN due 2026-12-23"
+  }
+ },
+ "required": [
+  "date",
+  "category",
+  "title",
+  "actors",
+  "sector",
+  "countries",
+  "cve_ids",
+  "sources",
+  "summary"
+ ],
+ "source_file": "bin/validate-dataset.py",
+ "sources_rule": "every sources entry must start with 'http'",
+ "unique_key": [
+  "date",
+  "title"
+ ]
+}

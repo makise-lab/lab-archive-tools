@@ -1,0 +1,12 @@
+{
+ "errors": [],
+ "generated_at": "2026-12-27T06:45:49Z",
+ "mode": "cheap",
+ "numbers": {
+  "d4-corpus-count": 142,
+  "ledger-row-count": 2542,
+  "ledger-size-bytes": 584585,
+  "notebook-line-count": 1246,
+  "ring-snapshot-count": 20
+ }
+}

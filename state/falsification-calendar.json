@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T03:01:18Z",
+ "generated": "2026-12-26T03:16:40Z",
  "tool": "falsification-calendar.py step1 (registry x hook-registry join)",
  "timeline": [
   {
@@ -70,7 +70,7 @@
    ],
    "watch_edges": [
     {
-     "class": "source-memo",
+     "class": "condition-match",
      "hook": "wind-coupling-test-2026-12-21.md:133"
     },
     {
@@ -92,18 +92,18 @@
    "source": "wind-coupling-test-2026-12-21.md",
    "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
    "watching_hooks": [
-    "wind-coupling-test-2026-12-21.md:133",
     "wind-coupling-test-2026-12-21.md:137",
+    "wind-coupling-test-2026-12-21.md:133",
     "wind-coupling-test-2026-12-21.md:141"
    ],
    "watch_edges": [
     {
-     "class": "source-memo",
-     "hook": "wind-coupling-test-2026-12-21.md:133"
+     "class": "condition-match",
+     "hook": "wind-coupling-test-2026-12-21.md:137"
     },
     {
      "class": "source-memo",
-     "hook": "wind-coupling-test-2026-12-21.md:137"
+     "hook": "wind-coupling-test-2026-12-21.md:133"
     },
     {
      "class": "source-memo",
@@ -120,11 +120,15 @@
    "source": "wind-coupling-test-2026-12-21.md",
    "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
    "watching_hooks": [
+    "wind-coupling-test-2026-12-21.md:141",
     "wind-coupling-test-2026-12-21.md:133",
-    "wind-coupling-test-2026-12-21.md:137",
-    "wind-coupling-test-2026-12-21.md:141"
+    "wind-coupling-test-2026-12-21.md:137"
    ],
    "watch_edges": [
+    {
+     "class": "condition-match",
+     "hook": "wind-coupling-test-2026-12-21.md:141"
+    },
     {
      "class": "source-memo",
      "hook": "wind-coupling-test-2026-12-21.md:133"
@@ -132,10 +136,6 @@
     {
      "class": "source-memo",
      "hook": "wind-coupling-test-2026-12-21.md:137"
-    },
-    {
-     "class": "source-memo",
-     "hook": "wind-coupling-test-2026-12-21.md:141"
     }
    ],
    "watch_coverage": "hook"
@@ -188,7 +188,7 @@
    ],
    "watch_edges": [
     {
-     "class": "source-memo",
+     "class": "condition-match",
      "hook": "coverage-inclusion-lag-2026-12-21.md:148"
     }
    ],
@@ -260,8 +260,8 @@
   "entries_with_watch": 11,
   "entries_total": 11,
   "edge_class_counts": {
-   "condition-match": 3,
-   "source-memo": 15
+   "condition-match": 7,
+   "source-memo": 11
   }
  }
 }

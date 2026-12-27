@@ -1,0 +1,802 @@
+{
+ "tomcat": {
+  "ts": 1797864477.074117,
+  "data": {
+   "total": 892,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 454,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Solna",
+     "count": 91,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 84,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 37,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "Falkenberg",
+     "count": 23,
+     "lat": 56.6397,
+     "lon": 12.6423
+    }
+   ]
+  }
+ },
+ "apache": {
+  "ts": 1797864477.3672795,
+  "data": {
+   "total": 71051,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 37187,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 7234,
+     "lat": 59.6099,
+     "lon": 16.5448
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 3216,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Solna",
+     "count": 3209,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 2049,
+     "lat": 60.6749,
+     "lon": 17.1413
+    }
+   ]
+  }
+ },
+ "iis": {
+  "ts": 1797864477.6329982,
+  "data": {
+   "total": 24174,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 8702,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 2042,
+     "lat": 59.6099,
+     "lon": 16.5448
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 2016,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 1996,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Solna",
+     "count": 811,
+     "lat": 59.3611,
+     "lon": 17.9931
+    }
+   ]
+  }
+ },
+ "windows": {
+  "ts": 1797864477.9363303,
+  "data": {
+   "total": 80394,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 21015,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 15208,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 7016,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 4519,
+     "lat": 59.6099,
+     "lon": 16.5448
+    },
+    {
+     "city": "Kista",
+     "count": 3387,
+     "lat": 59.4024,
+     "lon": 17.9434
+    }
+   ]
+  }
+ },
+ "grafana": {
+  "ts": 1797864478.1815104,
+  "data": {
+   "total": 2384,
+   "cities": [
+    {
+     "city": "Kista",
+     "count": 1613,
+     "lat": 59.4024,
+     "lon": 17.9434
+    },
+    {
+     "city": "Stockholm",
+     "count": 379,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Solna",
+     "count": 138,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 48,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 28,
+     "lat": 57.7089,
+     "lon": 11.9746
+    }
+   ]
+  }
+ },
+ "nextjs": {
+  "ts": 1797864478.4645267,
+  "data": {
+   "total": 6053,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 3959,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Solna",
+     "count": 936,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "Kista",
+     "count": 430,
+     "lat": 59.4024,
+     "lon": 17.9434
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 374,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "Malm\u00f6",
+     "count": 98,
+     "lat": 55.605,
+     "lon": 13.0038
+    }
+   ]
+  }
+ },
+ "cisco-asa": {
+  "ts": 1797864478.7054768,
+  "data": {
+   "total": 449,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 70,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 54,
+     "lat": 59.6099,
+     "lon": 16.5448
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 52,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Malm\u00f6",
+     "count": 19,
+     "lat": 55.605,
+     "lon": 13.0038
+    },
+    {
+     "city": "Solna",
+     "count": 18,
+     "lat": 59.3611,
+     "lon": 17.9931
+    }
+   ]
+  }
+ },
+ "zyxel": {
+  "ts": 1797864478.9489012,
+  "data": {
+   "total": 4509,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 739,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 427,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 243,
+     "lat": 59.6099,
+     "lon": 16.5448
+    },
+    {
+     "city": "Helsingborg",
+     "count": 197,
+     "lat": 56.0465,
+     "lon": 12.6944
+    },
+    {
+     "city": "Malm\u00f6",
+     "count": 138,
+     "lat": 55.605,
+     "lon": 13.0038
+    }
+   ]
+  }
+ },
+ "paloalto": {
+  "ts": 1797864479.2475824,
+  "data": {
+   "total": 261,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 261,
+     "lat": 59.3293,
+     "lon": 18.0686
+    }
+   ]
+  }
+ },
+ "sap": {
+  "ts": 1797864479.5378754,
+  "data": {
+   "total": 35,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 26,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 4,
+     "lat": 59.6099,
+     "lon": 16.5448
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 3,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 1,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "M\u00e4rsta",
+     "count": 1,
+     "lat": null,
+     "lon": null
+    }
+   ]
+  }
+ },
+ "barracuda": {
+  "ts": 1797864479.7681136,
+  "data": {
+   "total": 31,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 5,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 4,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Norrk\u00f6ping",
+     "count": 3,
+     "lat": 58.5877,
+     "lon": 16.1924
+    },
+    {
+     "city": "Gustavsberg",
+     "count": 2,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "city": "Huddinge",
+     "count": 2,
+     "lat": 59.2318,
+     "lon": 17.9828
+    }
+   ]
+  }
+ },
+ "bigip": {
+  "ts": 1797864480.0072992,
+  "data": {
+   "total": 13,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 13,
+     "lat": 59.3293,
+     "lon": 18.0686
+    }
+   ]
+  }
+ },
+ "esxi": {
+  "ts": 1797864480.2628706,
+  "data": {
+   "total": 18,
+   "cities": [
+    {
+     "city": "G\u00f6teborg",
+     "count": 5,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Stockholm",
+     "count": 3,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Falun",
+     "count": 1,
+     "lat": 60.6075,
+     "lon": 15.6344
+    },
+    {
+     "city": "Halmstad",
+     "count": 1,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "city": "Huddinge",
+     "count": 1,
+     "lat": 59.2318,
+     "lon": 17.9828
+    }
+   ]
+  }
+ },
+ "filemaker": {
+  "ts": 1797864480.520267,
+  "data": {
+   "total": 2,
+   "cities": [
+    {
+     "city": "Malm\u00f6",
+     "count": 1,
+     "lat": 55.605,
+     "lon": 13.0038
+    },
+    {
+     "city": "Uppsala",
+     "count": 1,
+     "lat": 59.8586,
+     "lon": 17.6389
+    }
+   ]
+  }
+ },
+ "vcenter": {
+  "ts": 1797865506.282423,
+  "data": {
+   "total": 223,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 223,
+     "lat": 59.3293,
+     "lon": 18.0686
+    }
+   ]
+  }
+ },
+ "drupal": {
+  "ts": 1797865506.5107841,
+  "data": {
+   "total": 224,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 144,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Falkenberg",
+     "count": 21,
+     "lat": 56.6397,
+     "lon": 12.6423
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 10,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Sundsvall",
+     "count": 7,
+     "lat": 62.3908,
+     "lon": 17.3069
+    },
+    {
+     "city": "Solna",
+     "count": 6,
+     "lat": 59.3611,
+     "lon": 17.9931
+    }
+   ]
+  }
+ },
+ "teamcity": {
+  "ts": 1797865506.73018,
+  "data": {
+   "total": 330,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 325,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 2,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "Borl\u00e4nge",
+     "count": 1,
+     "lat": 60.4859,
+     "lon": 15.4337
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 1,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Kista",
+     "count": 1,
+     "lat": 59.4024,
+     "lon": 17.9434
+    }
+   ]
+  }
+ },
+ "onlyoffice": {
+  "ts": 1797865506.962833,
+  "data": {
+   "total": 275,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 51,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 35,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Malm\u00f6",
+     "count": 13,
+     "lat": 55.605,
+     "lon": 13.0038
+    },
+    {
+     "city": "Huddinge",
+     "count": 10,
+     "lat": 59.2318,
+     "lon": 17.9828
+    },
+    {
+     "city": "Jakobsberg",
+     "count": 9,
+     "lat": null,
+     "lon": null
+    }
+   ]
+  }
+ },
+ "vite": {
+  "ts": 1797865507.1794991,
+  "data": {
+   "total": 25,
+   "cities": [
+    {
+     "city": "Solna",
+     "count": 10,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "Stockholm",
+     "count": 8,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 2,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "Kista",
+     "count": 2,
+     "lat": 59.4024,
+     "lon": 17.9434
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 2,
+     "lat": 59.6099,
+     "lon": 16.5448
+    }
+   ]
+  }
+ },
+ "veeam": {
+  "ts": 1797865507.4135287,
+  "data": {
+   "total": 19,
+   "cities": [
+    {
+     "city": "G\u00f6teborg",
+     "count": 5,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Lidk\u00f6ping",
+     "count": 5,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "city": "Malm\u00f6",
+     "count": 3,
+     "lat": 55.605,
+     "lon": 13.0038
+    },
+    {
+     "city": "Stockholm",
+     "count": 2,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Falkenberg",
+     "count": 1,
+     "lat": 56.6397,
+     "lon": 12.6423
+    }
+   ]
+  }
+ },
+ "argocd": {
+  "ts": 1797865507.6365862,
+  "data": {
+   "total": 7,
+   "cities": [
+    {
+     "city": "G\u00e4vle",
+     "count": 5,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "Solna",
+     "count": 1,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "Stockholm",
+     "count": 1,
+     "lat": 59.3293,
+     "lon": 18.0686
+    }
+   ]
+  }
+ },
+ "liferay": {
+  "ts": 1797865507.8689358,
+  "data": {
+   "total": 5,
+   "cities": [
+    {
+     "city": "G\u00f6teborg",
+     "count": 2,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Stockholm",
+     "count": 2,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "Solna",
+     "count": 1,
+     "lat": 59.3611,
+     "lon": 17.9931
+    }
+   ]
+  }
+ },
+ "acronis": {
+  "ts": 1797865508.1034641,
+  "data": {
+   "total": 3,
+   "cities": [
+    {
+     "city": "Halmstad",
+     "count": 1,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "city": "Malm\u00f6",
+     "count": 1,
+     "lat": 55.605,
+     "lon": 13.0038
+    },
+    {
+     "city": "Stockholm",
+     "count": 1,
+     "lat": 59.3293,
+     "lon": 18.0686
+    }
+   ]
+  }
+ },
+ "micollab": {
+  "ts": 1797865508.323839,
+  "data": {
+   "total": 1,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 1,
+     "lat": 59.3293,
+     "lon": 18.0686
+    }
+   ]
+  }
+ },
+ "aspnet": {
+  "ts": 1797865700.3028405,
+  "data": {
+   "total": 28017,
+   "cities": [
+    {
+     "city": "Stockholm",
+     "count": 10912,
+     "lat": 59.3293,
+     "lon": 18.0686
+    },
+    {
+     "city": "G\u00e4vle",
+     "count": 5161,
+     "lat": 60.6749,
+     "lon": 17.1413
+    },
+    {
+     "city": "G\u00f6teborg",
+     "count": 1786,
+     "lat": 57.7089,
+     "lon": 11.9746
+    },
+    {
+     "city": "Solna",
+     "count": 1014,
+     "lat": 59.3611,
+     "lon": 17.9931
+    },
+    {
+     "city": "V\u00e4ster\u00e5s",
+     "count": 911,
+     "lat": 59.6099,
+     "lon": 16.5448
+    }
+   ]
+  }
+ }
+}

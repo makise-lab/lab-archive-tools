@@ -164,3 +164,6 @@ then P4's post-hoc-detection claim weakens for that leg from structural
 to implementation-lag, and the parallel with memo #29 (detection is
 observational not enforced) must be re-derived leg by leg. Verdict note
 must state which hook died (memo #26 clause 2).
+---
+
+**CLOSED 2026-12-27 13:5x CET** — DoD verified 4/4: memo live w/ 3 sourced legs + structural comparison + H30-1(CORE)/H30-2(SCOPE) pinned (:148); series-index addendum present (L428); mirror synced; notebook logged. Hooks stand independently per convention.

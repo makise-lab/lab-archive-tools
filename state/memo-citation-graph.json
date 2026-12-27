@@ -1,9 +1,9 @@
 {
  "generated_from": "/home/makise/lab-archive/proposals",
- "n_nodes": 192,
- "n_edges": 443,
- "memo_edges": 256,
- "notebook_edges": 187,
+ "n_nodes": 199,
+ "n_edges": 488,
+ "memo_edges": 297,
+ "notebook_edges": 191,
  "hubs_top10": [
   {
    "dst": "synthesis-series-index-2026-12-18",
@@ -22,6 +22,14 @@
    "cited_by": 8
   },
   {
+   "dst": "wind-coupling-test-2026-12-21",
+   "cited_by": 7
+  },
+  {
+   "dst": "synthesis-presence-efficacy-ladder-2026-12-25",
+   "cited_by": 7
+  },
+  {
    "dst": "dup-pair-merge-consolidated-2026-12-18",
    "cited_by": 7
   },
@@ -30,19 +38,11 @@
    "cited_by": 7
   },
   {
+   "dst": "alarm-yield-census-2026-12-25",
+   "cited_by": 7
+  },
+  {
    "dst": "trio-preflight-0101-2026-12-25",
-   "cited_by": 6
-  },
-  {
-   "dst": "synthesis-consolidation-memory-economy-2026-12-19",
-   "cited_by": 6
-  },
-  {
-   "dst": "swedish-ci-coverage-2026-12-19",
-   "cited_by": 6
-  },
-  {
-   "dst": "shadow-fleet-actor-class-2026-12-26",
    "cited_by": 6
   }
  ],
@@ -375,47 +375,78 @@
  "n_external_exists": 46,
  "ambiguous": [
   {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "tok": "notebook-append",
+   "candidates": [
+    "notebook-append-guard-2026-12-24",
+    "notebook-append-journal-2026-12-25"
+   ]
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "tok": "swedish-ci-posture",
+   "candidates": [
+    "swedish-ci-posture-2026-12-18",
+    "swedish-ci-posture-2026-12-27"
+   ]
+  },
+  {
+   "src": "memo:hook-bundle-split-2026-12-27",
+   "tok": "swedish-ci-posture",
+   "candidates": [
+    "swedish-ci-posture-2026-12-18",
+    "swedish-ci-posture-2026-12-27"
+   ]
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "tok": "notebook-append",
+   "candidates": [
+    "notebook-append-guard-2026-12-24",
+    "notebook-append-journal-2026-12-25"
+   ]
+  },
+  {
    "src": "notebook",
    "tok": "actor-vocab-drift",
    "candidates": [
     "actor-vocab-drift-2026-12-22",
     "actor-vocab-drift-2026-12-26"
    ]
+  },
+  {
+   "src": "notebook",
+   "tok": "notebook-append",
+   "candidates": [
+    "notebook-append-guard-2026-12-24",
+    "notebook-append-journal-2026-12-25"
+   ]
+  },
+  {
+   "src": "notebook",
+   "tok": "notebook-append",
+   "candidates": [
+    "notebook-append-guard-2026-12-24",
+    "notebook-append-journal-2026-12-25"
+   ]
   }
  ],
  "cycles": [
   [
-   "subsea-cable-representation-2026-12-23",
-   "shadow-fleet-actor-class-2026-12-26",
-   "subsea-cable-representation-2026-12-23"
-  ],
-  [
-   "actor-role-typology-brief-2026-12-23",
-   "pending-decision-brief-2026-12-22",
-   "subsea-cable-representation-2026-12-23",
-   "shadow-fleet-actor-class-2026-12-26",
-   "actor-role-typology-brief-2026-12-23"
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "category-scope-2026-12-18"
   ],
   [
    "synthesis-physical-layer-of-cyber-2026-12-18",
-   "synthesis-interfaces-without-enforcement-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
    "synthesis-physical-layer-of-cyber-2026-12-18"
   ],
   [
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-posture-2026-12-18"
-  ],
-  [
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-exercise-posture-2026-12-21",
-   "swedish-ci-posture-2026-12-18"
-  ],
-  [
-   "link-rot-audit-2026-12-24",
-   "source-link-check-2026-12-17",
-   "link-rot-audit-2026-12-24"
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "synthesis-physical-layer-baltic-addendum-2026-12-21",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
   ],
   [
    "category-scope-2026-12-18",
@@ -426,48 +457,57 @@
    "category-scope-2026-12-18"
   ],
   [
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-posture-2026-12-18"
+  ],
+  [
+   "link-rot-audit-2026-12-24",
+   "source-link-check-2026-12-17",
+   "link-rot-audit-2026-12-24"
+  ],
+  [
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-exercise-posture-2026-12-21",
+   "swedish-ci-posture-2026-12-18"
+  ],
+  [
    "baltic-ci-comparison-2026-12-21",
    "baltic-ci-posture-2026-12-21",
    "baltic-ci-comparison-2026-12-21"
   ],
   [
+   "category-scope-2026-12-18",
    "synthesis-physical-layer-of-cyber-2026-12-18",
    "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-baltic-addendum-2026-12-21",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
-  ],
-  [
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
-  ],
-  [
    "shadow-fleet-actor-class-2026-12-26",
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "shadow-fleet-actor-class-2026-12-26"
-  ],
-  [
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "category-scope-2026-12-18"
-  ],
-  [
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
    "category-scope-2026-12-18"
   ],
   [
    "shadow-fleet-actor-class-2026-12-26",
-   "category-scope-2026-12-18",
+   "subsea-cable-representation-2026-12-23",
    "shadow-fleet-actor-class-2026-12-26"
   ],
   [
+   "actor-role-typology-brief-2026-12-23",
    "pending-decision-brief-2026-12-22",
-   "merge-rules-spec-2026-12-22",
-   "pending-decision-brief-2026-12-22"
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "shadow-fleet-actor-class-2026-12-26",
+   "actor-role-typology-brief-2026-12-23"
+  ],
+  [
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "category-scope-2026-12-18"
+  ],
+  [
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "synthesis-interfaces-without-enforcement-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
   ],
   [
    "actor-role-typology-brief-2026-12-23",
@@ -475,9 +515,24 @@
    "actor-role-typology-brief-2026-12-23"
   ],
   [
+   "pending-decision-brief-2026-12-22",
+   "merge-rules-spec-2026-12-22",
+   "pending-decision-brief-2026-12-22"
+  ],
+  [
    "alarm-yield-census-2026-12-25",
    "synthesis-presence-efficacy-ladder-2026-12-25",
    "alarm-yield-census-2026-12-25"
+  ],
+  [
+   "memo-link-sweep-2026-12-26",
+   "memo-citation-graph-2026-12-26",
+   "memo-link-sweep-2026-12-26"
+  ],
+  [
+   "eeg-legitimation-history-2026-12-27",
+   "hook-bundle-split-2026-12-27",
+   "eeg-legitimation-history-2026-12-27"
   ],
   [
    "falsification-calendar-2026-12-25",
@@ -490,54 +545,7 @@
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-content-addressed-memory-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-sweden-alarm-institution-loop-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-instrument-trust-replication-2026-12-18",
-   "synthesis-series-index-2026-12-18",
-   "synthesis-instrument-trust-replication-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-delivery-chain-taxonomy-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-designed-silence-2026-12-22",
-   "synthesis-consolidation-memory-economy-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-designed-silence-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-designed-silence-2026-12-22",
-   "synthesis-hippocampal-map-simulator-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
    "synthesis-ot-escalation-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-fence-theorem-enforcement-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-neuro-methods-lineage-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -547,24 +555,61 @@
   ],
   [
    "synthesis-series-index-2026-12-18",
+   "synthesis-instrument-trust-replication-2026-12-18",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-reactivation-persistence-2026-12-22",
+   "synthesis-series-index-2026-12-18",
+   "synthesis-reactivation-persistence-2026-12-22"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-content-addressed-memory-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
    "synthesis-series-layer-map-2026-12-26",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-reactivation-persistence-2026-12-22",
-   "synthesis-instrument-trust-replication-2026-12-18",
    "synthesis-series-index-2026-12-18",
    "synthesis-series-layer-map-2026-12-26",
    "synthesis-reactivation-persistence-2026-12-22"
   ],
   [
-   "memo-citation-graph-2026-12-26",
-   "memo-link-sweep-2026-12-26",
-   "memo-citation-graph-2026-12-26"
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-designed-silence-2026-12-22",
+   "synthesis-hippocampal-map-simulator-2026-12-19",
+   "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-naming-folklore-drift-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-designed-silence-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-designed-silence-2026-12-22",
+   "synthesis-consolidation-memory-economy-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-fence-theorem-enforcement-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-delivery-chain-taxonomy-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -573,10 +618,19 @@
    "synthesis-series-index-2026-12-18"
   ],
   [
-   "synthesis-reactivation-persistence-2026-12-22",
-   "synthesis-instrument-trust-replication-2026-12-18",
    "synthesis-series-index-2026-12-18",
-   "synthesis-reactivation-persistence-2026-12-22"
+   "synthesis-neuro-methods-lineage-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-sweden-alarm-institution-loop-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-naming-folklore-drift-2026-12-18",
+   "synthesis-series-index-2026-12-18"
   ]
  ],
  "edges": [
@@ -791,6 +845,101 @@
    "tok": "coverage-inclusion-lag-2026-12-21.md"
   },
   {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "gate-coverage-map-2026-12-24",
+   "tok": "gate-coverage-map:116"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "memo-ship-verdict-gap-gate-2026-12-27",
+   "tok": "memo-ship-verdict-gap-gate:130"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "state-write-adoption-bypass-2026-12-25",
+   "tok": "state-write-adoption-bypass:50"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "synthesis-presence-efficacy-ladder-2026-12-25",
+   "tok": "synthesis-presence-efficacy:68"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "wind-coupling-test-2026-12-21",
+   "tok": "wind-coupling:133"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "gate-coverage-map-2026-12-24",
+   "tok": "gate-coverage-map:116"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "memo-ship-verdict-gap-gate-2026-12-27",
+   "tok": "memo-ship-verdict-gap-gate:130"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "state-write-adoption-bypass-2026-12-25",
+   "tok": "state-write-adoption-bypass:50"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "synthesis-presence-efficacy-ladder-2026-12-25",
+   "tok": "synthesis-presence-efficacy:68"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "dead-link-vantage-classification-2026-12-26",
+   "tok": "dead-link-vantage:30"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "dead-link-vantage-classification-2026-12-26",
+   "tok": "dead-link-vantage:32"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "hook-extraction-hardening-2026-12-25",
+   "tok": "hook-extraction-hardening:56"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "instrument-shape-audit-2026-12-27",
+   "tok": "instrument-shape-audit:78"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "memo-link-sweep-2026-12-26",
+   "tok": "memo-link-sweep:64"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "memo-staleness-census-2026-12-24",
+   "tok": "memo-staleness-census:89"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "notebook-index-2026-12-26",
+   "tok": "notebook-index:50"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "state-backup-ring-2026-12-26",
+   "tok": "state-backup-ring:51"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "wind-structure-check-2026-12-26",
+   "tok": "wind-structure-check:40"
+  },
+  {
+   "src": "memo:disproof-shape-audit-2026-12-27",
+   "dst": "alarm-yield-census-2026-12-25",
+   "tok": "alarm-yield:147"
+  },
+  {
    "src": "memo:dup-pair-merge-consolidated-2026-12-18",
    "dst": "near-duplicate-analysis-2026-12-16",
    "tok": "near-duplicate-analysis-2026-12-16.md"
@@ -814,6 +963,11 @@
    "src": "memo:dup-pair-merge-consolidated-2026-12-18",
    "dst": "coverage-inclusion-lag-2026-12-21",
    "tok": "coverage-inclusion-lag-2026-12-21.md"
+  },
+  {
+   "src": "memo:eeg-legitimation-history-2026-12-27",
+   "dst": "hook-bundle-split-2026-12-27",
+   "tok": "hook-bundle-split-2026-12-27.md"
   },
   {
    "src": "memo:ei-pre2024-backfill-2026-12-23",
@@ -894,6 +1048,26 @@
    "src": "memo:holiday-vacuity-audit-2026-12-23",
    "dst": "synthesis-reactivation-persistence-2026-12-22",
    "tok": "persistence-2026-12-22.md"
+  },
+  {
+   "src": "memo:hook-bundle-split-2026-12-27",
+   "dst": "drift-recurrence-census-2026-12-27",
+   "tok": "drift-recurrence-census:58"
+  },
+  {
+   "src": "memo:hook-bundle-split-2026-12-27",
+   "dst": "instrument-shape-audit-2026-12-27",
+   "tok": "instrument-shape-audit:70"
+  },
+  {
+   "src": "memo:hook-bundle-split-2026-12-27",
+   "dst": "consolidation-retention-policy-2026-12-27",
+   "tok": "consolidation-retention-policy:65"
+  },
+  {
+   "src": "memo:hook-bundle-split-2026-12-27",
+   "dst": "eeg-legitimation-history-2026-12-27",
+   "tok": "eeg-legitimation-history:29"
   },
   {
    "src": "memo:hook-extraction-hardening-2026-12-25",
@@ -1004,6 +1178,11 @@
    "src": "memo:memo-link-sweep-2026-12-26",
    "dst": "site-link-audit-2026-12-24",
    "tok": "site-link-audit-2026-12-24.md"
+  },
+  {
+   "src": "memo:memo-ship-verdict-gap-gate-2026-12-27",
+   "dst": "core-scope-hook-convention-2026-12-27",
+   "tok": "core-scope-hook-convention-2026-12-27.md"
   },
   {
    "src": "memo:memo-staleness-census-2026-12-24",
@@ -1334,6 +1513,51 @@
    "src": "memo:shadow-fleet-actor-class-2026-12-26",
    "dst": "category-scope-2026-12-18",
    "tok": "category-scope-2026-12-18.md"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "notebook-append-journal-2026-12-25",
+   "tok": "notebook-append-journal-2026-12-25.md"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "consolidation-retention-policy-2026-12-27",
+   "tok": "consolidation-retention-policy:76"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "hook-extraction-hardening-2026-12-25",
+   "tok": "hook-extraction-hardening:53"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "memo-citation-graph-2026-12-26",
+   "tok": "memo-citation-graph:65"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "notebook-append-journal-2026-12-25",
+   "tok": "notebook-append-journal:33"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "state-backup-ring-2026-12-26",
+   "tok": "state-backup-ring:54"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "state-surface-contract-repair-2026-12-24",
+   "tok": "state-surface-contract-repair:69"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "state-write-adoption-bypass-2026-12-25",
+   "tok": "state-write-adoption-bypass:50"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "wind-coupling-test-2026-12-21",
+   "tok": "wind-coupling-test:141"
   },
   {
    "src": "memo:source-link-check-2026-12-17",
@@ -1774,6 +1998,41 @@
    "src": "memo:synthesis-series-index-2026-12-18",
    "dst": "supplier-clock-coupling-2026-12-27",
    "tok": "supplier-clock-coupling-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "eeg-legitimation-history-2026-12-27",
+   "tok": "eeg-legitimation-history-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "hook-bundle-split-2026-12-27",
+   "tok": "hook-bundle-split-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "memo-ship-verdict-gap-gate-2026-12-27",
+   "tok": "memo-ship-verdict-gap-gate-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "core-scope-hook-convention-2026-12-27",
+   "tok": "core-scope-hook-convention-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "disproof-shape-audit-2026-12-27",
+   "tok": "disproof-shape-audit-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "shape-classifier-v2-2026-12-27",
+   "tok": "shape-classifier-v2-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "instrument-artifact-lineage-2026-12-27",
+   "tok": "instrument-artifact-lineage-2026-12-27.md"
   },
   {
    "src": "memo:synthesis-series-layer-map-2026-12-26",
@@ -2707,6 +2966,11 @@
   },
   {
    "src": "notebook",
+   "dst": "hook-bundle-split-2026-12-27",
+   "tok": "hook-bundle-split-2026-12-27.md"
+  },
+  {
+   "src": "notebook",
    "dst": "handoff-reconstruction-test-2026-12-24",
    "tok": "handoff-reconstruction-test:56"
   },
@@ -2794,6 +3058,21 @@
    "src": "notebook",
    "dst": "memo-staleness-census-2026-12-24",
    "tok": "memo-staleness-census:89"
+  },
+  {
+   "src": "notebook",
+   "dst": "sidecar-coverage-gate-2026-12-26",
+   "tok": "sidecar-coverage-gate:51"
+  },
+  {
+   "src": "notebook",
+   "dst": "notebook-index-2026-12-26",
+   "tok": "notebook-index:75"
+  },
+  {
+   "src": "notebook",
+   "dst": "registry-watch-completion-2026-12-26",
+   "tok": "registry-watch-completion:69"
   }
  ]
 }

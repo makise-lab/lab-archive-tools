@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T10:29:00Z",
+ "generated": "2026-12-26T10:34:34Z",
  "sweep_generated": "2026-12-26T07:17:12Z",
  "n_dead": 8,
  "results": [
@@ -43,59 +43,5 @@
    "verdict": "ARTIFACT",
    "evidence": "no valid hostname: \"\u2026'\""
   }
- ],
- "regression": {
-  "n": 8,
-  "pass": 8,
-  "rows": [
-   {
-    "url": "https://api.fingrid.fi",
-    "hand": "MOVED",
-    "auto": "MOVED-CAND-NEIGHBOR",
-    "match": true
-   },
-   {
-    "url": "https://api.svk.se",
-    "hand": "GONE-UNARCHIVED",
-    "auto": "MOVED-CAND-NEIGHBOR",
-    "match": true
-   },
-   {
-    "url": "https://j.no",
-    "hand": "DEAD-CONFIRMED",
-    "auto": "DEAD-CONFIRMED",
-    "match": true
-   },
-   {
-    "url": "https://rkrattsbaser.gov.se",
-    "hand": "ALIVE-UPSTREAM",
-    "auto": "ALIVE-ROUTE-BLOCKED",
-    "match": true
-   },
-   {
-    "url": "https://statistikdnb.pts.se",
-    "hand": "GONE-UNARCHIVED",
-    "auto": "MOVED-CAND-NEIGHBOR",
-    "match": true
-   },
-   {
-    "url": "https://svk.prod.derilinx.com",
-    "hand": "ALIVE-MISCLASSIFIED",
-    "auto": "ALIVE-TLS-ARTIFACT",
-    "match": true
-   },
-   {
-    "url": "https://\u2026",
-    "hand": "ARTIFACT",
-    "auto": "ARTIFACT",
-    "match": true
-   },
-   {
-    "url": "https://\u2026'",
-    "hand": "ARTIFACT",
-    "auto": "ARTIFACT",
-    "match": true
-   }
-  ]
- }
+ ]
 }

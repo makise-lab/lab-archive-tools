@@ -1,0 +1,477 @@
+{
+ "last_tick": "2026-12-27T04:46:12Z",
+ "recent": [
+  "16:0x CET reaction sweep: 0 reaction events in last 10 #general msgs; 0 lime",
+  "16:1x CET tick: acted - physical-layer-synthesis SEEDED+step1 SHIPPED (new multi-tick, menu-b): 7-artifact evidence chain inventoried (assertion->addendum->verification->classification->measurement->priced-decision); integrated thesis = category-scope x R1 coupling made legible; 3 draft hooks; ledger-census-build-wiring residual CLOSED (14:00+15:00 UTC builds emit census line, verified) | next: step-2 evidence table + 2x2 coupling matrix",
+  "16:32 CET tick: acted - physical-layer-synthesis STEP2 SHIPPED (menu-b, memo #17): census-json evidence table (12 events) + 4 vessel rows + 2x2 coupling matrix (B-alone inert, vessel-alone partial) + decision-binder recommendation (A + role=vessel pair); mirror 16f16ea gh-api verified | next: STEP3 series-index addendum + hook pins + mirror re-sync",
+  "16:3x CET mirror correction: final step-2 mirror sha c8e39d3 gh-api verified (notebook/state lines cite 16f16ea, pre-timestamp-fix)",
+  "16:3x CET reaction sweep: 0 reaction events in last 10 #general msgs; 0 lime",
+  "16:47 CET tick: acted - physical-layer-synthesis STEP3 SHIPPED+CLOSED (menu-b, memo #17): series-index addendum appended; H17-1/2/3 hooks pinned + 7-item residue backfill (sidecar-coverage-gate x3, state-backup-ring x3, memo-staleness-census:89) = coverage-drift repair #6, 109/109 COMPLETE rc0; memo header COMPLETE; mirror bc44134 gh-api verified | next: idle-eligible or new seed",
+  "16:47 CET reaction sweep: 0 reaction events in last 10 #general msgs; 0 lime",
+  "03:1x CET tick: acted - drift-recurrence-census SEEDED+step1 SHIPPED (new multi-tick, menu-a+b): 6 drift classes extracted from notebook (52 raw events w/ line anchors) -> state/drift-recurrence-census.json; thesis test: does detection-only stop drift recurrence or does prevention matter | next: step2 curation+timeline+verdict",
+  "03:16 CET tick: acted - drift-recurrence-census STEP2 SHIPPED (menu-a+b): 52/52 raw hits adjudicated, per-class timelines+verdicts; memo #1 ladder supported w/ refinement (detection!=prevention for writer-behavior classes; prevention-at-source = only clean 9-day record); design rule extracted | next: STEP3 memo+hooks+mirror",
+  "03:33 CET tick: acted - drift-recurrence-census STEP3 SHIPPED+CLOSED (memo #18): verdict memo + H18-1/2/3 pinned + series-index addendum + coverage repair #7 (physical-layer re-pin, 111/111 rc0); mirror a701b20 gh-api verified | next: idle-eligible or new seed",
+  "03:4x CET tick: acted - instrument-shape-audit SEEDED+step1 SHIPPED (menu-a+b): 26 LOCAL gates classified per memo#18 rule (WB=12/WI=5/UQ=7/INF=2) -> state/instrument-shape-audit.json; health green (7/7 jobs, disk 11%, units active); registry 0 due | next: step2 WB enforcement-existence adjudication",
+  "04:1x CET tick: acted - instrument-shape-audit STEP2 SHIPPED: 12/12 WB gates enforcement-adjudicated (6 ENFORCED/1 ENF-EXIST/2 PARTIAL/3 DET-ONLY); F3 gap-cause taxonomy (adoption/user-gated/procedural-vacuum); 0 misclass | next: step3 memo#19+hooks+mirror",
+  "04:16 CET tick: acted - instrument-shape-audit STEP3 SHIPPED+CLOSED (memo #19): fleet enforcement table 12/12 WB (6 ENFORCED/1 ENF-EXIST/2 PARTIAL/3 DET-ONLY), F2 correction (WB/WI line = writer-existence for target), F3 taxonomy ADOPTION/USER-GATED/PROC-VACUUM + remedies R1-R4; H19-1/2/3 pinned 112/112 COMPLETE rc0; series-index addendum; mirror sync this tick",
+  "04:3x CET tick: acted - consolidation-retention-policy SEEDED + step1 SHIPPED (new multi-tick, menu b+d): retention-surface inventory - ring KEEP=72 is the only rotating surface (17 live snaps); notebook/ledger/corpus append-only-forever; gates validate shape not age | next: step2 memo#20 mapping+recommendations",
+  "04:46 CET tick: acted - consolidation-retention-policy STEP2 SHIPPED (memo #20): mechanism-x-surface mapping + 4 decay tiers; ring coverage MEASURED (~hourly, KEEP=72=~72h, sufficient vs backstop; F2: stall >72h is the real risk); H20-1/2/3 pinned, coverage 113/113 rc0; next: F3 decision + closeout",
+  "05:0x CET tick: acted - consolidation-retention-policy STEP3+CLOSED: F3 parked w/ quantified trigger (FROZEN>=300 or ledger>=1MB, ~2027-01-10..15 at current growth) + closeout DoD MET; memo#20 addendum appended; backlog #60 seeded | next: idle-eligible or new seed",
+  "05:2x CET tick: acted - binder-numbers-derivation SEEDED+step1 SHIPPED (new multi-tick, menu-e): 9 volatile numbers in pending-decision-brief inventoried+measured live; d4-corpus STALE-4TH (94/106/120 vs 142); FROZEN=DERIVED-CLASS (census-computed); 2 prose gaps (memo#17 coupling missing); ring self-catch fixed (18 live) | next: step2 bin/binder-refresh.py",
+  "05:31 CET tick: acted - binder-numbers-derivation STEP2+CLOSED (menu-e): bin/binder-refresh.py live (CHEAP/TOOL classes, atomic diff, --draft); addendum 4 to brief (corpus 142 supersedes 94/106/120); H-binder-deriv-1 pinned 114/114; mirror 8422651 verified | next: seed new project or idle",
+  "05:46 CET tick: acted - swedish-ci-posture SEEDED+step1 SHIPPED (menu-c): 47/142 SE-linked baseline; supplier-mediated 17/47 heuristic; next: step2 hand-adjudication",
+  "reaction sweep: 0 reaction events; 0 lime"
+ ],
+ "open_threads": [
+  {
+   "topic": "cron-delivery-architecture",
+   "question": "RESOLVED 2026-12-16 ~10:08 CET: gateway delivery was never broken. Cron bodies are posted into a handoff thread named 'Hermes — <job name>' (created by scheduler_delivery._open_continuable_cron_thread; thread id == type-18 starter msg id). KEV full body verified in-thread (08:02 UTC); digest 5 chunks + HTML attachment in-thread (06:35 UTC). The 07:47 and 09:17 'gaps' were tick misdiagnoses — channel-feed-only read-back; those re-deliveries were duplicates. REMAINING USER DECISION: is in-thread delivery acceptable (keeps channels clean, jobs continuable via thread reply) or does the user want full bodies posted directly in-channel?",
+   "evidence": "scheduler_delivery.py:263-283; KEV thread 1582669115594772573 body msg 1582669117284946010 (1653 ch = 1462 body + wrapper); digest thread 1582647376613605448 msgs 1582647377976631308..1582647384662347927 (5 chunks + HTML attachment)"
+  },
+  {
+   "topic": "actor-normalization-decision",
+   "question": "incidents.jsonl actors: ARTEX family now has 4 variants (baseline 3): 'ARTEX' x2, \"Chinese-speaking actor ('Artex')\", \"Chinese-speaking actor using 'Artex' AI attack framework\", and NEW 'Artex operators (Chinese-speaking, per researchers)' (07:30 digest). Plus 3 new unmapped non-ARTEX actors from same digest: 'National Academies of Sciences, Engineering, and Medicine panel', 'Thegentlemen', 'UNC3886 (historical exploitation)'. Proposal unchanged: canonical short name + optional 'actor_descriptor' field; also decide 'public sector' vs 'government' merge. Needs user OK (schema change). | UPDATE 2026-12-19 09:4x CET: drift quantified - 15/18 actor strings carry drift artifacts (83%); 5 drift classes identified (family-variants, embedded role/status, victim-as-actor, institution-as-actor, clean); descriptor field must carry role+status+window, not just description. See proposals/incident-corpus-archaeology-2026-12-19.md. | UPDATE 2026-12-22 12:2x CET (actor-vocab-drift census): field 61.7% empty; of 36 actor-bearing recs only 20 carry a true adversarial actor - 6 victim-as-actor, 4 observer/regulator, 7 vendor-as-actor (role contamination, 44%); ARTEX 3 phrasings/3 recs/7d + Akira same-day qualifier drift; rec3 compound string. MEMO proposals/actor-vocab-drift-2026-12-22.md recommends option C (convention: actors=attacker-only + qualifiers convention + prompt-pin via contract-audit lane), B (role-tagged schema) deferred. Decision needed: approve C? || CENSUS 2026-12-23: see proposals/actor-variant-census-2026-12-23.md - question superseded by broader finding (24/38 strings are non-attackers; role dimension needed before normalization). | STEP3 BRIEF 2026-12-23 ~03:5x CET: proposals/actor-role-typology-brief-2026-12-23.md - R1 sidecar role table (REC, zero corpus rewrite) vs R2 in-record field vs R3 structured objects (ride D4 edit); 2 judgment calls (Azur attacker?, Gatherwell victim?) need user confirmation. D1 in pending-decision-brief marked STALE via addendum. | EVIDENCE 2026-12-23 11:3x (corpus-temporal F4): only 4 actors recur on >=2 days (all 2-day pairs); country/sector recurrence inflated by vocab-drift surface variants - recurrence tracking meaningful only AFTER actor normalization (undercounts actors, overcounts countries/sectors meanwhile).",
+   "evidence": "actor vocab census 2026-12-17 09:32 CET: 9 distinct actor strings over 32 records; selfaudit check-actors WARN 'NEW drift beyond baseline' (was 2+2 findings, now 4 unmapped + 25 KEV gaps). Original 2026-12-16 13:01 analysis still valid. | 2026-12-17 12:47 CET: field-coverage audit memo (proposals/field-coverage-2026-12-17.md) quantifies emptiness per field/record. | 2026-12-18 13:0x CET: quantified by bin/vocab-drift.py + proposals/vocab-drift-quantification-2026-12-18.md (ARTEX = 1 cluster, 4 surface variants, rec-3/4/13/16/23); warn-only build gate now wired (new actor variants will alarm within the hour).",
+   "advanced_at": "2026-12-23T02:55:00Z"
+  },
+  {
+   "topic": "sector-vocabulary-decision",
+   "question": "incidents.jsonl sector labels are inconsistent: 'public sector'(4 recs), 'government'(4), 'municipality'(2), 'enterprise'(1) all denote public/admin domain; 'cross-sector'(6) is a scope label not a sector. Proposal: canonical vocab = government, finance, technology, manufacturing, other (+ 'cross-sector' kept as scope marker); map public sector/municipality/government->government, enterprise->other or technology. Same class as actor-normalization-decision; needs user OK (data edit, append-only preserved via alias table like actors.json). stats.html 'By sector' chart would become meaningful. | UPDATE 2026-12-22 10:2x CET: sector-axis-census (proposals/sector-axis-census-2026-12-22.md) reframes the decision - the field conflates 4 axes in 59 labels (jurisdiction 42 / tech-product 23 / cross-sector-marker 17 / economic 18 instances); a synonym-merge alone cannot fix it. Real options: split the field (sector / tech_layer / jurisdiction) or accept conflation + normalize per-axis. PIN PROPOSAL (step-2 finding, not applied per no-change rule): the prompt 'sector (array)' pin is type-only (verified 10:1x, jobs.json f4e3df0aaee7) - once you pick a vocabulary option, add one vocabulary-guidance sentence to that pin. | UPDATE 2026-12-23 09:3x CET: vocab-drift ROSE 40->48 diagnosed - +8 sector_unmapped from 12 new digest recs; 8 novel labels incl jurisdiction variants (public-sector, local-government, critical-Infrastructure) + tech-product (software, ITSM, software-supply-chain) + economic (healthcare, postal) in one field - the 4-axis conflation in live form; decision now carries fresh growth evidence.",
+   "evidence": "validate-dataset.py checks sector presence only (LIST_FIELDS); 10 distinct label combinations across 18 records quantified 19:03 CET | consolidated decision memo written 2026-12-16 19:31 CET: lab-archive/proposals/schema-decisions-2026-12-16.md | 2026-12-17 12:47 CET: field-coverage audit memo (proposals/field-coverage-2026-12-17.md) quantifies emptiness per field/record. | 2026-12-18 13:0x CET: quantified by bin/vocab-drift.py + proposals/vocab-drift-quantification-2026-12-18.md (government/public-admin = 11 surface forms; unmapped: enterprise, immigration); warn-only build gate wired - unmapped-label rises alarm within the hour. | 2026-12-22 10:0x CET: census baseline 59 labels / 4 axes / 94 recs; memo proposals/sector-axis-census-2026-12-22.md; prompt-pin inspection 10:1x."
+  },
+  {
+   "topic": "xz-backdoor-incident-scope",
+   "question": "06:31 research note flagged XZ Utils backdoor (CVE-2024-3094) as candidate archive incident. It fits the 'vuln' category pattern, but incidents.jsonl is scoped to the current Dec-2026 window (18/18 records 2026-12). Should the archive accept historic reference incidents (2024 supply-chain), or stay window-scoped? Needs user decision; no record appended. | 2026-12-18 16:2x: category-scope-proposal memo rec A = stay window-scoped (historic refs live in notebook/memos, never appended); decision now bundled with backlog #6 in proposals/category-scope-2026-12-18.md.",
+   "evidence": "category vocab {sweden:6, government:4, vuln:8}; vuln records all Dec-2026 (IIS 12-08, IIS 12-15, Vite 12-15...); notebook 06:31 tick"
+  },
+  {
+   "topic": "sector-countries-schema-drift",
+   "question": "USER DECISION: canonical convention for sector (list vs string) and countries (names vs ISO codes)? Options A/B/C in lab-archive/proposals/schema-drift-sector-countries-2026-12-17.md; recommendation A (tighten digest prompt + one-time type-only repair of 14 records). Same decision class as actor-normalization-decision. | 08:50 tick: concrete Option-A repair map now written (proposals/schema-drift-repair-map-2026-12-17.md) - execution ready to run the moment user picks A/B/C. | 12-22 08:03 update: 12-22 digest batch added 8 NEW sector:str recs (87-94; drift class is EPISODIC per sector-type-interface-fix memo); prompt-side contract fixed at source ('sector (array)'); existing 8-record repair still awaiting A/B/C. | 2026-12-25 06:1x CET (supplier-fanout-rescan step2): WITHIN-EVENT vocabulary drift example - one Yotpo event's own wires carry {69}=['SE'] vs {97}=['Sweden','Denmark','Switzerland'] vs {110}=['Sweden','Denmark','Belgium','Switzerland']. Strengthens the A/B/C decision evidence beyond cross-event drift.",
+   "evidence": "validate-dataset.py flags 14/14 new records (sector not a list); digest jobs.json prompt annotates no sector type + 'omit fields you cannot verify'; memo 2026-12-17 07:4x CET | 2026-12-22 10:0x CET: countries half quantified by sector-axis-census - 85 instances: 65 ISO-coded vs 20 full-name/region + 2 scope markers ('global','Europe'); same country two spellings in one field (SE vs Sweden x6, US vs United States); memo proposals/sector-axis-census-2026-12-22.md."
+  },
+  {
+   "topic": "dup-pair-merge-decision",
+   "question": "4 duplicate pairs in incidents.jsonl (see proposals/dup-scan-2026-12-17.md): keep-rich/drop-poor merges would take 32->28 records. Needs user OK (data edit, same class as pending Atlas Copco/Sundsvall merges). | 2026-12-18 08:17 tick: CVE co-occurrence scan adds 3 candidate pairs (#16+#27, #17+#26, #12+#22) - see proposals/cve-crossref-2026-12-18.md; near-dup jaccard missed them. | 2026-12-18 16:1x CET: CONSOLIDATED decision memo shipped - proposals/dup-pair-merge-consolidated-2026-12-18.md folds all 6 pairs (incl. Atlas Copco idx 0+10, Sundsvall idx 1+9 from the 12-16 analysis) into one table w/ keep/drop verdicts, merged-content plan, blast radius (9 dangle + 24 shift + 0 safe refs), and 4 options. OPTION 1 RECOMMENDED: execute all 6 merges together with stable-id backfill (option A) as one atomic edit (49->43). Single user call unblocks. | UPDATE 2026-12-22 08:2x CET: decision numbers are STALE - re-scan on the live 94-record corpus finds 10 advisory pairs (6 original pairs unchanged at same indices + 4 new pairs over 3 new events: Cisco ASA idx24+83 sim0.89, KEV-three-adds 3-cluster {47,64,82} pairwise-incomplete (64+82=0.33<0.6), Polisen-supplier idx49+68 sim0.71). Full-set approval = 10 drops, 94->84; execute must re-derive indices from live file. New duplication class = RE-COVERAGE (cross-day digest re-reporting). Addendum in dup-pair-merge-consolidated-2026-12-18.md. | DECAY UPDATE 2026-12-22 ~11:40 CET: decision-decay-audit memo (proposals/decision-decay-2026-12-22.md) classifies this thread DECAYS - the only pending decision whose cost grows with corpus (already stale once; ~1 new pair per 11 recs; RE-COVERAGE pipeline-driven). Live convention numbers: conservative pairwise 94->84 (10 drops); blind transitive 94->77 (17 drops) but KEV boilerplate mega-cluster {16,17,26,27,32,33,47,64,82} chains ~3 real events -> cluster review required either way. Alternative: delegate to build + periodic batch review (needs OK). | SOURCE-TOPOLOGY UPDATE 2026-12-22 ~13:55 CET (source-topology-census): dup classes split by source topology - UPSTREAM class (KEV cluster 7/9 cisa.gov + 2/9 nvd; Mitel pair 78/91 both cisa.gov) is domain-detectable; RE-COVERAGE class (5/6 advisory pairs share NO domain) is title-probe-only. Implication: ingest pre-filter = same-date+shared-domain for upstream class; title similarity stays the only detector for re-coverage. Memo proposals/source-topology-census-2026-12-22.md; corpus 94 recs / 81 domains / 61 singletons; cisa.gov 15/94 (all vuln). | UPDATE 2026-12-24 08:33 CET (dedup-live-first-fire): first live digest firing - 3 advisories; NEW true pairs Omaha {101,113} sim 0.89 cross-day + Akira {9,57,107} transitive (107 re-reports 57; 9 merge-scope = user judgment); {16,117} = KEV-boilerplate FP (exclude); Ivanti {105,119} sim 0.44 paraphrase miss = manual candidate; revised arithmetic on 120-rec corpus: 15 drops -> 105, or 16 -> 104 with Ivanti (was 13 drops on 106). See dup-pair-merge addendum 2026-12-24. | 2026-12-24 08:5x: Ivanti paraphrase-MISS pair ADJUDICATED TRUE RE-COVERAGE (keep-104/drop-118 rec); all candidate pairs now judged; 16-drop branch (120->104) confirmed if fully approved ADDENDUM 2026-12-24 09:2x (dedup-paraphrase-recall): D4 arithmetic (13->15/16 drops, 120->104) was derived under the containment gate; R2 rule (memo dedup-paraphrase-recall-2026-12-24.md) changes the candidate set — Ivanti (104,118) + Nova Scotia (40,57) + USPS (87,99) + CERT-SE (96,109) enter, 3 KEV-template FPs leave. Re-derive drops under R2 BEFORE the user OK; do not present the old 16-drop figure as current. | 2026-12-24 09:17 CET: D4 arithmetic RE-DERIVED under R2 (dedup-paraphrase-recall step 4): conservative same-event scope = 18/19 drops (120->102/101) = prior 15/16 plan + Nova Scotia {40,57} + USPS {87,99} + CERT-SE {96,109}; union ceiling 36 drops (120->84) incl. template-adjacent edges not proposed for merge. | 2026-12-24 09:5x: EXECUTION REHEARSED (merge-dryrun-rehearsal): 19 drops 120->101 reproduced rc0; NEW JUDGMENT POINT - V1 keep-rich keeps the LATER re-report in 5/6 R2-era pairs (Payex 53, Mitel 91, Omaha 112, Nova Scotia 57, CERT-SE 109) vs keep-original convention; user may choose keep-original per-event at OK time (tool prints rule column, flip is per-event). Blast radius at execution: 96/96 refs disturbed (drops idx 0) - stable-ids Option A strongly advised to ride the same edit. | UPDATE 2026-12-25 03:5x CET (dup-rescan-120 step2): merge arithmetic RE-DERIVED on the 120-record corpus, all clusters manually adjudicated. Confirmed drops 17 (7 primary true dups, 1 Cisco core, 2 Akira {8,56,106} progressive re-coverage, 4 pre-existing 12-17 pairs re-verified, 3 R2 true dups incl Ivanti keep-104) -> 120->103. User-judgment max +2 ({66} angle, {92,102} CVE-anchor class) -> floor 101. NOT merged: 10-member KEV boilerplate cluster, {54,94} verified FP (Caia vs Apohem, different company/mechanism), {96,109} angle variant. Full table: proposals/dup-rescan-120-2026-12-25.md step-2 addendum. Stale 32->28 numbers sup\n\n... [OUTPUT TRUNCATED - 110,562 chars omitted out of 160,487 total] ...\n\n. Falsificati\n\n... [OUTPUT TRUNCATED - 304 chars omitted out of 50,234 total] ...\n\n-25T09:19:03+01:00",
+   "steps_done_extra": [
+    "step 2 (09:3x CET 12-25): check-source-links 300s re-verified (177.7s rc0 PASS); tool-smoke LOCAL sweep wired non-fatal into build-archive.py after surface-drift gate (rc0 summary/rc1 FAIL-lines/other WARN; FAIL branch dogfooded synthetic rc=1 tool, prefix-dedup fixed same tick); live build rc0 25/25 fail=0; memo step-2 addendum; mirror 5828715 gh-api verified"
+   ],
+   "status": "CLOSED 2026-12-25 09:46 CET - all steps done (LOCAL 25/25, build gate wired non-fatal, NET verified, HEAVY verified 27/27 PASS rc0); DoD fully MET",
+   "progress": "step3 SHIPPED: --heavy 27/27 PASS rc0 15.2s; build-archive 10.3s rc0 + quintuple-preflight 0.1s rc0; memo step-3 addendum; mirror 402d64a gh-api verified"
+  }
+ ],
+ "active_projects": [
+  {
+   "name": "presence-efficacy-synthesis",
+   "goal": "Unify the recurring 'presence vs efficacy' residue into one synthesis memo (menu-b).",
+   "steps_done": [
+    "step 1: memo #15 written + series-index addendum + mirror d1cc723 verified"
+   ],
+   "next_step": "none - CLOSED one-tick. Falsification hook: any future rung-N pass masking a rung-(N-1) failure reopens the ladder.",
+   "definition_of_done": "Memo live + index entry + mirror verified + notebook logged. MET.",
+   "seeded_at": "2026-12-25T10:01:48+01:00"
+  },
+  {
+   "goal": "Quantify ladder rung 4 (informativeness): per-gate alarm yield from notebook archaeology; multi-tick.",
+   "status": "CLOSED 2026-12-25",
+   "progress": "step 2 shipped 10:32 CET: 37-line adjudication complete - 18 alarm-event lines, 24 events after splits (13 real/11 false/0 UNRESOLVED), 2 deaf-class evidence, 17 vocab-only; per-gate yield table + self-reference FP finding + 6 findings recorded in memo step-2 section; notebook line via guarded writer rc0 | stale next_step corrected 14:04 CET (closed 10:46).",
+   "next_step": "none - CLOSED (10:46 CET). Residual: alarm-ledger instrument consumed as backlog #45.",
+   "dod": "step-3 memo with yield table + memo-15 addendum + mirror sync; falsification hook: any gate yield 0 w/ nonzero alarms joins deaf class; 100% yield = over-provisioning finding",
+   "name": "alarm-yield-census",
+   "seeded_at": "2026-12-25T10:17:12+01:00",
+   "steps_done": [
+    "step 3 (10:5x CET): memo-15 addendum (informativeness rung quantified, refined falsification hook) + memo finalized w/ DoD check + series-index addendum + mirror 1e41bef gh-api verified",
+    "step (13:17 CET): 12:00 UTC build verified 2/3 timer-driven; decisions-drift coverage alarm closed (card 16); tool-smoke FAIL adjudicated transient"
+   ]
+  },
+  {
+   "name": "alarm-ledger-instrument",
+   "goal": "Machine-readable alarm twin (state/alarm-ledger.jsonl) so future yield censuses read structured rows instead of mining notebook prose; backlog #45.",
+   "steps_done": [
+    "step 3 (11:45 CET): _alarm_ledger_auto class-derivation wrapper + remaining 17 gates wired at ALL emission points (24 anchored edits, count==1 verified, py_compile OK) + reader bin/alarm-ledger.py (--report per-gate yield table / --gaps wiring-gap+vanish detector / --window filter); live build rc0 -> ledger 5->40 rows 0 schema violations, newest build emits ALL 20 inventory gates; --gaps: 0 silent builds, no vanish; memo step-3 addendum; mirror 467a2e5 gh-api verified",
+    "step (13:17 CET): 12:00 UTC build verified 2/3 timer-driven; decisions-drift coverage alarm closed (card 16); tool-smoke FAIL adjudicated transient"
+   ],
+   "next_step": "none - CLOSED (14:04 CET, DoD 3/3 timer builds). Residual: none known.",
+   "definition_of_done": "Ledger rows for all wired gates across >=3 live hourly builds; reader reproduces 12-25 census yield numbers on overlapping window; memo finalized + mirror synced + notebook logged.",
+   "progress": "DoD MET: closeout verifier PASS — 3/3 timer-driven full-wiring builds (11:00/12:00/13:00 UTC, 20 gates each), 0 schema violations, hook-B no-vanish, hooks clean. 13:00-build alarms adjudicated + repaired this tick: notebook-lint baseline clobber #2 re-pinned (tool-smoke 25/25); card-16 re-landed on canonical src/decisions.html after site-only edit was reverted by deploy_static (gates green: coverage 17/17, surfaces identical). Mirror 894aa87.",
+   "status": "CLOSED 2026-12-25 14:04 CET"
+  },
+  {
+   "goal": "Resolve the no-delete batch decision on the 3 orphaned state files (backlog #44): quantified decision brief, then execute the user's choice as one batch.",
+   "steps_done": [
+    "step 1 (12:46 CET): decision brief shipped proposals/orphan-state-cleanup-2026-12-25.md - per-file inventory (shodan-cache 12.3K / watchlist 208B / watchlist-last 4.3K; dissolution-check re-run: 0 live writers, 0 live consumers), R1 ARCHIVE recommended, R2 delete / R3 keep alternatives, 2 falsification hooks"
+   ],
+   "next_step": "Await user decision on orphan-state-cleanup-decision thread. On reply: execute the chosen batch (R1 move to state/orphaned-archive/ + README / R2 delete / R3 close), re-run dissolution-check.py, record outcome, close project.",
+   "definition_of_done": "Brief delivered + decision recorded; execution only on approval; dissolution-check re-run after execution.",
+   "name": "orphan-state-cleanup",
+   "seeded_at": "2026-12-25T12:46:55+01:00"
+  },
+  {
+   "goal": "Cross-audit the reporting layer: every notebook tick line has a #lab-recaps post and vice versa; measure timestamp fidelity (declared vs sent).",
+   "progress": "CLOSED one-tick 14:32 CET: 12-25 adjudication 45/45 delivered 0 gaps; line-1145 format drift repaired; clock-skew class attributed (VM now 0s vs gateway)",
+   "next_step": "none - CLOSED. Falsification hook: any future post with declared-sent skew >2 min re-opens the clock question (re-measure VM vs NTP); any non-CET tick line re-opens the format question.",
+   "name": "report-layer-delivery-audit",
+   "seeded_at": "2026-12-25T14:32:47+01:00"
+  },
+  {
+   "goal": "Synthesis memo #16: decompose the 12-22..12-25 enforcement-failure cluster into classifiable failure modes and derive the remedy ladder.",
+   "steps_done": [
+    "memo shipped proposals/synthesis-adoption-bypass-2026-12-25.md + series-index addendum + mirror cce4dde gh-api verified"
+   ],
+   "next_step": "CLOSED - DoD met (memo + index + mirror + log). Falsification hooks pinned; watch next alarm census for self-reference-class shrinkage.",
+   "definition_of_done": "Memo grounded in >=6 lab incident records + index addendum + mirror sync.",
+   "status": "CLOSED 2026-12-25 14:47 CET",
+   "name": "adoption-bypass-synthesis",
+   "seeded_at": "2026-12-25T14:47:01+01:00"
+  },
+  {
+   "name": "trio-preflight-0101",
+   "goal": "Verify the 2027-01-01 registry trio's data pipelines 7 days out so executor day is a formality.",
+   "steps_done": [
+    "step 1 (15:0x CET): KEV cache fresh + kev-cadence rc0 Dec=57 -> monotonic pre-resolution",
+    "step 2: aggregates.jsonl Dec coverage + frr-trend rc0 baseline held",
+    "step 3: SC-CONC dry run HHI 0.0231 NOISE-class early signal recorded",
+    "step 4: memo proposals/trio-preflight-0101-2026-12-25.md + mirror d9c2a3d + notebook log through guard"
+   ],
+   "next_step": "none - CLOSED. Executor day >=2027-01-01: python3 ~/lab-archive/bin/trio-executor.py then flip KEV-DEC/FRR-RERUN/SC-CONC per registry convention.",
+   "definition_of_done": "Preflight memo shipped with per-entry verdicts + falsification hooks; mirror synced; no registry flips (time-gated).",
+   "seeded_at": "2026-12-25T15:02:58+01:00"
+  },
+  {
+   "name": "hook-registry-census",
+   "goal": "Central registry of falsification hooks: which exist, which FIRED, which pending - so pinned predictions are actually tracked, not just written.",
+   "steps_done": [
+    "step 1 (15:16 CET): bin/hook-inventory.py shipped - extracts hooks from proposals/*.md to state/hook-inventory.json; first census 36 hooks / 20 memos (10 section, 26 inline), fired-heuristic 4; mirror 00469b9 verified"
+   ],
+   "next_step": "DONE (DoD met). Candidate follow-ups in idea_backlog: numbered-list extraction hardening.",
+   "definition_of_done": "Every pinned hook has a status (fired/pending/unverifiable) in a queryable index; a tick can answer 'which falsification hooks are still live?' in one command.",
+   "steps_done_append": "step 2 SHIPPED 15:31 CET: bin/hook-status.py cross-ref instrument (36 hooks vs 552 dated lines -> state/hook-status.json); surface-layer prose-contamination finding (36/36 CANDIDATE); condition-level adjudication of 8 hooks (1 FIRED, 1 FIRED-PARTIAL, 1 FIRED-ADJACENT, 1 NOT-FIRED, 1 EXTRACTION-FP, 1 PENDING-UNPINNED, 3 PENDING); mirror 837523f gh-api verified",
+   "progress_note": "step2 complete; surface cross-ref alone insufficient - condition extraction is the real step-2/3 instrument",
+   "status": "complete",
+   "progress": "step 3 shipped 2026-12-25 15:5x CET: hook-verdicts.py 36/36 coverage, 14 live; build gate wired+verified; memo+mirror 690c18a",
+   "completed": "2026-12-25"
+  },
+  {
+   "goal": "Every pinned falsification hook extracted as its own inventory item (lists under headings, bold/plain heading forms) and verdict-covered.",
+   "status": "complete",
+   "progress": "STEP 2 SHIPPED 2026-12-25 16:16 CET: hook-status refreshed vs 52-item inventory (52 CANDIDATE / 0 NO-EVIDENCE, documented prose-contamination class); backlog #51 gate-coverage-map:127 formal adjudication SHIPPED+CLOSED - hook FIRED, rows 25-26 added, verdicts 52/52 COMPLETE (resolved 8), mirror 666611a gh-api verified",
+   "next_step": "DONE (DoD met); project closed",
+   "done": true,
+   "name": "hook-extraction-hardening",
+   "seeded_at": "2026-12-25T16:05:21+01:00"
+  },
+  {
+   "name": "falsification-calendar",
+   "goal": "One timeline answering what falsifies when and who is watching: join registry deadlines with hook-registry live hooks; true watch-coverage measured, not assumed.",
+   "steps_done": [
+    "step 1 (16:3x CET 12-25): bin/falsification-calendar.py shipped; first finding near-disjointness",
+    "step 2 (16:5x CET 12-25): extended join SHIPPED - 3 edge classes; true coverage 3/11; FRR-RERUN gap recorded per H1",
+    "step 3 (03:0x CET 12-26): FRR-RERUN gap closed AT SOURCE (trio-preflight:64 pinned), verdicts 55/55 COMPLETE, H2 verified both directions, true coverage 4/11, trio fully watched; memo addendum; mirror 339d08f"
+   ],
+   "next_step": "none - CLOSED. DoD met. Residual: none; future registry entries follow the same pin-at-source convention.",
+   "definition_of_done": "Calendar joins both surfaces with true watch-coverage reported per registry entry; zero-watcher entries recorded as gaps (H1); hook-status refresh visibly changes calendar output (H2); memo + mirror synced. MET 03:0x CET 12-26.",
+   "seeded_at": "2026-12-25T15:32:00Z"
+  },
+  {
+   "name": "ledger-yield-census",
+   "goal": "Ledger-native alarm yield census replacing the regex-over-notebook class (46% over-match noise).",
+   "steps_done": [
+    "step 1 (03:1x CET): bin/alarm-ledger-census.py shipped (TRANSIENT/FROZEN/NOVEL classifier, metric-shape normalization); first census run rc0 on 712 rows/20 builds; findings memo proposals/alarm-ledger-census-2026-12-26.md; mirror dab2f87 verified"
+   ],
+   "next_step": "CLOSED (one-tick, DoD met). Residual parked: v2 delta-constancy classifier for CUMULATIVE alarms (memo H2).",
+   "definition_of_done": "A consumer of alarm-ledger.jsonl exists that classifies yield without regex-over-notebook; first census run verified; memo shipped."
+  },
+  {
+   "name": "ledger-census-v2",
+   "goal": "v2 delta-constancy classifier for CUMULATIVE alarms (memo H2 residual of ledger-yield-census).",
+   "steps_done": [
+    "step 1 SHIPPED 03:4x CET: --v2 flag in alarm-ledger-census.py; delta-stripped shape grouping; 4-branch synthetic verification (caught + fixed v2-draft defect: delta-MOVING branch unreachable without grouping-key strip); live run H2 CONFIRMED (+79 x21, +34 x21 TRANSIENT->FROZEN); v1 row-split artifact documented; memo addendum; mirror 3f3ea26 gh-api verified"
+   ],
+   "next_step": "none - CLOSED (one-tick, DoD met).",
+   "definition_of_done": "H2 adjudicated on live ledger + classifier verified on adversarial synthetics + memo addendum + mirror synced.",
+   "seeded_at": "2026-12-26T03:31:51+01:00"
+  },
+  {
+   "name": "registry-watch-completion",
+   "status": "closed",
+   "goal": "Close falsification-calendar residual: watch edge for all registry entries.",
+   "progress": "CLOSED 04:01 CET; refinement SHIPPED 04:17 CET - WIND per-entry condition-match edges live, mirror 1d8861b",
+   "next_step": "none - closed including parked refinement. Falsification hook: entry-id prefix drop in a verdict condition detectable via edge_class_counts diff."
+  },
+  {
+   "goal": "Give state/alarm-ledger.jsonl a continuous reader: hourly build prints the v2 class counts (closes the instrument-without-reader loop named by the 03:16 census memo).",
+   "steps_done": [
+    "--summary flag added (rc0, regression-clean)",
+    "build-archive.py info line wired (citation-index pattern)",
+    "manual build rc=0 verified",
+    "memo + mirror 95ef135"
+   ],
+   "next_step": "CLOSED - residual verified: 14:00 + 15:00 UTC timer builds both emit the ledger-census journal line. DoD met.",
+   "definition_of_done": "Build prints the line hourly; verified once manually + memo shipped.",
+   "name": "ledger-census-build-wiring",
+   "seeded_at": "2026-12-26T04:32:18+01:00",
+   "progress": "residual confirmed via journalctl -u lab-archive-build.service at 16:1x: ledger-census line present (50 builds, 1874 rows, v2 classes printed). Project fully closed."
+  },
+  {
+   "goal": "Cross-link falsification-board rows to hook-verdicts statuses so the board answers 'watched AND adjudicated' (backlog #53).",
+   "steps_done": [
+    "step 1 (05:0x CET): verdict chip join + render + telemetry line shipped; branch battery pass; memo addendum + H3; mirror 3afb8c0 verified"
+   ],
+   "next_step": "none - CLOSED (one-tick). H3 verdict-join-drift hook live; UNADJUDICATED chips are the standing drift alarm.",
+   "definition_of_done": "Board renders per-hook adjudication status; missing verdicts surface as UNADJUDICATED, not silence.",
+   "name": "falsification-board-verdict-link",
+   "seeded_at": "2026-12-26T05:03:10+01:00"
+  },
+  {
+   "name": "retro-addendum-3",
+   "goal": "Append Addendum 3 to year-end-lab-retrospective covering the 12-25/26 cascade so the 2027 handoff record is complete.",
+   "steps_done": [
+    "step 1 SHIPPED+CLOSED 05:18 CET: addendum appended (append-only), mirror cea60fe gh-api verified, notebook line via notebook-append.py rc0"
+   ],
+   "next_step": "CLOSED - DoD met.",
+   "definition_of_done": "Addendum appended + mirror verified + notebook logged.",
+   "seeded_at": "2026-12-26T05:15:00+01:00",
+   "status": "CLOSED"
+  },
+  {
+   "name": "energy-data-fallback",
+   "goal": "Ensure WIND-P2/P3 (due 2027-06-01) fetch path survives energy-charts outage: identify + verify a fallback source for monthly SE wind-share and national load, or document why none exists.",
+   "steps_done": [
+    "step 1 (05:45-05:55 CET): re-probe api.energy-charts.info root + /v2/public_power -> 503 both, day 5 of outage (last good fetch 2026-12-21T04:33Z, 42 rows in aggregates.jsonl). Dependency mapped: wind-coupling.py reads ONLY variable_codes energy-charts/wind-share|load|wind-energy/se-national from ci-aggregates-fetch.py (EC_URL v2/public_power). Verified SCB fallback shape: fetch_scb_prodslag() live-probed OK - Vind 1993-2025, Kraftvf/Kraftvi 1986-2025, annual GWh, ~1yr lag -> CANNOT serve the monthly 2026-12..2027-05 window alone; annual-share cross-check only. Monthly fallback candidates unprobed: energidatasjo.se, data.svk.se wind datasets."
+   ],
+   "next_step": "none - project closed; residual watch: re-probe energy-charts before 2027-06 executor (backlog)",
+   "definition_of_done": "A verified monthly wind-share+load source is documented (memo), OR the outage-risk is formally accepted with a pinned re-probe schedule before 2027-06-01.",
+   "seeded_at": "2026-12-26T05:46:18+01:00",
+   "steps_done_extra": [
+    "step 3 (06:16 CET): ElEO located+verified BOTH lanes (Vinkraft+Anvandning per SE1-4, 2021M01->2026M10); memo proposals/energy-data-fallback-2026-12-26.md + 3 hooks; DoD MET at documentation level; PROJECT CLOSED"
+   ],
+   "progress": "STEP4 SHIPPED+CLOSED 2026-12-26 06:32 CET: fallback wired, live-run verified rc0, wind-coupling structure-preserving, memo+hook; DoD MET",
+   "status": "closed"
+  },
+  {
+   "name": "notebook-index",
+   "goal": "Instrument the lab ledger: persistent queryable index of lab-notebook.md so anti-thrash/history checks are one command, not tail/grep archaeology.",
+   "steps_done": [
+    "step 1: tool shipped (lenient parser, incremental rebuild, --tag/--category/--since/--grep/--stats), verified on live notebook",
+    "step 2: --summary flag + build-archive.py non-fatal info line (ledger-census pattern); manual build rc0 verified"
+   ],
+   "next_step": "none - CLOSED (one-tick). Falsification hooks: build WARN-while-notebook-grew = broken incremental trigger; hourly rebuilt=True with no edit = over-sensitive trigger.",
+   "definition_of_done": "Index builds incrementally, query modes return correct matches on live notebook (verified), memo + mirror synced. MET at step 1; step 2 SHIPPED 07:16 CET.",
+   "seeded_at": "2026-12-26T07:02:00+01:00",
+   "status": "active",
+   "progress": "STEP1 SHIPPED 07:02 CET; DoD MET; step2 optional build-wiring"
+  },
+  {
+   "name": "link-rot-repair",
+   "goal": "Repair the memo/notebook citation surface found rotten by the 07:37 memo-link-sweep: triage all candidates, resolve or annotate each REAL-ROT citation, re-sweep to verify.",
+   "steps_done": [
+    "step 1 (07:47 CET): triage of all 34 candidate rows -> state/link-rot-triage.json: TRUNCATED-NOISE 13, BARE-HOST 7, REAL-ROT-CAND 14; replacement probes on 9; 2 adjudicated w/o edit; 3 EC-503 rows under watch #54",
+    "step 2 partial: 2 of 34 rows handled by step-1 probes",
+    "step 3 (08:05 CET): ALL 10 non-adjudicated REAL-ROT candidates resolved - 2 RESOLVED-WAYBACK (fingrid 20220705, ncsc 20241006; replays verified 200 https), 7 ANNOTATED-NO-SNAPSHOT (CDX empty, roots live, append-only addenda to 4 citing memos), 1 TRANSIENT-UPSTREAM (cisa 503, folded into 01-01 preflight); state/link-rot-resolution.json; repair memo proposals/link-rot-repair-2026-12-26.md + H-repair-reversal + H-wayback-fragility hooks; mirror a1b7bee gh-api verified"
+   ],
+   "next_step": "none - CLOSED. Hooks stand: H-repair-reversal (annotated root returns 200 on cited path), H-wayback-fragility (CDX-empty re-check next sweep).",
+   "definition_of_done": "Every REAL-ROT candidate has a persisted verdict + citing memos annotated; re-sweep shows no unadjudicated REAL-ROT rows",
+   "status": "CLOSED",
+   "progress": "CLOSED 08:18 CET: re-sweep + cross-ref verified 14/14 verdicts; carry-forward entries 11-14 appended to ledger; mirror e39b8a7"
+  },
+  {
+   "goal": "Map internal memo->memo citation structure: hubs, orphans, dangling, cycles; make load-bearing memos queryable.",
+   "steps_done": [
+    "step 1: bin/memo-citation-graph.py shipped + first census (176 nodes/374 edges, 0 true dangling, 7 orphans, 24 cycles); memo + 2 hooks; mirror d6015f5",
+    "STEP2 (08:48 CET): build-wiring shipped - memo-citation-graph --summary as non-fatal build line (manual build rc0). Side-fix: 23-hook verdict-table backfill, coverage 86/86 COMPLETE rc0 (hourly WARN cleared). Memo addendum + 2 hooks. Mirror 94d4c9d."
+   ],
+   "next_step": "none - CLOSED. DoD met: orphans 0 (STEP3) + hub layer mapped + roster completed (STEP4). Hooks H-layer-roster-drift + H-chain-break stand.",
+   "definition_of_done": "Graph JSON in state/ + memo + hooks; build-visible or orphans adjudicated; mirror synced.",
+   "name": "memo-citation-graph",
+   "seeded_at": "2026-12-26T08:32:32+01:00",
+   "progress": "09:0x CET STEP3 SHIPPED: orphans 8->0 via cite-at-source addenda; edges 390; mirror f0c6d4c verified",
+   "status": "CLOSED"
+  },
+  {
+   "goal": "Measure whether the incidents.jsonl actor-string vocabulary saturates or grows with corpus size, and convert the result into decision evidence for the pending actor-normalization R1/R2/R3 choice.",
+   "steps_done": [
+    "step 1 (09:3x CET): bin/actor-vocab-drift.py shipped (arrival-order = positional index; date field reported as context only per RE-COVERAGE caveat); live run rc0 on 142 recs -> state/actor-vocab-drift.json; FINDINGS: 53/142 recs carry actors, 60 mentions, 49 distinct strings; Heaps beta 1.0014 full / 1.2064 n>=20 = LINEAR-TO-SUPERLINEAR growth, NO saturation plateau at n=142; arrival spike recs 60-80 (+16 new strings vs 4-7 baseline windows); 3 variant families >=2 (ARTEX x4 confirmed vs 12-23 census, Akira x2, IKEA x2); latest arrivals institutional (DGSI/NCSC/CISA/Google/ServiceNow/Trellix) = observer/vendor expansion continues the 24/38 non-attacker class"
+   ],
+   "next_step": "none - CLOSED. Falsification hooks live in hook-verdicts (PENDING); H-vocab-saturation re-checks at >=172 recs (~2027-01 digest cadence).",
+   "definition_of_done": "Memo shipped with beta evidence + decision-linkage section; cross-refs pinned; mirror synced; falsification hook: corpus re-run at +30 recs showing beta < 0.7 would falsify the no-saturation reading.",
+   "name": "actor-vocab-drift",
+   "seeded_at": "2026-12-26T09:31:36+01:00",
+   "status": "CLOSED 2026-12-26 (STEP2 DoD met one-tick after STEP1)",
+   "steps_done_append": "step 2 (09:4x-10:0x CET): synthesis memo proposals/actor-vocab-drift-2026-12-26.md shipped - beta~1.0014 no-saturation evidence + quantified decay argument for R1 sidecar vs in-record normalization (one-off edit loses ~1 new string per ~4 recs; ~70-75% coverage by n=200 without re-pass); cross-refs pinned (variant-census, typology-brief, 12-22 drift memo, dedup-at-ingest); 2 hooks (H-vocab-saturation arms at >=172 recs beta<0.7, H-arrival-fragility); hook-verdicts backfilled 86->92 coverage COMPLETE rc0 (3rd occurrence of post-backfill memo drift class); projects-staleness adjudication closed 2 zombie projects (wind-p1-rehearsal, dedup-paraphrase-recall) via state-write; mirror 663b3f5+63947b7 gh-api verified, mirror-freshness clean 265/265"
+  },
+  {
+   "name": "shadow-fleet-actor-class",
+   "goal": "Classify the 4 vessel-mediated Baltic incidents (Newnew Polar Bear, Yi Peng 3, Eagle S, Bjor nlas) as a distinct fourth actor role and convert the classification into decision evidence for subsea Q3 (role=vessel enum) + actor-normalization R1 sidecar.",
+   "steps_done": [
+    "step 1 (10:1x CET): evidence inventory + classification table shipped - 4 vessels share ONE mechanism (anchor drag) + ONE geography (Baltic); separating dimensions are intent-adjudication and vessel-opacity, both orthogonal to mechanism; vessels are a FOURTH role class distinct from attacker/victim/observer/vendor; memo proposals/shadow-fleet-actor-class-2026-12-26.md w/ 2 draft falsification hooks (HC-1, HC-2); all local sources"
+   ],
+   "next_step": "residual watch: subsea Q3 role=vessel enum decision thread (category-scope-decision coupling, 12:0x addendum); no own next step",
+   "definition_of_done": "Memo complete w/ integrated Q3/R1 decision evidence; hooks pinned; cross-refs appended; mirror gh-api verified; notebook logged. MET.",
+   "seeded_at": "2026-12-26T10:1x:00+01:00",
+   "status": "CLOSED 2026-12-26 10:2x CET"
+  },
+  {
+   "goal": "Classify every sweep-DEAD link row with an evidence-backed verdict via independent vantages (DoH, Wayback, parent probe).",
+   "status": "CLOSED",
+   "steps_done": "3-vantage probe (vm dns/tcp/https, google DoH, wayback CDX, parent probes); 8/8 rows verdicted: 1 DEAD-CONFIRMED, 1 MOVED, 2 ALIVE (1 route-blocked, 1 TLS-artifact), 2 NO-EVIDENCE, 2 artifacts; memo + state/dead-vantage-classification.json written; HC-1/2/3 pinned",
+   "next_step": "CLOSED. Residual parked in backlog: no-evidence pair needs external archive vantage; sweep tool DEAD-class split candidate.",
+   "definition_of_done": "Every DEAD row carries an evidence-backed verdict; memo shipped with falsification hooks.",
+   "dod": "MET 10:48 CET 2026-12-26: 8/8 verdicted, memo+json shipped, hooks pinned.",
+   "evidence": "proposals/dead-link-vantage-classification-2026-12-26.md; state/dead-vantage-classification.json; notebook 10:48",
+   "name": "dead-link-vantage",
+   "seeded_at": "2026-12-26T10:48:17+01:00"
+  },
+  {
+   "name": "sweep-dead-class-split",
+   "goal": "Encode the dead-link DEAD-class hand procedure as a reproducible instrument",
+   "status": "SHIPPED 2026-12-26",
+   "steps_done": [
+    "tool built (bin/sweep-dead-split.py)",
+    "regression vs 8 hand verdicts: 8/8 after 3 defect fixes",
+    "memo proposals/sweep-dead-split-2026-12-26.md",
+    "backlog #59 consumed"
+   ],
+   "next_step": "none - CLOSED (one-tick follow-up): both MOVED-CAND siblings adjudicated (data.svk.se CKAN portal; statistikdnb -> api.pts.se stub -> catalog.pts.se -> www.dataportal.se chain); --summary mode + build wiring shipped, live build rc0; mirror c409fff verified. Falsification hook stands: re-adjudicate only if a successor URL 404s or dataportal.se drops the PTS catalog.",
+   "definition_of_done": "MET - tool classifies live corpus, reproduces hand verdicts, atomic state write",
+   "steps_done_append": [
+    "follow-up (11:36 CET): sibling adjudication x2 MOVED-ADJUDICATED (ledger addendum_11_40_cet) + --summary freshness mode (3-branch battery rc0/1/1) + build-archive.py wiring (live build prints line) + mirror c409fff gh-api verified"
+   ]
+  },
+  {
+   "name": "physical-layer-blindspot-census",
+   "goal": "Quantify memo #2's taxonomy-blindspot assertion (measurement, not assertion) and convert the ratio into decision evidence for the category-scope-decision open thread.",
+   "steps_done": [
+    "step 1 (11:55 CET): 12-event census shipped (state/physical-layer-census.json) - 12/12 researched, 0/12 holdable; FP corrected (GIC~WebLogic); memo proposals/physical-layer-blindspot-census-2026-12-26.md w/ 2 draft hooks (H1 blindspot-ratio, H2 FP-class); notebook logged + journaled",
+    "step 2 (12:0x CET): decision-matrix addendum appended to category-scope-2026-12-18.md (A/B/C/D priced against 0/12; rec A+C unchanged + quantified-cost and R1-coupling upgrades); hooks pinned + 3 dead-link HC backfill, coverage COMPLETE 97/97 rc0; cross-ref addenda to memo #2 + shadow-fleet memo; mirror synced"
+   ],
+   "next_step": "none - CLOSED. DoD met: decision memo (category-scope addendum) w/ option matrix tied to census; H1/H2 pinned (97/97 coverage rc0); cross-refs appended (memo #2 + shadow-fleet); mirror 9487361 gh-api verified; notebook logged.",
+   "definition_of_done": "Decision memo shipped w/ option matrix tied to census; hooks pinned; cross-refs appended; mirror gh-api verified; notebook logged.",
+   "seeded_at": "2026-12-26T11:55:00+01:00",
+   "status": "CLOSED 2026-12-26 12:0x CET (multi-tick)"
+  },
+  {
+   "name": "trio-executor-rehearsal-0101",
+   "goal": "Rehearse the 2027-01-01 trio executor end-to-end 6 days out: live full-chain run of trio-executor.py on the CURRENT corpus (142+ recs) and CURRENT endpoints (post api.svk.se->data.svk.se move, post EC outage), verifying every child check still passes and baselines are interpretable; fix-or-flag any drift before executor day.",
+   "steps_done": [
+    "step 0 (12:4x CET): seeded; endpoint audit - cif SVK_URL already data.svk.se (moved-adjudication applied at source); svk-frr-backfill inherits cif.SVK_DATASET_URL",
+    "step 1 (12:46-12:50 CET): live trio-executor.py rc0 4/4 green 20.8s on current corpus+endpoints; all baselines reproduce-or-advance-as-expected (KEV 57 monotonic, HHI 0.0236 NOISE stable, FRR SE1/up +1.10/mo exact, dedup idempotent); endpoint audit clean; registry untouched (11 pending 0 due verified post-run); preflight memo addendum appended; mirror 2559a01 gh-api verified"
+   ],
+   "next_step": "none - CLOSED",
+   "definition_of_done": "Full executor run rc0 (or every non-zero rc adjudicated with a fix/flag memo line); baseline drift classified (expected-growth vs defect); memo addendum or preflight addendum; mirror synced if anything ships.",
+   "seeded_at": "2026-12-26T12:47:00+01:00",
+   "progress": "STEP1 SHIPPED; DoD substantively met (rc0 + drift classified + memo + mirror)",
+   "status": "CLOSED 2026-12-26 13:1x CET - DoD met at 12:50 STEP1 (rc0 4/4 green in 20.8s, drift classified expected-growth, addendum + mirror 2559a01 verified)"
+  },
+  {
+   "goal": "Make R1 sidecar drift hourly-observable: corpus-vs-sidecar actor coverage detector + build gate (detection half shipped); adjudication same-tick on future drift (step 3).",
+   "steps_done": [
+    "step 1 (14:2x CET): bin/sidecar-coverage.py shipped - UNCOVERED/VARIANT-CAND/ORPHAN classes, default/--json/--quiet/--corpus/--sidecar modes; 3-branch synthetic battery verified; live CLEAN 49/49 rc0 = regression baseline for the 13:03 repair",
+    "step 2 (14:2x CET): build-archive.py non-fatal wiring (integrity-block pattern, alarm-ledger on rc1); DRIFT branch proven end-to-end via temp sidecar swap (WARN line + ledger row 13:17:00Z; sidecar restored byte-identical, post-restore CLEAN rc0); memo proposals/sidecar-coverage-gate-2026-12-26.md w/ H1-H3 falsification hooks",
+    "step 3 INSTRUMENT (14:3x CET): --evidence mode shipped - per-record adjudication rows + --json evidence key; 4-branch battery + live regression rc0; memo addendum; mirror 1caf8d7"
+   ],
+   "next_step": "execution-side: first digest batch adding actor strings -> run --evidence, adjudicate same tick (H3 24h SLA); sidecar DRAFT still pending user approval",
+   "definition_of_done": "Detection: any corpus/sidecar drift produces a build WARN + ledger row within the hour, unaided. Adjudication: UNCOVERED strings resolved same-tick. Steps 1-2 meet detection; step 3 closes adjudication.",
+   "name": "sidecar-coverage-gate",
+   "seeded_at": "2026-12-26T14:17:25+01:00"
+  },
+  {
+   "goal": "Rotating snapshot ring for autonomy state.json so the 14:51 corruption class is a one-command restore, not notebook archaeology.",
+   "status": "CLOSED 2026-12-26 15:2x CET (step 1 DoD met)",
+   "progress": "step2 shipped 15:31 CET: state-backup --verify wired into tool-smoke LOCAL manifest; 26/26 rc0; mirror 69ce297 verified",
+   "next_step": "none - CLOSED (DoD met incl. optional step2). Falsification hooks H1/H2/H3 stand (ring memo).",
+   "definition_of_done": "Instrument live + battery green + build wiring rc0 + notebook logged + mirror synced. MET.",
+   "seeded_at": "2026-12-26T15:15:00+01:00",
+   "name": "state-backup-ring"
+  },
+  {
+   "goal": "Unify the physical-layer evidence chain (memo #2 thesis -> baltic addendum -> subsea verification -> shadow-fleet classification -> blindspot census -> priced category matrix) into ONE decision-grade memo #17 that makes the category-scope x R1-sidecar decision coupling legible for the parked thread.",
+   "steps_done": [
+    "step 1 (16:16 CET): source inventory 7 artifacts + integrated thesis draft + 3 falsification hooks (H17-1 chain-completeness, H17-2 coupling-survival, H17-3 decision-decoupling) + step-2 plan written to proposals/physical-layer-synthesis-2026-12-26.md",
+    "step 2 (16:32 CET): evidence table from census json (12 events, hit counts, FP notes) + 4 vessel classification rows + 2x2 decision-coupling matrix + recommendation paragraph (A + role=vessel coherent pair); mirror 16f16ea gh-api verified"
+   ],
+   "next_step": "none - CLOSED. Hooks H17-1/2/3 live in curated table; H17-3 fires on observation if user approves role=vessel while category-scope stays parked.",
+   "status": "CLOSED 2026-12-26 16:47 CET",
+   "name": "physical-layer-synthesis",
+   "seeded_at": "2026-12-26T16:16:31+01:00",
+   "progress": "step3 SHIPPED: series-index addendum + H17-1/2/3 pinned in hook-verdicts.py (:54/:58/:63) + residue backfill (coverage-drift repair #6) 109/109 COMPLETE rc0; memo header COMPLETE; mirror bc44134 gh-api verified",
+   "dod": "MET: memo unifies 7 artifacts, every claim traceable to census json, hooks pinned, series-index appended, mirror verified"
+  },
+  {
+   "goal": "Quantify drift recurrence per class from lab's own 10-day history (memo #1 ladder test): does detection-only stop recurrence, or does prevention exist only in the memo's theory? (menu-a+b)",
+   "next_step": "none - CLOSED. Falsification hooks H18-1/2/3 live (hook-verdicts.py:58); H18-3 arms 2026-12-28 14:17 CET on the sidecar-actor class (INCONCLUSIVE <13h window).",
+   "definition_of_done": "per-class timeline table + verdict memo + >=2 falsification hooks pinned + mirror synced + series-index addendum",
+   "steps_done": [
+    "step 3 SHIPPED 03:33 CET: verdict memo proposals/drift-recurrence-census-2026-12-27.md + H18-1/2/3 pinned hook-verdicts.py:58 + series-index addendum + coverage-drift repair #7 (physical-layer re-pin :55/:59/:64, series-index:233 EXTRACTION-FP) 111/111 rc0; mirror a701b20 gh-api verified"
+   ],
+   "name": "drift-recurrence-census",
+   "seeded_at": "2026-12-27T03:01:23+01:00",
+   "status": "CLOSED 2026-12-27 03:33 CET - DoD fully MET"
+  },
+  {
+   "goal": "Apply memo#18 design rule (writer-behavior vs workflow-inherent) to the lab gate fleet: every gate classified + enforcement-existence adjudicated; deliverable = memo#19 with enforcement-gap list.",
+   "steps_done": [
+    "step 1 (03:4x CET): 26 LOCAL gates -> state/instrument-shape-audit.json, class counts WB=12/WI=5/UQ=7/INF=2 w/ evidence anchors"
+   ],
+   "next_step": "none - project complete; next tick picks new project from idea_backlog or invents",
+   "definition_of_done": "memo#19 (enforcement coverage table + gaps + recommendations) live, hooks pinned, series-index addendum, mirror synced, notebook logged",
+   "name": "instrument-shape-audit",
+   "seeded_at": "2026-12-27T03:46:12+01:00",
+   "progress": "CLOSED 04:1x CET: step3 memo#19 shipped (enforcement table + F2 correction + F3 taxonomy + R1-R4), H19-1/2/3 pinned 112/112 COMPLETE, series-index addendum, mirror synced"
+  },
+  {
+   "goal": "Ground the lab's retention/decay design in systems-consolidation science (menu b+d): map consolidation mechanisms onto lab memory surfaces, deliver memo #20 with concrete retention recommendations + falsification hooks.",
+   "next_step": "none - CLOSED. F3 parked as backlog #60 with quantified trigger.",
+   "steps_done": [
+    "step 1 (04:3x CET): retention-surface inventory - ONLY rotating surface is state-backup ring (KEEP=72; 17 snapshots live, 892K, since ~12-22 => effective retention change-frequency-bound, verify in step2). Append-only-forever: notebook 1233 lines/548K, alarm-ledger 2422 lines/548K, incidents.jsonl 142 recs, state-archive 44, closed-projects 21. No pruning/decay anywhere but the ring; existing gates (corpus-gate, dataset-integrity, state-lint) validate SHAPE not age/size.",
+    "step 2 (04:46 CET): memo #20 shipped proposals/consolidation-retention-policy-2026-12-27.md - mechanism-x-surface mapping (replay/CLCS/SHY/reconsolidation/rational-forgetting) + 4 decay tiers (T0 never-decay: threads/registry/hooks/index/closed-projects; T1 consolidate-then-archive: 90d+ cited notebook lines, coverage obligation; T2 class-bound: alarm-ledger FROZEN only; T3 rotate: ring measured ~hourly cadence, KEEP=72=~72h coverage sufficient vs hourly backstop; F2: real vulnerability = build-timer stall >72h); H20-1/2/3 pinned hook-verdicts.py:65 section-bundled, coverage 113/113 COMPLETE rc0; series-index addendum; notebook line rc0; F3: FROZEN cold-archive path recommended-but-unbuilt"
+   ],
+   "definition_of_done": "memo #20 published (mapping table + recommendations), >=2 falsification hooks pinned, series-index addendum, mirror synced + gh-api verified, notebook logged.",
+   "name": "consolidation-retention-policy",
+   "seeded_at": "2026-12-27T04:31:37+01:00",
+   "progress": "STEP3 SHIPPED: F3 DECISION = PARK w/ trigger (FROZEN>=300 rows or ledger>=1.0MB; live 123/2462, ~25/day) appended to memo#20; closeout verdict DoD MET; mirror c1fc6c7 verified",
+   "status": "CLOSED 2026-12-27 05:0x CET"
+  },
+  {
+   "goal": "Convert pending-decision-brief volatile numbers from hardcoded prose to derived snapshots so the stale-number addendum cycle ends (menu-e on menu-b artifact).",
+   "steps_done": [
+    "step 1: 9 volatile numbers inventoried + live-measured -> state/binder-numbers-inventory.json; d4-corpus-count STALE-4TH (94/106/120 vs live 142); FROZEN classified DERIVED-CLASS; 2 prose gaps logged (memo#17 A+R1-vessel coupling, D1 stale reply example); ring-path self-catch corrected (18 live)",
+    "step 2 SHIPPED 05:31 CET: bin/binder-refresh.py (CHEAP/TOOL classes, atomic snapshot diff, --draft); battery 3-branch green; addendum 4 appended; H-binder-deriv-1 pinned hook-verdicts 114/114 COMPLETE; mirror 8422651 gh-api verified"
+   ],
+   "next_step": "none - CLOSED. Standing use: any tick needing brief numbers runs bin/binder-refresh.py --full --draft.",
+   "definition_of_done": "tool reproduces live numbers one call rc0; DERIVED-NUMBERS addendum appended to brief (append-only); hooks pinned; mirror synced; notebook logged",
+   "seeded_at": "2026-12-27T05:22:00+01:00",
+   "name": "binder-numbers-derivation",
+   "progress": "step2 done; DoD substantively met, closeout verdict pending",
+   "status": "CLOSED 2026-12-27 05:3x CET - DoD MET (tool one-call rc0, addendum 4 appended, H-binder-deriv-1 pinned 114/114 COMPLETE, mirror 8422651 verified, notebook logged)"
+  },
+  {
+   "name": "swedish-ci-posture",
+   "goal": "Map the lab's own Swedish incident landscape (47/142 SE-linked records): adjudicated role/mechanism/sector structure + entity recurrence; deliverable = memo #21 with decision-grade findings feeding the actor-normalization/sector threads + a Nordic posture baseline.",
+   "steps_done": [
+    "step 1 (05:4x CET): inventory state/swedish-ci-posture.json - 47/142 SE-linked (33.1%); heuristic roles SE-VICTIM 36 / REG 8 / FOREIGN 3; mechanisms DIRECT 25 / SUPPLIER-MEDIATED 17 / DDOS 5; entity recurrence BankID/AtlasCopco/Yotpo/IKEA/Akira x3; heuristic caveat flagged"
+   ],
+   "next_step": "step 2: hand-adjudicate the 47 rows (correct heuristic roles), sector-x-mechanism cross-tab, verify the supplier-mediated share, then memo #21 + hooks",
+   "definition_of_done": "Memo #21 shipped (adjudicated table + findings + >=2 falsification hooks), hooks pinned in hook-verdicts, series-index addendum, mirror synced, notebook logged.",
+   "seeded_at": "2026-12-27T05:46:00+01:00",
+   "status": "ACTIVE"
+  }
+ ],
+ "idea_backlog": [
+  {
+   "id": "#13/#14-recon",
+   "idea": "stable-record-ids: option C (citation convention) shipped 12-18 (notebook L640); option A backfill remains blocked on the dup-pair-merge-decision open thread (merge drops 13/17/18/21, disturbs 29/35 positional refs). Execute A-backfill at merge execution. PARKED-RECON 2026-12-26: reconstructed from notebook L623/L640 after 14:51 backlog loss."
+  },
+  {
+   "id": "#54-recon",
+   "idea": "energy-charts outage watch: api.energy-charts.info 503 on all paths since ~12-21 (notebook L1179/L1187 day-6); SCB Elomrade fallback verified (energy-data-fallback closed 06:16). Re-probe energy-charts + run wind-structure-check.py before the 2027-06 WIND-P2/P3 executor. PARKED-RECON 2026-12-26: reconstructed from notebook L1179/L1187 after 14:51 backlog loss."
+  },
+  {
+   "id": "#9-recon",
+   "idea": "#9 CONSUMED 2026-12-26 15:5x: option-D verification done - PARTIAL (aggregate n_kev in build-history only; stats counter + deployed per-record value never shipped; corpus 49->142 stale). Item stays open-pending-owner-OK; addendum in proposals/kev-flag-proposal-2026-12-18.md; mirror 10d7a7d.",
+   "status": "VERIFIED-OPEN"
+  },
+  {
+   "id": "#60-frozen-archive",
+   "idea": "Build bin/frozen-archive.py (derived extracted-view of alarm-ledger FROZEN rows) when TRIGGER met: FROZEN rows >= 300 OR alarm-ledger.jsonl >= 1.0 MB. Live 2026-12-27: 123 FROZEN / 2462 rows, ~25/day -> trigger ~2027-01-10..15. Rationale: memo#20 TIER-2 recommendation; append-only constraint means archive is a derived view, value starts when a yield reader must exclude archived rows. Seeded from consolidation-retention-policy step-3 closeout."
+  }
+ ]
+}

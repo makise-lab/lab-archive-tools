@@ -1,0 +1,51 @@
+{
+ "created": "2026-12-27 07:2x CET",
+ "purpose": "step-1 source recon for eeg-legitimation-history (memo #24); untrusted web content, facts to be verified in step-2 deep-read",
+ "pinned_facts": [
+  "F1: first human EEG recording 1924-07-06, Jena, over a trepanation site (17-y-old patient); Berger published 1929 only after ~5 years of isolated method-perfection (73 records of his son Klaus, 56 of himself)",
+  "F2: 1929-1938 = 14-paper series 'Uber das Elektrenkephalogramm des Menschen' in PSYCHIATRY journals (not physiology) - limited initial impact by venue choice",
+  "F3: initial reception = skepticism; Berlin-Buch group (finest instrumentation in the world) viewed Berger as a misguided non-physiologist; Jasper (Paris 1932) recalls skeptical discussion",
+  "F4: legitimacy arrived via Adrian & Matthews 1934 (Brain) replication - their stated intent was to show the traces were ARTIFACT/noise; clear reproducible traces converted them to confirmers; Adrian named alpha the 'Berger rhythm'; controversy over Berger's whole-cortex-uniformity claim",
+  "F5: public acceptance consolidated 1935 (Adrian presenting EEG at Int'l Congress of Neurological Sciences, London)",
+  "F6: Borck 2006 framing: '1929 was reconstructed as a historical moment'; also 'it took Berger almost 30 years to convince himself' (vs 30 min for a mid-1930s lab) - self-doubt as method, not defect"
+ ],
+ "lab_mapping_hypothesis": "Adrian & Matthews = replication-as-GATE (disprovers became confirmers by failing to disprove) <-> lab falsification hooks fire on FAILURE-to-falsify; Borck's reconstruction point <-> append-only notebook as the record that survives reinterpretation; open question for step-2: does the lab's hook discipline encode the 1934 lesson (confirm-by-survived-replication) or the opposite?",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10756801/",
+   "what": "150th-birthday appraisal (Anais Brasileiros de Psiquiatria/scielo): 5-yr perfection, 1133 recs/76 ppl by 1931, Adrian&Matthews intent-to-disprove detail",
+   "priority": "high"
+  },
+  {
+   "url": "http://comptes-rendus.academie-sciences.fr/biologies/item/10.1016/j.crvi.2006.03.015.pdf",
+   "what": "Borck 2006, units of analysis in EEG history: '1929 reconstructed as historical moment', 30-yr-vs-30-min quote",
+   "priority": "high"
+  },
+  {
+   "url": "https://d-nb.info/1216503079/34",
+   "what": "'Electricity as a Medium of Psychic Life' monograph: Berlin-Buch Neurograph 1932, Adrian 1935 London congress, reconstruction thesis",
+   "priority": "high"
+  },
+  {
+   "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/full/10.1111/ejn.15450",
+   "what": "'Forgotten rhythms?' ejn: dismissive-replication legitimation framing; ~5000 citations by 2021",
+   "priority": "medium"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1088109/pdf/jnpsychiatry00020-0059.pdf",
+   "what": "1930s critical review (contemporary primary-ish): 'almost disregarded', 'thorough respectable confirmation'",
+   "priority": "medium"
+  },
+  {
+   "url": "https://journals.physiology.org/doi/full/10.1152/advan.00119.2024",
+   "what": "centenary overview (Adv Physiol Educ 2024): 1924 date, 14-paper series, retirement/suicide 1941",
+   "priority": "low"
+  },
+  {
+   "url": "https://aset.org/wp-content/uploads/2021/12/Early_History_of_Electroencephalography_and_2.pdf",
+   "what": "early history + ACNS founding: Kornmuller/Fischer 1932 ECoG work, Jasper 1932 skepticism",
+   "priority": "low"
+  }
+ ],
+ "note": "prompt referenced a 'messy 1932 replication'; sources point to 1934 Adrian&Matthews as THE replication - step-2 must reconcile (1932 = Berlin-Buch Neurograph year + Jasper recollections, not a failed replication attempt found yet)"
+}

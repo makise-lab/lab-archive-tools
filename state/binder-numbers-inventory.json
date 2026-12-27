@@ -1,0 +1,105 @@
+{
+ "project": "binder-numbers-derivation",
+ "step": 1,
+ "seeded_at": "2026-12-27T04:20:00Z",
+ "purpose": "inventory every volatile number in pending-decision-brief-2026-12-22.md (+addenda) and satellites; classify derivability; measure live. Step2 = bin/binder-refresh.py re-derives cheap+tool classes in one call, diffs vs snapshot; step3 = DERIVED-NUMBERS addendum + hooks + mirror.",
+ "recurrence_evidence": "binder numbers stale 3x: body 'corpus is 94' -> addendum-2 '106' -> addendum-3 '120' -> live differs again; each staleness cost a manual addendum cycle. memo#18 design rule: workflow-inherent drift (corpus grows daily) -> derivation is the right shape; prevention unavailable (append-only).",
+ "volatile_numbers": [
+  {
+   "id": "d4-corpus-count",
+   "location": "brief body D4 + addendum-2 item2 + addendum-3",
+   "recorded_values": {
+    "body": 94,
+    "addendum2": 106,
+    "addendum3": 120
+   },
+   "live": 142,
+   "status": "STALE-4TH",
+   "derivable": "CHEAP",
+   "source": "wc -l site/data/incidents.jsonl"
+  },
+  {
+   "id": "d4-drop-arithmetic",
+   "location": "addendum-3 (18/19 drops, 16-drop plan, union ceiling 36, E2 snapshot)",
+   "recorded_values": {
+    "conservative": "120->102/101",
+    "union_ceiling": "120->84",
+    "e2_snapshot": "94->84"
+   },
+   "live": "indices shift with every append; requires bin/dedup-probe.py --r2 re-run",
+   "status": "POINTER-ONLY",
+   "derivable": "TOOL-EXPENSIVE",
+   "source": "dup-pair-merge-decision thread authoritative; brief should POINT there"
+  },
+  {
+   "id": "d7-kev-count",
+   "location": "brief body D7 '22/49 records'",
+   "recorded_values": {
+    "body": "22/49"
+   },
+   "live": "corpus 142 recs; changelog aggregate '55 KEV-listed'; per-record derived value NOT shipped (option D PARTIAL, backlog #9-recon VERIFIED-OPEN)",
+   "status": "STALE",
+   "derivable": "TOOL",
+   "source": "bin/aggregate-summary.py / build-history n_kev"
+  },
+  {
+   "id": "frozen-row-count",
+   "location": "backlog #60 trigger + memo#20 TIER-2",
+   "recorded_values": {
+    "memo20-0446": 123
+   },
+   "live_note": "FROZEN is a DERIVED class (delta-constancy classifier, bin/alarm-ledger-census.py), NOT a stored field - ledger rows carry build/cls/gate/msg/src/ts only; trigger check must run the census, not grep the ledger",
+   "status": "DERIVED-CLASS",
+   "derivable": "TOOL",
+   "source": "alarm-ledger-census.py findings[FROZEN]"
+  },
+  {
+   "id": "ledger-size-bytes",
+   "location": "backlog #60 trigger ledger>=1.0MB",
+   "live": 566230,
+   "status": "CURRENT",
+   "derivable": "CHEAP",
+   "source": "wc -c state/alarm-ledger.jsonl"
+  },
+  {
+   "id": "ledger-row-count",
+   "location": "memo#20 '2462 rows'",
+   "live": 2462,
+   "status": "CURRENT",
+   "derivable": "CHEAP",
+   "source": "wc -l state/alarm-ledger.jsonl"
+  },
+  {
+   "id": "ring-snapshot-count",
+   "location": "memo#20 step1 '17 live snaps'",
+   "live": 18,
+   "status": "MEASURED",
+   "derivable": "CHEAP",
+   "source": "ls state/backups/ring/ | wc -l",
+   "self_catch": "step-1 first measurement used wrong path (state/backups/ counted 2 subdirs corrupt+ring); corrected same tick - the inventory's own first pass needed the derivation discipline it prescribes"
+  },
+  {
+   "id": "notebook-line-count",
+   "location": "memo#20 step1 'notebook 1233L'",
+   "live": 1236,
+   "status": "MEASURED",
+   "derivable": "CHEAP",
+   "source": "wc -l lab-notebook.md"
+  },
+  {
+   "id": "registry-due-count",
+   "location": "brief addendum-2 item3",
+   "live": "0 due (registry-recheck 2026-12-27 05:1x CET; next window 2027-01-01 confirmed)",
+   "status": "CURRENT",
+   "derivable": "TOOL",
+   "source": "bin/registry-recheck.py"
+  }
+ ],
+ "prose_gaps": [
+  "binder reply format predates memo#17 sec-2.4 recommendation (A + R1 role=vessel coherent pair, or B + vessel); D6 and R1-typology decisions are now COUPLED per memo#17 2x2 - reply format under-specifies without it",
+  "D1 addendum (12-23) redirects to actor-role-typology R1/R2/R3 but reply-format example still says 'D1 C'"
+ ],
+ "step2_plan": "bin/binder-refresh.py: re-derive CHEAP class one call, TOOL class under --full, diff vs state/binder-numbers-snapshot.json, emit addendum-style draft; append-only, never edits brief body.",
+ "dod": "tool reproduces live numbers one call rc0; DERIVED-NUMBERS addendum appended; hooks pinned; mirror synced; notebook logged.",
+ "self_catches": 1
+}

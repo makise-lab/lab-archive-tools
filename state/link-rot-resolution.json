@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T07:0xZ",
+ "generated": "2026-12-26T07:0xZ (carry-forward extension 2026-12-26 08:2x CET)",
  "project": "link-rot-repair",
  "step": "step3 per-URL wayback/site-search resolution",
  "entries": [
@@ -94,6 +94,27 @@
    "citing": [
     "proposals/nordic-ci-source-survey-2026-12-21.md"
    ]
+  },
+  {
+   "url": "https://api.energy-charts.info/v2/public_power?country",
+   "verdict": "EC-WATCH-54",
+   "note": "upstream 503 (outage day 6), not rot; re-probe folded into 2027-01-01 trio preflight; source of truth = energy-data-fallback memo"
+  },
+  {
+   "url": "https://api.energy-charts.info/v2/public_power?country=se&start=YYYY-MM-DD&end=Y",
+   "verdict": "EC-WATCH-54",
+   "note": "same outage, truncated-query form of the row above"
+  },
+  {
+   "url": "https://github.com/makise-lab/sweden-vuln-map",
+   "verdict": "ADJUDICATED-PRIOR-HISTORICAL",
+   "note": "07:47 tick: citing memos already carry historical annotation '(deleted repo, 404)'; gh-verified dissolution residue; no edit needed"
+  },
+  {
+   "url": "https://rib.msb.se/bib/Search/Document?id",
+   "verdict": "ADJUDICATED-PRIOR-TRUNCATED-QUERY",
+   "note": "07:47 tick: 500 is a truncated-query artifact; rib.msb.se root returns 200; no edit needed"
   }
- ]
+ ],
+ "carry_forward_note": "entries 11-14 appended 08:2x CET at project close: verdicts adjudicated at the 07:47 triage (2x EC-watch #54, 2x adjudicated-without-edit) were notebook-only; carried into the ledger so it is the single source of truth for the link-rot-repair DoD"
 }
