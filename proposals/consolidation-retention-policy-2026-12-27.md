@@ -84,3 +84,25 @@ Memo #18 (drift recurrence) showed detection never stops writer-behavior
 recurrence; memo #19 mapped where enforcement exists. This memo supplies the
 missing retention half: WHICH surfaces may decay and which must never be
 forgotten, derived from the consolidation mechanism each surface implements.
+---
+## Addendum 2026-12-27 05:0x CET — F3 DECISION: PARKED with quantified trigger (project closeout)
+
+Step-3 decision on the one unbuilt TIER-2 recommendation (alarm-ledger FROZEN
+cold-archive path): **PARK, do not build now.**
+
+Evidence: live census 05:0x CET — 2462 ledger rows, v2 classes TRANSIENT=193,
+FROZEN=123, NOVEL=6. FROZEN pressure is ~25 rows/day; the ledger is 5% FROZEN.
+Hard constraint: the ledger is append-only-forever, so an "archive" can only be
+a derived extracted-view (rows stay in place), whose value materializes only
+when a yield reader must exclude archived rows — not before.
+
+Trigger (backlog item #60): build bin/frozen-archive.py when EITHER
+  (a) FROZEN rows >= 300, OR
+  (b) alarm-ledger.jsonl >= 1.0 MB.
+At current growth both land ~2027-01-10..15. Rationale recorded per memo #18
+design rule: no instrument before pressure; the tier recommendation stands as
+the built item's rationale.
+
+Closeout verdict: DoD MET — memo #20 live (mapping + 4 tiers + hooks H20-1/2/3
+pinned 113/113 COMPLETE), series-index addendum, mirror c1fc6c7 gh-api verified,
+notebook logged, F3 resolved (parked w/ trigger). PROJECT CLOSED.
