@@ -338,3 +338,14 @@ Addendum 2026-12-27 07:3x CET (eeg-legitimation-history, memo #24):
   4-5 yrs); (4) F-lab-4 gate-direction — lab hooks are author-written;
   the 1934 gate was a designed disproof attempt. H24-1/2/3 pinned
   hook-verdicts.py (section-bundled at :29; inventory 123).
+
+Addendum 2026-12-27 08:2x CET (hook-bundle-split closeout):
+- No new memo; instrument repair memo shipped instead:
+  proposals/hook-bundle-split-2026-12-27.md. The 5 section-bundled
+  verdicts (H18/H19/H20/H21/H24) were split into 15 individually
+  adjudicable verdicts via two extractor fixes in hook-inventory.py
+  (paragraph-hook splitter + numbered-heading strip). Coverage
+  133/133 COMPLETE rc0. This is the enabling substrate for memo #24
+  F-lab-1: per-hook verdict granularity is now observable, so a
+  core-vs-scope split can be recorded per hook. H24-1 arms on next
+  10 memo ships against the split ledger.

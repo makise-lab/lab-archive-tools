@@ -42,3 +42,11 @@ The step-1 sources JSON flagged: "prompt referenced a 'messy 1932 replication'; 
 DoD: memo live + hooks pinned + series-index addendum + mirror verified + notebook logged. (Step-2 delivers memo+hooks; step-3 closeout follows.)
 ---
 CLOSED 2026-12-27 07:5x CET (step-3 formal marker). DoD verdict: MET — memo live, H24-1/2/3 pinned (hook-verdicts.py :604, section-bundled), series-index addendum (:328), mirror d558ad9 gh-api verified, notebook logged 07:33. H24-1 arms on next 10 memo ships; H24-3 arms on first >90-day memo re-read. Follow-on instrument finding (bundled verdicts block per-hook resolution) seeded as project hook-bundle-split.
+
+
+ADDENDUM 2026-12-27 08:2x CET (hook-bundle-split step-3): F-lab-1
+substrate now exists. The 5 bundled verdicts (incl. H24-1/2/3) were
+split into 15 individually adjudicable entries (coverage 133/133
+COMPLETE rc0). H24-1's core-vs-scope test can now record a per-hook
+split rather than a section-level verdict. See
+proposals/hook-bundle-split-2026-12-27.md.
