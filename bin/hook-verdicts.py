@@ -696,8 +696,9 @@ VERDICTS = {
     ),
     # --- AUTO-STUB (verdict-gap-gate 2026-12-27T09:31:29Z) ---
     "disproof-shape-audit-2026-12-27.md:59": dict(
-        status="PENDING", live=True,
-        condition="H27-1 (CORE): if a hand-audit of a 10-hook random sample from the UNFLAGGED MONITOR class finds >=4 that are actually designed disproofs, F1's instrument-failure result generalizes beyond the flagged class and the whole step-1 shape_counts table is unreliable; if 0-1, the flagged-class failure was vocabulary-specific and F3's floor stands. Anchor: state/disproof-shape-census.json rows + memo text."
+        status="FIRED", live=False,
+        condition="H27-1 (CORE): if a hand-audit of a 10-hook random sample from the UNFLAGGED MONITOR class finds >=4 that are actually designed disproofs, F1's instrument-failure result generalizes beyond the flagged class and the whole step-1 shape_counts table is unreliable; if 0-1, the flagged-class failure was vocabulary-specific and F3's floor stands. Anchor: state/disproof-shape-census.json rows + memo text.",
+        note="FIRED 12-27 10:5x CET: seed=20261227 random sample of 10 from 37 MONITOR rows; hand-audit found 10/10 actually designed-disproof (>=4 threshold crossed 2.5x over) - every sampled hook carries an explicit kill criterion + observable anchor (HC-1/HC-3 dead-link, hardening:56, H19-2, H-candidate-silence, memo-staleness:89, H-index-stale, H1 ring, H21-2, H-parse-completeness). F1 instrument-failure generalizes: shape_counts table unreliable, MONITOR class heavily mislabelled; confirmed designed-disproof floor rises 57->67/105 (>=64%). Adjudication table in memo #27 step-3 addendum."
     ),
     # --- AUTO-STUB (verdict-gap-gate 2026-12-27T09:31:29Z) ---
     "disproof-shape-audit-2026-12-27.md:65": dict(

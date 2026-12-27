@@ -75,3 +75,35 @@ use of disproof-shape-census, the extractor needs block-level keying (the
 _split_paragraph_hooks precedent) and a widened consequence/anchor
 vocabulary; until then, cite F3's floor (>=54% designed disproof), not
 the shape_counts table.
+## 6. Step-3 addendum — H27-1 sample audit FIRED (2026-12-27 10:5x CET)
+
+Hand-audit of a reproducible random sample (seed=20261227, 10 of 37
+UNFLAGGED MONITOR rows from state/disproof-shape-census.json):
+
+| # | key | adjudicated shape | kill criterion |
+|---|-----|-------------------|----------------|
+| 1 | dead-link-vantage:30 (HC-1) | designed-disproof | DoH re-resolves api.fingrid.fi/api.svk.se -> MOVED verdicts revert |
+| 2 | dead-link-vantage:32 (HC-3) | designed-disproof | sweep re-run still DEAD -> DEAD class untrusted until reclassification pass |
+| 3 | hook-extraction-hardening:56 | designed-disproof | wrong line attribution -> item text mismatches memo (spot-checkable) |
+| 4 | instrument-shape-audit:78 (H19-2) | designed-disproof | 14d recurrence w/ ENFORCED gate -> verdicts mislabelled, table re-adjudicated |
+| 5 | memo-link-sweep:64 (H-candidate-silence) | designed-disproof | classification flip w/ no memo line -> convention bypassed |
+| 6 | memo-staleness-census:89 | designed-disproof | NO-CLAIMS on surface #3 -> (N docs) regex silently dropped |
+| 7 | notebook-index:50 (H-index-stale) | designed-disproof | index mtime older than newest covered line -> incremental check broken |
+| 8 | state-backup-ring:51 (H1) | designed-disproof | verify FAIL while build rc0 -> wiring defect |
+| 9 | swedish-ci-posture:73 (H21-2) | designed-disproof | merged-corpus distinct events >40 -> clustering method unreliable |
+| 10 | wind-structure-check:40 | designed-disproof | cells <16 passing the pin step silently -> structure definition leaked |
+
+VERDICT: 10/10 designed-disproof — the >=4 threshold crossed 2.5x over.
+H27-1 (CORE) FIRED: F1's instrument-failure result generalizes beyond the
+flagged class. Consequences: (a) the step-1 shape_counts table is
+unreliable — the MONITOR class is heavily mislabelled (the heuristic's
+narrow consequence/anchor vocabulary reads explicit kill criteria as mere
+monitoring); (b) the confirmed designed-disproof floor rises from >=57 to
+>=67 of 105 live hooks (>=64%), strengthening F3; (c) memo #24 F-lab-4
+weakens further — the lab's hook practice is even closer to the A&M 1934
+benchmark shape than step 2 measured. H27-1 flipped FIRED in
+bin/hook-verdicts.py (:59); H27-2 (SCOPE) stands PENDING — none of the 4
+adjudicated non-hook lines was re-read as load-bearing in this audit.
+
+Recommendation unchanged and sharpened: until block-level keying + widened
+vocabulary land, cite the >=64% floor, never the shape_counts table.

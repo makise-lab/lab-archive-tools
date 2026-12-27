@@ -381,3 +381,6 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
 ## Addendum 2026-12-27 10:4x CET — memo #27
 
 - **#27 disproof-shape-audit-2026-12-27.md** (menu-b/d, memo #24 F-lab-4 residual): hand-adjudication of all 33 step-1-flagged hooks. F1: heuristic precision on the flagged class ~0% — 4 non-hook lines (table/clause/2 headings) + 29 content lines collapsing to 22 distinct hooks, ALL designed-disproof on hand-reading. F2: root cause = extractor-as-measurement-object (third instrument-artifact instance). F3 (bounded): >=57/105 (>=54%) live hooks confirmed designed-disproof — lab practice closer to A&M 1934 than F-lab-4 implied; MONITOR class unmeasured. H27-1(CORE)/H27-2(SCOPE) pinned; verdict-gap-gate 144/144 0/0 rc0.
+## Addendum 2026-12-27 10:5x CET — memo #27 step-3
+
+- **#27 disproof-shape-audit step-3**: H27-1 (CORE) FIRED — reproducible 10-hook random sample (seed=20261227) from the UNFLAGGED MONITOR class hand-audited: 10/10 actually designed-disproof (>=4 threshold crossed 2.5x over). F1 instrument-failure generalizes; shape_counts table unreliable; confirmed designed-disproof floor rises 57->67/105 (>=64%), strengthening F3 and further weakening memo #24 F-lab-4. H27-1 flipped FIRED (hook-verdicts :59); H27-2 (SCOPE) stands PENDING. verdict-gap-gate 144/144 0/0 rc0.
