@@ -547,6 +547,11 @@ VERDICTS = {
         status="EXTRACTION-FP", live=False,
         condition='(fragment) index addendum text "Falsification hooks H17-1 (chain-completeness), H17-2..." - an index reference to already-pinned hooks, not self-contained.',
         note='Pinned 2026-12-27 03:3x CET: memo #17 addendum line surfaced as inline extraction after inventory regen; real hooks live in the memo at :55/:59/:64 (re-pinned this tick after the 12-26 header edit shifted lines +1).',),
+    # --- instrument-shape-audit memo #19 (2026-12-27) ---
+    "instrument-shape-audit-2026-12-27.md:70": dict(
+        status="PENDING", live=True,
+        condition='H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.',
+        note='Section item bundles all three H19 hooks (extractor class=section). Pinned 2026-12-27 04:2x CET with memo #19 step-3. All three live.'),
 }
 
 

@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-27T02:30:58Z",
+ "generated": "2026-12-27T03:16:14Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 111,
- "sections": 8,
+ "total": 112,
+ "sections": 9,
  "inline": 39,
  "fired_heuristic": 8,
  "items": [
@@ -348,6 +348,13 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "- One command answers \"which falsification hooks are still live?\":"
+  },
+  {
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 70,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H19-1: If a future gate classified DETECTION-ONLY by this memo (target lacks a\nprogrammatic writer) is later shown to have a cheap programmatic writer that\nwould have enforced it, the F2 correction is FALSIFIED — the WB/WI line is a\nproperty of target fragility, not writer-existence, and the fleet table's 3\ndetection-only rows move to ADOPTION-class gaps.\n\nH19-2: If a new writer-behavior recurrence appears in the notebook within 14\ndays whose gate is listed ENFORCED in the table above, the ENFORCED verdicts\nare mislabelled (the enforcement did not cover the recurrence path) and the\ncoverage table must be re-adjudicated before memo #18's design rule is trusted\non new gates.\n\nH19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-gated branch is hollow — those gaps\nwere procedural all along and belong in the procedural-vacuum remedy list."
   },
   {
    "file": "ledger-census-build-wiring-2026-12-26.md",

@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T02:31:53Z",
+ "generated": "2026-12-27T03:16:15Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 111,
+ "total": 112,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 77,
+  "PENDING": 78,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 23
  },
  "coverage": {
-  "inventory_items": 111,
-  "verdicts": 111,
+  "inventory_items": 112,
+  "verdicts": 112,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -144,6 +144,11 @@
    "key": "hook-extraction-hardening-2026-12-25.md:56",
    "status": "PENDING",
    "condition": "If a future memo's hook list is extracted with WRONG line attribution (continuation-join bug), the item text will not match the memo at that line."
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:70",
+   "status": "PENDING",
+   "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural."
   },
   {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",
@@ -901,6 +906,16 @@
    "live": false,
    "condition": "(DoD prose) One command answers which falsification hooks are still live?",
    "note": "Prose mention in the DoD section, not a pinned hook. FP."
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:70",
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 70,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.",
+   "note": "Section item bundles all three H19 hooks (extractor class=section). Pinned 2026-12-27 04:2x CET with memo #19 step-3. All three live."
   },
   {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",

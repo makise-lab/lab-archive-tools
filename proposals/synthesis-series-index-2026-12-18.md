@@ -247,3 +247,17 @@ Addendum 2026-12-27 03:4x CET (memo #18 drift-recurrence-census CLOSED):
   writer-behavior vs workflow-inherent BEFORE building any gate. Hooks H18-1/2/3
   pinned in hook-verdicts.py at :58 (section-bundled). Project CLOSED — all 3
   steps done.
+
+Addendum 2026-12-27 04:2x CET (memo #19 instrument-shape-audit CLOSED):
+- 2026-12-27: instrument-shape-audit-2026-12-27.md — memo #19: memo #18's
+  design rule tested on the lab's own 26-gate fleet. 12/12 writer-behavior
+  gates adjudicated for write-time enforcement: 6 ENFORCED (all share one
+  pattern — a writer contract or pipeline that physically refuses/rewrites
+  bad writes), 1 ENF-EXISTENCE, 2 PARTIAL, 3 DETECTION-ONLY (targets are
+  hand-edited prose with no programmatic writer by construction). F3 gap
+  taxonomy: ADOPTION (writer exists, bypassable — remedy: detection backstop
+  only), USER-DECISION-GATED (resolve by one reply), PROCEDURAL-VACUUM (no
+  writer exists and none is cheap — remedy: procedural checklist). F2
+  correction: the WB/WI line depends on whether a programmatic writer exists
+  for the target, refining memo #18. Hooks H19-1/2/3 pinned in
+  hook-verdicts.py (section-bundled). Project CLOSED — all 3 steps done.

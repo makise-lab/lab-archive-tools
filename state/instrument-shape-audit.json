@@ -1,0 +1,273 @@
+{
+ "project": "instrument-shape-audit",
+ "seeded_at": "2026-12-27T03:50:00+01:00",
+ "memo_rule_source": "proposals/drift-recurrence-census-2026-12-27.md (memo #18 design rule)",
+ "rule": "writer-behavior -> enforcement at write site (or gate-as-fast-journal); workflow-inherent -> detection + FP hygiene, measure against rate not zero",
+ "step1_inventory": {
+  "note": "Gates = the 26 LOCAL tools in tool-smoke.py MANIFEST (the fleet the hourly build gate exercises). classification: WB=writer-behavior, WI=workflow-inherent, UQ=upstream-data-quality, INF=informational. evidence = where the class was adjudicated (memo #18 census / notebook).",
+  "gates": [
+   {
+    "gate": "state-lint",
+    "guards": "state.json shape (truncation, key loss)",
+    "class": "WB",
+    "evidence": "memo#18 class state-write-bypass: DETECTION-CAUGHT PREVENTION-ABSENT; 2 bypasses/30h"
+   },
+   {
+    "gate": "state-backup",
+    "guards": "ring integrity of state snapshots",
+    "class": "WI",
+    "evidence": "recovery instrument (14:51 loss class); no recurrence rate applies"
+   },
+   {
+    "gate": "notebook-lint",
+    "guards": "notebook line format + role drift",
+    "class": "WB",
+    "evidence": "memo#18 class notebook-line-format: weakly supported, declining"
+   },
+   {
+    "gate": "schema-lint",
+    "guards": "state.json schema keys",
+    "class": "WB",
+    "evidence": "same writer-behavior family as state-lint (14:51 corruption)"
+   },
+   {
+    "gate": "validate-dataset",
+    "guards": "incidents.jsonl field types (sector list etc)",
+    "class": "UQ",
+    "evidence": "memo#18 class sector-field-schema: prevention-at-source class, 0 in 9 days"
+   },
+   {
+    "gate": "dataset-integrity",
+    "guards": "dataset referential integrity",
+    "class": "UQ",
+    "evidence": "upstream data quality, not writer behavior"
+   },
+   {
+    "gate": "vocab-drift",
+    "guards": "actor/sector vocab drift from digest writer",
+    "class": "WB",
+    "evidence": "memo#18 sidecar-actor-drift family; drift produced by digest prompt/write behavior"
+   },
+   {
+    "gate": "dedup-probe",
+    "guards": "duplicate incident records",
+    "class": "UQ",
+    "evidence": "pipeline/upstream (re-coverage class), source-topology memo 12-22"
+   },
+   {
+    "gate": "citation-index",
+    "guards": "memo citation consistency",
+    "class": "WB",
+    "evidence": "memo ships edit internal refs; writer = lab itself"
+   },
+   {
+    "gate": "field-coverage",
+    "guards": "empty/missing corpus fields",
+    "class": "UQ",
+    "evidence": "upstream digest coverage, field-coverage-2026-12-17 memo"
+   },
+   {
+    "gate": "source-stats",
+    "guards": "source domain distribution",
+    "class": "INF",
+    "evidence": "informational line in build journal"
+   },
+   {
+    "gate": "projects-staleness",
+    "guards": "active_projects next_step staleness",
+    "class": "WB",
+    "evidence": "tick-discipline writer behavior (stale next_step corrected 12-25 14:04)"
+   },
+   {
+    "gate": "backlog-audit",
+    "guards": "backlog entries stamped/consumed",
+    "class": "WB",
+    "evidence": "add-backlog contract; 14:51 loss class -> writer contract"
+   },
+   {
+    "gate": "aggregate-summary",
+    "guards": "aggregates side dataset summary",
+    "class": "UQ",
+    "evidence": "side dataset (Layer B), different record class"
+   },
+   {
+    "gate": "title-anchor",
+    "guards": "notebook/memo title anchors",
+    "class": "WB",
+    "evidence": "memo-header edits shift anchors (12-27 repair #7: physical-layer re-pin)"
+   },
+   {
+    "gate": "decisions-drift",
+    "guards": "decisions cards vs canonical src",
+    "class": "WB",
+    "evidence": "card-16 incident: site-only edit reverted by deploy_static"
+   },
+   {
+    "gate": "brief-numbers-check",
+    "guards": "memo numeric claims vs live data",
+    "class": "WB",
+    "evidence": "memo-staleness class; backlog #9 stale numbers (49->142)"
+   },
+   {
+    "gate": "mirror-freshness",
+    "guards": "mirror repo vs live files",
+    "class": "WI",
+    "evidence": "memo#18 adjudicated: DETECTION WORKING AS INTENDED, flat rate correct"
+   },
+   {
+    "gate": "dissolution-check",
+    "guards": "git HEAD state of lab-archive",
+    "class": "WI",
+    "evidence": "workflow hygiene, --commit HEAD read-only"
+   },
+   {
+    "gate": "surface-drift-check",
+    "guards": "site surface vs canonical src",
+    "class": "WB",
+    "evidence": "deploy_static revert class (card 16, 12-25 13:17)"
+   },
+   {
+    "gate": "contract-matrix-gate",
+    "guards": "digest prompt contract pins",
+    "class": "WB",
+    "evidence": "prompt-pin class (sector prompt-pin proposal 12-22); digest writer behavior"
+   },
+   {
+    "gate": "incident-profile",
+    "guards": "dataset profile stats",
+    "class": "INF",
+    "evidence": "informational"
+   },
+   {
+    "gate": "registry-recheck",
+    "guards": "falsification registry deadlines",
+    "class": "WI",
+    "evidence": "time-driven calendar, no recurrence baseline"
+   },
+   {
+    "gate": "cron-health",
+    "guards": "cron job health + disk + services",
+    "class": "WI",
+    "evidence": "infrastructure health, extended 12-26 16:01"
+   },
+   {
+    "gate": "check-feeds",
+    "guards": "upstream feed liveness",
+    "class": "UQ",
+    "evidence": "upstream availability, not lab writer"
+   },
+   {
+    "gate": "check-links",
+    "guards": "outbound link integrity",
+    "class": "UQ",
+    "evidence": "link-rot class; upstream drift (svk.se/pts.se chains 12-26)"
+   }
+  ],
+  "class_counts": {
+   "WB": 12,
+   "WI": 5,
+   "UQ": 7,
+   "INF": 2
+  }
+ },
+ "step2_plan": "adjudicate each WB gate: does write-time ENFORCEMENT exist at the write site (state-write.py/notebook-append.py writer contract, digest prompt pins, deploy pipeline) or is detection the only defense? Flag (a) WB gates lacking enforcement = enforcement-gap candidates, (b) any gate misclassified against memo#18 evidence.",
+ "step3_plan": "memo #19 (fleet shape audit: enforcement coverage table, gaps, recommendations) + hooks + series-index addendum + mirror sync.",
+ "status": "CLOSED",
+ "step2_verdicts": [
+  {
+   "gate": "state-lint",
+   "verdict": "ENFORCED",
+   "enforcement": "state-write.py: load->apply->validate->atomic replace->read-back; rc2 refusal on contract violation",
+   "residual": "adoption-bypass (2 bypasses/30h, 14:51 loss) - detection backstop caught both; enforcement is contract-not-physics"
+  },
+  {
+   "gate": "schema-lint",
+   "verdict": "ENFORCED",
+   "enforcement": "same state-write.py contract (shape keys validated at write)",
+   "residual": "same adoption class"
+  },
+  {
+   "gate": "backlog-audit",
+   "verdict": "ENFORCED",
+   "enforcement": "state-write.py add-backlog subcommand enforces entry shape at write",
+   "residual": "adoption-bypass; 14:51 loss was raw write"
+  },
+  {
+   "gate": "notebook-lint",
+   "verdict": "ENFORCED",
+   "enforcement": "notebook-append.py: canonical regex validated BEFORE write, rc2 no-write, read-back verify, trailing-newline guarantee",
+   "residual": "raw echo/heredoc appends still possible (memo#18: class weakly-supported/declining)"
+  },
+  {
+   "gate": "projects-staleness",
+   "verdict": "PARTIAL",
+   "enforcement": "state-write.py update-project requires name/goal/next_step presence at write",
+   "residual": "staleness is TIME-ELAPSED not shape - contract cannot enforce freshness; detection is the only defense for the stale dimension. Minor gap, procedure-level fix candidate"
+  },
+  {
+   "gate": "vocab-drift",
+   "verdict": "PARTIAL",
+   "enforcement": "digest prompt is the write site; contract pins exist (contract-matrix-gate checks presence)",
+   "residual": "sector pin is TYPE-ONLY (12-22 finding); vocabulary-guidance sentence withheld pending user sector/actor schema decisions - enforcement gap is USER-DECISION-GATED, not instrument gap"
+  },
+  {
+   "gate": "citation-index",
+   "verdict": "DETECTION-ONLY",
+   "enforcement": "none - rec-NN refs are positional, no write-time check",
+   "residual": "stable-record-ids (backlog #13/#14) PARKED on dup-pair-merge-decision user thread; also boundary-class case (quantification tool more than alarm gate) - flagged, not reclassified"
+  },
+  {
+   "gate": "title-anchor",
+   "verdict": "DETECTION-ONLY",
+   "enforcement": "none - memo header edits shift anchors with no writer tool",
+   "residual": "repair #7 (12-27 03:3x) was exactly this class; cheap procedural prevention: re-pin anchors as a memo-ship checklist step"
+  },
+  {
+   "gate": "decisions-drift",
+   "verdict": "ENFORCED",
+   "enforcement": "canonical src/ split + deploy_static copies src->site: site-only edits are physically reverted by the pipeline",
+   "residual": "card-16 proved the revert works; detection alarm is backstop, not sole defense"
+  },
+  {
+   "gate": "surface-drift-check",
+   "verdict": "ENFORCED",
+   "enforcement": "same src/site pipeline enforcement as decisions-drift",
+   "residual": "same class"
+  },
+  {
+   "gate": "contract-matrix-gate",
+   "verdict": "ENFORCED-EXISTENCE",
+   "enforcement": "the gate itself verifies prompt-pin presence = enforcement at the prompt layer",
+   "residual": "pin CONTENT incomplete (type-only) - see vocab-drift; existence-enforcement vs content-enforcement distinction"
+  },
+  {
+   "gate": "brief-numbers-check",
+   "verdict": "DETECTION-ONLY",
+   "enforcement": "none - memo numeric claims hand-written, no write-time derivation check",
+   "residual": "12-26 re-census found both claim surfaces stale by 22 records; option-B --all-memos is detection. Prevention candidate: quote live tool output at memo-ship time (procedural)"
+  }
+ ],
+ "step2_summary": {
+  "enforced": 6,
+  "enforced_existence": 1,
+  "partial": 2,
+  "detection_only": 3,
+  "key_findings": [
+   "F1: all 6 fully-ENFORCED gates share one pattern - a WRITER CONTRACT or a PIPELINE that physically rewrites bad writes (state-write, notebook-append, deploy_static). Enforcement = write-time refusal or physical revert, never detection.",
+   "F2: the 3 DETECTION-ONLY gates (citation-index, title-anchor, brief-numbers-check) all lack a writer tool by construction - memos and positional refs are hand-edited. 2 of 3 have procedural (not code) prevention available; the 3rd waits on the dup-merge user thread.",
+   "F3: enforcement gaps split by cause: ADOPTION (writer exists, bypassable - state/notebook family), USER-DECISION-GATED (vocab guidance, stable ids), PROCEDURAL-VACUUM (title anchors, memo numbers - no writer exists and none is cheap to build). memo#18's design rule holds; the actionable residue is procedural for the vacuum class.",
+   "F4: no misclassification found against memo#18 evidence; citation-index flagged as boundary case (quantification vs alarm)."
+  ]
+ },
+ "step3_verdict": {
+  "memo": "proposals/instrument-shape-audit-2026-12-27.md (memo #19)",
+  "hooks": "H19-1/2/3 pinned hook-verdicts.py instrument-shape-audit-2026-12-27.md:70 (section-bundled); coverage 112/112 COMPLETE rc0",
+  "series_index": "addendum appended synthesis-series-index-2026-12-18.md 04:2x CET",
+  "key_claims": [
+   "fleet table: 6 ENFORCED / 1 ENF-EXISTENCE / 2 PARTIAL / 3 DETECTION-ONLY",
+   "F2 correction: WB/WI line depends on programmatic-writer existence for the target",
+   "F3 taxonomy: ADOPTION / USER-DECISION-GATED / PROCEDURAL-VACUUM with distinct remedies",
+   "R4: future-gate classification asks 'does a programmatic writer exist for this target?' first"
+  ]
+ }
+}
