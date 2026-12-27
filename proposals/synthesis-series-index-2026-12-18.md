@@ -364,3 +364,16 @@ Addendum 2026-12-27 09:1x CET (memo-ship-verdict-gap-gate, memo #25):
   H25-1/2/3 pinned individually (ledger 139/139 COMPLETE rc0; gate
   --check 0 missing / 0 orphan).
 
+
+Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
+- Memo #26 shipped (proposals/core-scope-hook-convention-2026-12-27.md):
+  operationalizes memo #24 F-lab-1 with census numbers (139 verdicts,
+  FIRED-PARTIAL 2, core/scope language 1, 36 multi-claim memos w/ live
+  PENDING hooks). Three clauses: (1) tagging - >=2-claim memos tag every
+  hook (CORE)/(SCOPE) in prose on the existing HNN-M key format (no
+  extractor change); (2) verdict decomposition - verdict notes state
+  which layer died; scope-only refutation is not whole-claim failure;
+  FIRED-PARTIAL gains defined semantics; (3) no retro-tagging. Clause
+  pinned into the memo-ship procedure via gate-memo sec-8 addendum
+  (same shape as the writer contract). First live instance: this memo's
+  own tagged ship (H26-1 CORE / H26-2 SCOPE) - arms H24-1's window.

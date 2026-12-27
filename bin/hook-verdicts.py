@@ -677,6 +677,18 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H25-3: if any future coverage-drift repair (#9 onward) is performed manually instead of via verdict-gap-gate.py --autostub, the writer contract was not adopted (memo #19 F3 adoption-gap class) and this memo's prevention claim downgrades to detection-only.",
         note="Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing); condition curated 09:1x CET from memo sec-5 H25-3."),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T08:46:10Z) ---
+    "core-scope-hook-convention-2026-12-27.md:52": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: H26-1 (CORE): if any future verdict on a multi-claim memo records a scope-only refutation as a whole-memo failure (thesis marked dead or NOT-FIRED when only a scope claim died), the convention failed at its primary purpose; re-adjudicate the clause-2 semantics before the next multi-claim ship. H26-2 Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T08:46:10Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item core-scope-hook-convention-2026-12-27.md:52. Condition curated 09:5x CET from memo #26 sec-4 H26-1 (CORE): layer-tagged hook; scope-only refutation must not be recorded as whole-claim failure."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T08:46:10Z) ---
+    "memo-ship-verdict-gap-gate-2026-12-27.md:130": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: falsifiable claims MUST tag every falsification hook (CORE) or (SCOPE) CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T08:46:10Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item memo-ship-verdict-gap-gate-2026-12-27.md:130. Condition curated 09:5x CET: this inventory item IS the sec-8 CORE/SCOPE procedure-clause pin (memo #26); its verdict tracks adoption of the clause at the next multi-claim ship."
+    ),
 }
 
 

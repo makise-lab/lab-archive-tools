@@ -122,3 +122,14 @@ downgrades to detection-only.
   individually with keys derived from the live extraction run, memo +
   series-index addendum, mirror synced, notebook logged. Project CLOSED.
 
+
+
+## 8. Addendum — CORE/SCOPE hook convention pin (2026-12-27 09:5x CET)
+
+**MEMO-SHIP CORE/SCOPE CLAUSE:** any memo ship making >=2 distinct
+falsifiable claims MUST tag every falsification hook (CORE) or (SCOPE)
+per proposals/core-scope-hook-convention-2026-12-27.md (memo #26,
+effective 2026-12-27), and verdict notes MUST record which layer died
+(scope-only refutation is not a whole-claim failure; FIRED-PARTIAL carries
+the decomposition). Authoritative statement: memo #26 sec-2. No
+retro-tagging (append-only); applies from the next memo ship onward.
