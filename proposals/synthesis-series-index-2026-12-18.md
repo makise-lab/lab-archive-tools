@@ -377,3 +377,7 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   pinned into the memo-ship procedure via gate-memo sec-8 addendum
   (same shape as the writer contract). First live instance: this memo's
   own tagged ship (H26-1 CORE / H26-2 SCOPE) - arms H24-1's window.
+
+## Addendum 2026-12-27 10:4x CET — memo #27
+
+- **#27 disproof-shape-audit-2026-12-27.md** (menu-b/d, memo #24 F-lab-4 residual): hand-adjudication of all 33 step-1-flagged hooks. F1: heuristic precision on the flagged class ~0% — 4 non-hook lines (table/clause/2 headings) + 29 content lines collapsing to 22 distinct hooks, ALL designed-disproof on hand-reading. F2: root cause = extractor-as-measurement-object (third instrument-artifact instance). F3 (bounded): >=57/105 (>=54%) live hooks confirmed designed-disproof — lab practice closer to A&M 1934 than F-lab-4 implied; MONITOR class unmeasured. H27-1(CORE)/H27-2(SCOPE) pinned; verdict-gap-gate 144/144 0/0 rc0.

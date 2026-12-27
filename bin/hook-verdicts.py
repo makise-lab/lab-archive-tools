@@ -689,6 +689,21 @@ VERDICTS = {
         condition="AUTO-STUB at memo ship/edit: falsifiable claims MUST tag every falsification hook (CORE) or (SCOPE) CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
         note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T08:46:10Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item memo-ship-verdict-gap-gate-2026-12-27.md:130. Condition curated 09:5x CET: this inventory item IS the sec-8 CORE/SCOPE procedure-clause pin (memo #26); its verdict tracks adoption of the clause at the next multi-claim ship."
     ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T09:31:29Z) ---
+    "disproof-shape-audit-2026-12-27.md:30": dict(
+        status="EXTRACTION-FP", live=True,
+        condition="Adjudicated 10:4x CET: NOT a hook - prose fragment inside F1(a) (the memo's own adjudication text mentioning `## Falsification hook` heading lines of OTHER memos). No condition syntax; extractor keyed a prose line containing hook-vocabulary."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T09:31:29Z) ---
+    "disproof-shape-audit-2026-12-27.md:59": dict(
+        status="PENDING", live=True,
+        condition="H27-1 (CORE): if a hand-audit of a 10-hook random sample from the UNFLAGGED MONITOR class finds >=4 that are actually designed disproofs, F1's instrument-failure result generalizes beyond the flagged class and the whole step-1 shape_counts table is unreliable; if 0-1, the flagged-class failure was vocabulary-specific and F3's floor stands. Anchor: state/disproof-shape-census.json rows + memo text."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T09:31:29Z) ---
+    "disproof-shape-audit-2026-12-27.md:65": dict(
+        status="PENDING", live=True,
+        condition="H27-2 (SCOPE): if any of the 4 adjudicated non-hook lines (gate-coverage-map:116, memo-ship-verdict-gap-gate:130, state-write-adoption-bypass:50, synthesis-presence-efficacy:68) is re-read as a load-bearing hook rather than heading/table/clause, the artifact count drops from 4 and F1(a) is overstated."
+    ),
 }
 
 
