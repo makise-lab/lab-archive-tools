@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-27T11:46:52Z",
+ "generated": "2026-12-27T12:31:13Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 146,
- "sections": 10,
+ "total": 147,
+ "sections": 11,
  "inline": 45,
  "fired_heuristic": 11,
  "items": [
@@ -712,6 +712,13 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H2 FP-class: if the corrected census is re-run with word-boundary regexes and\n  still reports 0, the FP-correction note was noise, not signal (recorded here so\n  the correction is auditable, not silently load-bearing)."
+  },
+  {
+   "file": "physical-layer-cyber-synthesis-2026-12-27.md",
+   "line": 148,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H30-1 (CORE): if any leg is shown to have failed NOT at the\nphysical-layer assumption — i.e. a sourced re-reading shows the failure was\ncovered by the design assumption and died elsewhere (e.g. 1989 was purely\nan equipment-failure cascade with no common-mode component, or the Baltic\ncuts were within-corridor snags the burial depth did cover) — then P1's\nclaim is falsified for that leg; if TWO of three legs fail the test, the\nmemo's thesis (shared common-mode assumption failure) is retired and this\nmemo downgrades to a two-leg observation.\n\nH30-2 (SCOPE): if for any leg a standing instrument that existed BEFORE\nthe failure is shown to have observed the physical agent itself (not the\nconsequence) — e.g. GIC monitors recording saturation pre-collapse in\n1989, or AIS/anchor-drag telemetry catching a vessel mid-drag in 2023-24 —\nthen P4's post-hoc-detection claim weakens for that leg from structural\nto implementation-lag, and the parallel with memo #29 (detection is\nobservational not enforced) must be re-derived leg by leg. Verdict note\nmust state which hook died (memo #26 clause 2)."
   },
   {
    "file": "physical-layer-synthesis-2026-12-26.md",

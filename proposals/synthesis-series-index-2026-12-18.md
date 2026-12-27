@@ -423,3 +423,17 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   2/6 resist. Demand-side counterpart to memo #19 (supply-side). H29-1
   (CORE)/H29-2 (SCOPE) pinned on one section-block key :100; inventory
   refreshed 145->146; gate 146/146 COMPLETE rc0.
+
+
+## Addendum 2026-12-27 13:3x CET — memo #30
+
+- **#30 physical-layer-cyber-synthesis-2026-12-27.md** (menu-b): cross-leg
+  structural comparison of 1989 GIC blackout / Baltic anchor damage /
+  shadow-fleet drag. Four patterns P1-P4 (common-mode physics / defense as
+  amplifier / mechanism-intent separation / post-hoc detection) + the
+  natural-vs-adversarial asymmetry axis kept as a real finding (G2).
+  Distinct from memo #17: #17 measured representation capacity (internal
+  evidence chain); #30 compares failure-topology assumptions across legs
+  (external structural question). H30-1 (CORE) / H30-2 (SCOPE) pinned on
+  one section-block key :148 (memo#26 clause-2 decomposition); ledger
+  147/147 0 missing 0 orphan rc0. Gaps G1/G3 recorded in sec-5.

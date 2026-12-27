@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T11:16:38Z",
+ "generated": "2026-12-27T12:31:15Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 145,
+ "total": 147,
  "counts_by_status": {
   "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 106,
+  "PENDING": 108,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 27
  },
  "coverage": {
-  "inventory_items": 145,
-  "verdicts": 145,
+  "inventory_items": 147,
+  "verdicts": 147,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -216,6 +216,11 @@
    "condition": "H22-3: if re-audit reverses the 12-22/12-24 provenance split (12-24 showing primary institutional sources, or 12-22 replay-dominant), F2 is falsified."
   },
   {
+   "key": "instrument-artifact-lineage-2026-12-27.md:100",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H29-1 (CORE): the standing gate stack detects <=25% of instrument-artifact classes unaided - at pin time 1/6 = 17%, antecedent holds; FIRED (claim falsified) if a future artifact instance of a SECOND class is caught by a standing gate unaided (2/6 = 33% > 25%), or if a re-audit shows a gate that existed at instance time caught it. Anchor: state/instrument-artifact-detectability.json instance table; any new notebook artifact line must be adjudicated against that table within the same tick. H29-2 (SCOPE): the resistance claim (memo#29 F3) - if any future INSTRUMENT-VS-REALITY or DETECTOR-BLIND-SPOT instance is shown to have been caught by a standing gate that existed at its time (GATE-CAUGHT, not GATE-ABSENT/GATE-BLIND), F3 is falsified for that class and the gateability taxonomy must be re-derived. Verdict note must state which hook died (memo#26 clause 2)."
+  },
+  {
    "key": "instrument-shape-audit-2026-12-27.md:72",
    "status": "PENDING",
    "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence)."
@@ -369,6 +374,11 @@
    "key": "physical-layer-blindspot-census-2026-12-26.md:58",
    "status": "PENDING",
    "condition": "H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal."
+  },
+  {
+   "key": "physical-layer-cyber-synthesis-2026-12-27.md:148",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H30-1 (CORE): if any leg of memo#30 is shown by sourced re-reading to have failed NOT at the physical-layer assumption (1989 purely an equipment cascade with no common-mode component, or Baltic cuts within-corridor snags the burial depth covered), P1 is falsified for that leg; if TWO of three legs fail, the shared common-mode assumption-failure thesis is retired. Anchor: state/physical-layer-source-notes.json leg tables. H30-2 (SCOPE): if for any leg a standing instrument that existed BEFORE the failure is shown to have observed the physical agent itself (not the consequence) - GIC saturation monitors pre-collapse in 1989, AIS/anchor-drag telemetry mid-drag in 2023-24 - P4 post-hoc detection weakens for that leg from structural to implementation-lag and the memo#29 parallel must be re-derived leg by leg. Verdict note must state which hook died (memo#26 clause 2)."
   },
   {
    "key": "physical-layer-synthesis-2026-12-26.md:55",
@@ -1213,6 +1223,16 @@
    "note": "Split from the :74 section bundle, 2026-12-27 06:5x CET."
   },
   {
+   "key": "instrument-artifact-lineage-2026-12-27.md:100",
+   "file": "instrument-artifact-lineage-2026-12-27.md",
+   "line": 100,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H29-1 (CORE): the standing gate stack detects <=25% of instrument-artifact classes unaided - at pin time 1/6 = 17%, antecedent holds; FIRED (claim falsified) if a future artifact instance of a SECOND class is caught by a standing gate unaided (2/6 = 33% > 25%), or if a re-audit shows a gate that existed at instance time caught it. Anchor: state/instrument-artifact-detectability.json instance table; any new notebook artifact line must be adjudicated against that table within the same tick. H29-2 (SCOPE): the resistance claim (memo#29 F3) - if any future INSTRUMENT-VS-REALITY or DETECTOR-BLIND-SPOT instance is shown to have been caught by a standing gate that existed at its time (GATE-CAUGHT, not GATE-ABSENT/GATE-BLIND), F3 is falsified for that class and the gateability taxonomy must be re-derived. Verdict note must state which hook died (memo#26 clause 2).",
+   "note": "Curated 12:5x CET from auto-stub (seed text = memo#29 sec-5 block). DoD requires H29-1(CORE) pinned; H29-2 rides the same section-block key per memo#28 precedent."
+  },
+  {
    "key": "instrument-shape-audit-2026-12-27.md:72",
    "file": "instrument-shape-audit-2026-12-27.md",
    "line": 72,
@@ -1561,6 +1581,16 @@
    "live": true,
    "condition": "H2 FP-class: if the corrected census is re-run with word-boundary regexes and still reports 0/12, the FP-correction note was noise, not signal.",
    "note": "Pinned at step 2 (2026-12-26 12:0x CET); keeps the GIC~WebLogic correction auditable."
+  },
+  {
+   "key": "physical-layer-cyber-synthesis-2026-12-27.md:148",
+   "file": "physical-layer-cyber-synthesis-2026-12-27.md",
+   "line": 148,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H30-1 (CORE): if any leg of memo#30 is shown by sourced re-reading to have failed NOT at the physical-layer assumption (1989 purely an equipment cascade with no common-mode component, or Baltic cuts within-corridor snags the burial depth covered), P1 is falsified for that leg; if TWO of three legs fail, the shared common-mode assumption-failure thesis is retired. Anchor: state/physical-layer-source-notes.json leg tables. H30-2 (SCOPE): if for any leg a standing instrument that existed BEFORE the failure is shown to have observed the physical agent itself (not the consequence) - GIC saturation monitors pre-collapse in 1989, AIS/anchor-drag telemetry mid-drag in 2023-24 - P4 post-hoc detection weakens for that leg from structural to implementation-lag and the memo#29 parallel must be re-derived leg by leg. Verdict note must state which hook died (memo#26 clause 2).",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T12:31:06Z (mode-A ship-lag / mode-B edit-shift closure); condition curated 13:4x CET from memo#30 sec-7 (H30-1 CORE / H30-2 SCOPE on one section-block key per memo#28/#29 precedent)."
   },
   {
    "key": "physical-layer-synthesis-2026-12-26.md:55",

@@ -1,0 +1,85 @@
+{
+  "project": "physical-layer-cyber-synthesis",
+  "step": 1,
+  "built": "2026-12-27T13:2x CET",
+  "purpose": "Source notes for memo #30: one-leg-per-source claims + dates; feeds step-2 structural comparison.",
+  "legs": {
+    "gic-1989": {
+      "event": "Hydro-Quebec blackout, 1989-03-13",
+      "sources": [
+        {
+          "url": "https://www.spaceweather.gc.ca/tech/index-en.php",
+          "type": "gov (NRCan Canada space weather), modified 2025-12-12",
+          "claims": [
+            "GIC appear to transformers as slowly-varying DC; drive core into half-cycle saturation -> harmonics + relay misoperation",
+            "Quebec blackout: whole province without power over 9 hours; net cost ~C$13.2M (equipment ~$6.5M); Salem NJ nuclear plant transformer burnout; replacement power cost ~$17M >> transformer cost",
+            "KEY STRUCTURAL CLAIM: GIC problems occur SIMULTANEOUSLY on many systems (unlike lightning/equipment failures which are localised) - interconnections designed for localised-failure resilience AMPLIFY common-mode physical exposure"
+          ]
+        },
+        {
+          "url": "https://www.nerc.com/globalassets/programs/rapa/ra/2012gmd.pdf",
+          "type": "NERC assessment report (industry standards body)",
+          "claims": [
+            "02:44 EST K9 storm; seven SVCs tripped within 59 seconds -> voltage collapse 25 seconds later; blackout by 02:45:32 (92 s canonical window per multiple sources)",
+            "Lack of reactive-power support + relay operation removing shunt compensation named PRIMARY contributor",
+            "THE PROTECTION SYSTEM EXECUTED THE COLLAPSE: relays sensing harmonic overcurrent tripped the compensators that were supposed to stabilize the system"
+          ]
+        },
+        {
+          "url": "https://www.osti.gov/servlets/purl/1059627",
+          "type": "US DOE report",
+          "claims": [
+            "~9.5 GW generation lost in ~1 minute (about half of system power); 842k customers (~6M people) out; recovery <=9h for most, all but 3500 customers by 11:00"
+          ]
+        }
+      ],
+      "assumption_failure_pattern": "Engineering assumed localized failures; the physical agent (space weather) is spatially correlated across the entire interconnected system, and the defense layers (relays/SVCs) converted the disturbance into collapse. Redundancy designed for N-1 does not cover common-mode physical forcing."
+    },
+    "baltic-anchor-2023-2024": {
+      "events": [
+        {
+          "name": "Balticconnector (gas pipeline) + telecom cables",
+          "date": "2023-10-08",
+          "vessel": "Newnew Polar Bear (HK-flagged Chinese)",
+          "sources": [
+            {"url": "https://apnews.com/article/finland-estonia-china-vessel-baltic-sea-gas-pipeline-39334c9c565753c7e189c6efc302e43e", "claims": ["6-ton anchor retrieved from seabed 24 Oct; 1.5-4m wide drag trail leads to damage point; anchor shows contact traces; pipeline (77 km, Inkoo-Paldiski) shifted from burial position"]},
+            {"url": "https://yle.fi/a/74-20059680", "claims": ["wide drag mark one side of pipeline, narrow mark continuing several km east; vessel moving in region at damage time; crew uncooperative"]},
+            {"url": "https://yle.fi/a/74-20084948", "claims": ["EUR 40M repair; ship later seen in St Petersburg without its second anchor"]}
+          ]
+        },
+        {
+          "name": "BCS East-West Interlink + C-Lion1 (telecom)",
+          "date": "2024-11-17/18",
+          "vessel": "Yi Peng 3 (PRC-flagged)",
+          "sources": [
+            {"url": "https://en.wikipedia.org/wiki/2024_Baltic_Sea_submarine_cable_disruptions", "claims": ["near-simultaneous cuts 97-105 km apart; AIS gap over cable zone; DR drone: mangled anchor; WSJ: anchor dropped with engines on, dragged >160 km; restored 2024-11-28; ~200 undersea cables cut/disrupted worldwide annually, most by fishing gear or ship anchors"]},
+            {"url": "https://www.reuters.com/world/europe/swedish-probe-finds-no-conclusive-evidence-deliberate-cable-damage-by-chinese-2025-04-15/", "claims": ["Swedish HA: no conclusive proof of DELIBERATE damage (2025-04-15); mechanism (anchor drag) established, intent not"]},
+            {"url": "https://journals.sagepub.com/doi/abs/10.3233/NICSP260021", "claims": ["Swedish police: anchor dragged ~330 km; bent/misaligned flukes; anchor safety mechanisms NOT engaged; insufficient evidence of intent"]}
+          ]
+        },
+        {
+          "name": "Estlink-2 power cable + 4 telecom cables",
+          "date": "2024-12-25",
+          "vessel": "Eagle S (Cook Islands-flagged, Russia shadow fleet)",
+          "sources": [
+            {"url": "https://www.reuters.com/world/europe/finland-finds-drag-marks-baltic-seabed-after-cable-damage-2024-12-29/", "claims": ["Finnish police: drag tracks dozens of km, 'dozens of kilometres if not almost 100 km'; vessel photographed missing port-side anchor; Estlink-2 (658 MW) down, only Estlink-1 (358 MW) left; boarded/seized 26 Dec under aggravated-criminal-mischief investigation"]},
+            {"url": "https://apnews.com/article/finland-estonia-russia-cable-undersea-sabotage-nato-c676c2ddb89db3dba60c96cfea4a0679", "claims": ["drag mark attributed to Eagle S via underwater research (chief investigator Paila); intent 'a completely essential issue' for preliminary investigation"]},
+            {"url": "https://ig.ft.com/baltic-sea/", "claims": [">=11 cable-damage incidents since Oct 2023; three vessels accused of dragging anchors (two Chinese, one shadow-fleet); 11-tonne anchor dragged ~90 km; vessel passed close to Estlink-1 afterwards - 'poised to cut'; cables repaired quickly"]}
+          ]
+        }
+      ],
+      "assumption_failure_pattern": "Cables/pipelines designed against fishing gear and occasional anchor snags in known corridors; the new physical actor (shadow-fleet tankers, AIS-dark, obscure flag-of-convenience ownership) drags anchors over 100+ km at speed, making single-point burial depth and single-cable redundancy insufficient. Detection is post-hoc: nobody sees the cut until traffic drops."
+    }
+  },
+  "cross_leg_observed_patterns": [
+    "P1 COMMON-MODE PHYSICS: 1989 GIC hits many systems simultaneously (space weather is not local); anchor drag sweeps a whole corridor. Localized-failure assumptions (N-1 redundancy, burial depth) do not cover correlated physical forcing.",
+    "P2 PROTECTION/DEFENSE AS AMPLIFIER: 1989 relays tripped the stabilizing SVCs; Baltic: redundant cable routes concentrated in the same shallow corridor. The defense architecture shares the physical exposure.",
+    "P3 MECHANISM/INTENT SEPARATION: Swedish HA established anchor-drag mechanism but not intent; 1989 had no intent question at all. The lab's own falsification practice (mechanism-level vs claim-level) parallels this distinction.",
+    "P4 POST-HOC DETECTION: cable faults found when traffic dropped; blackout found when voltage collapsed. No instrument observed the physical agent itself (anchor, GIC) until after failure - mirrors the lab's detection-observational-not-enforced finding (memo #29)."
+  ],
+  "gaps_for_step2": [
+    "G1: no direct source yet quantifying how many Baltic cables share the same shallow corridor (concentration vs redundancy question)",
+    "G2: 1989 has no 'shadow fleet' analogue for human-agent selection of when/where the physical force acts; asymmetry between natural and adversarial physical layers should be a comparison axis, not a flattening",
+    "G3: intent-evidence standard differs (Swedish criminal vs Finnish criminal vs intelligence read) - note per-leg uncertainty"
+  ]
+}
