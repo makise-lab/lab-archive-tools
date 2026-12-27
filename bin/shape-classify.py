@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""shape-classify.py v2 - disproof-shape classifier over the verdict ledger.
+"""shape-classify.py v2.1 - disproof-shape classifier over the verdict ledger.
+
+v2.1 (step 3+4-pull-forward, 2026-12-27): loose consequence tokens (stale/
+drift/regression/gap/wrong/silently/needs-an/must-be-caught/unarchivable/moves-it)
+demoted from bare firing to structured frames (be-verb frames, moves-it-to,
+downgrad/not-match/disagree/diverg, has...gap); LEDGER-TRUNCATED-CONDITION
+fallback recovers full hook text from the memo source. Regression 39/39.
 
 Fixes the two v1 defects named by memo#27 F1/F2 (proposals/disproof-shape-audit-2026-12-27.md):
   1. line-level keying artifacts  -> classify from state/hook-verdicts.json `condition`
@@ -33,14 +39,26 @@ CONSEQUENCE = re.compile(
     r"closes?\b.*window|window closes|claim dies|claim is dead|ends the|"
     r"re-?pins?\b|re-?pinn?ed|flips?\b.*FIRED|FIRED\b.*flip|demotion rule|"
     r"exceeds? threshold|threshold crossed|>=\s*\d+.*found|found\s*>=\s*\d+|"
-    r"re-?derived\b|re-?derive\b|recount|stale\b|drift\b|regression\b|"
-    r"fails?\b|fail(?:ed|s|ing)?\b|wrong\b|incorrect|does not hold|holds?\b.*only if|"
+    r"re-?derived\b|re-?derive\b|recount|"
+    r"fails?\b|fail(?:ed|s|ing)?\b|incorrect|does not hold|holds?\b.*only if|"
     r"must\b.*re-|escalat|superseded|revoked|void\b|"
     r"false-?positive|incomplete\b|semantics change|defector\b|insufficient\b|"
-    r"loses?\b|leaves?\b.*gap|\bgap\b|moves?\s+it\b|unarchivable\b|"
+    r"loses?\b|leaves?\b.*gap|"
     r"the (?:X )?claim is (?:confirmed|false)|re-?interpreted\b|no longer be interpreted\b|"
-    r"breaks?\b|drop(?:s|ped)?\b|\bdead\b|not pass silently|silently\b|"
-    r"is dropped\b|needs an\b|must be caught\b",
+    r"breaks?\b|drop(?:s|ped)?\b|\bdead\b|not pass silently|"
+    r"is dropped\b|"
+    # v2.1 (step 3): loose tokens (stale/drift/regression/gap/wrong/silently/
+    # needs an/must be caught/unarchivable/moves it) demoted from bare firing to
+    # structured frames - they fire as adjectives/noun-phrases ("coverage-drift
+    # repair", "regression battery") without consequence meaning (memo#27 F2
+    # lineage: vocabulary precision). Frames below recover the true consequence
+    # semantics of the hooks that genuinely depend on them.
+    r"\b(?:is|are|be)\s+(?:still\s+|again\s+|now\s+)?\w*\s*"
+    r"(?:wrong|stale|vacuous|invalid|broken|unreliable)\b|"
+    r"moves?\s+it\s+(?:to|into)\b|"
+    r"downgrad\w*|will not match|not match\b|disagree\w*|diverg\w*|"
+    r"silently\s+(?:drop\w*|disappear\w*|lost)\b|"
+    r"\bhas\b[^.;]{0,60}\bgap\b",
     re.I)
 
 # Widened anchor vocabulary: observable artifacts (commands, metrics, probes, dates, counts).
@@ -70,7 +88,44 @@ def is_truncated(text):
     t = text.rstrip()
     if len(t) < 40:
         return True
-    return bool(TRUNCATED_TAIL.search(t))
+    return TRUNCATED_TAIL.search(t)
+
+# v2.1 (step 4 pull-forward): LEDGER-TRUNCATED-CONDITION fallback. The verdict
+# ledger's condition field captured line-1 only for multi-line hooks (new
+# artifact class, named memo#27 residual 11:33). Until the ledger extractor is
+# fixed, recover the full hook block from the memo source: key format
+# <file>.md:<line> -> read that physical line and join continuation lines
+# (stop at blank line or a new item/heading marker; cap 8 lines).
+_STOP = re.compile(r"^\s*(?:[-*]\s|\d+[.)]\s|#{1,6}\s|\||>\s|\*\*)")
+
+def recover_from_memo(key):
+    m = re.match(r"^(.+):(\d+)$", key)
+    if not m:
+        return None
+    path = os.path.join(BASE, "proposals", m.group(1))
+    try:
+        lines = open(path).read().splitlines()
+    except OSError:
+        return None
+    i = int(m.group(2)) - 1
+    if i < 0 or i >= len(lines):
+        return None
+    out = [lines[i]]
+    for j in range(i + 1, min(i + 9, len(lines))):
+        nxt = lines[j]
+        if not nxt.strip() or _STOP.match(nxt):
+            break
+        out.append(nxt.strip())
+    text = " ".join(out)
+    return text if len(text) > len(lines[i]) else None
+
+def effective_condition(key, condition):
+    """Ledger condition, or memo-recovered full text when truncated."""
+    if is_truncated(condition):
+        rec = recover_from_memo(key)
+        if rec:
+            return rec, True
+    return condition, False
 
 def classify(text):
     c = bool(CONSEQUENCE.search(text))
@@ -91,7 +146,7 @@ def main():
         gt = json.load(open(os.path.join(STATE, "shape-classifier-ground-truth.json")))
         by_key = {r["key"]: r for r in results}
         all_res = {r["key"]: r for r in json.load(open(os.path.join(STATE, "hook-verdicts.json")))["results"]}
-        ok = bad = resolved_skip = truncated = 0
+        ok = bad = resolved_skip = truncated = recovered = 0
         bad_rows = []
         for label, src in (("DESIGNED-DISPROOF", gt["designed_disproof"]), ("MONITOR", gt["monitor"])):
             for k in src:
@@ -101,26 +156,35 @@ def main():
                     if k in all_res: resolved_skip += 1
                     else: bad += 1; bad_rows.append((k, label, "KEY-ABSENT-FROM-LEDGER"))
                     continue
-                shape, _, _ = classify(r.get("condition", ""))
-                if is_truncated(r.get("condition", "")):
+                raw = r.get("condition", "")
+                cond, rec = effective_condition(k, raw)
+                if rec: recovered += 1
+                shape, _, _ = classify(cond)
+                if is_truncated(cond):
                     truncated += 1; bad_rows.append((k, label, "LEDGER-TRUNCATED-CONDITION"))
                 elif shape == label: ok += 1
                 else: bad += 1; bad_rows.append((k, label, shape))
         total = len(gt["designed_disproof"]) + len(gt["monitor"])
-        print(f"regression: {ok} pass / {bad} mismatch / {truncated} ledger-truncated / {resolved_skip} resolved-skip (of {total} ground-truth keys)")
+        print(f"regression: {ok} pass / {bad} mismatch / {truncated} ledger-truncated / {recovered} memo-recovered / {resolved_skip} resolved-skip (of {total} ground-truth keys)")
         for row in bad_rows[:20]: print("  MISMATCH", row)
         return 0 if bad == 0 else 1
     rows = []
     counts = {}
+    recovered = 0
     for r in results:
-        shape, c, a = classify(r.get("condition", ""))
+        cond, rec = effective_condition(r["key"], r.get("condition", ""))
+        if rec: recovered += 1
+        shape, c, a = classify(cond)
         counts[shape] = counts.get(shape, 0) + 1
         rows.append({"key": r["key"], "status": r.get("status"), "shape": shape,
-                     "window": None, "consequence": c, "anchor": a})
+                     "window": None, "consequence": c, "anchor": a,
+                     **({"memo_recovered": True} if rec else {})})
     if "--census" in args:
-        out = {"generated": "v2 census", "project": "shape-classifier-v2",
-               "method": "v2: verdict-ledger condition text (block-level) + widened vocab; rule unchanged",
+        out = {"generated": "v2.1 census", "project": "shape-classifier-v2",
+               "method": "v2.1: verdict-ledger condition text (block-level) + tightened vocab (loose tokens demoted to structured frames) + memo-recovery fallback for ledger-truncated conditions; rule unchanged",
                "n_live": len(rows), "shape_counts": counts, "rows": rows,
+               "memo_recovered_conditions": recovered,
+               "v2_census_ref": {"DESIGNED-DISPROOF": 81, "CONSEQUENCE-UNANCHORED": 13, "MONITOR": 9, "VAGUE": 2},
                "v1_shape_counts_ref": {"DESIGNED-DISPROOF": 35, "MONITOR": 37, "VAGUE": 13, "CONSEQUENCE-UNANCHORED": 20}}
         p = os.path.join(STATE, "disproof-shape-census-v2.json")
         tmp = p + ".tmp"

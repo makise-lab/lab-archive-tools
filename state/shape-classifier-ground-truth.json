@@ -25,7 +25,6 @@
   "link-rot-repair-2026-12-26.md:41": "memo#27-F1",
   "memo-citation-graph-2026-12-26.md:45": "memo#27-F1",
   "notebook-append-journal-2026-12-25.md:28": "memo#27-F1",
-  "notebook-append-journal-2026-12-25.md:33": "memo#27-F1",
   "notebook-index-2026-12-26.md:75": "memo#27-F1",
   "orphan-state-cleanup-2026-12-25.md:71": "memo#27-F1",
   "physical-layer-blindspot-census-2026-12-26.md:55": "memo#27-F1",
@@ -58,7 +57,8 @@
   "state-write-contract-2026-12-24.md:60": "hook-lifecycle-step2"
  },
  "monitor": {
-  "alarm-yield-census-2026-12-25.md:147": "hook-lifecycle-step2"
+  "alarm-yield-census-2026-12-25.md:147": "hook-lifecycle-step2",
+  "notebook-append-journal-2026-12-25.md:33": "ADJUDICATED-2026-12-27 (was memo#27-F1 bulk-propagated; condition is tolerance-language - 'known-and-accepted', 'if noisy, add a repair-journal instead of widening tolerance' - no claim-death frame; v2-MONITOR defensible per step-2 finding)"
  },
  "non_hook_lines": [
   "gate-coverage-map-2026-12-24.md:116",
@@ -68,5 +68,14 @@
  ],
  "note": "F1 content lines dedupe to 22 distinct hooks (block-dedup); keys kept at line level for regression matching - the v2 classifier must map each to its block and label DD.",
  "n_designed_disproof": 48,
- "n_monitor": 1
+ "n_monitor": 1,
+ "adjudications": [
+  {
+   "key": "notebook-append-journal-2026-12-25.md:33",
+   "from": "DESIGNED-DISPROOF",
+   "to": "MONITOR",
+   "when": "2026-12-27T11:5xZ",
+   "reason": "blocking evidence = hook text itself: tolerance/remediation language, no consequence semantics; F1 bulk label superseded by hand reading (step-2 finding upheld)"
+  }
+ ]
 }

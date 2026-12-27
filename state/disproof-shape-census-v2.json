@@ -1,12 +1,12 @@
 {
- "generated": "v2 census",
+ "generated": "v2.1 census",
  "project": "shape-classifier-v2",
- "method": "v2: verdict-ledger condition text (block-level) + widened vocab; rule unchanged",
+ "method": "v2.1: verdict-ledger condition text (block-level) + tightened vocab (loose tokens demoted to structured frames) + memo-recovery fallback for ledger-truncated conditions; rule unchanged",
  "n_live": 105,
  "shape_counts": {
-  "CONSEQUENCE-UNANCHORED": 13,
-  "DESIGNED-DISPROOF": 81,
-  "MONITOR": 9,
+  "CONSEQUENCE-UNANCHORED": 11,
+  "DESIGNED-DISPROOF": 84,
+  "MONITOR": 8,
   "VAGUE": 2
  },
  "rows": [
@@ -221,10 +221,11 @@
   {
    "key": "energy-data-fallback-2026-12-26.md:104",
    "status": "PENDING",
-   "shape": "CONSEQUENCE-UNANCHORED",
+   "shape": "DESIGNED-DISPROOF",
    "window": null,
    "consequence": true,
-   "anchor": false
+   "anchor": true,
+   "memo_recovered": true
   },
   {
    "key": "falsification-board-2026-12-26.md:30",
@@ -509,10 +510,11 @@
   {
    "key": "notebook-index-2026-12-26.md:75",
    "status": "PENDING",
-   "shape": "CONSEQUENCE-UNANCHORED",
+   "shape": "DESIGNED-DISPROOF",
    "window": null,
    "consequence": true,
-   "anchor": false
+   "anchor": true,
+   "memo_recovered": true
   },
   {
    "key": "orphan-state-cleanup-2026-12-25.md:68",
@@ -597,9 +599,9 @@
   {
    "key": "sidecar-coverage-gate-2026-12-26.md:51",
    "status": "PENDING",
-   "shape": "MONITOR",
+   "shape": "DESIGNED-DISPROOF",
    "window": null,
-   "consequence": false,
+   "consequence": true,
    "anchor": true
   },
   {
@@ -851,6 +853,13 @@
    "anchor": true
   }
  ],
+ "memo_recovered_conditions": 2,
+ "v2_census_ref": {
+  "DESIGNED-DISPROOF": 81,
+  "CONSEQUENCE-UNANCHORED": 13,
+  "MONITOR": 9,
+  "VAGUE": 2
+ },
  "v1_shape_counts_ref": {
   "DESIGNED-DISPROOF": 35,
   "MONITOR": 37,
