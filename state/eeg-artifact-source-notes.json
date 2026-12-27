@@ -1,0 +1,55 @@
+{
+ "project": "eeg-artifact-antecedent",
+ "seeded_at": "2026-12-27T15:50:00+01:00",
+ "purpose": "Memo #32 source base: the 1929-1940 EEG artifact controversy as historical antecedent to memo#29 (detection is observational) and memo#27 (A&M 1934 disproof-shape benchmark).",
+ "sources": [
+  {
+   "id": "S1",
+   "claim": "Berger published human EEG 1929 (recordings from 1924); remained deeply skeptical of his own findings, took years to share, worked in isolation 5 years perfecting method; by 1931 had 1133 records/76 people",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10756801/",
+   "tier": "secondary-review"
+  },
+  {
+   "id": "S2",
+   "claim": "Adrian & Matthews 1934 set out to PROVE the Berger rhythm was artifact/noise ('their initial intention was to prove Berger's records were related to noise and nothing but artifactual'); after clear reproducible traces they promptly published; named it 'Berger rhythm'",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10756801/ + https://attentionlab.psych.ucsb.edu/sites/default/files/images/publications/2024_Giesbrecht_Garrett_EEG.pdf",
+   "tier": "secondary-review"
+  },
+  {
+   "id": "S3",
+   "claim": "Legitimation was social+linguistic, not purely evidential: Berger published in German in non-physiology journals; UK/US researchers lacked access until 1934; Adrian's English-language physiology-journal publication was crucial for worldwide diffusion; 1937 Berger-Adrian symposium",
+   "url": "https://new.scielo.br/j/anp/a/5pjTZhBK7sWQmDnVp5kzHnc/?lang=en + Borck 2006 comptes-rendus PDF",
+   "tier": "secondary-review"
+  },
+  {
+   "id": "S4",
+   "claim": "Artifact denial PERSISTED after confirmation: Kornmuller believed alpha rhythm did not exist; Davis & Forbes (peripheral-nerve specialists) judged alpha 'undoubtedly artifact'; Davis & Davis 1940 report Derbyshire & Simpson FAILED to record Berger rhythm with needle electrodes in scalp Jan 1934",
+   "url": "https://www.aset.org/wp-content/uploads/2021/12/Early_History_of_Electroencephalography_and_2.pdf",
+   "tier": "society-history"
+  },
+  {
+   "id": "S5",
+   "claim": "A&M 1934 quote: 'The result has been to satisfy us, after an initial period of hesitation, that potential waves which he describes do arise in the cortex' - confirmation framed as overcoming hesitation, i.e., the disconfirmation intent is part of the published record",
+   "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/full/10.1111/ejn.15450",
+   "tier": "journal-review"
+  },
+  {
+   "id": "S6",
+   "claim": "Modern parallel: EEG reproducibility still contested - hardware/protocol differences impact signal quality and reproducibility; many brain-behavior findings reported without replication (Luck & Gaspelin 2017 cited); beta waves long regarded as muscle artifacts",
+   "url": "https://dx.doi.org/10.1016/j.neubiorev.2025.106288",
+   "tier": "review"
+  }
+ ],
+ "patterns_prelim": [
+  "P1: the disconfirmation attempt was the legitimizing instrument - A&M tried to kill the claim and thereby canonized it (direct antecedent of memo#27's 'intent-to-disprove = benchmark shape')",
+  "P2: artifact-vs-signal distinction was NOT settled by one replication - denial persisted 6+ years (Kornmuller, Davis & Forbes 1940) with BETTER equipment; settlement was social (language, journal, prestige) + protocol-standardization, not single-instrument",
+  "P3: the original observer was the least confident party (Berger's self-doubt) - the lab's own instrument-artifact lineage (memo#29) has the same structure: the builder trusts the instrument it built",
+  "P4: instrument-dependence of the distinction - needle vs surface electrodes gave different answers in the same month (Derbyshire-Simpson fail vs Adrian confirm, Jan 1934) -> the 'same signal' verdict is instrument-relative; parallels memo#29 GATE-ABSENT (detection depends on which instrument watches)"
+ ],
+ "gaps": [
+  "G1: need primary A&M 1934 Brain paper text (page cites available: p.356, p.377, p.383) for step2 exact quotes",
+  "G2: Berger 1929 primary source not yet read (German); secondary characterization sufficient for step2 unless quotes needed",
+  "G3: falsification hook must be checkable against the lab's OWN memo series, not just history - design in step2"
+ ],
+ "falsification_seed": "H32-1 candidate: 'the artifact/signal distinction in a young measurement domain is settled by protocol-standardization + social replication, not by a single decisive instrument' - testable: if EEG history shows a single replication ended the controversy within 1 year, hook fires NEGATIVE; if denial persists across labs with better instruments (S4 suggests yes), hook survives. Scope hook H32-2: lab-internal analogy only (memo#29 detection regime), history leg is analogue-typed per memo#31 F31-2 convention."
+}
