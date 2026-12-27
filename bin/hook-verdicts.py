@@ -705,6 +705,12 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H27-2 (SCOPE): if any of the 4 adjudicated non-hook lines (gate-coverage-map:116, memo-ship-verdict-gap-gate:130, state-write-adoption-bypass:50, synthesis-presence-efficacy:68) is re-read as a load-bearing hook rather than heading/table/clause, the artifact count drops from 4 and F1(a) is overstated."
     ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T11:01:19Z) ---
+    "shape-classifier-v2-2026-12-27.md:88": dict(
+        status="PENDING", live=True,
+        condition="Block key covers BOTH hooks (section-block extraction). H28-1 (CORE): hand-audit of all 8 v2.1 MONITOR-class keys (consolidation-retention-policy:76, hook-extraction-hardening:53, memo-citation-graph:65, notebook-append-journal:33, state-backup-ring:54, state-surface-contract-repair:69, state-write-adoption-bypass:50, wind-coupling-test:141) - due within 14 days or at the next shape-census re-run, whichever first; FIRED if >=4/8 hand-read as designed-disproof (MONITOR effectively empty, citability STRENGTHENED to near-binary). H28-2 (SCOPE): if a future ledger-writer change removes condition truncation without a replacement, re-running bin/shape-classify.py must show memo_recovered_conditions <2 with no truncation detector firing - that combination FIRES the scope claim (census silently regressed to line-level). Verdict note must state which hook died (memo#26 clause 2).",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T11:01:19Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item shape-classifier-v2-2026-12-27.md:88."
+    ),
 }
 
 

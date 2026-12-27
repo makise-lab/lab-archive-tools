@@ -384,3 +384,23 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
 ## Addendum 2026-12-27 10:5x CET — memo #27 step-3
 
 - **#27 disproof-shape-audit step-3**: H27-1 (CORE) FIRED — reproducible 10-hook random sample (seed=20261227) from the UNFLAGGED MONITOR class hand-audited: 10/10 actually designed-disproof (>=4 threshold crossed 2.5x over). F1 instrument-failure generalizes; shape_counts table unreliable; confirmed designed-disproof floor rises 57->67/105 (>=64%), strengthening F3 and further weakening memo #24 F-lab-4. H27-1 flipped FIRED (hook-verdicts :59); H27-2 (SCOPE) stands PENDING. verdict-gap-gate 144/144 0/0 rc0.
+
+## Addendum 2026-12-27 12:0x CET — memo #28
+
+- **#28 shape-classifier-v2-2026-12-27.md** (menu-e, memo #27 sec-5
+  recommendation executed): regression-verified block-keyed shape
+  classifier (bin/shape-classify.py) replaces the deprecated v1
+  line-level census. Regression 39/39 vs hand-labeled ground truth
+  (state/shape-classifier-ground-truth.json, assembled from memo#27
+  F1 + H27-1 + hook-lifecycle step-2 audits); 1 GT label adjudicated
+  (notebook-append:33 DD->MONITOR, tolerance-language). Census delta
+  v1->v2.1: DD 35->84, MON 37->8 (-78%, consistent with H27-1 sample),
+  UNANCH 20->11, VAGUE 13->2; 72/105 labels flipped; tightening cut
+  both ways (9 DD->UNANCH). CITABILITY: v2.1 shape_counts citable for
+  class membership + delta narrative with caveats C1 (39/105 GT
+  coverage), C2 (cite the >=64% hand-confirmed floor for numbers),
+  C3 (v1 table deprecated); ledger-truncation writer fix out of scope
+  (memo-recovery fallback carries the census). H28-1 (CORE) / H28-2
+  (SCOPE) pinned as one section-block key :88 (curated condition
+  covers both hooks, memo#26 clause-2 decomposition noted); gate
+  145/145 0 missing 0 orphan rc0; writer contract honored same-tick.
