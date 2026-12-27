@@ -121,3 +121,7 @@ L1: ladder unmeasured (F31-3). L2: H31-1 survival is on a corpus the
 lab's own build policy shaped (F31-1) — survivorship at the policy
 level, parallel to memo #29 F4 at the instance level. L3: single-lab
 evidence; no external replication (the MCO leg is an analogue only).
+
+---
+
+**CLOSED 2026-12-27 14:3x CET** — DoD verified: memo live w/ lifecycle model + H31-1 tested (constitutive-order finding F31-1); H31-1(CORE)/H31-2(SCOPE) pinned on section-block key :99; verdict-gap-gate 148/148 0 missing 0 orphan rc0; series-index addendum present (L449-455); mirror synced; notebook logged. F31-3 ladder-quantification parked as backlog candidate.
