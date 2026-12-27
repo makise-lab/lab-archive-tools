@@ -174,3 +174,28 @@ proposals/merge-rules-spec-2026-12-22.md, one atomic edit with D5-A backfill.
 merge-rules.json E2 expected-value snapshot (10 drops, 94 -> 84) is a 12-22
 reference figure, not current. Recommendation unchanged: approve; Option 3
 (subset approval) remains the attractive path.
+
+
+## Addendum 4 — DERIVED-NUMBERS (2026-12-27 05:3x CET, bin/binder-refresh.py)
+
+Volatile numbers in this brief are now re-derived on demand, not re-mined:
+run `python3 ~/lab-archive/bin/binder-refresh.py --full --draft` for the
+current values + an addendum draft. Snapshot diff lives at
+state/binder-numbers-snapshot.json (atomic write; never edits this body).
+
+Live re-derivation 2026-12-27 (supersedes every earlier recorded value):
+- d4-corpus-count: 142 (body said 94, addendum-2 said 106, addendum-3 said
+  120 — this is the FOURTH divergence class; do not read corpus size from
+  prose again, derive it).
+- ledger: 2462 rows / 566230 bytes; ring 18 snapshots; notebook 1237 lines;
+  FROZEN-class alarms 126; registry 0 due (next window 2027-01-01).
+- d4-drop-arithmetic stays POINTER-ONLY: authoritative source is the
+  dup-pair-merge-decision thread; indices shift with every append.
+
+
+Falsification hook H-binder-deriv-1 (pinned 2026-12-27 05:3x CET): if
+bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees
+with bin/corpus-gate.py's count on the same corpus, one of the two
+instruments is wrong - adjudicate before trusting either (mirror of
+alarm-ledger-instrument hook C).
+

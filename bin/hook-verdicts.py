@@ -557,6 +557,12 @@ VERDICTS = {
         status="PENDING", live=True,
         condition='H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.',
         note='Section item bundles all three H20 hooks (extractor class=section). Pinned 2026-12-27 04:4x CET with memo #20 step-2. All three live.'),
+
+    # --- binder-numbers-derivation addendum 4 (2026-12-27) ---
+    "pending-decision-brief-2026-12-22.md:196": dict(
+        status="PENDING", live=True,
+        condition="H-binder-deriv-1: if bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees with bin/corpus-gate.py's count on the same corpus, one of the two instruments is wrong; adjudicate before trusting either (mirror of alarm-ledger-instrument hook C).",
+        note="Pinned at addendum-4 append (05:3x CET 12-27) together with bin/binder-refresh.py step-2 ship."),
 }
 
 
