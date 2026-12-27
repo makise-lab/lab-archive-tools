@@ -40,3 +40,5 @@ The step-1 sources JSON flagged: "prompt referenced a 'messy 1932 replication'; 
 - Step-1 inventory: state/eeg-legitimation-sources.json (7 sources, 6 pinned facts).
 
 DoD: memo live + hooks pinned + series-index addendum + mirror verified + notebook logged. (Step-2 delivers memo+hooks; step-3 closeout follows.)
+---
+CLOSED 2026-12-27 07:5x CET (step-3 formal marker). DoD verdict: MET — memo live, H24-1/2/3 pinned (hook-verdicts.py :604, section-bundled), series-index addendum (:328), mirror d558ad9 gh-api verified, notebook logged 07:33. H24-1 arms on next 10 memo ships; H24-3 arms on first >90-day memo re-read. Follow-on instrument finding (bundled verdicts block per-hook resolution) seeded as project hook-bundle-split.

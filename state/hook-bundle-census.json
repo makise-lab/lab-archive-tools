@@ -1,0 +1,65 @@
+{
+ "census_date": "2026-12-27T07:5xZ-ish",
+ "total_verdicts": 123,
+ "bundled": [
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:58",
+   "status": "PENDING",
+   "n_hooks": 3,
+   "hook_ids": [
+    "H18-1",
+    "H18-2",
+    "H18-3"
+   ]
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:233",
+   "status": "EXTRACTION-FP",
+   "n_hooks": 2,
+   "hook_ids": [
+    "H17-1",
+    "H17-2"
+   ]
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:70",
+   "status": "PENDING",
+   "n_hooks": 3,
+   "hook_ids": [
+    "H19-1",
+    "H19-2",
+    "H19-3"
+   ]
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:65",
+   "status": "PENDING",
+   "n_hooks": 3,
+   "hook_ids": [
+    "H20-1",
+    "H20-2",
+    "H20-3"
+   ]
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:66",
+   "status": "PENDING",
+   "n_hooks": 3,
+   "hook_ids": [
+    "H21-1",
+    "H21-2",
+    "H21-3"
+   ]
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:29",
+   "status": "PENDING",
+   "n_hooks": 3,
+   "hook_ids": [
+    "H24-1",
+    "H24-2",
+    "H24-3"
+   ]
+  }
+ ]
+}
