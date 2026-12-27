@@ -307,7 +307,7 @@ Addendum 2026-12-27 06:4x CET (memo #22 incident-temporal-structure step-2/3):
   quantified). F5: 12-18 Swedish municipal batch = batch-publication day,
   consistent with memo #21 F1. Hooks H22-1/2/3 pinned in hook-verdicts.py.
 
-Addendum 2026-12-27 07:0x CET (memo #23 supplier-clock-coupling):
+Addendum 2026-12-27 06:5x CET (memo #23 supplier-clock-coupling):
 - 2026-12-27: supplier-clock-coupling-2026-12-27.md — memo #23: cross-synthesis of
   memos #21 (supplier-mediated ~40% SE dominance) x #22 (reporting-clock bursts).
   Verdict: F1 SURVIVES the clock correction — supplier share flat-to-higher on

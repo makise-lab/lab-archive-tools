@@ -1,6 +1,6 @@
 # Memo #23 — supplier-clock coupling: does memo #21 F1 survive the reporting-clock correction?
 
-Date: 2026-12-27 ~07:0x CET | Project: supplier-clock-coupling (menu-b cross-synthesis of memos #21 + #22)
+Date: 2026-12-27 ~06:5x CET | Project: supplier-clock-coupling (menu-b cross-synthesis of memos #21 + #22)
 Status: COMPLETE (shipped 2026-12-27 one-tick; state/supplier-clock-coupling.json holds the full join)
 
 ## Question

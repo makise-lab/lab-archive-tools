@@ -573,24 +573,24 @@ VERDICTS = {
     "incident-temporal-structure-2026-12-27.md:76": dict(
         status="PENDING", live=True,
         condition="H22-1: if a future burst day (corpus >= 172 recs) classifies as NEITHER add-day (KEV/letter page present) NOR replay-day (recap markers / same-day dup pairs dominant), the reporting-clock thesis is falsified for that burst.",
-        note="Re-pinned 2026-12-27 07:0x CET: the former :74 section-bundle verdict split into three individual list-item verdicts after the extractor began classifying H22-1/2/3 as separate items. H22-1 operationalizes step-1 H-ITS-1 (same >=172-recs recheck condition)."),
+        note="Re-pinned 2026-12-27 06:5x CET: the former :74 section-bundle verdict split into three individual list-item verdicts after the extractor began classifying H22-1/2/3 as separate items. H22-1 operationalizes step-1 H-ITS-1 (same >=172-recs recheck condition)."),
     "incident-temporal-structure-2026-12-27.md:79": dict(
         status="PENDING", live=True,
         condition="H22-2: if a future snapshot shows dedup VMR > raw VMR (duplicates become burst-concentrated rather than spread), F3 (dup-does-not-explain-bursts) is falsified.",
-        note="Split from the :74 section bundle, 2026-12-27 07:0x CET."),
+        note="Split from the :74 section bundle, 2026-12-27 06:5x CET."),
     "incident-temporal-structure-2026-12-27.md:81": dict(
         status="PENDING", live=True,
         condition="H22-3: if re-audit reverses the 12-22/12-24 provenance split (12-24 showing primary institutional sources, or 12-22 replay-dominant), F2 is falsified.",
-        note="Split from the :74 section bundle, 2026-12-27 07:0x CET."),
+        note="Split from the :74 section bundle, 2026-12-27 06:5x CET."),
     # --- supplier-clock-coupling (memo #23) ---
     "supplier-clock-coupling-2026-12-27.md:55": dict(
         status="PENDING", live=True,
         condition="H23-1: if a corpus re-run (>= 172 recs, same window as H-ITS-1) shows the supplier-mediated share on ADD days more than 15pp BELOW the share on OTHER days, the clock-robustness verdict is FALSIFIED and memo #21 F1 must carry a clock caveat.",
-        note="Pinned 2026-12-27 07:0x CET with memo #23. Current spread ADD 38-42% vs OTHER 25-33% (flat-to-higher on ADD); arms at the same >=172-recs digest-cadence recheck as H-ITS-1/H22-1."),
+        note="Pinned 2026-12-27 06:5x CET with memo #23. Current spread ADD 38-42% vs OTHER 25-33% (flat-to-higher on ADD); arms at the same >=172-recs digest-cadence recheck as H-ITS-1/H22-1."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
-        note="Pinned 2026-12-27 07:0x CET with memo #23. Current MIXED n=8 (4 supplier, 50%)."),
+        note="Pinned 2026-12-27 06:5x CET with memo #23. Current MIXED n=8 (4 supplier, 50%)."),
 }
 
 
