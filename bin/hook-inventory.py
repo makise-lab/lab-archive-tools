@@ -35,10 +35,44 @@ def _is_hook_heading(ln):
     s = ln.strip()
     s = re.sub(r"^#{1,6}\s*", "", s)
     s = s.replace("**", "")
+    # numbered-section prefixes ('4. Falsification hooks') must not defeat the
+    # match (H24 bundle root cause, 2026-12-27 hook-bundle-split step2)
+    s = re.sub(r"^\d+[.)]\s+", "", s)
     return bool(re.match(r"^(Falsification hooks?)(?:\s*\([^)]*\))?\s*:?\s*$", s, re.I))
 
 
 _LIST_ITEM_RE = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+\S")
+
+# hook-ID-labeled paragraph form: 'H18-1: ...' or '**H20-1:** ...' at chunk start.
+# Root cause of the 5 section-bundles (2026-12-27 hook-bundle-split step2):
+# paragraph-separated hooks carry no list marker, so _split_list_items missed
+# them and the whole body collapsed into ONE inventory item.
+_HOOK_PARA_RE = re.compile(r"^\s*(?:\*\*)?H\d+(?:-\d+)?(?:\*\*)?\s*[:.]", re.I)
+
+
+def _split_paragraph_hooks(body):
+    """body: list of (lineno, text). Split on blank lines; return
+    [(start_lineno, [lines])] for chunks that start with a hook-ID label.
+    Returns [] unless EVERY non-empty chunk is hook-labeled (never partially
+    split - a mixed body stays one section item)."""
+    chunks = []
+    cur = None
+    for lineno, bln in body:
+        if bln.strip() == "":
+            if cur:
+                chunks.append(cur)
+                cur = None
+        else:
+            if cur is None:
+                cur = [lineno, []]
+            cur[1].append(bln)
+    if cur:
+        chunks.append(cur)
+    if len(chunks) < 2:
+        return []
+    if not all(_HOOK_PARA_RE.match(c[1][0]) for c in chunks):
+        return []
+    return chunks
 
 
 def _split_list_items(body):
@@ -103,8 +137,17 @@ def extract():
                         covered.update(range(start, start + len(buf)))
                     covered.add(i + 1)  # heading line consumed
                 elif body:
-                    items.append(mk(fn, i + 1, "section", "\n".join(b for _, b in body)))
-                    covered.update(range(i + 1, i + 1 + len(body)))
+                    # hook-bundle-split step2 (2026-12-27): paragraph-form
+                    # 'HNN-M:' hooks separated by blank lines split per chunk
+                    para_items = _split_paragraph_hooks(body)
+                    if para_items:
+                        for start, buf in para_items:
+                            items.append(mk(fn, start, "list-item", "\n".join(buf)))
+                            covered.update(range(start, start + len(buf)))
+                        covered.add(i + 1)  # heading line consumed
+                    else:
+                        items.append(mk(fn, i + 1, "section", "\n".join(b for _, b in body)))
+                        covered.update(range(i + 1, i + 1 + len(body)))
                 else:
                     items.append(mk(fn, i + 1, "section", ln))
                     covered.add(i + 1)

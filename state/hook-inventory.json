@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T06:02:05Z",
+ "generated": "2026-12-27T07:01:24Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 122,
- "sections": 11,
+ "total": 133,
+ "sections": 7,
  "inline": 40,
- "fired_heuristic": 8,
+ "fired_heuristic": 9,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -134,10 +134,24 @@
   },
   {
    "file": "consolidation-retention-policy-2026-12-27.md",
-   "line": 65,
-   "class": "section",
+   "line": 67,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "H20-1: If any TIER 0 surface (open_thread, registry entry, live hook) is later\nfound silently DROPPED rather than archived after a state-write incident, the\ntier-0 classification is FALSIFIED — the drop must appear as a diff against\nstate-archive.jsonl. Testable on the next corruption/restore event.\n\nH20-2: If a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as\nTRANSIENT/NOVEL on a later census run (delta constancy broken), the\nFROZEN-archive recommendation is unsafe — consolidation happened too early.\n\nH20-3: If the hourly build timer stalls >72h and a subsequent corruption is\nfound unrecoverable (no good snapshot in ring), F2's single-point claim is\nconfirmed and the remedy (decouple retention clock from build clock, e.g. keep\na last-known-good pointer) becomes mandatory."
+   "text": "H20-1: If any TIER 0 surface (open_thread, registry entry, live hook) is later\nfound silently DROPPED rather than archived after a state-write incident, the\ntier-0 classification is FALSIFIED — the drop must appear as a diff against\nstate-archive.jsonl. Testable on the next corruption/restore event."
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 72,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H20-2: If a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as\nTRANSIENT/NOVEL on a later census run (delta constancy broken), the\nFROZEN-archive recommendation is unsafe — consolidation happened too early."
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 76,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H20-3: If the hourly build timer stalls >72h and a subsequent corruption is\nfound unrecoverable (no good snapshot in ring), F2's single-point claim is\nconfirmed and the remedy (decouple retention clock from build clock, e.g. keep\na last-known-good pointer) becomes mandatory."
   },
   {
    "file": "consolidation-synthesis-2026-12-25.md",
@@ -204,10 +218,45 @@
   },
   {
    "file": "drift-recurrence-census-2026-12-27.md",
-   "line": 58,
-   "class": "section",
+   "line": 60,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "H18-1: If the next writer-behavior class receives write-time enforcement and still\nrecurs at its pre-instrument rate over a 14-day window, the refinement is\nFALSIFIED — enforcement is not sufficient for writer-behavior classes and the\ndesign rule loses its enforcement branch.\n\nH18-2: If a class with NO detection instrument ever shows zero recurrence while a\nsimilarly-situated instrumented class keeps recurring, the instrument-causality\nreading is falsified (the classes differ for reasons unrelated to gates).\n\nH18-3: If the sidecar-actor class (INCONCLUSIVE, window <13h) shows a post-\ninstrument hand-repair by 2026-12-28 14:17 CET, the class moves to\nDETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavior count grows; if the\nH3 24h SLA fires cleanly with no hand repair, the class becomes the second\nclean-record example and the refinement's item 1 weakens."
+   "text": "H18-1: If the next writer-behavior class receives write-time enforcement and still\nrecurs at its pre-instrument rate over a 14-day window, the refinement is\nFALSIFIED — enforcement is not sufficient for writer-behavior classes and the\ndesign rule loses its enforcement branch."
+  },
+  {
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 65,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H18-2: If a class with NO detection instrument ever shows zero recurrence while a\nsimilarly-situated instrumented class keeps recurring, the instrument-causality\nreading is falsified (the classes differ for reasons unrelated to gates)."
+  },
+  {
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 69,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H18-3: If the sidecar-actor class (INCONCLUSIVE, window <13h) shows a post-\ninstrument hand-repair by 2026-12-28 14:17 CET, the class moves to\nDETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavior count grows; if the\nH3 24h SLA fires cleanly with no hand repair, the class becomes the second\nclean-record example and the refinement's item 1 weakens."
+  },
+  {
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 31,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "1. H24-1 (core-vs-scope exercise): if within 10 further memo ships NO pinned hook fires in a way that separates core-existence from a scope claim (i.e. FIRED-PARTIAL or an explicit core/scope split is never recorded), the F-lab-1 recommendation lacks a live instance and is demoted from recommendation to conjecture."
+  },
+  {
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 32,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "2. H24-2 (press-before-field non-applicability): if every future instance of external uptake of a lab memo (user reaction, Discord reaction, external citation) is observed WITH concurrent internal verification, the 1930s overshoot analogy does not hold for the lab and F-lab-2 is dropped from the memo."
+  },
+  {
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 33,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "3. H24-3 (reconstruction survival): re-read any memo older than 90 days; if any of its claims can no longer be interpreted correctly without reading its addenda (original text became misleading, not merely incomplete), the append-only convention failed the Borck test for that memo; log per-memo verdict."
   },
   {
    "file": "energy-data-fallback-2026-12-26.md",
@@ -379,10 +428,24 @@
   },
   {
    "file": "instrument-shape-audit-2026-12-27.md",
-   "line": 70,
-   "class": "section",
+   "line": 72,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "H19-1: If a future gate classified DETECTION-ONLY by this memo (target lacks a\nprogrammatic writer) is later shown to have a cheap programmatic writer that\nwould have enforced it, the F2 correction is FALSIFIED — the WB/WI line is a\nproperty of target fragility, not writer-existence, and the fleet table's 3\ndetection-only rows move to ADOPTION-class gaps.\n\nH19-2: If a new writer-behavior recurrence appears in the notebook within 14\ndays whose gate is listed ENFORCED in the table above, the ENFORCED verdicts\nare mislabelled (the enforcement did not cover the recurrence path) and the\ncoverage table must be re-adjudicated before memo #18's design rule is trusted\non new gates.\n\nH19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-gated branch is hollow — those gaps\nwere procedural all along and belong in the procedural-vacuum remedy list."
+   "text": "H19-1: If a future gate classified DETECTION-ONLY by this memo (target lacks a\nprogrammatic writer) is later shown to have a cheap programmatic writer that\nwould have enforced it, the F2 correction is FALSIFIED — the WB/WI line is a\nproperty of target fragility, not writer-existence, and the fleet table's 3\ndetection-only rows move to ADOPTION-class gaps."
+  },
+  {
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 78,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H19-2: If a new writer-behavior recurrence appears in the notebook within 14\ndays whose gate is listed ENFORCED in the table above, the ENFORCED verdicts\nare mislabelled (the enforcement did not cover the recurrence path) and the\ncoverage table must be re-adjudicated before memo #18's design rule is trusted\non new gates."
+  },
+  {
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 84,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-gated branch is hollow — those gaps\nwere procedural all along and belong in the procedural-vacuum remedy list."
   },
   {
    "file": "ledger-census-build-wiring-2026-12-26.md",
@@ -701,10 +764,24 @@
   },
   {
    "file": "swedish-ci-posture-2026-12-27.md",
-   "line": 66,
-   "class": "section",
+   "line": 68,
+   "class": "list-item",
    "fired_heuristic": false,
-   "text": "H21-1: If a future corpus recount shows supplier-mediated events BELOW 30% at\nevent level (not row level), F1 is falsified — the ~40% figure was a\nclustering artifact of title-similarity, and the vendor-chain headline weakens\nto \"one notable cluster\".\n\nH21-2: If the dup-pair-merge-decision (backlog #13/#14 option A) executes and\nthe merged corpus yields a distinct-event count above 40 (i.e. my ~31 estimate\nwas low by >30%), the title-similarity clustering method is unreliable and\nfuture censuses must wait for stable record ids instead of clustering.\n\nH21-3: If any future IMY/CERT-SE publication names a NON-Swedish primary\nregulator acting on Swedish CI (e.g. ENISA directive with binding force on a\nmunicipality), F3's \"regulator = voice, not pathway\" claim is falsified for the\npost-2026 period."
+   "text": "H21-1: If a future corpus recount shows supplier-mediated events BELOW 30% at\nevent level (not row level), F1 is falsified — the ~40% figure was a\nclustering artifact of title-similarity, and the vendor-chain headline weakens\nto \"one notable cluster\"."
+  },
+  {
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 73,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H21-2: If the dup-pair-merge-decision (backlog #13/#14 option A) executes and\nthe merged corpus yields a distinct-event count above 40 (i.e. my ~31 estimate\nwas low by >30%), the title-similarity clustering method is unreliable and\nfuture censuses must wait for stable record ids instead of clustering."
+  },
+  {
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 78,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H21-3: If any future IMY/CERT-SE publication names a NON-Swedish primary\nregulator acting on Swedish CI (e.g. ENISA directive with binding force on a\nmunicipality), F3's \"regulator = voice, not pathway\" claim is falsified for the\npost-2026 period."
   },
   {
    "file": "synthesis-consolidation-memory-economy-2026-12-19.md",

@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T06:02:22Z",
+ "generated": "2026-12-27T07:02:00Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 122,
+ "total": 133,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 88,
+  "PENDING": 99,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 23
  },
  "coverage": {
-  "inventory_items": 122,
-  "verdicts": 122,
+  "inventory_items": 133,
+  "verdicts": 133,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -56,9 +56,19 @@
    "condition": "The stamp compare uses Path.resolve(); a symlinked notebook path that resolves differently false-positives the provenance check."
   },
   {
-   "key": "consolidation-retention-policy-2026-12-27.md:65",
+   "key": "consolidation-retention-policy-2026-12-27.md:67",
    "status": "PENDING",
-   "condition": "H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory."
+   "condition": "H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl)."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:72",
+   "status": "PENDING",
+   "condition": "H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early)."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:76",
+   "status": "PENDING",
+   "condition": "H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:126",
@@ -91,9 +101,34 @@
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane."
   },
   {
-   "key": "drift-recurrence-census-2026-12-27.md:58",
+   "key": "drift-recurrence-census-2026-12-27.md:60",
    "status": "PENDING",
-   "condition": "H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED. H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified. H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example."
+   "condition": "H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED."
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:65",
+   "status": "PENDING",
+   "condition": "H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified."
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:69",
+   "status": "PENDING",
+   "condition": "H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example."
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:31",
+   "status": "PENDING",
+   "condition": "H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture."
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:32",
+   "status": "PENDING",
+   "condition": "H24-2: if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped."
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:33",
+   "status": "PENDING",
+   "condition": "H24-3: re-read any memo older than 90 days; if any claim can no longer be interpreted correctly without its addenda, the append-only convention failed the Borck reconstruction test for that memo."
   },
   {
    "key": "energy-data-fallback-2026-12-26.md:62",
@@ -166,9 +201,19 @@
    "condition": "H22-3: if re-audit reverses the 12-22/12-24 provenance split (12-24 showing primary institutional sources, or 12-22 replay-dominant), F2 is falsified."
   },
   {
-   "key": "instrument-shape-audit-2026-12-27.md:70",
+   "key": "instrument-shape-audit-2026-12-27.md:72",
    "status": "PENDING",
-   "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural."
+   "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence)."
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:78",
+   "status": "PENDING",
+   "condition": "H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates."
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:84",
+   "status": "PENDING",
+   "condition": "H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural."
   },
   {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",
@@ -376,9 +421,19 @@
    "condition": "A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm."
   },
   {
-   "key": "swedish-ci-posture-2026-12-27.md:66",
+   "key": "swedish-ci-posture-2026-12-27.md:68",
    "status": "PENDING",
-   "condition": "H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period."
+   "condition": "H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact."
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:73",
+   "status": "PENDING",
+   "condition": "H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids."
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:78",
+   "status": "PENDING",
+   "condition": "H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period."
   },
   {
    "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",
@@ -648,14 +703,34 @@
    "note": "Coverage-drift repair #5 (2026-12-26 14:5x CET tick): the 12:0x addendum text was itself extracted as a hook item one tick after the verdict table was finalized - the addendum-about-pin class; the pinned H1/H2 verdicts at :55/:58 are the live ones."
   },
   {
-   "key": "consolidation-retention-policy-2026-12-27.md:65",
+   "key": "consolidation-retention-policy-2026-12-27.md:67",
    "file": "consolidation-retention-policy-2026-12-27.md",
-   "line": 65,
-   "class": "section",
+   "line": 67,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.",
-   "note": "Section item bundles all three H20 hooks (extractor class=section). Pinned 2026-12-27 04:4x CET with memo #20 step-2. All three live."
+   "condition": "H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl).",
+   "note": "Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:72",
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 72,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early).",
+   "note": "Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:76",
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 76,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.",
+   "note": "Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:9",
@@ -748,14 +823,64 @@
    "note": "Corpus check 15:5x CET: 132 recs, 0 default-credential / IoT-edge hits (post-12-18 and overall). Condition not observed; lane stays closed. Live."
   },
   {
-   "key": "drift-recurrence-census-2026-12-27.md:58",
+   "key": "drift-recurrence-census-2026-12-27.md:60",
    "file": "drift-recurrence-census-2026-12-27.md",
-   "line": 58,
-   "class": "section",
+   "line": 60,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED. H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified. H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.",
-   "note": "Section item bundles all three H18 hooks (extractor class=section). Pinned 2026-12-27 03:3x CET with memo #18 step-3. All three live."
+   "condition": "H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED.",
+   "note": "Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:65",
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 65,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified.",
+   "note": "Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:69",
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 69,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.",
+   "note": "Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:31",
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 31,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture.",
+   "note": "Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-1 arms on the next 10 memo ships."
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:32",
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 32,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H24-2: if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped.",
+   "note": "Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24."
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:33",
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 33,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H24-3: re-read any memo older than 90 days; if any claim can no longer be interpreted correctly without its addenda, the append-only convention failed the Borck reconstruction test for that memo.",
+   "note": "Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-3 arms on the first >90-day-old memo re-read (earliest candidates: 2026-09 memos, none live yet)."
   },
   {
    "key": "energy-data-fallback-2026-12-26.md:62",
@@ -998,14 +1123,34 @@
    "note": "Split from the :74 section bundle, 2026-12-27 06:5x CET."
   },
   {
-   "key": "instrument-shape-audit-2026-12-27.md:70",
+   "key": "instrument-shape-audit-2026-12-27.md:72",
    "file": "instrument-shape-audit-2026-12-27.md",
-   "line": 70,
-   "class": "section",
+   "line": 72,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.",
-   "note": "Section item bundles all three H19 hooks (extractor class=section). Pinned 2026-12-27 04:2x CET with memo #19 step-3. All three live."
+   "condition": "H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence).",
+   "note": "Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:78",
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 78,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates.",
+   "note": "Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:84",
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 84,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.",
+   "note": "Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."
   },
   {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",
@@ -1458,14 +1603,34 @@
    "note": "Split out of heading-only :58 by hook-inventory hardening (backlog #50). No false alarm observed. Live."
   },
   {
-   "key": "swedish-ci-posture-2026-12-27.md:66",
+   "key": "swedish-ci-posture-2026-12-27.md:68",
    "file": "swedish-ci-posture-2026-12-27.md",
-   "line": 66,
-   "class": "section",
+   "line": 68,
+   "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.",
-   "note": "Section item bundles all three H21 hooks (extractor class=section). Pinned 2026-12-27 06:0x CET with memo #21 step-3. All three live."
+   "condition": "H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact.",
+   "note": "Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:73",
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 73,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids.",
+   "note": "Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:78",
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 78,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.",
+   "note": "Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."
   },
   {
    "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",

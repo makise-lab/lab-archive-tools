@@ -549,24 +549,48 @@ VERDICTS = {
         condition='If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the "(N docs)" claim regex was silently dropped.',
         note='Residue backfill (2026-12-26 16:4x CET tick): hook predates the 13:46 all-memos run; that run reported STALE-by-22 on all 3 surfaces (not NO-CLAIMS), so the condition has not fired. The 13:46 notebook line already records the NO-CLAIMS=regex-dropped reading.'),
     # --- drift-recurrence-census memo #18 (2026-12-27) ---
-    "drift-recurrence-census-2026-12-27.md:58": dict(
+    "drift-recurrence-census-2026-12-27.md:60": dict(
         status="PENDING", live=True,
-        condition='H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED. H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified. H18-3: sidecar-actor class (INCONCLUSIVE <13h) — a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.',
-        note='Section item bundles all three H18 hooks (extractor class=section). Pinned 2026-12-27 03:3x CET with memo #18 step-3. All three live.'),
+        condition="H18-1: if the next writer-behavior class gets write-time enforcement and still recurs at pre-instrument rate over 14d, the refinement is FALSIFIED.",
+        note="Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."),
+    "drift-recurrence-census-2026-12-27.md:65": dict(
+        status="PENDING", live=True,
+        condition="H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified.",
+        note="Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."),
+    "drift-recurrence-census-2026-12-27.md:69": dict(
+        status="PENDING", live=True,
+        condition="H18-3: sidecar-actor class (INCONCLUSIVE <13h) — a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.",
+        note="Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."),
     "synthesis-series-index-2026-12-18.md:233": dict(
         status="EXTRACTION-FP", live=False,
         condition='(fragment) index addendum text "Falsification hooks H17-1 (chain-completeness), H17-2..." - an index reference to already-pinned hooks, not self-contained.',
         note='Pinned 2026-12-27 03:3x CET: memo #17 addendum line surfaced as inline extraction after inventory regen; real hooks live in the memo at :55/:59/:64 (re-pinned this tick after the 12-26 header edit shifted lines +1).',),
     # --- instrument-shape-audit memo #19 (2026-12-27) ---
-    "instrument-shape-audit-2026-12-27.md:70": dict(
+    "instrument-shape-audit-2026-12-27.md:72": dict(
         status="PENDING", live=True,
-        condition='H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.',
-        note='Section item bundles all three H19 hooks (extractor class=section). Pinned 2026-12-27 04:2x CET with memo #19 step-3. All three live.'),
+        condition="H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence).",
+        note="Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."),
+    "instrument-shape-audit-2026-12-27.md:78": dict(
+        status="PENDING", live=True,
+        condition="H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates.",
+        note="Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."),
+    "instrument-shape-audit-2026-12-27.md:84": dict(
+        status="PENDING", live=True,
+        condition="H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.",
+        note="Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."),
     # --- consolidation-retention-policy memo #20 (2026-12-27) ---
-    "consolidation-retention-policy-2026-12-27.md:65": dict(
+    "consolidation-retention-policy-2026-12-27.md:67": dict(
         status="PENDING", live=True,
-        condition='H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.',
-        note='Section item bundles all three H20 hooks (extractor class=section). Pinned 2026-12-27 04:4x CET with memo #20 step-2. All three live.'),
+        condition="H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl).",
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."),
+    "consolidation-retention-policy-2026-12-27.md:72": dict(
+        status="PENDING", live=True,
+        condition="H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early).",
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."),
+    "consolidation-retention-policy-2026-12-27.md:76": dict(
+        status="PENDING", live=True,
+        condition="H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.",
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."),
 
     # --- binder-numbers-derivation addendum 4 (2026-12-27) ---
     "pending-decision-brief-2026-12-22.md:196": dict(
@@ -574,10 +598,18 @@ VERDICTS = {
         condition="H-binder-deriv-1: if bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees with bin/corpus-gate.py's count on the same corpus, one of the two instruments is wrong; adjudicate before trusting either (mirror of alarm-ledger-instrument hook C).",
         note="Pinned at addendum-4 append (05:3x CET 12-27) together with bin/binder-refresh.py step-2 ship."),
     # --- swedish-ci-posture memo #21 (2026-12-27) ---
-    "swedish-ci-posture-2026-12-27.md:66": dict(
+    "swedish-ci-posture-2026-12-27.md:68": dict(
         status="PENDING", live=True,
-        condition='H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.',
-        note='Section item bundles all three H21 hooks (extractor class=section). Pinned 2026-12-27 06:0x CET with memo #21 step-3. All three live.'),
+        condition="H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact.",
+        note="Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."),
+    "swedish-ci-posture-2026-12-27.md:73": dict(
+        status="PENDING", live=True,
+        condition="H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids.",
+        note="Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."),
+    "swedish-ci-posture-2026-12-27.md:78": dict(
+        status="PENDING", live=True,
+        condition="H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.",
+        note="Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."),
 
     # --- incident-temporal-structure (memo #22, section-bundled) ---
     "incident-temporal-structure-2026-12-27.md:76": dict(
@@ -602,10 +634,18 @@ VERDICTS = {
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
         note="Pinned 2026-12-27 06:5x CET with memo #23. Current MIXED n=8 (4 supplier, 50%)."),
     # --- eeg-legitimation-history (memo #24, section-bundled at heading :29) ---
-    "eeg-legitimation-history-2026-12-27.md:29": dict(
+    "eeg-legitimation-history-2026-12-27.md:31": dict(
         status="PENDING", live=True,
-        condition="H24-1/2/3 bundle (memo #24): H24-1 - if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture. H24-2 - if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped. H24-3 - re-read any memo older than 90 days; if any claim can no longer be interpreted correctly without its addenda, the append-only convention failed the Borck reconstruction test for that memo.",
-        note="Pinned 2026-12-27 07:3x CET with memo #24 (section-bundled: extractor collapsed the 3-hook list into one heading item). H24-1 arms on the next 10 memo ships; H24-3 arms on the first >90-day-old memo re-read (earliest candidates: 2026-09 memos, none live yet)."),
+        condition="H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture.",
+        note="Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-1 arms on the next 10 memo ships."),
+    "eeg-legitimation-history-2026-12-27.md:32": dict(
+        status="PENDING", live=True,
+        condition="H24-2: if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped.",
+        note="Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24."),
+    "eeg-legitimation-history-2026-12-27.md:33": dict(
+        status="PENDING", live=True,
+        condition="H24-3: re-read any memo older than 90 days; if any claim can no longer be interpreted correctly without its addenda, the append-only convention failed the Borck reconstruction test for that memo.",
+        note="Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-3 arms on the first >90-day-old memo re-read (earliest candidates: 2026-09 memos, none live yet)."),
 }
 
 
