@@ -573,7 +573,7 @@ VERDICTS = {
     "incident-temporal-structure-2026-12-27.md:74": dict(
         status="PENDING", live=True,
         condition="Section bundles H22-1/2/3: (1) any future burst day at >=172 recs classifying as NEITHER add-day NOR replay-day falsifies the reporting-clock thesis for that burst; (2) dedup VMR > raw VMR on a future snapshot falsifies F3 (dup-does-not-explain-bursts); (3) reversal of the 12-22/12-24 provenance split falsifies F2.",
-        note="Section item bundles all three H22 hooks (extractor class=section). Pinned 2026-12-27 06:4x CET with memo #22 step-2/3. All three live."),
+        note="Section item bundles all three H22 hooks (extractor class=section). Pinned 2026-12-27 06:4x CET with memo #22 step-2/3. H22-1 operationalizes step-1 H-ITS-1 (same >=172-recs recheck condition; H-ITS-1 lives in state/incident-temporal-structure.json step1). All three live."),
 }
 
 
