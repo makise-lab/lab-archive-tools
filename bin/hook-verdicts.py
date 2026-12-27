@@ -729,6 +729,12 @@ VERDICTS = {
         condition="Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H31-1 (CORE): the enforcement chain occurs in FIXED causal order - contract unenforced (#1 regime) -> check ships, adoption voluntary (#16 regime) -> artifact lands, detection observational (#29 regime). Tested at pin time: 0 prevention-first instances across 2 searches of the 14-instance detectability table + memo#16 specimens; H31-1 SURVIVES but is partly CONSTITUTIVE (memo#18 design rule 'no instrument before pressure' guarantees the order - F31-1). FIRED if any documented instance shows a check that PREDATED its contract catching an artifact at stage (1)/(2), or if design rule #18 is ever inverted in practice. Anchor: state/enforcement-chain-evidence.json chain_hypothesis + state/instrument-artifact-detectability.json. H31-2 (SCOPE): lifecycle model covers only lab-internal surfaces; external legs (MCO, memo#30 physical layer) are ANALOGUES not instances - memo#30 P4 typed as same-regime analogy per F31-2. FIRED if a future memo treats an external leg as a lab instance without saying so, or F31-2 analogy typing is shown wrong. Verdict note must state which hook died (memo#26 clause 2).",
         note="Pinned manually at memo#31 ship 14:1x CET; H31-1 CORE / H31-2 SCOPE on one section-block key per memo#28/#29/#30 precedent. L1 limitation (ladder R1>R2>R3 unmeasured) recorded in memo sec-6; NOT a hook - it is a measurement gap, backlog candidate F31-3."
     ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T14:16:45Z) ---
+    "enforcement-chain-synthesis-2026-12-27.md:140": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: **Headline:** the lab measures exactly what runs on a timer. R1 emits nothing persistent, R2 is single-writer-vacuous, R3 is the only instrumented rung — consistent with memo#29 F2 (gates follow instrumentation) and F31-1 (the order is constitutive). Falsification hook: wiring notebook-append.py + v CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T14:16:45Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item enforcement-chain-synthesis-2026-12-27.md:140."
+    ),
 }
 
 

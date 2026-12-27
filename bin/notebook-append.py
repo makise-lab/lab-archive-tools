@@ -135,6 +135,28 @@ def selftest():
     return 0 if fails == 0 else 2
 
 
+def _r1_emit(gate, cls, msg):
+    # R1 write-time ledger emitter (project r1-ledger-wiring, 2026-12-27):
+    # appends one row to state/alarm-ledger.jsonl with the SAME schema as
+    # build-archive.py::_alarm_ledger; src=<this tool> marks the row as
+    # write-time (R1) vs build-time (R3). Non-fatal: a ledger failure must
+    # never change this tool's exit code. Design: memo#31 addendum.
+    try:
+        import datetime as _dt
+        import json as _j
+        _now = _dt.datetime.now(_dt.timezone.utc)
+        _row = {'ts': _now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                'build': _now.strftime('%Y-%m-%d %H:%M UTC'),
+                'gate': gate, 'cls': cls,
+                'msg': (msg or '')[:300],
+                'src': 'notebook-append.py'}
+        with open(str(Path.home() / 'lab-archive' / 'state' / 'alarm-ledger.jsonl'),
+                  'a', encoding='utf-8') as _f:
+            _f.write(_j.dumps(_row, sort_keys=True) + '\n')
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stdin', dest='use_stdin', action='store_true')
@@ -153,6 +175,7 @@ def main():
     path = Path(args.file)
     if not path.exists():
         print(f'ERROR: {path} not found', file=sys.stderr)
+        _r1_emit('notebook-append', 'FAIL', 'refusal rc3: notebook not found: %s' % path)
         sys.exit(3)
 
     if args.use_stdin:
@@ -164,6 +187,7 @@ def main():
                    if v is None]
         if missing:
             print(f'ERROR: missing fields: {", ".join(missing)}', file=sys.stderr)
+            _r1_emit('notebook-append', 'FAIL', 'refusal rc2: missing fields: %s' % ', '.join(missing))
             sys.exit(2)
         fields = [args.role, args.category, args.what, args.rationale]
 
@@ -171,17 +195,20 @@ def main():
     if errs:
         for e in errs:
             print(f'ERROR: {e}', file=sys.stderr)
+        _r1_emit('notebook-append', 'FAIL', 'refusal rc2: validation: %s' % '; '.join(errs)[:200])
         sys.exit(2)
 
     datestr, tzlabel = stockholm_now()
     if datestr is None:
         print('ERROR: could not read Europe/Stockholm time', file=sys.stderr)
+        _r1_emit('notebook-append', 'FAIL', 'refusal rc3: Europe/Stockholm time unreadable')
         sys.exit(3)
 
     line = assemble(fields, datestr, tzlabel)
     if not RE_CANON.match(line):
         print(f'ERROR: assembled line fails canonical regex: {line!r}',
               file=sys.stderr)
+        _r1_emit('notebook-append', 'FAIL', 'refusal rc2: assembled line fails canonical regex')
         sys.exit(2)
 
     if args.dry_run:
@@ -199,6 +226,7 @@ def main():
     last = path.read_text(encoding='utf-8').rstrip('\n').split('\n')[-1]
     if last != line:
         print('ERROR: read-back mismatch after append', file=sys.stderr)
+        _r1_emit('notebook-append', 'FAIL', 'refusal rc3: read-back mismatch after append')
         sys.exit(3)
     # write journal (adoption-bypass instrumentation, backlog #47,
     # 2026-12-25): mirrors state-write.py's journal. notebook-lint.py's

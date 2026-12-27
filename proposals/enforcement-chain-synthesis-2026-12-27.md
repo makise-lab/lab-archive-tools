@@ -138,3 +138,42 @@ The R1>R2>R3 ladder is now measured, with a structural caveat that IS the findin
 - **F4 — R2 attribution is vacuous.** Single-writer ledger makes src-field attribution structural (100% by construction), not measured.
 
 **Headline:** the lab measures exactly what runs on a timer. R1 emits nothing persistent, R2 is single-writer-vacuous, R3 is the only instrumented rung — consistent with memo#29 F2 (gates follow instrumentation) and F31-1 (the order is constitutive). Falsification hook: wiring notebook-append.py + verdict-gap-gate.py refusals into the ledger (1-tick stdlib job) would produce the first R1 rows; if R1 refusal volume then exceeds R3 catch volume on the same artifact classes, the ladder ranking inverts empirically.
+
+
+---
+
+## Addendum 2 (2026-12-27 ~15:3x CET): R1 LEDGER WIRING SHIPPED — FIRST R1 MEASUREMENTS
+
+Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision
+(option b, direct emission): build-archive.py never invokes notebook-append.py (the
+tick agent calls it directly) nor verdict-gap-gate.py (referenced only as a repair
+hint at build L3252), so build-side stderr capture is structurally blind to R1
+refusals. Both tools now append ledger rows directly on their emission events, with
+the schema unchanged {ts,build,gate,cls,msg,src} — the src field, constant at
+build-archive.py across all 2904 historical rows, now carries the rung dimension:
+src=notebook-append.py / verdict-gap-gate.py = R1 (write-time), src=build-archive.py
+= R3 (build-time). The single-writer design is EXTENDED, not broken: three writers,
+all append-only, all non-fatal (a ledger failure never changes tool rc).
+alarm-ledger.py --report gains a by-src rung breakdown.
+
+First R1 measurements (2026-12-27 14:16 UTC, dogfood battery):
+- notebook-append.py: 2 refusal rows (rc2: missing fields; rc2: pipe-in-field),
+  emitted by deliberately malformed invocations; selftest path emits nothing.
+- verdict-gap-gate.py: per-run summary rows (counts of inventory/verdicts/
+  missing/orphans). FIRST REAL CATCH within one tick of wiring: the F31-3
+  addendum key (memo#31:140) had no verdict — the coverage-drift class this
+  gate exists for — autostub repaired it to 149/149, 0 orphan, same tick.
+
+Preliminary ladder comparison (caveat: denominators differ by construction):
+R3 = 2953 rows / 415 alarms (14.1% yield) over 77 hourly builds; R1 = 5 rows /
+4 alarms (80%) over 3 tool-event clusters. R1's cadence is tool-invocation,
+not timer — R1 CANNOT be timer-measured, which is itself consistent with the
+addendum-1 headline (the lab measures what runs on a timer; wiring R1 extends
+measurement to write-time EVENTS). The addendum-1 inversion hook (R1 refusal
+volume exceeding R3 catch volume on the same artifact classes) is now
+measurable but untested: notebook-append refusals and verdict-gap-gate catches
+touch different artifact classes, so no same-class pairing exists yet.
+
+Hook status after wiring: the R1 rung is no longer zero-instrumentation (F1
+superseded as of this addendum); F31-3's "asserted-not-measured" now has a
+first measurement, pending accumulation.

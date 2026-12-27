@@ -152,6 +152,29 @@ def main():
         s = sugg.get(k)
         print("  ORPHAN   %s%s" % (k, ("  (re-key candidate: %s)" % s) if s else ""))
 
+    # R1 write-time ledger emission (project r1-ledger-wiring, 2026-12-27):
+    # one row per run with the MISSING/ORPHAN counts, same schema as
+    # build-archive.py::_alarm_ledger; src=verdict-gap-gate.py marks the row
+    # as write-time (R1) vs build-time (R3). cls=FAIL iff gaps found.
+    # Non-fatal: a ledger failure must never change this gate's rc.
+    try:
+        import json as _jrg
+        import datetime as _drg
+        _now = _drg.datetime.now(_drg.timezone.utc)
+        _row = {'ts': _now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                'build': _now.strftime('%Y-%m-%d %H:%M UTC'),
+                'gate': 'verdict-gap-gate',
+                'cls': 'FAIL' if (missing or orphans) else 'OK',
+                'msg': ('verdict-gap-gate: %d inventory items, %d verdicts, '
+                        '%d missing, %d orphan' % (len(inv_keys), len(vkeys),
+                                                   len(missing), len(orphans)))[:300],
+                'src': 'verdict-gap-gate.py'}
+        with open(os.path.expanduser('~/lab-archive/state/alarm-ledger.jsonl'),
+                  'a', encoding='utf-8') as _fj:
+            _fj.write(_jrg.dumps(_row, sort_keys=True) + '\n')
+    except Exception:
+        pass
+
     if not a.autostub:
         return 0 if not missing and not orphans else 1
 

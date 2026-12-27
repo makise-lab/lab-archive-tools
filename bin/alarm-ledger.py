@@ -105,6 +105,20 @@ def cmd_report(args):
         alarms = sum(v for k, v in br.items() if k in ALARM_CLS)
         detail = ' '.join('%s=%d' % (k, v) for k, v in sorted(br.items()))
         print('%-28s %6d  %s' % (gate, alarms, detail))
+    # R1/R3 rung breakdown (project r1-ledger-wiring, 2026-12-27): src field
+    # distinguishes write-time emitters (R1) from the build-time writer (R3).
+    per_src = defaultdict(lambda: [0, 0])
+    for r in rows:
+        s = r.get('src', '?')
+        per_src[s][0] += 1
+        if r.get('cls', '?') in ALARM_CLS:
+            per_src[s][1] += 1
+    if len(per_src) > 1:
+        print('\nby src (rung: R1=write-time tool, R3=build-archive.py):')
+        for s in sorted(per_src):
+            tot, al = per_src[s]
+            rung = 'R1' if s != 'build-archive.py' else 'R3'
+            print('  %-24s %s  rows=%d alarms=%d' % (s, rung, tot, al))
     if per_build:
         print('\nalarms per build (last 10):')
         for b in sorted(per_build)[-10:]:
