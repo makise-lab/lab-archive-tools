@@ -1,0 +1,21 @@
+{
+ "generated": "2026-12-27T08:32:00+01:00",
+ "project": "extraction-fp-audit (backlog #61)",
+ "question": "Do any of the 23 EXTRACTION-FP inventory entries hide the collector-merge failure class that hook-bundle-split fixed (real hooks merged into one item / misclassified live hooks)?",
+ "method": "mechanical cross-reference audit: for each FP, resolve every :NN / file.md:NN reference in its condition+note against the curated VERDICTS table; manual adjudication of all flags",
+ "verdict": "ALL 23 CLASSIFICATIONS SURVIVE. 0 collector-merge residuals. The merge class was eliminated by hook-bundle-split (08:16); the surviving FP population is fragments/headings/DoD-refs/index-restatements/Goal-prose, correctly inert.",
+ "counts": {
+  "total_fp": 23,
+  "correct": 23,
+  "misclassified": 0,
+  "mechanical_flags": 8,
+  "flag_artifacts": 8
+ },
+ "flag_artifact_classes": [
+  "clock-times parsed as line refs ('recorded 12:47/13:16', 'post-14:48-build') - gate-coverage-map:63, hook-registry-census:7",
+  "cross-file shorthand resolved same-file ('the :68 ladder hook', 'alarm-yield-census:147', 'memo at :55/:59/:64', 'layer-map :49 and :52') - series-index:197/198/214/233, category-scope:125, physical-layer-synthesis:16"
+ ],
+ "genuine_finding": "hook-bundle-split-2026-12-27.md:32 - the memo's OWN fix-description prose surfaced as a new inventory item one build after ship, with no verdict (coverage DRIFT rc1 caught live). Pinned EXTRACTION-FP this tick = coverage-drift repair #8; 3rd live instance of the memo-ship-reopens-verdict-gap class (after memo#18 re-pin, series-index:233). hook-verdicts 134/134 COMPLETE rc0.",
+ "instrument_note": "the mechanical xref audit itself produced 8 false flags / 23 entries (35% FP rate on the audit instrument) - both artifact classes are reference-resolution failures, not verdict failures; manual adjudication required before any flag is trusted.",
+ "dod": "per-entry adjudication recorded + drift repaired + rc0 verified"
+}

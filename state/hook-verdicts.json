@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-27T07:15:42Z",
+ "generated": "2026-12-27T07:32:13Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 133,
+ "total": 134,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
@@ -10,11 +10,11 @@
   "PENDING": 99,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 23
+  "EXTRACTION-FP": 24
  },
  "coverage": {
-  "inventory_items": 133,
-  "verdicts": 133,
+  "inventory_items": 134,
+  "verdicts": 134,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -1011,6 +1011,16 @@
    "live": false,
    "condition": "(fragment) 'synced; notebook logged -> project CLOSED. Falsification hook stands: a'",
    "note": "Fragment; the standing hook lives at :56."
+  },
+  {
+   "key": "hook-bundle-split-2026-12-27.md:32",
+   "file": "hook-bundle-split-2026-12-27.md",
+   "line": 32,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) '\"## 4. Falsification hooks\" was falling through to inline mode and'",
+   "note": "Prose fragment inside the step-2 fix description (numbered item 2); quotes the old heading form, is not a falsification condition. Coverage-drift repair #8 (memo-ship re-opens verdict gap, 3rd live instance after memo#18 re-pin and series-index:233). Pinned 2026-12-27 08:3x CET."
   },
   {
    "key": "hook-extraction-hardening-2026-12-25.md:50",

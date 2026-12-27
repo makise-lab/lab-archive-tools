@@ -646,6 +646,13 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H24-3: re-read any memo older than 90 days; if any claim can no longer be interpreted correctly without its addenda, the append-only convention failed the Borck reconstruction test for that memo.",
         note="Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-3 arms on the first >90-day-old memo re-read (earliest candidates: 2026-09 memos, none live yet)."),
+    # --- hook-bundle-split (memo, 2026-12-27) ---
+    # Extraction-FP audit 2026-12-27 08:3x CET (backlog #61): the memo's own
+    # fix-description prose surfaced as an inventory item one build after ship.
+    "hook-bundle-split-2026-12-27.md:32": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) '\"## 4. Falsification hooks\" was falling through to inline mode and'",
+        note="Prose fragment inside the step-2 fix description (numbered item 2); quotes the old heading form, is not a falsification condition. Coverage-drift repair #8 (memo-ship re-opens verdict gap, 3rd live instance after memo#18 re-pin and series-index:233). Pinned 2026-12-27 08:3x CET."),
 }
 
 
