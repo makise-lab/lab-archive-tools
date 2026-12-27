@@ -79,16 +79,37 @@ ANCHOR = re.compile(
     r"percentage points|stratif|query shape|legacy-filter|API migration",
     re.I)
 
-# TRUNCATED-CONDITION detector: ledger condition text ending mid-sentence
-# (multi-line hooks captured line-1 only). No vocabulary can recover anchors
-# from a truncated input; such rows are reported, not force-classified.
+# TRUNCATED-CONDITION detector.
+# v2.2 (truncation-detector-hardening step 2, 2026-12-27): the prefix-scan
+# (truncation_scan.py, vocabulary-independent source-block comparison) is the
+# PRIMARY detector; the TRUNCATED_TAIL regex is demoted to a fallback that
+# fires only when the prefix-scan cannot adjudicate (NO-SOURCE / DIVERGED
+# curated text) or when no key is available. Rationale: the regex is
+# vocabulary-dependent and structurally missed sentence-boundary cuts
+# (dead-link-vantage:30 was the 4th blind-spot instance; registry-watch:69
+# 'prefix' was absent from the vocab entirely). No vocabulary can recover
+# anchors from a truncated input; such rows are reported, not force-classified.
 TRUNCATED_TAIL = re.compile(r"(if a future|if the|if any|whose|and the|the|a|an|to|of|in|for|with|by|on|at|is|are|be|needs|must|will|would|should|could|can|has|have|run|check|test|probe|fetcher run|--|-|—)\s*$", re.I)
 
-def is_truncated(text):
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from truncation_scan import source_block as _ts_source_block
+from truncation_scan import classify_condition as _ts_classify
+
+def is_truncated(text, key=None):
+    # Primary: prefix-scan against the memo source block (vocab-independent).
+    if key:
+        line1, block = _ts_source_block(key)
+        cls = _ts_classify(text, line1, block)
+        if cls in ("TRUNCATED", "PARTIAL"):
+            return True
+        if cls == "MATCH":
+            return False
+        # DIVERGED / NO-SOURCE / EMPTY: prefix-scan cannot adjudicate -> fallback
+    # Fallback: tail-regex heuristic (pre-v2.2 behavior).
     t = text.rstrip()
     if len(t) < 40:
         return True
-    return TRUNCATED_TAIL.search(t)
+    return bool(TRUNCATED_TAIL.search(t))
 
 # v2.1 (step 4 pull-forward): LEDGER-TRUNCATED-CONDITION fallback. The verdict
 # ledger's condition field captured line-1 only for multi-line hooks (new
@@ -121,7 +142,7 @@ def recover_from_memo(key):
 
 def effective_condition(key, condition):
     """Ledger condition, or memo-recovered full text when truncated."""
-    if is_truncated(condition):
+    if is_truncated(condition, key):
         rec = recover_from_memo(key)
         if rec:
             return rec, True
@@ -160,7 +181,7 @@ def main():
                 cond, rec = effective_condition(k, raw)
                 if rec: recovered += 1
                 shape, _, _ = classify(cond)
-                if is_truncated(cond):
+                if is_truncated(cond, k):
                     truncated += 1; bad_rows.append((k, label, "LEDGER-TRUNCATED-CONDITION"))
                 elif shape == label: ok += 1
                 else: bad += 1; bad_rows.append((k, label, shape))
