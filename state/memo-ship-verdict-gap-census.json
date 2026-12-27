@@ -1,0 +1,40 @@
+{
+ "seeded": "2026-12-27T08:5x CET",
+ "class": "memo-ship-reopens-verdict-gap (coverage-drift)",
+ "evidence": {
+  "verdict_notes_in_hook_verdicts": 26,
+  "distinct_memo_keys_affected": 10,
+  "memos": [
+   "category-scope-2026-12-18.md",
+   "dead-link-vantage-classification-2026-12-26.md",
+   "energy-data-fallback-2026-12-26.md",
+   "falsification-board-2026-12-26.md",
+   "ledger-census-build-wiring-2026-12-26.md",
+   "link-rot-repair-2026-12-26.md",
+   "memo-citation-graph-2026-12-26.md",
+   "memo-link-sweep-2026-12-26.md",
+   "notebook-index-2026-12-26.md",
+   "registry-watch-completion-2026-12-26.md",
+   "wind-structure-check-2026-12-26.md"
+  ],
+  "notebook_named_repairs": [
+   "#5 (12-26 16:46 physical-layer backfill)",
+   "#6 (12-26 16:46)",
+   "#7 (12-27 03:32 re-pin after header edit)",
+   "#8 (12-27 08:32 extraction-fp-audit genuine finding)"
+  ],
+  "detection_instrument": "hourly hook-verdicts coverage rc1 -> WARN alarm (build-archive.py:3226-3248); repair is a manual later tick"
+ },
+ "failure_modes": {
+  "A_ship_lag": "hook pinned in memo at ship tick T; verdict-table entry added at a later tick (26 instances, all 12-26 batch + 12-18); latency <=1h detection but manual repair cost",
+  "B_edit_shift": "later memo EDITS shift line keys (+1 header edit = repair #7) or ship fix-prose creates verdict-less inventory items (repair #8, hook-bundle-split memo:32); the gap re-opens on EDIT not just ship"
+ },
+ "design_rule_context": "memo#18: writer-behavior classes need prevention-at-source; memo#19 F3: adoption gap -> writer contract pattern (the 6 ENFORCED gates all share it)",
+ "prevention_candidates": [
+  "P1 writer-contract: memo-ship procedure requires verdict entry in the SAME edit as the hook pin (contract-matrix-gate pattern)",
+  "P2 ship-time auto-stub: bin tool run at memo ship that pins PENDING verdict stubs for every newly-extracted hook (removes ship-lag class entirely; edit-shift still needs re-check)",
+  "P3 edit-aware re-extract: hook-inventory runs on memo mtime change and diffs verdict keys; any new key auto-stubs PENDING (covers A+B; heavier)"
+ ],
+ "step2_plan": "adjudicate P1/P2/P3 against the two failure modes; pick shape; if P2/P3 build minimal stdlib tool + 3-branch battery (new-hook / edit-shift / no-change); wire into build or writer contract",
+ "definition_of_done": "a gate that fires at MEMO-SHIP/EDIT time (not next hourly build) closes mode A and B; battery green; memo #25 + hooks + series-index + mirror synced"
+}
