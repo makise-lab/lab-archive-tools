@@ -1,0 +1,138 @@
+{
+ "project": "instrument-artifact-lineage",
+ "seeded_at": "2026-12-27T12:3x CET",
+ "method": "notebook grep ('artifact|EXTRACTION-FP|FP adjudicated|false positive') + state JSON cross-ref; hand-classified",
+ "detection_channels": {
+  "GATE": "existing automated verification gate caught it",
+  "ADHOC": "purpose-built tool/instrument caught it",
+  "MANUAL": "agent/human observation during other work"
+ },
+ "instances": [
+  {
+   "n": 1,
+   "date": "2026-12-15",
+   "what": "redaction layer masked 4-char auth-scheme literal -> multi-hour 401 false incident",
+   "class": "INSTRUMENT-VS-REALITY",
+   "detection": "MANUAL",
+   "source": "memory standing note; notebook 12-15"
+  },
+  {
+   "n": 2,
+   "date": "2026-12-22",
+   "what": "pre-pin artifacts (rec 91 Mitel appended before both pins) must not count as post-pin falsification",
+   "class": "SCOPE-DEADLINE",
+   "detection": "MANUAL",
+   "source": "notebook L965 falsification-runbook"
+  },
+  {
+   "n": 3,
+   "date": "2026-12-23",
+   "what": "notebook-lint extra-pipe class silently absorbed 2-records-on-1-line concats (8 historical hidden)",
+   "class": "DETECTOR-BLIND-SPOT",
+   "detection": "MANUAL",
+   "source": "notebook L1019-1020"
+  },
+  {
+   "n": 4,
+   "date": "2026-12-23",
+   "what": "D1 same-date dedup rule structurally misses cross-day re-coverage pairs {35,53} {78,91}",
+   "class": "DETECTOR-BLIND-SPOT",
+   "detection": "MANUAL",
+   "source": "notebook L1040 quantification-refresh"
+  },
+  {
+   "n": 5,
+   "date": "2026-12-24",
+   "what": "raw-python 401 was regex matching a commented .env token line, not auth failure",
+   "class": "INSTRUMENT-VS-REALITY",
+   "detection": "MANUAL",
+   "source": "notebook L1061"
+  },
+  {
+   "n": 6,
+   "date": "2026-12-24",
+   "what": "12 trailing literal backslash-n artifacts (12-16..23) from undecoded JSON writer fragment",
+   "class": "WRITER-PATH",
+   "detection": "ADHOC",
+   "source": "notebook L1075 lit-esc-writer-forensics"
+  },
+  {
+   "n": 7,
+   "date": "2026-12-24",
+   "what": "hastingstribune 404 misread DEAD (legal wall vs removal)",
+   "class": "INSTRUMENT-VS-REALITY",
+   "detection": "ADHOC",
+   "source": "notebook L1064 adhoc-fleet-smoke"
+  },
+  {
+   "n": 8,
+   "date": "2026-12-26",
+   "what": "3 ledger conditions line-1-truncated (coverage-drift repair batch 12-26 08:5x)",
+   "class": "EXTRACTION-KEYING",
+   "detection": "ADHOC",
+   "source": "notebook 12-27 12:17 ledger-truncation-repair"
+  },
+  {
+   "n": 9,
+   "date": "2026-12-27",
+   "what": "F1 line-level keying + narrow regex vocab: precision ~0% on flagged class (memo#27)",
+   "class": "EXTRACTION-KEYING",
+   "detection": "MANUAL",
+   "source": "memo#27 F2; notebook L1259"
+  },
+  {
+   "n": 10,
+   "date": "2026-12-27",
+   "what": "hook-bundle-split fix-prose surfaced as verdict-less inventory item (memo-ship-reopens-verdict-gap)",
+   "class": "EXTRACTION-KEYING",
+   "detection": "GATE",
+   "source": "notebook L1250 extraction-fp-audit"
+  },
+  {
+   "n": 11,
+   "date": "2026-12-27",
+   "what": "nested sub-deadline misread as expired-window candidate FP (4th artifact instance)",
+   "class": "SCOPE-DEADLINE",
+   "detection": "MANUAL",
+   "source": "notebook L1261 hook-lifecycle"
+  },
+  {
+   "n": 12,
+   "date": "2026-12-27",
+   "what": "extraction-FP audit instrument ran 35% FP (reference-resolution artifacts: clock-times-as-line-refs, cross-file shorthand)",
+   "class": "REFERENCE-RESOLUTION",
+   "detection": "MANUAL",
+   "source": "notebook L1250; state/extraction-fp-audit.json"
+  },
+  {
+   "n": 13,
+   "date": "2026-12-27",
+   "what": "bulk-propagated F1 DD label on GT notebook-append:33 (v2 MONITOR more defensible)",
+   "class": "EXTRACTION-KEYING",
+   "detection": "ADHOC",
+   "source": "notebook 11:47 shape-classifier-v2 regression"
+  },
+  {
+   "n": 14,
+   "date": "2026-12-22",
+   "what": "state.json read truncated mid-tick (04:47) -> atomic-write convention adopted",
+   "class": "WRITER-PATH",
+   "detection": "MANUAL",
+   "source": "tick-telemetry convention 2026-12-22"
+  }
+ ],
+ "class_counts": {
+  "INSTRUMENT-VS-REALITY": 3,
+  "SCOPE-DEADLINE": 2,
+  "DETECTOR-BLIND-SPOT": 2,
+  "WRITER-PATH": 2,
+  "EXTRACTION-KEYING": 4,
+  "REFERENCE-RESOLUTION": 1
+ },
+ "detection_counts": {
+  "MANUAL": 9,
+  "ADHOC": 4,
+  "GATE": 1
+ },
+ "total": 14
+}

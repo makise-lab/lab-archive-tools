@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T11:01:44Z",
+ "generated": "2026-12-27T11:46:52Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 145,
- "sections": 9,
+ "total": 146,
+ "sections": 10,
  "inline": 45,
- "fired_heuristic": 10,
+ "fired_heuristic": 11,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -460,6 +460,13 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H22-3: if re-audit reverses the 12-22/12-24 split (12-24 showing primary\n  institutional sources, or 12-22 replay-dominant), F2 is falsified."
+  },
+  {
+   "file": "instrument-artifact-lineage-2026-12-27.md",
+   "line": 100,
+   "class": "section",
+   "fired_heuristic": true,
+   "text": "H29-1 (CORE): the standing gate stack detects <=25% of instrument-artifact\nclasses unaided. At pin time: 1/6 = 17% — antecedent holds. FIRED (claim\nfalsified) if a future artifact instance of a SECOND class is caught by a\nstanding gate unaided (2/6 = 33% > 25%), or if a re-audit shows a gate that\nexisted at instance time caught it. Anchor: state/instrument-artifact-\ndetectability.json instance table; any new notebook artifact line must be\nadjudicated against this table within the same tick.\n\nH29-2 (SCOPE): the resistance claim (F3) — if any future INSTRUMENT-VS-\nREALITY or DETECTOR-BLIND-SPOT instance is shown to have been caught by a\nstanding gate that existed at its time (i.e., it was GATE-CAUGHT, not\nGATE-ABSENT/GATE-BLIND after all), F3's \"structurally resist\" claim is\nfalsified for that class and the taxonomy must be re-derived."
   },
   {
    "file": "instrument-shape-audit-2026-12-27.md",

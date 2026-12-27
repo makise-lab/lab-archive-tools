@@ -404,3 +404,22 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   (SCOPE) pinned as one section-block key :88 (curated condition
   covers both hooks, memo#26 clause-2 decomposition noted); gate
   145/145 0 missing 0 orphan rc0; writer contract honored same-tick.
+
+
+## Addendum 2026-12-27 12:5x CET — memo #29
+
+- **#29 instrument-artifact-lineage-2026-12-27.md** (menu-a/e/b, feeds
+  'interfaces without enforcement'): step-2 detectability analysis of the
+  14-instance census. Three-way adjudication at time of instance:
+  GATE-CAUGHT 1 / GATE-BLIND 2 / GATE-ABSENT 11; class-level 1/6 (17%) of
+  failure classes ever caught by a standing gate. F2: gates follow
+  instrumentation follows observation — the one gate-caught instance is the
+  class that only recently acquired instruments. F3: 2/6 classes (33%)
+  structurally resist gating (INSTRUMENT-VS-REALITY needs independent
+  cross-check; DETECTOR-BLIND-SPOT needs external reconciliation). F4:
+  survivorship bias is real at instance level (gate alarms self-document)
+  but the class-level claim is robust — gate visibility is a property of
+  the gate, not of the record. Gateability: 3/6 gateable-now, 1/6 partial,
+  2/6 resist. Demand-side counterpart to memo #19 (supply-side). H29-1
+  (CORE)/H29-2 (SCOPE) pinned on one section-block key :100; inventory
+  refreshed 145->146; gate 146/146 COMPLETE rc0.

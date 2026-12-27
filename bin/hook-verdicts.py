@@ -711,6 +711,12 @@ VERDICTS = {
         condition="Block key covers BOTH hooks (section-block extraction). H28-1 (CORE): hand-audit of all 8 v2.1 MONITOR-class keys (consolidation-retention-policy:76, hook-extraction-hardening:53, memo-citation-graph:65, notebook-append-journal:33, state-backup-ring:54, state-surface-contract-repair:69, state-write-adoption-bypass:50, wind-coupling-test:141) - due within 14 days or at the next shape-census re-run, whichever first; FIRED if >=4/8 hand-read as designed-disproof (MONITOR effectively empty, citability STRENGTHENED to near-binary). H28-2 (SCOPE): if a future ledger-writer change removes condition truncation without a replacement, re-running bin/shape-classify.py must show memo_recovered_conditions <2 with no truncation detector firing - that combination FIRES the scope claim (census silently regressed to line-level). Verdict note must state which hook died (memo#26 clause 2).",
         note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T11:01:19Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item shape-classifier-v2-2026-12-27.md:88."
     ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T11:46:41Z) ---
+    "instrument-artifact-lineage-2026-12-27.md:100": dict(
+        status="PENDING", live=True,
+        condition="Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H29-1 (CORE): the standing gate stack detects <=25% of instrument-artifact classes unaided - at pin time 1/6 = 17%, antecedent holds; FIRED (claim falsified) if a future artifact instance of a SECOND class is caught by a standing gate unaided (2/6 = 33% > 25%), or if a re-audit shows a gate that existed at instance time caught it. Anchor: state/instrument-artifact-detectability.json instance table; any new notebook artifact line must be adjudicated against that table within the same tick. H29-2 (SCOPE): the resistance claim (memo#29 F3) - if any future INSTRUMENT-VS-REALITY or DETECTOR-BLIND-SPOT instance is shown to have been caught by a standing gate that existed at its time (GATE-CAUGHT, not GATE-ABSENT/GATE-BLIND), F3 is falsified for that class and the gateability taxonomy must be re-derived. Verdict note must state which hook died (memo#26 clause 2).",
+        note="Curated 12:5x CET from auto-stub (seed text = memo#29 sec-5 block). DoD requires H29-1(CORE) pinned; H29-2 rides the same section-block key per memo#28 precedent."
+    ),
 }
 
 
