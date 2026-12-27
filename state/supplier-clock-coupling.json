@@ -1,0 +1,464 @@
+{
+ "project": "supplier-clock-coupling",
+ "seeded_at": "2026-12-27 06:5x CET",
+ "step1": {
+  "shipped_at": "2026-12-27 06:5x CET",
+  "method": "day-type re-derived from source domains (cisa.gov adds-pages>=2 or cert.se>=2 => ADD; >=2 recap markers => REPLAY; else OTHER); validated against memo#22 known labels (4/4 agree or mismatches listed); step2 mechanism reclassification (idx 123) applied",
+  "memo22_label_agreement": "4/4 known labels reproduced",
+  "daytypes": {
+   "2026-12-08": "OTHER",
+   "2026-12-10": "OTHER",
+   "2026-12-11": "OTHER",
+   "2026-12-14": "OTHER",
+   "2026-12-15": "ADD",
+   "2026-12-16": "OTHER",
+   "2026-12-17": "ADD",
+   "2026-12-18": "ADD",
+   "2026-12-19": "OTHER",
+   "2026-12-20": "OTHER",
+   "2026-12-21": "OTHER",
+   "2026-12-22": "ADD",
+   "2026-12-23": "OTHER",
+   "2026-12-24": "REPLAY",
+   "2026-12-25": "OTHER"
+  },
+  "daywhy": {
+   "2026-12-08": "kev=0 cert=0 recap=0",
+   "2026-12-10": "kev=0 cert=0 recap=0",
+   "2026-12-11": "kev=0 cert=0 recap=0",
+   "2026-12-14": "kev=0 cert=0 recap=0",
+   "2026-12-15": "kev_adds=4 cert_se=0",
+   "2026-12-16": "kev=1 cert=0 recap=0",
+   "2026-12-17": "kev_adds=2 cert_se=1",
+   "2026-12-18": "kev_adds=1 cert_se=2",
+   "2026-12-19": "kev=0 cert=0 recap=0",
+   "2026-12-20": "kev=0 cert=0 recap=0",
+   "2026-12-21": "kev=0 cert=0 recap=0",
+   "2026-12-22": "kev_adds=2 cert_se=2",
+   "2026-12-23": "kev=1 cert=0 recap=0",
+   "2026-12-24": "recap=4",
+   "2026-12-25": "kev=0 cert=0 recap=0"
+  },
+  "join": [
+   {
+    "idx": 0,
+    "date": "2026-12-14",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Atlas Copco ongoing cyber incident: internet-facing applicat"
+   },
+   {
+    "idx": 1,
+    "date": "2026-12-14",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Sundsvall Municipality (public sector) email-system intrusio"
+   },
+   {
+    "idx": 8,
+    "date": "2026-12-14",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "FOREIGN-ACTOR-ON-SE",
+    "title": "Operation Dystopia: international takedown of Akira ransomwa"
+   },
+   {
+    "idx": 9,
+    "date": "2026-12-14",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Sundsvalls kommun email system intrusion"
+   },
+   {
+    "idx": 10,
+    "date": "2026-12-14",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Atlas Copco ongoing cyber security incident"
+   },
+   {
+    "idx": 11,
+    "date": "2026-12-15",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Karlskoga Municipality insider data-access conviction upheld"
+   },
+   {
+    "idx": 18,
+    "date": "2026-12-17",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "IMY data-breach notification surge; public sector among affe"
+   },
+   {
+    "idx": 19,
+    "date": "2026-12-17",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Thegentlemen ransomware claims against SAS and NORR Group"
+   },
+   {
+    "idx": 20,
+    "date": "2026-12-15",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "G\u00f6ta Court of Appeal upholds insider data-access conviction "
+   },
+   {
+    "idx": 34,
+    "date": "2026-12-16",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Sj\u00f6bo kommun data intrusion under investigation"
+   },
+   {
+    "idx": 35,
+    "date": "2026-12-16",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Payex intrusion affects ~200,000 Coop Matkonto customers"
+   },
+   {
+    "idx": 36,
+    "date": "2026-12-17",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Atlas Copco engages external specialists after cyberattack"
+   },
+   {
+    "idx": 37,
+    "date": "2026-12-17",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Retain24 gift-card outage still hitting ~130 Swedish chains"
+   },
+   {
+    "idx": 49,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Suspected ransomware attack at Polismyndigheten system suppl"
+   },
+   {
+    "idx": 50,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Oskarshamns kommun: newsletter subscriber data possibly expo"
+   },
+   {
+    "idx": 51,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Nykvarns kommun: ransomware in waste-management system, rans"
+   },
+   {
+    "idx": 52,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Ale kommun: dataintr\u00e5ng at school-taxi supplier Cabonline af"
+   },
+   {
+    "idx": 53,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Coop: dataintr\u00e5ng at PayEx system supplier may expose ~200,0"
+   },
+   {
+    "idx": 54,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Caia Cosmetics: customer data exposed via external review pl"
+   },
+   {
+    "idx": 55,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Holy Greens: supplier breach exposes customer and order data"
+   },
+   {
+    "idx": 56,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "FOREIGN-ACTOR-ON-SE",
+    "title": "Akira ransomware: Operation Dystopia; >200 Swedish companies"
+   },
+   {
+    "idx": 67,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "NemesIIS wave: self-replicating worm exploiting three Micros"
+   },
+   {
+    "idx": 68,
+    "date": "2026-12-18",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Suspected ransomware attack at Polisen system supplier (jakt"
+   },
+   {
+    "idx": 69,
+    "date": "2026-12-20",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "IKEA warns customers after Yotpo review-supplier breach"
+   },
+   {
+    "idx": 70,
+    "date": "2026-12-20",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Norce halts AI-driven attack with AI-based monitoring"
+   },
+   {
+    "idx": 86,
+    "date": "2026-12-21",
+    "daytype": "OTHER",
+    "mechanism": "DDOS",
+    "role": "SE-VICTIM",
+    "title": "Bank-ID DDoS attack disrupts national digital ID"
+   },
+   {
+    "idx": 94,
+    "date": "2026-12-21",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Apohem data leak via external IT supplier"
+   },
+   {
+    "idx": 95,
+    "date": "2026-12-21",
+    "daytype": "OTHER",
+    "mechanism": "DDOS",
+    "role": "SE-VICTIM",
+    "title": "BankID DDoS disrupts Swedish logins for 36 minutes"
+   },
+   {
+    "idx": 96,
+    "date": "2026-12-22",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "CERT-SE holiday-readiness advisory for cyberthreats over Chr"
+   },
+   {
+    "idx": 97,
+    "date": "2026-12-22",
+    "daytype": "ADD",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "IKEA data breach via third-party reviews provider Yotpo"
+   },
+   {
+    "idx": 98,
+    "date": "2026-12-22",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "IMY: Swedish private-sector data-breach incidents average 19"
+   },
+   {
+    "idx": 106,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "FOREIGN-ACTOR-ON-SE",
+    "title": "Akira ransomware group hit by Operation Dystopia raids; ~200"
+   },
+   {
+    "idx": 107,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "IMY record wave of AI-driven data intrang: 764 notifications"
+   },
+   {
+    "idx": 108,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "Civil defence minister urges companies to act against data i"
+   },
+   {
+    "idx": 109,
+    "date": "2026-12-22",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "CERT-SE/NCSC holiday readiness warning for jul- and nyars he"
+   },
+   {
+    "idx": 110,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "IKEA Sweden/Denmark customers notified of Yotpo data leak; ~"
+   },
+   {
+    "idx": 111,
+    "date": "2026-12-22",
+    "daytype": "ADD",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Osby company hit by data intrang, ransom demanded"
+   },
+   {
+    "idx": 118,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Ivanti takes entire ITSM cloud platform offline after AI-dri"
+   },
+   {
+    "idx": 120,
+    "date": "2026-12-24",
+    "daytype": "REPLAY",
+    "mechanism": "DDOS",
+    "role": "REGULATOR-OBSERVER",
+    "title": "Spelpaus self-exclusion service restored after DDoS; Spelins"
+   },
+   {
+    "idx": 121,
+    "date": "2026-12-24",
+    "daytype": "REPLAY",
+    "mechanism": "DDOS",
+    "role": "SE-VICTIM",
+    "title": "BankID hit by second DDoS on julafton; geoblocking resolves "
+   },
+   {
+    "idx": 122,
+    "date": "2026-12-24",
+    "daytype": "REPLAY",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Teknikmagasinet customer order data exposed via supplier Nor"
+   },
+   {
+    "idx": 123,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "SE-VICTIM",
+    "title": "Aff\u00e4rsverken app users told personal data may have been acce"
+   },
+   {
+    "idx": 124,
+    "date": "2026-12-23",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "S\u00e4ter Municipality: newsletter and booking contact details m"
+   },
+   {
+    "idx": 132,
+    "date": "2026-12-25",
+    "daytype": "OTHER",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Sala-Heby Energi (municipal energy company) warns of supplie"
+   },
+   {
+    "idx": 133,
+    "date": "2026-12-25",
+    "daytype": "OTHER",
+    "mechanism": "DIRECT",
+    "role": "REGULATOR-OBSERVER",
+    "title": "NCSC warns after attacks on Swedish shops' cooling and freez"
+   },
+   {
+    "idx": 134,
+    "date": "2026-12-24",
+    "daytype": "REPLAY",
+    "mechanism": "DDOS",
+    "role": "SE-VICTIM",
+    "title": "BankID hit by second DDoS over julafton; geoblocking disrupt"
+   },
+   {
+    "idx": 135,
+    "date": "2026-12-24",
+    "daytype": "REPLAY",
+    "mechanism": "SUPPLIER-MEDIATED",
+    "role": "SE-VICTIM",
+    "title": "Sater Municipality supplier breach follow-up: newsletter and"
+   }
+  ],
+  "cross_tab": {
+   "ADD|DIRECT": 13,
+   "ADD|SUPPLIER-MEDIATED": 8,
+   "OTHER|DDOS": 2,
+   "OTHER|DIRECT": 12,
+   "OTHER|SUPPLIER-MEDIATED": 7,
+   "REPLAY|DDOS": 3,
+   "REPLAY|SUPPLIER-MEDIATED": 2
+  },
+  "headline": {
+   "total_se_rows": 47,
+   "supplier_share_all": 0.362
+  }
+ },
+ "next": "step2: verdict - is supplier share stable across day-types (robust) or ADD-concentrated (clock artifact)?",
+ "step2": {
+  "shipped_at": "2026-12-27 06:5x CET",
+  "event_level": {
+   "n_events": 29,
+   "supplier_share": 0.379,
+   "by_daytype": {
+    "ADD": {
+     "n": 12,
+     "supplier": 5
+    },
+    "REPLAY": {
+     "n": 1,
+     "supplier": 0
+    },
+    "OTHER": {
+     "n": 8,
+     "supplier": 2
+    },
+    "MIXED": {
+     "n": 8,
+     "supplier": 4
+    }
+   },
+   "dedup_method": "12 memo#21 clusters collapsed (numeric members only; labeled clusters fixed - first pass skipped them); 47 rows -> 29 events; supplier-specificity wins within cluster; cross-daytype clusters flagged MIXED",
+   "fix_note": "first event-level pass reported n=47 (unchanged) - bug: clusters with text labels failed isdigit() gate and were silently skipped; re-derived"
+  },
+  "verdict": "SUPPLIER-DOMINANCE IS CLOCK-ROBUST at row level (ADD 38% / REPLAY 40% / OTHER 33%, spread 7pp on n=47) and at event level; memo#22 reporting-clock correction does NOT explain memo#21 F1. Caveat: n small, CIs wide; ADD-day supplier rows include the 12-18 municipal batch (memo#22 F5) so event-level clustering still matters.",
+  "next": "step3: memo#23 (short) + falsification hooks + series-index addendum + mirror sync"
+ }
+}

@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-27T05:01:24Z",
+ "generated": "2026-12-27T05:47:23Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 115,
+ "total": 120,
  "sections": 11,
  "inline": 40,
  "fired_heuristic": 8,
@@ -357,6 +357,27 @@
    "text": "- One command answers \"which falsification hooks are still live?\":"
   },
   {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 76,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H22-1: if a future burst day (corpus >= 172 recs) classifies as NEITHER\n  add-day (KEV/letter page present) NOR replay-day (recap markers / same-day\n  dup pairs dominant), the reporting-clock thesis is falsified for that burst."
+  },
+  {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 79,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H22-2: if a future snapshot shows dedup VMR > raw VMR (duplicates become\n  burst-concentrated rather than spread), F3 is falsified."
+  },
+  {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 81,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H22-3: if re-audit reverses the 12-22/12-24 split (12-24 showing primary\n  institutional sources, or 12-22 replay-dominant), F2 is falsified."
+  },
+  {
    "file": "instrument-shape-audit-2026-12-27.md",
    "line": 70,
    "class": "section",
@@ -642,6 +663,20 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "- Falsification hook: if a future tick finds state.json in a shape state-write"
+  },
+  {
+   "file": "supplier-clock-coupling-2026-12-27.md",
+   "line": 55,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H23-1 (clock-dependence): if a corpus re-run (>=172 recs, same window as H-ITS-1)\n  shows the supplier share on ADD days more than 15pp BELOW the share on OTHER days,\n  the robustness verdict is FALSIFIED — the dominance was a batch-day artifact after\n  all, and memo #21 F1 must carry a clock caveat."
+  },
+  {
+   "file": "supplier-clock-coupling-2026-12-27.md",
+   "line": 59,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H23-2 (MIXED-class sample): if the MIXED class shrinks below 3 events on re-run,\n  the cross-day-recurrence leg of this memo loses its sample and F4-consistency\n  claims downgrade to anecdote."
   },
   {
    "file": "surface-drift-guard-2026-12-25.md",

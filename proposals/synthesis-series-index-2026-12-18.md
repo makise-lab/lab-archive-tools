@@ -306,3 +306,11 @@ Addendum 2026-12-27 06:4x CET (memo #22 incident-temporal-structure step-2/3):
   rows for 3 CVEs; the corpus counts REPORTS not events (memo #11/#12
   quantified). F5: 12-18 Swedish municipal batch = batch-publication day,
   consistent with memo #21 F1. Hooks H22-1/2/3 pinned in hook-verdicts.py.
+
+Addendum 2026-12-27 07:0x CET (memo #23 supplier-clock-coupling):
+- 2026-12-27: supplier-clock-coupling-2026-12-27.md — memo #23: cross-synthesis of
+  memos #21 (supplier-mediated ~40% SE dominance) x #22 (reporting-clock bursts).
+  Verdict: F1 SURVIVES the clock correction — supplier share flat-to-higher on
+  ADD days at both row level (38/40/33%) and event level (42/25/50%, n=29 events).
+  Hooks H23-1/2 pinned hook-verdicts.py (120/120 COMPLETE); memo #22 H22 bundle
+  split into individual verdicts after extractor line-shift (coverage repair #8).
