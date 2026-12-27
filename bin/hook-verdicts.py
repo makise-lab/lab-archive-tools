@@ -386,7 +386,7 @@ VERDICTS = {
         note="Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE merge-execution branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."),
     "energy-data-fallback-2026-12-26.md:104": dict(
         status="PENDING", live=True,
-        condition='Falsification hook (pinned): H-fallback-drift - if a future fetcher run',
+        condition="Falsification hook (pinned): H-fallback-drift - if a future fetcher run produces scb-fallback rows whose wind-share for a month where EC rows ALSO exist differs by >15 percentage points, the two sources disagree beyond reconstruction noise and the mixed-source window needs an explicit source-stratified analysis before any WIND-Px verdict.",
         note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
     "energy-data-fallback-2026-12-26.md:62": dict(
         status="PENDING", live=True,
@@ -462,11 +462,11 @@ VERDICTS = {
         note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
     "notebook-index-2026-12-26.md:75": dict(
         status="PENDING", live=True,
-        condition='Falsification hooks (both directions of the same alarm): if a future',
+        condition="Falsification hooks (both directions of the same alarm): if a future build prints `notebook-index: WARN` while the notebook grew, the incremental trigger is broken; if the line's rebuilt=True appears every hour with no notebook edit, the mtime/size trigger is over-sensitive.",
         note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
     "registry-watch-completion-2026-12-26.md:69": dict(
         status="PENDING", live=True,
-        condition='Falsification hook: if a future verdict-table edit drops the entry-id prefix',
+        condition="Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo — detectable by diffing edge_class_counts between runs.",
         note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
     "wind-structure-check-2026-12-26.md:37": dict(
         status="PENDING", live=True,

@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T07:32:13Z",
+ "generated": "2026-12-27T11:16:38Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 134,
+ "total": 145,
  "counts_by_status": {
-  "FIRED": 5,
+  "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 99,
+  "PENDING": 106,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 24
+  "EXTRACTION-FP": 27
  },
  "coverage": {
-  "inventory_items": 134,
-  "verdicts": 134,
+  "inventory_items": 145,
+  "verdicts": 145,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -76,6 +76,11 @@
    "condition": "A future coldread-probe failure whose root cause classifies as 'the memo layer carries information the artifact chain does not' falsifies the mapping's direction."
   },
   {
+   "key": "core-scope-hook-convention-2026-12-27.md:52",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: H26-1 (CORE): if any future verdict on a multi-claim memo records a scope-only refutation as a whole-memo failure (thesis marked dead or NOT-FIRED when only a scope claim died), the convention failed at its primary purpose; re-adjudicate the clause-2 semantics before the next multi-claim ship. H26-2 Curate the real falsification condition at next adjudication."
+  },
+  {
    "key": "coverage-inclusion-lag-2026-12-21.md:148",
    "status": "PENDING",
    "condition": "If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay."
@@ -99,6 +104,16 @@
    "key": "default-credential-longtail-2026-12-18.md:83",
    "status": "PENDING",
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane."
+  },
+  {
+   "key": "disproof-shape-audit-2026-12-27.md:65",
+   "status": "PENDING",
+   "condition": "H27-2 (SCOPE): if any of the 4 adjudicated non-hook lines (gate-coverage-map:116, memo-ship-verdict-gap-gate:130, state-write-adoption-bypass:50, synthesis-presence-efficacy:68) is re-read as a load-bearing hook rather than heading/table/clause, the artifact count drops from 4 and F1(a) is overstated."
+  },
+  {
+   "key": "disproof-shape-audit-2026-12-27.md:30",
+   "status": "EXTRACTION-FP",
+   "condition": "Adjudicated 10:4x CET: NOT a hook - prose fragment inside F1(a) (the memo's own adjudication text mentioning `## Falsification hook` heading lines of OTHER memos). No condition syntax; extractor keyed a prose line containing hook-vocabulary."
   },
   {
    "key": "drift-recurrence-census-2026-12-27.md:60",
@@ -148,7 +163,7 @@
   {
    "key": "energy-data-fallback-2026-12-26.md:104",
    "status": "PENDING",
-   "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run"
+   "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run produces scb-fallback rows whose wind-share for a month where EC rows ALSO exist differs by >15 percentage points, the two sources disagree beyond reconstruction noise and the mixed-source window needs an explicit source-stratified analysis before any WIND-Px verdict."
   },
   {
    "key": "falsification-board-2026-12-26.md:30",
@@ -266,6 +281,26 @@
    "condition": "H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND classification with no memo line explaining it, the convention (candidates never auto-edited) was bypassed."
   },
   {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:76",
+   "status": "PENDING",
+   "condition": "H25-1: if any memo ship or edit within 14 days of this gate's ship produces a verdict-less inventory item at the next hourly build (coverage WARN), the gate failed to close mode A or B at source; re-adjudicate the gate shape before trusting the prevention-at-source claim for any future gate."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:81",
+   "status": "PENDING",
+   "condition": "H25-2: if the autostub ever stubs a key that already carries a non-PENDING verdict, or drops/rewrites an existing entry (verified by battery + a live diff of the verdicts file), the append-only guarantee is broken; the tool must be repaired before its next use."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:86",
+   "status": "PENDING",
+   "condition": "H25-3: if any future coverage-drift repair (#9 onward) is performed manually instead of via verdict-gap-gate.py --autostub, the writer contract was not adopted (memo #19 F3 adoption-gap class) and this memo's prevention claim downgrades to detection-only."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:130",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: falsifiable claims MUST tag every falsification hook (CORE) or (SCOPE) CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication."
+  },
+  {
    "key": "memo-staleness-census-2026-12-24.md:89",
    "status": "PENDING",
    "condition": "If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the \"(N docs)\" claim regex was silently dropped."
@@ -308,7 +343,7 @@
   {
    "key": "notebook-index-2026-12-26.md:75",
    "status": "PENDING",
-   "condition": "Falsification hooks (both directions of the same alarm): if a future"
+   "condition": "Falsification hooks (both directions of the same alarm): if a future build prints `notebook-index: WARN` while the notebook grew, the incremental trigger is broken; if the line's rebuilt=True appears every hour with no notebook edit, the mtime/size trigger is over-sensitive."
   },
   {
    "key": "orphan-state-cleanup-2026-12-25.md:68",
@@ -353,7 +388,12 @@
   {
    "key": "registry-watch-completion-2026-12-26.md:69",
    "status": "PENDING",
-   "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
+   "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs."
+  },
+  {
+   "key": "shape-classifier-v2-2026-12-27.md:88",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction). H28-1 (CORE): hand-audit of all 8 v2.1 MONITOR-class keys (consolidation-retention-policy:76, hook-extraction-hardening:53, memo-citation-graph:65, notebook-append-journal:33, state-backup-ring:54, state-surface-contract-repair:69, state-write-adoption-bypass:50, wind-coupling-test:141) - due within 14 days or at the next shape-census re-run, whichever first; FIRED if >=4/8 hand-read as designed-disproof (MONITOR effectively empty, citability STRENGTHENED to near-binary). H28-2 (SCOPE): if a future ledger-writer change removes condition truncation without a replacement, re-running bin/shape-classify.py must show memo_recovered_conditions <2 with no truncation detector firing - that combination FIRES the scope claim (census silently regressed to line-level). Verdict note must state which hook died (memo#26 clause 2)."
   },
   {
    "key": "sidecar-coverage-gate-2026-12-26.md:49",
@@ -773,6 +813,16 @@
    "note": "Registered as CONSOL-CHAIN (event-driven) in prediction-registry.py; check = bin/coldread-probe.py (rc0 = chain holds). Not yet due; blocked on event."
   },
   {
+   "key": "core-scope-hook-convention-2026-12-27.md:52",
+   "file": "core-scope-hook-convention-2026-12-27.md",
+   "line": 52,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: H26-1 (CORE): if any future verdict on a multi-claim memo records a scope-only refutation as a whole-memo failure (thesis marked dead or NOT-FIRED when only a scope claim died), the convention failed at its primary purpose; re-adjudicate the clause-2 semantics before the next multi-claim ship. H26-2 Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T08:46:10Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item core-scope-hook-convention-2026-12-27.md:52. Condition curated 09:5x CET from memo #26 sec-4 H26-1 (CORE): layer-tagged hook; scope-only refutation must not be recorded as whole-claim failure."
+  },
+  {
    "key": "coverage-inclusion-lag-2026-12-21.md:148",
    "file": "coverage-inclusion-lag-2026-12-21.md",
    "line": 148,
@@ -821,6 +871,36 @@
    "live": true,
    "condition": "Any future digest record dedicated to a default-credential or IoT-edge compromise closes the gap and re-opens this lane.",
    "note": "Corpus check 15:5x CET: 132 recs, 0 default-credential / IoT-edge hits (post-12-18 and overall). Condition not observed; lane stays closed. Live."
+  },
+  {
+   "key": "disproof-shape-audit-2026-12-27.md:59",
+   "file": "disproof-shape-audit-2026-12-27.md",
+   "line": 59,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H27-1 (CORE): if a hand-audit of a 10-hook random sample from the UNFLAGGED MONITOR class finds >=4 that are actually designed disproofs, F1's instrument-failure result generalizes beyond the flagged class and the whole step-1 shape_counts table is unreliable; if 0-1, the flagged-class failure was vocabulary-specific and F3's floor stands. Anchor: state/disproof-shape-census.json rows + memo text.",
+   "note": "FIRED 12-27 10:5x CET: seed=20261227 random sample of 10 from 37 MONITOR rows; hand-audit found 10/10 actually designed-disproof (>=4 threshold crossed 2.5x over) - every sampled hook carries an explicit kill criterion + observable anchor (HC-1/HC-3 dead-link, hardening:56, H19-2, H-candidate-silence, memo-staleness:89, H-index-stale, H1 ring, H21-2, H-parse-completeness). F1 instrument-failure generalizes: shape_counts table unreliable, MONITOR class heavily mislabelled; confirmed designed-disproof floor rises 57->67/105 (>=64%). Adjudication table in memo #27 step-3 addendum."
+  },
+  {
+   "key": "disproof-shape-audit-2026-12-27.md:65",
+   "file": "disproof-shape-audit-2026-12-27.md",
+   "line": 65,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H27-2 (SCOPE): if any of the 4 adjudicated non-hook lines (gate-coverage-map:116, memo-ship-verdict-gap-gate:130, state-write-adoption-bypass:50, synthesis-presence-efficacy:68) is re-read as a load-bearing hook rather than heading/table/clause, the artifact count drops from 4 and F1(a) is overstated.",
+   "note": ""
+  },
+  {
+   "key": "disproof-shape-audit-2026-12-27.md:30",
+   "file": "disproof-shape-audit-2026-12-27.md",
+   "line": 30,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": true,
+   "condition": "Adjudicated 10:4x CET: NOT a hook - prose fragment inside F1(a) (the memo's own adjudication text mentioning `## Falsification hook` heading lines of OTHER memos). No condition syntax; extractor keyed a prose line containing hook-vocabulary.",
+   "note": ""
   },
   {
    "key": "drift-recurrence-census-2026-12-27.md:60",
@@ -919,7 +999,7 @@
    "class": "inline",
    "status": "PENDING",
    "live": true,
-   "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run",
+   "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run produces scb-fallback rows whose wind-share for a month where EC rows ALSO exist differs by >15 percentage points, the two sources disagree beyond reconstruction noise and the mixed-source window needs an explicit source-stratified analysis before any WIND-Px verdict.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
@@ -1273,6 +1353,66 @@
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:76",
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 76,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H25-1: if any memo ship or edit within 14 days of this gate's ship produces a verdict-less inventory item at the next hourly build (coverage WARN), the gate failed to close mode A or B at source; re-adjudicate the gate shape before trusting the prevention-at-source claim for any future gate.",
+   "note": "Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing; this memo's own ship); condition curated 09:1x CET from memo sec-5 H25-1 (stub carried raw newlines -> SyntaxError, gate repaired same tick)."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:81",
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 81,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H25-2: if the autostub ever stubs a key that already carries a non-PENDING verdict, or drops/rewrites an existing entry (verified by battery + a live diff of the verdicts file), the append-only guarantee is broken; the tool must be repaired before its next use.",
+   "note": "Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing); condition curated 09:1x CET from memo sec-5 H25-2. NOTE: the 09:1x SyntaxError repair touched only stub text (status/keys untouched) - append-only guarantee intact."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:86",
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 86,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H25-3: if any future coverage-drift repair (#9 onward) is performed manually instead of via verdict-gap-gate.py --autostub, the writer contract was not adopted (memo #19 F3 adoption-gap class) and this memo's prevention claim downgrades to detection-only.",
+   "note": "Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing); condition curated 09:1x CET from memo sec-5 H25-3."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:11",
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 11,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'across 12-26/27: a memo ships with a falsification hook pinned in prose, the'",
+   "note": "Line-wrap continuation of the sec-1 census sentence (memo:9-11); mentions 'falsification hook' but states no condition. Gate fp-hint flagged CANDIDATE EXTRACTION-FP at stub time; adjudicated 2026-12-27 09:1x CET."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:65",
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 65,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'or rewords a falsification hook MUST run'",
+   "note": "Line-wrap continuation of the sec-4 writer-contract sentence (memo:64-66); gate fp-hint flagged CANDIDATE EXTRACTION-FP at stub time; adjudicated 2026-12-27 09:1x CET."
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:130",
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 130,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: falsifiable claims MUST tag every falsification hook (CORE) or (SCOPE) CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T08:46:10Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item memo-ship-verdict-gap-gate-2026-12-27.md:130. Condition curated 09:5x CET: this inventory item IS the sec-8 CORE/SCOPE procedure-clause pin (memo #26); its verdict tracks adoption of the clause at the next multi-claim ship."
+  },
+  {
    "key": "memo-staleness-census-2026-12-24.md:89",
    "file": "memo-staleness-census-2026-12-24.md",
    "line": 89,
@@ -1359,7 +1499,7 @@
    "class": "inline",
    "status": "PENDING",
    "live": true,
-   "condition": "Falsification hooks (both directions of the same alarm): if a future",
+   "condition": "Falsification hooks (both directions of the same alarm): if a future build prints `notebook-index: WARN` while the notebook grew, the incremental trigger is broken; if the line's rebuilt=True appears every hour with no notebook edit, the mtime/size trigger is over-sensitive.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
@@ -1469,8 +1609,18 @@
    "class": "inline",
    "status": "PENDING",
    "live": true,
-   "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix",
+   "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "shape-classifier-v2-2026-12-27.md:88",
+   "file": "shape-classifier-v2-2026-12-27.md",
+   "line": 88,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction). H28-1 (CORE): hand-audit of all 8 v2.1 MONITOR-class keys (consolidation-retention-policy:76, hook-extraction-hardening:53, memo-citation-graph:65, notebook-append-journal:33, state-backup-ring:54, state-surface-contract-repair:69, state-write-adoption-bypass:50, wind-coupling-test:141) - due within 14 days or at the next shape-census re-run, whichever first; FIRED if >=4/8 hand-read as designed-disproof (MONITOR effectively empty, citability STRENGTHENED to near-binary). H28-2 (SCOPE): if a future ledger-writer change removes condition truncation without a replacement, re-running bin/shape-classify.py must show memo_recovered_conditions <2 with no truncation detector firing - that combination FIRES the scope claim (census silently regressed to line-level). Verdict note must state which hook died (memo#26 clause 2).",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T11:01:19Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item shape-classifier-v2-2026-12-27.md:88."
   },
   {
    "key": "sidecar-coverage-gate-2026-12-26.md:49",
