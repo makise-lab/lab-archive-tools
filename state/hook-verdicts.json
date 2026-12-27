@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T13:16:33Z",
+ "generated": "2026-12-27T15:32:43Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 148,
+ "total": 151,
  "counts_by_status": {
   "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 109,
+  "PENDING": 111,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 27
+  "EXTRACTION-FP": 28
  },
  "coverage": {
-  "inventory_items": 148,
-  "verdicts": 148,
+  "inventory_items": 151,
+  "verdicts": 151,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -88,7 +88,7 @@
   {
    "key": "dead-link-vantage-classification-2026-12-26.md:30",
    "status": "PENDING",
-   "condition": "HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS."
+   "condition": "HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS. Re-run: `python3 bin/dead-link-vantage.py` (if promoted to tool) or the DoH one-liner in this memo."
   },
   {
    "key": "dead-link-vantage-classification-2026-12-26.md:31",
@@ -131,6 +131,11 @@
    "condition": "H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example."
   },
   {
+   "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H32-1 (CORE): the artifact/signal distinction in a young measurement domain is settled by protocol-standardization + social replication, not by a single decisive instrument. Tested at pin time against S1-S6: single-instrument branch falsified within the source window (denial persisted 6+ yrs post-1934 confirmation with better equipment - Kornmuller, Davis & Davis 1940 needle-electrode failure, S4); H32-1 SURVIVES, scoped to 'not settled by a single instrument within 6 years' (limitation L1: window ends 1940, settlement-completion unobserved). FIRED if sourced re-reading shows the distinction WAS settled by one decisive instrument within 12 months of confirmation (denial ended field-wide because the replication alone forced conversion); re-read the Davis & Davis 1940 report first as strongest counter-evidence candidate. Anchor: state/eeg-artifact-source-notes.json S4. H32-2 (SCOPE): lab-internal leg is ANALOGUE not instance (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the EEG controversy as a lab INSTANCE (e.g. Kornmuller cited as a gate, 1934 replication as a lab replication event). Verdict note must state which hook died (memo#26 clause 2)."
+  },
+  {
    "key": "eeg-legitimation-history-2026-12-27.md:31",
    "status": "PENDING",
    "condition": "H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture."
@@ -169,6 +174,11 @@
    "key": "enforcement-chain-synthesis-2026-12-27.md:99",
    "status": "PENDING",
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H31-1 (CORE): the enforcement chain occurs in FIXED causal order - contract unenforced (#1 regime) -> check ships, adoption voluntary (#16 regime) -> artifact lands, detection observational (#29 regime). Tested at pin time: 0 prevention-first instances across 2 searches of the 14-instance detectability table + memo#16 specimens; H31-1 SURVIVES but is partly CONSTITUTIVE (memo#18 design rule 'no instrument before pressure' guarantees the order - F31-1). FIRED if any documented instance shows a check that PREDATED its contract catching an artifact at stage (1)/(2), or if design rule #18 is ever inverted in practice. Anchor: state/enforcement-chain-evidence.json chain_hypothesis + state/instrument-artifact-detectability.json. H31-2 (SCOPE): lifecycle model covers only lab-internal surfaces; external legs (MCO, memo#30 physical layer) are ANALOGUES not instances - memo#30 P4 typed as same-regime analogy per F31-2. FIRED if a future memo treats an external leg as a lab instance without saying so, or F31-2 analogy typing is shown wrong. Verdict note must state which hook died (memo#26 clause 2)."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-27.md:140",
+   "status": "PENDING",
+   "condition": "F31-3 ladder-inversion hook (memo#31 addendum-1 headline): if R1 (write-time tool refusal) volume ever EXCEEDS R3 (build-time gate catch) volume on the SAME artifact class, the asserted ladder ranking R1>R2>R3 inverts empirically. Status at pin time: measurable but UNTESTED - r1-ledger-wiring shipped 15:3x CET (src field now carries the rung dimension; R1=5 rows/4 alarms event-driven vs R3=2953/415 timer-driven, denominators differ by construction) but no same-class pairing exists yet. FIRED on first same-class pairing where R1 refusals > R3 catches; anchor: alarm-ledger.jsonl by-src breakdown via bin/alarm-ledger.py --report."
   },
   {
    "key": "falsification-board-2026-12-26.md:30",
@@ -854,8 +864,8 @@
    "class": "list-item",
    "status": "PENDING",
    "live": true,
-   "condition": "HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS.",
-   "note": "Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair: HC hooks pinned in the 10:48 memo but table entries missed; same class as the 08:48/09:48 backfills)."
+   "condition": "HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS. Re-run: `python3 bin/dead-link-vantage.py` (if promoted to tool) or the DoH one-liner in this memo.",
+   "note": "Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair: HC hooks pinned in the 10:48 memo but table entries missed; same class as the 08:48/09:48 backfills). CONDITION RESTORED VERBATIM 2026-12-27 16:4x CET (truncation-detector-hardening step1 census: prefix-scan flagged PARTIAL - condition was a strict prefix of the single-line source, dropped the Re-run tail; sentence-boundary cut evaded the TRUNCATED_TAIL vocab regex, same blind-spot class as registry-watch:69)."
   },
   {
    "key": "dead-link-vantage-classification-2026-12-26.md:31",
@@ -948,6 +958,16 @@
    "note": "Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."
   },
   {
+   "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
+   "file": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
+   "line": 121,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H32-1 (CORE): the artifact/signal distinction in a young measurement domain is settled by protocol-standardization + social replication, not by a single decisive instrument. Tested at pin time against S1-S6: single-instrument branch falsified within the source window (denial persisted 6+ yrs post-1934 confirmation with better equipment - Kornmuller, Davis & Davis 1940 needle-electrode failure, S4); H32-1 SURVIVES, scoped to 'not settled by a single instrument within 6 years' (limitation L1: window ends 1940, settlement-completion unobserved). FIRED if sourced re-reading shows the distinction WAS settled by one decisive instrument within 12 months of confirmation (denial ended field-wide because the replication alone forced conversion); re-read the Davis & Davis 1940 report first as strongest counter-evidence candidate. Anchor: state/eeg-artifact-source-notes.json S4. H32-2 (SCOPE): lab-internal leg is ANALOGUE not instance (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the EEG controversy as a lab INSTANCE (e.g. Kornmuller cited as a gate, 1934 replication as a lab replication event). Verdict note must state which hook died (memo#26 clause 2).",
+   "note": "Pinned manually at memo#32 ship 16:0x CET; H32-1 CORE / H32-2 SCOPE on one section-block key per memo#28/#29/#30/#31 precedent."
+  },
+  {
    "key": "eeg-legitimation-history-2026-12-27.md:31",
    "file": "eeg-legitimation-history-2026-12-27.md",
    "line": 31,
@@ -1026,6 +1046,26 @@
    "live": true,
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H31-1 (CORE): the enforcement chain occurs in FIXED causal order - contract unenforced (#1 regime) -> check ships, adoption voluntary (#16 regime) -> artifact lands, detection observational (#29 regime). Tested at pin time: 0 prevention-first instances across 2 searches of the 14-instance detectability table + memo#16 specimens; H31-1 SURVIVES but is partly CONSTITUTIVE (memo#18 design rule 'no instrument before pressure' guarantees the order - F31-1). FIRED if any documented instance shows a check that PREDATED its contract catching an artifact at stage (1)/(2), or if design rule #18 is ever inverted in practice. Anchor: state/enforcement-chain-evidence.json chain_hypothesis + state/instrument-artifact-detectability.json. H31-2 (SCOPE): lifecycle model covers only lab-internal surfaces; external legs (MCO, memo#30 physical layer) are ANALOGUES not instances - memo#30 P4 typed as same-regime analogy per F31-2. FIRED if a future memo treats an external leg as a lab instance without saying so, or F31-2 analogy typing is shown wrong. Verdict note must state which hook died (memo#26 clause 2).",
    "note": "Pinned manually at memo#31 ship 14:1x CET; H31-1 CORE / H31-2 SCOPE on one section-block key per memo#28/#29/#30 precedent. L1 limitation (ladder R1>R2>R3 unmeasured) recorded in memo sec-6; NOT a hook - it is a measurement gap, backlog candidate F31-3."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-27.md:140",
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 140,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "F31-3 ladder-inversion hook (memo#31 addendum-1 headline): if R1 (write-time tool refusal) volume ever EXCEEDS R3 (build-time gate catch) volume on the SAME artifact class, the asserted ladder ranking R1>R2>R3 inverts empirically. Status at pin time: measurable but UNTESTED - r1-ledger-wiring shipped 15:3x CET (src field now carries the rung dimension; R1=5 rows/4 alarms event-driven vs R3=2953/415 timer-driven, denominators differ by construction) but no same-class pairing exists yet. FIRED on first same-class pairing where R1 refusals > R3 catches; anchor: alarm-ledger.jsonl by-src breakdown via bin/alarm-ledger.py --report.",
+   "note": "Curated 16:0x CET from the 14:16:45Z auto-stub (headline fragment was prose; real condition is the addendum-1 inversion hook per memo#31 addendum-2 sec 'Preliminary ladder comparison')."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-27.md:147",
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 147,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision' - addendum-2 opening prose, not a hook condition. The closure it references is tracked at :140 (F31-3 inversion hook, now PENDING-curated); the design-decision content (option b direct emission) is memo prose.",
+   "note": "Adjudicated 16:0x CET at memo#32 tick: addendum-2 body line mistaken for a hook by the extractor; no independent condition."
   },
   {
    "key": "falsification-board-2026-12-26.md:30",

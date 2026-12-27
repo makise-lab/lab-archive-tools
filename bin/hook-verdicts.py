@@ -478,8 +478,8 @@ VERDICTS = {
         note='Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25).'),
     "dead-link-vantage-classification-2026-12-26.md:30": dict(
         status="PENDING", live=True,
-        condition='HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS.',
-        note='Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair: HC hooks pinned in the 10:48 memo but table entries missed; same class as the 08:48/09:48 backfills).'),
+        condition='HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS. Re-run: `python3 bin/dead-link-vantage.py` (if promoted to tool) or the DoH one-liner in this memo.',
+        note='Verdict-table entry added 2026-12-26 12:0x CET tick (coverage-drift repair: HC hooks pinned in the 10:48 memo but table entries missed; same class as the 08:48/09:48 backfills). CONDITION RESTORED VERBATIM 2026-12-27 16:4x CET (truncation-detector-hardening step1 census: prefix-scan flagged PARTIAL - condition was a strict prefix of the single-line source, dropped the Re-run tail; sentence-boundary cut evaded the TRUNCATED_TAIL vocab regex, same blind-spot class as registry-watch:69).'),
     "dead-link-vantage-classification-2026-12-26.md:31": dict(
         status="PENDING", live=True,
         condition='HC-2: if Wayback CDX for rkrattsbaser.gov.se goes stale >90 d AND VM TCP still times out, reclassify DEAD.',
