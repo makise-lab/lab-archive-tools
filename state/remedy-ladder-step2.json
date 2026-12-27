@@ -1,0 +1,51 @@
+{
+ "project": "remedy-ladder-quantification",
+ "step": 2,
+ "shipped_at": "2026-12-27T14:5x CET",
+ "ladder_definition": "memo#31: R1 write-site refusal > R2 journal/attribution > R3 read-site detection",
+ "findings": {
+  "F1_R1_ZERO_INSTRUMENTATION": {
+   "claim": "Top rung of the ladder is unmeasured because it was never instrumented - constitutive, same pattern as memo#31 F31-1",
+   "evidence": "alarm-ledger.jsonl 2904 rows, 100% src=build-archive.py (single writer, build timer). The two write-time enforcement points (notebook-append.py rc=2 refusal, verdict-gap-gate.py --check/--autostub) emit ephemeral stderr/exit-code only; neither writes a ledger row. 0/2904 R1 rows."
+  },
+  "F2_ALL_LEDGER_GATES_READ_TIME": {
+   "claim": "All 23 wired gates are read-time (operate on already-written artifacts at build-timer cadence); no write-time gate appears in the ledger",
+   "evidence": "gate list from ledger: validate/lint-gate/vocab-drift/surface-drift/tool-smoke/decisions-drift/notebook-lint/sidecar-coverage/hook-verdicts/dedup-probe/brief-numbers-check/contract-extract/... all invoked from build-archive.py"
+  },
+  "F3_R3_YIELD_TABLE": {
+   "note": "per-gate alarm yield computed; constant-baseline gates carry no information",
+   "table": {
+    "validate": "100% DRIFT, 1 distinct msg ('16 findings') - CONSTANT, not event-driven",
+    "sidecar-coverage": "100% WARN, constant coverage % - CONSTANT",
+    "dedup-probe": "1137 OK rows - probe emits per-invocation OK, inflates denominator",
+    "surface-drift": "70.7% (53/75) event-driven",
+    "lint-gate": "51.3% (77/150; 75 CUMULATIVE + 2 WARN-ROSE)",
+    "vocab-drift": "51.3% (77/150; same cumulative structure)",
+    "tool-smoke": "44.6% (33 FAIL/74)",
+    "decisions-drift": "39.2% (29/74)",
+    "notebook-lint": "35.1% (40/114)",
+    "hook-verdicts": "15.9% (11/69)",
+    "zero-yield": [
+     "brief-numbers-check",
+     "changelog",
+     "contract-extract",
+     "contract-matrix-gate",
+     "cron-ref-check",
+     "digest-format-gate",
+     "gate-canary",
+     "gate-existence-check",
+     "notebook-lint-selftest",
+     "projects-staleness",
+     "site-link-check",
+     "state-lint"
+    ]
+   }
+  },
+  "F4_R2_ATTRIBUTION": {
+   "claim": "R2 attribution accuracy is trivially 100% but vacuous: single-writer ledger makes src-field attribution structural, not measured",
+   "evidence": "src field = build-archive.py on all rows; no multi-writer contention to attribute"
+  }
+ },
+ "headline": "The R1>R2>R3 ladder cannot be measured end-to-end: R1 emits nothing persistent, R2 is single-writer-vacuous, R3 is the only instrumented rung. The lab measures exactly what runs on a timer - consistent with memo#29 F2 (gates follow instrumentation) and memo#31 F31-1 (order is constitutive).",
+ "backlog_candidate": "wire notebook-append.py + verdict-gap-gate.py refusals into alarm-ledger (write-time emission) to make R1 measurable; cheap, stdlib-only, ~1 tick"
+}

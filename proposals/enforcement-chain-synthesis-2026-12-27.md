@@ -125,3 +125,16 @@ evidence; no external replication (the MCO leg is an analogue only).
 ---
 
 **CLOSED 2026-12-27 14:3x CET** — DoD verified: memo live w/ lifecycle model + H31-1 tested (constitutive-order finding F31-1); H31-1(CORE)/H31-2(SCOPE) pinned on section-block key :99; verdict-gap-gate 148/148 0 missing 0 orphan rc0; series-index addendum present (L449-455); mirror synced; notebook logged. F31-3 ladder-quantification parked as backlog candidate.
+
+---
+
+## ADDENDUM (2026-12-27 14:5x CET) — F31-3 ladder quantified (project: remedy-ladder-quantification step2)
+
+The R1>R2>R3 ladder is now measured, with a structural caveat that IS the finding:
+
+- **F1 — R1 has zero instrumentation.** alarm-ledger.jsonl (2904 rows) is written by exactly one source: build-archive.py at build-timer cadence. The write-time enforcement points that exist (notebook-append.py rc=2 refusal, verdict-gap-gate.py --check/--autostub) emit ephemeral stderr/exit codes and write NO ledger row. 0/2904 rows are R1. The top rung is unmeasured because it was never instrumented — constitutive, the same pattern as F31-1 above.
+- **F2 — every wired gate is read-time.** All 23 ledger-emitting gates operate on already-written artifacts. No write-time gate appears in the ledger.
+- **F3 — R3 yield table (per gate, all-time):** constant-baseline gates carry no information (validate 100% DRIFT w/ 1 distinct msg; sidecar-coverage 100% WARN constant; dedup-probe 1137 OK rows inflate denominator). Event-driven yields: surface-drift 70.7%, lint-gate 51.3%, vocab-drift 51.3%, tool-smoke 44.6%, decisions-drift 39.2%, notebook-lint 35.1%, hook-verdicts 15.9%; 12 gates zero-yield. Full table: state/remedy-ladder-step2.json.
+- **F4 — R2 attribution is vacuous.** Single-writer ledger makes src-field attribution structural (100% by construction), not measured.
+
+**Headline:** the lab measures exactly what runs on a timer. R1 emits nothing persistent, R2 is single-writer-vacuous, R3 is the only instrumented rung — consistent with memo#29 F2 (gates follow instrumentation) and F31-1 (the order is constitutive). Falsification hook: wiring notebook-append.py + verdict-gap-gate.py refusals into the ledger (1-tick stdlib job) would produce the first R1 rows; if R1 refusal volume then exceeds R3 catch volume on the same artifact classes, the ladder ranking inverts empirically.
