@@ -552,6 +552,11 @@ VERDICTS = {
         status="PENDING", live=True,
         condition='H19-1: if a DETECTION-ONLY-classified gate is later shown to have a cheap programmatic writer that would have enforced it, the F2 correction is FALSIFIED (WB/WI line = target fragility, not writer-existence). H19-2: if a new writer-behavior recurrence appears within 14 days on a gate listed ENFORCED in the memo#19 table, the ENFORCED verdicts are mislabelled and the table must be re-adjudicated before trusting memo#18 on new gates. H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.',
         note='Section item bundles all three H19 hooks (extractor class=section). Pinned 2026-12-27 04:2x CET with memo #19 step-3. All three live.'),
+    # --- consolidation-retention-policy memo #20 (2026-12-27) ---
+    "consolidation-retention-policy-2026-12-27.md:65": dict(
+        status="PENDING", live=True,
+        condition='H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.',
+        note='Section item bundles all three H20 hooks (extractor class=section). Pinned 2026-12-27 04:4x CET with memo #20 step-2. All three live.'),
 }
 
 

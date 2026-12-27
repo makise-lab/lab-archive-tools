@@ -261,3 +261,19 @@ Addendum 2026-12-27 04:2x CET (memo #19 instrument-shape-audit CLOSED):
   correction: the WB/WI line depends on whether a programmatic writer exists
   for the target, refining memo #18. Hooks H19-1/2/3 pinned in
   hook-verdicts.py (section-bundled). Project CLOSED — all 3 steps done.
+
+Addendum 2026-12-27 04:4x CET (memo #20 consolidation-retention-policy step-2):
+- 2026-12-27: consolidation-retention-policy-2026-12-27.md — memo #20:
+  retention/decay design grounded in systems-consolidation science (menu b+d).
+  Mechanism x surface mapping (replay/CLCS/SHY/reconsolidation/rational
+  forgetting -> notebook/ledger/index/threads) yields 4 decay tiers: TIER 0
+  never-decay (open_threads, registry, live hooks, series-index,
+  closed-projects), TIER 1 consolidate-then-archive (90d+ cited notebook
+  lines; coverage obligation, no pruning), TIER 2 class-bound decay
+  (alarm-ledger FROZEN rows only — the lab's only mechanism-correct prunable
+  class), TIER 3 rotate (state ring: KEEP=72 measured ~hourly cadence = ~72h
+  coverage, sufficient given the hourly detection backstop; real vulnerability
+  is a build-timer stall >72h, F2 single point). Hooks H20-1/2/3 pinned in
+  hook-verdicts.py :65 (section-bundled), coverage 113/113 COMPLETE rc0.
+  Project mid-flight: step-3 pending (cold-archive path for FROZEN rows is
+  recommended-but-unbuilt, F3).

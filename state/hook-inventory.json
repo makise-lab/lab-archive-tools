@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-27T03:16:14Z",
+ "generated": "2026-12-27T03:46:23Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 112,
- "sections": 9,
+ "total": 113,
+ "sections": 10,
  "inline": 39,
  "fired_heuristic": 8,
  "items": [
@@ -131,6 +131,13 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py"
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 65,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H20-1: If any TIER 0 surface (open_thread, registry entry, live hook) is later\nfound silently DROPPED rather than archived after a state-write incident, the\ntier-0 classification is FALSIFIED — the drop must appear as a diff against\nstate-archive.jsonl. Testable on the next corruption/restore event.\n\nH20-2: If a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as\nTRANSIENT/NOVEL on a later census run (delta constancy broken), the\nFROZEN-archive recommendation is unsafe — consolidation happened too early.\n\nH20-3: If the hourly build timer stalls >72h and a subsequent corruption is\nfound unrecoverable (no good snapshot in ring), F2's single-point claim is\nconfirmed and the remedy (decouple retention clock from build clock, e.g. keep\na last-known-good pointer) becomes mandatory."
   },
   {
    "file": "consolidation-synthesis-2026-12-25.md",
