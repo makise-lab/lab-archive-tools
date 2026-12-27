@@ -1,0 +1,49 @@
+{
+ "memo": "#31 enforcement-chain-synthesis (STEP1 evidence assembly)",
+ "seeded_at": "2026-12-27T14:0x CET",
+ "goal": "Unify memos #1/#16/#29 into ONE enforcement-lifecycle memo: contract -> check -> adoption -> detection -> artifact landing, with the chain's causal order measured rather than narrated.",
+ "distinct_from": {
+  "layer-map-2026-12-26": "mapped CITATION structure (who cites whom); #31 maps CAUSAL structure (what order failures happen in)",
+  "memo-29-sec-4": "#29 already notes the convergence in prose; #31 makes the lifecycle model explicit and tests its ordering claims against the full evidence base",
+  "memo-16": "#16 asks why violations land despite checks (adoption/self-reference); #31 asks what the FULL lifecycle looks like once #1 (no check) and #29 (detected vs not) are included"
+ },
+ "legs": [
+  {
+   "memo": "#1 synthesis-interfaces-without-enforcement-2026-12-18.md (+12-24 addendum)",
+   "question": "is anything at the boundary that checks?",
+   "finding": "no check -> silent drift (MCO lbf-s/N-s factor 4.45; sector field 18 list vs 16 str; ARTEX 4 variants); 3-layer response model prevention>detection>archaeology; 12-24 addendum: prevention layer shipped for notebook+state write surfaces",
+   "empirical_handles": [
+    "MCO Phase I report",
+    "schema-lint counts",
+    "notebook-append.py/state-write.py refusal events"
+   ]
+  },
+  {
+   "memo": "#16 synthesis-adoption-bypass-2026-12-25.md",
+   "question": "when the check EXISTS, why does the violation still land?",
+   "finding": "CLASS A adoption-bypass (guard on tool path, writer takes another; 4 specimens) + CLASS B self-reference (detector trips on own residue; 4 specimens); remedy ladder R1 write-site refusal > R2 journal/attribution > R3 read-site detection (one tick late by construction, mute on attribution)",
+   "empirical_handles": [
+    "state-write-journal.jsonl",
+    "notebook-append-journal + BYPASS-SUSPECTED",
+    "baseline-clobber-guard",
+    "alarm-yield-census FA lines 6/7 self-ref"
+   ]
+  },
+  {
+   "memo": "#29 instrument-artifact-lineage-2026-12-27.md",
+   "question": "of artifacts that ACTUALLY OCCURRED, what did the standing stack catch?",
+   "finding": "14 instances adjudicated: GATE-CAUGHT 1 / GATE-BLIND 2 / GATE-ABSENT 11; class-level 1/6=17% <=25% (H29-1 antecedent holds); F2 gates-follow-instrumentation; F3 2/6 classes structurally resist gating; F4 survivorship class-robust; 'coverage number measures the interface, not the enforcement'",
+   "empirical_handles": [
+    "state/instrument-artifact-census.json",
+    "state/instrument-artifact-detectability.json",
+    "H29-1/H29-2 pinned :100"
+   ]
+  }
+ ],
+ "chain_hypothesis": "H31-1 (CORE): enforcement failures occur in a FIXED causal order - (1) contract exists unenforced (#1 regime), (2) check ships but adoption is voluntary (#16 regime), (3) artifact lands anyway and detection is observational (#29 regime). Falsified if any documented instance shows an artifact caught at stage (1) or (2) by a check that predated the contract (i.e., prevention-first ordering), or if the remedy ladder R1>R2>R3 inverts on any measured pair.",
+ "chain_scope": "H31-2 (SCOPE): the lifecycle model covers only lab-internal surfaces; external-domain legs (MCO, physical layer memo #30) are ANALOGUES, not instances - falsified if a future memo treats an external leg as a lab instance without saying so.",
+ "open_questions": [
+  "does the R1>R2>R3 ladder hold quantitatively (any R3 catch that R1 missed AND R2 would have misattributed)?",
+  "memo #30 physical layer: is post-hoc detection (P4) the same regime as #29 GATE-ABSENT, or a distinct fourth stage?"
+ ]
+}

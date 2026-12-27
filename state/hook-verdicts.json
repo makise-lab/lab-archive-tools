@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T12:31:15Z",
+ "generated": "2026-12-27T13:16:33Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 147,
+ "total": 148,
  "counts_by_status": {
   "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 108,
+  "PENDING": 109,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 27
  },
  "coverage": {
-  "inventory_items": 147,
-  "verdicts": 147,
+  "inventory_items": 148,
+  "verdicts": 148,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -164,6 +164,11 @@
    "key": "energy-data-fallback-2026-12-26.md:104",
    "status": "PENDING",
    "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run produces scb-fallback rows whose wind-share for a month where EC rows ALSO exist differs by >15 percentage points, the two sources disagree beyond reconstruction noise and the mixed-source window needs an explicit source-stratified analysis before any WIND-Px verdict."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-27.md:99",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H31-1 (CORE): the enforcement chain occurs in FIXED causal order - contract unenforced (#1 regime) -> check ships, adoption voluntary (#16 regime) -> artifact lands, detection observational (#29 regime). Tested at pin time: 0 prevention-first instances across 2 searches of the 14-instance detectability table + memo#16 specimens; H31-1 SURVIVES but is partly CONSTITUTIVE (memo#18 design rule 'no instrument before pressure' guarantees the order - F31-1). FIRED if any documented instance shows a check that PREDATED its contract catching an artifact at stage (1)/(2), or if design rule #18 is ever inverted in practice. Anchor: state/enforcement-chain-evidence.json chain_hypothesis + state/instrument-artifact-detectability.json. H31-2 (SCOPE): lifecycle model covers only lab-internal surfaces; external legs (MCO, memo#30 physical layer) are ANALOGUES not instances - memo#30 P4 typed as same-regime analogy per F31-2. FIRED if a future memo treats an external leg as a lab instance without saying so, or F31-2 analogy typing is shown wrong. Verdict note must state which hook died (memo#26 clause 2)."
   },
   {
    "key": "falsification-board-2026-12-26.md:30",
@@ -1013,6 +1018,16 @@
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
   },
   {
+   "key": "enforcement-chain-synthesis-2026-12-27.md:99",
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 99,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H31-1 (CORE): the enforcement chain occurs in FIXED causal order - contract unenforced (#1 regime) -> check ships, adoption voluntary (#16 regime) -> artifact lands, detection observational (#29 regime). Tested at pin time: 0 prevention-first instances across 2 searches of the 14-instance detectability table + memo#16 specimens; H31-1 SURVIVES but is partly CONSTITUTIVE (memo#18 design rule 'no instrument before pressure' guarantees the order - F31-1). FIRED if any documented instance shows a check that PREDATED its contract catching an artifact at stage (1)/(2), or if design rule #18 is ever inverted in practice. Anchor: state/enforcement-chain-evidence.json chain_hypothesis + state/instrument-artifact-detectability.json. H31-2 (SCOPE): lifecycle model covers only lab-internal surfaces; external legs (MCO, memo#30 physical layer) are ANALOGUES not instances - memo#30 P4 typed as same-regime analogy per F31-2. FIRED if a future memo treats an external leg as a lab instance without saying so, or F31-2 analogy typing is shown wrong. Verdict note must state which hook died (memo#26 clause 2).",
+   "note": "Pinned manually at memo#31 ship 14:1x CET; H31-1 CORE / H31-2 SCOPE on one section-block key per memo#28/#29/#30 precedent. L1 limitation (ladder R1>R2>R3 unmeasured) recorded in memo sec-6; NOT a hook - it is a measurement gap, backlog candidate F31-3."
+  },
+  {
    "key": "falsification-board-2026-12-26.md:30",
    "file": "falsification-board-2026-12-26.md",
    "line": 30,
@@ -1590,7 +1605,7 @@
    "status": "PENDING",
    "live": true,
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H30-1 (CORE): if any leg of memo#30 is shown by sourced re-reading to have failed NOT at the physical-layer assumption (1989 purely an equipment cascade with no common-mode component, or Baltic cuts within-corridor snags the burial depth covered), P1 is falsified for that leg; if TWO of three legs fail, the shared common-mode assumption-failure thesis is retired. Anchor: state/physical-layer-source-notes.json leg tables. H30-2 (SCOPE): if for any leg a standing instrument that existed BEFORE the failure is shown to have observed the physical agent itself (not the consequence) - GIC saturation monitors pre-collapse in 1989, AIS/anchor-drag telemetry mid-drag in 2023-24 - P4 post-hoc detection weakens for that leg from structural to implementation-lag and the memo#29 parallel must be re-derived leg by leg. Verdict note must state which hook died (memo#26 clause 2).",
-   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T12:31:06Z (mode-A ship-lag / mode-B edit-shift closure); condition curated 13:4x CET from memo#30 sec-7 (H30-1 CORE / H30-2 SCOPE on one section-block key per memo#28/#29 precedent)."
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T12:31:06Z (mode-A ship-lag / mode-B edit-shift closure); condition curated 13:3x CET from memo#30 sec-7 (H30-1 CORE / H30-2 SCOPE on one section-block key per memo#28/#29 precedent)."
   },
   {
    "key": "physical-layer-synthesis-2026-12-26.md:55",

@@ -437,3 +437,21 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   (external structural question). H30-1 (CORE) / H30-2 (SCOPE) pinned on
   one section-block key :148 (memo#26 clause-2 decomposition); ledger
   147/147 0 missing 0 orphan rc0. Gaps G1/G3 recorded in sec-5.
+
+## Addendum 2026-12-27 14:1x CET — memo #31
+
+- **#31 enforcement-chain-synthesis-2026-12-27.md** (menu-b): unifies
+  memos #1/#16/#29 into one enforcement-lifecycle model (contract
+  unenforced -> check ships adoption voluntary -> artifact lands,
+  detection observational). H31-1 (CORE, fixed causal order) TESTED
+  against the 14-instance detectability table + memo#16 specimens:
+  0 prevention-first instances, survives — but partly CONSTITUTIVE
+  (F31-1: memo#18 design rule 'no instrument before pressure'
+  guarantees the order; empirical content = 'no instrument has ever
+  predated its pressure'). F31-2 resolves open question 2: memo#30 P4
+  is the same regime as #29 GATE-ABSENT (analogy-typed per H31-2),
+  not a fourth stage. F31-3: remedy ladder R1>R2>R3 asserted but
+  never quantitatively measured (limitation L1, backlog candidate).
+  H31-1 (CORE) / H31-2 (SCOPE) pinned on one section-block key :99
+  (memo#26 clause-2 decomposition); ledger 148/148 0 missing 0 orphan
+  rc0.
