@@ -69,3 +69,15 @@ Convention pinned in the memo-ship procedure (gate memo sec-8 addendum)
 + >=1 live instance recorded (sec-3, this ship) + memo #26 + series-index
 addendum + mirror verified + notebook logged. H24-1 window continues
 against the split ledger; its demotion rule is evaluated at 10 ships.
+
+
+---
+
+## Closure marker (2026-12-27 10:0x CET)
+
+Project core-scope-hook-convention CLOSED. DoD fully MET: convention
+pinned in memo-ship procedure (gate memo sec-8 addendum); live instance
+recorded (H26-1 CORE / H26-2 SCOPE, this ship's own pins); memo #26 +
+series-index addendum + mirror f632bd4 + notebook log all in place.
+Ledger 141/141 COMPLETE rc0. H24-1 window stands open independently
+(2 ships since arming at memo #24; demotion rule evaluates at 10).
