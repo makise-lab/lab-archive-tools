@@ -62,3 +62,37 @@ Related memos: memo-citation-graph-2026-12-26.md, synthesis-series-index-2026-12
 synthesis-adoption-bypass-2026-12-25.md, synthesis-reactivation-persistence-2026-12-22.md,
 synthesis-presence-efficacy-ladder-2026-12-25.md. (cite-at-source: this memo is the
 hub-layer map named by the citation-graph STEP4 residual.)
+## Addendum 2026-12-27 07:1x CET (citation-graph-refresh-12-27 step2)
+Live graph re-run after the 12-27 memo burst (memos #17-#23, six memos in ~4h).
+Corrected layer counts: 23 synthesis-* stems / 56 internal edges / 37 star /
+19 member-to-member (12-26 baseline said 22/46/43/~7; the m2m growth is
+mostly this layer-map memo's own 8 hub-by-design citations + the 12-26
+'~7' having been approximate — corrected genuine-m2m baseline: 11).
+Star in-degrees unchanged in substance (index still top hub, 16 out-cites).
+
+F1 (load-bearing): the corpus's first thematic chain OUTSIDE the synthesis
+layer now exists — supplier-clock-coupling-2026-12-27 (memo #23) cites BOTH
+swedish-ci-posture-2026-12-27 (#21) AND incident-temporal-structure-2026-12-27
+(#22). The three chains named above are no longer the complete taxonomy;
+cross-memo synthesis now happens between non-synthesis memos too. The
+layer-map's chain section must be read as synthesis-layer-internal only.
+
+F2: star convention holding under burst load — the index cites all six
+new memos (#18-#23) via append-only addenda; H-layer-roster-drift PASS.
+
+F3: one ambiguous citation token: notebook 'actor-vocab-drift' matches two
+stems (actor-vocab-drift-2026-12-22 / -2026-12-26). Benign; disambiguate at
+next append-only touch of that notebook line.
+
+Evidence: state/citation-graph-refresh-2026-12-27.json (step1 measurements).
+
+### Falsification hooks (addendum 2026-12-27)
+- **H-refresh-1:** if a future live graph run (memo-citation-graph.py --json)
+  shows synthesis-layer internal edges diverging >20% from the corrected
+  baseline (56 internal / 37 star / 19 m2m) WITHOUT a corresponding memo
+  ship, the addendum counts are stale again (rerun the step-1 measurement).
+- **H-outside-layer:** if any future non-synthesis memo pair forms an m2m
+  citation chain (like #23 -> #21+#22) that the index roster does NOT get an
+  addendum line for, the star convention has a silent gap outside the
+  synthesis layer (check: memo-source m2m edges among non-synthesis stems vs
+  index addenda coverage).

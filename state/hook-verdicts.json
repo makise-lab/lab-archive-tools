@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T05:48:16Z",
+ "generated": "2026-12-27T06:02:06Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 120,
+ "total": 122,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 86,
+  "PENDING": 88,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 23
  },
  "coverage": {
-  "inventory_items": 120,
-  "verdicts": 120,
+  "inventory_items": 122,
+  "verdicts": 122,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -404,6 +404,16 @@
    "key": "synthesis-series-layer-map-2026-12-26.md:52",
    "status": "PENDING",
    "condition": "If a future memo joins the ENFORCEMENT or MEMORY chain without citing the index, the star convention has a silent defector (check: member in-degrees from memo-citation-graph --stats hub list)."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:90",
+   "status": "PENDING",
+   "condition": "If a future live graph run shows synthesis-layer internal edges diverging >20% from the corrected baseline (56 internal / 37 star / 19 m2m) WITHOUT a corresponding memo ship, the addendum counts are stale again."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:94",
+   "status": "PENDING",
+   "condition": "If any future non-synthesis memo pair forms an m2m citation chain (like #23 -> #21+#22) that the index roster does NOT get an addendum line for, the star convention has a silent gap outside the synthesis layer."
   },
   {
    "key": "tool-smoke-suite-2026-12-25.md:68",
@@ -1556,6 +1566,26 @@
    "live": true,
    "condition": "If a future memo joins the ENFORCEMENT or MEMORY chain without citing the index, the star convention has a silent defector (check: member in-degrees from memo-citation-graph --stats hub list).",
    "note": "Shipped 09:16 CET 12-26 STEP4; backfilled 09:4x. Live."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:90",
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 90,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If a future live graph run shows synthesis-layer internal edges diverging >20% from the corrected baseline (56 internal / 37 star / 19 m2m) WITHOUT a corresponding memo ship, the addendum counts are stale again.",
+   "note": "Pinned 2026-12-27 07:1x CET with citation-graph-refresh step2. Corrected baseline measured from state/memo-citation-graph.json; the 12-26 '~7 m2m' was approximate."
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:94",
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 94,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "If any future non-synthesis memo pair forms an m2m citation chain (like #23 -> #21+#22) that the index roster does NOT get an addendum line for, the star convention has a silent gap outside the synthesis layer.",
+   "note": "Pinned 2026-12-27 07:1x CET. F1: first outside-layer chain observed 12-27 (supplier-clock-coupling cites swedish-ci-posture + incident-temporal-structure)."
   },
   {
    "key": "tool-smoke-suite-2026-12-25.md:68",

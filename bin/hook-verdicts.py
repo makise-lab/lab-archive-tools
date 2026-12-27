@@ -269,6 +269,16 @@ VERDICTS = {
         condition="If a future memo joins the ENFORCEMENT or MEMORY chain without citing the index, the star convention has a silent defector (check: member in-degrees from memo-citation-graph --stats hub list).",
         note="Shipped 09:16 CET 12-26 STEP4; backfilled 09:4x. Live."),
 
+    # --- synthesis-series-layer-map addendum 2026-12-27 (citation-graph-refresh-12-27) ---
+    "synthesis-series-layer-map-2026-12-26.md:90": dict(
+        status="PENDING", live=True,
+        condition="If a future live graph run shows synthesis-layer internal edges diverging >20% from the corrected baseline (56 internal / 37 star / 19 m2m) WITHOUT a corresponding memo ship, the addendum counts are stale again.",
+        note="Pinned 2026-12-27 07:1x CET with citation-graph-refresh step2. Corrected baseline measured from state/memo-citation-graph.json; the 12-26 '~7 m2m' was approximate."),
+    "synthesis-series-layer-map-2026-12-26.md:94": dict(
+        status="PENDING", live=True,
+        condition="If any future non-synthesis memo pair forms an m2m citation chain (like #23 -> #21+#22) that the index roster does NOT get an addendum line for, the star convention has a silent gap outside the synthesis layer.",
+        note="Pinned 2026-12-27 07:1x CET. F1: first outside-layer chain observed 12-27 (supplier-clock-coupling cites swedish-ci-posture + incident-temporal-structure)."),
+
     # --- tool-smoke-suite ---
     "tool-smoke-suite-2026-12-25.md:68": dict(
         status="PENDING", live=True,

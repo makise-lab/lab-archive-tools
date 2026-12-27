@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-27T05:47:23Z",
+ "generated": "2026-12-27T06:02:05Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 120,
+ "total": 122,
  "sections": 11,
  "inline": 40,
  "fired_heuristic": 8,
@@ -775,6 +775,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- **H-chain-break:** if a future memo joins the ENFORCEMENT or MEMORY chain\n  without citing the index, the star convention has a silent defector\n  (check: member in-degrees from memo-citation-graph --stats hub list)."
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 90,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-refresh-1:** if a future live graph run (memo-citation-graph.py --json)\n  shows synthesis-layer internal edges diverging >20% from the corrected\n  baseline (56 internal / 37 star / 19 m2m) WITHOUT a corresponding memo\n  ship, the addendum counts are stale again (rerun the step-1 measurement)."
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 94,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-outside-layer:** if any future non-synthesis memo pair forms an m2m\n  citation chain (like #23 -> #21+#22) that the index roster does NOT get an\n  addendum line for, the star convention has a silent gap outside the\n  synthesis layer (check: memo-source m2m edges among non-synthesis stems vs\n  index addenda coverage)."
   },
   {
    "file": "tool-smoke-suite-2026-12-25.md",

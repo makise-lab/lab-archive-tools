@@ -1,0 +1,22 @@
+{
+  "project": "citation-graph-refresh-12-27",
+  "goal": "Re-derive the synthesis-series layer map after the 12-27 memo burst (#17-#23); refresh the layer-map memo via append-only addendum; verify roster + chain hooks.",
+  "seeded_at": "2026-12-27T07:0x CET",
+  "step1": {
+    "shipped_at": "2026-12-27 07:0x CET",
+    "graph_run": "memo-citation-graph.py --json; nodes=192 edges=443 (memo=256 notebook=187); orphans=0 true-dangling=0 ambiguous=1 cycles=36-37",
+    "layer_map_baseline_12_26": {"stems": 22, "internal": 46, "star": 43, "m2m": "~7"},
+    "layer_map_now": {"stems": 23, "internal": 56, "star": 37, "m2m": 19},
+    "delta_analysis": {
+      "m2m_growth": "19 vs ~7: 8 of the new m2m edges are the layer-map memo's OWN citations to members (expected, it is a hub-by-design); excluding them, 11 genuine m2m edges. Several 12-22 cluster edges (delivery-chain-taxonomy->interfaces, designed-silence->hippocampal/consolidation, fence-theorem->interfaces) appear newly counted - the 12-26 '~7' was approximate; treat 11-19 as the corrected baseline.",
+      "star_drop": "star 43->37 is a counting-basis difference (12-26 counted index<->member mutuals both directions), NOT star erosion: index in-degree still top hub (16 cites out)."
+    },
+    "new_finding_F1": "FIRST NON-SYNTHESIS THEMATIC CHAIN: supplier-clock-coupling-2026-12-27 (memo #23) -> swedish-ci-posture-2026-12-27 (#21) AND -> incident-temporal-structure-2026-12-27 (#22). The 12-26 layer map named 3 chains, all inside the synthesis layer; the corpus's first cross-memo synthesis chain now lives OUTSIDE it. The layer map's chain taxonomy is incomplete.",
+    "new_finding_F2": "Star intact for new memos: index cites all 6 new memos (#18-#23) - series convention holding under burst load (6 memos in ~4 hours).",
+    "new_finding_F3": "Ambiguous node: notebook token 'actor-vocab-drift' matches 2 stems (actor-vocab-drift-2026-12-22, actor-vocab-drift-2026-12-26). Benign (both real memos) but the notebook should disambiguate by date at next edit opportunity (append-only: fix at source when the line is next touched, or record as known-ambiguity).",
+    "hooks_check": "H-layer-roster-drift: index roster addenda cover #17-#23 (verified by grep) - PASS. H-chain-break: no silent defectors (all new memos cited by index) - PASS."
+  },
+  "step2_plan": "Append-only addendum to synthesis-series-layer-map-2026-12-26.md: corrected counts (23/56/37/19), the OUTSIDE-LAYER chain finding (F1), ambiguous-token note (F3).",
+  "step3_plan": "Hook pinning (H-refresh-1: layer-map counts must match live graph within tolerance; H-outside-layer: any future non-synthesis m2m chain gets an index roster line) + mirror sync + closeout.",
+  "dod": "Layer-map addendum live + hooks pinned + hook-verdicts COMPLETE rc0 + mirror verified + notebook logged."
+}
