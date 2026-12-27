@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T05:01:29Z",
+ "generated": "2026-12-27T05:31:51Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
  "total": 115,
  "counts_by_status": {
@@ -14,10 +14,12 @@
  },
  "coverage": {
   "inventory_items": 115,
-  "verdicts": 115,
+  "verdicts": 116,
   "missing_verdict": [],
-  "orphan_verdict": [],
-  "complete": true
+  "orphan_verdict": [
+   "incident-temporal-structure-2026-12-27.md:74"
+  ],
+  "complete": false
  },
  "live_hooks": [
   {

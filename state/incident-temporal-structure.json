@@ -1,0 +1,71 @@
+{
+ "project": "incident-temporal-structure",
+ "seeded_at": "2026-12-27 06:16 CET CET",
+ "step1": {
+  "shipped_at": "2026-12-27 06:16 CET CET",
+  "n": 142,
+  "bad_dates": 0,
+  "range": [
+   "2026-12-08",
+   "2026-12-25"
+  ],
+  "span_days": 18,
+  "distinct_days": 15,
+  "vmr_daily": 6.027,
+  "daily_mean": 7.889,
+  "daily_var": 47.543,
+  "top_days": {
+   "2026-12-17": 23,
+   "2026-12-18": 20,
+   "2026-12-24": 15,
+   "2026-12-22": 14,
+   "2026-12-21": 10
+  },
+  "burst_share_1217_1218": "43/142 = 30.3%",
+  "weekly_bucket_1215_1221": "83/142 = 58.5%",
+  "weekday": {
+   "Thu": 40,
+   "Tue": 28,
+   "Fri": 27,
+   "Wed": 21,
+   "Mon": 18,
+   "Sat": 5,
+   "Sun": 3
+  },
+  "gap_distribution": {
+   "0": 127,
+   "1": 12,
+   "2": 1,
+   "3": 1
+  },
+  "burst_provenance": "MULTI-SOURCE, not single-source artifact: 12-17 led by CISA KEV-adds page (4) + warrecord day-page (4) + appqora (3); 12-18 led by CISA KEV-adds (3) + zerodayfeed (3) + cert.se veckobrev (2); 0 dup titles on burst days",
+  "interpretation": "date field = report/publication date; corpus timeline tracks the institutional reporting clock (KEV addition cadence + weekly letters), not event occurrence times. Connects memo#12 (record on institution's clock) + memo#11 (digest=replay).",
+  "falsification_hook": "H-ITS-1: if dates were occurrence-dates, bursts should not align with CISA KEV/weekly-letter pages; re-check VMR>2 at corpus >=172 recs (digest cadence, same window as H-vocab-saturation).",
+  "caveats": "n=18-day span is short; VMR estimate unstable at this n; step2 must classify burst drivers before any 'real bursts' claim."
+ },
+ "step2": {
+  "shipped_at": "2026-12-27 06:4x CET",
+  "method": "source-domain classifier (KEV_CLOCK/CERT_SE_LETTER/AGG_REPLAY/NEWS/OTHER) + fuzzy-title dedup SequenceMatcher>=0.72 keep-first",
+  "F1_burst_drivers": {
+   "2026-12-17": "ADD-DAY: 5 KEV rows replay one 'adds three' page (3 CVEs); 7 agg replays; 1 letter row",
+   "2026-12-18": "ADD-DAY+ BATCH: 'adds 10' (Mitel x8 + Acronis x2) -> 4 rows; 8-row Swedish municipal supplier batch; NemesIIS letter",
+   "2026-12-22": "ADD-DAY: Tuesday 'adds two' -> 2 rows (1 dup); 2 cert.se letter near-dups; 4 bleepingcomputer news",
+   "2026-12-24": "REPLAY-DAY: 3 explicit recap markers; 2 same-day dup pairs (BankID, PaperCut); no adds page that day"
+  },
+  "F2_1222_vs_1224": "NOT shared provenance: 12-22 primary-institutional, 12-24 secondary-replay; shared pathology = dup recording only",
+  "F3_dedup": {
+   "raw_vmr": 6.381,
+   "dedup_vmr": 6.183,
+   "dropped": 8,
+   "verdict": "bursts survive dedup; dup class is hygiene not cause"
+  },
+  "F4_amplification": "1 KEV-adds page -> up to 5 rows/3 CVEs (12-17); 1 cert.se letter -> 2 near-dup rows (12-22)",
+  "F5_batch": "12-18 municipal batch = batch-publication day, consistent w/ memo#21 F1 supplier-mediated dominance",
+  "topday_coverage": "4/5 biggest burst days carry KEV-adds or letter page; exception 12-24 = replay day",
+  "hooks": [
+   "H22-1 add/replay classification at >=172 recs",
+   "H22-2 dedup-VMR inversion",
+   "H22-3 12-22/12-24 split reversal"
+  ]
+ }
+}

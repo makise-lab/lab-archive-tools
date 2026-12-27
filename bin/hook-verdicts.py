@@ -568,6 +568,12 @@ VERDICTS = {
         status="PENDING", live=True,
         condition='H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.',
         note='Section item bundles all three H21 hooks (extractor class=section). Pinned 2026-12-27 06:0x CET with memo #21 step-3. All three live.'),
+
+    # --- incident-temporal-structure (memo #22, section-bundled) ---
+    "incident-temporal-structure-2026-12-27.md:74": dict(
+        status="PENDING", live=True,
+        condition="Section bundles H22-1/2/3: (1) any future burst day at >=172 recs classifying as NEITHER add-day NOR replay-day falsifies the reporting-clock thesis for that burst; (2) dedup VMR > raw VMR on a future snapshot falsifies F3 (dup-does-not-explain-bursts); (3) reversal of the 12-22/12-24 provenance split falsifies F2.",
+        note="Section item bundles all three H22 hooks (extractor class=section). Pinned 2026-12-27 06:4x CET with memo #22 step-2/3. All three live."),
 }
 
 

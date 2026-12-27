@@ -294,3 +294,15 @@ Addendum 2026-12-27 06:0x CET (memo #21 swedish-ci-posture step-3):
   Project CLOSED — all 3 steps done (seed 05:46, step-2 06:0x, step-3 06:1x).
   Residual: distinct-event re-derivation vs incidents.jsonl ids parked under
   backlog #13/#14 (blocked on dup-pair-merge-decision).
+
+Addendum 2026-12-27 06:4x CET (memo #22 incident-temporal-structure step-2/3):
+- 2026-12-27: incident-temporal-structure-2026-12-27.md — memo #22: burst
+  driver classification (menu-a). F1: top burst days split into ADD-DAY
+  (12-15/16/17/18/22: KEV-adds pages + cert.se letters + same-day aggregator
+  replays) vs REPLAY-DAY (12-24: recap markers + same-day dup pairs). F2:
+  12-22 vs 12-24 do NOT share provenance (primary-institutional vs
+  secondary-replay). F3: fuzzy dedup drops 8/142 rows, VMR 6.38->6.18 (-3%)
+  — duplicates do not explain bursts. F4: one KEV-adds page yields up to 5
+  rows for 3 CVEs; the corpus counts REPORTS not events (memo #11/#12
+  quantified). F5: 12-18 Swedish municipal batch = batch-publication day,
+  consistent with memo #21 F1. Hooks H22-1/2/3 pinned in hook-verdicts.py.
