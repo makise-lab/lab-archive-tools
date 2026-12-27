@@ -62,7 +62,7 @@ Related memos: memo-citation-graph-2026-12-26.md, synthesis-series-index-2026-12
 synthesis-adoption-bypass-2026-12-25.md, synthesis-reactivation-persistence-2026-12-22.md,
 synthesis-presence-efficacy-ladder-2026-12-25.md. (cite-at-source: this memo is the
 hub-layer map named by the citation-graph STEP4 residual.)
-## Addendum 2026-12-27 07:1x CET (citation-graph-refresh-12-27 step2)
+## Addendum 2026-12-27 07:0x CET (citation-graph-refresh-12-27 step2)
 Live graph re-run after the 12-27 memo burst (memos #17-#23, six memos in ~4h).
 Corrected layer counts: 23 synthesis-* stems / 56 internal edges / 37 star /
 19 member-to-member (12-26 baseline said 22/46/43/~7; the m2m growth is

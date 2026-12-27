@@ -314,3 +314,13 @@ Addendum 2026-12-27 06:5x CET (memo #23 supplier-clock-coupling):
   ADD days at both row level (38/40/33%) and event level (42/25/50%, n=29 events).
   Hooks H23-1/2 pinned hook-verdicts.py (120/120 COMPLETE); memo #22 H22 bundle
   split into individual verdicts after extractor line-shift (coverage repair #8).
+
+Addendum 2026-12-27 07:0x CET (citation-graph-refresh-12-27):
+- Layer-map refresh after the 12-27 memo burst: corrected synthesis-layer
+  counts (23 stems / 56 internal / 37 star / 19 m2m) and F1 — the corpus's
+  first THEMATIC CHAIN OUTSIDE the synthesis layer: memo #23
+  (supplier-clock-coupling) cites #21 (swedish-ci-posture) + #22
+  (incident-temporal-structure). Addendum in
+  synthesis-series-layer-map-2026-12-26.md; hooks H-refresh-1 /
+  H-outside-layer pinned (122/122 COMPLETE). Star roster itself intact:
+  index carries addendum lines for all six new memos (#18-#23).
