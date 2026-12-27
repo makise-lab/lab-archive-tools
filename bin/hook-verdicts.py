@@ -563,6 +563,11 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H-binder-deriv-1: if bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees with bin/corpus-gate.py's count on the same corpus, one of the two instruments is wrong; adjudicate before trusting either (mirror of alarm-ledger-instrument hook C).",
         note="Pinned at addendum-4 append (05:3x CET 12-27) together with bin/binder-refresh.py step-2 ship."),
+    # --- swedish-ci-posture memo #21 (2026-12-27) ---
+    "swedish-ci-posture-2026-12-27.md:66": dict(
+        status="PENDING", live=True,
+        condition='H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.',
+        note='Section item bundles all three H21 hooks (extractor class=section). Pinned 2026-12-27 06:0x CET with memo #21 step-3. All three live.'),
 }
 
 

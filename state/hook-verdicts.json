@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T03:16:15Z",
+ "generated": "2026-12-27T05:01:29Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 112,
+ "total": 115,
  "counts_by_status": {
   "FIRED": 5,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 78,
+  "PENDING": 81,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 23
  },
  "coverage": {
-  "inventory_items": 112,
-  "verdicts": 112,
+  "inventory_items": 115,
+  "verdicts": 115,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -54,6 +54,11 @@
    "key": "baseline-clobber-guard-2026-12-25.md:42",
    "status": "PENDING",
    "condition": "The stamp compare uses Path.resolve(); a symlinked notebook path that resolves differently false-positives the provenance check."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:65",
+   "status": "PENDING",
+   "condition": "H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:126",
@@ -256,6 +261,11 @@
    "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete."
   },
   {
+   "key": "pending-decision-brief-2026-12-22.md:196",
+   "status": "PENDING",
+   "condition": "H-binder-deriv-1: if bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees with bin/corpus-gate.py's count on the same corpus, one of the two instruments is wrong; adjudicate before trusting either (mirror of alarm-ledger-instrument hook C)."
+  },
+  {
    "key": "physical-layer-blindspot-census-2026-12-26.md:55",
    "status": "PENDING",
    "condition": "H1 blindspot-ratio: if a future census finds >=1 of the 12 events representable in the current taxonomy {sweden,government,vuln} without stretch, the 0/12 claim falsifies."
@@ -339,6 +349,11 @@
    "key": "surface-drift-guard-2026-12-25.md:64",
    "status": "PENDING",
    "condition": "A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm."
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:66",
+   "status": "PENDING",
+   "condition": "H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period."
   },
   {
    "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",
@@ -596,6 +611,16 @@
    "live": false,
    "condition": "Prose cross-reference at memo line 125 to the H1/H2 hooks pinned at physical-layer-blindspot-census-2026-12-26.md:55/58; not a self-contained hook of its own.",
    "note": "Coverage-drift repair #5 (2026-12-26 14:5x CET tick): the 12:0x addendum text was itself extracted as a hook item one tick after the verdict table was finalized - the addendum-about-pin class; the pinned H1/H2 verdicts at :55/:58 are the live ones."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:65",
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 65,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl). H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early). H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.",
+   "note": "Section item bundles all three H20 hooks (extractor class=section). Pinned 2026-12-27 04:4x CET with memo #20 step-2. All three live."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:9",
@@ -1148,6 +1173,16 @@
    "note": "Split out of heading-only :66 by hook-inventory hardening (backlog #50). R1 not yet executed (awaits user decision). Live."
   },
   {
+   "key": "pending-decision-brief-2026-12-22.md:196",
+   "file": "pending-decision-brief-2026-12-22.md",
+   "line": 196,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H-binder-deriv-1: if bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees with bin/corpus-gate.py's count on the same corpus, one of the two instruments is wrong; adjudicate before trusting either (mirror of alarm-ledger-instrument hook C).",
+   "note": "Pinned at addendum-4 append (05:3x CET 12-27) together with bin/binder-refresh.py step-2 ship."
+  },
+  {
    "key": "physical-layer-blindspot-census-2026-12-26.md:55",
    "file": "physical-layer-blindspot-census-2026-12-26.md",
    "line": 55,
@@ -1336,6 +1371,16 @@
    "live": true,
    "condition": "A new build-derived page missing from DERIVED would raise a false ORPHAN-SITE-ONLY alarm.",
    "note": "Split out of heading-only :58 by hook-inventory hardening (backlog #50). No false alarm observed. Live."
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:66",
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 66,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H21-1: if a future corpus recount shows supplier-mediated events BELOW 30% at event level, F1 (~40% vendor-chain headline) is FALSIFIED as a title-similarity clustering artifact. H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids. H21-3: if any future IMY/CERT-SE publication names a NON-Swedish primary regulator with binding force on Swedish CI, F3 (regulator = voice, not pathway) is falsified for the post-2026 period.",
+   "note": "Section item bundles all three H21 hooks (extractor class=section). Pinned 2026-12-27 06:0x CET with memo #21 step-3. All three live."
   },
   {
    "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",

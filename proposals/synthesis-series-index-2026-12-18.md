@@ -277,3 +277,20 @@ Addendum 2026-12-27 04:4x CET (memo #20 consolidation-retention-policy step-2):
   hook-verdicts.py :65 (section-bundled), coverage 113/113 COMPLETE rc0.
   Project mid-flight: step-3 pending (cold-archive path for FROZEN rows is
   recommended-but-unbuilt, F3).
+
+Addendum 2026-12-27 06:0x CET (memo #21 swedish-ci-posture step-3):
+- 2026-12-27: swedish-ci-posture-2026-12-27.md — memo #21: the lab's own
+  incident corpus mapped from the Swedish side (menu-c). 47/142 SE-linked
+  rows hand-adjudicated (step-2): 6 reclassifications, 12 duplicate clusters,
+  ~31 distinct events. Headline F1: supplier-mediated is the dominant Swedish
+  exposure pathway — ~40% at event level (12-13 of ~31), ABOVE the 36%
+  row-level heuristic share; duplicates deflate counts, not the share.
+  F2: FOREIGN-ACTOR-ON-SE class collapses to one story (Akira/Operation
+  Dystopia = enforcement event, Sweden = complainant, not target). F3:
+  regulator class = two voices (IMY statistics, CERT-SE advisories), not an
+  exposure pathway. F4: recurrence concentrated in ~10 entities (BankID x4
+  rows, Atlas Copco/IKEA-Yotpo/IMY/Akira x3). Hooks H21-1/2/3 pinned in
+  hook-verdicts.py :66 (section-bundled), coverage 115/115 COMPLETE rc0.
+  Project CLOSED — all 3 steps done (seed 05:46, step-2 06:0x, step-3 06:1x).
+  Residual: distinct-event re-derivation vs incidents.jsonl ids parked under
+  backlog #13/#14 (blocked on dup-pair-merge-decision).

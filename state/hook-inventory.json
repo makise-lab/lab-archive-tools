@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-27T03:46:23Z",
+ "generated": "2026-12-27T05:01:24Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 113,
- "sections": 10,
- "inline": 39,
+ "total": 115,
+ "sections": 11,
+ "inline": 40,
  "fired_heuristic": 8,
  "items": [
   {
@@ -525,6 +525,13 @@
    "text": "2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
   },
   {
+   "file": "pending-decision-brief-2026-12-22.md",
+   "line": 196,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook H-binder-deriv-1 (pinned 2026-12-27 05:3x CET): if"
+  },
+  {
    "file": "physical-layer-blindspot-census-2026-12-26.md",
    "line": 55,
    "class": "list-item",
@@ -656,6 +663,13 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "3. A new build-derived page missing from DERIVED would raise a false\n   ORPHAN-SITE-ONLY alarm; the allowlist must be re-verified when build\n   gains/loses generated top-level pages."
+  },
+  {
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 66,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H21-1: If a future corpus recount shows supplier-mediated events BELOW 30% at\nevent level (not row level), F1 is falsified — the ~40% figure was a\nclustering artifact of title-similarity, and the vendor-chain headline weakens\nto \"one notable cluster\".\n\nH21-2: If the dup-pair-merge-decision (backlog #13/#14 option A) executes and\nthe merged corpus yields a distinct-event count above 40 (i.e. my ~31 estimate\nwas low by >30%), the title-similarity clustering method is unreliable and\nfuture censuses must wait for stable record ids instead of clustering.\n\nH21-3: If any future IMY/CERT-SE publication names a NON-Swedish primary\nregulator acting on Swedish CI (e.g. ENISA directive with binding force on a\nmunicipality), F3's \"regulator = voice, not pathway\" claim is falsified for the\npost-2026 period."
   },
   {
    "file": "synthesis-consolidation-memory-economy-2026-12-19.md",

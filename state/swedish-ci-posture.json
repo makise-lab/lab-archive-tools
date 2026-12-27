@@ -1,6 +1,6 @@
 {
  "project": "swedish-ci-posture",
- "step": 1,
+ "step": 2,
  "generated": "2026-12-27T05:45Z-ish (tick)",
  "corpus_total": 142,
  "se_linked": 47,
@@ -105,7 +105,7 @@
   },
   {
    "idx": 20,
-   "title": "Göta Court of Appeal upholds insider data-access conviction (Karlskoga Municipality)",
+   "title": "G\u00f6ta Court of Appeal upholds insider data-access conviction (Karlskoga Municipality)",
    "sector": [
     "public sector"
    ],
@@ -114,7 +114,7 @@
   },
   {
    "idx": 34,
-   "title": "Sjöbo kommun data intrusion under investigation",
+   "title": "Sj\u00f6bo kommun data intrusion under investigation",
    "sector": [
     "municipal government"
    ],
@@ -150,7 +150,7 @@
   },
   {
    "idx": 49,
-   "title": "Suspected ransomware attack at Polismyndigheten system supplier (NVR eftersöksjägare register)",
+   "title": "Suspected ransomware attack at Polismyndigheten system supplier (NVR efters\u00f6ksj\u00e4gare register)",
    "sector": [
     "public sector (justice)"
    ],
@@ -177,7 +177,7 @@
   },
   {
    "idx": 52,
-   "title": "Ale kommun: dataintrång at school-taxi supplier Cabonline affects ~180 students",
+   "title": "Ale kommun: dataintr\u00e5ng at school-taxi supplier Cabonline affects ~180 students",
    "sector": [
     "municipal (education)"
    ],
@@ -186,7 +186,7 @@
   },
   {
    "idx": 53,
-   "title": "Coop: dataintrång at PayEx system supplier may expose ~200,000 Matkonto customers",
+   "title": "Coop: dataintr\u00e5ng at PayEx system supplier may expose ~200,000 Matkonto customers",
    "sector": [
     "retail/payments"
    ],
@@ -408,7 +408,7 @@
   },
   {
    "idx": 123,
-   "title": "Affärsverken app users told personal data may have been accessed via subcontractor breach",
+   "title": "Aff\u00e4rsverken app users told personal data may have been accessed via subcontractor breach",
    "sector": [
     "energy"
    ],
@@ -417,7 +417,7 @@
   },
   {
    "idx": 124,
-   "title": "Säter Municipality: newsletter and booking contact details may be exposed via supplier breach",
+   "title": "S\u00e4ter Municipality: newsletter and booking contact details may be exposed via supplier breach",
    "sector": [
     "public sector",
     "municipality"
@@ -466,5 +466,144 @@
    "mechanism": "SUPPLIER-MEDIATED"
   }
  ],
- "caveats": "heuristic role/mechanism classification on title+actor text; memo step must adjudicate by hand"
+ "caveats": "heuristic role/mechanism classification on title+actor text; memo step must adjudicate by hand",
+ "step2": {
+  "adjudicated_at": "2026-12-27T06:0xZ (tick)",
+  "reclassifications": [
+   {
+    "idx": [
+     118
+    ],
+    "from": "SE-VICTIM",
+    "to": "FOREIGN-VENDOR-SUPPLY-CHAIN",
+    "why": "Ivanti = US vendor platform; SE relevance only via ITSM supply chain"
+   },
+   {
+    "idx": [
+     67
+    ],
+    "from": "SE-VICTIM",
+    "to": "GLOBAL-WAVE",
+    "why": "NemesIIS worm wave not SE-specific; contextual row"
+   },
+   {
+    "idx": [
+     8,
+     56,
+     106
+    ],
+    "from": "FOREIGN-ACTOR-ON-SE",
+    "to": "ENFORCEMENT-EVENT(se_complainant)",
+    "why": "Operation Dystopia = international takedown; Sweden's role = ~200 companies/municipalities as complainants; FOREIGN-ACTOR-ON-SE count collapses to 0 rows / 1 story"
+   },
+   {
+    "idx": [
+     120
+    ],
+    "from": "REGULATOR-OBSERVER",
+    "to": "SE-VICTIM",
+    "why": "Spelpaus (public self-exclusion service) was the DDoS target; Spelinspektionen is the warning voice"
+   },
+   {
+    "idx": [
+     133
+    ],
+    "from": "REGULATOR-OBSERVER",
+    "to": "SE-VICTIM",
+    "why": "attacks hit Swedish shops' cooling/freezing (OT/physical); NCSC relays guidance"
+   },
+   {
+    "idx": [
+     123
+    ],
+    "field": "mechanism",
+    "from": "DIRECT",
+    "to": "SUPPLIER-MEDIATED",
+    "why": "title says 'via subcontractor breach'"
+   }
+  ],
+  "duplicate_clusters": [
+   [
+    "0",
+    "10",
+    "36",
+    "Atlas Copco x3"
+   ],
+   [
+    "1",
+    "9",
+    "Sundsvall x2"
+   ],
+   [
+    "11",
+    "20",
+    "Karlskoga insider x2"
+   ],
+   [
+    "8",
+    "56",
+    "106",
+    "Akira/Dystopia x3"
+   ],
+   [
+    "35",
+    "53",
+    "Payex/Coop x2"
+   ],
+   [
+    "69",
+    "97",
+    "110",
+    "IKEA/Yotpo x3"
+   ],
+   [
+    "49",
+    "68",
+    "Polisen supplier x2"
+   ],
+   [
+    "86",
+    "95",
+    "121",
+    "134",
+    "BankID DDoS x4 rows, 2 distinct events (first + julafton second)"
+   ],
+   [
+    "124",
+    "135",
+    "Sater x2"
+   ],
+   [
+    "18",
+    "98",
+    "107",
+    "IMY Dec wave x3"
+   ],
+   [
+    "96",
+    "109",
+    "CERT-SE holiday advisory x2"
+   ],
+   [
+    "70",
+    "122",
+    "Norce event, 2 victim facets"
+   ]
+  ],
+  "distinct_events_est": 31,
+  "role_counts_adjudicated": {
+   "SE-VICTIM": 36,
+   "REGULATOR-OBSERVER": 6,
+   "ENFORCEMENT-EVENT": 1,
+   "FOREIGN-VENDOR-SUPPLY-CHAIN": 1,
+   "GLOBAL-WAVE": 1
+  },
+  "mechanism_counts_adjudicated": {
+   "DIRECT": 24,
+   "SUPPLIER-MEDIATED": 18,
+   "DDOS": 5
+  },
+  "headline_finding": "event-level supplier-mediated share ~40% (12-13 of ~31 distinct events: Payex, Caia, Holy Greens, Polisen-jaktregister, Oskarshamn, Ale/Cabonline, Apohem, IKEA/Yotpo, Teknikmagasinet/Norce, Aff\u00e4rsverken, Sater, Sala-Heby) - higher than the 36% row-level heuristic share; supplier-mediated pattern is the decision-grade finding",
+  "caveats": "31 is an estimate from title-similarity clustering; step3 memo should re-derive distinct events against incidents.jsonl ids if available (backlog #13/#14: stable-record-ids option A blocked on dup-pair-merge-decision)"
+ }
 }
