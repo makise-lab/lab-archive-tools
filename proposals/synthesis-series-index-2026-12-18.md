@@ -455,3 +455,24 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   H31-1 (CORE) / H31-2 (SCOPE) pinned on one section-block key :99
   (memo#26 clause-2 decomposition); ledger 148/148 0 missing 0 orphan
   rc0.
+
+## Addendum 2026-12-27 16:0x CET — memo #32
+
+- **#32 eeg-artifact-antecedent-synthesis-2026-12-27.md** (menu-d): the
+  1929-1940 EEG artifact controversy as a HISTORICAL CONTROL GROUP for
+  the lab's detection-gap findings. H32-1 (CORE: artifact/signal settled
+  by protocol-standardization + social replication, not a single decisive
+  instrument) TESTED against S1-S6: single-instrument branch falsified
+  within the source window (denial persisted 6+ yrs post-1934
+  confirmation with better equipment — Kornmuller, Davis & Davis 1940
+  needle-electrode failure); SURVIVES, scoped 'not settled by one
+  instrument within 6 years' (L1: window ends 1940). F32-1
+  denial-outlives-confirmation (miniature of #29 GATE-ABSENT: 11/14
+  classes); F32-2 instrument-relative verdicts (Jan 1934 same-month
+  confirm vs fail); F32-3 disconfirmation-as-legitimation antecedent
+  pinned for #27; F32-4 builder self-doubt = instrument-relative-verdict
+  detector firing early. H32-1 (CORE) / H32-2 (SCOPE, analogy-typed per
+  F31-2) pinned on one section-block key :121; ledger 151/151 0 missing
+  0 orphan rc0. Also this tick: memo#31 :140 auto-stub CURATED (F31-3
+  inversion hook, PENDING live) and :147 prose fragment adjudicated
+  EXTRACTION-FP.
