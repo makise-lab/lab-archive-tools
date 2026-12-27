@@ -601,6 +601,11 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
         note="Pinned 2026-12-27 06:5x CET with memo #23. Current MIXED n=8 (4 supplier, 50%)."),
+    # --- eeg-legitimation-history (memo #24, section-bundled at heading :29) ---
+    "eeg-legitimation-history-2026-12-27.md:29": dict(
+        status="PENDING", live=True,
+        condition="H24-1/2/3 bundle (memo #24): H24-1 - if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture. H24-2 - if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped. H24-3 - re-read any memo older than 90 days; if any claim can no longer be interpreted correctly without its addenda, the append-only convention failed the Borck reconstruction test for that memo.",
+        note="Pinned 2026-12-27 07:3x CET with memo #24 (section-bundled: extractor collapsed the 3-hook list into one heading item). H24-1 arms on the next 10 memo ships; H24-3 arms on the first >90-day-old memo re-read (earliest candidates: 2026-09 memos, none live yet)."),
 }
 
 

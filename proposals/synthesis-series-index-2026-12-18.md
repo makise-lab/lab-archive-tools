@@ -324,3 +324,17 @@ Addendum 2026-12-27 07:0x CET (citation-graph-refresh-12-27):
   synthesis-series-layer-map-2026-12-26.md; hooks H-refresh-1 /
   H-outside-layer pinned (122/122 COMPLETE). Star roster itself intact:
   index carries addendum lines for all six new memos (#18-#23).
+
+Addendum 2026-12-27 07:3x CET (eeg-legitimation-history, memo #24):
+- Memo #24 shipped (proposals/eeg-legitimation-history-2026-12-27.md):
+  EEG legitimation 1929-1935 mapped to lab falsification practice.
+  Step-2 findings: (1) 1932-vs-1934 reconciliation — the "messy
+  replication" is Adrian & Matthews 1934 (intent-to-disprove, core
+  confirmed, scope claim refuted, Berger defended via new blind-subject
+  controls), not a 1932 event; (2) F-lab-1 core-vs-scope — lab hook
+  vocabulary is binary, real falsification decomposes; recommendation
+  to pin core/scope-splitting hooks on multi-claim memos; (3) F-lab-2
+  press-before-field (1930 public uptake preceded field legitimation by
+  4-5 yrs); (4) F-lab-4 gate-direction — lab hooks are author-written;
+  the 1934 gate was a designed disproof attempt. H24-1/2/3 pinned
+  hook-verdicts.py (section-bundled at :29; inventory 123).
