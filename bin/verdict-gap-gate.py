@@ -86,7 +86,10 @@ def _find_insert_point(lines):
 
 def _stub_entry(item, ts):
     key = "%s:%s" % (item["file"], item["line"])
-    text = item.get("text", "").replace('"', "'")[:300]
+    # Collapse ALL whitespace: inventory text may be multi-line (memo paragraph
+    # wrapping); a raw newline inside the double-quoted condition literal is a
+    # SyntaxError. First live firing 2026-12-27 09:1x CET hit exactly this.
+    text = " ".join(item.get("text", "").split()).replace('"', "'")[:300]
     fp_hint = ""
     if item.get("class") == "inline" and not re.search(r"\bIF\b|\bif\b", text):
         fp_hint = " CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?)."
@@ -162,6 +165,16 @@ def main():
         tmp = VERDICTS_FILE + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))
+        # self-check BEFORE committing: the verdicts file must stay compilable
+        # (2026-12-27 first-live-firing repair: multi-line stub text produced a
+        # SyntaxError that the step-2 single-line battery could not see).
+        try:
+            with open(tmp, encoding="utf-8") as f:
+                compile(f.read(), VERDICTS_FILE, "exec")
+        except SyntaxError as e:
+            print("SELF-CHECK FAIL: stubbed file does not compile: %s" % e)
+            print("  rolling back; collapse the offending inventory text and re-run")
+            return 2
         os.replace(tmp, VERDICTS_FILE)
         print("autostub: pinned %d PENDING stub(s) into %s" % (len(missing), VERDICTS_FILE))
         # re-verify

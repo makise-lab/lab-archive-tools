@@ -349,3 +349,18 @@ Addendum 2026-12-27 08:2x CET (hook-bundle-split closeout):
   F-lab-1: per-hook verdict granularity is now observable, so a
   core-vs-scope split can be recorded per hook. H24-1 arms on next
   10 memo ships against the split ledger.
+
+Addendum 2026-12-27 09:1x CET (memo-ship-verdict-gap-gate, memo #25):
+- Memo #25 shipped (proposals/memo-ship-verdict-gap-gate-2026-12-27.md):
+  the memo-ship-reopens-verdict-gap coverage-drift class (8+ repair
+  instances, modes A ship-lag + B edit-shift) is now closed at source by
+  bin/verdict-gap-gate.py (P2+P3 fused: autostub PENDING at memo ship AND
+  after memo edits, edit-aware key diff, orphan report w/ re-key
+  suggestions, pre-commit compile check). Sec-4 carries the MEMO-SHIP
+  WRITER CONTRACT line - the authoritative verdict-gap clause of the
+  memo-ship procedure. F4: the gate's first live firing (this memo's own
+  ship) caught the gate's own bug - multi-line stub text SyntaxError;
+  repaired same tick, battery extended to 4 branches, all green.
+  H25-1/2/3 pinned individually (ledger 139/139 COMPLETE rc0; gate
+  --check 0 missing / 0 orphan).
+

@@ -3244,6 +3244,13 @@ def main():
                           'coverage drift rc=%d' % _hv.returncode)
             print('hook-verdicts: WARN rc=%d - %s' % (
                 _hv.returncode, _hv.stdout.strip().splitlines()[-1:]))
+            # verdict-gap-gate backstop (memo-ship-verdict-gap-gate step2,
+            # 2026-12-27): detection-only left 8 manual repair ticks; print
+            # the one-call repair so the next tick (or a human) closes the
+            # gap without re-deriving the procedure. Ship/edit-time firing
+            # remains the writer contract: run the gate in the ship tick.
+            print('hook-verdicts: repair with bin/verdict-gap-gate.py '
+                  '--autostub (then re-run hook-verdicts.py)')
     except Exception as _ehv:
         print('hook-verdicts: WARN %s' % _ehv)
 

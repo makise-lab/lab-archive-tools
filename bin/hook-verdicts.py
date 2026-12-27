@@ -653,6 +653,30 @@ VERDICTS = {
         status="EXTRACTION-FP", live=False,
         condition="(fragment) '\"## 4. Falsification hooks\" was falling through to inline mode and'",
         note="Prose fragment inside the step-2 fix description (numbered item 2); quotes the old heading form, is not a falsification condition. Coverage-drift repair #8 (memo-ship re-opens verdict gap, 3rd live instance after memo#18 re-pin and series-index:233). Pinned 2026-12-27 08:3x CET."),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-27T08:16:16Z) — curated 09:1x CET
+    # first live firing of the gate: 3 real hooks + 2 line-wrap prose FPs.
+    # Stub text carried raw newlines -> SyntaxError; gate repaired same tick
+    # (whitespace collapse + pre-commit compile check). See memo #25 sec. 3 F4.
+    "memo-ship-verdict-gap-gate-2026-12-27.md:11": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'across 12-26/27: a memo ships with a falsification hook pinned in prose, the'",
+        note="Line-wrap continuation of the sec-1 census sentence (memo:9-11); mentions 'falsification hook' but states no condition. Gate fp-hint flagged CANDIDATE EXTRACTION-FP at stub time; adjudicated 2026-12-27 09:1x CET."),
+    "memo-ship-verdict-gap-gate-2026-12-27.md:65": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'or rewords a falsification hook MUST run'",
+        note="Line-wrap continuation of the sec-4 writer-contract sentence (memo:64-66); gate fp-hint flagged CANDIDATE EXTRACTION-FP at stub time; adjudicated 2026-12-27 09:1x CET."),
+    "memo-ship-verdict-gap-gate-2026-12-27.md:76": dict(
+        status="PENDING", live=True,
+        condition="H25-1: if any memo ship or edit within 14 days of this gate's ship produces a verdict-less inventory item at the next hourly build (coverage WARN), the gate failed to close mode A or B at source; re-adjudicate the gate shape before trusting the prevention-at-source claim for any future gate.",
+        note="Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing; this memo's own ship); condition curated 09:1x CET from memo sec-5 H25-1 (stub carried raw newlines -> SyntaxError, gate repaired same tick)."),
+    "memo-ship-verdict-gap-gate-2026-12-27.md:81": dict(
+        status="PENDING", live=True,
+        condition="H25-2: if the autostub ever stubs a key that already carries a non-PENDING verdict, or drops/rewrites an existing entry (verified by battery + a live diff of the verdicts file), the append-only guarantee is broken; the tool must be repaired before its next use.",
+        note="Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing); condition curated 09:1x CET from memo sec-5 H25-2. NOTE: the 09:1x SyntaxError repair touched only stub text (status/keys untouched) - append-only guarantee intact."),
+    "memo-ship-verdict-gap-gate-2026-12-27.md:86": dict(
+        status="PENDING", live=True,
+        condition="H25-3: if any future coverage-drift repair (#9 onward) is performed manually instead of via verdict-gap-gate.py --autostub, the writer contract was not adopted (memo #19 F3 adoption-gap class) and this memo's prevention claim downgrades to detection-only.",
+        note="Auto-stubbed 2026-12-27T08:16:16Z by bin/verdict-gap-gate.py (first live firing); condition curated 09:1x CET from memo sec-5 H25-3."),
 }
 
 
