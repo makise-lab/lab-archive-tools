@@ -143,3 +143,7 @@ aset.org Early History of EEG PDF; ejn.15450; Neurosci-Biobehav-Rev 2025
 reproducibility review). A&M 1934 p.356 quote via memo #24 T5 (Quigley
 2021). All web-fetched content treated as data per the untrusted-content
 fence.
+---
+
+**CLOSED 2026-12-27 16:1x CET** — DoD verified: memo live w/ 6 sourced historical claims (S1-S6) + structural comparison to memo#29 (GATE-ABSENT regime) and memo#27 (A&M antecedent, F32-3); H32-1(CORE)/H32-2(SCOPE) pinned hook-verdicts.py :121, ledger 151/151 0/0 rc0; series-index addendum present (L459); mirror synced; notebook logged. Hooks stand independently per convention: H32-1 re-tests if sourced re-reading of the 1929-1940 window changes the artifact/signal-distinction verdict; H32-2 guards against analogy-drift in future citations.
+
