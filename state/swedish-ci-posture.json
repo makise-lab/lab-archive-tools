@@ -1,0 +1,470 @@
+{
+ "project": "swedish-ci-posture",
+ "step": 1,
+ "generated": "2026-12-27T05:45Z-ish (tick)",
+ "corpus_total": 142,
+ "se_linked": 47,
+ "se_share_pct": 33.1,
+ "role_counts": {
+  "SE-VICTIM": 36,
+  "FOREIGN-ACTOR-ON-SE": 3,
+  "REGULATOR-OBSERVER": 8
+ },
+ "mechanism_counts": {
+  "DIRECT": 25,
+  "SUPPLIER-MEDIATED": 17,
+  "DDOS": 5
+ },
+ "entity_recurrence": {
+  "atlas copco": 3,
+  "sundsvall": 2,
+  "akira": 3,
+  "imy": 3,
+  "payex": 2,
+  "yotpo": 3,
+  "ikea": 3,
+  "norc": 2,
+  "bankid": 3,
+  "cert-se": 2
+ },
+ "rows": [
+  {
+   "idx": 0,
+   "title": "Atlas Copco ongoing cyber incident: internet-facing applications disconnected worldwide; attack type",
+   "sector": [
+    "manufacturing"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 1,
+   "title": "Sundsvall Municipality (public sector) email-system intrusion; municipality unreachable by email, no",
+   "sector": [
+    "public sector"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 8,
+   "title": "Operation Dystopia: international takedown of Akira ransomware group",
+   "sector": [
+    "public sector",
+    "enterprise"
+   ],
+   "role": "FOREIGN-ACTOR-ON-SE",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 9,
+   "title": "Sundsvalls kommun email system intrusion",
+   "sector": [
+    "municipality",
+    "public sector"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 10,
+   "title": "Atlas Copco ongoing cyber security incident",
+   "sector": [
+    "manufacturing"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 11,
+   "title": "Karlskoga Municipality insider data-access conviction upheld",
+   "sector": [
+    "municipality",
+    "public sector"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 18,
+   "title": "IMY data-breach notification surge; public sector among affected",
+   "sector": [
+    "cross-sector (public + private)"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 19,
+   "title": "Thegentlemen ransomware claims against SAS and NORR Group",
+   "sector": [
+    "transport / construction (claimed)"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 20,
+   "title": "Göta Court of Appeal upholds insider data-access conviction (Karlskoga Municipality)",
+   "sector": [
+    "public sector"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 34,
+   "title": "Sjöbo kommun data intrusion under investigation",
+   "sector": [
+    "municipal government"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 35,
+   "title": "Payex intrusion affects ~200,000 Coop Matkonto customers",
+   "sector": [
+    "payments/retail"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 36,
+   "title": "Atlas Copco engages external specialists after cyberattack",
+   "sector": [
+    "industry"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 37,
+   "title": "Retain24 gift-card outage still hitting ~130 Swedish chains",
+   "sector": [
+    "retail"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 49,
+   "title": "Suspected ransomware attack at Polismyndigheten system supplier (NVR eftersöksjägare register)",
+   "sector": [
+    "public sector (justice)"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 50,
+   "title": "Oskarshamns kommun: newsletter subscriber data possibly exposed via supplier breach",
+   "sector": [
+    "municipal"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 51,
+   "title": "Nykvarns kommun: ransomware in waste-management system, ransom demanded",
+   "sector": [
+    "municipal"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 52,
+   "title": "Ale kommun: dataintrång at school-taxi supplier Cabonline affects ~180 students",
+   "sector": [
+    "municipal (education)"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 53,
+   "title": "Coop: dataintrång at PayEx system supplier may expose ~200,000 Matkonto customers",
+   "sector": [
+    "retail/payments"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 54,
+   "title": "Caia Cosmetics: customer data exposed via external review platform",
+   "sector": [
+    "retail (cosmetics)"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 55,
+   "title": "Holy Greens: supplier breach exposes customer and order data",
+   "sector": [
+    "food service"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 56,
+   "title": "Akira ransomware: Operation Dystopia; >200 Swedish companies complainant in national preliminary inv",
+   "sector": [
+    "law enforcement"
+   ],
+   "role": "FOREIGN-ACTOR-ON-SE",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 67,
+   "title": "NemesIIS wave: self-replicating worm exploiting three Microsoft IIS flaws",
+   "sector": [
+    "cross-sector"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 68,
+   "title": "Suspected ransomware attack at Polisen system supplier (jaktregister)",
+   "sector": [
+    "public sector / police"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 69,
+   "title": "IKEA warns customers after Yotpo review-supplier breach",
+   "sector": [
+    "retail"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 70,
+   "title": "Norce halts AI-driven attack with AI-based monitoring",
+   "sector": [
+    "e-commerce platform"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 86,
+   "title": "Bank-ID DDoS attack disrupts national digital ID",
+   "sector": "public/finance infrastructure",
+   "role": "SE-VICTIM",
+   "mechanism": "DDOS"
+  },
+  {
+   "idx": 94,
+   "title": "Apohem data leak via external IT supplier",
+   "sector": [
+    "retail",
+    "healthcare"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 95,
+   "title": "BankID DDoS disrupts Swedish logins for 36 minutes",
+   "sector": [
+    "critical-Infrastructure",
+    "finance",
+    "government"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DDOS"
+  },
+  {
+   "idx": 96,
+   "title": "CERT-SE holiday-readiness advisory for cyberthreats over Christmas and New Year",
+   "sector": [
+    "public-sector"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 97,
+   "title": "IKEA data breach via third-party reviews provider Yotpo",
+   "sector": [
+    "retail"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 98,
+   "title": "IMY: Swedish private-sector data-breach incidents average 19 per day in December",
+   "sector": [
+    "cross-sector"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 106,
+   "title": "Akira ransomware group hit by Operation Dystopia raids; ~200 Swedish companies, municipalities and u",
+   "sector": [
+    "ransomware",
+    "public sector",
+    "IT services",
+    "education"
+   ],
+   "role": "FOREIGN-ACTOR-ON-SE",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 107,
+   "title": "IMY record wave of AI-driven data intrang: 764 notifications 1-21 Dec vs 352 in all of H1; private s",
+   "sector": [
+    "public sector (regulator)"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 108,
+   "title": "Civil defence minister urges companies to act against data intrang amid record notifications",
+   "sector": [
+    "government"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 109,
+   "title": "CERT-SE/NCSC holiday readiness warning for jul- and nyars helgerna",
+   "sector": [
+    "government (CSIRT)"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 110,
+   "title": "IKEA Sweden/Denmark customers notified of Yotpo data leak; ~1.66M affected in Belgium and Switzerlan",
+   "sector": [
+    "retail"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 111,
+   "title": "Osby company hit by data intrang, ransom demanded",
+   "sector": [
+    "business"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 118,
+   "title": "Ivanti takes entire ITSM cloud platform offline after AI-driven attack",
+   "sector": [
+    "ITSM software"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 120,
+   "title": "Spelpaus self-exclusion service restored after DDoS; Spelinspektionen warns further problems possibl",
+   "sector": [
+    "public sector",
+    "gambling"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DDOS"
+  },
+  {
+   "idx": 121,
+   "title": "BankID hit by second DDoS on julafton; geoblocking resolves outage, no information leaked",
+   "sector": [
+    "finance",
+    "digital identity"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DDOS"
+  },
+  {
+   "idx": 122,
+   "title": "Teknikmagasinet customer order data exposed via supplier Norce intrusion",
+   "sector": [
+    "retail"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 123,
+   "title": "Affärsverken app users told personal data may have been accessed via subcontractor breach",
+   "sector": [
+    "energy"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 124,
+   "title": "Säter Municipality: newsletter and booking contact details may be exposed via supplier breach",
+   "sector": [
+    "public sector",
+    "municipality"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 132,
+   "title": "Sala-Heby Energi (municipal energy company) warns of supplier data intrusion",
+   "sector": [
+    "energy",
+    "municipal"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  {
+   "idx": 133,
+   "title": "NCSC warns after attacks on Swedish shops' cooling and freezing systems; Osthamar relays guidance",
+   "sector": [
+    "public sector",
+    "retail"
+   ],
+   "role": "REGULATOR-OBSERVER",
+   "mechanism": "DIRECT"
+  },
+  {
+   "idx": 134,
+   "title": "BankID hit by second DDoS over julafton; geoblocking disrupts users abroad (recap)",
+   "sector": [
+    "finance",
+    "digital identity"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "DDOS"
+  },
+  {
+   "idx": 135,
+   "title": "Sater Municipality supplier breach follow-up: newsletter and booking contact details possibly expose",
+   "sector": [
+    "public sector",
+    "municipal"
+   ],
+   "role": "SE-VICTIM",
+   "mechanism": "SUPPLIER-MEDIATED"
+  }
+ ],
+ "caveats": "heuristic role/mechanism classification on title+actor text; memo step must adjudicate by hand"
+}
