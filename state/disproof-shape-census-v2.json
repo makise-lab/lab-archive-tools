@@ -1,0 +1,860 @@
+{
+ "generated": "v2 census",
+ "project": "shape-classifier-v2",
+ "method": "v2: verdict-ledger condition text (block-level) + widened vocab; rule unchanged",
+ "n_live": 105,
+ "shape_counts": {
+  "CONSEQUENCE-UNANCHORED": 13,
+  "DESIGNED-DISPROOF": 81,
+  "MONITOR": 9,
+  "VAGUE": 2
+ },
+ "rows": [
+  {
+   "key": "actor-vocab-drift-2026-12-22.md:30",
+   "status": "PENDING-UNPINNED",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:70",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "actor-vocab-drift-2026-12-26.md:74",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "baltic-ci-comparison-2026-12-21.md:132",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:38",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:40",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "baseline-clobber-guard-2026-12-25.md:42",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:67",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:72",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:76",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:126",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "core-scope-hook-convention-2026-12-27.md:52",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "coverage-inclusion-lag-2026-12-21.md:148",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:30",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:31",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "dead-link-vantage-classification-2026-12-26.md:32",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "default-credential-longtail-2026-12-18.md:83",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:60",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:65",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "drift-recurrence-census-2026-12-27.md:69",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:31",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:32",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "eeg-legitimation-history-2026-12-27.md:33",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:62",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:65",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:67",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:104",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "falsification-board-2026-12-26.md:30",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "falsification-board-2026-12-26.md:34",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "falsification-calendar-2026-12-25.md:34",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:116",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:50",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:53",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "hook-extraction-hardening-2026-12-25.md:56",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "incident-temporal-structure-2026-12-27.md:76",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "incident-temporal-structure-2026-12-27.md:79",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "incident-temporal-structure-2026-12-27.md:81",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:72",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:78",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "instrument-shape-audit-2026-12-27.md:84",
+   "status": "PENDING",
+   "shape": "VAGUE",
+   "window": null,
+   "consequence": false,
+   "anchor": false
+  },
+  {
+   "key": "ledger-census-build-wiring-2026-12-26.md:34",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "ledger-census-build-wiring-2026-12-26.md:36",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:38",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "link-rot-repair-2026-12-26.md:41",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:43",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:45",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:65",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "memo-citation-graph-2026-12-26.md:69",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-link-sweep-2026-12-26.md:61",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-link-sweep-2026-12-26.md:64",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:76",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:81",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:86",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "memo-ship-verdict-gap-gate-2026-12-27.md:130",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "memo-staleness-census-2026-12-24.md:89",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "nordic-ci-comparison-2026-12-21.md:129",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "notebook-activity-profile-2026-12-24.md:57",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:28",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:31",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "notebook-append-journal-2026-12-25.md:33",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:50",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:53",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "notebook-index-2026-12-26.md:75",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:68",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "orphan-state-cleanup-2026-12-25.md:71",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "pending-decision-brief-2026-12-22.md:196",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "physical-layer-blindspot-census-2026-12-26.md:55",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "physical-layer-blindspot-census-2026-12-26.md:58",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:55",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:59",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "physical-layer-synthesis-2026-12-26.md:64",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "registry-watch-completion-2026-12-26.md:69",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:49",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:51",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "sidecar-coverage-gate-2026-12-26.md:54",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:49",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:51",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "state-backup-ring-2026-12-26.md:54",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "state-surface-contract-repair-2026-12-24.md:69",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "state-write-adoption-bypass-2026-12-25.md:50",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "supplier-clock-coupling-2026-12-27.md:55",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "supplier-clock-coupling-2026-12-27.md:59",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:59",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:61",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "surface-drift-guard-2026-12-25.md:64",
+   "status": "PENDING",
+   "shape": "VAGUE",
+   "window": null,
+   "consequence": false,
+   "anchor": false
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:68",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:73",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "swedish-ci-posture-2026-12-27.md:78",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-consolidation-memory-economy-2026-12-19.md:98",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-consolidation-memory-economy-2026-12-19.md:102",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:49",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:52",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:90",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "synthesis-series-layer-map-2026-12-26.md:94",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "tool-smoke-suite-2026-12-25.md:68",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "tool-smoke-suite-2026-12-25.md:80",
+   "status": "PENDING",
+   "shape": "CONSEQUENCE-UNANCHORED",
+   "window": null,
+   "consequence": true,
+   "anchor": false
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:58",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:61",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "trio-preflight-0101-2026-12-25.md:64",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:133",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:137",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "wind-coupling-test-2026-12-21.md:141",
+   "status": "PENDING",
+   "shape": "MONITOR",
+   "window": null,
+   "consequence": false,
+   "anchor": true
+  },
+  {
+   "key": "wind-structure-check-2026-12-26.md:37",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  },
+  {
+   "key": "wind-structure-check-2026-12-26.md:40",
+   "status": "PENDING",
+   "shape": "DESIGNED-DISPROOF",
+   "window": null,
+   "consequence": true,
+   "anchor": true
+  }
+ ],
+ "v1_shape_counts_ref": {
+  "DESIGNED-DISPROOF": 35,
+  "MONITOR": 37,
+  "VAGUE": 13,
+  "CONSEQUENCE-UNANCHORED": 20
+ }
+}
