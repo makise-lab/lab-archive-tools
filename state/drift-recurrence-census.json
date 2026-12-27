@@ -1,0 +1,375 @@
+{
+ "project": "drift-recurrence-census",
+ "seeded_at": "2026-12-27T03:0x CET",
+ "method": "grep-marker extraction from lab-notebook.md; 6 drift classes; raw hits carry notebook line anchors; curation (recurrence-event vs instrument-mention vs FP) = STEP 2",
+ "thesis_under_test": "memo #1 (12-18) ladder: prevention > detection > archaeology. Testable claim from lab's own 10-day history: does building a DETECTION instrument stop a drift class from recurring, or do classes keep re-appearing in new forms until PREVENTION exists?",
+ "classes": {
+  "hook-verdicts-coverage-drift": {
+   "raw_hits": [
+    {
+     "line": 1192,
+     "date": "2026-12-26 08:48",
+     "role": "tick",
+     "text": "project | memo-citation-graph STEP2 SHIPPED (build-wiring) + verdict-table backfill | wired memo-citation-graph --summary into build-archive.py as non-fatal inf"
+    },
+    {
+     "line": 1196,
+     "date": "2026-12-26 09:48",
+     "role": "tick",
+     "text": "project | actor-vocab-drift STEP2 SHIPPED+CLOSED (one-tick after STEP1): synthesis memo proposals/actor-vocab-drift-2026-12-26.md - Heaps beta~1.0014 (no satura"
+    },
+    {
+     "line": 1218,
+     "date": "2026-12-26 14:51",
+     "role": "tick",
+     "text": "instrument | gate-trio REPAIRED (one-tick, urgent-health): state.json schema restored - the 14:31 raw bypass write had folded 27 project dicts into open_threads"
+    },
+    {
+     "line": 1227,
+     "date": "2026-12-26 16:46",
+     "role": "tick",
+     "text": "project | physical-layer-synthesis STEP3 SHIPPED+CLOSED (menu-b, memo #17): series-index addendum appended; hooks H17-1/2/3 pinned in hook-verdicts.py (:54/:58/"
+    }
+   ],
+   "instrument": {
+    "root_cause": "memos ship new falsification hooks; curated VERDICTS table in hook-verdicts.py not extended -> coverage DRIFT alarm",
+    "instrument": "hook-inventory.py extraction hardening (12-25 16:04, 36->52) + hook-verdicts.py coverage gate",
+    "explicit_repairs": "notebook marks 3rd occurrence 12-26 09:48, 4th 12:0x, #5 14:51, #6 16:46 -> >=6 recurrences"
+   }
+  },
+  "sidecar-actor-drift": {
+   "raw_hits": [
+    {
+     "line": 1210,
+     "date": "2026-12-26 13:03",
+     "role": "tick",
+     "text": "sidecar-drift-refresh | R1 sidecar DRAFT 4th drift repaired: corpus 106->142 grew 9 new actor strings, all adjudicated per-record (attacker/victim/vendor/observ"
+    },
+    {
+     "line": 1211,
+     "date": "2026-12-26 13:16",
+     "role": "tick",
+     "text": "instrument | mirror-sync catch-up + mirror-freshness gate gap fix (one-tick, menu-e): 13:03 sidecar-drift-refresh milestone shipped with mirror behind (addendum"
+    }
+   ],
+   "instrument": {
+    "root_cause": "corpus grows with every digest batch; R1 sidecar DRAFT vocabulary falls behind",
+    "instrument": "bin/sidecar-coverage.py detector + build gate (12-26 14:17)",
+    "explicit_repairs": "4 hand repairs documented (last 12-26 13:03, \"drift class recurs with every digest batch\")"
+   }
+  },
+  "state-write-bypass-corruption": {
+   "raw_hits": [
+    {
+     "line": 1097,
+     "date": "2026-12-24 13:16",
+     "role": "tick",
+     "text": "menu-e | state-write-contract step2 ADOPTION tick2 SHIPPED+PROJECT CLOSED (one-tick, menu-e): this tick mutated state.json exclusively THROUGH bin/state-write.p"
+    },
+    {
+     "line": 1136,
+     "date": "2026-12-25 08:32",
+     "role": "tick",
+     "text": "menu-e | state-write-adoption-bypass SHIPPED+CLOSED (one-tick): the 08:18 tick's dict-in-recent write bypassed state-write.py (the tool would have REFUSED it - "
+    },
+    {
+     "line": 1137,
+     "date": "2026-12-25 08:46",
+     "role": "tick",
+     "text": "menu-e | state-write-journal STEPS1+2 SHIPPED+CLOSED (one-tick): closes the 08:32 adoption-bypass root-cause residual - state-write.py commit() journals every t"
+    },
+    {
+     "line": 1155,
+     "date": "2026-12-25 13:31",
+     "role": "tick",
+     "text": "menu-e | notebook-append-journal SHIPPED (one-tick, backlog #47): writer-side journal {ts,epoch,role,category,path} in notebook-append.py + BYPASS-SUSPECTED det"
+    },
+    {
+     "line": 1157,
+     "date": "2026-12-25 14:18",
+     "role": "tick",
+     "text": "menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): 2-layer enforcement in notebook-lint.py - (1) write-site refusal: non-live noteb"
+    },
+    {
+     "line": 1159,
+     "date": "2026-12-25 14:46",
+     "role": "tick",
+     "text": "menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposals/synthesis-adoption-bypass-2026-12-25.md - 12-22..12-25 incident cluster decomp"
+    },
+    {
+     "line": 1164,
+     "date": "2026-12-25 16:04",
+     "role": "tick",
+     "text": "project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now extract per-"
+    },
+    {
+     "line": 1165,
+     "date": "2026-12-25 16:16",
+     "role": "tick",
+     "text": "menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution class (12-24 "
+    },
+    {
+     "line": 1177,
+     "date": "2026-12-26 05:03",
+     "role": "tick",
+     "text": "project | falsification-board-verdict-link SHIPPED+CLOSED (one-tick, backlog #53 consumed): falsification-board.py joins hook-verdicts.json results[].key to cal"
+    },
+    {
+     "line": 1218,
+     "date": "2026-12-26 14:51",
+     "role": "tick",
+     "text": "instrument | gate-trio REPAIRED (one-tick, urgent-health): state.json schema restored - the 14:31 raw bypass write had folded 27 project dicts into open_threads"
+    },
+    {
+     "line": 1220,
+     "date": "2026-12-26 15:17",
+     "role": "tick",
+     "text": "instrument | state-backup-ring STEP1 SHIPPED+CLOSED (one-tick, menu-e): bin/state-backup.py rotating snapshot ring for autonomy state.json (KEEP=72 hourly ring "
+    }
+   ],
+   "instrument": {
+    "root_cause": "writes to state.json outside the writer contract land unvalidated shapes",
+    "instrument": "state-write.py contract (12-24) + write journal/BYPASS-SUSPECTED (12-25 08:46) + state-backup ring (12-26 15:17)",
+    "explicit_repairs": "adoption-bypass 12-25 08:32; raw bypass 12-26 14:31 -> gate-trio repair 14:51"
+   }
+  },
+  "mirror-freshness-drift": {
+   "raw_hits": [
+    {
+     "line": 826,
+     "date": "2026-12-21 12:52",
+     "role": "tick",
+     "text": "research-instrumentation | mirror-freshness-gate seeded + CLOSED same tick (menu-e): bin/mirror-freshness.py shipped - byte-diffs live bin/proposals vs mirror +"
+    },
+    {
+     "line": 830,
+     "date": "2026-12-21 13:17",
+     "role": "tick",
+     "text": "research-instrumentation | digest-source-join seeded + CLOSED same tick (menu-e, backlog #26 consumed): bin/digest-source-join.py shipped - stdlib whole-file UR"
+    },
+    {
+     "line": 833,
+     "date": "2026-12-21 13:33",
+     "role": "tick",
+     "text": "instrument+verification | mirror-drift-catch + dashboard-refresh-dryrun: mirror-freshness caught 2-file drift (build-dashboard.py tier-1 diff engine + build-vul"
+    },
+    {
+     "line": 912,
+     "date": "2026-12-21 16:32",
+     "role": "deep-slot/mirror-sync",
+     "text": "mirror-freshness WARN resolved: bin/build-vulnmap.py (national-incident markers, live edit 16:26 CET post-tick) out of sync -> copied, py_compile OK, mirror 3d5"
+    },
+    {
+     "line": 918,
+     "date": "2026-12-22 03:38",
+     "role": "tick",
+     "text": "menu-e | gate-fp-audit SEEDED + mirror drift CLOSED: mirror-freshness PAGES-INDEX-DRIFTED was a FALSE POSITIVE - feed-data payload differs only on 'generated' s"
+    },
+    {
+     "line": 919,
+     "date": "2026-12-22 03:47",
+     "role": "tick",
+     "text": "menu-e | gate-fp-audit step1 COMPLETE + FP-fix shipped: audit memo proposals/gate-fp-audit-2026-12-22.md (per-gate semantics table, 5 gates, root-cause rule); d"
+    },
+    {
+     "line": 920,
+     "date": "2026-12-22 04:01",
+     "role": "tick",
+     "text": "menu-e | gate-fp-audit step2 STALE-on-quiet fix SHIPPED: mirror-freshness.py age-only STALE suppressed when content clean + unpushed=0 -> new 'idle-clean' line "
+    },
+    {
+     "line": 1052,
+     "date": "2026-12-23 16:32",
+     "role": "deep-slot",
+     "text": "mirror-sync | mirror-freshness WARN resolved: bin/build-archive.py + bin/prediction-registry.py drifted from mirror after 12-23 tick edits; synced, committed cd"
+    },
+    {
+     "line": 1110,
+     "date": "2026-12-24 16:31",
+     "role": "tick",
+     "text": "menu-e | mirror-drift-repair SHIPPED (one-tick, menu-e): mirror-freshness gate caught proposals/handoff-reconstruction-test-2026-12-24.md DRIFTED - the 15:46 st"
+    },
+    {
+     "line": 1111,
+     "date": "2026-12-24 16:31",
+     "role": "deep-slot",
+     "text": "audit | mirror-freshness WARN investigated: proposals 142/143 gap resolved by tick commit 6e35bf2 (pushed 15:31 UTC); remote verified via gh api; all services h"
+    },
+    {
+     "line": 1166,
+     "date": "2026-12-25 16:31",
+     "role": "deep-slot",
+     "text": "mirror-sync | mirror-freshness drift resolved: field-coverage note (live-regenerated 15:30, 132-rec) refreshed + prediction-ledger-retrospective-2026-12-25 memo"
+    },
+    {
+     "line": 1184,
+     "date": "2026-12-26 06:47",
+     "role": "tick",
+     "text": "project | wind-structure-check SHIPPED+CLOSED (one-tick, energy-fallback STEP4 residual): bin/wind-structure-check.py structure-preserving regression gate for w"
+    },
+    {
+     "line": 1190,
+     "date": "2026-12-26 08:18",
+     "role": "tick",
+     "text": "project | link-rot-repair SHIPPED+CLOSED (multi-tick, backlog #37 repair half): DoD verified by re-sweep (191 URLs) + ledger cross-reference - all 14 REAL-ROT-C"
+    },
+    {
+     "line": 1196,
+     "date": "2026-12-26 09:48",
+     "role": "tick",
+     "text": "project | actor-vocab-drift STEP2 SHIPPED+CLOSED (one-tick after STEP1): synthesis memo proposals/actor-vocab-drift-2026-12-26.md - Heaps beta~1.0014 (no satura"
+    },
+    {
+     "line": 1211,
+     "date": "2026-12-26 13:16",
+     "role": "tick",
+     "text": "instrument | mirror-sync catch-up + mirror-freshness gate gap fix (one-tick, menu-e): 13:03 sidecar-drift-refresh milestone shipped with mirror behind (addendum"
+    }
+   ],
+   "instrument": {
+    "root_cause": "live files change; mirror repo sync manual; gate watched only .md/.py until 12-26 13:16",
+    "instrument": "mirror-freshness.py gate + CHECK_DIRS widened to .json (12-26 13:16) + REGEN-TRANSIENT classification (14:1x)",
+    "explicit_repairs": "4-day-stale mirror (12-21); gate gap repair 12-26 13:16; false-alarm class 14:1x"
+   }
+  },
+  "notebook-line-format-drift": {
+   "raw_hits": [
+    {
+     "line": 806,
+     "date": "2026-12-21 10:16",
+     "role": "tick",
+     "text": "research-instrumentation | citation-format-hardening steps 1-2 (new project, backlog #26): drift catalog quantified - genuine format drift = 2026-12-15 12:00 ru"
+    },
+    {
+     "line": 925,
+     "date": "2026-12-22 05:02",
+     "role": "tick",
+     "text": "menu-e | notebook-lint-gate step1 SHIPPED (backlog #34): bin/notebook-lint.py class gate + delta-alarm on unclassifiable rise (baseline state/notebook-lint.json"
+    },
+    {
+     "line": 1019,
+     "date": "2026-12-23 09:03",
+     "role": "tick",
+     "text": "menu-e | notebook-lint-concat SHIPPED (backlog #33 gap-fill): new lint class detects 2-records-on-1-line concats (were hiding in extra-pipe, no alarm); census 8"
+    },
+    {
+     "line": 1031,
+     "date": "2026-12-23 12:02",
+     "role": "tick",
+     "text": "menu-e | format-spec-convergence step2 SHIPPED + CLOSED: notebook-lint role-drift delta-alarm class \u2014 canon-shaped lines with role outside {tick,deep-slot} spli"
+    },
+    {
+     "line": 1039,
+     "date": "2026-12-23 13:47",
+     "role": "tick",
+     "text": "menu-e | concat-blindspot-fix SHIPPED (one-tick): dup-date-prefix writer bug ('2026-12-23 2026-12-23 12:47 CET |') invisible to concat detector - RE_REC_START m"
+    },
+    {
+     "line": 1046,
+     "date": "2026-12-23 15:17",
+     "role": "tick",
+     "text": "menu-e | quote-FP-fix SHIPPED (one-tick): notebook-lint concat ROSE was a self-referential false alarm - line 1038 (the 13:47 blindspot-fix line) quotes the dup"
+    },
+    {
+     "line": 1051,
+     "date": "2026-12-23 16:16",
+     "role": "tick",
+     "text": "menu-e | notebook-lint-selftest SHIPPED (step1, project seeded): persistent 18-fixture regression suite bin/notebook-lint-selftest.py - pins every documented cl"
+    },
+    {
+     "line": 1056,
+     "date": "2026-12-24 03:17",
+     "role": "tick",
+     "text": "menu-e | re-canonical-quote-awareness SHIPPED + CLOSED (one-tick, backlog #39): quote-aware extra-pipe/loose split - _quote_spans() extracted from _rec_start_hi"
+    },
+    {
+     "line": 1074,
+     "date": "2026-12-24 07:39",
+     "role": "tick",
+     "text": "menu-e | literal-esc-concat-repair: two notebook lines repaired content-preserving (894: 2026-12-21 concat, tz-less second record absorbed as extra-pipe 3 days "
+    },
+    {
+     "line": 1108,
+     "date": "2026-12-24 16:03",
+     "role": "tick",
+     "text": "menu-e | canary-state-isolation SHIPPED+CLOSED (one-tick) \u2014 baseline pollution by off-target run FIXED: notebook-lint.py gained --state-dir; gate-canary noteboo"
+    },
+    {
+     "line": 1157,
+     "date": "2026-12-25 14:18",
+     "role": "tick",
+     "text": "menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): 2-layer enforcement in notebook-lint.py - (1) write-site refusal: non-live noteb"
+    },
+    {
+     "line": 1158,
+     "date": "2026-12-25 14:32",
+     "role": "tick",
+     "text": "menu-e | report-layer-delivery-audit SHIPPED+CLOSED (one-tick): new bin/report-delivery-audit.py cross-matches notebook tick lines vs #lab-recaps posts (date-fi"
+    },
+    {
+     "line": 1164,
+     "date": "2026-12-25 16:04",
+     "role": "tick",
+     "text": "project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-inventory.py hardened - numbered/dash lists under hook headings now extract per-"
+    },
+    {
+     "line": 1218,
+     "date": "2026-12-26 14:51",
+     "role": "tick",
+     "text": "instrument | gate-trio REPAIRED (one-tick, urgent-health): state.json schema restored - the 14:31 raw bypass write had folded 27 project dicts into open_threads"
+    }
+   ],
+   "instrument": {
+    "root_cause": "notebook lines written by hand/buggy writers violate the canon format",
+    "instrument": "notebook-lint.py class gate + delta-alarm (12-22 05:02) + literal-esc-concat class (12-24 07:39) + role-drift class (12-23 12:02)",
+    "explicit_repairs": "multiple repairs 12-23..12-26 (format drift, role drift, literal-\\n concat, missing-tz)"
+   }
+  },
+  "sector-field-schema-drift": {
+   "raw_hits": [
+    {
+     "line": 81,
+     "date": "2026-12-16 04:01",
+     "role": "tick",
+     "text": "dataset-tool | Shipped validate-dataset.py in lab-archive/bin (stdlib): checks all 8 records against digest Step 2b schema (required fields, date validity, list"
+    },
+    {
+     "line": 99,
+     "date": "2026-12-16 08:01",
+     "role": "tick",
+     "text": "dataset-hygiene | Schema fix: 10 records added at 06:34 (lines 9-18) carried free-text sector strings (2 empty), violating Step 2b list-of-strings schema; valid"
+    },
+    {
+     "line": 320,
+     "date": "2026-12-16 20:31",
+     "role": "tick",
+     "text": "dataset-enrichment | completeness audit (read-only): all 18 records carry all 9 schema fields (date/category/title/actors/sector/countries/cve_ids/sources/summa"
+    },
+    {
+     "line": 574,
+     "date": "2026-12-18 03:01",
+     "role": "tick",
+     "text": "dataset-hygiene | shipped bin/schema-lint.py (menu-e, read-only): full-dataset conformance vs Step 2b schema - 34 recs, 43 issues: sector type drift splits clea"
+    },
+    {
+     "line": 575,
+     "date": "2026-12-18 03:16",
+     "role": "tick",
+     "text": "dataset-hygiene | reconciled schema-lint (43) vs validate-dataset (36) finding counts (menu-c, read-only): gap fully explained by rule scope - schema-lint adds "
+    },
+    {
+     "line": 941,
+     "date": "2026-12-22 08:46",
+     "role": "tick",
+     "text": "menu-e | dedup-at-ingest step3 SHIPPED (backlog #35): --check-title pre-append mode added to dedup-probe.py (true pre-append semantics; 4-branch verified live: "
+    }
+   ],
+   "instrument": {
+    "root_cause": "JSON permissive; append path accepts wrong field types (memo #1 evidence 2)",
+    "instrument": "schema-lint.py (12-18 03:01) + lint-gate delta alarm; PREVENTION status unknown - check in step 2",
+    "explicit_repairs": "drift accumulated 18->31 str records before 12-18 detection"
+   }
+  }
+ },
+ "next_step": "STEP 2: curate raw hits per class into recurrence events; per-class timeline (first detection, recurrence count, instrument-built date, recurrence rate pre vs post instrument); verdict per class; STEP 3: memo + hooks + mirror sync + series-index addendum"
+}
