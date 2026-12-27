@@ -107,3 +107,36 @@ adjudicated non-hook lines was re-read as load-bearing in this audit.
 
 Recommendation unchanged and sharpened: until block-level keying + widened
 vocabulary land, cite the >=64% floor, never the shape_counts table.
+
+
+---
+
+## Addendum — hook-lifecycle-behavior-audit step 2 (2026-12-27 11:2x CET)
+
+The shape-vs-outcome question this memo raised was tested on the RESOLVED
+set (the 10 non-live verdicts that reached a terminal status; the 27
+EXTRACTION-FP rows carry no hook semantics). All 10 hand-classified under
+the taxonomy above; full table in state/hook-lifecycle-step2-shapes.json.
+
+Result: 9/10 (90%) DESIGNED-DISPROOF, 1/10 MONITOR (alarm-yield:147,
+"watch for X" phrasing). Two findings carry:
+
+- S1 — the resolved set's designed-disproof share (90%) sits ABOVE the
+  >=64% confirmed floor on the live set. Selection effect hypothesis:
+  hooks that reach resolution are disproportionately the ones with crisp
+  kill criteria (vague hooks neither fire nor get adjudicated away). Not
+  measured on the live set, but consistent with H27-1's direction.
+- S2 — shape does NOT discriminate OUTCOME at n=10: outcomes distribute
+  ~uniformly across the designed-disproof rows (5 FIRED / 2 PARTIAL /
+  1 ADJACENT / 1 NOT-FIRED / 1 SUPERSEDED), and the single MONITOR row
+  FIRED. LIMIT: n=10, one row superseded pre-resolution.
+
+Also recorded: S3 — 8/10 resolved hooks target lab-instrument/wiring
+claims (ledger, gates, probes, guards, state writes) vs 2 corpus/world
+claims; shape-vs-outcome inference from this set generalizes to
+instrument claims only. S4 — supersession is its own terminal class and
+must be counted in any future lifecycle analysis.
+
+Aging comparison (the other half of the lifecycle question) stays blocked
+until fleet age >=30d (~2027-01-20; state/hook-lifecycle-census.json B).
+

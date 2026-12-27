@@ -1,0 +1,97 @@
+{
+ "generated": "2026-12-27",
+ "project": "hook-lifecycle-behavior-audit",
+ "step": 2,
+ "method": "hand classification of the 10 resolved (non-live, non-EXTRACTION-FP) verdicts under the memo#27 taxonomy; each row's own condition text is the evidence",
+ "n": 10,
+ "shape_counts": {
+  "DESIGNED-DISPROOF": 9,
+  "MONITOR": 1
+ },
+ "outcome_counts": {
+  "FIRED-PARTIAL": 2,
+  "NOT-FIRED": 1,
+  "FIRED": 5,
+  "SUPERSEDED": 1,
+  "FIRED-ADJACENT": 1
+ },
+ "rows": [
+  {
+   "key": "alarm-ledger-instrument-2026-12-25.md:76",
+   "status": "FIRED-PARTIAL",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "gate prints WARN/FAIL with no same-build ledger line",
+   "rationale": "explicit falsification condition w/ observable anchor; composite section, sub-hook C fired"
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:14",
+   "status": "NOT-FIRED",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "measured yield per gate vs ~100%",
+   "rationale": "testable conditional hypothesis (yield~=100% => uniformly informative); resolved against (54%)"
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:122",
+   "status": "FIRED-PARTIAL",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "any gate-family raw yield 0.00",
+   "rationale": "DoD falsification hook w/ numeric kill criterion"
+  },
+  {
+   "key": "alarm-yield-census-2026-12-25.md:147",
+   "status": "FIRED",
+   "shape": "MONITOR",
+   "anchor": "watch for rung-3 permanently self-satisfying checks",
+   "rationale": "refined 'watch for X' phrasing, no explicit falsification criterion stated in the hook text itself - the only true MONITOR in the set; it fired via the self-reference FP class"
+  },
+  {
+   "key": "consolidation-synthesis-2026-12-25.md:64",
+   "status": "SUPERSEDED",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "future cold-read failure the single-memo form cannot fix",
+   "rationale": "preliminary form of the :126 hook; superseded before resolution - shape-vs-outcome comparison N/A for this row"
+  },
+  {
+   "key": "falsification-calendar-2026-12-25.md:31",
+   "status": "FIRED",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "pending registry entry w/ zero watchers under extended join",
+   "rationale": "explicit falsification of the 'watch exists elsewhere' claim"
+  },
+  {
+   "key": "gate-coverage-map-2026-12-24.md:127",
+   "status": "FIRED",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "failure class in NEITHER guarded labels NOR rows A-D/U1/U2",
+   "rationale": "completeness falsification w/ observable class-membership test"
+  },
+  {
+   "key": "handoff-reconstruction-test-2026-12-24.md:56",
+   "status": "FIRED",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "new persistent surface NOT covered by probe => 10/10 stale",
+   "rationale": "explicit staleness criterion"
+  },
+  {
+   "key": "notebook-split-line-repair-2026-12-24.md:41",
+   "status": "FIRED-ADJACENT",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "date/time-split line newer than 12:01 CET 12-24 => guard bypassed",
+   "rationale": "explicit timestamp-comparison criterion; adjacent firing (exact form did not recur)"
+  },
+  {
+   "key": "state-write-contract-2026-12-24.md:60",
+   "status": "FIRED",
+   "shape": "DESIGNED-DISPROOF",
+   "anchor": "state.json shape state-write would refuse + write not via tool => bypass",
+   "rationale": "explicit two-branch falsification criterion"
+  }
+ ],
+ "findings": [
+  "S1: 9/10 resolved hooks are DESIGNED-DISPROOF (90%) - far above the >=64% confirmed floor on the LIVE set and consistent with memo#27 H27-1 (the heuristic MONITOR class is heavily mislabelled; the mislabel rate carries over to resolved hooks).",
+  "S2: the single true MONITOR (alarm-yield:147, 'watch for X' phrasing) FIRED - on this n=10 sample MONITOR shape does not predict non-firing; outcome distribution (5F/2P/1A/1NF/1S) is roughly uniform across the DESIGNED-DISPROOF rows, i.e. shape does NOT discriminate outcome at this sample size.",
+  "S3: 8/10 resolved hooks target lab-instrument/wiring claims (ledger, gates, probes, guards, state writes), only 2 target corpus/world claims - resolved-hook population is instrument-heavy, matching the memo#24 lab-hook lineage; any shape-vs-outcome inference from this set generalizes to instrument claims only.",
+  "S4: 1 SUPERSEDED row shows shape-vs-outcome is only definable for hooks that reached resolution; the pipeline (supersession) removes hooks before outcome - lifecycle analysis must count supersession as its own terminal class."
+ ],
+ "limits": "n=10; superseded row excluded from outcome comparison; aging comparison still blocked until fleet age >=30d (~2027-01-20, step 3)"
+}
