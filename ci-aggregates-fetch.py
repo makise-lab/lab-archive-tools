@@ -40,6 +40,15 @@ Sources:
 
 Idempotent: rows whose dedup key already exists are skipped; the file is
 append-only and never rewritten. Stdlib only. Exit 0 = clean run + validation.
+
+Revision refresh (2026-12-28, ec-recovery-backfill step2): the dedup key
+carries a revision suffix (default 1; legacy rows carry no field). A
+record_type 'partial' observation whose VALUE changed since the last
+retrieval is APPENDED as revision 2, 3, ... instead of being dedup-skipped,
+so the frozen stale value and the refresh both survive in the append-only
+file. Consumers select by latest retrieved_utc (wind-coupling.load_series
+already implements last-wins). Value-unchanged refreshes still dedup-skip:
+coverage drift alone does not justify a new row.
 """
 import datetime
 import json
@@ -107,7 +116,40 @@ def dedup_key(o):
     return (
         o.get("source"), o.get("table"), o.get("variable_code"),
         o.get("period_start"), o.get("record_type"),
+        # revision suffix (2026-12-28): refreshed partial-month observations
+        # append as rev 2, 3, ...; rows without the field -> 1, so keys are
+        # backward-compatible with the pre-revision file.
+        o.get("revision", 1),
     )
+
+
+def load_latest_by_identity():
+    """identity -> (value, revision, retrieved_utc) for non-catalog rows.
+
+    identity = dedup key minus the revision suffix, i.e.
+    (source, table, variable_code, period_start, record_type). Used by the
+    partial-month refresh path in fetch_wind_monthly.
+    """
+    latest = {}
+    if not os.path.exists(OUT):
+        return latest
+    with open(OUT, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                o = json.loads(line)
+            except Exception:  # noqa: BLE001 - malformed legacy line: skip
+                continue
+            if o.get("record_type") == "catalog":
+                continue
+            k = dedup_key(o)
+            ident, rev = k[:5], k[5]
+            prev = latest.get(ident)
+            if prev is None or rev >= prev[1]:
+                latest[ident] = (o.get("value"), rev, o.get("retrieved_utc") or "")
+    return latest
 
 
 def fetch_scb(retrieved):
@@ -562,6 +604,7 @@ def fetch_wind_monthly(retrieved):
     import calendar
     now = datetime.datetime.now(datetime.timezone.utc)
     y, m = now.year, now.month
+    latest = load_latest_by_identity()  # for the partial-refresh path
     months = []
     for k in range(12, 0, -1):
         months.append(_month_add(y, m, -k) + ("series",))
@@ -597,7 +640,9 @@ def fetch_wind_monthly(retrieved):
         load_gwh = round(load_mw * factor, 1)
         share = round(wind_gwh / load_gwh * 100.0, 1) if load_gwh else None
         tag = "%04d-%02d" % (yy, mm)
-        exp_pts = full_days * (60 // im)
+        exp_pts = full_days * (1440 // im)  # pts/day = minutes-per-day / interval
+        # (was 60 // im = points per HOUR mislabelled as per-day; caught by
+        # rev-2 note '2583/124 pts' 2026-12-28, cf. 12-21 row '744/31')
         cov = " coverage %d/%d pts (P%dM)" % (len(rows), exp_pts, im)
         note = ("ISE modeled reconstruction, national only (no zone split);"
                 + cov)
@@ -616,15 +661,156 @@ def fetch_wind_monthly(retrieved):
             "notes": note,
         }
         vc = "energy-charts/%s/se-national"
-        out.append(dict(base, variable_code=vc % "wind-energy" + res_suffix,
-                        value=wind_gwh, unit="GWh"))
-        out.append(dict(base, variable_code=vc % "load" + res_suffix,
-                        value=load_gwh, unit="GWh"))
+        rows_out = [
+            dict(base, variable_code=vc % "wind-energy" + res_suffix,
+                 value=wind_gwh, unit="GWh"),
+            dict(base, variable_code=vc % "load" + res_suffix,
+                 value=load_gwh, unit="GWh"),
+        ]
         if share is not None:
-            out.append(dict(base,
-                            variable_code=vc % "wind-share" + res_suffix,
-                            value=share, unit="%"))
+            rows_out.append(dict(base,
+                                 variable_code=vc % "wind-share" + res_suffix,
+                                 value=share, unit="%"))
+        if rtype == "partial":
+            # Refresh path (2026-12-28): if the same-identity observation
+            # already exists with a DIFFERENT value, append as rev N+1
+            # instead of letting main()'s dedup skip freeze the stale value.
+            # Value-unchanged -> no tag -> dedup skip as before.
+            for r in rows_out:
+                ident = (r["source"], r["table"], r["variable_code"],
+                         r["period_start"], r["record_type"])
+                prev = latest.get(ident)
+                if prev is not None and prev[0] != r["value"]:
+                    r["revision"] = prev[1] + 1
+                    r["notes"] += ("; rev-%d refresh (prev value %s "
+                                   "retrieved %s)"
+                                   % (r["revision"], prev[0], prev[2][:10]))
+        out.extend(rows_out)
     return out
+
+
+SCB_EO_PRODURL = ("https://api.scb.se/OV0104/v1/doris/sv/ssd/EN/"
+                  "EN0108/EN0108A/Elprod")
+SCB_EO_URL = ("https://api.scb.se/OV0104/v1/doris/sv/ssd/EN/"
+              "EN0108/EN0108A/ElEO")
+
+
+def _scb_month_to_tag(period):
+    """'2026M10' -> '2026-10'; None if shape unexpected."""
+    try:
+        y, m = period.split("M")
+        return "%04d-%02d" % (int(y), int(m))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def fetch_wind_monthly_scb_fallback(retrieved):
+    """SCB EN0108 fallback for the national wind/load lane (energy-charts
+    outage branch; verified live 2026-12-26, see
+    proposals/energy-data-fallback-2026-12-26.md).
+
+    wind-energy: Elprod 'Vindkraft' GWh (ContentsCode 000004DF).
+    load:        ElEO 'Användning' summed over SE1-SE4 (ContentsCode
+                 00000023) - consumption, closest SCB analogue to EC 'load'.
+    wind-share:  Vindkraft / (Användning sum) * 100, internally consistent.
+
+    Rows reuse the energy-charts variable_code scheme with source
+    'scb-fallback' + a distinct table, so (a) the dedup key keeps them
+    separate from EC rows (append-only, never overwrites), and (b)
+    wind-coupling.py consumes them unmodified (last-wins by retrieved_utc).
+    SCB monthly lags ~2 months, so recent months are simply absent - never
+    fabricated. Legacy DORIS filter shape (modern selection shape 400s).
+    """
+    wind = {}
+    j = get_json(SCB_EO_PRODURL, {
+        "query": [
+            {"code": "Produktionsslag", "selection": {"filter": "item",
+                                                      "values": ["Vindkraft"]}},
+            {"code": "ContentsCode", "selection": {"filter": "item",
+                                                   "values": ["000004DF"]}},
+            {"code": "Tid", "selection": {"filter": "all", "values": ["*"]}},
+        ],
+        "response": {"format": "json"},
+    })
+    for row in j.get("data", []):
+        key = row.get("key", [])
+        vals = row.get("values", [])
+        if len(key) < 2 or not vals:
+            continue
+        tag = _scb_month_to_tag(str(key[1]))
+        if tag is None:
+            continue
+        try:
+            v = float(vals[0])
+        except (TypeError, ValueError):
+            continue
+        wind[tag] = v
+    load = {}
+    j2 = get_json(SCB_EO_URL, {
+        "query": [
+            {"code": "ProdAnv", "selection": {"filter": "item",
+                                              "values": ["Användning"]}},
+            {"code": "Elomrade", "selection": {"filter": "all",
+                                               "values": ["*"]}},
+            {"code": "ContentsCode", "selection": {"filter": "item",
+                                                   "values": ["00000023"]}},
+            {"code": "Tid", "selection": {"filter": "all", "values": ["*"]}},
+        ],
+        "response": {"format": "json"},
+    })
+    for row in j2.get("data", []):
+        key = row.get("key", [])
+        vals = row.get("values", [])
+        if len(key) < 3 or not vals:
+            continue
+        tag = _scb_month_to_tag(str(key[2]))
+        if tag is None:
+            continue
+        try:
+            v = float(vals[0])
+        except (TypeError, ValueError):
+            continue
+        load[tag] = load.get(tag, 0.0) + v
+    out = []
+    note = ("SCB fallback (energy-charts outage): wind=EN0108A/Elprod "
+            "Vindkraft, load=EN0108A/ElEO Anvandning SE1-4 sum; SCB "
+            "metered statistics, ~2mo lag, recent months absent by design")
+    base = {
+        "source": "scb-fallback",
+        "table": "EN0108/EN0108A",
+        "frequency": "monthly",
+        "retrieved_utc": retrieved,
+        "record_type": "series",
+        "notes": note,
+    }
+    for tag, wg in sorted(wind.items()):
+        lg = round(load.get(tag, 0.0), 1)
+        out.append(dict(base, variable_code="energy-charts/wind-energy/se-national",
+                        period_start=tag, period_end=tag,
+                        value=round(wg, 1), unit="GWh", url=SCB_EO_PRODURL))
+        if lg:
+            out.append(dict(base, variable_code="energy-charts/load/se-national",
+                            period_start=tag, period_end=tag,
+                            value=lg, unit="GWh", url=SCB_EO_URL))
+            share = round(wg / lg * 100.0, 1)
+            out.append(dict(base,
+                            variable_code="energy-charts/wind-share/se-national",
+                            period_start=tag, period_end=tag,
+                            value=share, unit="%", url=SCB_EO_URL))
+    return out
+
+
+def fetch_wind_monthly_with_fallback(retrieved):
+    """Primary energy-charts path; on failure, the SCB EN0108 fallback.
+    Non-destructive: the fallback only APPENDS rows (distinct dedup keys);
+    existing EC rows are never touched. Logged to stderr so a build ledger
+    shows when the fallback fired."""
+    try:
+        return fetch_wind_monthly(retrieved)
+    except Exception as e:  # noqa: BLE001
+        sys.stderr.write("energy-charts primary failed (%s); "
+                         "trying SCB EN0108 fallback\n" % e)
+        return fetch_wind_monthly_scb_fallback(retrieved)
 
 
 def validate():
@@ -662,7 +848,8 @@ def main():
                      ("svk-ckan", fetch_svk),
                      ("svk-flows-daily", fetch_svk_flows_daily),
                      ("svk-reserves-monthly", fetch_svk_reserves_monthly),
-                     ("energy-charts-wind-monthly", fetch_wind_monthly)):
+                     ("energy-charts-wind-monthly",
+                      fetch_wind_monthly_with_fallback)):
         try:
             rows = fn(retrieved)
             added = 0
