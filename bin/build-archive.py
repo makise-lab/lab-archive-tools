@@ -2515,7 +2515,7 @@ def main():
     except Exception as _e5:
         print('ledger-5k: WARN %s' % _e5)
 
-    # event-horizon line (wired 2026-12-28 ~10:4x CET tick, project
+    # event-horizon line (wired 2026-12-28 ~10:3x CET tick, project
     # event-horizon-watch STEP2): nearest pending watch conditions across
     # all sources in one line - the 'what is coming next' answer without
     # re-deriving it per tick. Non-fatal (ledger-census pattern).
