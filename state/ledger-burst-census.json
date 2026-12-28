@@ -1,0 +1,68 @@
+{
+ "generated": "2026-12-28T07:01:31Z",
+ "project": "ledger-burst-forensics",
+ "step": 1,
+ "corpus": {
+  "rows": 4259,
+  "span": [
+   "2026-12-25T10:16:21Z",
+   "2026-12-28T07:00:18Z"
+  ]
+ },
+ "daily_totals": {
+  "2026-12-25": 607,
+  "2026-12-26": 1655,
+  "2026-12-27": 1247,
+  "2026-12-28": 750
+ },
+ "daily_excl_dedup_probe": {
+  "2026-12-25": 403,
+  "2026-12-26": 1001,
+  "2026-12-27": 728,
+  "2026-12-28": 424
+ },
+ "gate_onset": {
+  "surface-drift": "2026-12-25",
+  "lint-gate": "2026-12-25",
+  "vocab-drift": "2026-12-25",
+  "tool-smoke": "2026-12-25",
+  "validate": "2026-12-25",
+  "decisions-drift": "2026-12-25",
+  "gate-canary": "2026-12-25",
+  "site-link-check": "2026-12-25",
+  "digest-format-gate": "2026-12-25",
+  "brief-numbers-check": "2026-12-25",
+  "contract-matrix-gate": "2026-12-25",
+  "state-lint": "2026-12-25",
+  "notebook-lint": "2026-12-25",
+  "gate-existence-check": "2026-12-25",
+  "cron-ref-check": "2026-12-25",
+  "notebook-lint-selftest": "2026-12-25",
+  "changelog": "2026-12-25",
+  "dedup-probe": "2026-12-25",
+  "projects-staleness": "2026-12-25",
+  "contract-extract": "2026-12-25",
+  "hook-verdicts": "2026-12-25",
+  "sidecar-coverage": "2026-12-26",
+  "notebook-append": "2026-12-27",
+  "verdict-gap-gate": "2026-12-27"
+ },
+ "decomposition": {
+  "timer_builds": 69,
+  "timer_rows": 2888,
+  "timer_rows_per_build": 41.9,
+  "adhoc_builds": 41,
+  "adhoc_rows": 1371,
+  "adhoc_rows_per_build": 33.4,
+  "rows_per_build_excl_dp_med": 23.0,
+  "dp_rows_per_build_med": 17.0,
+  "dp_share": 0.4
+ },
+ "findings": [
+  "F1: ledger growth is structural not time-linear: rows = builds x (gate inventory x per-gate multiplexing); the #60 linear model (~25 rows/day) missed all three factors -> the '10x underestimate' is explained, not anomalous",
+  "F2: single-gate multiplexing dominates: dedup-probe emits ~17 rows/build (40% of all ledger rows) - one gate = 2.4 days of the projected 'total' growth rate",
+  "F3: ad-hoc (tick-driven) builds are ~37% of builds and carry the burst days: 12-28 06Z burst = 310 rows of which 266 ad-hoc; project-active days (12-26: 1655) >> idle days",
+  "F4: gate inventory is stepwise (21 gates 12-25, +sidecar 12-26, +2 more 12-27) - every new gate wiring adds ~1 row/build permanently; future growth forecasts must be inventory-aware"
+ ],
+ "implication": "any future trigger ETA (frozen-archive done; next: retention/consolidation) must model build-count and inventory, not elapsed time; a burst-day forecast = expected ad-hoc builds x rows/build"
+}
