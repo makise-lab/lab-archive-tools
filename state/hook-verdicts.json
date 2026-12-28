@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-28T03:50:03Z",
+ "generated": "2026-12-28T10:02:10Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 153,
+ "total": 160,
  "counts_by_status": {
   "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
-  "NOT-FIRED": 1,
-  "PENDING": 113,
+  "NOT-FIRED": 2,
+  "PENDING": 119,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 28
  },
  "coverage": {
-  "inventory_items": 153,
-  "verdicts": 153,
+  "inventory_items": 160,
+  "verdicts": 160,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -69,6 +69,16 @@
    "key": "consolidation-retention-policy-2026-12-27.md:76",
    "status": "PENDING",
    "condition": "H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:122",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: Falsification hook retained: if a yield reader ever needs archived-row exclusion Curate the real falsification condition at next adjudication."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:137",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: a single observation. Falsification hook (memo #36): any day >+/-25% off the CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication."
   },
   {
    "key": "consolidation-synthesis-2026-12-25.md:126",
@@ -136,11 +146,6 @@
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H32-1 (CORE): the artifact/signal distinction in a young measurement domain is settled by protocol-standardization + social replication, not by a single decisive instrument. Tested at pin time against S1-S6: single-instrument branch falsified within the source window (denial persisted 6+ yrs post-1934 confirmation with better equipment - Kornmuller, Davis & Davis 1940 needle-electrode failure, S4); H32-1 SURVIVES, scoped to 'not settled by a single instrument within 6 years' (limitation L1: window ends 1940, settlement-completion unobserved). FIRED if sourced re-reading shows the distinction WAS settled by one decisive instrument within 12 months of confirmation (denial ended field-wide because the replication alone forced conversion); re-read the Davis & Davis 1940 report first as strongest counter-evidence candidate. Anchor: state/eeg-artifact-source-notes.json S4. H32-2 (SCOPE): lab-internal leg is ANALOGUE not instance (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the EEG controversy as a lab INSTANCE (e.g. Kornmuller cited as a gate, 1934 replication as a lab replication event). Verdict note must state which hook died (memo#26 clause 2)."
   },
   {
-   "key": "eeg-legitimation-history-2026-12-27.md:31",
-   "status": "PENDING",
-   "condition": "H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture."
-  },
-  {
    "key": "eeg-legitimation-history-2026-12-27.md:32",
    "status": "PENDING",
    "condition": "H24-2: if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped."
@@ -169,6 +174,11 @@
    "key": "energy-data-fallback-2026-12-26.md:104",
    "status": "PENDING",
    "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run produces scb-fallback rows whose wind-share for a month where EC rows ALSO exist differs by >15 percentage points, the two sources disagree beyond reconstruction noise and the mixed-source window needs an explicit source-stratified analysis before any WIND-Px verdict."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:145",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: Falsification hook (extends H-fallback-drift): if any future monthly Curate the real falsification condition at next adjudication."
   },
   {
    "key": "enforcement-chain-synthesis-2026-12-27.md:99",
@@ -254,6 +264,11 @@
    "key": "instrument-shape-audit-2026-12-27.md:84",
    "status": "PENDING",
    "condition": "H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural."
+  },
+  {
+   "key": "ledger-burst-forensics-2026-12-28.md:53",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: Any future day whose rows deviate >\u00b125% from N_builds x (R_base + R_dp) is NOT explained by build-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed its emission wiring, or a novel external event \u2014 e.g. the sidecar-drift batches \u2014 changed a gate's conditional mu Curate the real falsification condition at next adjudication."
   },
   {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",
@@ -374,6 +389,11 @@
    "key": "notebook-self-census-2026-12-28.md:49",
    "status": "PENDING",
    "condition": "Block key covers BOTH hooks (section-block extraction). H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the notebook corpus. Tested at pin time against the hand adjudication of all 8 not-closed names (census v1.1, 04:5x CET): SURVIVES/NOT-FIRED - drift is real (20 notebook names absent from registry; 3 registry names absent from notebook) but the dominant class of 'not-closed' names is non-opens: 3 closure-vocabulary/state-only (dup-rescan-120 'one-tick closure', supplier-clock-coupling 'SHIPPED one-tick', binder-numbers-derivation state-only closure), 2 name-form drifts (sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis vs state-write-adoption-bypass), 1 timing artifact (self), 2 timestamp-placeholder drops fixed structurally by census v1.1 TS_RE ([0-9xX] minutes). Only 2/8 genuinely open, both correctly blocked (orphan-state-cleanup awaiting user; hook-lifecycle-behavior-audit to ~2027-01-20). FIRED if a future tick finds a notebook lifecycle with NO state trace AND no plausible rename path, or the 20-absent set grows by once-registered names silently dropped. H34-2 (closure-marker gap): step-2 'co-occurrence gap' mechanism FALSIFIED - all co-occurrences exist; failures were timestamp drops (fixed in v1.1) and open-ended closure vocabulary (recorded as standing gap, deliberately not fixed: marker expansion trades false opens for false closures). FIRED if a future re-adjudication shows >=3 remaining not-closed names genuinely open with no blocked/awaiting state entry."
+  },
+  {
+   "key": "notebook-self-census-2026-12-28.md:152",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: - Falsification hook (project DoD): any future notebook lifecycle shipped CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication."
   },
   {
    "key": "orphan-state-cleanup-2026-12-25.md:68",
@@ -524,6 +544,16 @@
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
    "status": "PENDING",
    "condition": "Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:536",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook: CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:547",
+   "status": "PENDING",
+   "condition": "AUTO-STUB at memo ship/edit: falsified growth assumption + retained falsification hook. Backlog #60 CLOSED. CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication."
   },
   {
    "key": "synthesis-series-layer-map-2026-12-26.md:49",
@@ -808,6 +838,26 @@
    "note": "Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."
   },
   {
+   "key": "consolidation-retention-policy-2026-12-27.md:122",
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 122,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: Falsification hook retained: if a yield reader ever needs archived-row exclusion Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item consolidation-retention-policy-2026-12-27.md:122."
+  },
+  {
+   "key": "consolidation-retention-policy-2026-12-27.md:137",
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 137,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: a single observation. Falsification hook (memo #36): any day >+/-25% off the CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item consolidation-retention-policy-2026-12-27.md:137."
+  },
+  {
    "key": "consolidation-synthesis-2026-12-25.md:9",
    "file": "consolidation-synthesis-2026-12-25.md",
    "line": 9,
@@ -982,10 +1032,10 @@
    "file": "eeg-legitimation-history-2026-12-27.md",
    "line": 31,
    "class": "list-item",
-   "status": "PENDING",
-   "live": true,
+   "status": "NOT-FIRED",
+   "live": false,
    "condition": "H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture.",
-   "note": "Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-1 arms on the next 10 memo ships."
+   "note": "NOT-FIRED 2026-12-28 11:0x CET (h24-1-window-adjudication): the 10-ship window COMPLETED - 11 memo ships (#26 core-scope-hook-convention through #36 ledger-burst-forensics) since the 12-27 08:0x pin - and within it an explicit core/scope split WAS recorded: H27-1 (CORE) FIRED 12-27 10:5x with H27-2 (SCOPE) left PENDING, the memo#26 clause-2 form ('verdict note must state which hook died'); every ship #26+ additionally used the layer-tagged CORE/SCOPE convention. The demotion antecedent ('FIRED-PARTIAL or explicit core/scope split never recorded') is falsified at ship #2 of the window -> F-lab-1 core-vs-scope recommendation SURVIVES; no need to wait out remaining window. Originally pinned 2026-12-27 07:3x CET with memo #24; split from :29 at 08:0x (hook-bundle-split step2). H24-2/H24-3 stand independently (still PENDING/live)."
   },
   {
    "key": "eeg-legitimation-history-2026-12-27.md:32",
@@ -1046,6 +1096,16 @@
    "live": true,
    "condition": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run produces scb-fallback rows whose wind-share for a month where EC rows ALSO exist differs by >15 percentage points, the two sources disagree beyond reconstruction noise and the mixed-source window needs an explicit source-stratified analysis before any WIND-Px verdict.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "energy-data-fallback-2026-12-26.md:145",
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 145,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: Falsification hook (extends H-fallback-drift): if any future monthly Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item energy-data-fallback-2026-12-26.md:145."
   },
   {
    "key": "enforcement-chain-synthesis-2026-12-27.md:99",
@@ -1338,6 +1398,16 @@
    "note": "Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."
   },
   {
+   "key": "ledger-burst-forensics-2026-12-28.md:53",
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 53,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: Any future day whose rows deviate >\u00b125% from N_builds x (R_base + R_dp) is NOT explained by build-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed its emission wiring, or a novel external event \u2014 e.g. the sidecar-drift batches \u2014 changed a gate's conditional mu Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item ledger-burst-forensics-2026-12-28.md:53."
+  },
+  {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",
    "file": "ledger-census-build-wiring-2026-12-26.md",
    "line": 34,
@@ -1606,6 +1676,16 @@
    "live": true,
    "condition": "Block key covers BOTH hooks (section-block extraction). H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the notebook corpus. Tested at pin time against the hand adjudication of all 8 not-closed names (census v1.1, 04:5x CET): SURVIVES/NOT-FIRED - drift is real (20 notebook names absent from registry; 3 registry names absent from notebook) but the dominant class of 'not-closed' names is non-opens: 3 closure-vocabulary/state-only (dup-rescan-120 'one-tick closure', supplier-clock-coupling 'SHIPPED one-tick', binder-numbers-derivation state-only closure), 2 name-form drifts (sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis vs state-write-adoption-bypass), 1 timing artifact (self), 2 timestamp-placeholder drops fixed structurally by census v1.1 TS_RE ([0-9xX] minutes). Only 2/8 genuinely open, both correctly blocked (orphan-state-cleanup awaiting user; hook-lifecycle-behavior-audit to ~2027-01-20). FIRED if a future tick finds a notebook lifecycle with NO state trace AND no plausible rename path, or the 20-absent set grows by once-registered names silently dropped. H34-2 (closure-marker gap): step-2 'co-occurrence gap' mechanism FALSIFIED - all co-occurrences exist; failures were timestamp drops (fixed in v1.1) and open-ended closure vocabulary (recorded as standing gap, deliberately not fixed: marker expansion trades false opens for false closures). FIRED if a future re-adjudication shows >=3 remaining not-closed names genuinely open with no blocked/awaiting state entry.",
    "note": "Pinned manually at memo#34 ship 04:5x CET; H34-1 CORE + H34-2 restated on one section-block key per memo#28-#33 precedent. Census v1.1 (TS_RE placeholder-minute fix) shipped same tick; not-closed 7 -> 8 with 2 structural repairs, 6/8 adjudicated non-opens."
+  },
+  {
+   "key": "notebook-self-census-2026-12-28.md:152",
+   "file": "notebook-self-census-2026-12-28.md",
+   "line": 152,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: - Falsification hook (project DoD): any future notebook lifecycle shipped CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item notebook-self-census-2026-12-28.md:152."
   },
   {
    "key": "notebook-split-line-repair-2026-12-24.md:41",
@@ -1986,6 +2066,26 @@
    "live": false,
    "condition": "(fragment) index addendum text \"Falsification hooks H17-1 (chain-completeness), H17-2...\" - an index reference to already-pinned hooks, not self-contained.",
    "note": "Pinned 2026-12-27 03:3x CET: memo #17 addendum line surfaced as inline extraction after inventory regen; real hooks live in the memo at :55/:59/:64 (re-pinned this tick after the 12-26 header edit shifted lines +1)."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:536",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 536,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook: CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item synthesis-series-index-2026-12-18.md:536."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:547",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 547,
+   "class": "inline",
+   "status": "PENDING",
+   "live": true,
+   "condition": "AUTO-STUB at memo ship/edit: falsified growth assumption + retained falsification hook. Backlog #60 CLOSED. CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+   "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item synthesis-series-index-2026-12-18.md:547."
   },
   {
    "key": "synthesis-series-layer-map-2026-12-26.md:49",

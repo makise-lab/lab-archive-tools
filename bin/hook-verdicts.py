@@ -635,9 +635,9 @@ VERDICTS = {
         note="Pinned 2026-12-27 06:5x CET with memo #23. Current MIXED n=8 (4 supplier, 50%)."),
     # --- eeg-legitimation-history (memo #24, section-bundled at heading :29) ---
     "eeg-legitimation-history-2026-12-27.md:31": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="H24-1: if within 10 further memo ships no pinned hook fires separating core-existence from a scope claim (FIRED-PARTIAL or explicit core/scope split never recorded), the F-lab-1 core-vs-scope recommendation is demoted to conjecture.",
-        note="Split from the :29 heading item 2026-12-27 08:0x CET (hook-bundle-split step2; numbered-heading-prefix fix in _is_hook_heading). Originally pinned 2026-12-27 07:3x CET with memo #24. H24-1 arms on the next 10 memo ships."),
+        note="NOT-FIRED 2026-12-28 11:0x CET (h24-1-window-adjudication): the 10-ship window COMPLETED - 11 memo ships (#26 core-scope-hook-convention through #36 ledger-burst-forensics) since the 12-27 08:0x pin - and within it an explicit core/scope split WAS recorded: H27-1 (CORE) FIRED 12-27 10:5x with H27-2 (SCOPE) left PENDING, the memo#26 clause-2 form ('verdict note must state which hook died'); every ship #26+ additionally used the layer-tagged CORE/SCOPE convention. The demotion antecedent ('FIRED-PARTIAL or explicit core/scope split never recorded') is falsified at ship #2 of the window -> F-lab-1 core-vs-scope recommendation SURVIVES; no need to wait out remaining window. Originally pinned 2026-12-27 07:3x CET with memo #24; split from :29 at 08:0x (hook-bundle-split step2). H24-2/H24-3 stand independently (still PENDING/live)."),
     "eeg-legitimation-history-2026-12-27.md:32": dict(
         status="PENDING", live=True,
         condition="H24-2: if every future external-uptake instance of a lab memo is observed WITH concurrent internal verification, the 1930s press-before-field analogy (F-lab-2) is dropped.",
