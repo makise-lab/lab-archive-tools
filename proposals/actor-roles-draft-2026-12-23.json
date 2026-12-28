@@ -185,8 +185,97 @@
   "NCSC": {
    "role": "observer",
    "evidence": "rec-133: Swedish NCSC warning issuer / advisory body (relayed via Osthammar kommun)"
+  },
+  "Apple": {
+   "role": "vendor",
+   "note": "shipped iOS 27.3.1 patch for exploited zero-day (rec#150-class); vendor-as-actor class"
+  },
+  "Cyber Squad 313": {
+   "role": "attacker",
+   "note": "claims coordinated attacks on IT/Austrian government infrastructure over Christmas (rec#145)"
+  },
+  "Integritetsskyddsmyndigheten": {
+   "role": "observer",
+   "note": "Swedish DPA (IMY) reporting dataintrang surge; regulator class (rec#144)"
+  },
+  "Keycloak": {
+   "role": "other",
+   "note": "software product (identity); tech-layer in actor field, not an actor (rec#151)"
+  },
+  "PaperCut": {
+   "role": "other",
+   "note": "software product (print servers); tech-layer in actor field (rec#148)"
+  },
+  "Rhysida": {
+   "role": "attacker",
+   "note": "ransomware group; claims 54k SSNs First Community Credit Union (rec#147)"
+  },
+  "Six Apart": {
+   "role": "vendor",
+   "note": "Movable Type/CatDV developer reporting attacks on own product (rec#153)"
+  },
+  "Team1914": {
+   "role": "attacker",
+   "note": "claims coordinated government-infrastructure attacks (rec#145)"
+  },
+  "Business Update AB": {
+   "role": "victim",
+   "note": "IT driftleverantör breached; municipalities data exposed (rec#154); victim-of-breach vendor class"
+  },
+  "Coinbase": {
+   "role": "victim",
+   "note": "unpatched platform exploit drained $86M corporate funds (rec#165)"
+  },
+  "Electrolux": {
+   "role": "victim",
+   "note": "cyberattack on Australian online stores (rec#155)"
+  },
+  "Japan Digital Agency": {
+   "role": "victim",
+   "note": "Mynaportal unauthorized access exposed ~300k applicants (rec#158)"
+  },
+  "Kingdee": {
+   "role": "victim",
+   "note": "ERP systems compromised in AI-assisted attack wave (rec#159); Synapxe-victim precedent"
+  },
+  "NHG Health": {
+   "role": "victim",
+   "note": "unauthorized access exposed ~1.1M (rec#160); Synapxe-victim precedent"
+  },
+  "NZ Cyber Security Centre": {
+   "role": "observer",
+   "note": "agency-investigator class (rec#157); CISA precedent"
+  },
+  "New Zealand Police": {
+   "role": "victim",
+   "note": "RIOD intelligence system hacked Christmas Eve (rec#157)"
+  },
+  "Orlando Health": {
+   "role": "victim",
+   "note": "ARTEX attack forced IT offline (rec#166)"
+  },
+  "SensibleHQ (vendor)": {
+   "role": "vendor",
+   "note": "RIOD hosting vendor; embedded-role drift artifact in string (rec#157)"
+  },
+  "Skinnskatteberg kommun": {
+   "role": "victim",
+   "note": "municipal data exposed via Business Update vendor breach (rec#154)"
+  },
+  "Surahammars kommun": {
+   "role": "victim",
+   "note": "municipal data exposed via Business Update vendor breach (rec#154)"
+  },
+  "Yonyou": {
+   "role": "victim",
+   "note": "ERP systems compromised in attack wave (rec#159); Kingdee class"
+  },
+  "Östhammar kommun": {
+   "role": "victim",
+   "note": "kommun hit by cooling/freezing-system attacks (rec#156)"
   }
  },
  "drift_correction_20261223": "07:30 digest grew corpus 94->106; 2 new actor strings adjudicated by 08:3x CET tick: Storm-3429 (Microsoft-named threat cluster, Ivanti ITSM AI-powered attack, rec idx 104) -> attacker; LeaderboardCoup (malicious AI-agent-skill campaign on Vercel stealing Windows creds, rec idx 105) -> attacker. Coverage now 40/40 distinct strings. Both adjudications are low-ambiguity; no user judgment call required beyond R1 approval itself.",
- "drift_correction_20261226": "4th drift occurrence of the sidecar class (cf drift_correction_20261223, 38->40). Corpus grew 106->142 (12-23..12-25 digest batches); 9 NEW actor strings adjudicated 2026-12-26 13:1x CET by evidence-per-record against the existing vocabulary {attacker,victim,vendor,observer,other}: INC Ransom=attacker; IKEA=victim (variant of IKEA Sweden - normalization evidence); Synapxe=victim; ServiceNow=vendor; Trellix=vendor; CISA/DGSI/Google/NCSC=observer (agency-investigator / agency-advisory / discoverer classes). Coverage re-verified 49/49 distinct corpus strings. DRAFT remains pending user R1 approval; no incidents.jsonl edits; seed target unchanged (site/data/actor-roles.json on approval only)."
+ "drift_correction_20261226": "4th drift occurrence of the sidecar class (cf drift_correction_20261223, 38->40). Corpus grew 106->142 (12-23..12-25 digest batches); 9 NEW actor strings adjudicated 2026-12-26 13:1x CET by evidence-per-record against the existing vocabulary {attacker,victim,vendor,observer,other}: INC Ransom=attacker; IKEA=victim (variant of IKEA Sweden - normalization evidence); Synapxe=victim; ServiceNow=vendor; Trellix=vendor; CISA/DGSI/Google/NCSC=observer (agency-investigator / agency-advisory / discoverer classes). Coverage re-verified 49/49 distinct corpus strings. DRAFT remains pending user R1 approval; no incidents.jsonl edits; seed target unchanged (site/data/actor-roles.json on approval only).",
+ "drift_correction_20261228": "5th drift occurrence (cf 20261223, 20261226). TWO batches same day: (a) 12-25/26 digest recs 144-153, 8 strings: Cyber Squad 313 / Rhysida / Team1914 = attacker; Apple / Six Apart = vendor; Integritetsskyddsmyndigheten = observer; Keycloak / PaperCut = other (tech-layer contamination). (b) 07:30-CET digest batch recs 154-166 (corpus 153->166), 14 strings: Business Update AB / Coinbase / Electrolux / Japan Digital Agency / Kingdee / NHG Health / New Zealand Police / Orlando Health / Skinnskatteberg kommun / Surahammars kommun / Yonyou / Östhammar kommun = victim; NZ Cyber Security Centre = observer; SensibleHQ = vendor (embedded-role artifact). roles 49->71. VARIANT-CANDS 'INC'<->'INC Ransom' and 'Nationellt cybersäkerhetscenter (NCSC)'<->'NCSC': normalization rides pending actor-normalization schema decision (no corpus edit). DRAFT remains pending user R1 approval; no incidents.jsonl edits."
 }
