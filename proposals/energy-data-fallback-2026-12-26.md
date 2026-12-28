@@ -106,3 +106,44 @@ produces scb-fallback rows whose wind-share for a month where EC rows
 ALSO exist differs by >15 percentage points, the two sources disagree
 beyond reconstruction noise and the mixed-source window needs an
 explicit source-stratified analysis before any WIND-Px verdict.
+
+
+---
+
+## 2026-12-28 06:3x CET ADDENDUM — EC RECOVERY + STALE-PARTIAL CLOSURE (ec-recovery-backfill step3)
+
+RECOVERY: api.energy-charts.info returned to HTTP 200 on 2026-12-28
+(day-8 of the 503 outage that began ~12-21; last good pre-outage fetch
+12-21T04:33Z). Data freshness verified current (through 2026-12-27).
+
+QUANTIFIED GAP (the stale-partial class): the 2026-12 monthly aggregate
+row for wind-share was frozen at 37.8% as of the 12-21T04:31Z retrieval
+— an 11-day partial-month artifact. Under the original identity-only
+dedup key, the refreshed true value (35.5% at rev-2) was
+dedup-SKIPPED because observation identity was unchanged; the stale
+partial would have persisted forever. Daily rows (svk-flows-daily +26)
+were unaffected — daily identities are genuinely new.
+
+REFRESH PATH (shipped, ci-aggregates-fetch.py, commits 64a52e9/1ab7cb6):
+(1) revision-suffix dedup key — identity + revision counter, so a
+changed value for the same observation appends instead of skipping;
+(2) load_latest_by_identity — consumer-side last-wins by retrieved_utc,
+so rev-N rows supersede rev-(N-1) without rewriting history (append-only
+preserved); (3) partial-refresh tagging — refreshed partial-month rows
+carry a revision marker so consumers can distinguish frozen-partial from
+final values; value-unchanged refreshes still dedup-skip (no churn).
+Live verification: 2730->2733 rows rc0; 2026-12 partial self-healed
+37.8->35.5 rev-2 with the frozen value preserved in place.
+
+COSMETIC: exp_pts counter unit corrected 60//im -> 1440//im (pts/day).
+
+BACKLOG #54 (energy-charts outage watch): CLOSED — recovery confirmed,
+stale-partial class identified and given a durable repair path, and the
+pre-2027-06 WIND-P2/P3 prerequisite (wind-structure-check.py rc0, 16/16
+cells intact on fallback data) already ran early on 12-27.
+
+Falsification hook (extends H-fallback-drift): if any future monthly
+aggregate row shows wind-share for a COMPLETED month changing between
+revisions by >5 percentage points after month-end, the partial-month
+sensitivity is larger than modeled and WIND-Px executors must wait one
+full revision cycle before reading partial-month values at all.
