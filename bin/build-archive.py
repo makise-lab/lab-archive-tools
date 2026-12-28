@@ -2515,6 +2515,32 @@ def main():
     except Exception as _e5:
         print('ledger-5k: WARN %s' % _e5)
 
+    # event-horizon line (wired 2026-12-28 ~10:4x CET tick, project
+    # event-horizon-watch STEP2): nearest pending watch conditions across
+    # all sources in one line - the 'what is coming next' answer without
+    # re-deriving it per tick. Non-fatal (ledger-census pattern).
+    try:
+        import subprocess as _sph
+        import json as _jsonh
+        _jh = _sph.run([_sysf.executable,
+                        str(HOME / 'lab-archive' / 'bin' /
+                            'event-horizon.py'), '--json'],
+                       capture_output=True, text=True, timeout=180)
+        if _jh.returncode == 0:
+            _hz = [r for r in json.loads(_jh.stdout)
+                   if r['status'] in ('PENDING', 'SCHEDULED')
+                   and r['horizon_days'] is not None
+                   and r['horizon_days'] != float('inf')]
+            _hz.sort(key=lambda r: r['horizon_days'])
+            _top = '; '.join('%s %s ETA %.1fd' % (r['event'], r['current'],
+                                                  r['horizon_days'])
+                             for r in _hz[:3])
+            print('event-horizon: %s' % (_top if _top else 'no finite ETA'))
+        else:
+            print('event-horizon: WARN rc=%d' % _jh.returncode)
+    except Exception as _eh:
+        print('event-horizon: WARN %s' % _eh)
+
     # notebook-index informational line (wired 2026-12-26 ~07:2x CET tick,
     # project notebook-index STEP2): the ledger query index prints its own
     # freshness once per build - the instrument's staleness becomes
