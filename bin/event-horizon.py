@@ -19,6 +19,16 @@ Falsification hooks (pinned at source 2026-12-28):
         horizon table = aggregator blind spot (reopen).
   EH-2  a horizon ETA off by >+/-50% vs the actual fire (frozen-archive
         fired 13d early, memo#36 class) = rate-source recheck required.
+  EH-3  (pinned 2026-12-28, horizon-closed-lifecycle) a CLOSED row rendering
+        above any PENDING/SCHEDULED row = demotion broken. Dead rows at the
+        top train readers to scroll past them (H20-2 false-OVERDUE noise
+        class, 2026-12-28 12:33 fix lineage).
+
+Lifecycle (added 2026-12-28): a watch whose response project is CLOSED is
+recorded in state/horizon-closed.json (--close LABEL --note "..." mode,
+atomic write); matching rows render status CLOSED and sort to the bottom.
+The build nearest-3 line filters PENDING/SCHEDULED only, so CLOSED rows
+were already invisible there - this fixes the human-facing table only.
 
 stdlib only. rc0 = table printed; rc2 = a source tool failed (degraded row).
 """
@@ -50,8 +60,39 @@ def eta_from_trigger(metric, threshold):
     mrows = re.search(r"rows/day", out)
     return (float(m.group(1)) if m else None), out, rc
 
+CLOSED_FILE = os.path.join(ST, "horizon-closed.json")
+
+def load_closed():
+    try:
+        return json.load(open(CLOSED_FILE)).get("closed", {})
+    except Exception:
+        return {}
+
+def save_closed(closed):
+    tmp = CLOSED_FILE + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump({"closed": closed}, f, indent=1)
+    os.replace(tmp, CLOSED_FILE)
+
 def main():
     json_out = "--json" in sys.argv
+    # --close LABEL --note "..." mode: record a watch as closed (atomic write)
+    if "--close" in sys.argv:
+        i = sys.argv.index("--close")
+        if i + 1 >= len(sys.argv):
+            print("usage: event-horizon.py --close LABEL --note '...'"); return 2
+        label = sys.argv[i + 1]
+        note = ""
+        if "--note" in sys.argv:
+            j = sys.argv.index("--note")
+            if j + 1 < len(sys.argv):
+                note = sys.argv[j + 1]
+        closed = load_closed()
+        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        closed[label] = {"closed_at": now, "note": note}
+        save_closed(closed)
+        print("closed: %s (%d closed watches total)" % (label, len(closed)))
+        return 0
     rows = []
 
     # 1+2: ledger watches (rows 5000, bytes 2MB)
@@ -179,8 +220,14 @@ def main():
     except Exception:
         pass
 
-    # sort: MET/past first, then ETA ascending, event-driven last
-    rows.sort(key=lambda r: (r[0] is None, r[0]))
+    # lifecycle: demote CLOSED watches to the bottom (EH-3)
+    closed = load_closed()
+    for r in rows:
+        if r[1] in closed:
+            rows[rows.index(r)] = (r[0], r[1], "CLOSED", r[3],
+                                   r[4] + " [closed %s]" % closed[r[1]].get("closed_at", "?")[:10])
+    # sort: CLOSED last, then MET/past first, then ETA ascending, event-driven last
+    rows.sort(key=lambda r: (r[2] == "CLOSED", r[0] is None, r[0]))
 
     if json_out:
         print(json.dumps([{"horizon_days": r[0], "event": r[1], "status": r[2],

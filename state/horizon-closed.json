@@ -1,0 +1,12 @@
+{
+ "closed": {
+  "ledger-5k-rows": {
+   "closed_at": "2026-12-28T12:46:26Z",
+   "note": "review CLOSED 12:18 CET: verdict sufficient at 5k scale, no consolidation"
+  },
+  "frozen-archive": {
+   "closed_at": "2026-12-28T12:46:26Z",
+   "note": "fired 09:01Z, view live, project CLOSED 07:47"
+  }
+ }
+}
