@@ -558,9 +558,9 @@ VERDICTS = {
         condition="H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified.",
         note="Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."),
     "drift-recurrence-census-2026-12-27.md:69": dict(
-        status="PENDING", live=True,
+        status="FIRED", live=False,
         condition="H18-3: sidecar-actor class (INCONCLUSIVE <13h) — a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.",
-        note="Split from the :58 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 03:3x CET with memo #18 step-3. Individual hooks live."),
+        note="FIRED (branch 1) 2026-12-28 11:5x CET, ahead of the 14:17 deadline: the 5th drift occurrence is post-instrument and hand-repaired - digest batches grew the corpus (12-28 07:30: 153->166 recs, 22 new actor strings); the gate DETECTED it (hourly WARN DRIFT 49/58 = 84.5% alarm-ledger rows) = DETECTION-CAUGHT; the repair was hand-performed same-tick 12-28 07:4x CET (roles 49->71, coverage CLEAN rc0, drift_correction_20261228) with no write-time enforcement = PREVENTION-ABSENT. Class moves to DETECTION-CAUGHT/PREVENTION-ABSENT; writer-behavior count grows. The clean-record branch is moot (a hand repair occurred inside the window). Evidence: notebook 12-26 14:17 (instrument), 12-28 07:4x (repair); alarm-ledger sidecar-coverage rows."),
     "synthesis-series-index-2026-12-18.md:233": dict(
         status="EXTRACTION-FP", live=False,
         condition='(fragment) index addendum text "Falsification hooks H17-1 (chain-completeness), H17-2..." - an index reference to already-pinned hooks, not self-contained.',

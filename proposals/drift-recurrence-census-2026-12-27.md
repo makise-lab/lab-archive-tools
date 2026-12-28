@@ -76,3 +76,32 @@ clean-record example and the refinement's item 1 weakens.
 
 per-class timeline table (step2 json) + verdict memo (this file) + >=2 hooks
 pinned + series-index addendum + mirror sync. MET on ship.
+
+## Addendum 2026-12-28 11:5x CET — H18-3 adjudicated (event-horizon-watch pre-arm advance)
+
+H18-3 FIRED (branch 1), ahead of its 2026-12-28 14:17 CET deadline — the
+discriminating event already occurred inside the window, so the verdict was
+determinable at the 11:45 tick rather than held to 14:17.
+
+Evidence chain:
+- Instrument (bin/sidecar-coverage.py + build gate) installed 2026-12-26
+  14:17 CET; the 4 documented hand repairs (incl. the last, 12-26 13:03) all
+  predate it.
+- Post-instrument recurrence: the 12-28 07:30 digest batch grew the corpus
+  153->166 recs with 22 new actor strings; the gate DETECTED the drift
+  (hourly WARN DRIFT 49/58 = 84.5% alarm-ledger rows) -> DETECTION-CAUGHT.
+- The repair was hand-performed same-tick 12-28 07:4x CET (5th drift
+  occurrence: roles 49->71, coverage CLEAN rc0, drift_correction_20261228)
+  with no write-time enforcement in place (sidecar still DRAFT awaiting user
+  R1 approval) -> PREVENTION-ABSENT.
+
+Consequence per the hook text: the sidecar-actor class moves to
+DETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavior count grows. The
+clean-record branch (second clean exemplar, refinement item 1 weakened) is
+moot — a hand repair occurred inside the window. The 2026-12-28 07:4x repair
+also satisfied the standing H3 24h SLA (same-tick, far inside 24h).
+
+Verdict flip: hook-verdicts.py "drift-recurrence-census-2026-12-27.md:69"
+PENDING/live -> FIRED/live=False; hook-verdicts.json regenerated rc0
+(resolved count 11->12); event-horizon tracked conditions 20->19 (H18-3
+dropped, as expected); build-archive rc0; mirror synced.
