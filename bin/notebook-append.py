@@ -12,6 +12,14 @@ Contract (mirrors notebook-lint.py):
   canonical line = 'YYYY-MM-DD HH:MM CET|CEST | f1 | f2 | f3 | f4'
   - exactly 4 fields after the timestamp
   - no field contains '|' or a literal backslash-n or a real newline
+  - pipe-in-field is SANITIZED at input (each '|' -> ';') by default, per
+    the memo#31 F2 convention fix (pipe-in-what was 82% of R1 refusals,
+    2026-12-28 census). --strict restores the old refuse-on-pipe behavior.
+    Every sanitization emits a stderr note + an R1 ledger WARN row, so the
+    repair is visible, never silent.
+  - stdin mode with >4 pipe-separated parts: role|category head, rationale
+    tail, middle parts rejoined into the what field with ';' (heuristic;
+    --strict keeps the old refuse behavior)
   - timestamp is taken from Europe/Stockholm at append time (never passed in)
   - tz label is derived from the actual offset (CET/CEST), never hardcoded
 
@@ -62,6 +70,33 @@ def stockholm_now():
     except Exception:
         pass
     return None, None
+
+
+def sanitize_fields(fields):
+    """Replace '|' with ';' inside each field (memo#31 F2 convention fix).
+
+    Returns (sanitized_fields, n_fields_modified). Never mutates the input.
+    """
+    out, n = [], 0
+    for f in fields:
+        if '|' in f:
+            out.append(f.replace('|', ';'))
+            n += 1
+        else:
+            out.append(f)
+    return out, n
+
+
+def split_stdin(raw):
+    """Parse stdin 'R|C|W|X' form. >4 parts: head-2 + tail-1 preserved,
+    middle rejoined into the what field with ';' (pipe-in-what heuristic).
+    Returns (fields, n_rejoined) where n_rejoined>0 means the heuristic fired.
+    """
+    parts = raw.strip('\n').split('|')
+    if len(parts) > 4:
+        fields = [parts[0], parts[1], ';'.join(p.strip() for p in parts[2:-1]), parts[-1]]
+        return fields, 1
+    return parts, 0
 
 
 def validate_fields(fields):
@@ -127,6 +162,23 @@ def selftest():
         cases.append((f'{label} label accepted',
                       bool(RE_CANON.match(assemble(ok_fields, d, label)))))
 
+    # 8. sanitize_fields converts pipes, counts modified fields, no mutation
+    orig = ['a', 'b | c', 'd', 'e']
+    san, n = sanitize_fields(orig)
+    cases.append(('sanitize converts pipe to semicolon', san[1] == 'b ; c'))
+    cases.append(('sanitize counts modified fields', n == 1))
+    cases.append(('sanitize does not mutate input', orig[1] == 'b | c'))
+    cases.append(('sanitized fields pass validate_fields', validate_fields(san) == []))
+
+    # 9. split_stdin heuristic: >4 parts rejoined into what field
+    f5, r5 = split_stdin('tick|menu-e|what part1|what part2|rationale')
+    cases.append(('stdin >4 parts rejoined into what', f5[2] == 'what part1;what part2'
+                  and f5[0] == 'tick' and f5[-1] == 'rationale' and r5 == 1))
+    f4, r4 = split_stdin('a|b|c|d')
+    cases.append(('stdin 4 parts untouched', f4 == ['a', 'b', 'c', 'd'] and r4 == 0))
+    san2, n2 = sanitize_fields(f5)
+    cases.append(('rejoined stdin fields validate clean', validate_fields(san2) == []))
+
     fails = 0
     for name, passed in cases:
         print(('PASS' if passed else 'FAIL'), name)
@@ -167,6 +219,8 @@ def main():
     ap.add_argument('--file', default=str(NOTEBOOK))
     ap.add_argument('--selftest', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--strict', action='store_true',
+                    help='refuse on pipe-in-field instead of sanitizing (legacy behavior)')
     args = ap.parse_args()
 
     if args.selftest:
@@ -180,7 +234,16 @@ def main():
 
     if args.use_stdin:
         raw = sys.stdin.read()
-        fields = raw.strip('\n').split('|')
+        if args.strict:
+            fields = raw.strip('\n').split('|')
+        else:
+            fields, rejoined = split_stdin(raw)
+            if rejoined:
+                print('SANITIZED: stdin had >4 pipe-separated parts - '
+                      'middle rejoined into the what field with ";" '
+                      '(pipe-in-what heuristic; --strict to refuse)', file=sys.stderr)
+                _r1_emit('notebook-append', 'WARN',
+                         'sanitized: stdin >4 parts rejoined into what field')
     else:
         missing = [n for n, v in [('role', args.role), ('category', args.category),
                                   ('what', args.what), ('rationale', args.rationale)]
@@ -190,6 +253,13 @@ def main():
             _r1_emit('notebook-append', 'FAIL', 'refusal rc2: missing fields: %s' % ', '.join(missing))
             sys.exit(2)
         fields = [args.role, args.category, args.what, args.rationale]
+        if not args.strict:
+            fields, nfix = sanitize_fields(fields)
+            if nfix:
+                print('SANITIZED: %d field(s) contained "|" - replaced with ";" '
+                      '(memo#31 F2 convention; --strict to refuse)' % nfix, file=sys.stderr)
+                _r1_emit('notebook-append', 'WARN',
+                         'sanitized: %d field(s) pipe->semicolon' % nfix)
 
     errs = validate_fields(fields)
     if errs:
