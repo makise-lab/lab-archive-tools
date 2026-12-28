@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-27T15:32:43Z",
+ "generated": "2026-12-28T02:46:25Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 151,
+ "total": 152,
  "counts_by_status": {
   "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 111,
+  "PENDING": 112,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 28
  },
  "coverage": {
-  "inventory_items": 151,
-  "verdicts": 151,
+  "inventory_items": 152,
+  "verdicts": 152,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -179,6 +179,11 @@
    "key": "enforcement-chain-synthesis-2026-12-27.md:140",
    "status": "PENDING",
    "condition": "F31-3 ladder-inversion hook (memo#31 addendum-1 headline): if R1 (write-time tool refusal) volume ever EXCEEDS R3 (build-time gate catch) volume on the SAME artifact class, the asserted ladder ranking R1>R2>R3 inverts empirically. Status at pin time: measurable but UNTESTED - r1-ledger-wiring shipped 15:3x CET (src field now carries the rung dimension; R1=5 rows/4 alarms event-driven vs R3=2953/415 timer-driven, denominators differ by construction) but no same-class pairing exists yet. FIRED on first same-class pairing where R1 refusals > R3 catches; anchor: alarm-ledger.jsonl by-src breakdown via bin/alarm-ledger.py --report."
+  },
+  {
+   "key": "exercise-lineage-detection-gaps-2026-12-28.md:139",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H33-1 (CORE): the Swedish national exercise lineage re-discovers the same finding classes across editions WITHOUT closing the deficit, and the recurrence is recorded explicitly in the readouts themselves (S11 sec-5: 'The first three areas were highlighted in the NIS\u00d6 2012 evaluation, too' + 3 more recurrence statements), not merely inferred. Tested at pin time against S11 + P1: SURVIVES, scoped to the 2010-2018 window (3 editions; >=4 explicit 2012->2018 recurrences; no published closure of a finding class). FIRED if (a) a future edition readout (located NIS\u00d6 2021 AAR, or SAFE Cyber/Ragnar\u00f6k reports) shows a named finding class CLOSED between editions, or (b) re-reading of S11 shows the recurrence statements are edition-scoped one-offs rather than class-level. Anchor: state/exercise-lineage-notes.json S11. H33-2 (SCOPE): lab-internal detection-gap series (memos #29/#31/#32) are ANALOGUES not instances (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the NIS\u00d6 lineage as a lab INSTANCE (MSB nine-to-six reorganisation as lab writer-contract event, or NIS\u00d6 2021 as lab GATE-ABSENT instance). Verdict note must state which hook died (memo#26 clause 2)."
   },
   {
    "key": "falsification-board-2026-12-26.md:30",
@@ -1066,6 +1071,16 @@
    "live": false,
    "condition": "(fragment) 'Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision' - addendum-2 opening prose, not a hook condition. The closure it references is tracked at :140 (F31-3 inversion hook, now PENDING-curated); the design-decision content (option b direct emission) is memo prose.",
    "note": "Adjudicated 16:0x CET at memo#32 tick: addendum-2 body line mistaken for a hook by the extractor; no independent condition."
+  },
+  {
+   "key": "exercise-lineage-detection-gaps-2026-12-28.md:139",
+   "file": "exercise-lineage-detection-gaps-2026-12-28.md",
+   "line": 139,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H33-1 (CORE): the Swedish national exercise lineage re-discovers the same finding classes across editions WITHOUT closing the deficit, and the recurrence is recorded explicitly in the readouts themselves (S11 sec-5: 'The first three areas were highlighted in the NIS\u00d6 2012 evaluation, too' + 3 more recurrence statements), not merely inferred. Tested at pin time against S11 + P1: SURVIVES, scoped to the 2010-2018 window (3 editions; >=4 explicit 2012->2018 recurrences; no published closure of a finding class). FIRED if (a) a future edition readout (located NIS\u00d6 2021 AAR, or SAFE Cyber/Ragnar\u00f6k reports) shows a named finding class CLOSED between editions, or (b) re-reading of S11 shows the recurrence statements are edition-scoped one-offs rather than class-level. Anchor: state/exercise-lineage-notes.json S11. H33-2 (SCOPE): lab-internal detection-gap series (memos #29/#31/#32) are ANALOGUES not instances (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the NIS\u00d6 lineage as a lab INSTANCE (MSB nine-to-six reorganisation as lab writer-contract event, or NIS\u00d6 2021 as lab GATE-ABSENT instance). Verdict note must state which hook died (memo#26 clause 2).",
+   "note": "Pinned manually at memo#33 ship 03:5x CET; H33-1 CORE / H33-2 SCOPE on one section-block key per memo#28-#32 precedent."
   },
   {
    "key": "falsification-board-2026-12-26.md:30",

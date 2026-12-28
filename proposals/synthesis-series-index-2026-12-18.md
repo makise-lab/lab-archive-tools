@@ -493,3 +493,19 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   HC-1), repaired verbatim at curated-table source. DoD MET; memo#28
   citability statement unchanged in direction, stronger in floor (H28-2
   alarm now fires on prefix divergence, not vocabulary luck).
+
+Addendum 2026-12-28 03:5x CET — memo #33 (exercise-lineage-detection-gaps,
+menu-c+b): the Swedish national exercise lineage (NISÖ 2010/2012/2018/2021 +
+CRATE/Vega/Ragnarök/SAFE Cyber/Cyber Flag) tested as a national-scale
+detection instrument. TWO detection-gap shapes documented: (1) RECURRENCE —
+the 2018 AAR itself records that >=4 of the nine CTSS improvement areas
+recurred from the 2012 evaluation (in-source explicit, not inferred;
+S11); (2) READOUT-CESATION — NISÖ 2021 executed (S8) but its AAR was never
+published as far as findable (S9/S10): GATE-ABSENT at national scale, and
+the hardest shape to instrument (absence leaves no artifact). Plus F33-2
+readout-reshaping (MSB reorganised CTSS's nine areas into six before
+publication) and F33-4 post-hoc instrumentation (CRATE post-2007, NIS2-law
+2018 — instrument follows incident, transposing memo#31 F31-1). H33-1(CORE)
+SURVIVES scoped to 2010-2018 window; H33-1/H33-2 pinned on section-block
+key exercise-lineage-detection-gaps-2026-12-28.md:139; ledger 152/152
+COMPLETE rc0; gate 0/0 rc0.

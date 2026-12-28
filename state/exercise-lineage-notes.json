@@ -43,21 +43,50 @@
    "title": "Cyber Flag 25-2 (USCYBERCOM, Sweden+Finland)",
    "url": "https://www.forsvarsmakten.se/en/news/2025/08/sweden-and-finland-participated-in-cyber-flag-25-2",
    "fact": "2025 Swedish-Finnish joint team; scenarios = supply chain compromise, ransomware, zero-day; lesson = coordinated training across technical->decision levels."
+  },
+  {
+   "id": "S8",
+   "title": "PTS Utbildnings- och övningsstrategi 2022-2026 (PTS-ER-2021:32)",
+   "url": "https://www.pts.se/contentassets/c28ea5aeeda64b58b27bd4ca924e1bb6/pts-utbildnings--ovningsstrategi-krisberedskap-totalforsvar-2022-2026---pts-er-2021-32.pdf",
+   "fact": "\"NISÖ 2021 avslutas under första kvartalet 2022\" - the 4th-edition exercise ran and concluded Q1-2022, one year after its planned year."
+  },
+  {
+   "id": "S9",
+   "title": "RIB bibliotek search 'NISÖ' (MSB publication library)",
+   "url": "https://rib.msb.se/bib/Search?query=NIS%C3%96",
+   "fact": "Library lists NISÖ 2010 erfarenhetsrapport, NISÖ 2012 erfarenhetsrapport, NISÖ 2018 erfarenhetsrapport (SE+EN, MSB1326), Handbok tekniska IKS-övningar - NO NISÖ 2021 report title found after 4 targeted searches (SE+EN, rib/mcf/press)."
+  },
+  {
+   "id": "S10",
+   "title": "MSB Årsredovisning 2021 + handlingsplan redovisning mars 2022",
+   "url": "https://rib.msb.se/filer/pdf/29920.pdf",
+   "fact": "2021/2022 official follow-ups list NISÖ 2021 as carried-out measure (MSB w/ Försvarsmakten, Säpo, PTS, Polisen) but cite no report/AAR deliverable; SAFE Cyber 2021 ran separately w/ maritime theme."
+  },
+  {
+   "id": "S11",
+   "title": "NISÖ 2018 After Action Report (MSB1326, full text fetched)",
+   "url": "https://rib.msb.se/filer/pdf/28776.pdf",
+   "fact": "CTSS (Swedish Defence University Centre for Societal Security) evaluated NISÖ 2018 and identified NINE cross-entity areas for improvement. The AAR itself records recurrence: 'The first three areas were highlighted in the NISÖ 2012 evaluation, too. At that time, a need to improve situational awareness was also identified.' (sec-5); 'The need for secure communications and systems was already identified in NISÖ 2012' (sec-5.2.1); 'Over and above the observations made during the 2012 exercise' (sec-5.1.2); collaboration 'was also one of the aims in past exercises in the NISÖ exercise series' (sec-5.1.1). MSB then REORGANISED the nine CTSS areas into six improvement areas under two headings 'to create coherent improvement measures and to align them with the wider ongoing improvement activities' (sec-5). IN-SOURCE recurrence record + readout-reshaping observation (F33-1/F33-2)."
   }
  ],
  "provisional_patterns": [
   "P1 RECURRING-FINDING CLASSES: NISÖ 2010->2012->2018 AARs all name cooperation/coordination + information sharing as improvement areas; the exercise series re-discovers the same finding classes across editions (test against lab memo#29 artifact-class recurrence + memo#32 P2 denial-outlives-confirmation).",
   "P2 POST-HOC INSTRUMENTATION: CRATE built after 2007 Estonia; NISÖ series itself born after 2000s digitization pressure; NIS Directive 2016 -> Swedish law 2018. Instrument/law follows the incident, never precedes it (= memo#30 P4 + memo#31 F31-1 constitutive order, transposed to national scale).",
   "P3 INTERFACE-WITHOUT-ENFORCEMENT: Vega 2024 military-civil collaboration degraded by incompatible working models; exercises EXIST to test the interface but the interface deficit is itself the finding - echoes lab 'interfaces without enforcement' theme (memo#1/#16/#31).",
-  "P4 EXERCISE-AS-DETECTION: exercises are the Swedish CI sector's read-time instrument; whether their findings persist across editions is the testable question (do 2021/2025 reports repeat 2018 findings?)."
+  "P4 EXERCISE-AS-DETECTION: exercises are the Swedish CI sector's read-time instrument; whether their findings persist across editions is the testable question (do 2021/2025 reports repeat 2018 findings?).",
+  "P5 READOUT-CESATION (new, step2): the NISÖ 2021 edition executed but its AAR was never published (as far as findable) - the series' own exercise->readout loop broke at edition 4; recurrence test is therefore bounded to 2010/2012/2018 AARs and the 2021 gap is itself the finding class (instrument fired, readout absent = lab memo#29 GATE-ABSENT at national scale)."
  ],
  "gaps": [
-  "G1: NISÖ 2021 + later AAR full texts not yet fetched (needed for P4 recurrence test).",
   "G2: SAFE Cyber annual reports not located.",
-  "G3: no Swedish-language MSB/Myndighetenför digitalisering evaluation of NISÖ 2021 findings-persistence."
+  "G3: no Swedish-language MSB/Myndighetenför digitalisering evaluation of NISÖ 2021 findings-persistence.",
+  "G1-PARTIAL (step2 03:4x): NISÖ 2021 AAR NOT LOCATED after 4 searches - likely never published (S8/S9/S10); recurrence comparison bounded to 2010/2012/2018. Residual: confirm via MSB contact or dig 2022 årsrapport full text only if memo#33 needs it.",
+  "G3: no Swedish-language evaluation of NISÖ 2021 findings-persistence (compounded by G1-PARTIAL - if no AAR exists, no persistence evaluation can exist either)."
  ],
  "hypothesis_seed": {
   "H33-1(CORE)": "Swedish national exercise lineage (2010-2025) re-discovers the same finding classes across editions (P1) - detection instruments fire repeatedly on the same deficit without the deficit closing, the national-scale analogue of the lab's artifact-class recurrence.",
-  "H33-2(SCOPE)": "lab-internal series are analogues, not evidence; external legs typed per F31-2."
- }
+  "H33-2(SCOPE)": "lab-internal series are analogues, not evidence; external legs typed per F31-2.",
+  "H33-1_update": "step2 closeout 03:5x CET: H33-1 SURVIVES scoped to 2010-2018 window - and upgraded from inferred to IN-SOURCE EXPLICIT recurrence (S11: >=4 verbatim 2012->2018 recurrence statements in the 2018 AAR itself). Memo#33 carries BOTH shapes (recurrence P1 + cessation P5) + F33-2 readout-reshaping + F33-4 post-hoc instrumentation."
+ },
+ "step2_progress": "step2 CLOSED 03:5x CET: recurrence comparison written vs CTSS nine-area list (S11 fetched; >=4 explicit 2012->2018 recurrences); memo#33 drafted (proposals/exercise-lineage-detection-gaps-2026-12-28.md) carrying recurrence P1 + cessation P5 + F33-1..F33-4 + H33-1(CORE)/H33-2(SCOPE) sec-8; sources 10->11.",
+ "step2_at": "2026-12-28T03:55+01:00"
 }

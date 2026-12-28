@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T12:31:13Z",
+ "generated": "2026-12-28T02:46:25Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 147,
- "sections": 11,
- "inline": 45,
- "fired_heuristic": 11,
+ "total": 152,
+ "sections": 14,
+ "inline": 47,
+ "fired_heuristic": 12,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -266,6 +266,13 @@
    "text": "H18-3: If the sidecar-actor class (INCONCLUSIVE, window <13h) shows a post-\ninstrument hand-repair by 2026-12-28 14:17 CET, the class moves to\nDETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavior count grows; if the\nH3 24h SLA fires cleanly with no hand repair, the class becomes the second\nclean-record example and the refinement's item 1 weakens."
   },
   {
+   "file": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
+   "line": 121,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H32-1 (CORE): if sourced re-reading shows the artifact/signal distinction\nWAS settled by a single decisive instrument within one year of confirmation\n(e.g., a primary source documenting that after A&M 1934, denial ended\nfield-wide within 12 months because the replication alone forced\nconversion), then the protocol+social-settlement claim is falsified and\nF32-1's denial-outlives-confirmation thesis must be re-derived. Anchor:\nstate/eeg-artifact-source-notes.json S4; the Davis & Davis 1940 report is\nthe strongest counter-evidence candidate and must be re-read first.\n\nH32-2 (SCOPE): if any future memo or notebook line treats the EEG\ncontroversy as a lab INSTANCE (not analogue) — e.g., citing Kornmuller as\na \"gate\" or the 1934 replication as a lab replication event — the analogy\ntyping of F31-2 is violated for this memo and the hook fires on the\nviolating line."
+  },
+  {
    "file": "eeg-legitimation-history-2026-12-27.md",
    "line": 31,
    "class": "list-item",
@@ -313,6 +320,34 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 99,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "H31-1 (CORE): if ANY documented instance is found where a check that\nPREDATED its contract caught an artifact at stage (1) or (2)\n(prevention-first ordering) — e.g. a future notebook line showing a gate\nbuilt before the drift it prevents, or the design rule #18 ever being\ninverted in practice — then the fixed-order claim is falsified for that\ninstance and the constitutive reading (F31-1) must be re-derived: order\nwould be empirical after all. Anchor: state/enforcement-chain-evidence.json\nchain_hypothesis + detectability instance table.\n\nH31-2 (SCOPE): the lifecycle model covers only lab-internal surfaces;\nexternal-domain legs (MCO, memo #30 physical layer) are ANALOGUES, not\ninstances. Falsified if any future memo treats an external leg as a lab\ninstance without saying so, or if F31-2's analogy typing is shown wrong\n(a physical-layer leg is shown to be a literal stage-(3) instance, e.g.\na lab instrument that watched a physical agent pre-failure). Verdict\nnote must state which hook died (memo #26 clause 2)."
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 140,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "**Headline:** the lab measures exactly what runs on a timer. R1 emits nothing persistent, R2 is single-writer-vacuous, R3 is the only instrumented rung — consistent with memo#29 F2 (gates follow instrumentation) and F31-1 (the order is constitutive). Falsification hook: wiring notebook-append.py + verdict-gap-gate.py refusals into the ledger (1-tick stdlib job) would produce the first R1 rows; if R1 refusal volume then exceeds R3 catch volume on the same artifact classes, the ladder ranking inverts empirically."
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 147,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision"
+  },
+  {
+   "file": "exercise-lineage-detection-gaps-2026-12-28.md",
+   "line": 139,
+   "class": "section",
+   "fired_heuristic": true,
+   "text": "H33-1 (CORE): the Swedish national exercise lineage re-discovers the same finding\nclasses across editions WITHOUT closing the deficit, and the recurrence is recorded\nexplicitly in the readouts themselves (S11 sec-5), not merely inferred. Tested at pin\ntime against S11 + P1: SURVIVES, scoped to the 2010-2018 window (3 editions; four\nexplicit 2012->2018 recurrence statements; no published closure of a finding class).\nFIRED if (a) a future edition readout (a located NISÖ 2021 AAR, or SAFE Cyber /\nRagnarök reports) shows a named finding class CLOSED between editions (cooperation /\ninformation-sharing absent from a later AAR while the exercise ran), or (b) re-reading\nof S11 shows the recurrence statements are edition-scoped one-offs rather than\nclass-level recurrences. Anchor: state/exercise-lineage-notes.json S11.\n\nH33-2 (SCOPE): the lab-internal detection-gap series (memos #29/#31/#32) are ANALOGUES\nof the national shapes, not instances (memo #31 F31-2 typing). FIRED if any future\nmemo/notebook line treats the NISÖ lineage as a lab INSTANCE (e.g. cites the MSB\nnine-to-six reorganisation as a lab writer-contract event, or NISÖ 2021 as a lab\nGATE-ABSENT instance rather than an analogue). Verdict note must state which hook died."
   },
   {
    "file": "falsification-board-2026-12-26.md",
@@ -718,7 +753,7 @@
    "line": 148,
    "class": "section",
    "fired_heuristic": false,
-   "text": "H30-1 (CORE): if any leg is shown to have failed NOT at the\nphysical-layer assumption — i.e. a sourced re-reading shows the failure was\ncovered by the design assumption and died elsewhere (e.g. 1989 was purely\nan equipment-failure cascade with no common-mode component, or the Baltic\ncuts were within-corridor snags the burial depth did cover) — then P1's\nclaim is falsified for that leg; if TWO of three legs fail the test, the\nmemo's thesis (shared common-mode assumption failure) is retired and this\nmemo downgrades to a two-leg observation.\n\nH30-2 (SCOPE): if for any leg a standing instrument that existed BEFORE\nthe failure is shown to have observed the physical agent itself (not the\nconsequence) — e.g. GIC monitors recording saturation pre-collapse in\n1989, or AIS/anchor-drag telemetry catching a vessel mid-drag in 2023-24 —\nthen P4's post-hoc-detection claim weakens for that leg from structural\nto implementation-lag, and the parallel with memo #29 (detection is\nobservational not enforced) must be re-derived leg by leg. Verdict note\nmust state which hook died (memo #26 clause 2)."
+   "text": "H30-1 (CORE): if any leg is shown to have failed NOT at the\nphysical-layer assumption — i.e. a sourced re-reading shows the failure was\ncovered by the design assumption and died elsewhere (e.g. 1989 was purely\nan equipment-failure cascade with no common-mode component, or the Baltic\ncuts were within-corridor snags the burial depth did cover) — then P1's\nclaim is falsified for that leg; if TWO of three legs fail the test, the\nmemo's thesis (shared common-mode assumption failure) is retired and this\nmemo downgrades to a two-leg observation.\n\nH30-2 (SCOPE): if for any leg a standing instrument that existed BEFORE\nthe failure is shown to have observed the physical agent itself (not the\nconsequence) — e.g. GIC monitors recording saturation pre-collapse in\n1989, or AIS/anchor-drag telemetry catching a vessel mid-drag in 2023-24 —\nthen P4's post-hoc-detection claim weakens for that leg from structural\nto implementation-lag, and the parallel with memo #29 (detection is\nobservational not enforced) must be re-derived leg by leg. Verdict note\nmust state which hook died (memo #26 clause 2).\n---"
   },
   {
    "file": "physical-layer-synthesis-2026-12-26.md",
