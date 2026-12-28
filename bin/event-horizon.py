@@ -122,6 +122,44 @@ def main():
     except Exception:
         pass
 
+    # 7: time-bounded hooks from hook-verdicts.py (PENDING entries whose
+    # condition carries a concrete deadline within 30 days). Blind-spot class:
+    # the registry covers prediction-registry entries, but memo hooks pinned
+    # only in hook-verdicts.py (e.g. H18-3, 2026-12-28) were invisible here.
+    # Multi-date conditions: the LATEST date is taken as the check deadline
+    # (earlier dates are usually sub-deadlines, e.g. nordic-ci 2026-03-01).
+    try:
+        hv = open(os.path.join(BIN, "hook-verdicts.py")).read()
+        try:
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo("Europe/Stockholm")
+        except Exception:
+            tz = None
+        now_dt = datetime.datetime.now(tz) if tz else datetime.datetime.now()
+        for m in re.finditer(
+                r'"([^"]+)":\s*dict\(\s*status="PENDING",\s*live=True,\s*condition="((?:[^"\\]|\\.)*)"',
+                hv):
+            key, cond = m.group(1), m.group(2)
+            dates = re.findall(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?", cond)
+            if not dates:
+                continue
+            try:
+                dt = datetime.datetime.fromisoformat(
+                    max(dates).replace(" ", "T"))
+                if tz:
+                    dt = dt.replace(tzinfo=tz)
+            except Exception:
+                continue
+            eta_d = (dt - now_dt).total_seconds() / 86400.0
+            if eta_d > 30:
+                continue
+            label = "hook:" + key.split(".md")[0][:22]
+            rows.append((max(eta_d, 0.0), label,
+                         "PENDING" if eta_d >= 0 else "OVERDUE",
+                         max(dates), cond[:70]))
+    except Exception:
+        pass
+
     # sort: MET/past first, then ETA ascending, event-driven last
     rows.sort(key=lambda r: (r[0] is None, r[0]))
 
