@@ -218,6 +218,15 @@ REGISTRY = [
 
         "result": "PASS (no new post-pin dup pairs; all Swedish pairs pre-pin: Sundsvall 2/10, Karlskoga 12/21, Polisen 50/69)",
     },
+    {
+        "id": "R1C-RECHECK",
+        "statement": "After the pipe-in-what sanitizer shipped (2026-12-28 14:16 CET), the pipe-in-what class in the R1 notebook-append refusal census sits at ~0; a recurrence at the ~2027-01-04 recheck falsifies 'the convention is structural' - the class returns only via sanitizer bypass (raw shell append), which notebook-lint BYPASS-SUSPECTED then owns.",
+        "source": "r1-inversion-recheck memo#31 addendum-3 (F2) + pipe-in-what-sanitizer residual",
+        "deadline": "2027-01-04",
+        "deadline_note": "~7d post-ship, matching the weekly R1 census cadence; shared residual across pipe-in-what-sanitizer + r1r3-respec projects. WIRED 2026-12-28 15:2x CET by residual-trigger-audit step 2: this was the single dated PROSE-ONLY obligation found by the step-1 audit (scratch/residual-audit.py). Baseline taxonomy: state/r1-inversion-recheck.json (9/11 notebook-append FAILs were pipe-in-what pre-sanitizer).",
+        "check": "manual: classify R1 notebook-append refusal/WARN rows in state/alarm-ledger.jsonl dated after 2026-12-28T13:16Z against the state/r1-inversion-recheck.json taxonomy; expectation pipe-in-what class == 0 (WARN sanitizer-repair rows are OK - visible repairs, not refusals)",
+        "status": "PENDING",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.
