@@ -191,3 +191,36 @@ Window 2026-12-27T14:16Z -> 2026-12-28T12:31Z (~22h since r1-ledger-wiring). Cen
 
 Falsification: if a future R3 gate ever alarms on the notebook-append or verdict-gap-gate class, the empty-intersection claim (F4) dies and the hook becomes testable as written.
 
+
+
+## Addendum 4 (2026-12-28 ~14:33 CET): INVERSION-HOOK RE-SPECIFICATION — PAIRED-CLASS FORM (backlog #64)
+
+The :140 hook (F31-3, R1>R3 on same artifact class) is adjudicated untestable-as-written by
+addendum-3 F4: the R1 gate set {notebook-append, verdict-gap-gate} and the R3 gate set intersect
+EMPTY. This addendum specifies its testable sibling on the one class where both rungs genuinely
+meet: NOTEBOOK-LINE-QUALITY.
+
+- R1 rung = notebook-append.py write-time validation (alarm-ledger src=notebook-append.py: FAIL
+  refusals + post-sanitizer WARN sanitized rows). R3 rung = notebook-lint.py read-time drift
+  alarms (alarm-ledger src=notebook-lint: extra-pipe / loose / other / concat classes). Both
+  rungs emit to alarm-ledger.jsonl, so the pairing is structurally observable for the first time
+  (F4's empty intersection was a gate-SET artifact; on the paired class the intersection is real).
+- Baseline at pin time (measured, not assumed): R1 = 11 real refusals 12-27T14:16Z..12-28T12:31Z
+  (9 pipe-in-what + 1 missing-fields + 1 malformed; census state/r1-inversion-recheck.json) +
+  9 self-test rows at 13:16Z (sanitizer ship); R3 = 0 notebook-lint ledger rows since wiring
+  12-22 (delta-alarm design: baseline OTHER=27 stable, no rise ever observed).
+- Structural note that shapes the hook: post-sanitizer (14:16 CET), R1 REPAIRS lines before they
+  land, so R3's paired class goes quiet BY CONSTRUCTION when the ladder works. The vacuous
+  blind-spot form ('R1>=1 and R3=0') therefore does NOT count as a fire; the informative
+  asymmetries are (a) both-active inversion and (b) R3-only alarms = write-time BYPASS.
+
+Falsification hooks (pinned): H31-3R (PAIRED). FIRED if either: (a) LITERAL INVERSION - any
+rolling 7-day window in which BOTH rungs report >0 on the notebook-line-quality class and R1
+event count > R3 alarm count (the :140 ladder-inversion claim, now testable on a real pairing);
+or (b) WRITE-TIME BYPASS - any notebook-lint alarm on a line with no corresponding
+notebook-append event in the same build window (the line reached the notebook outside R1
+validation: raw-append class, notebook-lint BYPASS-SUSPECTED territory). Anchor:
+alarm-ledger.jsonl src in {notebook-append.py, notebook-lint} with ts windows. The :140 hook
+stands PENDING as written (untestable); this addendum adds the testable sibling, it does not
+flip :140. First measurement window opens at pin time; R3=0 baseline means (b) has never fired -
+the first positive R3 alarm is the hook's first real test.
