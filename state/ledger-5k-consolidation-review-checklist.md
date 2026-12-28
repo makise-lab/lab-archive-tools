@@ -54,3 +54,21 @@ watch line emitted by any build (timer or adhoc), the wiring is blind — reopen
 step 1. Second hook: if R1 FROZEN share falls below the 12-27 baseline (5%),
 the "FROZEN accumulates" premise of TIER-2 is falsified and the derived-view
 value question (R3) inverts to "never needed".
+## R3 PRE-MEASUREMENT (shipped 2026-12-28 ~10:25 CET, pre-MET step)
+
+Method: matched all 298 frozen-archive rows back to ledger occurrences by
+(build, gate, msg); per-gate FROZEN share of alarms computed.
+
+Result (state/ledger-5k-r3-premeasure.json):
+- FROZEN share 6.6% (298/4535), concentrated: validate 108/108 (100%),
+  surface-drift 86/87, decisions-drift 61/63, sidecar-coverage 33/34,
+  notebook-append 8/10; lint-gate/vocab-drift ~1%.
+- Reader audit: trigger-eta.py = raw-file growth forecast (FROZEN rows are
+  real file rows; exclusion would be WRONG for the 5000-row threshold).
+  alarm-ledger-census.py v2 = already class-aware (FROZEN is its output).
+  alarm-ledger.py --report = operational per-gate counts w/ cls breakdown,
+  not a yield reader.
+- VERDICT: no reader distorted -> R3 resolves at MET tick to the
+  "document deferral w/ quantified rationale" branch (this file IS that
+  documentation). No user decision required. Reversal condition: a yield
+  consumer appears that treats --report alarm counts as distinct events.

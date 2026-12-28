@@ -1,0 +1,65 @@
+{
+ "measured_at": "2026-12-28 10:25 CET",
+ "total_rows": 4535,
+ "frozen_matched": 298,
+ "frozen_share_pct": 6.57,
+ "per_gate": {
+  "surface-drift": {
+   "total": 109,
+   "alarm": 87,
+   "frozen": 86
+  },
+  "lint-gate": {
+   "total": 218,
+   "alarm": 112,
+   "frozen": 1
+  },
+  "vocab-drift": {
+   "total": 218,
+   "alarm": 112,
+   "frozen": 1
+  },
+  "tool-smoke": {
+   "total": 108,
+   "alarm": 60,
+   "frozen": 0
+  },
+  "validate": {
+   "total": 108,
+   "alarm": 108,
+   "frozen": 108
+  },
+  "decisions-drift": {
+   "total": 108,
+   "alarm": 63,
+   "frozen": 61
+  },
+  "notebook-lint": {
+   "total": 238,
+   "alarm": 130,
+   "frozen": 0
+  },
+  "hook-verdicts": {
+   "total": 103,
+   "alarm": 14,
+   "frozen": 0
+  },
+  "sidecar-coverage": {
+   "total": 34,
+   "alarm": 34,
+   "frozen": 33
+  },
+  "notebook-append": {
+   "total": 10,
+   "alarm": 10,
+   "frozen": 8
+  },
+  "verdict-gap-gate": {
+   "total": 11,
+   "alarm": 4,
+   "frozen": 0
+  }
+ },
+ "project": "ledger-5k-consolidation-review",
+ "verdict": "R3 PRE-MEASURED: no reader needs FROZEN exclusion wired. trigger-eta forecasts raw-file growth (frozen rows legitimately counted); ledger-census v2 is already class-aware (reports FROZEN explicitly); alarm-ledger --report shows raw alarm counts w/ cls breakdown (operational view, not yield view). FROZEN share 6.6% (298/4535), concentrated in 5 stuck-state gates (validate 100%, surface-drift 99%, decisions-drift 97%, sidecar-coverage 97%, notebook-append 80%). DEFERRATION RATIONALE QUANTIFIED: at MET tick, R3 resolves to \"document deferral\" branch - no user decision needed unless a yield consumer appears that reads --report alarm counts as event counts."
+}
