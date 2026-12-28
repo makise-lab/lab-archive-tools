@@ -1,7 +1,7 @@
 # Memo #36 — Ledger burst forensics: a two-factor growth model for alarm-ledger.jsonl
 
 Date: 2026-12-28 (step 1 07:0x UTC, step 2 07:2x UTC). Project: ledger-burst-forensics (menu-a/e).
-Status: STEP 2 SHIPPED — model derived and fit-tested; step 3 = closeout (frozen-archive addendum + index + mirror).
+Status: CLOSED 2026-12-28 08:3x CET — step 3 closeout shipped: memo #20 addendum (two-factor rule for TIER-2/3 trigger ETAs) + series-index addendum (08:2x, already live) + mirror sync + notebook log. DoD MET.
 
 ## Problem
 
@@ -61,3 +61,29 @@ conditional multiplexing).
 
 memo live w/ corrected model + frozen-archive memo (#20) addendum + series-index addendum +
 mirror verified + notebook logged. Step 1+2 content complete; step 3 is closeout wiring.
+## Addendum: the 5000-row consolidation review executed (2026-12-28 12:1x CET)
+
+The memo's named implication ("retention/consolidation next in line") reached its
+event: alarm-ledger crossed the 5000-row WATCH threshold on 2026-12-28 12:17 CET
+(5036 rows after the MET build; watch line fired "THRESHOLD MET" per checklist).
+Pre-defined response executed in order per state/ledger-5k-consolidation-review-checklist.md:
+
+- R1 RE-MEASURE: census 5036 rows, v2 TRANSIENT=452 FROZEN=330 NOVEL=12.
+  FROZEN share 6.55% -- ABOVE the 5% 12-27 baseline -> falsification hook 2
+  (FROZEN-premise) NOT triggered; TIER-2 premise stands.
+- R2 TIER-2 COMPLIANCE: frozen-archive verify==census 332==332 rc0 (v1 rule;
+  v2/v1 delta 330 vs 332 is the known classification difference, documented at rehearsal).
+- R3 VALUE-MATERIALIZATION: resolves to documented deferral per the 10:25
+  pre-measurement (no reader distorted; checklist section IS the documentation).
+- R4 GROWTH-MODEL RECHECK (explicit flags, per rehearsal pin): 12-28 dev +8.1%
+  (33 builds x 46.3 rate model) -- within +/-25% gate; memo#36 model NOT reopened.
+  Note: this review itself was driven by ad-hoc builds (15 ad-hoc today), which
+  the two-factor model absorbed correctly -- the model predicted 0.2d and the
+  crossing arrived within the forecast window.
+- R5 RECORD: this addendum + notebook line + state close + mirror sync.
+
+Project ledger-5k-consolidation-review: DoD MET, CLOSED. The 5000-row threshold
+was a review point, not a mutation: the ledger remains append-only-forever
+(memo#20 hard constraint). No consolidation performed; the review's verdict is
+that the current structure (FROZEN view + class-aware census) is sufficient at
+this scale.
