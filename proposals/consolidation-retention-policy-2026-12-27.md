@@ -122,3 +122,17 @@ stays met, every hourly build refreshes the derived view idempotently.
 Falsification hook retained: if a yield reader ever needs archived-row exclusion
 and the derived view is stale (>1 build behind live census), the refresh wiring
 is the defect locus.
+
+---
+ADDENDUM 2026-12-28 08:3x CET — MEMO #36 CLOSEOUT (two-factor growth model)
+
+Memo #36 (ledger-burst-forensics) explains the growth miss quantified in the
+07:5x addendum above: the ~25-rows/day assumption failed on BOTH factors
+(builds/day ~30 not ~1 under active projects; per-build rate ~38 not ~25),
+neither time-linear. Corrected model for any future trigger ETA on this ledger:
+rows/day = N_builds x (R_base ~23 +/-2 + R_dp ~17.7), fit-tested within +/-8%
+on all 4 observed days. Operational rule for TIER-2/3 thresholds (retention,
+consolidation, future frozen-archive-style triggers): compute ETAs from expected
+build count x wiring-inventory rate, never from calendar-time extrapolation of
+a single observation. Falsification hook (memo #36): any day >+/-25% off the
+model reopens it. Memo #36 DoD MET; project CLOSED.
