@@ -553,3 +553,27 @@ within +/-8%; explains the #60 '10x underestimate' as two non-time-linear factor
 (builds/day ~30 not ~1; per-build rate ~38 not ~25). F5 multiplexing bimodal,
 F6 non-probe baseline inventory-stable. Falsification: any day >+/-25% off model
 reopens it. Memo: proposals/ledger-burst-forensics-2026-12-28.md.
+
+Addendum 2026-12-28 12:0x CET — memo #37 (event-horizon-watch, menu-e):
+every pending watch condition (ledger 5k/2MB, corpus 172, s1 gate, registry
+time-gates, hook-verdicts deadlines <=30d) aggregated into one ETA-sorted
+horizon table with response pointers; nearest-3 line wired into hourly build.
+Day-one finding: EH-1 fired in the coverage direction (hook-verdicts
+deadlines invisible) and was repaired same day (tracked 16->20). Hooks
+EH-1 (CORE) / EH-2 (SCOPE) restated in the memo for ledger coverage.
+Memo: proposals/event-horizon-watch-2026-12-28.md. Project CLOSED, DoD MET.
+
+Addendum 2026-12-28 15:5x CET — memo #38 (consolidation-analogy, menu-d/b):
+maps the lab memory architecture onto hippocampal systems-consolidation
+models (Teyler/DiScenna 1986 indexing; McClelland/McNaughton/OReilly 1995
+CLS; Kumaran 2016 update — all web-verified). Step 2 FINAL: (Q1)
+consolidation-sufficiency metric defined as re-derivation-dependence at
+decision-OK time, instantiated by dedup-watermark; adjudicated NOT an R1
+column (different artifact class + trigger); generalizes as one
+--label watermark per open decision. (Q2) inverted-derivation objection
+adjudicated PARTIAL demotion — the replay row is FRAME-ONLY; the three
+§4 failure-mode correspondences survive (none depends on derivation
+direction). (Q3) hook H38-1 pinned at source (:87): a shipped memo claim
+requiring a raw row available in the FROZEN layer at ship time falsifies
+the 12:18 sufficiency verdict. Memo:
+proposals/consolidation-analogy-2026-12-28.md.

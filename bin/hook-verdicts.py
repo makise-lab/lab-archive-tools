@@ -830,6 +830,23 @@ VERDICTS = {
         condition="(fragment) 'FROZEN share 6.55% -- ABOVE the 5% 12-27 baseline -> falsification hook 2 (FROZEN-premise) NOT triggered' — R1 checklist result prose, not a standalone hook.",
         note="Adjudicated 2026-12-28 12:3x CET same-tick (was auto-stub PENDING 2026-12-28T11:32:56Z). The fragment narrates the R1 result of the ledger-5k MET review (12:18 CET): the FROZEN-premise hook was EVALUATED and NOT triggered (6.55% > 5% baseline). The real live hook of this memo is :53 (the +/-25% daily-deviation model hook). Inventory item arose when the 12:18 review edit shifted the memo's inline-extraction surface."
     ),
+    # --- consolidation-analogy step 2 (memo #38, pinned 2026-12-28 15:5x CET) ---
+    "consolidation-analogy-2026-12-28.md:46": dict(
+        status="SUPERSEDED", live=False,
+        condition="(agenda line, §6 Q3) 'Pin the falsification hook: any future shipped memo claim found to REQUIRE raw-ledger rows...'",
+        note="Preliminary agenda form of the hook; replaced by the pinned final form at :87 (H38-1) in the same step-2 edit. Not a live condition."),
+    "consolidation-analogy-2026-12-28.md:83": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) '**Q3 - falsification hook pinned at source.** See 9.'",
+        note="Pointer fragment to the pinned section; not self-contained. Real hook lives at :87."),
+    "consolidation-analogy-2026-12-28.md:85": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(heading) '## 9. Pinned falsification hook (step 2, Q3)'",
+        note="Section heading, not self-contained. Real hook lives at :87."),
+    "consolidation-analogy-2026-12-28.md:87": dict(
+        status="PENDING", live=True,
+        condition="H38-1: a shipped memo claim later found to REQUIRE a raw-ledger row that was available in the derived FROZEN layer at ship time falsifies the 12-18/12:18 sufficiency verdict; first such claim flips SUFFICIENT -> INSUFFICIENT and reopens consolidation review as CONSOL-MERGE-class work.",
+        note="Pinned at source 2026-12-28 by consolidation-analogy step 2 (memo#38 §9). Event-driven, indefinite window. Live."),
 }
 
 

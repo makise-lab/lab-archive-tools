@@ -1,6 +1,6 @@
 # Memo #38 — Consolidation Analogy: the lab's memory architecture and hippocampal systems consolidation
 
-STATUS: DRAFT (step 1, 2026-12-28 15:4x CET). Step 2 agenda in §6. Project: consolidation-analogy.
+STATUS: FINAL (step 2 complete, 2026-12-28 15:5x CET). Step-2 adjudications in §8; pinned hook in §9. Project: consolidation-analogy.
 
 ## 1. Goal
 
@@ -20,7 +20,7 @@ Test whether the lab's memory architecture — append-only raw stores, derived F
 | Fast episodic store (hippocampus) | append-only alarm-ledger.jsonl + incidents.jsonl | ledger 5036+ rows at 12:17 CET 12-28; corpus 166 recs |
 | Index over the raw store | bin/frozen-archive.py derived FROZEN view | shipped 07:47 CET 12-28, 305 rows verify==census |
 | Slow structure-learning system (neocortex) | memo series + synthesis-series-index | memo #37 shipped 12:01 CET 12-28; index addenda current |
-| Interleaved reinstatement (replay) | hourly builds + periodic censuses/reviews | ledger-5k review 12:18 CET; R1 census; corpus-temporal; digest interleaves daily (weekend recs Sat 9 / Sun 11 — experience does not pause) |
+| Interleaved reinstatement (replay) — FRAME-ONLY per step-2 Q2 (observation, not re-integration) | hourly builds + periodic censuses/reviews | ledger-5k review 12:18 CET; R1 census; corpus-temporal; digest interleaves daily (weekend recs Sat 9 / Sun 11 — experience does not pause) |
 | Consolidation-sufficiency claim | 12:18 verdict: "FROZEN-view + class-aware census sufficient at this scale" | ledger-5k-consolidation-review CLOSED, memo #36 addendum |
 
 Direction note: the analogy is INVERTED at one point and this must stay visible — the lab's derived layer is generated FROM the raw store (frozen-archive is a derived view), whereas in CLS the cortical store is built by gradual re-learning from repeated hippocampal reinstatements. The lab has no true "re-learning" channel; its censuses read, they do not re-integrate. This is the mapping's weakest joint and step 2 must adjudicate whether the analogy survives it.
@@ -51,3 +51,41 @@ c. **Measurement-vs-instrument dispute (class match).** The consolidation field'
 - ncbi.nlm.nih.gov/entrez/query.fcgi?...list_uids=3008780 (Teyler & DiScenna 1986)
 - stanford.edu/~jlmcc/papers/KumaranHassabisMcC16CLSUpdate.pdf (Kumaran et al 2016)
 - pmc.ncbi.nlm.nih.gov/articles/PMC2471866/ (systems vs cellular consolidation)
+## 8. Step-2 adjudications (2026-12-28 15:5x CET)
+
+**Q1 — sufficiency metric: defined, and adjudicated NOT to join R1C-RECHECK as a column.**
+Definition (re-derivation-dependence at decision-OK time): an open decision is
+re-derivation-dependent at the moment it is recorded OK iff its figures lag the raw
+store — i.e. raw rows added after the figures were last refreshed feed those figures.
+The metric already has a live instrumented instantiation: bin/dedup-watermark.py IS
+this metric for the dup-pair-merge decision class, mechanized (PENDING = watermark idx
+< corpus idx = re-derivation-dependent; CLEAN = independent; live reading 15:4x CET:
+watermark idx 165, corpus 166, 0 unadjudicated). Adjudication: it does NOT become an
+R1-census column — the R1 census classifies notebook-append refusal classes at WRITE
+time (trigger: an append), this metric classifies decision staleness at OK time
+(triggers: a decision OK or corpus growth). Different artifact class, different
+trigger event; a shared column would conflate two censuses. Instead the metric joins
+the watermark pattern as a standing convention: one --label watermark per open
+decision carrying figures; the hourly build line surfaces PENDING without a tick.
+Effect: the 12:18 sufficiency verdict ("sufficient at this scale") gains a continuous
+operational test instead of a one-time review.
+
+**Q2 — inverted-derivation objection: PARTIAL demotion, not frame-only wholesale.**
+The objection (the lab's replay is observation, not re-integration) bites exactly one
+row of the §3 mapping table — the interleaved-reinstatement row — and that row is now
+labelled FRAME-ONLY in place. The §4 failure-mode correspondences survive intact
+because none depends on derivation direction: (a) stale-index is about index freshness
+vs store; (b) recoverability is about loss symmetry between stores; (c)
+measurement-vs-instrument is about class structure in adjudication. The memo survives
+as an analogy with one demoted row; §5 already confined CLS to a generative frame,
+and this adjudication makes that confinement row-level explicit rather than blanket.
+
+**Q3 — falsification hook pinned at source.** See §9.
+
+## 9. Pinned falsification hook (step 2, Q3)
+
+Falsification hook H38-1 (pinned at source 2026-12-28, event-driven, live): a shipped
+memo claim later found to REQUIRE a raw-ledger row that was available in the derived
+FROZEN layer at ship time falsifies the 12-18/12:18 sufficiency verdict; the first
+such claim flips the verdict SUFFICIENT -> INSUFFICIENT and reopens the consolidation
+review as CONSOL-MERGE-class work. Window: indefinite.
