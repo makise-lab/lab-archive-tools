@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-28T07:01:31Z",
  "project": "ledger-burst-forensics",
- "step": 1,
+ "step": 2,
  "corpus": {
   "rows": 4259,
   "span": [
@@ -62,7 +62,17 @@
   "F1: ledger growth is structural not time-linear: rows = builds x (gate inventory x per-gate multiplexing); the #60 linear model (~25 rows/day) missed all three factors -> the '10x underestimate' is explained, not anomalous",
   "F2: single-gate multiplexing dominates: dedup-probe emits ~17 rows/build (40% of all ledger rows) - one gate = 2.4 days of the projected 'total' growth rate",
   "F3: ad-hoc (tick-driven) builds are ~37% of builds and carry the burst days: 12-28 06Z burst = 310 rows of which 266 ad-hoc; project-active days (12-26: 1655) >> idle days",
-  "F4: gate inventory is stepwise (21 gates 12-25, +sidecar 12-26, +2 more 12-27) - every new gate wiring adds ~1 row/build permanently; future growth forecasts must be inventory-aware"
+  "F4: gate inventory is stepwise (21 gates 12-25, +sidecar 12-26, +2 more 12-27) - every new gate wiring adds ~1 row/build permanently; future growth forecasts must be inventory-aware",
+  "F5: multiplexing bimodal - rows-per-(gate,build) clusters at 1 (1514) / 2 (400) + sparse spikes; 3 gates structurally 2 rows/build (lint-gate/vocab-drift/contract-extract), notebook-lint+projects-staleness multiplex conditionally (max 12/4)",
+  "F6: non-probe rows/build quasi-constant across inventory growth 21->24: 23.7/23.3/24.3/21.2 by day (sd ~1.3) - baseline predictable from wiring inventory alone"
  ],
- "implication": "any future trigger ETA (frozen-archive done; next: retention/consolidation) must model build-count and inventory, not elapsed time; a burst-day forecast = expected ad-hoc builds x rows/build"
+ "implication": "any future trigger ETA (frozen-archive done; next: retention/consolidation) must model build-count and inventory, not elapsed time; a burst-day forecast = expected ad-hoc builds x rows/build",
+ "model": {
+  "formula": "rows_per_day = N_builds x (R_base + R_dp)",
+  "R_base": "23 +/- 2 (sum per-gate constants, +~1 per newly wired gate)",
+  "R_dp": "17.7 median, spikes 20-40 in ~30% of builds",
+  "fit": "observed per-build rates 35.7/38.5/41.6/37.5 - all 4 days within +/-8%",
+  "falsification": "day deviating >+/-25% from model reopens it",
+  "shipped": "2026-12-28 step2, memo proposals/ledger-burst-forensics-2026-12-28.md"
+ }
 }

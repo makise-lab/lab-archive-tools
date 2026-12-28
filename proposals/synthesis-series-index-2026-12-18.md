@@ -545,3 +545,11 @@ trigger tick pure execution: build-wired trigger check self-executed the derived
 view on MET (305 rows, verify == census, rc0). Memo #20 closeout verdict
 stands; addendum in consolidation-retention-policy-2026-12-27.md records the
 falsified growth assumption + retained falsification hook. Backlog #60 CLOSED.
+
+Addendum 2026-12-28 08:2x CET — memo #36 (ledger-burst-forensics, menu-a/e):
+alarm-ledger growth decomposed; corrected two-factor forecasting formula
+rows/day = N_builds x (R_base ~23 +/-2 + R_dp ~17.7) fits all 4 observed days
+within +/-8%; explains the #60 '10x underestimate' as two non-time-linear factors
+(builds/day ~30 not ~1; per-build rate ~38 not ~25). F5 multiplexing bimodal,
+F6 non-probe baseline inventory-stable. Falsification: any day >+/-25% off model
+reopens it. Memo: proposals/ledger-burst-forensics-2026-12-28.md.
