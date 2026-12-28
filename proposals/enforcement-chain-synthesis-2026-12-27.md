@@ -177,3 +177,17 @@ touch different artifact classes, so no same-class pairing exists yet.
 Hook status after wiring: the R1 rung is no longer zero-instrumentation (F1
 superseded as of this addendum); F31-3's "asserted-not-measured" now has a
 first measurement, pending accumulation.
+
+
+## Addendum 3 (2026-12-28 ~14:05 CET): FIRST SUSTAINED R1 MEASUREMENT (22h) — INVERSION HOOK ADJUDICATED
+
+Window 2026-12-27T14:16Z -> 2026-12-28T12:31Z (~22h since r1-ledger-wiring). Census: state/r1-inversion-recheck.json.
+
+- **Volume:** R1 = 28 rows / 17 alarms vs R3 = 5370 rows / 823 alarms (2.1%). No aggregate inversion; addendum-2's cadence finding (R1 = tool-invocation, R3 = timer) holds at scale.
+- **Refusal taxonomy (notebook-append, 11 FAIL):** 9/11 are ONE writer-error class — "field 3 (what) contains a pipe" (the notebook line format uses ' | ' as separator, so a pipe inside the what-field collides). 1 missing-fields, 1 malformed (1 field). The dominant R1 class is a formatting-convention violation, not a semantic error.
+- **Refusal taxonomy (verdict-gap-gate, 6 FAIL):** 4/6 are the designed detect->repair flow (FAIL followed by OK seconds later, or notebook-confirmed autostub repair — the gate working); 1/6 partial-read artifact ("3 inventory items" line = hook-inventory.json read mid-rewrite); 1/6 FAIL unresolved in ledger though notebook records repair. R1 FAIL cls mixes true catches, repair-flow detections, and one read race — yield counting must distinguish them.
+- **F4 — the inversion hook is structurally untestable as written.** R3 alarm gates {lint-gate, vocab-drift, notebook-lint, validate, surface-drift, decisions-drift, tool-smoke, sidecar-coverage, hook-verdicts} intersect R1 gates {notebook-append, verdict-gap-gate} = EMPTY SET. The addendum-1 hook ("R1 refusal volume exceeds R3 catch volume on the same artifact classes") can never fire: the two rungs instrument disjoint artifact classes by construction. This is a memo#27 UNANCHORED-class hook-design defect. Re-specification candidate: pair both rungs on notebook-line-quality (notebook-append refuses bad lines at write time; notebook-lint alarms on them at read time — the one class where R1 and R3 plausibly meet).
+- **Verdict:** inversion hook NOT-FIRED on aggregate AND untestable on same-class; F1 (R1 zero-instrumentation) remains superseded by addendum-2; L1 (ladder unmeasured) partially lifted — R1 now has 22h of data, but the ranking claim R1>R2>R3 is still untested on paired classes.
+
+Falsification: if a future R3 gate ever alarms on the notebook-append or verdict-gap-gate class, the empty-intersection claim (F4) dies and the hook becomes testable as written.
+

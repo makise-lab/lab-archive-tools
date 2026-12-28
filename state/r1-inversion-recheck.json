@@ -1,0 +1,24 @@
+{
+ "project": "r1-inversion-recheck",
+ "censused_at": "2026-12-28T13:05:00Z",
+ "window": "2026-12-27T14:16:38Z -> 2026-12-28T12:31:49Z (~22h since r1-ledger-wiring)",
+ "r1_rows": 28,
+ "r1_alarms": 17,
+ "r3_rows": 5370,
+ "r3_alarms": 823,
+ "r1_refusal_taxonomy": {
+  "notebook-append pipe-in-what (writer error class)": 9,
+  "notebook-append missing-fields": 1,
+  "notebook-append malformed-line (got 1 field)": 1,
+  "verdict-gap-gate detect->repair flow (FAIL followed by OK or notebook-confirmed autostub repair; 14:16 x2, 08:46 x2)": 4,
+  "verdict-gap-gate partial-read artifact ('3 inventory items' line = inventory read mid-rewrite)": 1,
+  "verdict-gap-gate FAIL unresolved in ledger (11:32 '1 missing'; notebook 12:33 claims 164/164 repaired elsewhere)": 1
+ },
+ "findings": {
+  "F1": "R1 alarm volume 17 vs R3 823 (2.1%): no aggregate inversion; R1 cadence is tool-invocation, R3 is timer (addendum-2 finding holds at 22h scale)",
+  "F2": "pipe-in-what is 82% of notebook-append refusals - the single dominant writer-error class; convention fix (use ';' not ' | ' inside the what field) would eliminate it at source",
+  "F3": "verdict-gap-gate FAIL rows split 3 ways: 4/6 are the designed detect->repair flow (FAIL then OK seconds later - the gate working, not a false alarm), 1/6 is a partial-read artifact (inventory read mid-rewrite: '3 inventory items' vs 163), 1/6 FAIL has no matching OK in the ledger though the notebook records the repair - R1 FAIL cls is a mixture of true catches, repair-flow detections, and one read race; yield counting must distinguish these",
+  "F4": "SAME-CLASS PAIRING IS STRUCTURALLY EMPTY: R3 alarm gates {lint-gate,vocab-drift,notebook-lint,validate,surface-drift,decisions-drift,tool-smoke,sidecar-coverage,hook-verdicts} intersect R1 gates {notebook-append,verdict-gap-gate} = {} - the addendum-1 inversion hook ('R1 exceeds R3 on the SAME artifact classes') can NEVER fire as written; hook-design defect (memo#27 UNANCHORED class); re-specification candidate: pair on notebook-line-quality class where both rungs could plausibly meet"
+ },
+ "hook_adjudication": "inversion hook NOT-FIRED (aggregate 17<823) AND structurally untestable (empty same-class intersection) - recorded as memo#31 addendum-3"
+}
