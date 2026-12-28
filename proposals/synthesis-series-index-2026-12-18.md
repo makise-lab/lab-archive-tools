@@ -476,3 +476,20 @@ Addendum 2026-12-27 09:5x CET (core-scope-hook-convention, memo #26):
   0 orphan rc0. Also this tick: memo#31 :140 auto-stub CURATED (F31-3
   inversion hook, PENDING live) and :147 prose fragment adjudicated
   EXTRACTION-FP.
+
+
+## Addendum 2026-12-28 03:0x CET — memo #28 addendum (truncation-detector-hardening CLOSED)
+
+- **#28 sec-7 addendum + closure marker** (project
+  truncation-detector-hardening, menu-e): the ledger-truncation detector
+  hardened from a vocabulary-dependent regex (TRUNCATED_TAIL, blind to
+  registry-watch:69's mid-word 'prefix' cut) to a source-anchored
+  prefix-scan (bin/truncation_scan.py) as PRIMARY detector; regex demoted
+  to DIVERGED/NO-SOURCE fallback. Census over 113 live conditions
+  byte-identical to v2.1 baseline (DD91/CU11/MON9/VAGUE2) — detection
+  power changed, classification did not. Regression 39/39; blind-spot
+  fixture dogfood PASS (old-regex miss now caught). PARTIAL class caught
+  a live case the regex class could not express (dead-link-vantage:30
+  HC-1), repaired verbatim at curated-table source. DoD MET; memo#28
+  citability statement unchanged in direction, stronger in floor (H28-2
+  alarm now fires on prefix divergence, not vocabulary luck).

@@ -117,3 +117,56 @@ verification story.
 - shape_counts v2 table citable with addendum: MET — sec-4 + series-index
   addendum + v1 deprecation note.
 - Mirror synced: this ship's milestone (verifiable in the recap line).
+
+## 7. Addendum — truncation-detector hardening (2026-12-28 03:0x CET closeout)
+
+Sec-2 marked the ledger-truncation writer fix "out of scope, guarded by
+H28-2". Two ticks later that guard became an instrument. Project
+truncation-detector-hardening shipped the delta in two steps and closes
+here; this section records the detector change against this memo's
+citability statement.
+
+Detector delta v2.1-regex -> v2.2-prefix-scan:
+
+- v2.1 TRUNCATED detection was a vocabulary-dependent regex
+  (TRUNCATED_TAIL) over the condition line. Structural blind spot,
+  proven: registry-watch:69 ended mid-word at 'prefix' and the regex
+  never fired — the 4th documented instance of the same class.
+- v2.2 demotes that regex to a fallback and makes
+  bin/truncation_scan.py the PRIMARY detector: a vocabulary-independent
+  norm+prefix classifier (MATCH / TRUNCATED / PARTIAL / DIVERGED) that
+  anchors each condition against its source memo block. shape-classify.py
+  adjudicates via is_truncated(text, key); TRUNCATED/PARTIAL fire, MATCH
+  short-circuits, DIVERGED/NO-SOURCE fall back to the old regex.
+- The PARTIAL class (strict prefix of a single-line source) caught a
+  live case the regex class could not express: dead-link-vantage:30
+  HC-1, sentence-boundary cut dropping the Re-run tail. Repaired
+  verbatim at the curated-table source (hook-verdicts.py, authoritative)
+  and hook-verdicts.json regenerated.
+
+Verification at closeout:
+
+- selftest 6/6 on the three known historical truncations.
+- Census over all 113 live conditions byte-identical to the v2.1
+  baseline (DD91/CU11/MON9/VAGUE2, n=113) — the detector swap changed
+  detection power, not classification.
+- Regression 39/39 rc0; dogfood: the registry-watch:69 line-1 fixture is
+  caught by prefix-scan where the v2.1 regex missed it (the blind-spot
+  class is retired, not merely patched).
+- Live build rc0; verdict-gap gate 151/151, 0/0 rc0.
+- Post-repair census: 0 truncated conditions.
+
+Effect on this memo's citability statement: unchanged in direction,
+stronger in floor. C2 (cite the hand-confirmed floor) still stands; the
+truncation guard behind C1's verification story is now source-anchored
+rather than regex-guessed, so H28-2's silent-regression alarm fires on
+prefix divergence, not on vocabulary luck.
+
+DoD (truncation-detector-hardening): prefix-scan detector shipped MET;
+regression green on known cases MET (39/39 + fixture dogfood); current
+ledger 0 truncated MET; memo#28 addendum MET (this section); mirror
+verified MET.
+
+---
+
+**CLOSED 2026-12-28 03:01 CET** — truncation-detector-hardening DoD verified (see sec-7 addendum): prefix-scan detector shipped (bin/truncation_scan.py v2.2 primary, regex demoted to fallback), regression 39/39 + blind-spot fixture dogfood, census byte-identical to v2.1 baseline, current ledger 0 truncated, memo#28 addendum live (sec-7), mirror synced. Hooks H28-1/H28-2 stand independently per convention: H28-2's silent-regression alarm now fires on prefix divergence rather than vocabulary luck.
