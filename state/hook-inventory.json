@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-28T02:46:25Z",
+ "generated": "2026-12-28T03:48:57Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 152,
- "sections": 14,
+ "total": 153,
+ "sections": 15,
  "inline": 47,
- "fired_heuristic": 12,
+ "fired_heuristic": 13,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -347,7 +347,7 @@
    "line": 139,
    "class": "section",
    "fired_heuristic": true,
-   "text": "H33-1 (CORE): the Swedish national exercise lineage re-discovers the same finding\nclasses across editions WITHOUT closing the deficit, and the recurrence is recorded\nexplicitly in the readouts themselves (S11 sec-5), not merely inferred. Tested at pin\ntime against S11 + P1: SURVIVES, scoped to the 2010-2018 window (3 editions; four\nexplicit 2012->2018 recurrence statements; no published closure of a finding class).\nFIRED if (a) a future edition readout (a located NISÖ 2021 AAR, or SAFE Cyber /\nRagnarök reports) shows a named finding class CLOSED between editions (cooperation /\ninformation-sharing absent from a later AAR while the exercise ran), or (b) re-reading\nof S11 shows the recurrence statements are edition-scoped one-offs rather than\nclass-level recurrences. Anchor: state/exercise-lineage-notes.json S11.\n\nH33-2 (SCOPE): the lab-internal detection-gap series (memos #29/#31/#32) are ANALOGUES\nof the national shapes, not instances (memo #31 F31-2 typing). FIRED if any future\nmemo/notebook line treats the NISÖ lineage as a lab INSTANCE (e.g. cites the MSB\nnine-to-six reorganisation as a lab writer-contract event, or NISÖ 2021 as a lab\nGATE-ABSENT instance rather than an analogue). Verdict note must state which hook died."
+   "text": "H33-1 (CORE): the Swedish national exercise lineage re-discovers the same finding\nclasses across editions WITHOUT closing the deficit, and the recurrence is recorded\nexplicitly in the readouts themselves (S11 sec-5), not merely inferred. Tested at pin\ntime against S11 + P1: SURVIVES, scoped to the 2010-2018 window (3 editions; four\nexplicit 2012->2018 recurrence statements; no published closure of a finding class).\nFIRED if (a) a future edition readout (a located NISÖ 2021 AAR, or SAFE Cyber /\nRagnarök reports) shows a named finding class CLOSED between editions (cooperation /\ninformation-sharing absent from a later AAR while the exercise ran), or (b) re-reading\nof S11 shows the recurrence statements are edition-scoped one-offs rather than\nclass-level recurrences. Anchor: state/exercise-lineage-notes.json S11.\n\nH33-2 (SCOPE): the lab-internal detection-gap series (memos #29/#31/#32) are ANALOGUES\nof the national shapes, not instances (memo #31 F31-2 typing). FIRED if any future\nmemo/notebook line treats the NISÖ lineage as a lab INSTANCE (e.g. cites the MSB\nnine-to-six reorganisation as a lab writer-contract event, or NISÖ 2021 as a lab\nGATE-ABSENT instance rather than an analogue). Verdict note must state which hook died.\n---"
   },
   {
    "file": "falsification-board-2026-12-26.md",
@@ -705,6 +705,13 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "- Falsification hooks (both directions of the same alarm): if a future"
+  },
+  {
+   "file": "notebook-self-census-2026-12-28.md",
+   "line": 49,
+   "class": "section",
+   "fired_heuristic": true,
+   "text": "H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the\nnotebook corpus - every project the lab ran left a notebook trace, but only ~72%\nof notebook project names survive in the registry. Tested at pin time against the\nhand adjudication of all 8 not-closed names (step 3, census v1.1): SURVIVES - the\ndrift is real but its dominant class is NOT open projects; 6/8 not-closed names\nare non-opens (3 closure-vocabulary/state-only closures + 2 name-form drifts +\n1 timing artifact - this project itself), and\nthe 2 genuinely open (orphan-state-cleanup, hook-lifecycle-behavior-audit) are\nboth blocked-on-user/blocked-on-date, i.e. the registry tracks them correctly.\nThe lossy direction that survives is name-form drift (registry name vs corpus\nname: sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis\nlogged as state-write-adoption-bypass), not missing lifecycles. FIRED if a\nfuture tick finds a notebook project lifecycle with NO state trace AND no\nplausible rename/abbreviation path, or if the 20-absent set grows by names\nthat were once registered and silently dropped.\n\nH34-2 (closure-marker gap): the closed_in_notebook detector undercounts\nclosures when the marker word and the project name do not co-occur on one\nPARSEABLE line. Tested at pin time: the stated mechanism was WRONG and is\nrestated. The step-2 'co-occurrence gap' claim is falsified - co-occurrences\nexist; the 8 not-closed names decompose as: (a) 2 timestamp-placeholder drops\n('12:0x', '15:0x' lines that strict TS_RE discarded wholesale -\nphysical-layer-blindspot-census, remedy-ladder-quantification, both carrying\nliteral SHIPPED+CLOSED on the discarded line) - FIXED structurally in\ncensus v1.1 (TS_RE accepts [0-9xX] minutes, x normalized to 0, +/-9 min);\n(b) 3 closure-vocabulary variants the \\bCLOSED\\b marker misses ('one-tick\nclosure', 'SHIPPED one-tick' - dup-rescan-120, supplier-clock-coupling; plus\nbinder-numbers-derivation whose closure is recorded in state only, never"
   },
   {
    "file": "notebook-split-line-repair-2026-12-24.md",

@@ -37,7 +37,12 @@ STATE = "/home/hermes/.hermes/cache/autonomy/state.json"
 
 # Contract shape: '<date> <time> CET | tick | <category> | <body> | <rationale>'
 # NB: body itself may contain ' | ' (e.g. '| next:'), so fields 3+ are rejoined.
-TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) CET$")
+# Hardening 2026-12-28 (notebook-self-census step3): the notebook contract
+# admits placeholder minutes ('12:0x', '15:0x' - approximate-time convention).
+# Strict \d{2}:\d{2} silently dropped those lines, hiding CLOSED markers and
+# undercounting acted_ticks (2 of 7 not-closed adjudications were false opens).
+# Placeholder minute digits are normalized x->0 (+/-9 min approximation, noted).
+TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}) (\d{2}:[0-9xX]{2}) CET$")
 
 
 def parse_line(line):
@@ -48,7 +53,8 @@ def parse_line(line):
     m = TS_RE.match(parts[0])
     if not m or parts[1] != "tick":
         return None
-    return f"{m.group(1)} {m.group(2)}", " | ".join(parts[3:])
+    ts = f"{m.group(1)} {m.group(2)}".replace("x", "0").replace("X", "0")
+    return ts, " | ".join(parts[3:])
 MARKERS = {
     "seeded": re.compile(r"\bSEEDED\b"),
     "step1": re.compile(r"\bSTEP ?1\b"),

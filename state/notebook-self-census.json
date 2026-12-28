@@ -1,11 +1,11 @@
 {
  "generated_from": "/home/hermes/lab-notebook.md",
- "total_notebook_lines": 1292,
- "parsed_contract_lines": 636,
- "unparsed_lines": 656,
- "projects_detected": 72,
- "single_tick": 15,
- "multi_tick": 57,
+ "total_notebook_lines": 1294,
+ "parsed_contract_lines": 660,
+ "unparsed_lines": 634,
+ "projects_detected": 76,
+ "single_tick": 11,
+ "multi_tick": 65,
  "name_substring_overlaps": [],
  "projects": {
   "actor-vocab-drift": {
@@ -24,6 +24,23 @@
    "span_hours": 93.52,
    "classification": "multi-tick",
    "closed_in_notebook": true
+  },
+  "adoption-bypass-synthesis": {
+   "first_seen": "2026-12-28 04:32",
+   "last_seen": "2026-12-28 04:32",
+   "acted_ticks": 1,
+   "markers": {
+    "seeded": 1,
+    "step1": 0,
+    "step2": 1,
+    "step3": 0,
+    "partial": 0,
+    "shipped": 1,
+    "closed": 0
+   },
+   "span_hours": 0.0,
+   "classification": "single-tick",
+   "closed_in_notebook": false
   },
   "alarm-ledger-instrument": {
    "first_seen": "2026-12-25 11:01",
@@ -111,20 +128,20 @@
    "closed_in_notebook": false
   },
   "citation-graph-refresh-12-27": {
-   "first_seen": "2026-12-27 07:16",
+   "first_seen": "2026-12-27 07:00",
    "last_seen": "2026-12-27 07:16",
-   "acted_ticks": 1,
+   "acted_ticks": 2,
    "markers": {
-    "seeded": 1,
+    "seeded": 2,
     "step1": 0,
     "step2": 0,
     "step3": 0,
     "partial": 0,
-    "shipped": 1,
-    "closed": 1
+    "shipped": 2,
+    "closed": 2
    },
-   "span_hours": 0.0,
-   "classification": "single-tick",
+   "span_hours": 0.27,
+   "classification": "multi-tick",
    "closed_in_notebook": true
   },
   "consolidation-retention-policy": {
@@ -164,14 +181,31 @@
   "core-scope-hook-convention": {
    "first_seen": "2026-12-27 09:31",
    "last_seen": "2026-12-27 10:01",
-   "acted_ticks": 2,
+   "acted_ticks": 3,
+   "markers": {
+    "seeded": 1,
+    "step1": 0,
+    "step2": 1,
+    "step3": 1,
+    "partial": 2,
+    "shipped": 2,
+    "closed": 2
+   },
+   "span_hours": 0.5,
+   "classification": "multi-tick",
+   "closed_in_notebook": true
+  },
+  "corpus-enrichment-readiness": {
+   "first_seen": "2026-12-23 15:30",
+   "last_seen": "2026-12-23 16:00",
+   "acted_ticks": 3,
    "markers": {
     "seeded": 1,
     "step1": 0,
     "step2": 0,
-    "step3": 1,
-    "partial": 1,
-    "shipped": 1,
+    "step3": 0,
+    "partial": 0,
+    "shipped": 3,
     "closed": 1
    },
    "span_hours": 0.5,
@@ -198,15 +232,15 @@
   "dead-link-vantage": {
    "first_seen": "2026-12-26 10:48",
    "last_seen": "2026-12-27 16:33",
-   "acted_ticks": 4,
+   "acted_ticks": 5,
    "markers": {
     "seeded": 0,
     "step1": 1,
-    "step2": 0,
+    "step2": 1,
     "step3": 0,
     "partial": 1,
-    "shipped": 1,
-    "closed": 1
+    "shipped": 2,
+    "closed": 2
    },
    "span_hours": 29.75,
    "classification": "multi-tick",
@@ -537,19 +571,19 @@
   },
   "hook-lifecycle-behavior-audit": {
    "first_seen": "2026-12-27 11:01",
-   "last_seen": "2026-12-27 11:01",
-   "acted_ticks": 1,
+   "last_seen": "2026-12-27 11:20",
+   "acted_ticks": 2,
    "markers": {
     "seeded": 1,
     "step1": 0,
-    "step2": 0,
+    "step2": 1,
     "step3": 0,
     "partial": 0,
-    "shipped": 1,
+    "shipped": 2,
     "closed": 0
    },
-   "span_hours": 0.0,
-   "classification": "single-tick",
+   "span_hours": 0.32,
+   "classification": "multi-tick",
    "closed_in_notebook": false
   },
   "hook-registry-census": {
@@ -724,8 +758,8 @@
   },
   "memo-ship-verdict-gap-gate": {
    "first_seen": "2026-12-27 08:46",
-   "last_seen": "2026-12-27 09:02",
-   "acted_ticks": 2,
+   "last_seen": "2026-12-27 09:10",
+   "acted_ticks": 3,
    "markers": {
     "seeded": 1,
     "step1": 0,
@@ -733,9 +767,9 @@
     "step3": 0,
     "partial": 0,
     "shipped": 2,
-    "closed": 1
+    "closed": 2
    },
-   "span_hours": 0.27,
+   "span_hours": 0.4,
    "classification": "multi-tick",
    "closed_in_notebook": true
   },
@@ -773,39 +807,56 @@
    "classification": "multi-tick",
    "closed_in_notebook": true
   },
-  "orphan-state-cleanup": {
-   "first_seen": "2026-12-25 12:46",
-   "last_seen": "2026-12-25 12:46",
-   "acted_ticks": 1,
+  "notebook-self-census": {
+   "first_seen": "2026-12-28 04:16",
+   "last_seen": "2026-12-28 04:32",
+   "acted_ticks": 2,
    "markers": {
-    "seeded": 1,
-    "step1": 0,
-    "step2": 0,
+    "seeded": 2,
+    "step1": 1,
+    "step2": 2,
     "step3": 0,
     "partial": 0,
-    "shipped": 1,
+    "shipped": 2,
     "closed": 0
    },
-   "span_hours": 0.0,
-   "classification": "single-tick",
+   "span_hours": 0.27,
+   "classification": "multi-tick",
+   "closed_in_notebook": false
+  },
+  "orphan-state-cleanup": {
+   "first_seen": "2026-12-25 12:46",
+   "last_seen": "2026-12-28 04:16",
+   "acted_ticks": 2,
+   "markers": {
+    "seeded": 2,
+    "step1": 1,
+    "step2": 1,
+    "step3": 0,
+    "partial": 0,
+    "shipped": 2,
+    "closed": 0
+   },
+   "span_hours": 63.5,
+   "classification": "multi-tick",
    "closed_in_notebook": false
   },
   "physical-layer-blindspot-census": {
    "first_seen": "2026-12-26 11:55",
-   "last_seen": "2026-12-26 11:55",
-   "acted_ticks": 1,
+   "last_seen": "2026-12-26 12:00",
+   "acted_ticks": 2,
    "markers": {
     "seeded": 1,
     "step1": 0,
-    "step2": 0,
+    "step2": 1,
     "step3": 0,
     "partial": 0,
-    "shipped": 1,
-    "closed": 0
+    "shipped": 2,
+    "closed": 1
    },
-   "span_hours": 0.0,
-   "classification": "single-tick",
-   "closed_in_notebook": false
+   "span_hours": 0.08,
+   "classification": "multi-tick",
+   "closed_in_notebook": true
   },
   "physical-layer-cyber-synthesis": {
    "first_seen": "2026-12-27 13:05",
@@ -859,20 +910,20 @@
    "closed_in_notebook": true
   },
   "r1-ledger-wiring": {
-   "first_seen": "2026-12-27 15:17",
+   "first_seen": "2026-12-27 15:00",
    "last_seen": "2026-12-27 15:17",
-   "acted_ticks": 1,
+   "acted_ticks": 2,
    "markers": {
-    "seeded": 0,
+    "seeded": 1,
     "step1": 0,
     "step2": 0,
-    "step3": 0,
+    "step3": 1,
     "partial": 0,
     "shipped": 1,
-    "closed": 1
+    "closed": 2
    },
-   "span_hours": 0.0,
-   "classification": "single-tick",
+   "span_hours": 0.28,
+   "classification": "multi-tick",
    "closed_in_notebook": true
   },
   "registry-independence-convention": {
@@ -911,20 +962,20 @@
   },
   "remedy-ladder-quantification": {
    "first_seen": "2026-12-27 14:55",
-   "last_seen": "2026-12-27 14:55",
-   "acted_ticks": 1,
+   "last_seen": "2026-12-27 15:00",
+   "acted_ticks": 2,
    "markers": {
-    "seeded": 0,
+    "seeded": 1,
     "step1": 0,
     "step2": 1,
-    "step3": 0,
+    "step3": 1,
     "partial": 0,
     "shipped": 1,
-    "closed": 0
+    "closed": 1
    },
-   "span_hours": 0.0,
-   "classification": "single-tick",
-   "closed_in_notebook": false
+   "span_hours": 0.08,
+   "classification": "multi-tick",
+   "closed_in_notebook": true
   },
   "report-layer-delivery-audit": {
    "first_seen": "2026-12-25 14:32",
@@ -997,14 +1048,14 @@
   "sidecar-coverage-gate": {
    "first_seen": "2026-12-26 14:17",
    "last_seen": "2026-12-27 11:47",
-   "acted_ticks": 3,
+   "acted_ticks": 4,
    "markers": {
     "seeded": 1,
     "step1": 0,
     "step2": 0,
-    "step3": 2,
+    "step3": 3,
     "partial": 0,
-    "shipped": 3,
+    "shipped": 4,
     "closed": 1
    },
    "span_hours": 21.5,
@@ -1113,6 +1164,23 @@
    "classification": "multi-tick",
    "closed_in_notebook": true
   },
+  "sweep-dead-class-split": {
+   "first_seen": "2026-12-28 04:32",
+   "last_seen": "2026-12-28 04:32",
+   "acted_ticks": 1,
+   "markers": {
+    "seeded": 1,
+    "step1": 0,
+    "step2": 1,
+    "step3": 0,
+    "partial": 0,
+    "shipped": 1,
+    "closed": 0
+   },
+   "span_hours": 0.0,
+   "classification": "single-tick",
+   "closed_in_notebook": false
+  },
   "tool-smoke-suite": {
    "first_seen": "2026-12-25 09:19",
    "last_seen": "2026-12-25 15:31",
@@ -1183,18 +1251,18 @@
   },
   "truncation-detector-hardening": {
    "first_seen": "2026-12-27 16:33",
-   "last_seen": "2026-12-28 03:02",
-   "acted_ticks": 3,
+   "last_seen": "2026-12-28 04:16",
+   "acted_ticks": 4,
    "markers": {
-    "seeded": 0,
-    "step1": 1,
-    "step2": 1,
+    "seeded": 1,
+    "step1": 2,
+    "step2": 2,
     "step3": 1,
     "partial": 2,
-    "shipped": 2,
+    "shipped": 3,
     "closed": 1
    },
-   "span_hours": 10.48,
+   "span_hours": 11.72,
    "classification": "multi-tick",
    "closed_in_notebook": true
   },

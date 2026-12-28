@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-28T02:46:25Z",
+ "generated": "2026-12-28T03:50:03Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 152,
+ "total": 153,
  "counts_by_status": {
   "FIRED": 6,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 1,
-  "PENDING": 112,
+  "PENDING": 113,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
   "EXTRACTION-FP": 28
  },
  "coverage": {
-  "inventory_items": 152,
-  "verdicts": 152,
+  "inventory_items": 153,
+  "verdicts": 153,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -369,6 +369,11 @@
    "key": "notebook-index-2026-12-26.md:75",
    "status": "PENDING",
    "condition": "Falsification hooks (both directions of the same alarm): if a future build prints `notebook-index: WARN` while the notebook grew, the incremental trigger is broken; if the line's rebuilt=True appears every hour with no notebook edit, the mtime/size trigger is over-sensitive."
+  },
+  {
+   "key": "notebook-self-census-2026-12-28.md:49",
+   "status": "PENDING",
+   "condition": "Block key covers BOTH hooks (section-block extraction). H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the notebook corpus. Tested at pin time against the hand adjudication of all 8 not-closed names (census v1.1, 04:5x CET): SURVIVES/NOT-FIRED - drift is real (20 notebook names absent from registry; 3 registry names absent from notebook) but the dominant class of 'not-closed' names is non-opens: 3 closure-vocabulary/state-only (dup-rescan-120 'one-tick closure', supplier-clock-coupling 'SHIPPED one-tick', binder-numbers-derivation state-only closure), 2 name-form drifts (sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis vs state-write-adoption-bypass), 1 timing artifact (self), 2 timestamp-placeholder drops fixed structurally by census v1.1 TS_RE ([0-9xX] minutes). Only 2/8 genuinely open, both correctly blocked (orphan-state-cleanup awaiting user; hook-lifecycle-behavior-audit to ~2027-01-20). FIRED if a future tick finds a notebook lifecycle with NO state trace AND no plausible rename path, or the 20-absent set grows by once-registered names silently dropped. H34-2 (closure-marker gap): step-2 'co-occurrence gap' mechanism FALSIFIED - all co-occurrences exist; failures were timestamp drops (fixed in v1.1) and open-ended closure vocabulary (recorded as standing gap, deliberately not fixed: marker expansion trades false opens for false closures). FIRED if a future re-adjudication shows >=3 remaining not-closed names genuinely open with no blocked/awaiting state entry."
   },
   {
    "key": "orphan-state-cleanup-2026-12-25.md:68",
@@ -1591,6 +1596,16 @@
    "live": true,
    "condition": "Falsification hooks (both directions of the same alarm): if a future build prints `notebook-index: WARN` while the notebook grew, the incremental trigger is broken; if the line's rebuilt=True appears every hour with no notebook edit, the mtime/size trigger is over-sensitive.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "notebook-self-census-2026-12-28.md:49",
+   "file": "notebook-self-census-2026-12-28.md",
+   "line": 49,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "Block key covers BOTH hooks (section-block extraction). H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the notebook corpus. Tested at pin time against the hand adjudication of all 8 not-closed names (census v1.1, 04:5x CET): SURVIVES/NOT-FIRED - drift is real (20 notebook names absent from registry; 3 registry names absent from notebook) but the dominant class of 'not-closed' names is non-opens: 3 closure-vocabulary/state-only (dup-rescan-120 'one-tick closure', supplier-clock-coupling 'SHIPPED one-tick', binder-numbers-derivation state-only closure), 2 name-form drifts (sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis vs state-write-adoption-bypass), 1 timing artifact (self), 2 timestamp-placeholder drops fixed structurally by census v1.1 TS_RE ([0-9xX] minutes). Only 2/8 genuinely open, both correctly blocked (orphan-state-cleanup awaiting user; hook-lifecycle-behavior-audit to ~2027-01-20). FIRED if a future tick finds a notebook lifecycle with NO state trace AND no plausible rename path, or the 20-absent set grows by once-registered names silently dropped. H34-2 (closure-marker gap): step-2 'co-occurrence gap' mechanism FALSIFIED - all co-occurrences exist; failures were timestamp drops (fixed in v1.1) and open-ended closure vocabulary (recorded as standing gap, deliberately not fixed: marker expansion trades false opens for false closures). FIRED if a future re-adjudication shows >=3 remaining not-closed names genuinely open with no blocked/awaiting state entry.",
+   "note": "Pinned manually at memo#34 ship 04:5x CET; H34-1 CORE + H34-2 restated on one section-block key per memo#28-#33 precedent. Census v1.1 (TS_RE placeholder-minute fix) shipped same tick; not-closed 7 -> 8 with 2 structural repairs, 6/8 adjudicated non-opens."
   },
   {
    "key": "notebook-split-line-repair-2026-12-24.md:41",

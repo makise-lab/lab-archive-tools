@@ -509,3 +509,19 @@ publication) and F33-4 post-hoc instrumentation (CRATE post-2007, NIS2-law
 SURVIVES scoped to 2010-2018 window; H33-1/H33-2 pinned on section-block
 key exercise-lineage-detection-gaps-2026-12-28.md:139; ledger 152/152
 COMPLETE rc0; gate 0/0 rc0.
+
+Addendum 2026-12-28 04:5x CET — memo #34 (notebook-self-census, menu-a/e):
+the lab notebook read as ONE corpus for the first time. 72-73 project
+lifecycles extracted; registry drift runs the OTHER direction (20 notebook
+lifecycles absent from state.json active_projects - the notebook is the MORE
+complete record). Hand adjudication of all 8 not-closed names: 6 are
+non-opens (3 closure-vocabulary variants, 2 name-form drifts, 1 timing
+artifact) and only 2 are genuinely open, both correctly blocked. Detector
+corrected structurally (census v1.1: TS_RE accepted the lab's own
+placeholder-minute convention '12:0x'/'15:0x' and had been silently dropping
+those lines - the instrument was blind to the corpus's own formatting habit).
+H34-1(CORE) SURVIVES as name-form drift, not missing lifecycles; H34-2
+restated - the step-2 'co-occurrence' mechanism falsified, real mechanism is
+timestamp drops + open-ended closure vocabulary. Both pinned on
+section-block key notebook-self-census-2026-12-28.md:49; ledger 153/153
+rc0; gate 0/0 rc0.
