@@ -154,3 +154,6 @@ of the national shapes, not instances (memo #31 F31-2 typing). FIRED if any futu
 memo/notebook line treats the NISÖ lineage as a lab INSTANCE (e.g. cites the MSB
 nine-to-six reorganisation as a lab writer-contract event, or NISÖ 2021 as a lab
 GATE-ABSENT instance rather than an analogue). Verdict note must state which hook died.
+---
+
+**CLOSED 2026-12-28 04:02 CET** — DoD verified: memo live w/ 11 sourced legs (S1-S11, incl. the 2018 AAR in-source recurrence record) + BOTH-shape analysis (RECURRENCE P1 / READOUT-CESATION P5); recurrence test vs 2018/2021 editions adjudicated - H33-1 SURVIVES scoped to the 2010-2018 window (>=4 explicit 2012->2018 recurrences; no published closure of a finding class); 2021 AAR probable-absence recorded as evidence (P5), not a gap. H33-1(CORE)/H33-2(SCOPE) pinned hook-verdicts.py :753 section-block, ledger 152/152 coverage COMPLETE rc0; series-index addendum present (L497); mirror fc8fb90 gh-api verified; notebook logged. Hooks stand independently per convention: H33-1 re-tests if a future edition readout (located NISÖ 2021 AAR, SAFE Cyber/Ragnarök reports) shows a named finding class CLOSED between editions; H33-2 guards against lab-instance drift in future citations.
