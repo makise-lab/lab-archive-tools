@@ -2515,6 +2515,50 @@ def main():
     except Exception as _e5:
         print('ledger-5k: WARN %s' % _e5)
 
+    # ledger-2mb watch line (wired 2026-12-28 ~12:5x CET tick, project
+    # ledger-2mb-prebuild): status for the 2,000,000-byte alarm-ledger
+    # watch threshold; on MET points at the pre-written response checklist
+    # (state/ledger-2mb-response-checklist.md) so the crossing tick executes
+    # instead of improvising. Non-fatal (ledger-5k pattern).
+    try:
+        _ledger2mb = HOME / 'lab-archive' / 'state' / 'alarm-ledger.jsonl'
+        _n2mb = _ledger2mb.stat().st_size if _ledger2mb.exists() else 0
+        _chk2mb = HOME / 'lab-archive' / 'state' / \
+            'ledger-2mb-response-checklist.md'
+        if _n2mb >= 2000000:
+            print('ledger-2mb: THRESHOLD MET (%d B >= 2000000) - execute '
+                  'byte-scale review per %s' % (_n2mb, _chk2mb.name))
+        else:
+            print('ledger-2mb: PENDING %d/2000000 bytes' % _n2mb)
+    except Exception as _e2:
+        print('ledger-2mb: WARN %s' % _e2)
+
+    # event-horizon line (wired 2026-12-28 ~10:3x CET tick, project
+    # event-horizon-watch STEP2): nearest pending watch conditions across
+    # all sources in one line - the 'what is coming next' answer without
+    # re-deriving it per tick. Non-fatal (ledger-census pattern).
+    try:
+        import subprocess as _sph
+        import json as _jsonh
+        _jh = _sph.run([_sysf.executable,
+                        str(HOME / 'lab-archive' / 'bin' /
+                            'event-horizon.py'), '--json'],
+                       capture_output=True, text=True, timeout=180)
+        if _jh.returncode == 0:
+            _hz = [r for r in json.loads(_jh.stdout)
+                   if r['status'] in ('PENDING', 'SCHEDULED')
+                   and r['horizon_days'] is not None
+                   and r['horizon_days'] != float('inf')]
+            _hz.sort(key=lambda r: r['horizon_days'])
+            _top = '; '.join('%s %s ETA %.1fd' % (r['event'], r['current'],
+                                                  r['horizon_days'])
+                             for r in _hz[:3])
+            print('event-horizon: %s' % (_top if _top else 'no finite ETA'))
+        else:
+            print('event-horizon: WARN rc=%d' % _jh.returncode)
+    except Exception as _eh:
+        print('event-horizon: WARN %s' % _eh)
+
     # notebook-index informational line (wired 2026-12-26 ~07:2x CET tick,
     # project notebook-index STEP2): the ledger query index prints its own
     # freshness once per build - the instrument's staleness becomes

@@ -2515,6 +2515,24 @@ def main():
     except Exception as _e5:
         print('ledger-5k: WARN %s' % _e5)
 
+    # ledger-2mb watch line (wired 2026-12-28 ~12:5x CET tick, project
+    # ledger-2mb-prebuild): status for the 2,000,000-byte alarm-ledger
+    # watch threshold; on MET points at the pre-written response checklist
+    # (state/ledger-2mb-response-checklist.md) so the crossing tick executes
+    # instead of improvising. Non-fatal (ledger-5k pattern).
+    try:
+        _ledger2mb = HOME / 'lab-archive' / 'state' / 'alarm-ledger.jsonl'
+        _n2mb = _ledger2mb.stat().st_size if _ledger2mb.exists() else 0
+        _chk2mb = HOME / 'lab-archive' / 'state' / \
+            'ledger-2mb-response-checklist.md'
+        if _n2mb >= 2000000:
+            print('ledger-2mb: THRESHOLD MET (%d B >= 2000000) - execute '
+                  'byte-scale review per %s' % (_n2mb, _chk2mb.name))
+        else:
+            print('ledger-2mb: PENDING %d/2000000 bytes' % _n2mb)
+    except Exception as _e2:
+        print('ledger-2mb: WARN %s' % _e2)
+
     # event-horizon line (wired 2026-12-28 ~10:3x CET tick, project
     # event-horizon-watch STEP2): nearest pending watch conditions across
     # all sources in one line - the 'what is coming next' answer without
