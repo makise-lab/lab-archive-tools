@@ -2452,6 +2452,26 @@ def main():
     except Exception as _ecl:
         print('ledger-census: WARN %s' % _ecl)
 
+    # frozen-archive trigger line (wired 2026-12-28 ~07:0x CET tick,
+    # project frozen-archive-precursor STEP2): hourly trigger status for
+    # backlog #60 - prints FROZEN rows / ledger bytes vs the 300-row /
+    # 1.0MB trigger; on MET the tool self-executes (writes the derived
+    # view + meta), so the trigger tick is pure observation. Non-fatal
+    # (ledger-census pattern).
+    try:
+        import subprocess as _spf
+        import sys as _sysf
+        _jf = _spf.run([_sysf.executable,
+                        str(HOME / 'lab-archive' / 'bin' /
+                            'frozen-archive.py')],
+                       capture_output=True, text=True, timeout=180)
+        if _jf.returncode == 0 and _jf.stdout.strip():
+            print(_jf.stdout.strip())
+        else:
+            print('frozen-archive: WARN rc=%d' % _jf.returncode)
+    except Exception as _ef:
+        print('frozen-archive: WARN %s' % _ef)
+
     # notebook-index informational line (wired 2026-12-26 ~07:2x CET tick,
     # project notebook-index STEP2): the ledger query index prints its own
     # freshness once per build - the instrument's staleness becomes

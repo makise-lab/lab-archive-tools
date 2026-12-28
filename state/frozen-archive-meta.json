@@ -1,0 +1,30 @@
+{
+ "extracted_utc": "2026-12-28T06:46:38Z",
+ "source": "/home/makise/lab-archive/state/alarm-ledger.jsonl",
+ "source_rows": 4214,
+ "source_bytes": 970278,
+ "frozen_rows": 305,
+ "frozen_by_gate": {
+  "decisions-drift": 54,
+  "lint-gate": 1,
+  "notebook-append": 6,
+  "sidecar-coverage": 33,
+  "surface-drift": 79,
+  "tool-smoke": 30,
+  "validate": 101,
+  "vocab-drift": 1
+ },
+ "trigger": {
+  "threshold_rows": 300,
+  "threshold_bytes": 1000000,
+  "frozen_now": 305,
+  "ledger_bytes_now": 970278,
+  "met": true,
+  "which": [
+   "FROZEN rows 305 >= 300"
+  ],
+  "forced": false
+ },
+ "verify": "match (305 == census FROZEN)",
+ "classifier": "census v1 rule (OK-presence boundary), normalize() reused via importlib"
+}
