@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-28T03:48:57Z",
+ "generated": "2026-12-28T11:01:12Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 153,
- "sections": 15,
- "inline": 47,
- "fired_heuristic": 13,
+ "total": 163,
+ "sections": 16,
+ "inline": 54,
+ "fired_heuristic": 17,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -152,6 +152,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "H20-3: If the hourly build timer stalls >72h and a subsequent corruption is\nfound unrecoverable (no good snapshot in ring), F2's single-point claim is\nconfirmed and the remedy (decouple retention clock from build clock, e.g. keep\na last-known-good pointer) becomes mandatory."
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 122,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook retained: if a yield reader ever needs archived-row exclusion"
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 137,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "a single observation. Falsification hook (memo #36): any day >+/-25% off the"
   },
   {
    "file": "consolidation-synthesis-2026-12-25.md",
@@ -322,6 +336,13 @@
    "text": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run"
   },
   {
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 145,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook (extends H-fallback-drift): if any future monthly"
+  },
+  {
    "file": "enforcement-chain-synthesis-2026-12-27.md",
    "line": 99,
    "class": "section",
@@ -341,6 +362,27 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 58,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- EH-1 (CORE): an event fires in an authoritative source but is absent from\n  the horizon table = aggregator blind spot; reopen and extend section\n  coverage. (Fired once on day one in the coverage direction; repaired.)"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- EH-2 (SCOPE): a horizon ETA off by more than +/-50% vs the actual fire\n  (frozen-archive fired 13d early — memo#36 class) = rate-source recheck\n  required; the two-factor model or the source selection is wrong."
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 41,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "16->20. The falsification hook fired and was repaired inside one day —"
   },
   {
    "file": "exercise-lineage-detection-gaps-2026-12-28.md",
@@ -523,6 +565,13 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "H19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-gated branch is hollow — those gaps\nwere procedural all along and belong in the procedural-vacuum remedy list."
+  },
+  {
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 53,
+   "class": "section",
+   "fired_heuristic": false,
+   "text": "Any future day whose rows deviate >±25% from N_builds x (R_base + R_dp) is NOT explained by\nbuild-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed\nits emission wiring, or a novel external event — e.g. the sidecar-drift batches — changed a gate's\nconditional multiplexing)."
   },
   {
    "file": "ledger-census-build-wiring-2026-12-26.md",
@@ -712,6 +761,13 @@
    "class": "section",
    "fired_heuristic": true,
    "text": "H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the\nnotebook corpus - every project the lab ran left a notebook trace, but only ~72%\nof notebook project names survive in the registry. Tested at pin time against the\nhand adjudication of all 8 not-closed names (step 3, census v1.1): SURVIVES - the\ndrift is real but its dominant class is NOT open projects; 6/8 not-closed names\nare non-opens (3 closure-vocabulary/state-only closures + 2 name-form drifts +\n1 timing artifact - this project itself), and\nthe 2 genuinely open (orphan-state-cleanup, hook-lifecycle-behavior-audit) are\nboth blocked-on-user/blocked-on-date, i.e. the registry tracks them correctly.\nThe lossy direction that survives is name-form drift (registry name vs corpus\nname: sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis\nlogged as state-write-adoption-bypass), not missing lifecycles. FIRED if a\nfuture tick finds a notebook project lifecycle with NO state trace AND no\nplausible rename/abbreviation path, or if the 20-absent set grows by names\nthat were once registered and silently dropped.\n\nH34-2 (closure-marker gap): the closed_in_notebook detector undercounts\nclosures when the marker word and the project name do not co-occur on one\nPARSEABLE line. Tested at pin time: the stated mechanism was WRONG and is\nrestated. The step-2 'co-occurrence gap' claim is falsified - co-occurrences\nexist; the 8 not-closed names decompose as: (a) 2 timestamp-placeholder drops\n('12:0x', '15:0x' lines that strict TS_RE discarded wholesale -\nphysical-layer-blindspot-census, remedy-ladder-quantification, both carrying\nliteral SHIPPED+CLOSED on the discarded line) - FIXED structurally in\ncensus v1.1 (TS_RE accepts [0-9xX] minutes, x normalized to 0, +/-9 min);\n(b) 3 closure-vocabulary variants the \\bCLOSED\\b marker misses ('one-tick\nclosure', 'SHIPPED one-tick' - dup-rescan-120, supplier-clock-coupling; plus\nbinder-numbers-derivation whose closure is recorded in state only, never"
+  },
+  {
+   "file": "notebook-self-census-2026-12-28.md",
+   "line": 152,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "- Falsification hook (project DoD): any future notebook lifecycle shipped"
   },
   {
    "file": "notebook-split-line-repair-2026-12-24.md",
@@ -978,6 +1034,20 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "12-18. Falsification hooks H17-1 (chain-completeness), H17-2"
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 536,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook:"
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 547,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "falsified growth assumption + retained falsification hook. Backlog #60 CLOSED."
   },
   {
    "file": "synthesis-series-layer-map-2026-12-26.md",

@@ -800,6 +800,24 @@ VERDICTS = {
         condition="AUTO-STUB at memo ship/edit: falsified growth assumption + retained falsification hook. Backlog #60 CLOSED. CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
         note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item synthesis-series-index-2026-12-18.md:547."
     ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T11:01:08Z) ---
+    "event-horizon-watch-2026-12-28.md:41": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) '16->20. The falsification hook fired and was repaired inside one day —' from memo sec-F2 prose.",
+        note="Prose fragment in Findings (F2) mis-extracted as a hook; not self-contained. Real hooks live at :58 (EH-1) and :61 (EH-2). Adjudicated 2026-12-28 12:0x CET at memo#37 closeout. (Was auto-stub PENDING 2026-12-28T11:01:08Z.)"
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T11:01:08Z) ---
+    "event-horizon-watch-2026-12-28.md:58": dict(
+        status="PENDING", live=True,
+        condition="EH-1 (CORE): an event fires in an authoritative source but is absent from the horizon table = aggregator blind spot; reopen and extend section coverage. (Fired once on day one in the coverage direction — hook-verdicts deadlines invisible; repaired 11:3x CET, tracked 16->20.)",
+        note="Pinned at source in bin/event-horizon.py docstring 2026-12-28; restated in memo#37 for ledger coverage. Curated from auto-stub 2026-12-28 12:0x CET."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T11:01:08Z) ---
+    "event-horizon-watch-2026-12-28.md:61": dict(
+        status="PENDING", live=True,
+        condition="EH-2 (SCOPE): a horizon ETA off by more than +/-50% vs the actual fire (frozen-archive fired 13d early — memo#36 class) = rate-source recheck required; the two-factor model or the source selection is wrong.",
+        note="Pinned at source in bin/event-horizon.py docstring 2026-12-28; restated in memo#37 for ledger coverage. Curated from auto-stub 2026-12-28 12:0x CET."
+    ),
 }
 
 
