@@ -106,3 +106,19 @@ the built item's rationale.
 Closeout verdict: DoD MET — memo #20 live (mapping + 4 tiers + hooks H20-1/2/3
 pinned 113/113 COMPLETE), series-index addendum, mirror c1fc6c7 gh-api verified,
 notebook logged, F3 resolved (parked w/ trigger). PROJECT CLOSED.
+
+---
+ADDENDUM 2026-12-28 07:5x CET — TRIGGER FIRED (live-fire verified, backlog #60 CLOSED)
+
+The row-trigger fired NATURALLY at 2026-12-28 06:46 UTC: FROZEN 301 >= 300
+(byte trigger not met: 960095 B < 1.0 MB — row trigger leads). Growth assumption
+falsified: memo projected ~25 FROZEN rows/day -> trigger ~2027-01-10..15; actual
+ledger grew 2462 -> 4169 rows in <24h (digest-day burst), trigger landed 13 days
+early. The pre-build (frozen-archive-precursor, seeded 06:52 CET same morning)
+made the trigger tick pure execution: the build-wired trigger check self-executed
+the derived-view write on MET (state/frozen-archive.jsonl, 305 rows, verify
+305 == census FROZEN, rc0), observed in the 06:46 UTC build. While the trigger
+stays met, every hourly build refreshes the derived view idempotently.
+Falsification hook retained: if a yield reader ever needs archived-row exclusion
+and the derived view is stale (>1 build behind live census), the refresh wiring
+is the defect locus.

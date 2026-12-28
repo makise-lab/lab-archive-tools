@@ -535,3 +535,13 @@ candidates adjudicated - 50 by-design dropouts, 4 FPs/artifacts, 0 repairs,
 loss; state.json = working set, notebook = authoritative record. Memo #35
 deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook:
 future lifecycle shipped without a state entry = instrument blind spot.
+
+Addendum 2026-12-28 07:5x CET - frozen-archive trigger fired (memo #20 TIER-2 line)
+Row-trigger fired NATURALLY 2026-12-28 06:46 UTC (FROZEN 301 >= 300; byte trigger
+not met, 960KB < 1.0MB). Growth assumption falsified: projected ~25 FROZEN
+rows/day -> trigger ~2027-01-10; actual ledger growth 2462 -> 4169 rows in <24h
+put the trigger 13 days early. Pre-build (frozen-archive-precursor) made the
+trigger tick pure execution: build-wired trigger check self-executed the derived
+view on MET (305 rows, verify == census, rc0). Memo #20 closeout verdict
+stands; addendum in consolidation-retention-policy-2026-12-27.md records the
+falsified growth assumption + retained falsification hook. Backlog #60 CLOSED.
