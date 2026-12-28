@@ -2472,6 +2472,30 @@ def main():
     except Exception as _ef:
         print('frozen-archive: WARN %s' % _ef)
 
+    # trigger-eta forecast line (wired 2026-12-28 ~09:0x CET tick,
+    # project trigger-eta-tool STEP2): hourly two-factor forecast for the
+    # memo#36 5000-row watch threshold - builds x rate model, so every
+    # future threshold ETA is visible without a tick (frozen-archive
+    # pattern, non-fatal).
+    try:
+        import subprocess as _spt
+        import sys as _syt
+        _jt = _spt.run([_syt.executable,
+                        str(HOME / 'lab-archive' / 'bin' /
+                            'trigger-eta.py'),
+                        '--metric', 'rows', '--threshold', '5000'],
+                       capture_output=True, text=True, timeout=120)
+        if _jt.returncode == 0 and _jt.stdout.strip():
+            # only the FORECAST lines, not the backtest block
+            _keep = [l for l in _jt.stdout.splitlines()
+                     if l.startswith(('trigger-eta:', 'FORECAST',
+                                      '  (calendar'))]
+            print('\n'.join(_keep) if _keep else _jt.stdout.strip())
+        else:
+            print('trigger-eta: WARN rc=%d' % _jt.returncode)
+    except Exception as _et:
+        print('trigger-eta: WARN %s' % _et)
+
     # notebook-index informational line (wired 2026-12-26 ~07:2x CET tick,
     # project notebook-index STEP2): the ledger query index prints its own
     # freshness once per build - the instrument's staleness becomes
