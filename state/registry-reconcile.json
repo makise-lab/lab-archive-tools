@@ -1,0 +1,142 @@
+{
+ "generated_from": {
+  "notebook": "/home/hermes/lab-notebook.md",
+  "state": "/home/hermes/.hermes/cache/autonomy/state.json"
+ },
+ "acted_lines": 667,
+ "state_projects": 55,
+ "notebook_harvested_names": 164,
+ "drift_total": 68,
+ "no_notebook_lines": [],
+ "notebook_only": [
+  "baltic-ci-posture",
+  "baseline-clobber-guard",
+  "berger-replication-history",
+  "canary-state-isolation",
+  "ci-aggregate-ingestion",
+  "citation-index",
+  "consolidation-synthesis",
+  "contract-source",
+  "corpus-enrichment-readiness",
+  "cron-health-canary",
+  "cron-ref-check",
+  "cve-overlap-advisory",
+  "decisions-page-refresh",
+  "decisions-page-sync",
+  "dedup-live-first-fire",
+  "dedup-paraphrase-recall",
+  "default-credential-longtail",
+  "dissolution-checklist",
+  "dup-rescan-120",
+  "format-spec-convergence",
+  "gate-canary-suite",
+  "gate-coverage-map",
+  "gate-fp-audit",
+  "handoff-reconstruction-test",
+  "incident-corpus-archaeology",
+  "kev-cadence-archaeology",
+  "memo-link-sweep",
+  "memo-staleness-census",
+  "neuro-history-instrument-trust",
+  "note-matcher-shortnote-calibration",
+  "notebook-activity-profile",
+  "notebook-append-journal",
+  "notebook-lint-concat",
+  "notebook-lint-selftest",
+  "notebook-split-line-repair",
+  "quintuple-readiness-audit",
+  "registry-independence-convention",
+  "reserve-market-trend",
+  "sector-axis-census",
+  "state-surface-contract-repair",
+  "state-write-contract",
+  "supplier-fanout-132",
+  "supplier-fanout-rescan",
+  "swedish-ci-actor-coverage",
+  "tier3-changelog-about",
+  "title-anchor-layer",
+  "tool-inventory-audit",
+  "tool-smoke-suite",
+  "trio-check-dryrun",
+  "trio-executor",
+  "vocab-drift-detector",
+  "wind-p2p3-rehearsal",
+  "wind-structure-check",
+  "year-end-lab-retrospective"
+ ],
+ "name_form_variants": [
+  {
+   "state": "alarm-yield-census",
+   "notebook": "ledger-yield-census",
+   "ratio": 0.811
+  },
+  {
+   "state": "falsification-calendar",
+   "notebook": "falsification-board",
+   "ratio": 0.78
+  },
+  {
+   "state": "ledger-yield-census",
+   "notebook": "alarm-yield-census",
+   "ratio": 0.811
+  },
+  {
+   "state": "link-rot-repair",
+   "notebook": "link-rot-audit",
+   "ratio": 0.759
+  },
+  {
+   "state": "link-rot-repair",
+   "notebook": "link-rot-reverify",
+   "ratio": 0.75
+  },
+  {
+   "state": "physical-layer-cyber-synthesis",
+   "notebook": "physical-layer-synthesis",
+   "ratio": 0.889
+  },
+  {
+   "state": "physical-layer-synthesis",
+   "notebook": "physical-layer-cyber-synthesis",
+   "ratio": 0.889
+  },
+  {
+   "state": "retro-addendum-3",
+   "notebook": "retro-addendum-1",
+   "ratio": 0.938
+  },
+  {
+   "state": "retro-addendum-3",
+   "notebook": "retro-addendum-2",
+   "ratio": 0.938
+  }
+ ],
+ "closure_mismatch": [
+  {
+   "name": "adoption-bypass-synthesis",
+   "notebook_closed": false,
+   "state_closed": true
+  },
+  {
+   "name": "binder-numbers-derivation",
+   "notebook_closed": false,
+   "state_closed": true
+  },
+  {
+   "name": "sidecar-coverage-gate",
+   "notebook_closed": true,
+   "state_closed": false
+  },
+  {
+   "name": "supplier-clock-coupling",
+   "notebook_closed": false,
+   "state_closed": true
+  },
+  {
+   "name": "sweep-dead-class-split",
+   "notebook_closed": false,
+   "state_closed": true
+  }
+ ],
+ "in_sync_count": 55
+}
