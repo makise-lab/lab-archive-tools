@@ -2472,6 +2472,49 @@ def main():
     except Exception as _ef:
         print('frozen-archive: WARN %s' % _ef)
 
+    # trigger-eta forecast line (wired 2026-12-28 ~09:0x CET tick,
+    # project trigger-eta-tool STEP2): hourly two-factor forecast for the
+    # memo#36 5000-row watch threshold - builds x rate model, so every
+    # future threshold ETA is visible without a tick (frozen-archive
+    # pattern, non-fatal).
+    try:
+        import subprocess as _spt
+        import sys as _syt
+        _jt = _spt.run([_syt.executable,
+                        str(HOME / 'lab-archive' / 'bin' /
+                            'trigger-eta.py'),
+                        '--metric', 'rows', '--threshold', '5000'],
+                       capture_output=True, text=True, timeout=120)
+        if _jt.returncode == 0 and _jt.stdout.strip():
+            # only the FORECAST lines, not the backtest block
+            _keep = [l for l in _jt.stdout.splitlines()
+                     if l.startswith(('trigger-eta:', 'FORECAST',
+                                      '  (calendar'))]
+            print('\n'.join(_keep) if _keep else _jt.stdout.strip())
+        else:
+            print('trigger-eta: WARN rc=%d' % _jt.returncode)
+    except Exception as _et:
+        print('trigger-eta: WARN %s' % _et)
+
+    # ledger-5k watch line (wired 2026-12-28 ~09:5x CET tick, project
+    # ledger-5k-consolidation-review STEP1): status for the memo#36
+    # 5000-row WATCH threshold; on MET points at the pre-written response
+    # checklist (state/ledger-5k-consolidation-review-checklist.md) so the
+    # crossing tick executes instead of improvising. Non-fatal
+    # (ledger-census pattern).
+    try:
+        _ledger5k = HOME / 'lab-archive' / 'state' / 'alarm-ledger.jsonl'
+        _n5k = sum(1 for _ in open(_ledger5k)) if _ledger5k.exists() else 0
+        _chk5k = HOME / 'lab-archive' / 'state' / \
+            'ledger-5k-consolidation-review-checklist.md'
+        if _n5k >= 5000:
+            print('ledger-5k: THRESHOLD MET (%d rows >= 5000) - execute '
+                  'consolidation review per %s' % (_n5k, _chk5k.name))
+        else:
+            print('ledger-5k: PENDING %d/5000 rows' % _n5k)
+    except Exception as _e5:
+        print('ledger-5k: WARN %s' % _e5)
+
     # notebook-index informational line (wired 2026-12-26 ~07:2x CET tick,
     # project notebook-index STEP2): the ledger query index prints its own
     # freshness once per build - the instrument's staleness becomes

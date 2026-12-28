@@ -758,6 +758,48 @@ VERDICTS = {
         condition="Block key covers BOTH hooks (section-block extraction). H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the notebook corpus. Tested at pin time against the hand adjudication of all 8 not-closed names (census v1.1, 04:5x CET): SURVIVES/NOT-FIRED - drift is real (20 notebook names absent from registry; 3 registry names absent from notebook) but the dominant class of 'not-closed' names is non-opens: 3 closure-vocabulary/state-only (dup-rescan-120 'one-tick closure', supplier-clock-coupling 'SHIPPED one-tick', binder-numbers-derivation state-only closure), 2 name-form drifts (sweep-dead-class-split vs sweep-dead-split; adoption-bypass-synthesis vs state-write-adoption-bypass), 1 timing artifact (self), 2 timestamp-placeholder drops fixed structurally by census v1.1 TS_RE ([0-9xX] minutes). Only 2/8 genuinely open, both correctly blocked (orphan-state-cleanup awaiting user; hook-lifecycle-behavior-audit to ~2027-01-20). FIRED if a future tick finds a notebook lifecycle with NO state trace AND no plausible rename path, or the 20-absent set grows by once-registered names silently dropped. H34-2 (closure-marker gap): step-2 'co-occurrence gap' mechanism FALSIFIED - all co-occurrences exist; failures were timestamp drops (fixed in v1.1) and open-ended closure vocabulary (recorded as standing gap, deliberately not fixed: marker expansion trades false opens for false closures). FIRED if a future re-adjudication shows >=3 remaining not-closed names genuinely open with no blocked/awaiting state entry.",
         note="Pinned manually at memo#34 ship 04:5x CET; H34-1 CORE + H34-2 restated on one section-block key per memo#28-#33 precedent. Census v1.1 (TS_RE placeholder-minute fix) shipped same tick; not-closed 7 -> 8 with 2 structural repairs, 6/8 adjudicated non-opens."
     ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "consolidation-retention-policy-2026-12-27.md:122": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: Falsification hook retained: if a yield reader ever needs archived-row exclusion Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item consolidation-retention-policy-2026-12-27.md:122."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "consolidation-retention-policy-2026-12-27.md:137": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: a single observation. Falsification hook (memo #36): any day >+/-25% off the CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item consolidation-retention-policy-2026-12-27.md:137."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "energy-data-fallback-2026-12-26.md:145": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: Falsification hook (extends H-fallback-drift): if any future monthly Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item energy-data-fallback-2026-12-26.md:145."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "ledger-burst-forensics-2026-12-28.md:53": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: Any future day whose rows deviate >±25% from N_builds x (R_base + R_dp) is NOT explained by build-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed its emission wiring, or a novel external event — e.g. the sidecar-drift batches — changed a gate's conditional mu Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item ledger-burst-forensics-2026-12-28.md:53."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "notebook-self-census-2026-12-28.md:152": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: - Falsification hook (project DoD): any future notebook lifecycle shipped CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item notebook-self-census-2026-12-28.md:152."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "synthesis-series-index-2026-12-18.md:536": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook: CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item synthesis-series-index-2026-12-18.md:536."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T08:46:51Z) ---
+    "synthesis-series-index-2026-12-18.md:547": dict(
+        status="PENDING", live=True,
+        condition="AUTO-STUB at memo ship/edit: falsified growth assumption + retained falsification hook. Backlog #60 CLOSED. CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
+        note="Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item synthesis-series-index-2026-12-18.md:547."
+    ),
 }
 
 
