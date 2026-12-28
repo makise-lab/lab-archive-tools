@@ -2908,6 +2908,32 @@ def main():
         print('dedup-probe: WARN %s' % _edp)
         _alarm_ledger('dedup-probe', 'WARN', 'dedup-probe: WARN %s' % _edp)
 
+    # dedup-watermark line (wired 2026-12-28 13:3x CET tick, project
+    # dup-decision-freshness step 2): unadjudicated-new-pair alert since
+    # the last adjudication sweep. rc 1 = PENDING new advisories (expected
+    # after a digest batch until the next sweep) - WARN-style, never
+    # fails the build.
+    try:
+        import subprocess as _spw
+        import sys as _sysw
+        _jw = _spw.run([_sysw.executable,
+                        str(HOME / 'lab-archive' / 'bin' /
+                            'dedup-watermark.py')],
+                       capture_output=True, text=True, timeout=120)
+        for _ln in (_jw.stdout or '').splitlines():
+            if _ln.startswith('dedup-watermark:'):
+                print(_ln)
+                if _jw.returncode == 1:
+                    _alarm_ledger_auto('dedup-watermark', _ln)
+        if _jw.returncode not in (0, 1):
+            print('dedup-watermark: WARN rc=%d' % _jw.returncode)
+            _alarm_ledger('dedup-watermark', 'WARN',
+                          'dedup-watermark: WARN rc=%d' % _jw.returncode)
+    except Exception as _ewm:
+        print('dedup-watermark: WARN %s' % _ewm)
+        _alarm_ledger('dedup-watermark', 'WARN',
+                      'dedup-watermark: WARN %s' % _ewm)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.
