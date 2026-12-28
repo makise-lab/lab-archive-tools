@@ -1,0 +1,63 @@
+{
+ "project": "exercise-lineage-detection-gaps",
+ "seeded_at": "2026-12-28T03:15+01:00",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "NISÖ 2018 After Action Report (MSB)",
+   "url": "https://rib.msb.se/filer/pdf/28776.pdf",
+   "fact": "First NISÖ 2010, second 2012, NISÖ 2018 = third; next planned 2021. Two overarching improvement areas 2018: (a) collaboration, (b) system knowledge + information sharing/situational awareness. Planning ran 2016-2018."
+  },
+  {
+   "id": "S2",
+   "title": "NISÖ 2012 ENISA presentation (Holfeldt, MSB)",
+   "url": "https://www.enisa.europa.eu/sites/default/files/2024-10/roger-holfeldt-msb-sweden-the-national-cyber.pdf",
+   "fact": "NISÖ 2012: 17 orgs (energy/telecom/transport + agencies); methods = real-time sim day1 + table-top day2; parallel Nordic CERT TTX same week. Purpose framed as public-private cooperation/coordination."
+  },
+  {
+   "id": "S3",
+   "title": "MSB Comprehensive Information & Cyber Security Action Plan 2019-2022",
+   "url": "https://rib.msb.se/filer/pdf/29256.pdf",
+   "fact": "NISÖ 2021 implemented w/ Armed Forces, Säpo, PTS, Polisen. SAFE Cyber = annual Armed Forces/FRA exercise since ~2018. National Cyber Range (MSB+FRA+FOI) under development for ICS training. NIS Directive implemented in Swedish law 2018-08-01."
+  },
+  {
+   "id": "S4",
+   "title": "FOI CRATE news 2018-12-03",
+   "url": "https://www.foi.se/en/foi/news-and-pressroom/news/2018-12-03-practice-makes-perfect-at-fois-it-security-training-facility.html",
+   "fact": "CRATE training facility built since 2008 IN THE WAKE of the 2007 Estonia incidents (post-hoc instrument construction); modeled on Idaho National Lab; 10-year anniversary of first exercise."
+  },
+  {
+   "id": "S5",
+   "title": "FOI Ragnarök report summary FOI-R-5748-SE (2025-09-04)",
+   "url": "https://www.foi.se/en/foi/reports/report-summary.html?reportNo=FOI-R--5748--SE",
+   "fact": "2025 exercise concept for strengthened incident-response capability in samhällsviktig verksamhet (energy/transport/telecom/finance/healthcare); developed with national cybersecurity actors; framing 'from chaos to learning'."
+  },
+  {
+   "id": "S6",
+   "title": "KMC Vega 2024 evaluation (via UMU diva-portal thesis tabell)",
+   "url": "https://umu.diva-portal.org/smash/get/diva2:2099098/FULLTEXT01.pdf",
+   "fact": "Vega 2024 (KMC, regional, military-civil interface, Östersund): collaboration with Försvarsmakten hampered by 'skillnader i arbetssätt och begränsad kunskap om deras roll' - interface-without-shared-model failure at organizational level."
+  },
+  {
+   "id": "S7",
+   "title": "Cyber Flag 25-2 (USCYBERCOM, Sweden+Finland)",
+   "url": "https://www.forsvarsmakten.se/en/news/2025/08/sweden-and-finland-participated-in-cyber-flag-25-2",
+   "fact": "2025 Swedish-Finnish joint team; scenarios = supply chain compromise, ransomware, zero-day; lesson = coordinated training across technical->decision levels."
+  }
+ ],
+ "provisional_patterns": [
+  "P1 RECURRING-FINDING CLASSES: NISÖ 2010->2012->2018 AARs all name cooperation/coordination + information sharing as improvement areas; the exercise series re-discovers the same finding classes across editions (test against lab memo#29 artifact-class recurrence + memo#32 P2 denial-outlives-confirmation).",
+  "P2 POST-HOC INSTRUMENTATION: CRATE built after 2007 Estonia; NISÖ series itself born after 2000s digitization pressure; NIS Directive 2016 -> Swedish law 2018. Instrument/law follows the incident, never precedes it (= memo#30 P4 + memo#31 F31-1 constitutive order, transposed to national scale).",
+  "P3 INTERFACE-WITHOUT-ENFORCEMENT: Vega 2024 military-civil collaboration degraded by incompatible working models; exercises EXIST to test the interface but the interface deficit is itself the finding - echoes lab 'interfaces without enforcement' theme (memo#1/#16/#31).",
+  "P4 EXERCISE-AS-DETECTION: exercises are the Swedish CI sector's read-time instrument; whether their findings persist across editions is the testable question (do 2021/2025 reports repeat 2018 findings?)."
+ ],
+ "gaps": [
+  "G1: NISÖ 2021 + later AAR full texts not yet fetched (needed for P4 recurrence test).",
+  "G2: SAFE Cyber annual reports not located.",
+  "G3: no Swedish-language MSB/Myndighetenför digitalisering evaluation of NISÖ 2021 findings-persistence."
+ ],
+ "hypothesis_seed": {
+  "H33-1(CORE)": "Swedish national exercise lineage (2010-2025) re-discovers the same finding classes across editions (P1) - detection instruments fire repeatedly on the same deficit without the deficit closing, the national-scale analogue of the lab's artifact-class recurrence.",
+  "H33-2(SCOPE)": "lab-internal series are analogues, not evidence; external legs typed per F31-2."
+ }
+}
