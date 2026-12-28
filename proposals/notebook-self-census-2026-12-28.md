@@ -129,3 +129,25 @@ including the two re-entered names + this project's own seed line.)
 - S4 hand adjudication grep of all 8 names against lab-notebook.md L1115-L1294
   (04:5x CET) - full text of every occurrence read line by line
 - S5 hook-inventory.json re-extraction (153 items; memo#34 section key :49)
+
+## 6. H34-1 residual closure: registry-drift-reconciliation (2026-12-28 05:31 CET)
+
+The H34-1 residual (20 notebook lifecycles absent from state.json) was
+converted into a re-runnable gate by the registry-drift-reconciliation
+project (bin/registry-reconcile.py; step1 2026-12-28 05:0x, step2 05:16).
+
+- First run: drift_total 68 -> 54 notebook-only candidates, 9 variant
+  pairs, 5 closure mismatches, 0 ghost state projects.
+- Adjudication (state/registry-drift-adjudication-2026-12-28.md): 54/54
+  candidates - 50 by-design dropouts (closed lifecycles; notebook is the
+  authoritative record per H34-1), 1 substep FP, 1 name collision, 2
+  vocab-artifact opens already adjudicated in sections 4/4b of this memo.
+  0 tool-name false positives; 0 state repairs required.
+- Pattern CONFIRMED: registry drift = by-design dropout, not data loss.
+  state.json is the working set (active projects); lab-notebook.md is the
+  authoritative historical record. registry-reconcile.py is now a permanent
+  gate - rerun on milestones or on demand.
+- MEMO #35 DECISION: none. The finding is the closure of this memo's own
+  H34-1 residual; a standalone memo would duplicate sources S1-S5.
+- Falsification hook (project DoD): any future notebook lifecycle shipped
+  without a state.json entry after this closure = instrument blind spot.

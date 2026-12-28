@@ -525,3 +525,13 @@ restated - the step-2 'co-occurrence' mechanism falsified, real mechanism is
 timestamp drops + open-ended closure vocabulary. Both pinned on
 section-block key notebook-self-census-2026-12-28.md:49; ledger 153/153
 rc0; gate 0/0 rc0.
+
+
+Addendum 2026-12-28 05:31 CET - memo #34 residual closure
+(registry-drift-reconciliation): H34-1 residual converted into a permanent
+gate (bin/registry-reconcile.py, 4 drift classes); 54/54 notebook-only drift
+candidates adjudicated - 50 by-design dropouts, 4 FPs/artifacts, 0 repairs,
+0 ghosts. Pattern CONFIRMED: registry drift = by-design dropout not data
+loss; state.json = working set, notebook = authoritative record. Memo #35
+deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook:
+future lifecycle shipped without a state entry = instrument blind spot.
