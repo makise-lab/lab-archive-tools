@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-28T10:47:53Z",
+ "generated": "2026-12-28T11:33:18Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 160,
+ "total": 164,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 2,
-  "PENDING": 118,
+  "PENDING": 120,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 1,
-  "EXTRACTION-FP": 28
+  "EXTRACTION-FP": 30
  },
  "coverage": {
-  "inventory_items": 160,
-  "verdicts": 160,
+  "inventory_items": 164,
+  "verdicts": 164,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -184,6 +184,16 @@
    "key": "enforcement-chain-synthesis-2026-12-27.md:140",
    "status": "PENDING",
    "condition": "F31-3 ladder-inversion hook (memo#31 addendum-1 headline): if R1 (write-time tool refusal) volume ever EXCEEDS R3 (build-time gate catch) volume on the SAME artifact class, the asserted ladder ranking R1>R2>R3 inverts empirically. Status at pin time: measurable but UNTESTED - r1-ledger-wiring shipped 15:3x CET (src field now carries the rung dimension; R1=5 rows/4 alarms event-driven vs R3=2953/415 timer-driven, denominators differ by construction) but no same-class pairing exists yet. FIRED on first same-class pairing where R1 refusals > R3 catches; anchor: alarm-ledger.jsonl by-src breakdown via bin/alarm-ledger.py --report."
+  },
+  {
+   "key": "event-horizon-watch-2026-12-28.md:58",
+   "status": "PENDING",
+   "condition": "EH-1 (CORE): an event fires in an authoritative source but is absent from the horizon table = aggregator blind spot; reopen and extend section coverage. (Fired once on day one in the coverage direction \u2014 hook-verdicts deadlines invisible; repaired 11:3x CET, tracked 16->20.)"
+  },
+  {
+   "key": "event-horizon-watch-2026-12-28.md:61",
+   "status": "PENDING",
+   "condition": "EH-2 (SCOPE): a horizon ETA off by more than +/-50% vs the actual fire (frozen-archive fired 13d early \u2014 memo#36 class) = rate-source recheck required; the two-factor model or the source selection is wrong."
   },
   {
    "key": "exercise-lineage-detection-gaps-2026-12-28.md:139",
@@ -820,7 +830,7 @@
    "status": "PENDING",
    "live": true,
    "condition": "H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early).",
-   "note": "Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."
+   "note": "Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live. ADJUDICATION 2026-12-28 12:3x CET: the 2026-12-01 date is a cohort boundary, not a check deadline; event-horizon.py section 7 now excludes boundary-marker dates ('from before'/'since'/'prior to'/'earlier than'/'preceding'), so this event-driven hook no longer prints a false OVERDUE row (tracked 19->18). Falsification pinned at source: any PENDING hook with a real unmarked future deadline absent from the horizon = classifier over-broad."
   },
   {
    "key": "consolidation-retention-policy-2026-12-27.md:76",
@@ -1133,6 +1143,36 @@
    "note": "Adjudicated 16:0x CET at memo#32 tick: addendum-2 body line mistaken for a hook by the extractor; no independent condition."
   },
   {
+   "key": "event-horizon-watch-2026-12-28.md:58",
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 58,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "EH-1 (CORE): an event fires in an authoritative source but is absent from the horizon table = aggregator blind spot; reopen and extend section coverage. (Fired once on day one in the coverage direction \u2014 hook-verdicts deadlines invisible; repaired 11:3x CET, tracked 16->20.)",
+   "note": "Pinned at source in bin/event-horizon.py docstring 2026-12-28; restated in memo#37 for ledger coverage. Curated from auto-stub 2026-12-28 12:0x CET."
+  },
+  {
+   "key": "event-horizon-watch-2026-12-28.md:61",
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 61,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "EH-2 (SCOPE): a horizon ETA off by more than +/-50% vs the actual fire (frozen-archive fired 13d early \u2014 memo#36 class) = rate-source recheck required; the two-factor model or the source selection is wrong.",
+   "note": "Pinned at source in bin/event-horizon.py docstring 2026-12-28; restated in memo#37 for ledger coverage. Curated from auto-stub 2026-12-28 12:0x CET."
+  },
+  {
+   "key": "event-horizon-watch-2026-12-28.md:41",
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 41,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) '16->20. The falsification hook fired and was repaired inside one day \u2014' from memo sec-F2 prose.",
+   "note": "Prose fragment in Findings (F2) mis-extracted as a hook; not self-contained. Real hooks live at :58 (EH-1) and :61 (EH-2). Adjudicated 2026-12-28 12:0x CET at memo#37 closeout. (Was auto-stub PENDING 2026-12-28T11:01:08Z.)"
+  },
+  {
    "key": "exercise-lineage-detection-gaps-2026-12-28.md:139",
    "file": "exercise-lineage-detection-gaps-2026-12-28.md",
    "line": 139,
@@ -1401,6 +1441,16 @@
    "live": true,
    "condition": "AUTO-STUB at memo ship/edit: Any future day whose rows deviate >\u00b125% from N_builds x (R_base + R_dp) is NOT explained by build-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed its emission wiring, or a novel external event \u2014 e.g. the sidecar-drift batches \u2014 changed a gate's conditional mu Curate the real falsification condition at next adjudication.",
    "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item ledger-burst-forensics-2026-12-28.md:53."
+  },
+  {
+   "key": "ledger-burst-forensics-2026-12-28.md:72",
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 72,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) 'FROZEN share 6.55% -- ABOVE the 5% 12-27 baseline -> falsification hook 2 (FROZEN-premise) NOT triggered' \u2014 R1 checklist result prose, not a standalone hook.",
+   "note": "Adjudicated 2026-12-28 12:3x CET same-tick (was auto-stub PENDING 2026-12-28T11:32:56Z). The fragment narrates the R1 result of the ledger-5k MET review (12:18 CET): the FROZEN-premise hook was EVALUATED and NOT triggered (6.55% > 5% baseline). The real live hook of this memo is :53 (the +/-25% daily-deviation model hook). Inventory item arose when the 12:18 review edit shifted the memo's inline-extraction surface."
   },
   {
    "key": "ledger-census-build-wiring-2026-12-26.md:34",

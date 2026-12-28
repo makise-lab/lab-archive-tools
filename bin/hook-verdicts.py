@@ -586,7 +586,7 @@ VERDICTS = {
     "consolidation-retention-policy-2026-12-27.md:72": dict(
         status="PENDING", live=True,
         condition="H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early).",
-        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."),
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live. ADJUDICATION 2026-12-28 12:3x CET: the 2026-12-01 date is a cohort boundary, not a check deadline; event-horizon.py section 7 now excludes boundary-marker dates ('from before'/'since'/'prior to'/'earlier than'/'preceding'), so this event-driven hook no longer prints a false OVERDUE row (tracked 19->18). Falsification pinned at source: any PENDING hook with a real unmarked future deadline absent from the horizon = classifier over-broad."),
     "consolidation-retention-policy-2026-12-27.md:76": dict(
         status="PENDING", live=True,
         condition="H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.",
@@ -817,6 +817,12 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="EH-2 (SCOPE): a horizon ETA off by more than +/-50% vs the actual fire (frozen-archive fired 13d early — memo#36 class) = rate-source recheck required; the two-factor model or the source selection is wrong.",
         note="Pinned at source in bin/event-horizon.py docstring 2026-12-28; restated in memo#37 for ledger coverage. Curated from auto-stub 2026-12-28 12:0x CET."
+    ),
+    # --- AUTO-STUB (verdict-gap-gate 2026-12-28T11:32:56Z) ---
+    "ledger-burst-forensics-2026-12-28.md:72": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) 'FROZEN share 6.55% -- ABOVE the 5% 12-27 baseline -> falsification hook 2 (FROZEN-premise) NOT triggered' — R1 checklist result prose, not a standalone hook.",
+        note="Adjudicated 2026-12-28 12:3x CET same-tick (was auto-stub PENDING 2026-12-28T11:32:56Z). The fragment narrates the R1 result of the ledger-5k MET review (12:18 CET): the FROZEN-premise hook was EVALUATED and NOT triggered (6.55% > 5% baseline). The real live hook of this memo is :53 (the +/-25% daily-deviation model hook). Inventory item arose when the 12:18 review edit shifted the memo's inline-extraction surface."
     ),
 }
 

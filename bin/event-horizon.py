@@ -128,6 +128,19 @@ def main():
     # only in hook-verdicts.py (e.g. H18-3, 2026-12-28) were invisible here.
     # Multi-date conditions: the LATEST date is taken as the check deadline
     # (earlier dates are usually sub-deadlines, e.g. nordic-ci 2026-03-01).
+    # Boundary-marker dates (2026-12-28 false-OVERDUE fix): a date preceded by
+    # 'from before' / 'since' / 'prior to' / 'earlier than' / 'preceding'
+    # describes a data cohort, NOT a check deadline (H20-2: 'a FROZEN row
+    # from before 2026-12-01' is event-driven, not due 2026-12-01). Such dates
+    # are excluded; if ALL dates in a condition are boundary-marked the hook
+    # is event-driven and prints no horizon row. A bare 'before <date>'
+    # (e.g. baltic 'drop Sweden ... before 2027-07-01') stays a deadline.
+    # Falsification (pinned at source 2026-12-28): if a PENDING hook with a
+    # real future deadline (date NOT boundary-marked) is absent from the
+    # horizon at any build, the classifier is over-broad - re-adjudicate
+    # before trusting any absence.
+    BOUNDARY_PREPS = ("from before", "since", "prior to", "earlier than",
+                      "preceding")
     try:
         hv = open(os.path.join(BIN, "hook-verdicts.py")).read()
         try:
@@ -140,12 +153,18 @@ def main():
                 r'"([^"]+)":\s*dict\(\s*status="PENDING",\s*live=True,\s*condition="((?:[^"\\]|\\.)*)"',
                 hv):
             key, cond = m.group(1), m.group(2)
-            dates = re.findall(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?", cond)
-            if not dates:
+            deadline_dates = []
+            for dm in re.finditer(
+                    r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?", cond):
+                pre = cond[max(0, dm.start() - 16):dm.start()].lower()
+                if any(pre.rstrip().endswith(b) for b in BOUNDARY_PREPS):
+                    continue  # cohort boundary, not a check deadline
+                deadline_dates.append(dm.group(0))
+            if not deadline_dates:
                 continue
             try:
                 dt = datetime.datetime.fromisoformat(
-                    max(dates).replace(" ", "T"))
+                    max(deadline_dates).replace(" ", "T"))
                 if tz:
                     dt = dt.replace(tzinfo=tz)
             except Exception:
@@ -156,7 +175,7 @@ def main():
             label = "hook:" + key.split(".md")[0][:22]
             rows.append((max(eta_d, 0.0), label,
                          "PENDING" if eta_d >= 0 else "OVERDUE",
-                         max(dates), cond[:70]))
+                         max(deadline_dates), cond[:70]))
     except Exception:
         pass
 
