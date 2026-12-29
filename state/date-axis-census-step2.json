@@ -1,0 +1,25 @@
+{
+ "project": "date-axis-census",
+ "step": 2,
+ "ts": "2026-12-29T13:0x+01:00",
+ "F_why_date_never_drifts": {
+  "verdict": "CONVENTION-ENFORCED-AT-TWO-LAYERS, not event-centeredness",
+  "layer1": "digest prompt (jobs.json f4e3df0aaee7) pins 'date (ISO publication date)' at source - same mechanism that fixed sector-type drift ('sector (array)' pin)",
+  "layer2": "validate-dataset.py enforces DATE_RE ^\\d{4}-\\d{2}-\\d{2}$ at build time; 175/175 pass",
+  "contrast": "category zero-drift = closed scalar vocab pin (memo#50); date zero-drift = format pin + build gate. Both are prompt-property control cases, different enforcement mechanisms."
+ },
+ "F_backward_jumps_adjudicated": {
+  "n": 31,
+  "delta_profile": "24/31 are 1-day, max 5-day; scattered across idx 2..171 (NOT concentrated in 12-25 bulk-classification or 12-28 reclass batches)",
+  "mechanism_split": {
+   "re_report": "10/31 share a CVE or near-title with an earlier record = re-coverage class; date carries the ORIGINAL publication date of the event",
+   "first_late": "21/31 have no earlier CVE/title match = digest picked up an article published days earlier (search-lag coverage)"
+  },
+  "interpretation": "matches corpus-temporal T5 'backfill/late-append signature': date = event/publication date (event-centered semantics), idx = digest-run append order. Backward jumps are intrinsic to event-centered dating under search-lag ingest, not data errors."
+ },
+ "F_published_stats_impact": {
+  "verdict": "NONE invalidated",
+  "evidence": "corpus-temporal computes recurrence/changepoint on date-SORTED values (line 47) and models idx-vs-date explicitly as T5 backfill structure; dup adjudications re-derive indices from the live file by standing convention; only positional refs (stable-record-ids option A backfill) depend on idx order - caveat already documented in that thread."
+ },
+ "next_step": "step-3 memo#51 FINAL: date-axis memo + pins + series index + mirror sync"
+}

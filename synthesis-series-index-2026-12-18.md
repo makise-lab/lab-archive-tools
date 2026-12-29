@@ -732,3 +732,18 @@ adjudications: F2 scope rule = event-centeredness not mention (idx67 NemesIIS bo
 unlabeled); F3 mega-cluster category-MIXED (26 vuln + 4 gov) -> category never a dup grouping key;
 F4 all 9 vuln-w/o-CVE correctly labeled (class not CVE-presence). H50-1/H50-2 pinned standing. Build
 rc0. Memo: proposals/category-axis-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #51 — date-axis-census (2026-12-29)
+
+The second zero-drift axis: date is 175/175 valid ISO with a DIFFERENT enforcement mechanism than
+category's closed-vocab pin — a format pin in the digest prompt PLUS the DATE_RE build gate. Two
+distinct prompt-property mechanisms both produce zero drift; every drift-carrying field lacks either.
+Step-2 adjudications: the 31 backward jumps = 10 re-report + 21 first-late (search-lag coverage),
+scattered idx 2..171, matching the corpus-temporal T5 backfill signature — event-centered dating
+under search-lag ingest, not data errors. No published statistic invalidated (corpus-temporal works
+on date-sorted values). Heavy dates (12-17=23, 12-18=20) localize the batch-episodic classes.
+Operational lesson for the A/B/C schema decisions: the winning move is the date-axis pattern —
+pin the format at the prompt AND gate it at the build. H51-1/H51-2 pinned standing. Coverage
+195/195 COMPLETE rc0. Build rc0. Memo: proposals/date-axis-census-2026-12-29.md. Project CLOSED,
+DoD MET.

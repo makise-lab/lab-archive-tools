@@ -673,6 +673,24 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H47-3R: supplier-mediated records do NOT concentrate in physical sectors - baseline 11.1% (2/18) vs 8% base. FALSIFIES the refined (null) form if a corpus re-run shows phys-adjacent share among supplier records >=25%; supports at <=15%.",
         note="Pinned 2026-12-29 ~10:1x CET with memo #47 FINAL. Refined from H47-3 (FALSIFIED as drafted at step-2: 11.1% vs 8% = noise). F4 supplier-chain rescue (Sala-Heby via 2 suppliers, idx132/167) belongs to memo#21/#40 lineage, not to this hook."),
+    # --- category-axis-census (memo #50 FINAL, 2026-12-29) ---
+    "category-axis-census-2026-12-29.md:59": dict(
+        status="PENDING", live=True,
+        condition="H50-1: the category vocabulary stays closed at exactly {vuln, government, sweden}, scalar form. FALSIFIES if any future digest batch introduces a 4th label, a list-form category, or an empty category.",
+        note="Pinned 2026-12-29 ~12:4x CET with memo #50 FINAL. Baseline: n=175 zero exceptions (step-1 census) + 12-16 mirror snapshot (n=18) identical closed vocab (step-2 F5). Control case: the only prompt-fixed closed-choice axis is the only zero-drift axis."),
+    "category-axis-census-2026-12-29.md:62": dict(
+        status="PENDING", live=True,
+        condition="H50-2: category=sweden <-> SE-in-countries 1:1 holds in both directions on every append, under the F2 event-centeredness scope rule (mention-only records stay unlabeled). FALSIFIES on any directional break; a future batch labeling a mention-only record sweden REFINES the scope rule rather than falsifying F1.",
+        note="Pinned 2026-12-29 ~12:4x CET with memo #50 FINAL. Baseline: perfect both directions at n=175 (step-2 re-verification, 0 exceptions); boundary case idx67 NemesIIS (Sweden-mentioning global event, correctly unlabeled) defines the scope rule."),
+    # --- date-axis-census (memo #51 FINAL, 2026-12-29) ---
+    "date-axis-census-2026-12-29.md:61": dict(
+        status="PENDING", live=True,
+        condition="H51-1: the date field stays zero-notation-drift - 100% ISO YYYY-MM-DD scalar on every append. FALSIFIES if any future digest batch introduces a non-ISO date, a relative date, a date range, or an empty date.",
+        note="Pinned 2026-12-29 ~13:2x CET with memo #51 FINAL. Baseline: 175/175 valid ISO (step-1 census) + DATE_RE ^\\d{4}-\\d{2}-\\d{2}$ build gate (step-2 layer-2). Second control case: zero drift via format pin + build gate, distinct from category's closed-vocab pin (memo#50)."),
+    "date-axis-census-2026-12-29.md:64": dict(
+        status="PENDING", live=True,
+        condition="H51-2: date semantics stay event-centered - idx-order and date-order remain decoupled on every append (new records continue to produce backward jumps or date overlaps). FALSIFIES if the corpus becomes strictly date-monotonic in idx order (dates would then be append-order dates and the T5 backfill signature is dead).",
+        note="Pinned 2026-12-29 ~13:2x CET with memo #51 FINAL. Baseline: 31 backward jumps adjudicated 10 re-report + 21 first-late (step-2), scattered idx 2..171, 24/31 one-day delta; matches corpus-temporal T5 backfill/late-append signature."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

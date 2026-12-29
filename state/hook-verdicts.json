@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-29T11:32:52Z",
+ "generated": "2026-12-29T12:16:27Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 193,
+ "total": 195,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 7,
-  "PENDING": 140,
+  "PENDING": 142,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 33
  },
  "coverage": {
-  "inventory_items": 193,
-  "verdicts": 193,
+  "inventory_items": 195,
+  "verdicts": 195,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -114,6 +114,16 @@
    "key": "coverage-inclusion-lag-2026-12-21.md:148",
    "status": "PENDING",
    "condition": "If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay."
+  },
+  {
+   "key": "date-axis-census-2026-12-29.md:61",
+   "status": "PENDING",
+   "condition": "H51-1: the date field stays zero-notation-drift - 100% ISO YYYY-MM-DD scalar on every append. FALSIFIES if any future digest batch introduces a non-ISO date, a relative date, a date range, or an empty date."
+  },
+  {
+   "key": "date-axis-census-2026-12-29.md:64",
+   "status": "PENDING",
+   "condition": "H51-2: date semantics stay event-centered - idx-order and date-order remain decoupled on every append (new records continue to produce backward jumps or date overlaps). FALSIFIES if the corpus becomes strictly date-monotonic in idx order (dates would then be append-order dates and the T5 backfill signature is dead)."
   },
   {
    "key": "dead-link-vantage-classification-2026-12-26.md:30",
@@ -1111,6 +1121,26 @@
    "live": true,
    "condition": "If inclusion-lag.py prints FAIL (fewer than 80% of records entering at lag <=2 d) at the first post-growth re-check, the P-GAP premise is falsified; a second consecutive FAIL converts outage-artifact to structural decay.",
    "note": "Pinned 2026-12-26 by registry-watch-completion step 1 to close the falsification-calendar P-GAP gap (was registry-only, 0 watch edges). Names P-GAP -> condition-match watch edge. Event-driven; re-check after corpus growth. Live."
+  },
+  {
+   "key": "date-axis-census-2026-12-29.md:61",
+   "file": "date-axis-census-2026-12-29.md",
+   "line": 61,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H51-1: the date field stays zero-notation-drift - 100% ISO YYYY-MM-DD scalar on every append. FALSIFIES if any future digest batch introduces a non-ISO date, a relative date, a date range, or an empty date.",
+   "note": "Pinned 2026-12-29 ~13:2x CET with memo #51 FINAL. Baseline: 175/175 valid ISO (step-1 census) + DATE_RE ^\\d{4}-\\d{2}-\\d{2}$ build gate (step-2 layer-2). Second control case: zero drift via format pin + build gate, distinct from category's closed-vocab pin (memo#50)."
+  },
+  {
+   "key": "date-axis-census-2026-12-29.md:64",
+   "file": "date-axis-census-2026-12-29.md",
+   "line": 64,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H51-2: date semantics stay event-centered - idx-order and date-order remain decoupled on every append (new records continue to produce backward jumps or date overlaps). FALSIFIES if the corpus becomes strictly date-monotonic in idx order (dates would then be append-order dates and the T5 backfill signature is dead).",
+   "note": "Pinned 2026-12-29 ~13:2x CET with memo #51 FINAL. Baseline: 31 backward jumps adjudicated 10 re-report + 21 first-late (step-2), scattered idx 2..171, 24/31 one-day delta; matches corpus-temporal T5 backfill/late-append signature."
   },
   {
    "key": "dead-link-vantage-classification-2026-12-26.md:30",

@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-29T11:32:08Z",
+ "generated": "2026-12-29T12:16:06Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 193,
+ "total": 195,
  "sections": 16,
  "inline": 61,
  "fired_heuristic": 21,
@@ -271,6 +271,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "1. If inclusion-lag.py prints FAIL (fewer than 80% of records entering the\n   corpus at lag <=2 d) at the first post-growth re-check, the P-GAP premise\n   is falsified - the <=2 d inclusion habit decayed; a second consecutive\n   FAIL converts the falsification from outage-artifact to structural decay."
+  },
+  {
+   "file": "date-axis-census-2026-12-29.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H51-1** (standing): the date field stays zero-notation-drift — 100% ISO YYYY-MM-DD scalar on\n  every append. FALSIFIES if any future digest batch introduces a non-ISO date, a relative date,\n  a date range, or an empty date. Baseline: 175/175 + DATE_RE build gate."
+  },
+  {
+   "file": "date-axis-census-2026-12-29.md",
+   "line": 64,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H51-2** (standing): date semantics stay event-centered — idx-order and date-order remain\n  decoupled (new appends continue to produce backward jumps or date overlaps). FALSIFIES if the\n  corpus becomes strictly date-monotonic in idx order (dates would then be append-order dates, and\n  the T5 backfill signature is dead); the re-report/first-late split of the 31 known jumps is the\n  baseline population."
   },
   {
    "file": "dead-link-vantage-classification-2026-12-26.md",
