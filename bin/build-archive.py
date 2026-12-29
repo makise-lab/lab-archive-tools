@@ -2934,6 +2934,37 @@ def main():
         _alarm_ledger('dedup-watermark', 'WARN',
                       'dedup-watermark: WARN %s' % _ewm)
 
+    # decision-thread-staleness line (wired 2026-12-29 ~03:2x CET tick,
+    # project decision-thread-freshness step 3): open decision threads
+    # whose last dated UPDATE predates the newest corpus record are
+    # carrying stale figures. rc 1 = at least one STALE/UNDATED thread -
+    # WARN-style, never fails the build.
+    try:
+        import subprocess as _spd
+        import sys as _sysd
+        _jdt = _spd.run([_sysd.executable,
+                         str(HOME / 'lab-archive' / 'bin' /
+                             'decision-thread-staleness.py')],
+                        capture_output=True, text=True, timeout=120)
+        for _lnd in (_jdt.stdout or '').splitlines():
+            if _lnd.startswith('decision-thread-staleness:'):
+                print(_lnd)
+                if _jdt.returncode == 1 and (
+                        _lnd.startswith('decision-thread-staleness: STALE')
+                        or _lnd.startswith(
+                            'decision-thread-staleness: UNDATED')):
+                    _alarm_ledger_auto('decision-thread-staleness', _lnd)
+        if _jdt.returncode not in (0, 1):
+            print('decision-thread-staleness: WARN rc=%d'
+                  % _jdt.returncode)
+            _alarm_ledger('decision-thread-staleness', 'WARN',
+                          'decision-thread-staleness: WARN rc=%d'
+                          % _jdt.returncode)
+    except Exception as _edts:
+        print('decision-thread-staleness: WARN %s' % _edts)
+        _alarm_ledger('decision-thread-staleness', 'WARN',
+                      'decision-thread-staleness: WARN %s' % _edts)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.
