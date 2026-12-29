@@ -1,0 +1,18 @@
+{
+ "project": "kev-corpus-latency",
+ "step": "2b",
+ "ts": "2026-12-29 09:1x CET",
+ "snapshot": "fresh post-09:00 KEV job copy ~/.hermes/cache/scratch/kev.json, dateReleased 2026-12-28T18:50Z, 1870 entries",
+ "snapshot_diff_vs_1228": "+3 CVEs (CVE-2026-139968, CVE-2026-152654, CVE-2026-155261, all dateAdded 2026-12-28), -0 removed",
+ "findings": {
+  "F5_rec171_caveat_RESOLVED": "rec 171 (12-28 'CISA KEV adds' record) claims exactly the 3 CVEs absent from the old 12-28 snapshot; all 3 present in fresh snapshot with dateAdded 12-28. Membership 55->58, same-day 42->44 (rec-171 pair same-day; CVE-2026-139968 earliest record is idx152 12-26 -> +2d positive).",
+  "F6_h46_1_refinement_REPRODUCES": "EXCL same-day 39.4% (13/33) IDENTICAL on fresh snapshot; ALL same-day 75.9% (44/58). Class-exclusion result is snapshot-invariant; H46-1 refined form (anchor is event-level not class-level) stands.",
+  "F7_new_positive_lag_case": "CVE-2026-139968: corpus deadline record idx152 (12-26, 'CatDV/Movable Type CISA KEV federal deadline 26 Dec') PRECEDES formal KEV addition (12-28) by 2d -> catalog can lag news in deadline-driven cases; consistent with event-level anchoring (news event before catalog event). pos lags 4->5.",
+  "F8_h46_2_survives": "neg-lag tails unchanged: news-side -1..-17d (7 recs) + retro 2023 CVEs (-1272/-1059d). H46-2 unaffected."
+ },
+ "hypothesis_status": {
+  "H46-1": "refined form REPRODUCES on fresh snapshot; memo#46 to adopt event-level class framing",
+  "H46-2": "survives; still needs wider window/corpus growth"
+ },
+ "next_step": "step-3 memo#46 FINAL: F1-F8 + event-level framing + pins H46-1R/H46-2 + series-index addendum + mirror"
+}
