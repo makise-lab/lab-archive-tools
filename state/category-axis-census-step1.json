@@ -1,0 +1,54 @@
+{
+ "project": "category-axis-census",
+ "step": 1,
+ "n": 175,
+ "derived_at": "2026-12-29 12:1x CET",
+ "vocabulary": {
+  "labels": {
+   "vuln": 70,
+   "government": 53,
+   "sweden": 52
+  },
+  "coverage": "175/175 (100%)",
+  "distinct": 3,
+  "form": "scalar, never list",
+  "drift": "ZERO - only schema field with no drift (vs sector/countries/actors all drifting)"
+ },
+ "F1_redundancy": {
+  "sweden_category_all_SE": 52,
+  "SE_in_countries_total": 52,
+  "verdict": "category=sweden 1:1 derivable from countries (perfect both directions at n=175) - derived field kept in sync by convention, not construction"
+ },
+ "F2_axis_mixing": "'sweden' is a geography axis while 'vuln'/'government' are type axes - one field carries two taxonomic axes",
+ "F3_vuln_without_cve": {
+  "n": 9,
+  "idx": [
+   104,
+   105,
+   118,
+   128,
+   138,
+   147,
+   151,
+   161,
+   164
+  ],
+  "composition": "PaperCut x4 {128,138,147,161} (undisclosed zero-days; known re-coverage family per memo#49 {161,172}); Ivanti x2 {104,118}; Vercel/Orlando-Health/Coinbase x3",
+  "verdict": "category=vuln does NOT imply cve_ids non-empty; 4/9 are known dup-family members - category alone cannot arbitrate dups"
+ },
+ "F4_government_with_cve": {
+  "n": 4,
+  "idx": [
+   12,
+   22,
+   43,
+   62
+  ],
+  "hub": "CVE-2026-142748 links 3 of 4 to the vuln mega-cluster (memo#49 family-E lineage); {12,22} known dup pair",
+  "verdict": "category not disjoint from CVE fan-out structure; government recs inherit vuln-class CVEs via NemesIIS/ARTEX wave"
+ },
+ "F5_temporal": {
+  "early_corpus": "12-08..12-13 vuln-only (3 recs); government from 12-11, sweden from 12-14",
+  "stability": "composition stable batch-episodic across 19 dates; no label introduced/retired mid-corpus"
+ }
+}
