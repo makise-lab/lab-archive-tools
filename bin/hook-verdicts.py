@@ -867,6 +867,14 @@ VERDICTS = {
         status="EXTRACTION-FP", live=False,
         condition="(inline fragment) 'state.json updated. Falsification hooks H-A/H-B/H-C recorded as evaluated.' - DoD sentence tail captured by the falsification-hook phrase scan; not self-contained.",
         note="Real hooks live at :58/:61/:64. Adjudicated 2026-12-29 04:1x."),
+    "nrsb-posture-mapping-2026-12-29.md:31": dict(
+        status="PENDING", live=True,
+        condition="H40-1 (category coverage): >50% of NEW SE-linked records in a future growth batch are NO-MATCH against NRSB-recognized categories falsifies the lab-SE-classes-within-national-categories claim; re-derive the memo#21 class taxonomy before posture use. Re-test on every growth batch >=5 new SE recs.",
+        note="Pinned at source 2026-12-29 by nrsb-posture-mapping step 3 (memo#40 §5). Step-2 evidence: strict falsification not met even at keyword floor (3/51 NO-MATCH, all adjudicated non-events/drift artifacts). Event-driven, indefinite window. Live."),
+    "nrsb-posture-mapping-2026-12-29.md:32": dict(
+        status="PENDING", live=True,
+        condition="H40-2 (recurrence persistence): Cybersäkerhetskollen 2026 dropping the recurrence language (measurable improvement closing deficiencies) falsifies the H33-1-at-national-scale claim and demands re-examination of lab-side recurrence findings as window-scoped measurement artifacts.",
+        note="Pinned at source 2026-12-29 by nrsb-posture-mapping step 3 (memo#40 §5). Current evidence: 2025 round explicit recurrence language. Event-driven at CSK 2026 round (instrument ownership may shift to NCSC 2026-07-01), indefinite window. Live."),
 }
 
 

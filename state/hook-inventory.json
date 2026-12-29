@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-28T11:01:12Z",
+ "generated": "2026-12-29T03:30:57Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 163,
+ "total": 176,
  "sections": 16,
- "inline": 54,
- "fired_heuristic": 17,
+ "inline": 61,
+ "fired_heuristic": 18,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -98,6 +98,13 @@
    "text": "this tick. Falsification hooks: (a) \"yield ~= 100% for every gate\" -"
   },
   {
+   "file": "arrival-latency-2026-12-29.md",
+   "line": 41,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H39-1 (digest-scheduled model):** a lag-0 record whose incident date is AFTER the 06:30Z digest start of its arrival day falsifies the digest-scheduled ingestion model (it could not have been in that day's digest), implying continuous or pre-digest ingestion exists. Current evidence: the single lag-0 record is dated on the arrival morning before the cut — model holds. Re-test on every future corpus growth batch; any violation flips the model to \"hybrid ingestion\" and reopens the batch-boundary prediction in section 4."
+  },
+  {
    "file": "baltic-ci-comparison-2026-12-21.md",
    "line": 132,
    "class": "list-item",
@@ -131,6 +138,34 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py"
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 46,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "3. Pin the falsification hook: any future shipped memo claim found to REQUIRE raw-ledger rows that were available in the derived layer at ship time falsifies the 12:18 sufficiency verdict and reopens consolidation."
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 83,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "**Q3 — falsification hook pinned at source.** See §9."
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 85,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "## 9. Pinned falsification hook (step 2, Q3)"
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 87,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "Falsification hook H38-1 (pinned at source 2026-12-28, event-driven, live): a shipped"
   },
   {
    "file": "consolidation-retention-policy-2026-12-27.md",
@@ -236,6 +271,34 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook: any future digest record dedicated to a default-credential"
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 58,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-A (yield model)**: digest lands and corpus < 172 -> the weekend-yield\n  archaeology (Sat 9/Sun 11, ~10/day) is wrong; re-derive before the next\n  threshold ETA."
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-B (tool stability)**: corpus-172-hooks.py errors at MET, or its CHECK\n  C/D outcomes on the unchanged 166-row prefix differ from the pinned\n  baseline -> tool regression, not corpus growth; fix before flipping verdicts."
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 64,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H-C (rebase integrity)**: post-R3 watermark index != corpus last index, or\n  the hourly build reports the watermark PENDING/stale -> rebase incomplete."
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 71,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "state.json updated. Falsification hooks H-A/H-B/H-C recorded as evaluated."
   },
   {
    "file": "disproof-shape-audit-2026-12-27.md",
@@ -362,6 +425,13 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 217,
+   "class": "inline",
+   "fired_heuristic": true,
+   "text": "Falsification hooks (pinned): H31-3R (PAIRED). FIRED if either: (a) LITERAL INVERSION - any"
   },
   {
    "file": "event-horizon-watch-2026-12-28.md",
@@ -574,6 +644,13 @@
    "text": "Any future day whose rows deviate >±25% from N_builds x (R_base + R_dp) is NOT explained by\nbuild-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed\nits emission wiring, or a novel external event — e.g. the sidecar-drift batches — changed a gate's\nconditional multiplexing)."
   },
   {
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 72,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "FROZEN share 6.55% -- ABOVE the 5% 12-27 baseline -> falsification hook 2"
+  },
+  {
    "file": "ledger-census-build-wiring-2026-12-26.md",
    "line": 34,
    "class": "list-item",
@@ -775,6 +852,20 @@
    "class": "section",
    "fired_heuristic": false,
    "text": "If a future tick finds a date/time-split line newer than 12:01 CET\n2026-12-24, the notebook-append guard is being bypassed (or has a hole for\npre-formed timestamps)."
+  },
+  {
+   "file": "nrsb-posture-mapping-2026-12-29.md",
+   "line": 31,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H40-1 (category coverage):** a future corpus growth batch where >50% of NEW SE-linked records are NO-MATCH against the NRSB-recognized categories falsifies the claim that the lab's SE event classes fall within national risk categories — the corpus would be measuring a class the state does not name; re-derive the memo#21 class taxonomy before using it for posture claims. Current evidence: strict falsification not met even at keyword floor (3/51 NO-MATCH, all adjudicated non-events or drift artifacts). Re-test on every growth batch >=5 new SE recs."
+  },
+  {
+   "file": "nrsb-posture-mapping-2026-12-29.md",
+   "line": 32,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H40-2 (recurrence persistence):** Cybersäkerhetskollen 2026 (expected next round; MCF cyber work moves to NCSC 2026-07-01, so instrument ownership may change) reports the recurrence language DROPPED — i.e. measurable improvement closes the deficiencies — falsifies the H33-1-at-national-scale claim and demands re-examination of whether lab-side recurrence findings are an artifact of window-scoped measurement rather than a real pattern. Current evidence: 2025 round explicit (\"återigen allvarliga brister\", no märkbara resultatförbättringar sedan 2024). Event-driven at the 2026 round, indefinite window."
   },
   {
    "file": "orphan-state-cleanup-2026-12-25.md",

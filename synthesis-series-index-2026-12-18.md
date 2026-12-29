@@ -577,3 +577,17 @@ direction). (Q3) hook H38-1 pinned at source (:87): a shipped memo claim
 requiring a raw row available in the FROZEN layer at ship time falsifies
 the 12:18 sufficiency verdict. Memo:
 proposals/consolidation-analogy-2026-12-28.md.
+
+Addendum 2026-12-29 04:4x CET — memo #40 (nrsb-posture-mapping, menu-c):
+cross-checked the lab's window-scoped SE incident corpus (n=166, 51 SE recs)
+against the national risk picture — NRSB 2025 (MSB2585, 26 threats + 4
+samhällsnivå-sårbarheter incl. it-störningar) and Cybersäkerhetskollen 2025
+(4th round, explicit recurrence language). F1: 48/51 keyword-mapped into
+NRSB-recognized categories; 3 NO-MATCH all adjudicated non-events/drift
+artifacts. F2: H33-1 recurrence pattern has a national-scale analogue (CSK
+re-finds deficiencies without closing, 3/47 orgs at nivå 1). F3: CSK
+aggregation gap = instrument-without-data one layer up (memo#29 pattern).
+F4: Miljödata/SportAdmin 0 corpus hits = window effect. Hooks H40-1
+(category coverage, growth-batch re-test) / H40-2 (recurrence persistence,
+CSK 2026) pinned at source (:31/:32). Memo:
+proposals/nrsb-posture-mapping-2026-12-29.md. Project CLOSED, DoD MET.
