@@ -119,3 +119,16 @@ insurance whose absence has empirically not mattered.
   queue now = idx 86-93 (not the 12-17 map's indices).
 - synthesis-interfaces-without-enforcement-2026-12-18.md: F2 is that pattern
   inside the lab's own toolchain.
+
+## Addendum 2026-12-29 14:0x CET — F4 gap CLOSED (category-vocab-gate)
+
+The memo#52 F4 latent gap (category had no build-time vocab gate) is now
+shipped as optional insurance: validate-dataset.py carries CATEGORY_VOCAB =
+{vuln, government, sweden} and alarms (nonfatal, F2 convention via
+the build-archive.py validate wiring) on any category outside the closed
+vocab. Dogfooded: synthetic 'utilities' record fires the gate rc=1; live
+corpus 175/175 zero category findings (gate is FP-free on the closed-vocab
+baseline); build rc0, validate delta unchanged at the 16-finding known
+sector:str baseline. Mirror 2c4fb76 gh-api verified. This does NOT change
+the memo#52 class claim: pin closedness remains the enforcing layer; the
+gate only converts a silent prompt-regression class into an alarmed one.
