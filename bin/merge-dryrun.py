@@ -5,9 +5,11 @@ merge-rules.json E1 says: re-derive all indices from the live file at
 execution time; decision numbers decay. This tool rehearses that execution
 WITHOUT touching the corpus:
 
-  1. Encodes the adjudicated conservative merge plan (the 16-drop branch +
-     the 3 R2 same-event re-coverages = 19 drops, 120 -> 101) as events with
-     0-based pair indices and title fragments.
+  1. Encodes the FINAL decision plan (proposals/dup-decision-brief-2026-12-29.md:
+     section A = 12 confirmed pairs, 175 -> 163; section B = optional 13th
+     pair via --with-b, 175 -> 162) as events with 0-based pair indices and
+     title fragments. Refresh 2026-12-29 16:0x CET supersedes the 12-24
+     19-drop/120->101 rehearsal plan (indices stale at n=175).
   2. VERIFIES every index against the live corpus (title fragment must
      match; corpus size must cover the index) — catches index drift.
   3. Resolves keep/drop per V1 (keep-rich/drop-poor: more sources wins,
@@ -38,38 +40,48 @@ SCAN_GLOBS = ['/home/hermes/lab-notebook.md',
               '/home/makise/lab-archive/proposals/*.md']
 
 # (event label, idx_a, idx_b, title_fragment_a, title_fragment_b)
-# keep/drop resolved by V1 unless in ADJUDICATED.
+# keep/drop per dup-decision-brief-2026-12-29.md section A unless in
+# ADJUDICATED_KEEP; V1 keep-rich decides Omaha/ThaiCERT/PaperCut-B.
 EVENTS = [
-    ('Atlas Copco group-wide',        0,  10,  'atlas copco',            'atlas copco'),
-    ('Sundsvall municipal email',     1,   9,  'sundsvall',              'sundsvall'),
-    ('NemesIIS/ARTEX wave',          12,  22,  'nemesiis',               r'nemesiis|artex|80\+'),
-    ('KEV ONLYOFFICE-142119',        16,  27,  'onlyoffice|142119',      'onlyoffice|142119'),
-    ('KEV vCenter-123903',           17,  26,  'vcenter|123903',         'vcenter|123903'),
-    ('Karlskoga insider conviction', 11,  20,  'karlskoga',              'karlskoga'),
-    ('Cisco ASA/FTD CVE-2026-131524',24,  83,  'cisco|131524',           'cisco|131524'),
-    ('Cisco cluster member 66',      24,  66,  'cisco|131524',           'cisco|131524'),
-    ('KEV three-adds PingAM et al.', 47,  64,  'pingam|barracuda|drupal', 'pingam|barracuda|drupal'),
-    ('KEV three-adds member 82',     47,  82,  'pingam|barracuda|drupal', 'pingam'),
-    ('Polisen system supplier',      49,  68,  'polismyndigheten|polisen', 'polisen|polismyndigheten'),
-    ('Payex/Coop Matkonto',          35,  53,  'payex|pay',              'payex|coop'),
-    ('Mitel MiCollab zero-days',     78,  91,  'mitel',                  'mitel'),
-    ('Omaha/Douglas ransomware',    100, 112,  'omaha',                  'omaha'),
-    ('Akira Operation Dystopia',     56, 106,  'dystopia|akira',         'dystopia|akira'),
-    ('Ivanti ITSM cloud',           104, 118,  'ivanti',                 'ivanti'),
-    ('Nova Scotia files accessed',   40,  57,  'nova scotia',            'nova scotia'),
-    ('USPS/The Cabal',               87,  99,  'usps',                   'usps'),
-    ('CERT-SE holiday advisory',     96, 109,  'cert-se|holiday|jul',    'cert-se|holiday|ny'),
+    ('Atlas Copco group-wide',        0,  10,  'atlas copco',   'atlas copco'),
+    ('Sundsvall municipal email',     1,   9,  'sundsvall',     'sundsvall'),
+    ('Karlskoga insider conviction', 11,  20,  'karlskoga',     'karlskoga'),
+    ('NemesIIS/ARTEX wave 80+',      12,  22,  'nemesiis',      'nemesiis|artex'),
+    ('Omaha/Douglas ransomware',    100, 112,  'omaha',         'omaha'),
+    ('ThaiCERT 4-CVE re-coverage',  115, 139,  'catdv|movable', 'catdv|movable'),
+    ('Cisco ASA/FTD CVE-2026-131524',24,  83,  'cisco',         'cisco'),
+    ('Polisen system supplier',      49,  68,  'polismyndigheten|polisen', 'polisen'),
+    ('iOS zero-day re-coverage',     92, 149,  '145459',        '145459'),
+    ('BankID julafton DDoS',        121, 134,  'bankid',        'bankid'),
+    ('Trellix HX wave',             141, 148,  'trellix',       'trellix'),
+    ('Orlando Health ARTEX',        151, 165,  'orlando',       'orlando'),
+]
+# Section B: optional 13th drop, enabled with --with-b (175 -> 162).
+EVENTS_B = [
+    ('PaperCut chained zero-days',  161, 172,  'papercut',      'papercut'),
 ]
 
-# Adjudicated keep-side overrides (V1 mechanical result would otherwise win):
+# Adjudicated keep-side (brief section A explicit Keep column):
 ADJUDICATED_KEEP = {
-    'Ivanti ITSM cloud': 104,          # 08:46 tick adjudication: keep-104/drop-118
-    'Akira Operation Dystopia': 56,    # 106 is the re-report of 56 (08:33 tick);
-                                       # the (8,56) takedown edge stays user-judgment
-    'Atlas Copco group-wide': 10,      # 12-18 memo table: keep 10 (Cision primary,
-                                       # carries 'authorities informed/restoration');
-                                       # V1 sumlen alone picks 0 - the memo adjudication
-                                       # wins (primary-source rule, not length rule)
+    'Atlas Copco group-wide': 10,        # A1: Cision primary (carries restoration detail)
+    'Sundsvall municipal email': 9,      # A2
+    'Karlskoga insider conviction': 11,  # A3
+    'NemesIIS/ARTEX wave 80+': 22,       # A4
+    'Cisco ASA/FTD CVE-2026-131524': 24, # A7: Cisco+CISA+Canada sources, 83 is subset
+    'Polisen system supplier': 49,       # A8: date/vector/IMY (68 facts -> CAVEATS)
+    'iOS zero-day re-coverage': 149,     # A9: deadline-passed + US (summaries merge)
+    'BankID julafton DDoS': 121,         # A10: 21-Dec context (134 subset)
+    'Trellix HX wave': 148,              # A11: CVE superset + 3 NCSC sources
+    'Orlando Health ARTEX': 151,         # A12: offline/pen-paper/Epic (165 subset)
+    # NOT adjudicated (V1 keep-rich decides): Omaha (100,112),
+    # ThaiCERT (115,139), PaperCut-B (161,172).
+}
+
+# Fact-loss caveats carried from the brief (resolve before/at execution):
+CAVEATS = {
+    'Polisen system supplier': "idx68 unique facts: server shutdown + jaktregister-holder emails - backfill into kept record or accept loss",
+    'iOS zero-day re-coverage': "both thin; 92's original patch framing lost - merge summaries",
+    'Trellix HX wave': "minor: SecurityIntel attribution + internet-facing detail lost",
 }
 
 def norm(s):
@@ -79,17 +91,19 @@ def main():
     corpus = CORPUS_DEFAULT
     if '--corpus' in sys.argv:
         corpus = sys.argv[sys.argv.index('--corpus') + 1]
+    plan = EVENTS + (EVENTS_B if '--with-b' in sys.argv else [])
     recs = [json.loads(l) for l in open(corpus) if l.strip()]
     n = len(recs)
     fails = []
     events = []
 
-    print(f"merge-dryrun: corpus {corpus} ({n} records)\n")
+    print(f"merge-dryrun: corpus {corpus} ({n} records)"
+          f"{' [+section B]' if '--with-b' in sys.argv else ''}\n")
 
     # 1+2: verify indices + resolve keep/drop per V1
     drops = set()
     keeps = {}
-    for label, ia, ib, fa, fb in EVENTS:
+    for label, ia, ib, fa, fb in plan:
         for idx, frag in ((ia, fa), (ib, fb)):
             if idx >= n:
                 fails.append(f"{label}: idx {idx} >= corpus {n}")
@@ -152,13 +166,19 @@ def main():
 
     # 6: verification verdict
     print()
+    caveated = [e[0] for e in events if e[0] in CAVEATS]
+    if caveated:
+        print("FACT-LOSS CAVEATS (resolve before/at execution):")
+        for c in caveated:
+            print(f"  ! {c}: {CAVEATS[c]}")
+        print()
     if fails:
         print(f"VERIFY: {len(fails)} FAILURE(S)")
         for f in fails:
             print(f"  FAIL {f}")
         rc = 1
     else:
-        print(f"VERIFY: all {len(EVENTS)} events verified against live corpus; "
+        print(f"VERIFY: all {len(plan)} events verified against live corpus; "
               f"plan reproduces {n} -> {len(surviving)} records")
         rc = 0
     sys.exit(rc)
