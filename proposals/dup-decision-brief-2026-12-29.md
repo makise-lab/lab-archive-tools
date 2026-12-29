@@ -1,0 +1,54 @@
+# dup-decision-brief — FINAL (2026-12-29)
+
+**One user call unblocks 4 downstream items** (dup-pair-merge-decision thread, stable-record-ids option-A backfill, swedish-residual recount, registry CONSOL-MERGE).
+
+Corpus: n=175 (live, verified 12-29). All indices below are LIVE indices (every pre-12-29 adjudication re-verified at live indices per step-2; all 6 prior merge-judged pairs HOLD).
+
+Probe basis: `bin/dedup-probe.py` containment>=0.60 fired 21 advisory items ("would drop 35" = transitive overcount; the KEV megacluster alone accounts for -10 of that).
+
+---
+
+## A. CONFIRMED MERGE QUEUE — 12 pairs (175 -> 163 records)
+
+Each merge drops exactly one record. Convention: keep-rich (the record with more unique facts); at execution the merge tool prints the rule column and the keep/drop direction is flippable per event.
+
+| # | Pair | Event | Keep | Drop | Fact-loss caveat |
+|---|------|-------|------|------|------------------|
+| 1 | (0,10) | Atlas Copco 12-14 same-event | 10 | 0 | none (prior verdict unchanged) |
+| 2 | (1,9) | Sundsvall 12-14 same-event | 9 | 1 | none |
+| 3 | (11,20) | Karlskoga 12-15 same-event | 11 | 20 | none |
+| 4 | (12,22) | NemesIIS wave 12-14 same-CVE | 22 | 12 | none |
+| 5 | (100,112) | Omaha cross-day re-coverage | keep-rich (V1 keeps the later re-report) | — | direction set by keep-rich rule at execution |
+| 6 | (115,139) | ThaiCERT same-4-CVE re-coverage | keep-rich (139 carries the CVE superset) | — | direction set by keep-rich rule at execution |
+| 7 | (24,83) | Cisco 12-16 same-day same-CVE-131524 | 24 (Cisco+CISA+Canada sources) | 83 (protego digest, facts subset) | none |
+| 8 | (49,68) | Polisen supplier ransomware 12-18 | 49 (date, vector, IMY) | 68 | **68 unique facts: server shutdown + jaktregister-holder emails** — backfill into kept record or accept loss |
+| 9 | (92,149) | iOS 27.3.1 zero-day cross-day re-coverage | 149 (adds deadline-passed + US) | 92 | both thin; 92's original patch framing lost — merge summaries |
+| 10 | (121,134) | BankID julafton DDoS 12-24 same-day | 121 (adds 21-Dec context) | 134 | none (134 facts subset) |
+| 11 | (141,148) | Trellix HX wave cross-day | 148 (CVE superset 13403+107105+107101 + 3 NCSC sources) | 141 | **minor: SecurityIntel attribution + internet-facing detail** |
+| 12 | (151,165) | Orlando Health ARTEX cross-day | 151 (Dec-20 offline, pen-and-paper, Epic 400 Chromebooks, contained) | 165 | none (subset) |
+
+**Side finding (idx165, pre-drop):** category=government questionable for a healthcare entity — flagged to the category-axis thread (memo#50 scope rule). Moot if 165 is dropped.
+
+## B. PENDING-USER QUEUE ITEM — 1 pair (optional 13th drop, 175 -> 162)
+
+| Pair | Event | Verdict |
+|------|-------|---------|
+| (161,172) | PaperCut NG/MF zero-days, cross-day 12-27 -> 12-28 | 12-29 R2 TRUE re-coverage, judged but NOT auto-included (below probe threshold vs family 128/138/147). Keep-rich keeps the later (172: 7-CVE chain fix); flip possible. **Approve as part of this decision or defer?** |
+
+## C. NOT IN THIS DECISION (no action needed from this brief)
+
+- **Re-report class (6):** {8,56,106} Akira transitive; (35,53); (78,91); (124,135) Sater; (137,163) Anacron; idx66 CERT-SE weekly. Cross-day continuity, not duplication — per the standing convention these are NOT dropped by the merge queue (they were adjudicated re-report, not merge, in prior cycles; if the user wants the aggressive re-coverage-drop policy applied to re-reports too, that is a SEPARATE decision — the 12-25 arithmetic counted some of these).
+- **False positives (2):** (25,152) zero CVE overlap confirmed FP; idx80 Barracuda isolated (template-FP cluster membership via 'zero-day/federal deadline' tokens).
+- **Partial families (3, deferred to family-level adjudication):** KEV megacluster {16,17,26,27,32,33,47,64,82,116,171} — cheapest same-day merges {16,27}+{17,26} confirmed by memo#53 V2 (two merges, not one; KEV-boilerplate bridge); PaperCut family {128,138,147}; iOS/ServiceNow {130,140} lineage. These ride memo#49's family adjudications, not this pair-level brief.
+
+## D. DECISION OPTIONS
+
+1. **Approve A (12 drops, 175->163)** — recommended default.
+2. **Approve A + B (13 drops, 175->162)** — includes the PaperCut queue item.
+3. **Approve with per-event keep/drop flips** — state which (e.g. keep-original for re-coverage pairs 5/6/9).
+4. **Defer** — decision decays ~1 new pair per 11 records (DECAYS class); each month of delay re-stales the index map.
+
+Execution notes when approved: stable-record-ids Option A backfill rides the same atomic edit (96+ refs disturbed by drops at idx 0); fact-loss caveats (#8, #11) resolved by summary merge before drop; execution re-derives all indices from the live file at edit time.
+
+---
+Provenance: state/dup-decision-brief-step1.json (21-item cross-reference), state/dup-decision-brief-step2.json (7 adjudications + 6 re-verifications), memo#49 (kevt-fanout), memo#53 (title-axis V2), dup-pair-merge-consolidated-2026-12-18.md + addenda.

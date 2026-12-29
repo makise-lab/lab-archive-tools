@@ -1,0 +1,24 @@
+{
+ "project": "dup-decision-brief",
+ "step": 3,
+ "ts": "2026-12-29T15:2x CET",
+ "corpus_n": 175,
+ "brief": "proposals/dup-decision-brief-2026-12-29.md",
+ "decision_package": {
+  "confirmed_merge_pairs": 12,
+  "optional_queue_item": "(161,172) PaperCut",
+  "arithmetic": "175->163 (A) or 175->162 (A+B)",
+  "not_in_decision": {
+   "re_report": 6,
+   "fp": 2,
+   "partial_family": 3
+  }
+ },
+ "options": [
+  "A default",
+  "A+B",
+  "per-event flips",
+  "defer (decays)"
+ ],
+ "status": "CLOSED - brief ready for one user call"
+}
