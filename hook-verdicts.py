@@ -700,6 +700,24 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H52-2: category vocab stays closed - every append's category is in {sweden, government, vuln}. FALSIFIES on a 4th label, which would simultaneously fire the F4 latent gap (category has NO build-time vocab gate; pin-only enforcement).",
         note="Pinned 2026-12-29 ~13:5x CET with memo #52. Baseline: 0/175 vocab violations live (validate-dataset.py:100-103 checks category as non-empty str only - no vocab gate); zero drift held on the prompt pin alone, the cleanest demonstration that the pin, not the gate, is the enforcing layer (memo#50 control case)."),
+    # --- title-axis-census (memo #53 FINAL, 2026-12-29) ---
+    "title-axis-census-2026-12-29.md:88": dict(
+        status="PENDING", live=True,
+        condition="H53-1: title never fabricates a CVE - title_only stays 0 on every append (no record whose title names a CVE absent from cve_ids). FALSIFIES if any future record carries a title CVE missing from its cve_ids field (the narrative axis would have started outrunning the structured one).",
+        note="Pinned 2026-12-29 ~14:4x CET with memo #53 FINAL. Baseline: 0/175 title_only (25 field_only + 40 both); mismatches concentrate in title-similarity families ([12,22,64,78,91,102,115]) where titles enumerate some-but-not-all batch CVEs. cve_ids is the canonical structured axis; title is a narrative projection (step-2 F1 direction verdict)."),
+    "title-axis-census-2026-12-29.md:92": dict(
+        status="PENDING", live=True,
+        condition="H53-2: title similarity without CVE sharing continues to mark continuity, not duplication - on every append, new title-similarity families without shared CVEs adjudicate to entity-continuation/re-coverage/multi-angle, never to true dups. FALSIFIES if a new no-CVE title family is adjudicated a genuine dup pair (the CVE arbitrator would have a counterexample, and D1-only detection would regain a false-positive class).",
+        note="Pinned 2026-12-29 ~14:4x CET with memo #53 FINAL. Baseline: 12/12 D-families adjudicated at step-2 (10 entity-continuation/re-coverage, 1 near-title re-report [124,135] Sater, 1 same-day multi-angle [121,134] BankID). The CVE axis arbitrates dup vs continuity; D1 title similarity is candidate-generation only."),
+    # --- enforcement-chain-synthesis (memo #54 DRAFT, 2026-12-29) ---
+    "enforcement-chain-synthesis-2026-12-29.md:79": dict(
+        status="PENDING", live=True,
+        condition="H54-1: pin-closedness upgrade contains drift - on every append, a field whose prompt pin was upgraded open->closed shows zero NEW violations of the pinned axis. FALSIFIES if any closed-pin field later shows a violation of its own pinned axis.",
+        note="Pinned 2026-12-29 ~16:2x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: sector type axis 81/81 list-typed post-12-22 pin (memo#52 H52-1 controls the same axis; H54-1 generalizes the mechanism across fields)."),
+    "enforcement-chain-synthesis-2026-12-29.md:85": dict(
+        status="PENDING", live=True,
+        condition="H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",
+        note="Pinned 2026-12-29 ~16:2x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

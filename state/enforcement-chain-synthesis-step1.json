@@ -1,0 +1,19 @@
+{
+ "ts": "2026-12-29 16:2x CET",
+ "project": "enforcement-chain-synthesis",
+ "step": 1,
+ "memo_draft": "/home/makise/lab-archive/proposals/enforcement-chain-synthesis-2026-12-29.md",
+ "legs_cited": [
+  "instrument-artifact-lineage 12-27 (gate stack catches 1/14 classes)",
+  "memo#16 adoption-bypass 12-25 (13/13 classified; R1-R4 ladder)",
+  "memo#19 instrument-shape-audit 12-27 (12 gates: 6 ENFORCED/1 ENF-EXISTENCE/2 PARTIAL/3 DETECTION-ONLY)",
+  "memo#52 enforcement-layer-audit 12-29 (pin closedness is the discriminating variable; all 9 gates alarm-nonfatal)",
+  "category-vocab-gate 12-29 (free-insurance precedent, 175/175 FP-free)"
+ ],
+ "design_rule": "2x2: pin closedness x writer existence; each cell has a live specimen",
+ "hooks_proposed": [
+  "H54-1 pin-closedness upgrade contains drift",
+  "H54-2 gates-on-closed-pins free insurance"
+ ],
+ "next": "step-2 pin H54-1/H54-2 in hook-verdicts.py + coverage rc0; step-3 series-index addendum + mirror sync"
+}

@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-29T12:47:18Z",
+ "generated": "2026-12-29T15:16:45Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 197,
+ "total": 201,
  "sections": 16,
  "inline": 61,
- "fired_heuristic": 22,
+ "fired_heuristic": 24,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -509,6 +509,20 @@
    "class": "inline",
    "fired_heuristic": true,
    "text": "Falsification hooks (pinned): H31-3R (PAIRED). FIRED if either: (a) LITERAL INVERSION - any"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 79,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "H54-1: pin-closedness upgrade contains drift — on every append, a field\nwhose prompt pin was upgraded open->closed shows zero NEW violations of the\npinned axis. Specimen: sector type axis, 81/81 list-typed post-12-22.\nFALSIFIES if any closed-pin field later shows a violation of its own pinned\naxis."
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 85,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "H54-2: gates-on-closed-pins are free insurance — a build gate added to a\nzero-drift closed-pin field produces zero findings on the existing corpus.\nSpecimen: category-vocab-gate, 175/175 zero findings. FALSIFIES if a future\ngate-on-closed-pin reports a finding on a record conformant at write time."
   },
   {
    "file": "enforcement-layer-audit-2026-12-29.md",
@@ -1314,6 +1328,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- **H-outside-layer:** if any future non-synthesis memo pair forms an m2m\n  citation chain (like #23 -> #21+#22) that the index roster does NOT get an\n  addendum line for, the star convention has a silent gap outside the\n  synthesis layer (check: memo-source m2m edges among non-synthesis stems vs\n  index addenda coverage)."
+  },
+  {
+   "file": "title-axis-census-2026-12-29.md",
+   "line": 88,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H53-1** (standing): title never fabricates a CVE — title_only stays 0 on every append\n  (no record whose title names a CVE absent from cve_ids). FALSIFIES if any future record\n  carries a title CVE missing from its cve_ids field (the narrative axis would have started\n  outrunning the structured one). Baseline: 0/175, 25 field_only + 40 both."
+  },
+  {
+   "file": "title-axis-census-2026-12-29.md",
+   "line": 92,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H53-2** (standing): title similarity without CVE sharing continues to mark continuity,\n  not duplication — on every append, new title-similarity families without shared CVEs\n  adjudicate to entity-continuation/re-coverage/multi-angle, never to true dups. FALSIFIES\n  if a new no-CVE title family is adjudicated a genuine dup pair (the CVE arbitrator would\n  have a counterexample, and D1-only detection would regain a false-positive class).\n  Baseline: 12/12 D-families adjudicated at step-2."
   },
   {
    "file": "tool-smoke-suite-2026-12-25.md",
