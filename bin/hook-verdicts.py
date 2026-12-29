@@ -691,6 +691,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H51-2: date semantics stay event-centered - idx-order and date-order remain decoupled on every append (new records continue to produce backward jumps or date overlaps). FALSIFIES if the corpus becomes strictly date-monotonic in idx order (dates would then be append-order dates and the T5 backfill signature is dead).",
         note="Pinned 2026-12-29 ~13:2x CET with memo #51 FINAL. Baseline: 31 backward jumps adjudicated 10 re-report + 21 first-late (step-2), scattered idx 2..171, 24/31 one-day delta; matches corpus-temporal T5 backfill/late-append signature."),
+    # --- enforcement-layer-audit (memo #52, 2026-12-29) ---
+    "enforcement-layer-audit-2026-12-29.md:100": dict(
+        status="PENDING", live=True,
+        condition="H52-1: sector TYPE axis stays contained - zero new str-sector records on every append. FALSIFIES if any new record lands with sector as a bare string (the 12-22 'sector (array)' prompt pin leaked under batch pressure).",
+        note="Pinned 2026-12-29 ~13:5x CET with memo #52. Baseline: 81/81 list-typed since the 12-22 prompt pin (idx 94-174 verified live); the 8 str records idx 86-93 (12-21 batch) predate the pin and are frozen pending the A/B/C decision; 12-17 repair map stale (covers old idx 19-32, not 86-93)."),
+    "enforcement-layer-audit-2026-12-29.md:106": dict(
+        status="PENDING", live=True,
+        condition="H52-2: category vocab stays closed - every append's category is in {sweden, government, vuln}. FALSIFIES on a 4th label, which would simultaneously fire the F4 latent gap (category has NO build-time vocab gate; pin-only enforcement).",
+        note="Pinned 2026-12-29 ~13:5x CET with memo #52. Baseline: 0/175 vocab violations live (validate-dataset.py:100-103 checks category as non-empty str only - no vocab gate); zero drift held on the prompt pin alone, the cleanest demonstration that the pin, not the gate, is the enforcing layer (memo#50 control case)."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

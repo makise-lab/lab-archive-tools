@@ -747,3 +747,25 @@ Operational lesson for the A/B/C schema decisions: the winning move is the date-
 pin the format at the prompt AND gate it at the build. H51-1/H51-2 pinned standing. Coverage
 195/195 COMPLETE rc0. Build rc0. Memo: proposals/date-axis-census-2026-12-29.md. Project CLOSED,
 DoD MET.
+
+
+### Memo #52 — enforcement-layer-audit (2026-12-29)
+
+The enforcement question answered directly: for all 9 schema fields, the
+prompt pin x build gate x drift matrix verified against live code + corpus
+(n=175). Refined class claim: the GATE is not what enforces — the
+discriminating variable is pin CLOSEDNESS. Category carries a closed-vocab
+prompt pin and NO build-time vocab gate, yet shows zero drift (0/175);
+sector/countries/actors carry open 'array' pins with build gates watching,
+and all three drift. All 9 gates run alarm-nonfatal by design
+(build-archive.py:2068) = the MCO detection-without-enforcement pattern
+institutionalized. F3 adjudicated: the sector type-drift recurrence (idx
+86-93, 12-21 batch) predates the 12-22 'sector (array)' prompt pin; since
+the pin, 81/81 records are list-typed = type axis CONTAINED. The 12-17
+repair map is stale (covers old idx 19-32, not 86-93) and must be
+regenerated if Option A executes. Operational lesson upgraded: for the
+pending A/B/C decisions the load-bearing change is the vocabulary-guidance
+sentence in the prompt pin; a build-time vocab gate is optional insurance
+whose absence has empirically not mattered. H52-1/H52-2 pinned standing.
+Coverage 197/197 COMPLETE. Memo:
+proposals/enforcement-layer-audit-2026-12-29.md.

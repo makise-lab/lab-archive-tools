@@ -1,0 +1,116 @@
+{
+ "n": 175,
+ "cells": {
+  "category_vocab_violations": {
+   "count": 0,
+   "idx": []
+  },
+  "sources_url_shape_violations": {
+   "count": 0,
+   "sample": []
+  },
+  "cve_ids_format_violations": {
+   "count": 0,
+   "sample": []
+  }
+ },
+ "field_types": {
+  "date": {
+   "str": 175
+  },
+  "category": {
+   "str": 175
+  },
+  "title": {
+   "str": 175
+  },
+  "actors": {
+   "list": 175
+  },
+  "sector": {
+   "list": 167,
+   "str": 8
+  },
+  "countries": {
+   "list": 175
+  },
+  "cve_ids": {
+   "list": 175
+  },
+  "sources": {
+   "list": 175
+  },
+  "summary": {
+   "str": 175
+  }
+ },
+ "empty_counts": {
+  "actors": 100,
+  "sector": 7,
+  "countries": 38,
+  "cve_ids": 110,
+  "sources": 0
+ },
+ "matrix": {
+  "date": {
+   "prompt_pin": "ISO publication date",
+   "build_gate": "DATE_RE + iso validity",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "none (memo#51)"
+  },
+  "category": {
+   "prompt_pin": "closed vocab sweden|government|vuln",
+   "build_gate": "non-empty str only (NO vocab gate)",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "none (memo#50); 0/175 vocab violations verified live"
+  },
+  "cve_ids": {
+   "prompt_pin": "CVE-YYYY-NNNNN format",
+   "build_gate": "CVE_RE",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "none; 0/175 format violations verified live"
+  },
+  "sources": {
+   "prompt_pin": "array of URLs",
+   "build_gate": "http prefix",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "none; 0/175 violations"
+  },
+  "title": {
+   "prompt_pin": "string",
+   "build_gate": "non-empty str",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "stable"
+  },
+  "summary": {
+   "prompt_pin": "one line",
+   "build_gate": "non-empty str",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "stable"
+  },
+  "sector": {
+   "prompt_pin": "array (no vocab)",
+   "build_gate": "list typing only",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "YES: vocab drift + 8 str-type recs idx86-93 (all 2026-12-21) = RECURRENCE of the 12-17 type-drift class; repair map stale (covers old idx 19/21/25/26/31)"
+  },
+  "countries": {
+   "prompt_pin": "array (no vocab)",
+   "build_gate": "list typing only",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "YES: notation drift 76->49% ISO (memo#48)"
+  },
+  "actors": {
+   "prompt_pin": "array, may be empty (no vocab)",
+   "build_gate": "list typing only",
+   "gate_mode": "alarm-nonfatal",
+   "drift": "YES: 83.6% string drift (12-28 roster reclass)"
+  }
+ },
+ "key_findings": [
+  "F1: zero-drift fields all carry a VOCAB/FORMAT pin in the prompt; drift fields carry only an open 'array' pin. Refines memo#51 class claim: the discriminating layer is a closed-value pin, not layer count (category survives on prompt-pin alone; its build gate has no vocab check).",
+  "F2: every build gate is an ALARM with delta semantics, never a block ('Failure here must not fail the build' - build-archive.py:2068). Detection-without-enforcement = the MCO lbf-s pattern institutionalized in the lab's own toolchain.",
+  "F3: sector type-drift RECURRED after the 12-17 repair map: current str batch idx86-93 (12-21) is uncovered by the stale map (old idx 19/21/25/26/31). Alarm-only loops permit recurrence.",
+  "F4: latent gap - category has no build-time vocab gate; a 4th category label would pass validate silently (caught only by next ad-hoc census)."
+ ]
+}

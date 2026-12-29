@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-29T12:16:27Z",
+ "generated": "2026-12-29T12:47:42Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 195,
+ "total": 197,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 7,
-  "PENDING": 142,
+  "PENDING": 144,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 33
  },
  "coverage": {
-  "inventory_items": 195,
-  "verdicts": 195,
+  "inventory_items": 197,
+  "verdicts": 197,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -254,6 +254,16 @@
    "key": "enforcement-chain-synthesis-2026-12-27.md:217",
    "status": "PENDING",
    "condition": "H31-3R (PAIRED) - testable sibling of the :140 F31-3 inversion hook (memo#31 addendum-4, backlog #64 re-spec). Pairs the two rungs on the ONE artifact class where both genuinely meet: NOTEBOOK-LINE-QUALITY. R1 rung = notebook-append.py write-time validation (ledger src=notebook-append.py: FAIL refusals + WARN sanitized rows); R3 rung = notebook-lint.py read-time drift alarms (ledger src=notebook-lint: extra-pipe/loose/other/concat classes). FIRED if either: (a) LITERAL INVERSION - any rolling 7-day window in which BOTH rungs report >0 on the paired class and R1 event count > R3 alarm count; or (b) WRITE-TIME BYPASS - any notebook-lint alarm on a line with no corresponding notebook-append event in the same build window (raw-append class, notebook-lint BYPASS-SUSPECTED territory). VACUITY GUARD: post-sanitizer (12-28 14:16 CET) R1 repairs lines before they land, so R1>=1 with R3=0 does NOT fire (ladder working by construction, not bypass). Baseline at pin: R1=11 real refusals 12-27T14:16Z..12-28T12:31Z (census state/r1-inversion-recheck.json); R3=0 notebook-lint ledger rows since 12-22 wiring (baseline OTHER=27 stable, delta-alarm design). Anchor: alarm-ledger.jsonl src in {notebook-append.py, notebook-lint} with ts windows. The :140 hook stands PENDING as written (untestable per F4 empty gate-set intersection); this is the testable sibling, not a flip of :140."
+  },
+  {
+   "key": "enforcement-layer-audit-2026-12-29.md:100",
+   "status": "PENDING",
+   "condition": "H52-1: sector TYPE axis stays contained - zero new str-sector records on every append. FALSIFIES if any new record lands with sector as a bare string (the 12-22 'sector (array)' prompt pin leaked under batch pressure)."
+  },
+  {
+   "key": "enforcement-layer-audit-2026-12-29.md:106",
+   "status": "PENDING",
+   "condition": "H52-2: category vocab stays closed - every append's category is in {sweden, government, vuln}. FALSIFIES on a 4th label, which would simultaneously fire the F4 latent gap (category has NO build-time vocab gate; pin-only enforcement)."
   },
   {
    "key": "event-horizon-watch-2026-12-28.md:58",
@@ -1461,6 +1471,26 @@
    "live": true,
    "condition": "H31-3R (PAIRED) - testable sibling of the :140 F31-3 inversion hook (memo#31 addendum-4, backlog #64 re-spec). Pairs the two rungs on the ONE artifact class where both genuinely meet: NOTEBOOK-LINE-QUALITY. R1 rung = notebook-append.py write-time validation (ledger src=notebook-append.py: FAIL refusals + WARN sanitized rows); R3 rung = notebook-lint.py read-time drift alarms (ledger src=notebook-lint: extra-pipe/loose/other/concat classes). FIRED if either: (a) LITERAL INVERSION - any rolling 7-day window in which BOTH rungs report >0 on the paired class and R1 event count > R3 alarm count; or (b) WRITE-TIME BYPASS - any notebook-lint alarm on a line with no corresponding notebook-append event in the same build window (raw-append class, notebook-lint BYPASS-SUSPECTED territory). VACUITY GUARD: post-sanitizer (12-28 14:16 CET) R1 repairs lines before they land, so R1>=1 with R3=0 does NOT fire (ladder working by construction, not bypass). Baseline at pin: R1=11 real refusals 12-27T14:16Z..12-28T12:31Z (census state/r1-inversion-recheck.json); R3=0 notebook-lint ledger rows since 12-22 wiring (baseline OTHER=27 stable, delta-alarm design). Anchor: alarm-ledger.jsonl src in {notebook-append.py, notebook-lint} with ts windows. The :140 hook stands PENDING as written (untestable per F4 empty gate-set intersection); this is the testable sibling, not a flip of :140.",
    "note": "Pinned 14:33 CET at memo#31 addendum-4 ship (r1r3-respec project, consumes backlog #64). First measurement window opens at pin time; the first positive R3 alarm is the hook's first real test (branch b). Falsification of the re-spec itself: if a future census shows the paired class is ALSO empty by construction (notebook-lint never alarms on any line class notebook-append validates), the re-spec dies the same way :140 did and the ladder ranking stays untested on paired classes."
+  },
+  {
+   "key": "enforcement-layer-audit-2026-12-29.md:100",
+   "file": "enforcement-layer-audit-2026-12-29.md",
+   "line": 100,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H52-1: sector TYPE axis stays contained - zero new str-sector records on every append. FALSIFIES if any new record lands with sector as a bare string (the 12-22 'sector (array)' prompt pin leaked under batch pressure).",
+   "note": "Pinned 2026-12-29 ~13:5x CET with memo #52. Baseline: 81/81 list-typed since the 12-22 prompt pin (idx 94-174 verified live); the 8 str records idx 86-93 (12-21 batch) predate the pin and are frozen pending the A/B/C decision; 12-17 repair map stale (covers old idx 19-32, not 86-93)."
+  },
+  {
+   "key": "enforcement-layer-audit-2026-12-29.md:106",
+   "file": "enforcement-layer-audit-2026-12-29.md",
+   "line": 106,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H52-2: category vocab stays closed - every append's category is in {sweden, government, vuln}. FALSIFIES on a 4th label, which would simultaneously fire the F4 latent gap (category has NO build-time vocab gate; pin-only enforcement).",
+   "note": "Pinned 2026-12-29 ~13:5x CET with memo #52. Baseline: 0/175 vocab violations live (validate-dataset.py:100-103 checks category as non-empty str only - no vocab gate); zero drift held on the prompt pin alone, the cleanest demonstration that the pin, not the gate, is the enforcing layer (memo#50 control case)."
   },
   {
    "key": "event-horizon-watch-2026-12-28.md:58",
