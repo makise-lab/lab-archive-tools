@@ -1939,6 +1939,44 @@ def main():
     except Exception as _ets:
         print('tool-smoke: WARN %s' % _ets)
         _alarm_ledger('tool-smoke', 'WARN', 'tool-smoke: WARN %s' % _ets)
+    # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
+    # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
+    # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).
+    # rc1 = DIVERGENCE vs memo#52 EXPECTED (prompt/gate edits or drift-state
+    # changes since the audit) - converts silent schema-tooling regression into
+    # an alarmed class. Runtime ~0.05 s. Non-fatal.
+    try:
+        import subprocess as _spg, sys as _sysg
+        _pg = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'pin-gate-matrix.py'),
+                        '--check'],
+                       capture_output=True, text=True, timeout=60)
+        _pg_lines = ((_pg.stdout or '').strip().splitlines())
+        _pg_div = [_l.strip() for _l in _pg_lines
+                   if 'DIVERGENCES' in _l or 'expected' in _l]
+        if _pg.returncode == 0:
+            _pg_n = (_pg_lines[0].split('@ ')[-1].split(' ')[0]
+                     if _pg_lines and '@ ' in _pg_lines[0] else '?')
+            _pg_sum = ('pin-gate-matrix: OK matrix matches memo#52 EXPECTED '
+                       '(@ %s)' % _pg_n)
+            print(_pg_sum)
+            _alarm_ledger('pin-gate-matrix', 'OK', _pg_sum)
+        elif _pg.returncode == 1:
+            _pg_sum = 'pin-gate-matrix: DIVERGENCE ' + ' | '.join(_pg_div[:6])
+            print(_pg_sum)
+            _alarm_ledger('pin-gate-matrix', 'FAIL', _pg_sum)
+            for _l in _pg_div:
+                print('pin-gate-matrix:   ' + _l)
+        else:
+            _pg_sum = ('pin-gate-matrix: WARN '
+                       + ((_pg.stdout or _pg.stderr).strip().replace('\n', ' | ')[:200]
+                          or 'rc=%d' % _pg.returncode))
+            print(_pg_sum)
+            _alarm_ledger('pin-gate-matrix', 'WARN', _pg_sum)
+    except Exception as _epg:
+        print('pin-gate-matrix: WARN %s' % _epg)
+        _alarm_ledger('pin-gate-matrix', 'WARN',
+                      'pin-gate-matrix: WARN %s' % _epg)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.

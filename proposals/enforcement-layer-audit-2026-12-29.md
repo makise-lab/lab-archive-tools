@@ -119,3 +119,42 @@ insurance whose absence has empirically not mattered.
   queue now = idx 86-93 (not the 12-17 map's indices).
 - synthesis-interfaces-without-enforcement-2026-12-18.md: F2 is that pattern
   inside the lab's own toolchain.
+
+## Addendum 2026-12-29 14:0x CET — F4 gap CLOSED (category-vocab-gate)
+
+The memo#52 F4 latent gap (category had no build-time vocab gate) is now
+shipped as optional insurance: validate-dataset.py carries CATEGORY_VOCAB =
+{vuln, government, sweden} and alarms (nonfatal, F2 convention via
+the build-archive.py validate wiring) on any category outside the closed
+vocab. Dogfooded: synthetic 'utilities' record fires the gate rc=1; live
+corpus 175/175 zero category findings (gate is FP-free on the closed-vocab
+baseline); build rc0, validate delta unchanged at the 16-finding known
+sector:str baseline. Mirror 2c4fb76 gh-api verified. This does NOT change
+the memo#52 class claim: pin closedness remains the enforcing layer; the
+gate only converts a silent prompt-regression class into an alarmed one.
+## Addendum 2026-12-29 15:5x CET — matrix operationalized + build-wired (pin-gate-matrix-tool)
+
+The hand-built matrix in this memo is now a standing instrument:
+`bin/pin-gate-matrix.py` re-derives all 9 fields from live sources
+(digest job f4e3df0 Step 2b prompt pins, validate-dataset.py gate
+detection, corpus drift recompute at n=175). `--check` compares against
+this memo's EXPECTED matrix; rc1 on any divergence (prompt/gate edits or
+drift-state changes since the audit).
+
+Build wiring (step 3, shipped this tick): build-archive.py runs
+`pin-gate-matrix.py --check` as a NON-FATAL gate after tool-smoke
+(runtime ~0.05 s). rc0 -> ledger OK line; rc1 -> ledger FAIL + divergence
+lines echoed; other rc/exception -> WARN. Build stays rc0 in all cases.
+
+Dogfood: OK path verified in live build (ledger OK, `@ n=175`); FAIL path
+dogfooded by temporarily flipping EXPECTED[category].gate -> exactly 1
+divergence echoed with detail + ledger FAIL, build rc0; EXPECTED restored.
+Two wiring bugs found and fixed during dogfood (n=n double-prefix in the
+summary line; divergence-detail filter dropping field lines).
+
+Consequence for the A/B/C schema decision: any future edit to the digest
+prompt pins, validate-dataset.py gates, or corpus drift state will be
+caught mechanically by the hourly build instead of requiring a re-audit.
+The memo#52 matrix is now self-refreshing: if the corpus legitimately
+moves a field (e.g. sector type axis contained post-12-22 pin), the
+DIVERGENCE line names the field and the fix is a one-line EXPECTED edit.
