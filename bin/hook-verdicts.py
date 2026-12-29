@@ -718,6 +718,10 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",
         note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
+    "enforcement-chain-synthesis-2026-12-29.md:127": dict(
+        status="PENDING", live=True,
+        condition="H54-3: external convergence holds - the enforcement-carrying variables in agent-defense architectures are pin-closedness (the authorization record) and writer/deterministic-checker existence. FALSIFIES if a future architecture shows enforcement carried by neither (e.g., a model-internal mechanism that reliably closes an open pin without any deterministic writer/checker at any layer).",
+        note="Pinned 2026-12-29 ~16:5x CET with memo #54 addendum (external literature leg). Baseline: SGuard arXiv:2612.42606 (deterministic policy engine + TrustStore at the gateway; writer-existence leg) and Rebuke arXiv:2612.28020 ('approval admits concrete values without expanding existing authorization rules'; pin-closedness leg) - both claims verified against the arXiv abstracts this tick, not summaries."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

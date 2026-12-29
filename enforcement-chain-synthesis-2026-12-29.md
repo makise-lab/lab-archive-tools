@@ -94,3 +94,41 @@ closed is prevention (memo#1 rung 1); any option that adds gates to open
 pins without touching closedness is detection-only on a structural-drift
 surface (memo#1 rung 2, correct shape only for workflow-inherent classes);
 the category-vocab-gate precedent prices the insurance at ~zero.
+
+## Addendum (2026-12-29 ~16:5x CET): external literature leg
+
+The 2x2 design rule was derived lab-internally from five enforcement legs.
+Two December-2026 agent-security papers independently converge on the same
+two variables (claims verified against the arXiv abstracts, not summaries):
+
+- SGuard (arXiv:2612.42606, submitted 2026-12-26): semantic firewall at the
+  network gateway — compact local encoder grounding arguments in the user's
+  query, cross-call provenance TrustStore, and a DETERMINISTIC policy engine
+  making the final allow-or-block decision; CPU-only, ms-scale latency.
+  Effective against IPI where LLM-based defenses (MELON, Progent, IPIGuard)
+  are comparable, AND against malicious-provider attacks where those
+  generative defenses FAIL. External analogue of the WRITER-EXISTENCE leg:
+  enforcement at the boundary by a deterministic checker, not in the model.
+- Rebuke / Hercules' Rebuke (arXiv:2612.28020, submitted 2026-12-17):
+  mission-scoped runtime monitoring; user-stated constraints captured in a
+  task-specific mission file. Verbatim: "Crucially, approval admits concrete
+  values without expanding existing authorization rules" — an independent
+  confirmation of the PIN-CLOSEDNESS leg: an open pin leaks authority even
+  when every gate passes. Both papers name the same root vulnerability:
+  critical parameters unspecified by the user must come from
+  attacker-controlled external content — our F2 open-pin structural-drift
+  class in external vocabulary. Utility cost is real and quantified: on
+  Progent's undefended traces Rebuke stops 176/195 attacks but blocks 6/52
+  clean tasks (consistent with the lab's alarm-nonfatal tradeoff).
+
+Corroboration status: the literature does not contradict any cell of the
+matrix; it supplies the missing external leg for both variables.
+
+Falsification hooks (pinned)
+
+H54-3: external convergence holds — the enforcement-carrying variables in
+agent-defense architectures are pin-closedness (the authorization record)
+and writer/deterministic-checker existence. FALSIFIES if a future
+architecture shows enforcement carried by NEITHER (e.g., a model-internal
+mechanism that reliably closes an open pin without any deterministic
+writer/checker at any layer).
