@@ -1,0 +1,174 @@
+{
+ "memo": "title-axis-census STEP1 (menu-a; identity-axis census, closes 9/9 field sweep)",
+ "seeded_at": "2026-12-29T14:2x CET",
+ "n": 175,
+ "F1_title_form": {
+  "title_len": {
+   "min": 35,
+   "p50": 77,
+   "max": 202
+  },
+  "summary_len": {
+   "min": 38,
+   "p50": 168,
+   "max": 357
+  },
+  "titles_with_cve_id": 40,
+  "cve_field_vs_title_mismatch_idx": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   12,
+   22,
+   25,
+   29,
+   30,
+   43,
+   48,
+   62,
+   63,
+   64,
+   67,
+   78,
+   91,
+   93,
+   101,
+   102,
+   115,
+   117,
+   119,
+   160
+  ],
+  "titles_with_year_token": 41
+ },
+ "F2_cross_axis_redundancy": {
+  "category_word_in_title": 9,
+  "country_in_title": 36,
+  "sector_token_in_title": 2
+ },
+ "F3_title_similarity_structure": {
+  "pairs_ge_0.34": 31,
+  "same_date_pairs": 11,
+  "families_ge2": 22,
+  "family_sizes": [
+   4,
+   4,
+   4,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "top_pairs": [
+   {
+    "i": 16,
+    "j": 27,
+    "jac": 1.0,
+    "inter": 5,
+    "same_date": true,
+    "titles": [
+     "CISA KEV adds CVE-2026-142119 (ONLYOFFICE Workspace)",
+     "CISA KEV adds ONLYOFFICE Workspace CVE-2026-142119"
+    ]
+   },
+   {
+    "i": 17,
+    "j": 26,
+    "jac": 0.86,
+    "inter": 6,
+    "same_date": true,
+    "titles": [
+     "CISA KEV adds CVE-2026-123903 (Broadcom VMware vCenter Serve",
+     "CISA KEV adds VMware vCenter Server CVE-2026-123903"
+    ]
+   },
+   {
+    "i": 12,
+    "j": 22,
+    "jac": 0.78,
+    "inter": 7,
+    "same_date": true,
+    "titles": [
+     "AI-led NemesIIS/ARTEX hack wave hits 80+ US government syste",
+     "AI-led hacking wave hits 80+ US government systems (NemesIIS"
+    ]
+   },
+   {
+    "i": 47,
+    "j": 64,
+    "jac": 0.7,
+    "inter": 7,
+    "same_date": true,
+    "titles": [
+     "CISA KEV adds three: PingAM CVE-2026-133146, Barracuda ESG C",
+     "CISA adds 3 KEV entries: PingAM, Barracuda ESG, Drupal Core"
+    ]
+   },
+   {
+    "i": 137,
+    "j": 163,
+    "jac": 0.64,
+    "inter": 7,
+    "same_date": false,
+    "titles": [
+     "Year-old Anacron backdoor CVE-2026-159651 in Debian, Ubuntu ",
+     "Anacron backdoor CVE-2026-159651: ~year-old local root reach"
+    ]
+   },
+   {
+    "i": 124,
+    "j": 135,
+    "jac": 0.62,
+    "inter": 8,
+    "same_date": false,
+    "titles": [
+     "S\u00e4ter Municipality: newsletter and booking contact details m",
+     "Sater Municipality supplier breach follow-up: newsletter and"
+    ]
+   }
+  ]
+ },
+ "F4_hub_cve_title_coupling": {
+  "hub_cve_records": 10,
+  "hub_mean_title_jac": 0.09,
+  "random10_mean_baseline": 0.016
+ },
+ "F5_title_vocab_arrival_by_date": {
+  "top_dates": [
+   [
+    "2026-12-17",
+    109
+   ],
+   [
+    "2026-12-18",
+    86
+   ],
+   [
+    "2026-12-15",
+    68
+   ],
+   [
+    "2026-12-24",
+    58
+   ],
+   [
+    "2026-12-22",
+    54
+   ],
+   [
+    "2026-12-14",
+    45
+   ]
+  ]
+ },
+ "F_summary": {
+  "mean_title_summary_jaccard": 0.201
+ }
+}

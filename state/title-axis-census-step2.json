@@ -1,0 +1,515 @@
+{
+ "project": "title-axis-census",
+ "step": 2,
+ "ts": "2026-12-29T14:4x+01:00",
+ "n": 175,
+ "F3_family_adjudication": {
+  "families": 22,
+  "class_counts": {
+   "A_dup_merge_candidate": 3,
+   "B_re_report_class": 6,
+   "D_unresolved": 12,
+   "C2_upstream_d2": 1
+  },
+  "families_detail": [
+   {
+    "members": [
+     16,
+     17,
+     26,
+     27
+    ],
+    "dates": [
+     "2026-12-15"
+    ],
+    "same_day": true,
+    "shared_cve_pairwise": true,
+    "shared_domain": true,
+    "class": "A_dup_merge_candidate",
+    "titles": [
+     "CISA KEV adds CVE-2026-142119 (ONLYOFFICE Workspace)",
+     "CISA KEV adds CVE-2026-123903 (Broadcom VMware vCenter Server)",
+     "CISA KEV adds VMware vCenter Server CVE-2026-123903",
+     "CISA KEV adds ONLYOFFICE Workspace CVE-2026-142119"
+    ]
+   },
+   {
+    "members": [
+     115,
+     139,
+     152,
+     171
+    ],
+    "dates": [
+     "2026-12-23",
+     "2026-12-25",
+     "2026-12-26",
+     "2026-12-28"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": true,
+    "shared_domain": true,
+    "class": "B_re_report_class",
+    "titles": [
+     "CISA adds four KEV entries Dec 23: Movable Type (x2) and Quantum CatDV",
+     "CISA KEV: Quantum CatDV CVE-2026-156441/CVE-2026-156442 and Movable Ty",
+     "CatDV/Movable Type CISA KEV federal deadline 26 Dec; Six Apart reports",
+     "CISA KEV adds CVE-2026-139968, CVE-2026-152654, CVE-2026-155261 (Movab"
+    ]
+   },
+   {
+    "members": [
+     128,
+     138,
+     147,
+     161
+    ],
+    "dates": [
+     "2026-12-24",
+     "2026-12-26",
+     "2026-12-27"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "PaperCut NG/MF: undisclosed zero-days exploited in targeted AI-built m",
+     "PaperCut NG/MF zero-day exploited in AI-built multi-step attacks; fix ",
+     "PaperCut NG/MF zero-days under active AI-assisted exploitation; fixes ",
+     "PaperCut NG/MF zero-days actively exploited in AI-assisted attacks; fi"
+    ]
+   },
+   {
+    "members": [
+     24,
+     66,
+     83
+    ],
+    "dates": [
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": true,
+    "shared_domain": false,
+    "class": "B_re_report_class",
+    "titles": [
+     "Cisco ASA/FTD CVE-2026-131524: critical unauthenticated RCE, actively ",
+     "Cisco ASA/FTD VPN web server flaw CVE-2026-131524 (CVSS 10.0) actively",
+     "Cisco ASA/FTD CVE-2026-131524 (CVSS 10.0) actively exploited"
+    ]
+   },
+   {
+    "members": [
+     11,
+     20
+    ],
+    "dates": [
+     "2026-12-15"
+    ],
+    "same_day": true,
+    "shared_cve_pairwise": false,
+    "shared_domain": true,
+    "class": "C2_upstream_d2",
+    "titles": [
+     "Karlskoga Municipality insider data-access conviction upheld",
+     "G\u00f6ta Court of Appeal upholds insider data-access conviction (Karlskoga"
+    ]
+   },
+   {
+    "members": [
+     12,
+     22
+    ],
+    "dates": [
+     "2026-12-14"
+    ],
+    "same_day": true,
+    "shared_cve_pairwise": true,
+    "shared_domain": true,
+    "class": "A_dup_merge_candidate",
+    "titles": [
+     "AI-led NemesIIS/ARTEX hack wave hits 80+ US government systems",
+     "AI-led hacking wave hits 80+ US government systems (NemesIIS / Artex)"
+    ]
+   },
+   {
+    "members": [
+     35,
+     53
+    ],
+    "dates": [
+     "2026-12-16",
+     "2026-12-18"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Payex intrusion affects ~200,000 Coop Matkonto customers",
+     "Coop: dataintr\u00e5ng at PayEx system supplier may expose ~200,000 Matkont"
+    ]
+   },
+   {
+    "members": [
+     47,
+     64
+    ],
+    "dates": [
+     "2026-12-17"
+    ],
+    "same_day": true,
+    "shared_cve_pairwise": true,
+    "shared_domain": true,
+    "class": "A_dup_merge_candidate",
+    "titles": [
+     "CISA KEV adds three: PingAM CVE-2026-133146, Barracuda ESG CVE-2026-15",
+     "CISA adds 3 KEV entries: PingAM, Barracuda ESG, Drupal Core"
+    ]
+   },
+   {
+    "members": [
+     49,
+     68
+    ],
+    "dates": [
+     "2026-12-18"
+    ],
+    "same_day": true,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Suspected ransomware attack at Polismyndigheten system supplier (NVR e",
+     "Suspected ransomware attack at Polisen system supplier (jaktregister)"
+    ]
+   },
+   {
+    "members": [
+     56,
+     106
+    ],
+    "dates": [
+     "2026-12-18",
+     "2026-12-23"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Akira ransomware: Operation Dystopia; >200 Swedish companies complaina",
+     "Akira ransomware group hit by Operation Dystopia raids; ~200 Swedish c"
+    ]
+   },
+   {
+    "members": [
+     78,
+     91
+    ],
+    "dates": [
+     "2026-12-18",
+     "2026-12-21"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": true,
+    "shared_domain": true,
+    "class": "B_re_report_class",
+    "titles": [
+     "Mitel MiCollab/MiVoice: eight exploited zero-days; CISA deadline 21 De",
+     "Mitel MiCollab/MiVB SVI: eight CVEs actively exploited, CISA deadline "
+    ]
+   },
+   {
+    "members": [
+     80,
+     149
+    ],
+    "dates": [
+     "2026-12-17",
+     "2026-12-26"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Barracuda ESG CVE-2026-151754 zero-day; federal deadline 20 Dec",
+     "iOS 27.3.1 fixes exploited zero-day CVE-2026-145459; federal deadline "
+    ]
+   },
+   {
+    "members": [
+     87,
+     99
+    ],
+    "dates": [
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "USPS confirms incident after The Cabal claims stolen databases",
+     "USPS confirms cyberattack after The Cabal claims data theft"
+    ]
+   },
+   {
+    "members": [
+     92,
+     102
+    ],
+    "dates": [
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": true,
+    "shared_domain": false,
+    "class": "B_re_report_class",
+    "titles": [
+     "Apple iOS 27.3.1 patches zero-day CVE-2026-145459 (MobileBackup SQLite",
+     "Apple patches MobileBackup zero-day exploited in sophisticated targete"
+    ]
+   },
+   {
+    "members": [
+     100,
+     112
+    ],
+    "dates": [
+     "2026-12-22",
+     "2026-12-23"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Omaha and Douglas County confirm ransomware attack and data theft",
+     "Omaha and Douglas County confirm ransomware attack; INC Ransom claims;"
+    ]
+   },
+   {
+    "members": [
+     121,
+     134
+    ],
+    "dates": [
+     "2026-12-24"
+    ],
+    "same_day": true,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "BankID hit by second DDoS on julafton; geoblocking resolves outage, no",
+     "BankID hit by second DDoS over julafton; geoblocking disrupts users ab"
+    ]
+   },
+   {
+    "members": [
+     124,
+     135
+    ],
+    "dates": [
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": true,
+    "class": "D_unresolved",
+    "titles": [
+     "S\u00e4ter Municipality: newsletter and booking contact details may be expo",
+     "Sater Municipality supplier breach follow-up: newsletter and booking c"
+    ]
+   },
+   {
+    "members": [
+     127,
+     159
+    ],
+    "dates": [
+     "2026-12-24",
+     "2026-12-27"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Singapore NHG Health: data of ~1.1 million people accessed via feedbac",
+     "Singapore NHG Health and Synapxe: unauthorized access exposed data of "
+    ]
+   },
+   {
+    "members": [
+     137,
+     163
+    ],
+    "dates": [
+     "2026-12-25",
+     "2026-12-27"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": true,
+    "shared_domain": false,
+    "class": "B_re_report_class",
+    "titles": [
+     "Year-old Anacron backdoor CVE-2026-159651 in Debian, Ubuntu 26.10 and ",
+     "Anacron backdoor CVE-2026-159651: ~year-old local root reaches Debian/"
+    ]
+   },
+   {
+    "members": [
+     141,
+     148
+    ],
+    "dates": [
+     "2026-12-25",
+     "2026-12-26"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": true,
+    "shared_domain": false,
+    "class": "B_re_report_class",
+    "titles": [
+     "Trellix HX appliances actively exploited via CVE-2026-107101 (Security",
+     "Trellix HX CVE-2026-13403/CVE-2026-107105/CVE-2026-107101 exploited (2"
+    ]
+   },
+   {
+    "members": [
+     142,
+     167
+    ],
+    "dates": [
+     "2026-12-25",
+     "2026-12-29"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Sala-Heby Energi customer data exposed via unnamed IT subcontractor",
+     "Bright Energy app breach exposes Kalmar Energi and Sala-Heby Energi cu"
+    ]
+   },
+   {
+    "members": [
+     151,
+     165
+    ],
+    "dates": [
+     "2026-12-26",
+     "2026-12-27"
+    ],
+    "same_day": false,
+    "shared_cve_pairwise": false,
+    "shared_domain": false,
+    "class": "D_unresolved",
+    "titles": [
+     "Orlando Health confirms ARTEX AI-powered attack forced IT offline; bel",
+     "AI-powered ARTEX attack forces Orlando Health to take IT systems offli"
+    ]
+   }
+  ]
+ },
+ "F1_direction": {
+  "title_only_idx": [],
+  "field_only_count": 25,
+  "field_only_idx": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   12,
+   22,
+   25,
+   29,
+   30,
+   43,
+   48,
+   62,
+   63,
+   64,
+   67,
+   78,
+   91,
+   93,
+   101,
+   102,
+   115,
+   117,
+   119,
+   160
+  ],
+  "both_count": 40,
+  "field_only_in_title_family": [
+   12,
+   22,
+   64,
+   78,
+   91,
+   102,
+   115
+  ],
+  "verdict": "title NEVER fabricates a CVE (title_only=0); cve_ids is the superset projection. Direction consistent with field being the structured axis and title the narrative one."
+ },
+ "F2_country_axis": {
+  "country_in_title_total": 33,
+  "by_category": {
+   "vuln": 4,
+   "government": 18,
+   "sweden": 11
+  },
+  "title_names_country_not_in_field_examples": [],
+  "sweden_category_recs": 52,
+  "sweden_category_title_carries_geo": 12
+ },
+ "adjudications": {
+  "ts": "2026-12-29T14:4x+01:00",
+  "F3_family_16_17_26_27": {
+   "pairwise_jac": {
+    "16-17": 0.33,
+    "16-26": 0.38,
+    "16-27": 1.0,
+    "17-26": 0.86,
+    "17-27": 0.33,
+    "26-27": 0.38
+   },
+   "verdict": "TWO independent same-day dup pairs ({16,27} ONLYOFFICE, {17,26} VMware vCenter) BRIDGED into one family by the shared CISA-KEV boilerplate frame - the merge-rules V2 limitation (KEV boilerplate chains real events) visible on the TITLE axis. Do NOT blind-merge to one record; V2 cluster review yields two merges, not one."
+  },
+  "F3_D_unresolved_split": {
+   "n": 12,
+   "entity_continuation_recoverage": [
+    "[128,138,147,161] PaperCut zero-day series 12-24..12-27 (facts accumulate across dates)",
+    "[35,53] Payex/Coop Matkonto 12-16..12-18",
+    "[49,68] Polismyndigheten 12-18",
+    "[56,106] Akira ransomware Sweden series 12-18..12-23",
+    "[87,99] USPS 12-21..12-22",
+    "[100,112] Omaha/Douglas County 12-22..12-23",
+    "[127,159] Singapore NHG Health 12-24..12-27",
+    "[142,167] Sala-Heby Energi 12-25..12-29",
+    "[151,165] Orlando Health ARTEX 12-26..12-27",
+    "[80,149] Barracuda ESG 12-17..12-26 (title carries CVE-2026-151754 but cve_ids differ - field/title decoupling again)"
+   ],
+   "near_title_re_report": "[124,135] Sater 12-23..12-24 = re-report class via NEAR-TITLE (no CVE exists on this axis); date-census re-report definition explicitly includes 'shares a CVE OR near-title' - classifier under-called it",
+   "same_day_multi_angle": "[121,134] BankID 12-24 both same-day: second-DDoS report + geoblocking angle = two coverage angles of one event wave, not a dup pair",
+   "verdict": "D_unresolved is NOT a residual dup pile: 10/12 are entity-continuation/re-coverage (same story accumulating facts on later dates - distinct from dup = same story reported twice), 1 near-title re-report, 1 same-day multi-angle. Title similarity WITHOUT CVE sharing marks story CONTINUITY, not duplication; the CVE axis is what arbitrates dup vs continuation."
+  },
+  "F1_direction_verdict": "title_only=0 across 175 recs: title NEVER fabricates a CVE; 25 field_only + 40 both. 7 of 25 field_only recs sit INSIDE title-similarity families ([12,22,64,78,91,102,115]) - mismatch concentrates where titles enumerate some-but-not-all CVEs of a batch event. cve_ids is the canonical structured axis; title is a narrative projection. Confirms step1 'field is superset projection'.",
+  "F2_country_axis_verdict": {
+   "subset_rule": "ZERO records have a country named in title that is absent from the countries field (0/175) - title geography is a strict SUBSET projection of the countries axis, never a contradiction source.",
+   "selectivity": "country-in-title is selective by narrative role, not redundant encoding: government 18/53, sweden 11/52, vuln 4/70. category=sweden records carry geo tokens in title only 12/52 - the other 40 name the ENTITY (Sater, BankID), not the country. Title encodes geography when the country IS the story.",
+   "count_note": "step1 country_in_title=36 counted per-country occurrences; this counts per-record (33). Both correct, different denominators."
+  }
+ }
+}

@@ -769,3 +769,24 @@ sentence in the prompt pin; a build-time vocab gate is optional insurance
 whose absence has empirically not mattered. H52-1/H52-2 pinned standing.
 Coverage 197/197 COMPLETE. Memo:
 proposals/enforcement-layer-audit-2026-12-29.md.
+
+
+### Memo #53 — title-axis-census (2026-12-29)
+
+The ninth and final schema field: title, the only free-text identity-bearing axis. Census at
+n=175 + step-2 adjudication. F1 direction: title NEVER fabricates a CVE (title_only 0/175;
+25 field_only + 40 both); cve_ids is the structured superset projection, mismatches
+concentrate in title-similarity families. F2: title geography is a strict SUBSET projection
+of the countries axis (0 contradictions) but selective by narrative role (government 18/53,
+sweden 11/52, vuln 4/70; 40/52 sweden recs name the ENTITY not the country). F3: 22 title-
+similarity families adjudicated - 3 dup-merge candidates (independently rederving the memo#49
+same-day pairs {16,27}/{17,26}, with the V2 bridge-structure catch: two pairs bridged by KEV
+boilerplate), 6 re-report class, 1 upstream-D2, and 12 adjudicated NOT a dup pile: title
+similarity WITHOUT CVE sharing marks story CONTINUITY, not duplication (10 entity-
+continuation/re-coverage, 1 near-title re-report, 1 same-day multi-angle). F4: hub-CVE
+records title-couple at 5.6x baseline but far below dup level - chain-not-event confirmed.
+F5: title-vocab arrival localizes batch classes incl. batch-VOCAM introduction (12-15/12-22).
+Operational conclusion for D4: D1 title similarity is candidate-generation only; merge
+verdicts must ride the CVE axis + V2 review, as merge-rules.json already specifies. H53-1/
+H53-2 pinned standing. Coverage 199/199 COMPLETE. Memo:
+proposals/title-axis-census-2026-12-29.md. Project CLOSED, DoD MET.
