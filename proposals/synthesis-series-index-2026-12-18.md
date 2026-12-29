@@ -694,3 +694,31 @@ corpus definition (feeds category-scope thread). Hooks pinned: H47-1R
 (standing, arms every batch), H47-2 (growth test at n>=200), H47-3R (refined
 null form). Coverage 191/191 rc0. Memo:
 proposals/physical-layer-cyber-memo-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #48 — country-axis-census (2026-12-29)
+
+[BACKFILL 12-29 12:1x: memo shipped 11:0x, index entry missed] Country-axis notation drift re-derived
+at live n=175: ISO-coded share 76%->49%; F5 between-record notation splitting = 9 countries carry BOTH
+spellings (SE 30/22, US 21/21, CA 5/3, CH/BE/JP/KR/NZ/SG); raw rankings misrank CH #14 vs normalized
+#5 (+9), FR/NZ/DK vanish from raw top-15; F6 within-record mixing 0/175 -> distortion purely
+between-record; F4 cross-check CONFIRMED both directions (distinct-label inflation + per-label
+recurrence deflation: raw Sweden 30 vs true 52); A/B/C verdict UNCHANGED+strengthened (batch-episodic
+drift = clean one-shot repair). Memo: proposals/country-axis-census-2026-12-29.md. Project CLOSED,
+DoD MET.
+
+
+### Memo #49 — kev-fanout-census (2026-12-29)
+
+The KEV-event fan-out measured: 52/175 records (29.7%) share CVEs; union-find 7 clusters >=2 incl a
+30-record mega-chain (hub CVE-2026-142748 links 10 recs over 7 dates). Event-level re-statistics:
+containment>=0.75 fragments the corpus into 11 families (~12 lineages after family E splits) ->
+record:event ratio ~4.5x; record-level CVE counts overstate event diversity. Gate plateau CONFIRMED
+(0.75 == 0.90 identical partition). NEW mechanism F3: KEV batch records carrying multi-lineage CVE
+supersets bridge lineages at containment 1.0 - no threshold splits them, lineage adjudication needed
+(F4: batch records do NOT always bridge; rec-171 isolates at 0.33). D4 addendum: containment is the
+correct first-pass gate for the upstream class, but multi-CVE batch-record families require lineage
+adjudication; same-day pairs {16,27}/{17,26} measure containment 1.0 = cheapest merge class. Hooks
+pinned: H49-1 (standing, fan-out factor on citation), H49-2 (standing, batch-record lineage review),
+H49-3 (falsifiable at n>=200, plateau identity). Build rc0. Memo:
+proposals/kev-fanout-census-2026-12-29.md. Project CLOSED, DoD MET.
