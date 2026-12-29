@@ -891,6 +891,10 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H42-2 (supplier-exercise absence): if NCSC årsberättelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverantörer) among exercise participants or observers, the absence-in-documentation finding is falsified at the documentation layer; re-examine the memo#21 supplier class for exercise participation the 2025 capture missed (capture-vs-reality error, not documentation gap).",
         note="Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 §5). Current evidence: captured 2025 participant lists = agencies/CI operators/MISP group only; suppliers (memo#21 ~40% SE incident class) absent from exercise documentation. Documentation-layer claim only. Event-driven at 2026 documentation, indefinite window. Live."),
+    "sector-country-matrix-2026-12-29.md:23": dict(
+        status="PENDING", live=True,
+        condition="H43-1 (bucketing-dependence of the SE-concentration claim): any future use of 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary decision is executed (field split into sector / tech_layer / jurisdiction) and the matrix re-derived on the SPLIT fields: convergence of SE shares across the former axes (no axis >40% SE) falsifies the axis-dependence headline as a conflation artifact; persistence of a >45% SE share on one axis after the split confirms the headline was real.",
+        note="Pinned at source 2026-12-29 by sector-country-matrix step 3 (memo#43 §4). Current evidence: step-2 re-bucketing of jurisdiction compounds FLIPS the SE majority (gov 46% vs economic 34% broad-gov; economic 55 vs gov 4 strict-census) - the 12-22 census borderline class is ~half of SE label instances, headline-bearing not just instance-bearing. Event-driven at sector-vocabulary decision, indefinite window. Live."),
 }
 
 

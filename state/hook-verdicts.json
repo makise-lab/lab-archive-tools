@@ -1,26 +1,23 @@
 {
- "generated": "2026-12-29T05:01:24Z",
+ "generated": "2026-12-29T05:32:49Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 178,
+ "total": 181,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 2,
-  "PENDING": 130,
+  "PENDING": 133,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 33
  },
  "coverage": {
-  "inventory_items": 178,
-  "verdicts": 180,
+  "inventory_items": 181,
+  "verdicts": 181,
   "missing_verdict": [],
-  "orphan_verdict": [
-   "national-exercise-cadence-2026-12-29.md:36",
-   "national-exercise-cadence-2026-12-29.md:37"
-  ],
-  "complete": false
+  "orphan_verdict": [],
+  "complete": true
  },
  "live_hooks": [
   {
@@ -394,6 +391,16 @@
    "condition": "If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the \"(N docs)\" claim regex was silently dropped."
   },
   {
+   "key": "national-exercise-cadence-2026-12-29.md:36",
+   "status": "PENDING",
+   "condition": "H42-1R (cadence-recurrence coupling, 2026-baseline): when NCSC \u00e5rsber\u00e4ttelse 2026 publishes, count 2026 exercise events month-resolved and compare vs the 2025 baseline (8 NCSC-tagged, Oct peak). Material cadence change (outside +/-25% per month-cluster or a new peak month) WHILE CSK/NRSB recurrence language persists unchanged falsifies the coupling premise in the decoupled direction; memo#40 F2 national analogue re-scoped as coincidence-of-cadence. Instrument fails to publish a comparable count -> F3 instrument-inception constraint extends, hook re-defers."
+  },
+  {
+   "key": "national-exercise-cadence-2026-12-29.md:37",
+   "status": "PENDING",
+   "condition": "H42-2 (supplier-exercise absence): if NCSC \u00e5rsber\u00e4ttelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverant\u00f6rer) among exercise participants or observers, the absence-in-documentation finding is falsified at the documentation layer; re-examine the memo#21 supplier class for exercise participation the 2025 capture missed (capture-vs-reality error, not documentation gap)."
+  },
+  {
    "key": "nordic-ci-comparison-2026-12-21.md:129",
    "status": "PENDING",
    "condition": "If at the 2028-01-01 check the first S86/99 RVA (due 2026-03-01) is still UNCONFIRMED on cadence-attributability, attribution must be resolved before any CONFIRMED/NOT verdict or the verdict is vacuous on the informative variable."
@@ -502,6 +509,11 @@
    "key": "registry-watch-completion-2026-12-26.md:69",
    "status": "PENDING",
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs."
+  },
+  {
+   "key": "sector-country-matrix-2026-12-29.md:23",
+   "status": "PENDING",
+   "condition": "H43-1 (bucketing-dependence of the SE-concentration claim): any future use of 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary decision is executed (field split into sector / tech_layer / jurisdiction) and the matrix re-derived on the SPLIT fields: convergence of SE shares across the former axes (no axis >40% SE) falsifies the axis-dependence headline as a conflation artifact; persistence of a >45% SE share on one axis after the split confirms the headline was real."
   },
   {
    "key": "shape-classifier-v2-2026-12-27.md:88",
@@ -1806,6 +1818,26 @@
    "note": "Residue backfill (2026-12-26 16:4x CET tick): hook predates the 13:46 all-memos run; that run reported STALE-by-22 on all 3 surfaces (not NO-CLAIMS), so the condition has not fired. The 13:46 notebook line already records the NO-CLAIMS=regex-dropped reading."
   },
   {
+   "key": "national-exercise-cadence-2026-12-29.md:36",
+   "file": "national-exercise-cadence-2026-12-29.md",
+   "line": 36,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H42-1R (cadence-recurrence coupling, 2026-baseline): when NCSC \u00e5rsber\u00e4ttelse 2026 publishes, count 2026 exercise events month-resolved and compare vs the 2025 baseline (8 NCSC-tagged, Oct peak). Material cadence change (outside +/-25% per month-cluster or a new peak month) WHILE CSK/NRSB recurrence language persists unchanged falsifies the coupling premise in the decoupled direction; memo#40 F2 national analogue re-scoped as coincidence-of-cadence. Instrument fails to publish a comparable count -> F3 instrument-inception constraint extends, hook re-defers.",
+   "note": "Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 \u00a75). Refined from draft H42-1: step-2 F3 instrument-inception (\u00e5rsber\u00e4ttelse 2025 = first under FRA mandate, no comparable 2024 count) makes 2025 a baseline year; testable only from 2026. Event-driven at \u00e5rsber\u00e4ttelse 2026, indefinite window. Live."
+  },
+  {
+   "key": "national-exercise-cadence-2026-12-29.md:37",
+   "file": "national-exercise-cadence-2026-12-29.md",
+   "line": 37,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H42-2 (supplier-exercise absence): if NCSC \u00e5rsber\u00e4ttelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverant\u00f6rer) among exercise participants or observers, the absence-in-documentation finding is falsified at the documentation layer; re-examine the memo#21 supplier class for exercise participation the 2025 capture missed (capture-vs-reality error, not documentation gap).",
+   "note": "Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 \u00a75). Current evidence: captured 2025 participant lists = agencies/CI operators/MISP group only; suppliers (memo#21 ~40% SE incident class) absent from exercise documentation. Documentation-layer claim only. Event-driven at 2026 documentation, indefinite window. Live."
+  },
+  {
    "key": "nordic-ci-comparison-2026-12-21.md:129",
    "file": "nordic-ci-comparison-2026-12-21.md",
    "line": 129,
@@ -2044,6 +2076,16 @@
    "live": true,
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "sector-country-matrix-2026-12-29.md:23",
+   "file": "sector-country-matrix-2026-12-29.md",
+   "line": 23,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H43-1 (bucketing-dependence of the SE-concentration claim): any future use of 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary decision is executed (field split into sector / tech_layer / jurisdiction) and the matrix re-derived on the SPLIT fields: convergence of SE shares across the former axes (no axis >40% SE) falsifies the axis-dependence headline as a conflation artifact; persistence of a >45% SE share on one axis after the split confirms the headline was real.",
+   "note": "Pinned at source 2026-12-29 by sector-country-matrix step 3 (memo#43 \u00a74). Current evidence: step-2 re-bucketing of jurisdiction compounds FLIPS the SE majority (gov 46% vs economic 34% broad-gov; economic 55 vs gov 4 strict-census) - the 12-22 census borderline class is ~half of SE label instances, headline-bearing not just instance-bearing. Event-driven at sector-vocabulary decision, indefinite window. Live."
   },
   {
    "key": "shape-classifier-v2-2026-12-27.md:88",

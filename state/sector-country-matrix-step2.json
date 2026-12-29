@@ -1,0 +1,40 @@
+{
+ "project": "sector-country-matrix",
+ "step": 2,
+ "generated": "2026-12-29T06:4x CET",
+ "corpus_n": 166,
+ "method": "read-only adjudication; SE population re-derived under 3 linkage definitions; label instances bucketed under strict-census (12-22 faithful: public sector/municipal -> economic) vs broad-gov (jurisdiction compounds -> gov) regexes",
+ "F1_population_reconciliation": {
+  "countries_field_SE": 50,
+  "text_mention_extra": [
+   66,
+   67
+  ],
+  "text_extra_detail": "idx66 Cisco ASA CVE-2026-131524 (countries=[] but cert.se source + CERT-SE weekly brief; sector=networking/security appliances); idx67 NemesIIS wave (countries=[] but CERT-SE assessment in summary; sector=cross-sector)",
+  "union_SE": 52,
+  "memo40_count": 51,
+  "adjudication": "SE population is definition-dependent 50-52; memo#40's 51 sits inside the range (its keyword classifier caught one of the two text-only records). Delta is immaterial to memo#40 conclusions. idx66 countries=[] with a Swedish source is a fresh schema-drift instance (country field empty despite SE relevance) - reinforces sector-countries-schema-drift thread."
+ },
+ "F2_bucketing_sensitivity": {
+  "step1_headline": "economic-axis SE 49.1% (52/106), gov 26.8% - 'SE clusters in economic axis' (strict-census faithful: public sector/municipal -> economic per 12-22 table examples)",
+  "broad_gov_rebucket": "SE label instances: gov 34 (46%), econ 25 (34%), tech 12 (16%), cross 3 (4%) - the SE majority FLIPS to jurisdiction labels when public sector/municipal/education compounds are bucketed gov",
+  "adjudication": "the axis-dependence headline is BUCKETING-SENSITIVE on the jurisdiction-compound class (~15 distinct SE labels, 34 instances). The 12-22 census itself flagged this borderline class ('exact split may move a few instances between axes 1 and 4'). Correct memo claim: SE concentration is census-faithful-economic under strict bucketing, but nearly half of SE label instances are jurisdiction compounds whose axis placement is a judgment call; the robust claim is that SE presence is concentrated in labels the census buckets as economic-sector OR jurisdiction, i.e. domestic-actors-and-domestic-sectors, not tech-product (16%).",
+  "strict_census_SE_instances": {
+   "econ": 55,
+   "gov": 4,
+   "tech": 12,
+   "cross": 3
+  },
+  "broad_gov_SE_instances": {
+   "econ": 25,
+   "gov": 34,
+   "tech": 12,
+   "cross": 3
+  }
+ },
+ "F3_memo40_crosscheck": {
+  "no_match_records_verified": "memo#40's 3 NO-MATCH (Atlas Copco idx10, CERT-SE holiday advisory idx96, Osby idx111) all present in the SE-field set; Atlas Copco family = 4 records (idx 0/10/36 + idx96-class advisory) with idx0/36 matching via title keywords - consistent with memo#40 F1 adjudication (2 drift artifacts, 1 advisory-not-event)",
+  "adjudication": "the two instruments (memo#40 keyword classifier n=51; matrix countries-field n=50-52) agree on population within +-1; no conclusion of either memo is overturned"
+ },
+ "next_step": "step-3: memo#43 + H43-1 pin (bucketing-sensitivity claim) + series-index + mirror sync"
+}

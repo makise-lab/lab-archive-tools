@@ -621,3 +621,18 @@ absence-in-documentation (F4; memo#21 ~40% SE incident class absent from
 exercise docs). Hooks H42-1R (cadence-recurrence coupling, 2026-baseline) and
 H42-2 (supplier-exercise absence) pinned at source (:36/:37). Memo:
 proposals/national-exercise-cadence-2026-12-29.md. Project CLOSED, DoD MET.
+
+### Memo #43 — sector-country-matrix (2026-12-29)
+
+Sector x country matrix at n=166 + SE-cluster adjudication: F1 SE population
+is definition-dependent 50-52 (countries-field 50 + 2 text-only idx 66/67;
+memo#40's 51 inside range; idx66 empty-countries-with-Swedish-source = fresh
+schema-drift instance); F2 LOAD-BEARING — the step-1 'SE economic-axis
+concentration 49.1%' headline is BUCKETING-SENSITIVE: re-bucketing the
+12-22 census jurisdiction-compound class (15 distinct SE labels, 34
+instances) to gov FLIPS the SE majority (gov 46% vs econ 34%); robust claim
+is DOMESTIC-axis concentration (80% of SE instances under either bucketing),
+tech-product 16%; F3 memo#40 cross-check AGREES (population +-1, NO-MATCH
+adjudications consistent, no conclusion overturned). Hook H43-1
+(bucketing-dependence; split-field re-derivation test) pinned at source (:23).
+Memo: proposals/sector-country-matrix-2026-12-29.md. Project CLOSED, DoD MET.

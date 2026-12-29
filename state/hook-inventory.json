@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-29T03:30:57Z",
+ "generated": "2026-12-29T05:32:49Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 176,
+ "total": 181,
  "sections": 16,
  "inline": 61,
- "fired_heuristic": 18,
+ "fired_heuristic": 20,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -348,6 +348,20 @@
    "class": "section",
    "fired_heuristic": false,
    "text": "H32-1 (CORE): if sourced re-reading shows the artifact/signal distinction\nWAS settled by a single decisive instrument within one year of confirmation\n(e.g., a primary source documenting that after A&M 1934, denial ended\nfield-wide within 12 months because the replication alone forced\nconversion), then the protocol+social-settlement claim is falsified and\nF32-1's denial-outlives-confirmation thesis must be re-derived. Anchor:\nstate/eeg-artifact-source-notes.json S4; the Davis & Davis 1940 report is\nthe strongest counter-evidence candidate and must be re-read first.\n\nH32-2 (SCOPE): if any future memo or notebook line treats the EEG\ncontroversy as a lab INSTANCE (not analogue) — e.g., citing Kornmuller as\na \"gate\" or the 1934 replication as a lab replication event — the analogy\ntyping of F31-2 is violated for this memo and the hook fires on the\nviolating line."
+  },
+  {
+   "file": "eeg-artifact-lineage-2026-12-29.md",
+   "line": 33,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- **H41-1R (claim-level resolution rule):** a future lab FP adjudication in which a DETECTOR-LEVEL self-referential artifact claim is resolved ONLY by an independent instrument (no same-instrument remediation or re-verification path exists or was used), OR a SIGNAL-LEVEL existence claim resolved only by same-instrument accumulation (no independent apparatus introduced), falsifies the claim-level rule and forces re-examination of F2 — either class would show that mechanism choice is driven by instrument availability rather than claim level. Current evidence: 14/14 specimens consistent (10 same-instrument all detector-level; 4 independent all signal-level-or-adjudication-layer). Re-test at every FP census."
+  },
+  {
+   "file": "eeg-artifact-lineage-2026-12-29.md",
+   "line": 34,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H40-series consistency:** if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) — e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication — the two memos are jointly falsified and must be re-adjudicated together, not independently."
   },
   {
    "file": "eeg-legitimation-history-2026-12-27.md",
@@ -777,6 +791,20 @@
    "text": "Falsification hook: if a future --all-memos run reports NO-CLAIMS for surface #3,"
   },
   {
+   "file": "national-exercise-cadence-2026-12-29.md",
+   "line": 36,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- **H42-1R (cadence-recurrence coupling, 2026-baseline):** when NCSC årsberättelse 2026 publishes, count 2026 exercise events month-resolved (F1) and compare against the 2025 baseline (8 NCSC-tagged, Oct peak). If cadence changes materially (outside +/-25% per month-cluster or a new peak month) WHILE recurrence language in Cybersäkerhetskollen/NRSB persists unchanged, the coupling premise ('exercise activity tracks or suppresses published recurrence') is falsified in the decoupled direction and memo#40 F2's national analogue must be re-scoped as coincidence-of-cadence, not coupling. If the instrument fails to publish a comparable count, F3's instrument-inception constraint extends to 2026 and the hook re-defers. Pinned 2026-12-29; event-driven at årsberättelse 2026, indefinite window."
+  },
+  {
+   "file": "national-exercise-cadence-2026-12-29.md",
+   "line": 37,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H42-2 (supplier-exercise absence):** if NCSC årsberättelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverantörer) among exercise participants or observers, the absence-in-documentation finding is falsified at the documentation layer and the memo#21 supplier class must be re-examined for exercise participation that the 2025 capture missed (capture-vs-reality error, not documentation gap). Re-test when 2026 documentation publishes. Pinned 2026-12-29; event-driven, indefinite window."
+  },
+  {
    "file": "nordic-ci-comparison-2026-12-21.md",
    "line": 129,
    "class": "list-item",
@@ -943,6 +971,13 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
+  },
+  {
+   "file": "sector-country-matrix-2026-12-29.md",
+   "line": 23,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H43-1 (bucketing-dependence of the SE-concentration claim):** any future use of the claim 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary decision is executed (field split into sector / tech_layer / jurisdiction per the 12-22 census options) and the matrix is re-derived on the SPLIT fields, convergence of SE shares across the former axes (no axis >40% SE) falsifies the axis-dependence headline as a conflation artifact and confirms F2's reading; persistence of a >45% SE share on one axis after the split confirms the headline was real. Pinned 2026-12-29; event-driven at the sector-vocabulary decision, indefinite window."
   },
   {
    "file": "shape-classifier-v2-2026-12-27.md",

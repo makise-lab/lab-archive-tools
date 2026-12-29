@@ -1,0 +1,290 @@
+{
+ "project": "sector-country-matrix",
+ "step": 1,
+ "built_at": "2026-12-29T05:2x:00Z",
+ "corpus_n": 166,
+ "note": "read-only matrix; axis bucketing re-derived per sector-axis-census-2026-12-22 heuristic (first-match); country full-names normalized to ISO, region/scope markers kept; sector:str records read as 1-elem lists (known repair queue idx 86-93)",
+ "sector_str_record_indices": [
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93
+ ],
+ "se_concentration_by_axis": {
+  "economic": {
+   "SE": 52,
+   "total": 106,
+   "SE_share_pct": 49.1
+  },
+  "gov-jurisdiction": {
+   "SE": 15,
+   "total": 56,
+   "SE_share_pct": 26.8
+  },
+  "cross-sector": {
+   "SE": 2,
+   "total": 19,
+   "SE_share_pct": 10.5
+  },
+  "tech-product": {
+   "SE": 3,
+   "total": 18,
+   "SE_share_pct": 16.7
+  }
+ },
+ "axis_totals": {
+  "cross-sector": 19,
+  "economic": 106,
+  "gov-jurisdiction": 56,
+  "tech-product": 18
+ },
+ "axis_x_country": {
+  "cross-sector": {
+   "US": 10,
+   "global": 5,
+   "SE": 2,
+   "Europe": 1,
+   "CA": 1
+  },
+  "economic": {
+   "SE": 52,
+   "US": 14,
+   "NZ": 5,
+   "SG": 4,
+   "PL": 3,
+   "CH": 3,
+   "RO": 2,
+   "FR": 2,
+   "KR": 2,
+   "JP": 2,
+   "CZ": 2,
+   "BE": 2,
+   "DK": 2,
+   "AU": 2,
+   "CN": 2,
+   "global": 1,
+   "SK": 1,
+   "LT": 1,
+   "FI": 1,
+   "NG": 1,
+   "NL": 1,
+   "CA": 1
+  },
+  "gov-jurisdiction": {
+   "US": 16,
+   "SE": 15,
+   "CA": 5,
+   "GB": 4,
+   "FR": 2,
+   "KR": 2,
+   "ES": 2,
+   "NZ": 2,
+   "JP": 2,
+   "CH": 1,
+   "LY": 1,
+   "BE": 1,
+   "AU": 1,
+   "IT": 1,
+   "AT": 1
+  },
+  "tech-product": {
+   "US": 13,
+   "SE": 3,
+   "CA": 1,
+   "JP": 1
+  }
+ },
+ "economic_x_country": {
+  "retail": {
+   "SE": 8,
+   "DK": 2,
+   "CH": 2,
+   "BE": 1,
+   "AU": 1
+  },
+  "public sector": {
+   "SE": 10,
+   "RO": 1,
+   "SG": 1
+  },
+  "energy": {
+   "SE": 3,
+   "PL": 1,
+   "SK": 1,
+   "LT": 1,
+   "CZ": 1
+  },
+  "healthcare": {
+   "NZ": 2,
+   "SG": 2,
+   "US": 2,
+   "SE": 1
+  },
+  "public-sector": {
+   "SE": 3,
+   "NZ": 1,
+   "JP": 1,
+   "SG": 1
+  },
+  "finance": {
+   "SE": 3,
+   "FR": 1,
+   "US": 1
+  },
+  "manufacturing": {
+   "SE": 3,
+   "AU": 1
+  },
+  "technology": {
+   "global": 1,
+   "CZ": 1
+  },
+  "enterprise": {
+   "SE": 1,
+   "RO": 1
+  },
+  "state-owned energy": {
+   "PL": 2
+  },
+  "media": {
+   "US": 2
+  },
+  "security appliances": {
+   "NL": 1,
+   "CA": 1
+  },
+  "fintech": {
+   "CN": 1,
+   "US": 1
+  },
+  "immigration": {
+   "KR": 1
+  },
+  "transport / construction (claimed)": {
+   "SE": 1
+  },
+  "cybersecurity vendor": {
+   "JP": 1
+  },
+  "payments/retail": {
+   "SE": 1
+  },
+  "industry": {
+   "SE": 1
+  },
+  "intelligence": {
+   "FI": 1
+  },
+  "finance regulation": {
+   "KR": 1
+  },
+  "justice": {
+   "CH": 1
+  },
+  "public sector (justice)": {
+   "SE": 1
+  },
+  "retail/payments": {
+   "SE": 1
+  },
+  "retail (cosmetics)": {
+   "SE": 1
+  },
+  "food service": {
+   "SE": 1
+  },
+  "law enforcement": {
+   "SE": 1
+  },
+  "public sector / police": {
+   "SE": 1
+  },
+  "postal / logistics": {
+   "BE": 1
+  },
+  "public/finance infrastructure": {
+   "SE": 1
+  },
+  "critical-Infrastructure": {
+   "SE": 1
+  },
+  "postal": {
+   "US": 1
+  },
+  "ransomware": {
+   "SE": 1
+  },
+  "IT services": {
+   "SE": 1
+  },
+  "education": {
+   "SE": 1
+  },
+  "business": {
+   "SE": 1
+  },
+  "media asset management": {
+   "US": 1
+  },
+  "mobile OS": {
+   "US": 1
+  },
+  "network security": {
+   "US": 1
+  },
+  "web server": {
+   "US": 1
+  },
+  "gambling": {
+   "SE": 1
+  },
+  "interior": {
+   "FR": 1
+  },
+  "water utility": {
+   "NZ": 1
+  },
+  "email infrastructure": {
+   "NG": 1
+  },
+  "public": {
+   "SE": 1
+  },
+  "private": {
+   "SE": 1
+  },
+  "mobile": {
+   "US": 1
+  },
+  "it-vendor": {
+   "SE": 1
+  },
+  "guidance": {
+   "SE": 1
+  },
+  "law-enforcement": {
+   "NZ": 1
+  },
+  "payments": {
+   "CN": 1
+  },
+  "vulnerability-management": {
+   "US": 1
+  },
+  "crypto-exchange": {
+   "US": 1
+  }
+ },
+ "distinct_labels": 110,
+ "axis_label_counts": {
+  "economic": 65,
+  "gov-jurisdiction": 21,
+  "cross-sector": 3,
+  "tech-product": 21
+ },
+ "unmapped_country_tokens": {}
+}
