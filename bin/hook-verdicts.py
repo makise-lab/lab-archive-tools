@@ -847,6 +847,26 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H38-1: a shipped memo claim later found to REQUIRE a raw-ledger row that was available in the derived FROZEN layer at ship time falsifies the 12-18/12:18 sufficiency verdict; first such claim flips SUFFICIENT -> INSUFFICIENT and reopens consolidation review as CONSOL-MERGE-class work.",
         note="Pinned at source 2026-12-28 by consolidation-analogy step 2 (memo#38 §9). Event-driven, indefinite window. Live."),
+    "arrival-latency-2026-12-29.md:41": dict(
+        status="PENDING", live=True,
+        condition="H39-1 (digest-scheduled model): a lag-0 record whose incident date is AFTER the 06:30Z digest start of its arrival day falsifies digest-scheduled ingestion (implies continuous/pre-digest ingestion); flips the model to hybrid and reopens the memo#39 section-4 batch-boundary prediction. Re-test on every corpus growth batch.",
+        note="Pinned at source 2026-12-29 by arrival-latency-census step 2 (memo#39 §5). Event-driven, indefinite window. Current evidence: sole lag-0 record dated before the cut - model holds."),
+    "digest-1229-runbook-2026-12-28.md:58": dict(
+        status="PENDING", live=True,
+        condition="H-A (yield model): digest lands and corpus < 172 -> the weekend-yield archaeology (Sat 9/Sun 11, ~10/day) is wrong; re-derive before the next threshold ETA.",
+        note="Runbook seeded 2026-12-28 16:0x with 3 hooks; verdict regeneration skipped that tick, discovered missing 2026-12-29 04:1x by coverage gate. Event-driven at digest MET, indefinite window. Live."),
+    "digest-1229-runbook-2026-12-28.md:61": dict(
+        status="PENDING", live=True,
+        condition="H-B (tool stability): corpus-172-hooks.py errors at MET, or its CHECK C/D outcomes on the unchanged 166-row prefix differ from the pinned baseline -> tool regression, not corpus growth; fix before flipping verdicts.",
+        note="Same tick discovery as :58. Preflight 2026-12-29 03:2x verified H-B output identical to pinned baseline (no drift) - hook holds, verdict stays PENDING until MET execution. Live."),
+    "digest-1229-runbook-2026-12-28.md:64": dict(
+        status="PENDING", live=True,
+        condition="H-C (rebase integrity): post-R3 watermark index != corpus last index, or the hourly build reports the watermark PENDING/stale -> rebase incomplete.",
+        note="Same tick discovery as :58. Event-driven at digest MET (R3 watermark rebase step), indefinite window. Live."),
+    "digest-1229-runbook-2026-12-28.md:71": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(inline fragment) 'state.json updated. Falsification hooks H-A/H-B/H-C recorded as evaluated.' - DoD sentence tail captured by the falsification-hook phrase scan; not self-contained.",
+        note="Real hooks live at :58/:61/:64. Adjudicated 2026-12-29 04:1x."),
 }
 
 
