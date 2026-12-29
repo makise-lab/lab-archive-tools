@@ -1,0 +1,27 @@
+{
+ "project": "kev-corpus-latency",
+ "step": 1,
+ "ts": "2026-12-29T08:3x CET",
+ "tool": "bin/kev-corpus-latency.py (new, stdlib, read-only)",
+ "inputs": {
+  "corpus": "~/.hermes/cache/threat-dataset/incidents.jsonl n=175, 75 distinct CVEs",
+  "kev": "~/.hermes/cache/scratch/kev.json 1867 entries, snapshot 2026-12-28 08:00 (pre-today-09:00 job)"
+ },
+ "findings": {
+  "F1_membership": "55/75 (73%) corpus CVEs in KEV; 20 absent = mostly fresh (<=4d from snapshot) or vendor-batch blocks not yet cataloged (PaperCut 160616-621: 7 CVEs in 1 rec idx172; Halo2Shell 160777/78 pair idx173)",
+  "F2_catalog_anchor": "42/55 matched CVEs have record-date == KEV dateAdded; 41/42 of those live in KEV-addition-report records (titles 'CISA KEV adds N...') -> corpus carries a dedicated KEV-reporting record class whose temporal anchor is catalog dateAdded BY CONSTRUCTION; not independent confirmation",
+  "F3_news_lag": "9 negative lags: 7 recent (-5..-17d, corpus news side lags KEV membership up to 17d) + 2 retro-additions (CVE-2023-20867/-34048, consistent with kev-cadence memo F3 retro class)",
+  "F4_fanout": "daily corpus-vs-KEV pearson r=0.205 (weak); 12-16 KEV mega-batch (22 adds) maps to ONE corpus record carrying 21 CVEs -> one-to-many record:catalog fan-out; corpus daily counts NOT driven by KEV daily counts",
+  "caveat": "KEV snapshot predates 12-29 09:00 KEV job; rec 171 (12-28) claims adds absent from snapshot - re-run after today's job before memo"
+ },
+ "hypotheses_draft": {
+  "H46-1": "corpus temporal axis is catalog-anchored for KEV-reporting records; test = exclude batch-family class, re-measure lag on remaining records (expect same-day share to collapse)",
+  "H46-2": "news-side reporting lag: corpus reports KEV-member CVEs up to 17d late (n=7, small); test = wider window or more corpus growth"
+ },
+ "next_step": "step-2: re-run after 09:00 KEV job; exclude KEV-reporting class and re-measure lag (H46-1 test); then memo#46 draft",
+ "step_plan": [
+  "1 inventory+join tool (DONE this tick)",
+  "2 H46-1 class-exclusion test at fresh snapshot",
+  "3 memo#46 + pins + mirror + series-index"
+ ]
+}
