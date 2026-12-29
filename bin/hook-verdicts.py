@@ -875,6 +875,14 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H40-2 (recurrence persistence): Cybersäkerhetskollen 2026 dropping the recurrence language (measurable improvement closing deficiencies) falsifies the H33-1-at-national-scale claim and demands re-examination of lab-side recurrence findings as window-scoped measurement artifacts.",
         note="Pinned at source 2026-12-29 by nrsb-posture-mapping step 3 (memo#40 §5). Current evidence: 2025 round explicit recurrence language. Event-driven at CSK 2026 round (instrument ownership may shift to NCSC 2026-07-01), indefinite window. Live."),
+    "eeg-artifact-lineage-2026-12-29.md:33": dict(
+        status="PENDING", live=True,
+        condition="H41-1R (claim-level resolution rule): a future lab FP adjudication where a DETECTOR-LEVEL self-referential artifact claim is resolved ONLY by an independent instrument (no same-instrument remediation/re-verification path), OR a SIGNAL-LEVEL existence claim resolved only by same-instrument accumulation (no independent apparatus), falsifies the claim-level rule; either class shows mechanism choice is instrument-availability-driven, not claim-level-driven. Current evidence: 14/14 specimens consistent (10 same-instrument all detector-level; 4 independent all signal-level-or-adjudication-layer). Re-test at every FP census.",
+        note="Pinned at source 2026-12-29 by eeg-artifact-lineage step 3 (memo#41 §5). Refined from draft H41-1, which step-2 PARTIALLY FALSIFIED on the lab side (same-instrument remediation dominates FA-event resolution); the refinement is the finding. Live."),
+    "eeg-artifact-lineage-2026-12-29.md:34": dict(
+        status="PENDING", live=True,
+        condition="H40-series consistency: if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) - e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication - memos #40 and #41 are jointly falsified and must be re-adjudicated together, not independently.",
+        note="Pinned at source 2026-12-29 by eeg-artifact-lineage step 3 (memo#41 §5). Cross-memo coupling hook; live."),
 }
 
 

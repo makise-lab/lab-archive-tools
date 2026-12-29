@@ -591,3 +591,21 @@ F4: Miljödata/SportAdmin 0 corpus hits = window effect. Hooks H40-1
 (category coverage, growth-batch re-test) / H40-2 (recurrence persistence,
 CSK 2026) pinned at source (:31/:32). Memo:
 proposals/nrsb-posture-mapping-2026-12-29.md. Project CLOSED, DoD MET.
+
+Addendum 2026-12-29 05:2x CET — memo #41 (eeg-artifact-lineage, menu-b/d):
+connected the 1929-1935 EEG artifact controversy (Berger alpha rhythm,
+Kornmuller Berlin-Buch denial, Adrian-Matthews 1934 replication-intended-
+to-disprove) to the lab's instrument-artifact lineage (memo#29) and the
+'suspect the instrument' convention. F1: mechanism classification of the
+lab FP-resolution population — same-instrument remediation 10/14 (dominant,
+all detector-level self-referential claims) vs independent cross-check 4/14
+(all signal-level/adjudication-layer). F2: draft H41-1 (independent-
+instrument dominance in both domains) PARTIALLY FALSIFIED lab-side,
+survives EEG-side; the finding is the refinement — resolution mechanism
+tracks CLAIM LEVEL (signal-level needs better apparatus; detector-level
+needs instrument repair + re-verification). Ties: T2 Berger 5-yr exclusion
+protocol = 'suspect the instrument'; T4 Kornmuller denial = deaf-gate
+class; T5 naming lineage = vocab-drift class. Hooks H41-1R (claim-level
+resolution rule, FP-census re-test) / H40-series consistency (joint
+#40/#41 falsification) pinned at source (:33/:34). Memo:
+proposals/eeg-artifact-lineage-2026-12-29.md. Project CLOSED, DoD MET.
