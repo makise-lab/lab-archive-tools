@@ -651,6 +651,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H45-2: AGENT-ACTOR dedicated-record frequency grows with corpus - baseline n=1 dedicated record (idx170 CaravanCrawler) at n=175; testable at the next digest batch (n>=176). A batch with zero dedicated agent-campaign records while the AI-mention rate stays >=20% DEFERS the claim (small baseline, no falsification); agent records merged into tool wording FALSIFIES via H45-1R.",
         note="Pinned 2026-12-29 ~08:2x CET with memo #45 FINAL (as drafted at step-2, operationalized with the defer-branch for the small baseline). Baseline n=1 is deliberately conservative: the growth claim needs >=2 more dedicated records to be meaningful."),
+    # --- kev-corpus-latency (memo #46) ---
+    "kev-corpus-latency-2026-12-29.md:101": dict(
+        status="PENDING", live=True,
+        condition="H46-1R: the KEV event-level anchor persists - on any re-run at a fresh KEV snapshot the EXCL same-day share (KEV-report-title class excluded) stays >=30%; FALSIFIES if a fresh-snapshot re-run shows EXCL same-day <20% (anchor was title-class-dependent after all).",
+        note="Pinned 2026-12-29 ~09:2x CET with memo #46 FINAL. Refined from draft H46-1 (partially falsified as drafted: 'collapse' overclaimed, observed 76.4%->39.4%). Baseline: EXCL same-day 39.4% (13/33), IDENTICAL on the 12-28 and post-09:00 snapshots (snapshot-invariant). Arms on any future KEV-snapshot re-run."),
+    "kev-corpus-latency-2026-12-29.md:107": dict(
+        status="PENDING", live=True,
+        condition="H46-2: corpus news-side reporting lag on KEV-member CVEs persists under corpus growth - baseline 7 recent negative lags (-1..-17d) + 2 retro 2023 CVEs at n=175. A re-run with ZERO negative lags FALSIFIES (tail was a composition artifact); tail kept or grown supports it; no change DEFERS (underpowered baseline).",
+        note="Pinned 2026-12-29 ~09:2x CET with memo #46 FINAL (survives class exclusion AND fresh snapshot; F3 composition effect documented - lag stats are first-appearance-sensitive). Underpowered: testable at the next digest batch re-run."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

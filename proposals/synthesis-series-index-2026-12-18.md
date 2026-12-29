@@ -655,3 +655,23 @@ Project CLOSED, DoD MET.
 ### Memo #45 — ai-role-census (2026-12-29)
 
 AI-mention census on live n=175: 35/175 (20.0%) explicit-token mentions classified ATTACK-TOOL 22 / PRODUCT-TARGET 6 / AGENT-ACTOR 2 / INCIDENTAL 3 / DEFENDER 2; F1 step-1 onset claim FALSIFIED as drafted (AGENT-ACTOR present from 12-18 sub-clause, first DEDICATED record 12-29); F2 class boundary = AGENCY CLAIM (assisted vs agent, testable); F3 rise-plateau 15.5->24.1->23.7% with ATK-TOOL composition shift 55.6->88.9%; F4 ARTEX family-association extension 35->37 reported separately; F5 step-1 telemetry discrepancy logged. Hooks pinned: H45-1R (boundary-stability, PENDING/live), H45-2 (dedicated-record growth, baseline n=1, PENDING/live). Feeds actor-normalization-decision (AI-agent vocabulary class not carried by the 12-19 taxonomy). Memo: proposals/ai-role-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #46 — kev-corpus-latency (2026-12-29)
+
+Corpus-side time-relationship to CISA KEV measured (new tool
+bin/kev-corpus-latency.py; n=175, 75 CVEs; three snapshot runs incl.
+post-09:00 fresh snapshot): F1 membership 58/75 (77.3%, +3 = rec-171's
+claimed adds); F2 75.9% same-day anchor is BY CONSTRUCTION (KEV-report
+record class); F3 news-side lag tail -1..-17d (7 recs) + 2 retro 2023,
+composition-sensitive (9->16 under exclusion); F4 fan-out r=0.205, one
+record carrying 21 CVEs of a 22-add KEV batch; F5 rec-171 caveat RESOLVED
+(snapshot diff exactly the 3 claimed CVEs); F6 class-exclusion result
+SNAPSHOT-INVARIANT (EXCL same-day 39.4% both runs; residual all
+KEV-driven news frames -> anchor follows the EVENT); F7 catalog can LAG
+news (idx152 deadline record 12-26 precedes KEV addition 12-28, +2d);
+F8 H46-2 unaffected by structure. H46-1 partially falsified as drafted
+('collapse' overclaimed) -> H46-1R event-level framing pinned; H46-2
+survives, underpowered, pinned. Memo:
+proposals/kev-corpus-latency-2026-12-29.md. Project CLOSED, DoD MET.
+
