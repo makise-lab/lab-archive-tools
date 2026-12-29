@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-29T10:3x CET",
+ "tool": "inline step-2",
+ "project": "source-topology-refresh",
+ "scope": "8 new-window (idx>=94) cisa.gov recs: idx 101,115,116,129,139,152,160,171",
+ "adjudications": {
+  "true_dups": [
+   {
+    "pair": [
+     101,
+     116
+    ],
+    "class": "UPSTREAM same-day",
+    "evidence": "identical CVE set {CVE-2026-138442, CVE-2026-145459}, identical primary source URL (cisa.gov alerts 12-22), same date; idx116 richer (3 sources + exploitation detail)",
+    "note": "RECLASSIFICATION: 12-25 dup-rescan bulk-classified {101,116} as KEV-boilerplate FP; CVE-set identity + shared alert URL prove same event. Bulk 'formulaic title' classification missed a true dup - class error #2 of the KEV-boilerplate heuristic."
+   },
+   {
+    "pair": [
+     115,
+     139
+    ],
+    "class": "RE-COVERAGE cross-day",
+    "evidence": "same 4 CVEs, shared cisa.gov 12-23 alert URL; 139 = ThaiCERT 12-25 re-coverage of the 12-23 KEV add; parallels {78,91} Mitel + {100,112} Omaha precedents"
+   }
+  ],
+  "angle_variants_not_dups": [
+   {
+    "idx": 129,
+    "frame": "CatDV exploitation-details (securityweek primary); partial overlap 2/4 CVEs with 115; different event frame - CERT-SE {96,109} precedent"
+   },
+   {
+    "idx": 152,
+    "frame": "deadline-expiry + Six Apart new-attack report (CVE-2026-139968); = memo#46 F7 record; {152,171} already adjudicated template-FP in digest-1229 R2"
+   }
+  ],
+  "nondup_classes": [
+   {
+    "idx": 160,
+    "class": "WEEKLY-SUMMARY aggregate ('no additions 24-27 Dec'); overlaps old recs 25/63/79 on deadline CVEs BY DESIGN - aggregate record, not an event dup"
+   },
+   {
+    "idx": 171,
+    "class": "already adjudicated: digest-1229 R2 template-FP cluster + memo#46 step-2b caveat resolved"
+   }
+  ]
+ },
+ "fanout_finding": "4 of 8 new-window cisa recs (115/129/139/152) trace to ONE upstream event (12-23 KEV add: CatDV x2 + Movable Type x2) - single-event fan-out via re-coverage + angle variants, consistent with memo#46 KEV fan-out (r=0.205 daily, one-to-many)",
+ "prefilter_verdict": "same-date+shared-domain pre-filter SURVIVES at scale for the UPSTREAM class: it catches {101,116} (same-day, shared domain) and correctly does NOT fire on {115,139} (cross-day) - the cross-day RE-COVERAGE class needs the CVE-overlap/title channel, which also catches {115,139} (4/4 containment). Class split from the 12-22 census holds at n=175.",
+ "new_drop_arithmetic": "+2 drops ({101,116} reclassified true, {115,139} new re-coverage pair) -> dup-pair-merge queue; user OK still pending (append-only convention)"
+}

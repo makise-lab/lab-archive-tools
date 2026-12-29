@@ -1,0 +1,56 @@
+{
+ "generated": "2026-12-29T10:2x CET",
+ "tool": "inline step-1",
+ "project": "source-topology-refresh",
+ "baseline_1222": {
+  "n": 94,
+  "domains": 81,
+  "singletons": 61,
+  "cisa_gov": 15
+ },
+ "n": 175,
+ "no_source": 0,
+ "domains": 137,
+ "singletons": 98,
+ "top": {
+  "cisa.gov": 23,
+  "bleepingcomputer.com": 11,
+  "fmcybersecurity.com": 9,
+  "svt.se": 6,
+  "cybersixt.com": 6,
+  "cert.se": 5,
+  "protego.me": 5,
+  "0daynews.com": 5,
+  "securityweek.com": 4,
+  "thewarrecord.com": 4,
+  "zerodayfeed.com": 4,
+  "thaicert.or.th": 4
+ },
+ "cisa_gov": {
+  "n": 23,
+  "cats": {
+   "vuln": 23
+  }
+ },
+ "multi_domain_recs": 60,
+ "window_analysis": {
+  "baseline_snapshot_n": 94,
+  "new_window": {
+   "n": 81,
+   "domains": 69,
+   "singletons": 48,
+   "singleton_pct": 69.6,
+   "cisa_gov": 8,
+   "domain_refs_per_record": 1.43
+  },
+  "old_era_domain_refs_per_record": 1.41,
+  "singleton_share": {
+   "baseline_1222_pct": 75.3,
+   "now_pct": 71.5
+  },
+  "cisa_share_pct": {
+   "baseline": 16.0,
+   "now": 13.1
+  }
+ }
+}
