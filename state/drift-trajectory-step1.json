@@ -1,0 +1,111 @@
+{
+ "project": "drift-trajectory-archaeology",
+ "seeded_at": "2026-12-29T06:45+01:00",
+ "step": 1,
+ "goal": "Convert the 390-row vocab-drift-history.jsonl time series (12-21..12-29, 8 corpus states) into a trajectory memo: per-batch marginal drift rate, changepoint detection, acceleration-vs-saturation test; pre-register a directional prediction for H-vocab-saturation at the 172 crossing; feed actor-normalization + sector-vocabulary decision threads.",
+ "steps_plan": [
+  "step1: trajectory parse + marginal-rate table + changepoint + batch-date alignment -> state JSON (THIS TICK)",
+  "step2: adjudicate the 12-28 spike - actor-vs-sector class breakdown of the +17 issues on the live corpus; cross-check vs actor-roster-reclass-2026-12-28 + sector label counts; draft hooks H44-1/H44-2",
+  "step3: memo#44 FINAL + pin + series-index addendum + mirror"
+ ],
+ "definition_of_done": "memo#44 + pinned hook + index addendum + mirror sync + notebook line",
+ "trajectory": [
+  {
+   "state": [
+    86,
+    34
+   ],
+   "first_seen": "2026-12-21T08:01:06Z",
+   "note": "baseline"
+  },
+  {
+   "state": [
+    94,
+    40
+   ],
+   "first_seen": "2026-12-22T06:32:57Z",
+   "d_rec": 8,
+   "d_iss": 6,
+   "marginal": 0.75
+  },
+  {
+   "state": [
+    106,
+    48
+   ],
+   "first_seen": "2026-12-23T07:00:05Z",
+   "d_rec": 12,
+   "d_iss": 8,
+   "marginal": 0.67,
+   "note": "visible ONLY in vocab-drift-history; build-history blind window"
+  },
+  {
+   "state": [
+    120,
+    61
+   ],
+   "first_seen": "2026-12-24T06:39:18Z (vdh) / 2026-12-25T04:32Z (bh)",
+   "d_rec": 14,
+   "d_iss": 13,
+   "marginal": 0.93,
+   "note": "second-highest batch; 2 digest batches folded into one observed transition"
+  },
+  {
+   "state": [
+    132,
+    68
+   ],
+   "first_seen": "2026-12-25T07:00:01Z",
+   "d_rec": 12,
+   "d_iss": 7,
+   "marginal": 0.58
+  },
+  {
+   "state": [
+    142,
+    74
+   ],
+   "first_seen": "2026-12-26T07:00:19Z",
+   "d_rec": 10,
+   "d_iss": 6,
+   "marginal": 0.6
+  },
+  {
+   "state": [
+    153,
+    79
+   ],
+   "first_seen": "2026-12-27T07:00:21Z",
+   "d_rec": 11,
+   "d_iss": 5,
+   "marginal": 0.45,
+   "note": "lowest batch - apparent deceleration"
+  },
+  {
+   "state": [
+    166,
+    96
+   ],
+   "first_seen": "2026-12-28T06:45:54Z",
+   "d_rec": 13,
+   "d_iss": 17,
+   "marginal": 1.31,
+   "note": "CHANGED POINT: first batch >1.0, 2.9x the prior batch"
+  }
+ ],
+ "findings": [
+  "F1 CHANGED POINT at the 12-28 batch: marginal drift rate 0.45 -> 1.31 (more issues than records). Single transition, 2026-12-28T06:45:54Z, consistent with arrival-latency-census digest-scheduled ingestion (first hourly build post-06:30Z digest).",
+  "F2 ACCELERATION, not saturation: avg issues/records ratio rose monotonically 0.395 -> 0.578 with the only plateau at n=153 (0.516 vs 0.521, within noise). The 12-27 'deceleration' (0.45) was a one-batch dip, reversed immediately.",
+  "F3 PRE-REGISTERED PREDICTION for the 07:30 172 crossing: H-vocab-saturation falsifies only if heaps_beta_full < 0.7 at >=172; the trajectory (marginal 1.31, rising avg ratio) predicts beta >= 0.7, i.e. no-saturation reading SURVIVES. The spike strengthens the structural-drift (R1 sidecar) argument rather than weakening it.",
+  "F4 (secondary, instrument) build-history BLIND WINDOW 12-22T07:05..12-25T04:32: n=106 state never recorded; two digest batches (94->120) folded into one observed transition. vocab-drift-history is the higher-resolution stream for corpus-state tracking.",
+  "F5 the 12-28 spike aligns in time with the actor-roster-reclass finding (12-28 16:47: role contamination C=66% of drift, attacker share halved 37%->16%) - hypothesis: the spike IS the time-series signature of that composition shift (to be adjudicated in step 2)."
+ ],
+ "draft_hooks": [
+  "H44-1 (DRAFT): the batch AFTER n=166 (today's 07:30 digest) shows marginal drift rate either >=1.0 (spike persists = structural) or <=0.5 (spike was a one-off batch artifact); an intermediate value (0.5-1.0) requires per-class adjudication before any saturation claim.",
+  "H44-2 (DRAFT): the 12-28 +17 spike is attributable to the actor class (role contamination) consistent with actor-roster-reclass; if the sector class dominates the spike instead, the actor-side narrative needs revision."
+ ],
+ "gaps": [
+  "G1: actor-vs-sector breakdown of the +17 spike not yet computed (step 2, needs live corpus + vocab-drift.py JSON output)",
+  "G2: no per-batch issue-type decomposition exists for batches before 12-28; retrospective reconstruction may be impossible (append-only corpus lost intermediate states)"
+ ]
+}

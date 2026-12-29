@@ -57,13 +57,13 @@ VERDICTS = {
         condition="(fragment) 'estimate - the falsification hook below is the real test.'",
         note="Caveats-section fragment pointing at the hooks below; not self-contained. Real hooks live at :70 and :74."),
     "actor-vocab-drift-2026-12-26.md:70": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="Re-run bin/actor-vocab-drift.py at >= 172 records; if heaps_beta_full < 0.7 or a clear plateau appears in the window table, the no-saturation reading is FALSIFIED and the decay argument for R1 loses its quantitative leg.",
-        note="Shipped 09:4x CET 12-26 with the STEP2 synthesis memo. Corpus at 142 recs; hook arms at +30 recs (~2027-01 digest cadence)."),
+        note="Shipped 09:4x CET 12-26 with the STEP2 synthesis memo. TESTED 2026-12-29 ~08:50 CET at n=175 (digest crossed the 172 gate): heaps_beta_full=1.0489 (>=0.7) and no window plateau (readiness check_A SURVIVES) -> NOT-FIRED; no-saturation reading survives; memo#44 H44-1 pre-registered prediction (SURVIVE at crossing) confirmed.",),
     "actor-vocab-drift-2026-12-26.md:74": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If a corpus re-run at >= 172 records fails to reproduce the 49-distinct baseline on the first 142 records, the arrival-order axis is fragile and every number in the memo must be re-derived.",
-        note="Instrument-stability hook; fires only if append-only history changed under the instrument."),
+        note="Instrument-stability hook; fires only if append-only history changed under the instrument. TESTED 2026-12-29 at n=175: first142_distinct=49 reproduces the 49-distinct baseline exactly (readiness check_B SURVIVES) -> NOT-FIRED; arrival-order axis not fragile.",),
 
     # --- alarm-ledger-instrument (section A/B/C + fragments) ---
     "alarm-ledger-instrument-2026-12-25.md:76": dict(
@@ -613,9 +613,9 @@ VERDICTS = {
 
     # --- incident-temporal-structure (memo #22, section-bundled) ---
     "incident-temporal-structure-2026-12-27.md:76": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="H22-1: if a future burst day (corpus >= 172 recs) classifies as NEITHER add-day (KEV/letter page present) NOR replay-day (recap markers / same-day dup pairs dominant), the reporting-clock thesis is falsified for that burst.",
-        note="Re-pinned 2026-12-27 06:5x CET: the former :74 section-bundle verdict split into three individual list-item verdicts after the extractor began classifying H22-1/2/3 as separate items. H22-1 operationalizes step-1 H-ITS-1 (same >=172-recs recheck condition)."),
+        note="Re-pinned 2026-12-27 06:5x CET: the former :74 section-bundle verdict split into three individual list-item verdicts after the extractor began classifying H22-1/2/3 as separate items. H22-1 operationalizes step-1 H-ITS-1 (same >=172-recs recheck condition). TESTED 2026-12-29 at n=175: CHECK C SURVIVES - all 8 burst days (12-15,17,18,21,22,23,24,27) classify ADD or REPLAY, none OTHER; H-ITS-1 :65 arrival-fragility reproduced (first142=49) -> NOT-FIRED; reporting-clock thesis survives the crossing.",),
     "incident-temporal-structure-2026-12-27.md:79": dict(
         status="PENDING", live=True,
         condition="H22-2: if a future snapshot shows dedup VMR > raw VMR (duplicates become burst-concentrated rather than spread), F3 (dup-does-not-explain-bursts) is falsified.",
@@ -626,9 +626,22 @@ VERDICTS = {
         note="Split from the :74 section bundle, 2026-12-27 06:5x CET."),
     # --- supplier-clock-coupling (memo #23) ---
     "supplier-clock-coupling-2026-12-27.md:55": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="H23-1: if a corpus re-run (>= 172 recs, same window as H-ITS-1) shows the supplier-mediated share on ADD days more than 15pp BELOW the share on OTHER days, the clock-robustness verdict is FALSIFIED and memo #21 F1 must carry a clock caveat.",
-        note="Pinned 2026-12-27 06:5x CET with memo #23. Current spread ADD 38-42% vs OTHER 25-33% (flat-to-higher on ADD); arms at the same >=172-recs digest-cadence recheck as H-ITS-1/H22-1."),
+        note="Pinned 2026-12-27 06:5x CET with memo #23. Current spread ADD 38-42% vs OTHER 25-33% (flat-to-higher on ADD); arms at the same >=172-recs digest-cadence recheck as H-ITS-1/H22-1. TESTED 2026-12-29 at n=175: CHECK D SURVIVES - supplier-share ADD 10.8% vs OTHER 10.0% (+0.8pp; falsification needs >15pp BELOW) -> NOT-FIRED; clock-robustness verdict survives, no memo#21 F1 clock caveat needed.",),
+    # --- drift-trajectory-archaeology (memo #44) ---
+    "drift-trajectory-archaeology-2026-12-29.md:49": dict(
+        status="NOT-FIRED", live=False,
+        condition="H44-1R: the batch AFTER n=166 shows marginal drift rate either >=1.0 (spike persists = structural) or <=0.5 (one-off batch artifact); intermediate (0.5-1.0) requires per-class adjudication before any saturation claim.",
+        note="TESTED 2026-12-29 ~07:4x CET at n=175: marginal=3/9=0.33 -> the <=0.5 branch fired: the 12-28 spike (marginal 1.31) was a ONE-OFF BATCH ARTIFACT; the structural-persistence branch (>=1.0) did NOT fire. F3 heaps_beta prediction confirmed separately (heaps_beta_full=1.0489 >= 0.7, SURVIVE)."),
+    "drift-trajectory-archaeology-2026-12-29.md:50": dict(
+        status="PENDING", live=True,
+        condition="H44-2R: sector_unmapped accounts for >=80% of issues in every batch since 12-22 and 92% of window growth; ANY batch with actor-class majority (>50% of new issues) FALSIFIES.",
+        note="Refined 2026-12-29 07:02 CET replacing falsified H44-2 (the 12-28 spike decomposed sector 82% / actor 18%). TESTED at the 166->175 batch: d_actor=0, d_sv=0, d_su=+3 -> sector 100%; evidence 8/8 sector-majority. Per-batch standing hook; arms on every subsequent digest batch."),
+    "drift-trajectory-archaeology-2026-12-29.md:51": dict(
+        status="PENDING", live=True,
+        condition="H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges.",
+        note="New 2026-12-29 07:02 CET (tool-defect class #2, from the spike decomposition). First application 2026-12-29 ~07:4x CET: the H44-2R batch decomposition used per-entry set-diffs (not count citation) - consistent with the rule. Standing methodological hook."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
@@ -883,6 +896,18 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H40-series consistency: if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) - e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication - memos #40 and #41 are jointly falsified and must be re-adjudicated together, not independently.",
         note="Pinned at source 2026-12-29 by eeg-artifact-lineage step 3 (memo#41 §5). Cross-memo coupling hook; live."),
+    "national-exercise-cadence-2026-12-29.md:36": dict(
+        status="PENDING", live=True,
+        condition="H42-1R (cadence-recurrence coupling, 2026-baseline): when NCSC årsberättelse 2026 publishes, count 2026 exercise events month-resolved and compare vs the 2025 baseline (8 NCSC-tagged, Oct peak). Material cadence change (outside +/-25% per month-cluster or a new peak month) WHILE CSK/NRSB recurrence language persists unchanged falsifies the coupling premise in the decoupled direction; memo#40 F2 national analogue re-scoped as coincidence-of-cadence. Instrument fails to publish a comparable count -> F3 instrument-inception constraint extends, hook re-defers.",
+        note="Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 §5). Refined from draft H42-1: step-2 F3 instrument-inception (årsberättelse 2025 = first under FRA mandate, no comparable 2024 count) makes 2025 a baseline year; testable only from 2026. Event-driven at årsberättelse 2026, indefinite window. Live."),
+    "national-exercise-cadence-2026-12-29.md:37": dict(
+        status="PENDING", live=True,
+        condition="H42-2 (supplier-exercise absence): if NCSC årsberättelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverantörer) among exercise participants or observers, the absence-in-documentation finding is falsified at the documentation layer; re-examine the memo#21 supplier class for exercise participation the 2025 capture missed (capture-vs-reality error, not documentation gap).",
+        note="Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 §5). Current evidence: captured 2025 participant lists = agencies/CI operators/MISP group only; suppliers (memo#21 ~40% SE incident class) absent from exercise documentation. Documentation-layer claim only. Event-driven at 2026 documentation, indefinite window. Live."),
+    "sector-country-matrix-2026-12-29.md:23": dict(
+        status="PENDING", live=True,
+        condition="H43-1 (bucketing-dependence of the SE-concentration claim): any future use of 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary decision is executed (field split into sector / tech_layer / jurisdiction) and the matrix re-derived on the SPLIT fields: convergence of SE shares across the former axes (no axis >40% SE) falsifies the axis-dependence headline as a conflation artifact; persistence of a >45% SE share on one axis after the split confirms the headline was real.",
+        note="Pinned at source 2026-12-29 by sector-country-matrix step 3 (memo#43 §4). Current evidence: step-2 re-bucketing of jurisdiction compounds FLIPS the SE majority (gov 46% vs economic 34% broad-gov; economic 55 vs gov 4 strict-census) - the 12-22 census borderline class is ~half of SE label instances, headline-bearing not just instance-bearing. Event-driven at sector-vocabulary decision, indefinite window. Live."),
 }
 
 

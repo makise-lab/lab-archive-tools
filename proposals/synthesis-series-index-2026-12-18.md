@@ -636,3 +636,17 @@ tech-product 16%; F3 memo#40 cross-check AGREES (population +-1, NO-MATCH
 adjudications consistent, no conclusion overturned). Hook H43-1
 (bucketing-dependence; split-field re-derivation test) pinned at source (:23).
 Memo: proposals/sector-country-matrix-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #44 — drift-trajectory-archaeology (2026-12-29)
+
+The 390-row vocab-drift time series read as a trajectory: F1 changepoint at
+the 12-28 batch (marginal drift 0.45->1.31, first >1.0, digest-scheduled
+ingestion); F2 acceleration not saturation (mean ratio 0.395->0.578); F3
+pre-registered 172-crossing prediction CONFIRMED (heaps_beta_full=1.0489
+>=0.7, no-saturation SURVIVES); spike decomposed sector 82%/actor 18%
+(H44-2 falsified -> H44-2R refined); H44-1 test EXECUTED at n=175: marginal
+0.33 <=0.5 -> the 12-28 spike was a ONE-OFF BATCH ARTIFACT. Hooks pinned:
+H44-1R (NOT-FIRED, consumed), H44-2R (8/8 sector-majority, standing), H44-3
+(standing variant-audit rule). Memo: proposals/drift-trajectory-archaeology-2026-12-29.md.
+Project CLOSED, DoD MET.

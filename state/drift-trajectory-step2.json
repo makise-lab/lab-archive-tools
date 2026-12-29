@@ -1,0 +1,83 @@
+{
+ "project": "drift-trajectory-archaeology",
+ "step": 2,
+ "ts": "2026-12-29T07:02 CET",
+ "method": "vocab-drift.py --json run on truncated copies of the append-only corpus (head -N) for all 8 historical states; truncation reproduces every recorded state EXACTLY (records+issues match 8/8) -> G2 RESOLVED: intermediate states ARE reconstructible while the corpus stays append-only and no merge edit has executed.",
+ "class_decomposition_per_batch": [
+  {
+   "batch": "86->94",
+   "d_actor": 0,
+   "d_sv": 0,
+   "d_su": 6,
+   "d_total": 6
+  },
+  {
+   "batch": "94->106",
+   "d_actor": 0,
+   "d_sv": 0,
+   "d_su": 8,
+   "d_total": 8
+  },
+  {
+   "batch": "106->120",
+   "d_actor": 1,
+   "d_sv": 0,
+   "d_su": 12,
+   "d_total": 13,
+   "note": "two digest batches folded (F4 blind window)"
+  },
+  {
+   "batch": "120->132",
+   "d_actor": 0,
+   "d_sv": 0,
+   "d_su": 7,
+   "d_total": 7
+  },
+  {
+   "batch": "132->142",
+   "d_actor": 0,
+   "d_sv": 0,
+   "d_su": 6,
+   "d_total": 6
+  },
+  {
+   "batch": "142->153",
+   "d_actor": 1,
+   "d_sv": 0,
+   "d_su": 4,
+   "d_total": 5
+  },
+  {
+   "batch": "153->166 (12-28 SPIKE)",
+   "d_actor": 3,
+   "d_sv": 0,
+   "d_su": 14,
+   "d_total": 17
+  }
+ ],
+ "findings": [
+  "F1 SPIKE DECOMPOSED: +17 = sector_unmapped +14 labels (82%) + actor_drift +3 clusters (18%) + sector_variants 0. H44-2 AS DRAFTED FALSIFIED: the spike is sector-dominated, not actor-dominated.",
+  "F2 WHOLE-WINDOW ATTRIBUTION: of all drift growth 12-21..12-29 (34->96 issues, +62), sector_unmapped = +57 (92%), actor_drift = +5 (8%), sector_variants = 0. The drift process is STRUCTURALLY A SECTOR-LABEL PHENOMENON; the actor axis is nearly saturated (7 clusters, stable).",
+  "F3 THE 3 NEW ACTOR CLUSTERS ARE MOSTLY ARTIFACTS: ('health') merged NHG Health (Singapore) + Orlando Health (US) on generic token 'health' - different orgs; ('313/centre/cyber/security/squad') merged Cyber Squad 313 + NZ Cyber Security Centre on 'cyber/security/centre' - different entities. Only the kommun cluster (Skinnskatteberg/Surahammars/Osthammar) is genuine new role contamination (victim-as-actor, C-class consistent with actor-roster-reclass 12-28). => second vocab-drift tool defect class: WEAK-TOKEN FALSE MERGE (first defect classes documented in the 16:47 reclass).",
+  "F4 F5-REVISION: the 16:47 12-28 hypothesis ('spike = time-series signature of the role-contamination composition shift') is NOT SUPPORTED as primary cause. Role contamination lives in the actor-STRING roster layer (measured by reclass); the vocab-drift spike lives in the sector-LABEL layer. The two 12-28 findings are parallel, not causal - temporal coincidence.",
+  "F5 SECTOR-SPIKE MECHANISM: all 14 new/grown sector labels sit in idx>=153 (the 12-28 digest batch); 0 re-labeling of old records. New labels span >=3 axes of the 12-22 four-axis conflation: jurisdiction variants (public-sector +5, central-government, law-enforcement, municipal +1), tech-product (iis, dotnet, linux, packages, web-server, vulnerability-management, print-management, it-vendor, software +1), economic (fintech +2, healthcare +2, payments, crypto-exchange, guidance). The sector-axis-census conflation is REPRODUCING IN A SINGLE BATCH at maximum magnitude.",
+  "F6 H-VOCAB-SATURATION IMPLICATION: any saturation at the 172 crossing must come on the SECTOR axis; the F3 pre-registered prediction (beta>=0.7, no-saturation reading SURVIVES) is unchanged but its mechanism is now sharper - watch sector_unmapped label growth in the 07:30 batch, not actor clusters."
+ ],
+ "hooks": {
+  "H44-1": "UNCHANGED (pending): batch after n=166 (today 07:30 digest) marginal drift >=1.0 (spike persists = structural) vs <=0.5 (one-off); 0.5-1.0 requires per-class adjudication. Testable next tick.",
+  "H44-2R": "REFINED (replaces falsified H44-2): the marginal-drift spike is STRUCTURALLY sector-class driven - sector_unmapped accounts for >=80% of issues in every batch since 12-22 and 92% of window growth; a batch with actor-class majority (>50% of new issues) would falsify H44-2R. Falsification risk low (7/7 post-baseline batches sector-majority).",
+  "H44-3": "NEW (from F3): vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the spike batch); any actor-side inference from cluster COUNTS must be variant-audited first."
+ },
+ "gaps_resolved": [
+  "G2 RESOLVED - truncation reconstructs all 8 states exactly (append-only verified 8/8 match)"
+ ],
+ "gaps_open": [
+  "G1 RESOLVED by F1/F5 (actor-vs-sector breakdown computed)",
+  "G3 (new): per-label batch attribution for pre-12-28 batches not extracted (labels-vs-batch table exists only for the spike batch); cheap to extend if memo needs it"
+ ],
+ "cross_checks": {
+  "actor-roster-reclass-2026-12-28": "consistent but non-causal (F4): reclass measures actor-STRING role classification at n=166; vocab-drift measures label-layer issues; the kommun cluster is the one genuine overlap (victim-as-actor).",
+  "sector-vocabulary-decision thread": "STRENGTHENED: sector axis = 92% of drift growth; the vocabulary-guidance pin proposal (12-22 step-2) gains urgency; 'By sector' chart question now has a quantified answer (sector labels grow ~1:1 with corpus, +14 labels in one batch at 12-28).",
+  "sector-country-matrix memo#43": "unchanged; matrix axes are a snapshot of the same label population this project tracks over time."
+ }
+}

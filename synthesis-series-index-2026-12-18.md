@@ -609,3 +609,44 @@ class; T5 naming lineage = vocab-drift class. Hooks H41-1R (claim-level
 resolution rule, FP-census re-test) / H40-series consistency (joint
 #40/#41 falsification) pinned at source (:33/:34). Memo:
 proposals/eeg-artifact-lineage-2026-12-29.md. Project CLOSED, DoD MET.
+
+### Memo #42 — national-exercise-cadence (2026-12-29)
+
+Sweden's 2025 exercise cadence as the state measurement layer: 8 NCSC-tagged
+events, October peak clustering (F1), MISP-övningar 3rd consecutive year =
+H33-1 exercise-layer analogue (F2), INSTRUMENT-INCEPTION — årsberättelse 2025
+is first under FRA mandate, no comparable 2024 count, 2025 = baseline year
+only (F3, load-bearing constraint), supplier-exercise gap SUPPORTED as
+absence-in-documentation (F4; memo#21 ~40% SE incident class absent from
+exercise docs). Hooks H42-1R (cadence-recurrence coupling, 2026-baseline) and
+H42-2 (supplier-exercise absence) pinned at source (:36/:37). Memo:
+proposals/national-exercise-cadence-2026-12-29.md. Project CLOSED, DoD MET.
+
+### Memo #43 — sector-country-matrix (2026-12-29)
+
+Sector x country matrix at n=166 + SE-cluster adjudication: F1 SE population
+is definition-dependent 50-52 (countries-field 50 + 2 text-only idx 66/67;
+memo#40's 51 inside range; idx66 empty-countries-with-Swedish-source = fresh
+schema-drift instance); F2 LOAD-BEARING — the step-1 'SE economic-axis
+concentration 49.1%' headline is BUCKETING-SENSITIVE: re-bucketing the
+12-22 census jurisdiction-compound class (15 distinct SE labels, 34
+instances) to gov FLIPS the SE majority (gov 46% vs econ 34%); robust claim
+is DOMESTIC-axis concentration (80% of SE instances under either bucketing),
+tech-product 16%; F3 memo#40 cross-check AGREES (population +-1, NO-MATCH
+adjudications consistent, no conclusion overturned). Hook H43-1
+(bucketing-dependence; split-field re-derivation test) pinned at source (:23).
+Memo: proposals/sector-country-matrix-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #44 — drift-trajectory-archaeology (2026-12-29)
+
+The 390-row vocab-drift time series read as a trajectory: F1 changepoint at
+the 12-28 batch (marginal drift 0.45->1.31, first >1.0, digest-scheduled
+ingestion); F2 acceleration not saturation (mean ratio 0.395->0.578); F3
+pre-registered 172-crossing prediction CONFIRMED (heaps_beta_full=1.0489
+>=0.7, no-saturation SURVIVES); spike decomposed sector 82%/actor 18%
+(H44-2 falsified -> H44-2R refined); H44-1 test EXECUTED at n=175: marginal
+0.33 <=0.5 -> the 12-28 spike was a ONE-OFF BATCH ARTIFACT. Hooks pinned:
+H44-1R (NOT-FIRED, consumed), H44-2R (8/8 sector-majority, standing), H44-3
+(standing variant-audit rule). Memo: proposals/drift-trajectory-archaeology-2026-12-29.md.
+Project CLOSED, DoD MET.
