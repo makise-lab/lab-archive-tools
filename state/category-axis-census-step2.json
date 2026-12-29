@@ -1,0 +1,33 @@
+{
+ "project": "category-axis-census",
+ "step": 2,
+ "n": 175,
+ "derived_at": "2026-12-29 12:4x CET",
+ "A_redundancy_adjudication": {
+  "A1_sweden_lacking_SE": 0,
+  "A2_SE_not_sweden_category": 0,
+  "verdict": "1:1 derivability re-verified perfect both directions at n=175; maintained by convention, not construction"
+ },
+ "F2_scope_rule": {
+  "boundary_case": "idx67 NemesIIS wave 12-18 - Sweden-mentioning (CERT-SE assessment, cert.se source) global event, category=vuln, countries empty",
+  "verdict": "CORRECT under observed convention: label=scoped to Sweden-CENTERED events, not Sweden-MENTIONING events; the 1:1 holds because countries carries the event's own footprint"
+ },
+ "B_cluster_category_invariance": {
+  "mega_cluster_30rec": {"vuln": 26, "government": 4, "mixed": true, "gov_idx": [12, 22, 43, 62]},
+  "other_6_clusters": "all category-homogeneous",
+  "verdict": "category NOT event-invariant across the upstream class (government recs inherit vuln-class hub CVE via NemesIIS/ARTEX wave); category can never be a dup grouping key - containment/CVE-overlap remains sole arbitrator (D4 confirmed)"
+ },
+ "C_vuln_without_cve_adjudication": {
+  "n": 9,
+  "all_correct": true,
+  "composition": "PaperCut x4 {128,138,147,161} undisclosed zero-days (no CVE by construction; 4/4 known re-coverage family), Ivanti x2 {104,118} AI attack no-CVE, Vercel 105 skills theft, Orlando Health 151 ARTEX, Coinbase 164 fund drain",
+  "verdict": "category=vuln denotes vulnerability CLASS not CVE presence; field honest; 4/9 in known dup family -> category cannot arbitrate dups (step-1 F3 confirmed at adjudication level)"
+ },
+ "F5_historical_zero_drift": {
+  "snapshot": "12-16 mirror git blob 5717732, n=18",
+  "vocab": {"vuln": 8, "sweden": 6, "government": 4, "form": "scalar str"},
+  "verdict": "closed 3-label vocab identical since first archived corpus state",
+  "caveat": "vd-history (403 rows) never tracked category (0 mentions) - zero-drift claim rests on direct censuses; drift gate blind to this axis by construction"
+ },
+ "hooks_pinned": ["H50-1 category-axis-census-2026-12-29.md:59", "H50-2 category-axis-census-2026-12-29.md:62"]
+}

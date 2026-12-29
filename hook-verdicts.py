@@ -651,6 +651,37 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H45-2: AGENT-ACTOR dedicated-record frequency grows with corpus - baseline n=1 dedicated record (idx170 CaravanCrawler) at n=175; testable at the next digest batch (n>=176). A batch with zero dedicated agent-campaign records while the AI-mention rate stays >=20% DEFERS the claim (small baseline, no falsification); agent records merged into tool wording FALSIFIES via H45-1R.",
         note="Pinned 2026-12-29 ~08:2x CET with memo #45 FINAL (as drafted at step-2, operationalized with the defer-branch for the small baseline). Baseline n=1 is deliberately conservative: the growth claim needs >=2 more dedicated records to be meaningful."),
+    # --- kev-corpus-latency (memo #46) ---
+    "kev-corpus-latency-2026-12-29.md:101": dict(
+        status="PENDING", live=True,
+        condition="H46-1R: the KEV event-level anchor persists - on any re-run at a fresh KEV snapshot the EXCL same-day share (KEV-report-title class excluded) stays >=30%; FALSIFIES if a fresh-snapshot re-run shows EXCL same-day <20% (anchor was title-class-dependent after all).",
+        note="Pinned 2026-12-29 ~09:2x CET with memo #46 FINAL. Refined from draft H46-1 (partially falsified as drafted: 'collapse' overclaimed, observed 76.4%->39.4%). Baseline: EXCL same-day 39.4% (13/33), IDENTICAL on the 12-28 and post-09:00 snapshots (snapshot-invariant). Arms on any future KEV-snapshot re-run."),
+    "kev-corpus-latency-2026-12-29.md:107": dict(
+        status="PENDING", live=True,
+        condition="H46-2: corpus news-side reporting lag on KEV-member CVEs persists under corpus growth - baseline 7 recent negative lags (-1..-17d) + 2 retro 2023 CVEs at n=175. A re-run with ZERO negative lags FALSIFIES (tail was a composition artifact); tail kept or grown supports it; no change DEFERS (underpowered baseline).",
+        note="Pinned 2026-12-29 ~09:2x CET with memo #46 FINAL (survives class exclusion AND fresh snapshot; F3 composition effect documented - lag stats are first-appearance-sensitive). Underpowered: testable at the next digest batch re-run."),
+    # --- physical-layer-cyber-memo (memo #47) ---
+    "physical-layer-cyber-memo-2026-12-29.md:90": dict(
+        status="PENDING", live=True,
+        condition="H47-1R: the mediation gate persists - on any future digest-batch re-run the word-boundary physical vocabulary (subsea|cable|GIC|geomagnetic|grid|transformer|blackout|pipeline|anchor drag|trawl|HVDC|substation) yields zero records WITHOUT a cyber-consequence frame. FALSIFIES if a future batch admits a pure physical-layer record; supports if the absence holds at n>=200.",
+        note="Pinned 2026-12-29 ~10:1x CET with memo #47 FINAL. Standing form of H47-1 (SUPPORTED at step-2, n=175: 0 true physical-vocab recs, 1 substring FP 'WebLoGIC'; absence contemporaneous - FP 12-22 + Faroes 12-28 inside window). Arms on every digest batch."),
+    "physical-layer-cyber-memo-2026-12-29.md:96": dict(
+        status="PENDING", live=True,
+        condition="H47-2: physical-impact concentration survives growth - at the next corpus re-run (n>=200) the P set has >=5 records spanning >=2 distinct event families with phys-adjacent share >=50%. FALSIFIES if new P records land predominantly OUTSIDE the phys-adjacent class, or if P is still dominated by a single family at n>=200 (claim downgrades to fan-out anecdote).",
+        note="Pinned 2026-12-29 ~10:1x CET with memo #47 FINAL. Baseline at step-2 (n=175): P=3 (idx38/77 Orlen family x2, idx73 bpost), 3/3 phys-adjacent vs 8% base, hypergeom p~4e-4 but n=3 and 2/3 single-family -> SUPPORTED-THIN, pinned in the growth-testable form."),
+    "physical-layer-cyber-memo-2026-12-29.md:102": dict(
+        status="PENDING", live=True,
+        condition="H47-3R: supplier-mediated records do NOT concentrate in physical sectors - baseline 11.1% (2/18) vs 8% base. FALSIFIES the refined (null) form if a corpus re-run shows phys-adjacent share among supplier records >=25%; supports at <=15%.",
+        note="Pinned 2026-12-29 ~10:1x CET with memo #47 FINAL. Refined from H47-3 (FALSIFIED as drafted at step-2: 11.1% vs 8% = noise). F4 supplier-chain rescue (Sala-Heby via 2 suppliers, idx132/167) belongs to memo#21/#40 lineage, not to this hook."),
+    # --- category-axis-census (memo #50 FINAL, 2026-12-29) ---
+    "category-axis-census-2026-12-29.md:59": dict(
+        status="PENDING", live=True,
+        condition="H50-1: the category vocabulary stays closed at exactly {vuln, government, sweden}, scalar form. FALSIFIES if any future digest batch introduces a 4th label, a list-form category, or an empty category.",
+        note="Pinned 2026-12-29 ~12:4x CET with memo #50 FINAL. Baseline: n=175 zero exceptions (step-1 census) + 12-16 mirror snapshot (n=18) identical closed vocab (step-2 F5). Control case: the only prompt-fixed closed-choice axis is the only zero-drift axis."),
+    "category-axis-census-2026-12-29.md:62": dict(
+        status="PENDING", live=True,
+        condition="H50-2: category=sweden <-> SE-in-countries 1:1 holds in both directions on every append, under the F2 event-centeredness scope rule (mention-only records stay unlabeled). FALSIFIES on any directional break; a future batch labeling a mention-only record sweden REFINES the scope rule rather than falsifying F1.",
+        note="Pinned 2026-12-29 ~12:4x CET with memo #50 FINAL. Baseline: perfect both directions at n=175 (step-2 re-verification, 0 exceptions); boundary case idx67 NemesIIS (Sweden-mentioning global event, correctly unlabeled) defines the scope rule."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

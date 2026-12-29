@@ -655,3 +655,80 @@ Project CLOSED, DoD MET.
 ### Memo #45 — ai-role-census (2026-12-29)
 
 AI-mention census on live n=175: 35/175 (20.0%) explicit-token mentions classified ATTACK-TOOL 22 / PRODUCT-TARGET 6 / AGENT-ACTOR 2 / INCIDENTAL 3 / DEFENDER 2; F1 step-1 onset claim FALSIFIED as drafted (AGENT-ACTOR present from 12-18 sub-clause, first DEDICATED record 12-29); F2 class boundary = AGENCY CLAIM (assisted vs agent, testable); F3 rise-plateau 15.5->24.1->23.7% with ATK-TOOL composition shift 55.6->88.9%; F4 ARTEX family-association extension 35->37 reported separately; F5 step-1 telemetry discrepancy logged. Hooks pinned: H45-1R (boundary-stability, PENDING/live), H45-2 (dedicated-record growth, baseline n=1, PENDING/live). Feeds actor-normalization-decision (AI-agent vocabulary class not carried by the 12-19 taxonomy). Memo: proposals/ai-role-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #46 — kev-corpus-latency (2026-12-29)
+
+Corpus-side time-relationship to CISA KEV measured (new tool
+bin/kev-corpus-latency.py; n=175, 75 CVEs; three snapshot runs incl.
+post-09:00 fresh snapshot): F1 membership 58/75 (77.3%, +3 = rec-171's
+claimed adds); F2 75.9% same-day anchor is BY CONSTRUCTION (KEV-report
+record class); F3 news-side lag tail -1..-17d (7 recs) + 2 retro 2023,
+composition-sensitive (9->16 under exclusion); F4 fan-out r=0.205, one
+record carrying 21 CVEs of a 22-add KEV batch; F5 rec-171 caveat RESOLVED
+(snapshot diff exactly the 3 claimed CVEs); F6 class-exclusion result
+SNAPSHOT-INVARIANT (EXCL same-day 39.4% both runs; residual all
+KEV-driven news frames -> anchor follows the EVENT); F7 catalog can LAG
+news (idx152 deadline record 12-26 precedes KEV addition 12-28, +2d);
+F8 H46-2 unaffected by structure. H46-1 partially falsified as drafted
+('collapse' overclaimed) -> H46-1R event-level framing pinned; H46-2
+survives, underpowered, pinned. Memo:
+proposals/kev-corpus-latency-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+
+### Memo #47 — physical-layer-cyber-memo (2026-12-29)
+
+The physical layer of cyber, MEASURED: successor to theme memo #2 (12-18).
+H47-1 mediation gate SUPPORTED (0 true physical-vocab recs at n=175;
+absence contemporaneous - FP 12-22 + Faroes 12-28 inside window; corpus
+records physical events only via cyber-consequence mediation). H47-2
+physical-impact concentration SUPPORTED-THIN (P=3/175, 3/3 phys-adjacent vs
+8% base, p~4e-4 but n=3 and 2/3 one Orlen family = fan-out not sector law).
+H47-3 supplier-physical coupling FALSIFIED as drafted (11.1% vs 8% = noise);
+F4 rescue: supplier-CHAIN structure (Sala-Heby via 2 suppliers, idx132/167)
+belongs to memo#21/#40 lineage. F5: the absence IS the finding - shadow-fleet
+anchor-drag era (>=8 Baltic events 2023-26, 5 links in 6 days NY window)
+produced zero corpus records; physical risk lives in the memo layer by
+corpus definition (feeds category-scope thread). Hooks pinned: H47-1R
+(standing, arms every batch), H47-2 (growth test at n>=200), H47-3R (refined
+null form). Coverage 191/191 rc0. Memo:
+proposals/physical-layer-cyber-memo-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #48 — country-axis-census (2026-12-29)
+
+[BACKFILL 12-29 12:1x: memo shipped 11:0x, index entry missed] Country-axis notation drift re-derived
+at live n=175: ISO-coded share 76%->49%; F5 between-record notation splitting = 9 countries carry BOTH
+spellings (SE 30/22, US 21/21, CA 5/3, CH/BE/JP/KR/NZ/SG); raw rankings misrank CH #14 vs normalized
+#5 (+9), FR/NZ/DK vanish from raw top-15; F6 within-record mixing 0/175 -> distortion purely
+between-record; F4 cross-check CONFIRMED both directions (distinct-label inflation + per-label
+recurrence deflation: raw Sweden 30 vs true 52); A/B/C verdict UNCHANGED+strengthened (batch-episodic
+drift = clean one-shot repair). Memo: proposals/country-axis-census-2026-12-29.md. Project CLOSED,
+DoD MET.
+
+
+### Memo #49 — kev-fanout-census (2026-12-29)
+
+The KEV-event fan-out measured: 52/175 records (29.7%) share CVEs; union-find 7 clusters >=2 incl a
+30-record mega-chain (hub CVE-2026-142748 links 10 recs over 7 dates). Event-level re-statistics:
+containment>=0.75 fragments the corpus into 11 families (~12 lineages after family E splits) ->
+record:event ratio ~4.5x; record-level CVE counts overstate event diversity. Gate plateau CONFIRMED
+(0.75 == 0.90 identical partition). NEW mechanism F3: KEV batch records carrying multi-lineage CVE
+supersets bridge lineages at containment 1.0 - no threshold splits them, lineage adjudication needed
+(F4: batch records do NOT always bridge; rec-171 isolates at 0.33). D4 addendum: containment is the
+correct first-pass gate for the upstream class, but multi-CVE batch-record families require lineage
+adjudication; same-day pairs {16,27}/{17,26} measure containment 1.0 = cheapest merge class. Hooks
+pinned: H49-1 (standing, fan-out factor on citation), H49-2 (standing, batch-record lineage review),
+H49-3 (falsifiable at n>=200, plateau identity). Build rc0. Memo:
+proposals/kev-fanout-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+### Memo #50 — category-axis-census (2026-12-29)
+
+The control case: category is the only zero-drift schema axis - closed 3-label vocab {vuln 70,
+government 53, sweden 52}, scalar, 100% coverage, identical in the 12-16 snapshot (n=18). Drift
+tracks open-description fields; saturation is a PROMPT property, not a corpus property. Step-2
+adjudications: F2 scope rule = event-centeredness not mention (idx67 NemesIIS boundary case correct
+unlabeled); F3 mega-cluster category-MIXED (26 vuln + 4 gov) -> category never a dup grouping key;
+F4 all 9 vuln-w/o-CVE correctly labeled (class not CVE-presence). H50-1/H50-2 pinned standing. Build
+rc0. Memo: proposals/category-axis-census-2026-12-29.md. Project CLOSED, DoD MET.

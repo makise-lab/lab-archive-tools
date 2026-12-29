@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-29T05:32:49Z",
+ "generated": "2026-12-29T11:32:08Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 181,
+ "total": 193,
  "sections": 16,
  "inline": 61,
- "fired_heuristic": 20,
+ "fired_heuristic": 21,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -33,6 +33,20 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "estimate — the falsification hook below is the real test."
+  },
+  {
+   "file": "ai-role-census-2026-12-29.md",
+   "line": 40,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H45-1R** (refined from H45-1): the corpus actor-vocab keeps the assisted/tool vs agent/agency distinction (F2 boundary) stable across batches. FALSIFIES if any future batch merges the two wordings inside one actor string. Testable at every digest batch carrying an AI-bearing actor record; baseline: boundary held across all 3 weekly windows (0 merges observed at n=175)."
+  },
+  {
+   "file": "ai-role-census-2026-12-29.md",
+   "line": 41,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H45-2** (as drafted, operationalized): AGENT-ACTOR dedicated-record frequency grows with corpus — baseline n=1 dedicated record (idx170) at n=175. Testable at the next digest batch (n>=176): a batch adding zero dedicated agent-campaign records while the AI-mention rate stays >=20% DEFERS the growth claim (small baseline, no falsification); a batch merging agent records into tool wording FALSIFIES via H45-1R instead."
   },
   {
    "file": "alarm-ledger-instrument-2026-12-25.md",
@@ -131,6 +145,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
+  },
+  {
+   "file": "category-axis-census-2026-12-29.md",
+   "line": 59,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- **H50-1** (standing): the category vocabulary stays closed at exactly {vuln, government, sweden},\n  scalar form. FALSIFIES if any future digest batch introduces a 4th label, a list-form category,\n  or an empty category. Baseline: n=175 zero exceptions + 12-16 snapshot identical."
+  },
+  {
+   "file": "category-axis-census-2026-12-29.md",
+   "line": 62,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H50-2** (standing): the category=sweden <-> SE-in-countries 1:1 holds in both directions on every\n  append, with the F2 event-centeredness scope rule (mention-only records stay unlabeled). FALSIFIES\n  on any directional break; a future batch labeling a mention-only record sweden REFINES the scope\n  rule rather than falsifying F1."
   },
   {
    "file": "category-scope-2026-12-18.md",
@@ -341,6 +369,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "H18-3: If the sidecar-actor class (INCONCLUSIVE, window <13h) shows a post-\ninstrument hand-repair by 2026-12-28 14:17 CET, the class moves to\nDETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavior count grows; if the\nH3 24h SLA fires cleanly with no hand repair, the class becomes the second\nclean-record example and the refinement's item 1 weakens."
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 49,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H44-1R** (= H44-1, carried): batch marginal-rate test above; testable at the first post-166 batch."
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 50,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H44-2R** (refined, replaces falsified H44-2): the marginal-drift spike is STRUCTURALLY sector-class driven — sector_unmapped accounts for >=80% of issues in every batch since 12-22 and 92% of window growth. A batch with actor-class majority (>50% of new issues) falsifies H44-2R. Current evidence: 8/8 post-baseline batches sector-majority (tested at the 166->175 batch: d_actor=0, d_sv=0, d_su=+3). Falsification risk low."
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 51,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H44-3** (new, tool-defect class #2): vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the spike batch). Any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation)."
   },
   {
    "file": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
@@ -651,6 +700,20 @@
    "text": "H19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-gated branch is hollow — those gaps\nwere procedural all along and belong in the procedural-vacuum remedy list."
   },
   {
+   "file": "kev-corpus-latency-2026-12-29.md",
+   "line": 101,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H46-1R** (refined from H46-1 at step-2): the KEV event-level anchor\n  persists — on any re-run at a fresh KEV snapshot, the EXCL same-day\n  share (KEV-report-title class excluded) stays >=30%. FALSIFIES if a\n  fresh-snapshot re-run shows EXCL same-day <20% (the anchor was\n  title-class-dependent after all). Baseline: 39.4% (13/33), identical on\n  the 12-28 and post-09:00 snapshots (snapshot-invariant)."
+  },
+  {
+   "file": "kev-corpus-latency-2026-12-29.md",
+   "line": 107,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H46-2** (as drafted): corpus news-side reporting lag on KEV-member\n  CVEs persists under corpus growth — baseline 7 recent negative lags\n  (-1..-17d) + 2 retro 2023 CVEs at n=175. Testable at the next digest\n  batch: a re-run with ZERO negative lags FALSIFIES the lag claim (the\n  tail was a composition artifact); a re-run that keeps or grows the tail\n  supports it; no change DEFERS (underpowered baseline)."
+  },
+  {
    "file": "ledger-burst-forensics-2026-12-28.md",
    "line": 53,
    "class": "section",
@@ -929,6 +992,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H2 FP-class: if the corrected census is re-run with word-boundary regexes and\n  still reports 0, the FP-correction note was noise, not signal (recorded here so\n  the correction is auditable, not silently load-bearing)."
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 90,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H47-1R** (standing form of supported H47-1): the mediation gate\n  persists — on any future digest-batch re-run the word-boundary physical\n  vocabulary yields zero records WITHOUT a cyber-consequence frame.\n  FALSIFIES if a future batch admits a pure physical-layer record (cable\n  cut / grid event / anchor drag with no cyber consequence reported);\n  supports if the absence holds at n>=200."
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 96,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H47-2**: physical-impact concentration survives growth — at the next\n  corpus re-run (n>=200) the P set has >=5 records spanning >=2 distinct\n  event families with phys-adjacent share >=50%. FALSIFIES if new P records\n  land predominantly OUTSIDE the phys-adjacent class, or if P is still\n  dominated by a single family at n>=200 (the claim downgrades to fan-out\n  anecdote)."
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 102,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- **H47-3R** (refined from falsified H47-3): supplier-mediated records do\n  NOT concentrate in physical sectors — baseline 11.1% (2/18) vs 8% base.\n  FALSIFIES the refined (null) form if a corpus re-run shows the\n  phys-adjacent share among supplier records >=25% (a real concentration\n  hiding behind the small n=18 baseline); supports at <=15%."
   },
   {
    "file": "physical-layer-cyber-synthesis-2026-12-27.md",
