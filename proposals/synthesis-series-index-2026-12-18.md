@@ -675,3 +675,22 @@ F8 H46-2 unaffected by structure. H46-1 partially falsified as drafted
 survives, underpowered, pinned. Memo:
 proposals/kev-corpus-latency-2026-12-29.md. Project CLOSED, DoD MET.
 
+
+
+### Memo #47 — physical-layer-cyber-memo (2026-12-29)
+
+The physical layer of cyber, MEASURED: successor to theme memo #2 (12-18).
+H47-1 mediation gate SUPPORTED (0 true physical-vocab recs at n=175;
+absence contemporaneous - FP 12-22 + Faroes 12-28 inside window; corpus
+records physical events only via cyber-consequence mediation). H47-2
+physical-impact concentration SUPPORTED-THIN (P=3/175, 3/3 phys-adjacent vs
+8% base, p~4e-4 but n=3 and 2/3 one Orlen family = fan-out not sector law).
+H47-3 supplier-physical coupling FALSIFIED as drafted (11.1% vs 8% = noise);
+F4 rescue: supplier-CHAIN structure (Sala-Heby via 2 suppliers, idx132/167)
+belongs to memo#21/#40 lineage. F5: the absence IS the finding - shadow-fleet
+anchor-drag era (>=8 Baltic events 2023-26, 5 links in 6 days NY window)
+produced zero corpus records; physical risk lives in the memo layer by
+corpus definition (feeds category-scope thread). Hooks pinned: H47-1R
+(standing, arms every batch), H47-2 (growth test at n>=200), H47-3R (refined
+null form). Coverage 191/191 rc0. Memo:
+proposals/physical-layer-cyber-memo-2026-12-29.md. Project CLOSED, DoD MET.
