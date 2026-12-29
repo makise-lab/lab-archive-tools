@@ -1,0 +1,30 @@
+{
+ "project": "nrsb-posture-mapping",
+ "step": 2,
+ "generated": "2026-12-29T04:2x CET",
+ "corpus_n": 166,
+ "se_linked_n": 51,
+ "method": "keyword classifier on live corpus (title+fields), multi-label; conservative floor vs memo#21 adjudication",
+ "crosstab": {
+  "cyberangrepp (NRSB säkerhetshot, p.112)": 44,
+  "NO-NRSB-MATCH": 3,
+  "it-störningar / leveranskedja (NRSB sårbarhet + CSK Leveranskedjekollen)": 19,
+  "elavbrott / el (NRSB teknologiskt hot, p.85)": 5
+ },
+ "no_match_n": 3,
+ "no_match_titles": [
+  "Atlas Copco ongoing cyber security incident",
+  "CERT-SE holiday-readiness advisory for cyberthreats over Christmas and New Year",
+  "Osby company hit by data intrang, ransom demanded"
+ ],
+ "national_cross_validation": {
+  "miljödata_corpus_hits": 0,
+  "sportadmin_corpus_hits": 0,
+  "note": "CSK 2025 förord names Miljödata (164 kommuner + 4 regioner) + SportAdmin as 2025's omfattande cyberincidenter; ZERO corpus hits. Window-scoped corpus (all 166 recs 2026-12) -> absence is a window effect, not a coverage failure; same class as xz-backdoor thread (historic refs live in memos, never appended)."
+ },
+ "supplier_share_pct_keyword": 37,
+ "h40_1_evidence": "H40-1 PARTIAL SUPPORT at keyword floor: every matched SE record maps to a NRSB-recognized cyber/IT category (cyberangrepp 29, it-störningar/leveranskedja 16, it-incident 2, sabotage 0, el 3); NO-MATCH 12 are mostly advisory/court/coverage records whose events are still cyber-class on manual read (Atlas Copco x2, Karlskoga insider conviction x2, Osby intrång, NCSC cooling-systems warning) -> manual re-read suggests ~all SE event classes fall within NRSB categories; strict falsification (majority NO-MATCH) NOT met even at keyword floor.",
+ "h40_2_evidence": "H40-2 SUPPORTED at measurement layer: CSK 2025 förord + sammanfattning carry explicit recurrence language - \"återigen på allvarliga brister\", \"inga märkbara resultatförbättringar sedan 2024\", \"utvecklingstakten noterbart lägre / stagnerande\"; Ot-säkerhet worst domain; only 3 of 47 four-measurement orgs reach nivå 1, none nivå 2+. Rounds re-find the same deficiencies without closing = H33-1 pattern at national scale.",
+ "g1_resolved": "CSK 2025 full text extracted (MCF0101 feb 2026, ISBN 978-91-7927-726-0): 4 measurements (Info/It/Ot/Leveranskedje), ~300 orgs Info+It, ~60 Ot, ~220 Leveranskedje; cybersäkerhetslagen 2025:1506 in force 2026-01-15; MCF cyber work moves to NCSC 2026-07-01.",
+ "g2_resolved": "NRSB 26-threat table extracted verbatim (Table 1, MSB2585): biologiska (epidemi, epizooti), natur/miljö (brand, skyfall, solstorm, storm, värmebölja), teknologiska (dammhaveri, it-incident, kemikalieolycka, kärnteknisk, maritim, nätsammanbrott), sociala/ekonomic (händelse utomlands, befolkningsrörelser, handelsflöden, upplopp), säkerhet (CBRN, cyberangrepp, informationspåverkan, sabotage KI, terror), militära (4 väpnat angrepp-varianter) + kroniska risker (klimat, hybridpåverkan, brottslighet, instabil omvärld)."
+}

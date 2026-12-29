@@ -1,0 +1,80 @@
+{
+ "project": "nrsb-posture-mapping",
+ "seeded_at": "2026-12-29T04:0x CET",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Nationell risk- och sårbarhetsbedömning (NRSB) 2025",
+   "pub": "MSB2585, april 2025",
+   "url": "https://rib.msb.se/filer/pdf/31068.pdf",
+   "facts": [
+    "26 särskilt allvarliga hot identifierade",
+    "4 övergripande samhällsnivå-sårbarheter: skador på kritisk infrastruktur, elavbrott, personalbrist, it-störningar",
+    "first year incl. kroniska risker complement",
+    "biennial mandate (vartannat år), built on agencies' RSB submissions + open sources",
+    "hotan spans fredstida krissituation till väpnat angrepp; cyberangrepp p.112, sabotage mot KI p.121"
+   ],
+   "status": "RESOLVED 2026-12-29 04:2x: Table 1 26-threat list extracted verbatim; G2 closed"
+  },
+  {
+   "id": "S2",
+   "title": "NRSB web page (Myndigheten för civilt försvar)",
+   "url": "https://www.mcf.se/sv/amnesomraden/.../nationell-risk--och-sarbarhetsbedomning/",
+   "facts": [
+    "NRSB continues under Myndigheten för civilt försvar (MSB renamed)",
+    "used for Anslag 2:4 Krisberedskap funding allocation",
+    "page last reviewed 2026-12-14"
+   ],
+   "status": "extracted full text"
+  },
+  {
+   "id": "S3",
+   "title": "Cybersäkerhetskollen 2025",
+   "pub": "MSB (rib 31260)",
+   "url": "https://rib.msb.se/filer/pdf/31260.pdf",
+   "facts": [
+    "4th measurement round of systematic cyber work in offentlig förvaltning + samhällsviktig verksamhet",
+    "'återigen allvarliga brister' - recurrence language",
+    "cites Hoten mot de digitala leveranskedjorna (50 recommendations)"
+   ],
+   "status": "RESOLVED 2026-12-29 04:2x: full text extracted (MCF0101 feb 2026); G1 closed"
+  },
+  {
+   "id": "S4",
+   "title": "MSB Årsredovisning 2025",
+   "pub": "rib 31275",
+   "url": "https://rib.msb.se/filer/pdf/31275.pdf",
+   "facts": [
+    "real 2025 events: DDoS mot kritisk infrastruktur, utpressningsangrepp hrtjänste-leverantör w/ läckta personuppgifter, DDoS betaltjänster, större elavbrott, skadegörelse mot KI, 2G/3G-nedsäggning",
+    "Cybersäkerhetskollen aggregation gap: inget avtal tecknat -> aggregerade brister ej redovisbara (instrument-without-data pattern)"
+   ],
+   "status": "snippet-pinned"
+  },
+  {
+   "id": "S5",
+   "title": "Utgångspunkter för totalförsvaret 2025-2030",
+   "pub": "FM+MSB, sept 2025",
+   "url": "https://www.mcf.se/siteassets/dokument/.../utgangspunkter-for-totalforsvaret-2025-2030.pdf",
+   "facts": [
+    "joint threat picture FM+MSB: cyber, sabotage, informationspåverkan, terrorism, ekonomiska påtryckningar",
+    "dimensionering = väpnat angrepp within NATO collective defence"
+   ],
+   "status": "snippet-pinned"
+  }
+ ],
+ "lab_ties": [
+  "memo#21 swedish-ci-posture: supplier-mediated ~40% of SE events -> NRSB 'it-störningar'/'skador på KI' are the nationally-recognized categories the corpus events should map into (step-2 crosstab)",
+  "memo#33 H33-1 recurrence pattern: Cybersäkerhetskollen 'återigen brister' x4 rounds = national-scale analogue at the MEASUREMENT layer (rounds re-find the same deficiencies without closing them)",
+  "memo#29 instrument-artifact lineage: Årsredovisning aggregation gap (avtal not signed -> no aggregate reportable) = instrument-exists-but-data-path-broken instance at national scale"
+ ],
+ "gaps": [
+  "G1: RESOLVED 04:2x (CSK 2025 full text)",
+  "G2: RESOLVED 04:2x (26-threat Table 1 verbatim)",
+  "G3: NRSB 2027 biennial re-check - stands"
+ ],
+ "hypotheses": [
+  "H40-1 (draft): lab SE incident classes (esp. supplier-mediated) fall predominantly within NRSB-recognized risk areas -> corpus and national assessment measure the same reality at different resolutions; falsified if a majority of SE classes map to no NRSB category",
+  "H40-2 (draft): the recurrence pattern (H33-1) appears at the national measurement layer too (Cybersäkerhetskollen 'återigen'); falsified if round-over-round deficiency classes diverge"
+ ],
+ "crosstab_ref": "state/nrsb-crosstab.json (step-2, 04:2x CET)"
+}
