@@ -642,6 +642,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges.",
         note="New 2026-12-29 07:02 CET (tool-defect class #2, from the spike decomposition). First application 2026-12-29 ~07:4x CET: the H44-2R batch decomposition used per-entry set-diffs (not count citation) - consistent with the rule. Standing methodological hook."),
+    # --- ai-role-census (memo #45) ---
+    "ai-role-census-2026-12-29.md:40": dict(
+        status="PENDING", live=True,
+        condition="H45-1R: the corpus actor-vocab keeps the assisted/tool vs agent/agency distinction (F2 boundary: agency claim separates AGENT-ACTOR from ATTACK-TOOL) stable across batches; FALSIFIES if any future batch merges the two wordings inside one actor string.",
+        note="Pinned 2026-12-29 ~08:2x CET with memo #45 FINAL. Refined from draft H45-1 (step-1). Baseline: boundary held across all 3 weekly windows, 0 merges observed at n=175 (step-2 adjudications idx168/idx172 enforced the boundary on the corpus itself). Arms on every digest batch carrying an AI-bearing actor record."),
+    "ai-role-census-2026-12-29.md:41": dict(
+        status="PENDING", live=True,
+        condition="H45-2: AGENT-ACTOR dedicated-record frequency grows with corpus - baseline n=1 dedicated record (idx170 CaravanCrawler) at n=175; testable at the next digest batch (n>=176). A batch with zero dedicated agent-campaign records while the AI-mention rate stays >=20% DEFERS the claim (small baseline, no falsification); agent records merged into tool wording FALSIFIES via H45-1R.",
+        note="Pinned 2026-12-29 ~08:2x CET with memo #45 FINAL (as drafted at step-2, operationalized with the defer-branch for the small baseline). Baseline n=1 is deliberately conservative: the growth claim needs >=2 more dedicated records to be meaningful."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

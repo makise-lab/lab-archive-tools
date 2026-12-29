@@ -1,0 +1,26 @@
+{
+  "project": "ai-role-census",
+  "step": 2,
+  "ts": "2026-12-29T08:0xZ",
+  "adjudications": {
+    "59": {"from": "INCIDENTAL-REVIEW", "to": "AGENT-ACTOR", "rationale": "'interior ministry ICT office hit by a malicious AI agent' - agent is the attacker; sub-clause of a cluster record (tax/Redsys/Aena/El Mundo), not a dedicated agent-incident record"},
+    "172": {"from": "INCIDENTAL-REVIEW", "to": "ATTACK-TOOL", "rationale": "'targeted AI-generated multi-step attacks' = exploitation mechanism; dup-pair-consistent with idx161 (merged-queue pair {161,172} adjudicated 07:40 R2)"},
+    "168": {"from": "AGENT-ACTOR", "to": "ATTACK-TOOL", "rationale": "actors=['AI-assisted attackers (unattributed)'] - tool-mediated, no autonomous-agency claim; step-1 over-classified; class boundary = agency claim, not AI token"},
+    "5": {"from": "INCIDENTAL-REVIEW", "to": "INCIDENTAL (confirmed)", "rationale": "AI = harvested credential-type modifier ('AI/cloud credentials'); subject is Vite RCE"},
+    "61": {"from": "INCIDENTAL-REVIEW", "to": "INCIDENTAL (confirmed)", "rationale": "AI = policy/foundation-model item + 'AI Government Lab' name; the GitLab hack is not AI-specific"},
+    "114": {"from": "INCIDENTAL-REVIEW", "to": "INCIDENTAL (confirmed, token-artifact subclass)", "rationale": "only AI token = victim name 'Enjo.ai' TLD; NEW INCIDENTAL subclass: TLD-driven false mention"}
+  },
+  "final_counts": {"ATTACK-TOOL": 22, "PRODUCT-TARGET": 6, "AGENT-ACTOR": 2, "INCIDENTAL": 3, "DEFENDER": 2, "total": 35, "rate_pct": 20.0},
+  "findings": {
+    "F1_onset_correction": "AGENT-ACTOR is NOT a final-48h onset: earliest instance idx59 2026-12-18 (sub-clause), dedicated-record instance idx170 2026-12-29 (CaravanCrawler 37 systems/16h). Step-1 NEW-CLASS-ONSET-48H claim FALSIFIED as drafted; corrected claim = class present from day-8 of window, sparse (2/175=1.1%), first DEDICATED agent-campaign record is recent",
+    "F2_class_boundary": "AGENT-ACTOR requires an agency claim ('AI agent', agents as attacker); 'AI-assisted' = ATTACK-TOOL. Boundary is linguistic, testable on future batches",
+    "F3_temporal": "AI-mention rate W1(11-17)=15.5% -> W2(18-24)=24.1% -> W3(25-29)=23.7% (rise-then-plateau); ATTACK-TOOL share of AI mentions 55.6% -> 47.4% -> 88.9% (composition shift: early window AI mentions include product-CVE/incidental; recent window dominated by tool-mediated attacks)",
+    "F4_completeness": "regex rescan (broader, incl. 'artex') finds 37; idx3/idx15 match ONLY on ARTEX actor-name family association (no explicit AI token) - family-association extension 35->37 (20.0%->21.1%), reported separately from explicit-token census",
+    "F5_telemetry": "step-1 notebook line claimed 36/175 but its own counts dict sums 35 - one-off discrepancy logged; counts dict treated as authoritative"
+  },
+  "hooks_draft": {
+    "H45-1": "corpus actor-vocab keeps the assisted/tool vs agent/agency distinction stable across batches; falsifies if a future batch merges the two wordings in one actor string",
+    "H45-2": "AGENT-ACTOR dedicated-record frequency grows with corpus (baseline n=1 dedicated); testable at next digest batch (n>=176)"
+  },
+  "next_step": "step-3 memo#45 + pins (H45-1R onset-corrected, H45-2) + series-index addendum + mirror sync"
+}

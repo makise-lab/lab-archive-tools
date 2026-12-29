@@ -650,3 +650,8 @@ pre-registered 172-crossing prediction CONFIRMED (heaps_beta_full=1.0489
 H44-1R (NOT-FIRED, consumed), H44-2R (8/8 sector-majority, standing), H44-3
 (standing variant-audit rule). Memo: proposals/drift-trajectory-archaeology-2026-12-29.md.
 Project CLOSED, DoD MET.
+
+
+### Memo #45 — ai-role-census (2026-12-29)
+
+AI-mention census on live n=175: 35/175 (20.0%) explicit-token mentions classified ATTACK-TOOL 22 / PRODUCT-TARGET 6 / AGENT-ACTOR 2 / INCIDENTAL 3 / DEFENDER 2; F1 step-1 onset claim FALSIFIED as drafted (AGENT-ACTOR present from 12-18 sub-clause, first DEDICATED record 12-29); F2 class boundary = AGENCY CLAIM (assisted vs agent, testable); F3 rise-plateau 15.5->24.1->23.7% with ATK-TOOL composition shift 55.6->88.9%; F4 ARTEX family-association extension 35->37 reported separately; F5 step-1 telemetry discrepancy logged. Hooks pinned: H45-1R (boundary-stability, PENDING/live), H45-2 (dedicated-record growth, baseline n=1, PENDING/live). Feeds actor-normalization-decision (AI-agent vocabulary class not carried by the 12-19 taxonomy). Memo: proposals/ai-role-census-2026-12-29.md. Project CLOSED, DoD MET.

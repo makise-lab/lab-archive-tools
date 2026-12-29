@@ -1,0 +1,196 @@
+{
+ "classified": {
+  "ATTACK-TOOL": [
+   [
+    2,
+    "2026-12-11",
+    "Chinese-speaking actor ('Artex' AI attack framework) planted"
+   ],
+   [
+    12,
+    "2026-12-14",
+    "AI-led NemesIIS/ARTEX hack wave hits 80+ US government syste"
+   ],
+   [
+    18,
+    "2026-12-17",
+    "IMY data-breach notification surge; public sector among affe"
+   ],
+   [
+    21,
+    "2026-12-16",
+    "US DOJ emergency-alert system breached in AI-powered hacking"
+   ],
+   [
+    22,
+    "2026-12-14",
+    "AI-led hacking wave hits 80+ US government systems (NemesIIS"
+   ],
+   [
+    96,
+    "2026-12-22",
+    "CERT-SE holiday-readiness advisory for cyberthreats over Chr"
+   ],
+   [
+    104,
+    "2026-12-22",
+    "Ivanti suspends ITSM cloud after AI-powered attack; Microsof"
+   ],
+   [
+    107,
+    "2026-12-23",
+    "IMY record wave of AI-driven data intrang: 764 notifications"
+   ],
+   [
+    112,
+    "2026-12-23",
+    "Omaha and Douglas County confirm ransomware attack; INC Rans"
+   ],
+   [
+    113,
+    "2026-12-23",
+    "US AI-driven attacks on state unemployment systems: Kansas t"
+   ],
+   [
+    118,
+    "2026-12-23",
+    "Ivanti takes entire ITSM cloud platform offline after AI-dri"
+   ],
+   [
+    127,
+    "2026-12-24",
+    "Singapore NHG Health: data of ~1.1 million people accessed v"
+   ],
+   [
+    128,
+    "2026-12-24",
+    "PaperCut NG/MF: undisclosed zero-days exploited in targeted "
+   ],
+   [
+    138,
+    "2026-12-24",
+    "PaperCut NG/MF zero-day exploited in AI-built multi-step att"
+   ],
+   [
+    143,
+    "2026-12-26",
+    "IMY: massive increase in Swedish dataintrang reports, AI bla"
+   ],
+   [
+    147,
+    "2026-12-26",
+    "PaperCut NG/MF zero-days under active AI-assisted exploitati"
+   ],
+   [
+    151,
+    "2026-12-26",
+    "Orlando Health confirms ARTEX AI-powered attack forced IT of"
+   ],
+   [
+    158,
+    "2026-12-27",
+    "AI-assisted attack wave hits 50+ Chinese third-party payment"
+   ],
+   [
+    161,
+    "2026-12-27",
+    "PaperCut NG/MF zero-days actively exploited in AI-assisted a"
+   ],
+   [
+    165,
+    "2026-12-27",
+    "AI-powered ARTEX attack forces Orlando Health to take IT sys"
+   ]
+  ],
+  "INCIDENTAL-REVIEW": [
+   [
+    5,
+    "2026-12-15",
+    "Vite dev-server RCE (CVSS 9.1) exploited before CVE publicat"
+   ],
+   [
+    59,
+    "2026-12-18",
+    "Spain: cluster of cyber incidents; interior ministry office "
+   ],
+   [
+    61,
+    "2026-12-18",
+    "South Korea: anti-hacking package after 1,508 personal-data-"
+   ],
+   [
+    114,
+    "2026-12-22",
+    "Azur claims Alberta cyberattack; ~350,000 residents, 500 GB "
+   ],
+   [
+    172,
+    "2026-12-28",
+    "PaperCut NG/MF chained zero-days exploited; CVE-2026-160619 "
+   ]
+  ],
+  "PRODUCT-TARGET": [
+   [
+    6,
+    "2026-12-15",
+    "F5 BIG-IP APM unauthenticated RCE via TMM (VDI profile confi"
+   ],
+   [
+    101,
+    "2026-12-22",
+    "CISA adds two KEVs: ServiceNow AI Platform unsafe reflection"
+   ],
+   [
+    105,
+    "2026-12-22",
+    "Vercel removes 9,100 malicious AI agent skills stealing Wind"
+   ],
+   [
+    116,
+    "2026-12-22",
+    "CISA adds ServiceNow AI Platform CVE-2026-138442 and Apple C"
+   ],
+   [
+    130,
+    "2026-12-24",
+    "ServiceNow AI Platform zero-day CVE-2026-138442 confirmed ex"
+   ],
+   [
+    140,
+    "2026-12-24",
+    "ServiceNow AI Platform zero-day CVE-2026-138442 sandbox esca"
+   ]
+  ],
+  "DEFENDER": [
+   [
+    58,
+    "2026-12-18",
+    "UK DWP: services returning after 26 Nov attack said to be en"
+   ],
+   [
+    70,
+    "2026-12-20",
+    "Norce halts AI-driven attack with AI-based monitoring"
+   ]
+  ],
+  "AGENT-ACTOR": [
+   [
+    168,
+    "2026-12-28",
+    "Wyoming declares state of emergency after AI-assisted cybera"
+   ],
+   [
+    170,
+    "2026-12-29",
+    "CaravanCrawler AI agents breach 37 Uzbek government and bank"
+   ]
+  ]
+ },
+ "counts": {
+  "ATTACK-TOOL": 20,
+  "INCIDENTAL-REVIEW": 5,
+  "PRODUCT-TARGET": 6,
+  "DEFENDER": 2,
+  "AGENT-ACTOR": 2
+ }
+}

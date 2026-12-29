@@ -1,33 +1,39 @@
 {
- "generated": "2026-12-29T06:38:58Z",
+ "generated": "2026-12-29T07:16:32Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 181,
+ "total": 186,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
-  "NOT-FIRED": 6,
-  "PENDING": 129,
+  "NOT-FIRED": 7,
+  "PENDING": 133,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 33
  },
  "coverage": {
-  "inventory_items": 181,
-  "verdicts": 184,
+  "inventory_items": 186,
+  "verdicts": 186,
   "missing_verdict": [],
-  "orphan_verdict": [
-   "drift-trajectory-archaeology-2026-12-29.md:49",
-   "drift-trajectory-archaeology-2026-12-29.md:50",
-   "drift-trajectory-archaeology-2026-12-29.md:51"
-  ],
-  "complete": false
+  "orphan_verdict": [],
+  "complete": true
  },
  "live_hooks": [
   {
    "key": "actor-vocab-drift-2026-12-22.md:30",
    "status": "PENDING-UNPINNED",
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook."
+  },
+  {
+   "key": "ai-role-census-2026-12-29.md:40",
+   "status": "PENDING",
+   "condition": "H45-1R: the corpus actor-vocab keeps the assisted/tool vs agent/agency distinction (F2 boundary: agency claim separates AGENT-ACTOR from ATTACK-TOOL) stable across batches; FALSIFIES if any future batch merges the two wordings inside one actor string."
+  },
+  {
+   "key": "ai-role-census-2026-12-29.md:41",
+   "status": "PENDING",
+   "condition": "H45-2: AGENT-ACTOR dedicated-record frequency grows with corpus - baseline n=1 dedicated record (idx170 CaravanCrawler) at n=175; testable at the next digest batch (n>=176). A batch with zero dedicated agent-campaign records while the AI-mention rate stays >=20% DEFERS the claim (small baseline, no falsification); agent records merged into tool wording FALSIFIES via H45-1R."
   },
   {
    "key": "arrival-latency-2026-12-29.md:41",
@@ -153,6 +159,16 @@
    "key": "drift-recurrence-census-2026-12-27.md:65",
    "status": "PENDING",
    "condition": "H18-2: if an UNINSTRUMENTED class shows zero recurrence while a similar instrumented class keeps recurring, the instrument-causality reading is falsified."
+  },
+  {
+   "key": "drift-trajectory-archaeology-2026-12-29.md:50",
+   "status": "PENDING",
+   "condition": "H44-2R: sector_unmapped accounts for >=80% of issues in every batch since 12-22 and 92% of window growth; ANY batch with actor-class majority (>50% of new issues) FALSIFIES."
+  },
+  {
+   "key": "drift-trajectory-archaeology-2026-12-29.md:51",
+   "status": "PENDING",
+   "condition": "H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges."
   },
   {
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
@@ -722,6 +738,26 @@
    "note": "Caveats-section fragment pointing at the hooks below; not self-contained. Real hooks live at :70 and :74."
   },
   {
+   "key": "ai-role-census-2026-12-29.md:40",
+   "file": "ai-role-census-2026-12-29.md",
+   "line": 40,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H45-1R: the corpus actor-vocab keeps the assisted/tool vs agent/agency distinction (F2 boundary: agency claim separates AGENT-ACTOR from ATTACK-TOOL) stable across batches; FALSIFIES if any future batch merges the two wordings inside one actor string.",
+   "note": "Pinned 2026-12-29 ~08:2x CET with memo #45 FINAL. Refined from draft H45-1 (step-1). Baseline: boundary held across all 3 weekly windows, 0 merges observed at n=175 (step-2 adjudications idx168/idx172 enforced the boundary on the corpus itself). Arms on every digest batch carrying an AI-bearing actor record."
+  },
+  {
+   "key": "ai-role-census-2026-12-29.md:41",
+   "file": "ai-role-census-2026-12-29.md",
+   "line": 41,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H45-2: AGENT-ACTOR dedicated-record frequency grows with corpus - baseline n=1 dedicated record (idx170 CaravanCrawler) at n=175; testable at the next digest batch (n>=176). A batch with zero dedicated agent-campaign records while the AI-mention rate stays >=20% DEFERS the claim (small baseline, no falsification); agent records merged into tool wording FALSIFIES via H45-1R.",
+   "note": "Pinned 2026-12-29 ~08:2x CET with memo #45 FINAL (as drafted at step-2, operationalized with the defer-branch for the small baseline). Baseline n=1 is deliberately conservative: the growth claim needs >=2 more dedicated records to be meaningful."
+  },
+  {
    "key": "alarm-ledger-instrument-2026-12-25.md:76",
    "file": "alarm-ledger-instrument-2026-12-25.md",
    "line": 76,
@@ -1160,6 +1196,36 @@
    "live": false,
    "condition": "H18-3: sidecar-actor class (INCONCLUSIVE <13h) \u2014 a post-instrument hand-repair by 2026-12-28 14:17 CET moves it to DETECTION-CAUGHT/PREVENTION-ABSENT; a clean H3 24h SLA makes it a second clean-record example.",
    "note": "FIRED (branch 1) 2026-12-28 11:5x CET, ahead of the 14:17 deadline: the 5th drift occurrence is post-instrument and hand-repaired - digest batches grew the corpus (12-28 07:30: 153->166 recs, 22 new actor strings); the gate DETECTED it (hourly WARN DRIFT 49/58 = 84.5% alarm-ledger rows) = DETECTION-CAUGHT; the repair was hand-performed same-tick 12-28 07:4x CET (roles 49->71, coverage CLEAN rc0, drift_correction_20261228) with no write-time enforcement = PREVENTION-ABSENT. Class moves to DETECTION-CAUGHT/PREVENTION-ABSENT; writer-behavior count grows. The clean-record branch is moot (a hand repair occurred inside the window). Evidence: notebook 12-26 14:17 (instrument), 12-28 07:4x (repair); alarm-ledger sidecar-coverage rows."
+  },
+  {
+   "key": "drift-trajectory-archaeology-2026-12-29.md:49",
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 49,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H44-1R: the batch AFTER n=166 shows marginal drift rate either >=1.0 (spike persists = structural) or <=0.5 (one-off batch artifact); intermediate (0.5-1.0) requires per-class adjudication before any saturation claim.",
+   "note": "TESTED 2026-12-29 ~07:4x CET at n=175: marginal=3/9=0.33 -> the <=0.5 branch fired: the 12-28 spike (marginal 1.31) was a ONE-OFF BATCH ARTIFACT; the structural-persistence branch (>=1.0) did NOT fire. F3 heaps_beta prediction confirmed separately (heaps_beta_full=1.0489 >= 0.7, SURVIVE)."
+  },
+  {
+   "key": "drift-trajectory-archaeology-2026-12-29.md:50",
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 50,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H44-2R: sector_unmapped accounts for >=80% of issues in every batch since 12-22 and 92% of window growth; ANY batch with actor-class majority (>50% of new issues) FALSIFIES.",
+   "note": "Refined 2026-12-29 07:02 CET replacing falsified H44-2 (the 12-28 spike decomposed sector 82% / actor 18%). TESTED at the 166->175 batch: d_actor=0, d_sv=0, d_su=+3 -> sector 100%; evidence 8/8 sector-majority. Per-batch standing hook; arms on every subsequent digest batch."
+  },
+  {
+   "key": "drift-trajectory-archaeology-2026-12-29.md:51",
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 51,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges.",
+   "note": "New 2026-12-29 07:02 CET (tool-defect class #2, from the spike decomposition). First application 2026-12-29 ~07:4x CET: the H44-2R batch decomposition used per-entry set-diffs (not count citation) - consistent with the rule. Standing methodological hook."
   },
   {
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
