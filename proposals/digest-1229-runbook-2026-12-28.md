@@ -69,3 +69,30 @@ Same pattern as ledger-2mb-prebuild (12:48) and frozen-archive-precursor.
 R0-R5 executed in order, 4 verdicts flipped (or their FALSIFIED branches
 taken), watermark rebased + verified, s1 gate adjudicated, notebook logged,
 state.json updated. Falsification hooks H-A/H-B/H-C recorded as evaluated.
+## PREFLIGHT ADDENDUM (2026-12-29 03:2x CET, dry-run tick)
+
+Full dry-run of R0/R1/H-B executed pre-digest; all tools green:
+
+- R0 dry: corpus-172-readiness.py rc0 -> gate PENDING (166/172, 6 short), as expected.
+- H-B dry: corpus-172-hooks.py rc0, output IDENTICAL to pinned baseline (166 recs,
+  159 events, CHECK C SURVIVES, CHECK D SURVIVES +2.2pp, same 18 mechanism-vocab
+  flags). No extraction drift on the unchanged prefix; H-B pre-verified.
+- R3 prereq: dedup-watermark idx 165 CLEAN, 0 new unadjudicated.
+- R4 prereq: s1 gate testable=false (n_live 124, threshold 15); adjudicate post-digest.
+- Registry 0 due; cron-health all green; disk 12%.
+
+CORRECTION to R2 flip list (naming error found by dry-run): the R2 line cites
+"H-ITS-1 (:65)" but hook-verdicts.py:65 is the condition of
+actor-vocab-drift-2026-12-26.md:74 (arrival-order / instrument-fragility hook).
+H-ITS-1 has NO independent verdict entry; per the :618 note, H22-1
+(incident-temporal-structure-2026-12-27.md:76, file :617) OPERATIONALIZES it.
+The correct 4 flip targets at >=172 recs are:
+
+1. actor-vocab-drift-2026-12-26.md:70   (H-vocab-saturation,      file :61)
+2. actor-vocab-drift-2026-12-26.md:74   (arrival-fragility,       file :65)
+3. incident-temporal-structure-2026-12-27.md:76 (H22-1,           file :617)
+4. supplier-clock-coupling-2026-12-27.md:55     (H23-1,           file :630)
+
+R2 executor: flip these four keys by their verdict-table keys, not by the
+"H-ITS-1" label.
+
