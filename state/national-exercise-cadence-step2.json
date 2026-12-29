@@ -1,0 +1,113 @@
+{
+ "project": "national-exercise-cadence",
+ "step": 2,
+ "shipped_at": "2026-12-29T05:5x CET",
+ "G1_resolution": {
+  "S1_ncsc_arssberattelse": "RESOLVED (partial-path): exercise chapter (pp26-29) captured via search-snippet route after PDF middle-truncation; full 2025 activity timeline with exercise tags extracted verbatim from PDF head+tail",
+  "S2_rib_31277": "PARTIAL: body text extraction returned chapter-summary view only (2009-2025 retrospective, 77pp); OTF/NISÖ key facts already carried in step-1 snippets (S2/S4); chapter-level re-extraction deferred - not blocking"
+ },
+ "exercise_event_count_table_2025": {
+  "ncsc_tagged_events": [
+   {
+    "date": "2025-02-06",
+    "event": "Cyber Challenge 2025",
+    "venue": "Försvarshögskolan Stockholm",
+    "note": "NCSC co-arrangör; dual-tagged övning/kommunikation in årsöversikt"
+   },
+   {
+    "date": "2025-04-03",
+    "event": "Natoövning · Regeringskansliet",
+    "note": "government-level NATO exercise"
+   },
+   {
+    "date": "2025-09-03/04",
+    "event": "Energiövning",
+    "note": "energy sector exercise"
+   },
+   {
+    "date": "2025-10-07/08",
+    "event": "MISP-övning 1",
+    "venue": "FOI cyberanläggning Linköping"
+   },
+   {
+    "date": "2025-10-21",
+    "event": "FOI rapport Ragnarök",
+    "note": "tagged övning in årsöversikt"
+   },
+   {
+    "date": "2025-10-21/22",
+    "event": "MISP-övning 2",
+    "venue": "FOI Linköping"
+   },
+   {
+    "date": "2025-10-23/24",
+    "event": "MISP-övning 3",
+    "venue": "FOI Linköping"
+   },
+   {
+    "date": "2025-12-01/03",
+    "event": "Cyber Coalition 2025",
+    "note": "NATO major exercise, Swedish participation"
+   }
+  ],
+  "ncsc_count_2025": 8,
+  "national_level_2025": [
+   {
+    "event": "Steadfast Duel",
+    "date": "2025-10",
+    "source": "S4 Fro2025/01545",
+    "note": "NATO defence plans"
+   },
+   {
+    "event": "CORE-25 Arctic",
+    "date": "2025-11",
+    "source": "S4",
+    "note": "energy infra protection; hybrid attacks harbours + subsea gas"
+   },
+   {
+    "event": "OTF first activity",
+    "date": "2025-12",
+    "source": "S4+S2",
+    "note": "OTF 2025-2027 series 'den största övningen i modern tid'; national system-overgripande samverkansövning"
+   },
+   {
+    "event": "NISÖ 2025",
+    "date": "within NCSC framework",
+    "source": "S1 sec 12:2",
+    "note": "session count not stated in captured text - gap"
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "finding": "October 2025 = exercise peak: 4 NCSC-tagged events (MISP 1/2/3 + Ragnarök) in Oct + Steadfast Duel also Oct; cadence is clustered, not uniform"
+  },
+  {
+   "id": "F2",
+   "finding": "MISP-övningar = 3rd consecutive year (2023/2024/2025), 3 sessions each documented level, at FOI Linköping with municipalities/regions/state agencies + national MISP reference group - exercise-layer recurrence, direct H33-1 analogue at the national measurement layer"
+  },
+  {
+   "id": "F3",
+   "finding": "INSTRUMENT-INCEPTION: NCSC årsberättelse 2025 is the FIRST annual report under the new FRA mandate - no comparable 2024 NCSC exercise count exists in this instrument; H42-1 (cadence-recurrence coupling) testable only from 2026 onward; 2025 = baseline year"
+  },
+  {
+   "id": "F4",
+   "finding": "H42-2 supplier-exercise gap: captured 2025 exercise-participant lists are agencies/CI operators/MISP-group; suppliers appear in the incident layer (memo#21 ~40% SE) but not in captured exercise documentation - SUPPORTED as absence-in-documentation, falsifiable by 2026 årsberättelse listing supplier participation; T3 instrument-without-data analogue at exercise layer"
+  }
+ ],
+ "hooks_update": {
+  "H42-1": "REFINED: coupling test requires >=2 comparable instrument years; pin as 2026-baseline hook (re-test when NCSC årsberättelse 2026 publishes; F3 instrument-inception is the load-bearing constraint)",
+  "H42-2": "SUPPORTED-absence-in-documentation; falsification condition pinned (supplier participation in 2026 exercise documentation)"
+ },
+ "gaps_remaining": [
+  {
+   "id": "G2",
+   "gap": "OTF 2026-2027 schedule/count still not established (only Dec-2025 first activity)"
+  },
+  {
+   "id": "G3-new",
+   "gap": "NISÖ 2025 session count not in captured text; rib-31277 chapter-level re-extraction pending if needed for memo#42"
+  }
+ ]
+}
