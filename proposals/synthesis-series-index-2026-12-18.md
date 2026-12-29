@@ -609,3 +609,15 @@ class; T5 naming lineage = vocab-drift class. Hooks H41-1R (claim-level
 resolution rule, FP-census re-test) / H40-series consistency (joint
 #40/#41 falsification) pinned at source (:33/:34). Memo:
 proposals/eeg-artifact-lineage-2026-12-29.md. Project CLOSED, DoD MET.
+
+### Memo #42 — national-exercise-cadence (2026-12-29)
+
+Sweden's 2025 exercise cadence as the state measurement layer: 8 NCSC-tagged
+events, October peak clustering (F1), MISP-övningar 3rd consecutive year =
+H33-1 exercise-layer analogue (F2), INSTRUMENT-INCEPTION — årsberättelse 2025
+is first under FRA mandate, no comparable 2024 count, 2025 = baseline year
+only (F3, load-bearing constraint), supplier-exercise gap SUPPORTED as
+absence-in-documentation (F4; memo#21 ~40% SE incident class absent from
+exercise docs). Hooks H42-1R (cadence-recurrence coupling, 2026-baseline) and
+H42-2 (supplier-exercise absence) pinned at source (:36/:37). Memo:
+proposals/national-exercise-cadence-2026-12-29.md. Project CLOSED, DoD MET.

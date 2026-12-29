@@ -1,23 +1,26 @@
 {
- "generated": "2026-12-29T03:31:21Z",
+ "generated": "2026-12-29T05:01:24Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 176,
+ "total": 178,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 2,
-  "PENDING": 128,
+  "PENDING": 130,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 33
  },
  "coverage": {
-  "inventory_items": 176,
-  "verdicts": 176,
+  "inventory_items": 178,
+  "verdicts": 180,
   "missing_verdict": [],
-  "orphan_verdict": [],
-  "complete": true
+  "orphan_verdict": [
+   "national-exercise-cadence-2026-12-29.md:36",
+   "national-exercise-cadence-2026-12-29.md:37"
+  ],
+  "complete": false
  },
  "live_hooks": [
   {
@@ -164,6 +167,16 @@
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
    "status": "PENDING",
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H32-1 (CORE): the artifact/signal distinction in a young measurement domain is settled by protocol-standardization + social replication, not by a single decisive instrument. Tested at pin time against S1-S6: single-instrument branch falsified within the source window (denial persisted 6+ yrs post-1934 confirmation with better equipment - Kornmuller, Davis & Davis 1940 needle-electrode failure, S4); H32-1 SURVIVES, scoped to 'not settled by a single instrument within 6 years' (limitation L1: window ends 1940, settlement-completion unobserved). FIRED if sourced re-reading shows the distinction WAS settled by one decisive instrument within 12 months of confirmation (denial ended field-wide because the replication alone forced conversion); re-read the Davis & Davis 1940 report first as strongest counter-evidence candidate. Anchor: state/eeg-artifact-source-notes.json S4. H32-2 (SCOPE): lab-internal leg is ANALOGUE not instance (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the EEG controversy as a lab INSTANCE (e.g. Kornmuller cited as a gate, 1934 replication as a lab replication event). Verdict note must state which hook died (memo#26 clause 2)."
+  },
+  {
+   "key": "eeg-artifact-lineage-2026-12-29.md:33",
+   "status": "PENDING",
+   "condition": "H41-1R (claim-level resolution rule): a future lab FP adjudication where a DETECTOR-LEVEL self-referential artifact claim is resolved ONLY by an independent instrument (no same-instrument remediation/re-verification path), OR a SIGNAL-LEVEL existence claim resolved only by same-instrument accumulation (no independent apparatus), falsifies the claim-level rule; either class shows mechanism choice is instrument-availability-driven, not claim-level-driven. Current evidence: 14/14 specimens consistent (10 same-instrument all detector-level; 4 independent all signal-level-or-adjudication-layer). Re-test at every FP census."
+  },
+  {
+   "key": "eeg-artifact-lineage-2026-12-29.md:34",
+   "status": "PENDING",
+   "condition": "H40-series consistency: if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) - e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication - memos #40 and #41 are jointly falsified and must be re-adjudicated together, not independently."
   },
   {
    "key": "eeg-legitimation-history-2026-12-27.md:32",
@@ -1161,6 +1174,26 @@
    "live": true,
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H32-1 (CORE): the artifact/signal distinction in a young measurement domain is settled by protocol-standardization + social replication, not by a single decisive instrument. Tested at pin time against S1-S6: single-instrument branch falsified within the source window (denial persisted 6+ yrs post-1934 confirmation with better equipment - Kornmuller, Davis & Davis 1940 needle-electrode failure, S4); H32-1 SURVIVES, scoped to 'not settled by a single instrument within 6 years' (limitation L1: window ends 1940, settlement-completion unobserved). FIRED if sourced re-reading shows the distinction WAS settled by one decisive instrument within 12 months of confirmation (denial ended field-wide because the replication alone forced conversion); re-read the Davis & Davis 1940 report first as strongest counter-evidence candidate. Anchor: state/eeg-artifact-source-notes.json S4. H32-2 (SCOPE): lab-internal leg is ANALOGUE not instance (memo#31 F31-2 typing); FIRED if any future memo/notebook line treats the EEG controversy as a lab INSTANCE (e.g. Kornmuller cited as a gate, 1934 replication as a lab replication event). Verdict note must state which hook died (memo#26 clause 2).",
    "note": "Pinned manually at memo#32 ship 16:0x CET; H32-1 CORE / H32-2 SCOPE on one section-block key per memo#28/#29/#30/#31 precedent."
+  },
+  {
+   "key": "eeg-artifact-lineage-2026-12-29.md:33",
+   "file": "eeg-artifact-lineage-2026-12-29.md",
+   "line": 33,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H41-1R (claim-level resolution rule): a future lab FP adjudication where a DETECTOR-LEVEL self-referential artifact claim is resolved ONLY by an independent instrument (no same-instrument remediation/re-verification path), OR a SIGNAL-LEVEL existence claim resolved only by same-instrument accumulation (no independent apparatus), falsifies the claim-level rule; either class shows mechanism choice is instrument-availability-driven, not claim-level-driven. Current evidence: 14/14 specimens consistent (10 same-instrument all detector-level; 4 independent all signal-level-or-adjudication-layer). Re-test at every FP census.",
+   "note": "Pinned at source 2026-12-29 by eeg-artifact-lineage step 3 (memo#41 \u00a75). Refined from draft H41-1, which step-2 PARTIALLY FALSIFIED on the lab side (same-instrument remediation dominates FA-event resolution); the refinement is the finding. Live."
+  },
+  {
+   "key": "eeg-artifact-lineage-2026-12-29.md:34",
+   "file": "eeg-artifact-lineage-2026-12-29.md",
+   "line": 34,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H40-series consistency: if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) - e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication - memos #40 and #41 are jointly falsified and must be re-adjudicated together, not independently.",
+   "note": "Pinned at source 2026-12-29 by eeg-artifact-lineage step 3 (memo#41 \u00a75). Cross-memo coupling hook; live."
   },
   {
    "key": "eeg-legitimation-history-2026-12-27.md:31",

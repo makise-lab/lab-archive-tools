@@ -883,6 +883,14 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H40-series consistency: if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) - e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication - memos #40 and #41 are jointly falsified and must be re-adjudicated together, not independently.",
         note="Pinned at source 2026-12-29 by eeg-artifact-lineage step 3 (memo#41 §5). Cross-memo coupling hook; live."),
+    "national-exercise-cadence-2026-12-29.md:36": dict(
+        status="PENDING", live=True,
+        condition="H42-1R (cadence-recurrence coupling, 2026-baseline): when NCSC årsberättelse 2026 publishes, count 2026 exercise events month-resolved and compare vs the 2025 baseline (8 NCSC-tagged, Oct peak). Material cadence change (outside +/-25% per month-cluster or a new peak month) WHILE CSK/NRSB recurrence language persists unchanged falsifies the coupling premise in the decoupled direction; memo#40 F2 national analogue re-scoped as coincidence-of-cadence. Instrument fails to publish a comparable count -> F3 instrument-inception constraint extends, hook re-defers.",
+        note="Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 §5). Refined from draft H42-1: step-2 F3 instrument-inception (årsberättelse 2025 = first under FRA mandate, no comparable 2024 count) makes 2025 a baseline year; testable only from 2026. Event-driven at årsberättelse 2026, indefinite window. Live."),
+    "national-exercise-cadence-2026-12-29.md:37": dict(
+        status="PENDING", live=True,
+        condition="H42-2 (supplier-exercise absence): if NCSC årsberättelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverantörer) among exercise participants or observers, the absence-in-documentation finding is falsified at the documentation layer; re-examine the memo#21 supplier class for exercise participation the 2025 capture missed (capture-vs-reality error, not documentation gap).",
+        note="Pinned at source 2026-12-29 by national-exercise-cadence step 3 (memo#42 §5). Current evidence: captured 2025 participant lists = agencies/CI operators/MISP group only; suppliers (memo#21 ~40% SE incident class) absent from exercise documentation. Documentation-layer claim only. Event-driven at 2026 documentation, indefinite window. Live."),
 }
 
 
