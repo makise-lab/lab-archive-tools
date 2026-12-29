@@ -2,7 +2,8 @@
 """Validate incidents.jsonl against the digest Step 2b schema.
 
 Stdlib only. Checks: required fields, date format/validity, non-empty
-title/summary/category, list-of-string typing for list fields, URL shape
+title/summary/category, closed category vocabulary, list-of-string typing
+for list fields, URL shape
 for sources, CVE id shape, duplicate (date,title) pairs, and equality of
 the canonical copy vs the site copy. Exit 0 = clean, 1 = issues found.
 """
@@ -27,6 +28,14 @@ REQUIRED = ["date", "category", "title", "actors", "sector",
 LIST_FIELDS = ["actors", "sector", "countries", "cve_ids", "sources"]
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d+$")
+
+# Closed category vocabulary (category-axis-census memo#50; enforcement-layer-
+# audit memo#52 F4 latent gap): the digest prompt pins category as a closed
+# choice and the field shows zero drift 0/175 WITHOUT a build gate. This gate
+# is the optional-insurance layer - a category outside the closed vocab
+# signals prompt regression before it becomes vocab drift. Alarm-nonfatal via
+# the build-archive.py validate wiring (memo#52 F2 convention).
+CATEGORY_VOCAB = {"vuln", "government", "sweden"}
 
 # Advisory near-duplicate heuristic: catches the same event recorded twice
 # from different sources (aggregator vs primary press release) where the
@@ -101,6 +110,9 @@ def check(path):
             v = rec.get(key)
             if not isinstance(v, str) or not v.strip():
                 issues.append(f"{tag}: field '{key}' not a non-empty string")
+        cat = rec.get("category")
+        if isinstance(cat, str) and cat.strip() and cat not in CATEGORY_VOCAB:
+            issues.append(f"{tag}: category outside closed vocab: {cat!r}")
         for key in LIST_FIELDS:
             v = rec.get(key)
             if not isinstance(v, list):
