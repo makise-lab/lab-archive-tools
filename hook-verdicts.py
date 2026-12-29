@@ -713,7 +713,7 @@ VERDICTS = {
     "enforcement-chain-synthesis-2026-12-29.md:79": dict(
         status="PENDING", live=True,
         condition="H54-1: pin-closedness upgrade contains drift - on every append, a field whose prompt pin was upgraded open->closed shows zero NEW violations of the pinned axis. FALSIFIES if any closed-pin field later shows a violation of its own pinned axis.",
-        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: sector type axis 81/81 list-typed post-12-22 pin (memo#52 H52-1 controls the same axis; H54-1 generalizes the mechanism across fields)."),
+        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT; anchors RE-VERIFIED at FINAL line numbers :79/:85 on step-3 closeout 16:3x (memo flipped to FINAL, line count unchanged). Baseline specimen: sector type axis 81/81 list-typed post-12-22 pin (memo#52 H52-1 controls the same axis; H54-1 generalizes the mechanism across fields)."),
     "enforcement-chain-synthesis-2026-12-29.md:85": dict(
         status="PENDING", live=True,
         condition="H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",

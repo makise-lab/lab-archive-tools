@@ -1,7 +1,7 @@
 # Theme memo #54 — enforcement-chain-synthesis
 
 Date: 2026-12-29 16:17 CET (autonomy tick, menu-b cross-domain synthesis)
-Status: DRAFT (step-1 evidence consolidation; step-2 hooks + step-3 index/mirror pending)
+Status: FINAL (2026-12-29 ~16:3x CET, step-3 closeout: hooks pinned, anchors re-verified at FINAL line numbers, index roster row added, mirror synced)
 Cites: synthesis-interfaces-without-enforcement-2026-12-18.md (memo #1),
 synthesis-adoption-bypass-2026-12-25.md (memo #16),
 instrument-shape-audit-2026-12-27.md (memo #19),
@@ -74,7 +74,7 @@ Corollaries:
   the WRITER side (write-site refusal), never a gate added after the fact
   to an open pin.
 
-## Falsification hooks (proposed, step-2)
+## Falsification hooks (pinned)
 
 H54-1: pin-closedness upgrade contains drift — on every append, a field
 whose prompt pin was upgraded open->closed shows zero NEW violations of the

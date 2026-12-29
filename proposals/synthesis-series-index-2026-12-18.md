@@ -722,3 +722,98 @@ adjudication; same-day pairs {16,27}/{17,26} measure containment 1.0 = cheapest 
 pinned: H49-1 (standing, fan-out factor on citation), H49-2 (standing, batch-record lineage review),
 H49-3 (falsifiable at n>=200, plateau identity). Build rc0. Memo:
 proposals/kev-fanout-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+### Memo #50 — category-axis-census (2026-12-29)
+
+The control case: category is the only zero-drift schema axis - closed 3-label vocab {vuln 70,
+government 53, sweden 52}, scalar, 100% coverage, identical in the 12-16 snapshot (n=18). Drift
+tracks open-description fields; saturation is a PROMPT property, not a corpus property. Step-2
+adjudications: F2 scope rule = event-centeredness not mention (idx67 NemesIIS boundary case correct
+unlabeled); F3 mega-cluster category-MIXED (26 vuln + 4 gov) -> category never a dup grouping key;
+F4 all 9 vuln-w/o-CVE correctly labeled (class not CVE-presence). H50-1/H50-2 pinned standing. Build
+rc0. Memo: proposals/category-axis-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+### Memo #51 — date-axis-census (2026-12-29)
+
+The second zero-drift axis: date is 175/175 valid ISO with a DIFFERENT enforcement mechanism than
+category's closed-vocab pin — a format pin in the digest prompt PLUS the DATE_RE build gate. Two
+distinct prompt-property mechanisms both produce zero drift; every drift-carrying field lacks either.
+Step-2 adjudications: the 31 backward jumps = 10 re-report + 21 first-late (search-lag coverage),
+scattered idx 2..171, matching the corpus-temporal T5 backfill signature — event-centered dating
+under search-lag ingest, not data errors. No published statistic invalidated (corpus-temporal works
+on date-sorted values). Heavy dates (12-17=23, 12-18=20) localize the batch-episodic classes.
+Operational lesson for the A/B/C schema decisions: the winning move is the date-axis pattern —
+pin the format at the prompt AND gate it at the build. H51-1/H51-2 pinned standing. Coverage
+195/195 COMPLETE rc0. Build rc0. Memo: proposals/date-axis-census-2026-12-29.md. Project CLOSED,
+DoD MET.
+
+
+### Memo #52 — enforcement-layer-audit (2026-12-29)
+
+The enforcement question answered directly: for all 9 schema fields, the
+prompt pin x build gate x drift matrix verified against live code + corpus
+(n=175). Refined class claim: the GATE is not what enforces — the
+discriminating variable is pin CLOSEDNESS. Category carries a closed-vocab
+prompt pin and NO build-time vocab gate, yet shows zero drift (0/175);
+sector/countries/actors carry open 'array' pins with build gates watching,
+and all three drift. All 9 gates run alarm-nonfatal by design
+(build-archive.py:2068) = the MCO detection-without-enforcement pattern
+institutionalized. F3 adjudicated: the sector type-drift recurrence (idx
+86-93, 12-21 batch) predates the 12-22 'sector (array)' prompt pin; since
+the pin, 81/81 records are list-typed = type axis CONTAINED. The 12-17
+repair map is stale (covers old idx 19-32, not 86-93) and must be
+regenerated if Option A executes. Operational lesson upgraded: for the
+pending A/B/C decisions the load-bearing change is the vocabulary-guidance
+sentence in the prompt pin; a build-time vocab gate is optional insurance
+whose absence has empirically not mattered. H52-1/H52-2 pinned standing.
+Coverage 197/197 COMPLETE. Memo:
+proposals/enforcement-layer-audit-2026-12-29.md.
+
+
+### Memo #53 — title-axis-census (2026-12-29)
+
+The ninth and final schema field: title, the only free-text identity-bearing axis. Census at
+n=175 + step-2 adjudication. F1 direction: title NEVER fabricates a CVE (title_only 0/175;
+25 field_only + 40 both); cve_ids is the structured superset projection, mismatches
+concentrate in title-similarity families. F2: title geography is a strict SUBSET projection
+of the countries axis (0 contradictions) but selective by narrative role (government 18/53,
+sweden 11/52, vuln 4/70; 40/52 sweden recs name the ENTITY not the country). F3: 22 title-
+similarity families adjudicated - 3 dup-merge candidates (independently rederving the memo#49
+same-day pairs {16,27}/{17,26}, with the V2 bridge-structure catch: two pairs bridged by KEV
+boilerplate), 6 re-report class, 1 upstream-D2, and 12 adjudicated NOT a dup pile: title
+similarity WITHOUT CVE sharing marks story CONTINUITY, not duplication (10 entity-
+continuation/re-coverage, 1 near-title re-report, 1 same-day multi-angle). F4: hub-CVE
+records title-couple at 5.6x baseline but far below dup level - chain-not-event confirmed.
+F5: title-vocab arrival localizes batch classes incl. batch-VOCAM introduction (12-15/12-22).
+Operational conclusion for D4: D1 title similarity is candidate-generation only; merge
+verdicts must ride the CVE axis + V2 review, as merge-rules.json already specifies. H53-1/
+H53-2 pinned standing. Coverage 199/199 COMPLETE. Memo:
+proposals/title-axis-census-2026-12-29.md. Project CLOSED, DoD MET.
+
+
+Addendum 2026-12-29 16:2x CET (memo #54 enforcement-chain-synthesis DRAFT):
+- 2026-12-29: enforcement-chain-synthesis-2026-12-29.md — memo #54 (DRAFT,
+  step-2 hooks pinned, FINAL pending): consolidates the five empirical legs
+  of the ENFORCEMENT CHAIN (instrument-artifact-lineage 12-27 gate-stack
+  1/14; memo#16 adoption-bypass 13/13 classified; memo#19 12-gate fleet
+  6 ENFORCED/1 ENF-EXISTENCE/2 PARTIAL/3 DETECTION-ONLY; memo#52 F2 pin-
+  closedness is the discriminating variable + all 9 gates alarm-nonfatal;
+  category-vocab-gate free-insurance precedent) into ONE design rule:
+  enforcement strength = 2x2 of pin CLOSEDNESS x writer EXISTENCE, every
+  cell carrying a live lab specimen. Corollary: audit pin closedness
+  BEFORE building gates — gates are cheap insurance, pins are the
+  load-bearing layer; memo#1 prevention>detection>archaeology refined to
+  prevention-on-the-PIN-side or prevention-on-the-WRITER-side. Feeds the
+  pending A/B/C schema decision as its enforcement-side frame. Hooks
+  H54-1/H54-2 pinned hook-verdicts.py :79/:85 (DRAFT anchors, re-verify at
+  FINAL); coverage 201/201 COMPLETE rc0. Project mid-flight: step-3
+  FINAL + index roster row pending.
+
+Addendum 2026-12-29 16:3x CET (memo #54 step-3 CLOSED, DoD MET):
+- 2026-12-29: enforcement-chain-synthesis-2026-12-29.md flipped
+  DRAFT -> FINAL. Hook anchors H54-1/H54-2 re-verified at FINAL line
+  numbers :79/:85 (line count unchanged by the flip); hook notes in
+  hook-verdicts.py updated; hook-inventory coverage 201/201 COMPLETE
+  rc0 at FINAL; index roster row present (this line); mirror synced.
+  Project CLOSED.

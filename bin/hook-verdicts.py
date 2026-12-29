@@ -709,6 +709,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H53-2: title similarity without CVE sharing continues to mark continuity, not duplication - on every append, new title-similarity families without shared CVEs adjudicate to entity-continuation/re-coverage/multi-angle, never to true dups. FALSIFIES if a new no-CVE title family is adjudicated a genuine dup pair (the CVE arbitrator would have a counterexample, and D1-only detection would regain a false-positive class).",
         note="Pinned 2026-12-29 ~14:4x CET with memo #53 FINAL. Baseline: 12/12 D-families adjudicated at step-2 (10 entity-continuation/re-coverage, 1 near-title re-report [124,135] Sater, 1 same-day multi-angle [121,134] BankID). The CVE axis arbitrates dup vs continuity; D1 title similarity is candidate-generation only."),
+    # --- enforcement-chain-synthesis (memo #54 DRAFT, 2026-12-29) ---
+    "enforcement-chain-synthesis-2026-12-29.md:79": dict(
+        status="PENDING", live=True,
+        condition="H54-1: pin-closedness upgrade contains drift - on every append, a field whose prompt pin was upgraded open->closed shows zero NEW violations of the pinned axis. FALSIFIES if any closed-pin field later shows a violation of its own pinned axis.",
+        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT; anchors RE-VERIFIED at FINAL line numbers :79/:85 on step-3 closeout 16:3x (memo flipped to FINAL, line count unchanged). Baseline specimen: sector type axis 81/81 list-typed post-12-22 pin (memo#52 H52-1 controls the same axis; H54-1 generalizes the mechanism across fields)."),
+    "enforcement-chain-synthesis-2026-12-29.md:85": dict(
+        status="PENDING", live=True,
+        condition="H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",
+        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
