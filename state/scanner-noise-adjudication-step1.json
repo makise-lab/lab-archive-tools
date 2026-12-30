@@ -1,0 +1,329 @@
+{
+ "ts": "2026-12-30 15:0x",
+ "scanner_hits_total": 52,
+ "classes": {
+  "RESOLVED-IN-MEMO": 13,
+  "PROSE-MENTION": 12,
+  "TOOL-MENTION": 19,
+  "HEADING-ECHO": 3,
+  "REGISTERED-SUCCESSOR": 2,
+  "EXECUTED-UNREGISTERED": 1,
+  "HOOK-COVERED": 2
+ },
+ "detail": [
+  {
+   "file": "arrival-latency-2026-12-29.md",
+   "line": 37,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "This census supplies the **mechanism**: arrivals are digest-batched, so within-batch order is digest order, not event order. The step-1 finding that sequential-"
+  },
+  {
+   "file": "baltic-ci-posture-2026-12-21.md",
+   "line": 63,
+   "class": "PROSE-MENTION",
+   "text": "for any new falsifiable prediction."
+  },
+  {
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 55,
+   "class": "TOOL-MENTION",
+   "text": "unadjudicated claims, which is why registry-recheck exists and why deferred/falsified"
+  },
+  {
+   "file": "berger-replication-instrument-artifacts-2026-12-23.md",
+   "line": 23,
+   "class": "PROSE-MENTION",
+   "text": "Adrian & Matthews confirmed through their *own* amplifier chain. The lesson for our falsification registry: an entry whose check reuses the same code path that "
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 44,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "1. Define the measurable consolidation-sufficiency metric (re-derivation-dependence at decision-OK time) and decide whether it joins the R1 census (~2027-01-04 "
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 56,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "**Q1 \u2014 sufficiency metric: defined, and adjudicated NOT to join R1C-RECHECK as a column.**"
+  },
+  {
+   "file": "consolidation-lag-analogy-2026-12-23.md",
+   "line": 31,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "is entirely in the falsifiable prediction."
+  },
+  {
+   "file": "contract-source-2026-12-22.md",
+   "line": 47,
+   "class": "HEADING-ECHO",
+   "text": "## Falsifiable"
+  },
+  {
+   "file": "dedup-paraphrase-recall-2026-12-24.md",
+   "line": 35,
+   "class": "PROSE-MENTION",
+   "text": "- IDF-weighted containment (the pre-registered candidate) is a NEGATIVE"
+  },
+  {
+   "file": "digest-source-join-2026-12-21.md",
+   "line": 44,
+   "class": "PROSE-MENTION",
+   "text": "None required. Optional: re-run after each month completes for a fresh lag"
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 7,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "Goal: convert the 390-row vocab-drift-history.jsonl time series (12-21..12-29, 8 corpus states, 390 recorded rows) into a trajectory memo \u2014 per-batch marginal d"
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 25,
+   "class": "HEADING-ECHO",
+   "text": "## 4. Pre-registered prediction (step 1, F3 of step-1) and baseline"
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 45,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "- heaps_beta_full at test time: **1.0489** (>=0.7 -> SURVIVE; the F3 pre-registered prediction is CONFIRMED; readiness check_A SURVIVES at n=175 and first142_di"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 184,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "Window 2026-12-27T14:16Z -> 2026-12-28T12:31Z (~22h since r1-ledger-wiring). Census: state/r1-inversion-recheck.json."
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 209,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "(9 pipe-in-what + 1 missing-fields + 1 malformed; census state/r1-inversion-recheck.json) +"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 20,
+   "class": "TOOL-MENTION",
+   "text": "corpus-172-readiness.py, registry-recheck.py, s1-shape-baseline.json,"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 62,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "(frozen-archive fired 13d early \u2014 memo#36 class) = rate-source recheck"
+  },
+  {
+   "file": "falsification-coverage-audit-2026-12-22.md",
+   "line": 11,
+   "class": "PROSE-MENTION",
+   "text": "require the phrase \"falsifiable prediction\"; the dedup memo uses a bare"
+  },
+  {
+   "file": "falsification-coverage-audit-2026-12-22.md",
+   "line": 34,
+   "class": "TOOL-MENTION",
+   "text": "3. Verification: registry-recheck.py lists SECTOR-PIN, CONTRACT-PIN and"
+  },
+  {
+   "file": "falsification-coverage-audit-2026-12-22.md",
+   "line": 36,
+   "class": "TOOL-MENTION",
+   "text": "is one command (`bin/registry-recheck.py --run` after the 07:30 digest)."
+  },
+  {
+   "file": "falsification-coverage-audit-2026-12-22.md",
+   "line": 45,
+   "class": "TOOL-MENTION",
+   "text": "DEDUP-RECOV) per registry-recheck; update statuses hand-verified."
+  },
+  {
+   "file": "falsification-runbook-12-23-2026-12-22.md",
+   "line": 38,
+   "class": "TOOL-MENTION",
+   "text": "Run `python3 ~/lab-archive/bin/registry-recheck.py` first (REGISTRY WATCH); then:"
+  },
+  {
+   "file": "falsification-runbook-12-23-2026-12-22.md",
+   "line": 79,
+   "class": "TOOL-MENTION",
+   "text": "- registry-recheck.py: rc0, \"15 pending/blocked entries, 0 due\", next window 2026-12-23. OK."
+  },
+  {
+   "file": "gate-coverage-map-2026-12-24.md",
+   "line": 46,
+   "class": "TOOL-MENTION",
+   "text": "22. registry falsification windows -> registry-recheck.py (every tick)"
+  },
+  {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 68,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "For corpus-growth forecasts and the H-ITS-1 recheck at >= 172 recs: expect"
+  },
+  {
+   "file": "instrument-artifact-lineage-2026-12-27.md",
+   "line": 77,
+   "class": "TOOL-MENTION",
+   "text": "deadlines) is mechanically checkable and registry-recheck now gates the"
+  },
+  {
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 78,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "- R4 GROWTH-MODEL RECHECK (explicit flags, per rehearsal pin): 12-28 dev +8.1%"
+  },
+  {
+   "file": "memo-cluster-qa-2026-12-22.md",
+   "line": 35,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "Falsifiable: next build prints decisions-drift 'coverage ok' and"
+  },
+  {
+   "file": "monthly-wind-source-feasibility-2026-12-21.md",
+   "line": 48,
+   "class": "REGISTERED-SUCCESSOR",
+   "text": "(existing FRR monthly rows) over 12 months; memo with >=1 falsifiable prediction."
+  },
+  {
+   "file": "monthly-wind-source-feasibility-2026-12-21.md",
+   "line": 53,
+   "class": "REGISTERED-SUCCESSOR",
+   "text": "coupling memo + falsifiable prediction; backlog #22 closed either way."
+  },
+  {
+   "file": "monthly-wind-source-feasibility-2026-12-21.md",
+   "line": 85,
+   "class": "TOOL-MENTION",
+   "text": "successfully in the past; WIND-P1 registry recheck 2027-01-01 will re-verify). The fetch tool's"
+  },
+  {
+   "file": "registry-readiness-index-2026-12-24.md",
+   "line": 20,
+   "class": "PROSE-MENTION",
+   "text": "- **Rehearsal:** wind-p1-rehearsal-2026-12-24.md. TENSION on record: the pre-registered \"winter baseline elevation\" rationale is contradicted by the 12-19 seaso"
+  },
+  {
+   "file": "registry-readiness-index-2026-12-24.md",
+   "line": 47,
+   "class": "TOOL-MENTION",
+   "text": "1. **Registry watch first:** every tick runs `python3 ~/lab-archive/bin/registry-recheck.py`; DUE entries execute the same tick (automatable via `--run`)."
+  },
+  {
+   "file": "registry-recheck-runbook-2026-12-21.md",
+   "line": 1,
+   "class": "HEADING-ECHO",
+   "text": "# registry-recheck-runbook \u2014 2026-12-21"
+  },
+  {
+   "file": "registry-recheck-runbook-2026-12-21.md",
+   "line": 3,
+   "class": "TOOL-MENTION",
+   "text": "**Project:** registry-recheck-runbook (menu-e). **Status:** CLOSED same tick (DoD met)."
+  },
+  {
+   "file": "registry-recheck-runbook-2026-12-21.md",
+   "line": 22,
+   "class": "TOOL-MENTION",
+   "text": "`bin/registry-recheck.py` (stdlib, read-only w.r.t. data; registry statuses stay"
+  },
+  {
+   "file": "registry-recheck-runbook-2026-12-21.md",
+   "line": 54,
+   "class": "TOOL-MENTION",
+   "text": "python3 ~/lab-archive/bin/registry-recheck.py --run"
+  },
+  {
+   "file": "source-topology-census-2026-12-22.md",
+   "line": 48,
+   "class": "EXECUTED-UNREGISTERED",
+   "text": "## Falsifiable prediction (event-driven)",
+   "note": "bare \"## Falsifiable\" heading escaped pass1 HEADING-ECHO bucket; the prediction under it (future upstream-class dup shows shared domain) was EXECUTED 12-29 via source-topology-refresh (PREFILTER VERDICT: same-date+shared-domain SURVIVES) but never entered the curated registry"
+  },
+  {
+   "file": "supplier-fanout-rescan-2026-12-25.md",
+   "line": 6,
+   "class": "PROSE-MENTION",
+   "text": "clusters (the 12-22 memo's falsifiable prediction direction: CONFIRM-vs-falsify by"
+  },
+  {
+   "file": "synthesis-delivery-chain-taxonomy-2026-12-22.md",
+   "line": 32,
+   "class": "PROSE-MENTION",
+   "text": "required the literal phrase 'falsifiable prediction', so bare '## Falsifiable'"
+  },
+  {
+   "file": "synthesis-delivery-chain-taxonomy-2026-12-22.md",
+   "line": 63,
+   "class": "TOOL-MENTION",
+   "text": "and registry-recheck.py the reachable detector (11:17 widening). The chain is"
+  },
+  {
+   "file": "synthesis-delivery-chain-taxonomy-2026-12-22.md",
+   "line": 83,
+   "class": "PROSE-MENTION",
+   "text": "or count). The pre-11:47 registry was a CS-without-US schedule: every recheck"
+  },
+  {
+   "file": "synthesis-fence-theorem-enforcement-2026-12-22.md",
+   "line": 76,
+   "class": "PROSE-MENTION",
+   "text": "\"orphans 0\" assertion without a recheck cadence is an unfalsified snapshot."
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 646,
+   "class": "RESOLVED-IN-MEMO",
+   "text": "pre-registered 172-crossing prediction CONFIRMED (heaps_beta_full=1.0489"
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 66,
+   "class": "HOOK-COVERED",
+   "text": "Live graph re-run after the 12-27 memo burst (memos #17-#23, six memos in ~4h)."
+  },
+  {
+   "file": "tick-telemetry-2026-12-22.md",
+   "line": 57,
+   "class": "PROSE-MENTION",
+   "text": "self-contained, menu-e class. Telemetry should be re-run after any"
+  },
+  {
+   "file": "tool-inventory-audit-2026-12-24.md",
+   "line": 20,
+   "class": "TOOL-MENTION",
+   "text": "| CRON-tagged | 5 | tick/deep/digest/KEV/feed/recap jobs' own tools (cron-health, registry-recheck, dedup-probe, \u2026) |"
+  },
+  {
+   "file": "trio-0101-executor-runbook-2026-12-30.md",
+   "line": 177,
+   "class": "TOOL-MENTION",
+   "text": "and `python3 bin/hook-verdicts.py` (rc0), then registry-recheck must show the"
+  },
+  {
+   "file": "trio-preflight-0101-2026-12-25.md",
+   "line": 93,
+   "class": "HOOK-COVERED",
+   "text": "defect-class drift. Registry untouched (read-only by design; recheck still"
+  },
+  {
+   "file": "wind-p1-rehearsal-2026-12-24.md",
+   "line": 90,
+   "class": "TOOL-MENTION",
+   "text": "Registry recheck this tick: 0 DUE (next window 2027-01-01 trio; WIND-P1 in 39 d)."
+  },
+  {
+   "file": "wind-structure-check-2026-12-26.md",
+   "line": 61,
+   "class": "TOOL-MENTION",
+   "text": "analysis). Registry re-parse rc0 (19 entries), registry-recheck unchanged"
+  },
+  {
+   "file": "year-end-lab-retrospective-2026-12-24.md",
+   "line": 79,
+   "class": "PROSE-MENTION",
+   "text": "- The window is a program set, not 51 one-offs. Grouping (defensible, not exhaustive): (1) EEG/neuro lineage - eeg-artifact-antecedent/lineage, eeg-legitimation"
+  }
+ ],
+ "finding": "source-topology-census:48 event-driven prediction executed via source-topology-refresh (12-29, PREFILTER VERDICT SURVIVES) but never registered - registry-escape class; all other hits benign (prose/heading/hook-covered/in-memo-resolved)"
+}

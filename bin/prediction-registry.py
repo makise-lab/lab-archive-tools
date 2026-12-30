@@ -236,6 +236,15 @@ REGISTRY = [
         "check": "python3 bin/hook-lifecycle-census.py --today 2027-01-20 (or later); compare B_aging spreads + resolved-shape discrimination vs the 2026-12-27 UNMEASURABLE baseline (state/hook-lifecycle-census.json); adjudicate S2 retirement per backlog #62",
         "status": "PENDING",
     },
+    {
+        "id": "SRC-TOPO-DUP",
+        "statement": "Any FUTURE upstream-class duplication (KEV-style re-listing) will show a shared source domain; any RE-COVERAGE pair will not. EXECUTED 2026-12-29 via source-topology-refresh (new-window idx94-174 adjudication): PREFILTER VERDICT same-date+shared-domain SURVIVES at scale for the upstream class, CVE-overlap channel arbitrates. Registered retroactively 2026-12-30 by scanner-noise-adjudication - the prediction lived in the memo only (bare '## Falsifiable' heading escaped the scanner phrase patterns); same registration-gap class as the 12-22 dedup-at-ingest escape.",
+        "source": "proposals/source-topology-census-2026-12-22.md:48; execution evidence state/source-topology-refresh-step2.json + notebook 2026-12-29 10:31 CET",
+        "deadline": "2026-12-29",
+        "deadline_note": "event-driven ('next digest batch that appends new recs'); executed 12-29 at n=175",
+        "check": "python3 bin/prediction-registry.py --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print([e for e in d[\"registry\"] if e[\"id\"]==\"SRC-TOPO-DUP\"])' - must show RESOLVED",
+        "status": "RESOLVED",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.
