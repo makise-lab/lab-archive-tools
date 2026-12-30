@@ -1,0 +1,14 @@
+{
+ "ts": "2026-12-30 15:2x",
+ "project": "scanner-noise-adjudication step-2",
+ "change": "prediction-registry.py: benign demotion layer (TOOL_MENTION generic rule restricted to non-strict-form lines + BENIGN_LINES exact (file,prefix60) whitelist for 15 PROSE/HEADING hits); scan() returns (hits, demoted); summary line + --json gain benign_demoted keys; demoted hits counted/printed, never dropped",
+ "backup": "bin/prediction-registry.py.bak-20261230T1516",
+ "verification": {
+  "conservation": "42 signal + 42 demoted = 84 baseline total hits",
+  "uncurated": "52 -> 18 (exactly the 18 genuine-class hits; set-equality verified)",
+  "demoted_set_equals_adjudicated_34": true,
+  "regression_set_13_RESOLVED_IN_MEMO_all_visible": true,
+  "downstream": "registry-recheck rc0 format unchanged; event-horizon text-parse sim 13 check lines; build-archive --json sim drift=18"
+ },
+ "artifact": "state/scanner-noise-adjudication-step2.json"
+}

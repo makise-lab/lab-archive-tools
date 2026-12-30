@@ -262,27 +262,71 @@ PATTERNS = [
 # Lines already represented by the curated set (source file must match).
 CURATED_SOURCES = {e["source"] for e in REGISTRY}
 
+# --- Benign demotion layer (2026-12-30, scanner-noise-adjudication step-2) ---
+# The 15:0x census (state/scanner-noise-adjudication-step1.json) adjudicated
+# all 52 uncurated hits: 19 TOOL-MENTION + 12 PROSE-MENTION + 3 HEADING-ECHO
+# benign; 18 genuine kept visible (13 RESOLVED-IN-MEMO regression set, 2
+# REGISTERED-SUCCESSOR, 2 HOOK-COVERED, 1 EXECUTED-UNREGISTERED->SRC-TOPO-DUP).
+# Demoted hits are COUNTED AND PRINTED SEPARATELY, never silently dropped.
+# Rule 1 (generic): tool-name mentions demote ONLY non-prediction-form lines;
+# strict forms (- P#: bullet, ## heading, Falsifiable: label) stay visible so
+# the 12-22 bare-heading escape class keeps firing even when a tool is named.
+TOOL_MENTION = re.compile(
+    r"registry[- ]?recheck|prediction[- ]registry|cron[- ]health|"
+    r"hook[- ]verdicts|dedup[- ]probe|falsification[- ]board|"
+    r"hook-inventory|binder-refresh|[A-Za-z0-9_-]+\.py\b", re.I)
+STRICT_FORM = re.compile(
+    r"^\s*-?\s*\**P\d+\s*:|^\s*#+|^\s*\**falsifiable\**\s*:", re.I)
+# Rule 2 (exact): (basename, stripped-line prefix 60) pairs adjudicated
+# PROSE-MENTION / HEADING-ECHO in the census. Keyed on text prefix, not line
+# number: a memo edit makes a stale entry fail visibly (the hit resurfaces).
+BENIGN_LINES = {
+    ("baltic-ci-posture-2026-12-21.md", "for any new falsifiable prediction."),  # PROSE-MENTION :63
+    ("berger-replication-instrument-artifacts-2026-12-23.md", "Adrian & Matthews confirmed through their *own* amplifier ch"),  # PROSE-MENTION :23
+    ("contract-source-2026-12-22.md", "## Falsifiable"),  # HEADING-ECHO :47
+    ("dedup-paraphrase-recall-2026-12-24.md", "- IDF-weighted containment (the pre-registered candidate) is"),  # PROSE-MENTION :35
+    ("digest-source-join-2026-12-21.md", "None required. Optional: re-run after each month completes f"),  # PROSE-MENTION :44
+    ("drift-trajectory-archaeology-2026-12-29.md", "## 4. Pre-registered prediction (step 1, F3 of step-1) and b"),  # HEADING-ECHO :25
+    ("falsification-coverage-audit-2026-12-22.md", "require the phrase \"falsifiable prediction\"; the dedup memo "),  # PROSE-MENTION :11
+    ("registry-readiness-index-2026-12-24.md", "- **Rehearsal:** wind-p1-rehearsal-2026-12-24.md. TENSION on"),  # PROSE-MENTION :20
+    ("registry-recheck-runbook-2026-12-21.md", "# registry-recheck-runbook \u2014 2026-12-21"),  # HEADING-ECHO :1
+    ("supplier-fanout-rescan-2026-12-25.md", "clusters (the 12-22 memo's falsifiable prediction direction:"),  # PROSE-MENTION :6
+    ("synthesis-delivery-chain-taxonomy-2026-12-22.md", "required the literal phrase 'falsifiable prediction', so bar"),  # PROSE-MENTION :32
+    ("synthesis-delivery-chain-taxonomy-2026-12-22.md", "or count). The pre-11:47 registry was a CS-without-US schedu"),  # PROSE-MENTION :83
+    ("synthesis-fence-theorem-enforcement-2026-12-22.md", "\"orphans 0\" assertion without a recheck cadence is an unfals"),  # PROSE-MENTION :76
+    ("tick-telemetry-2026-12-22.md", "self-contained, menu-e class. Telemetry should be re-run aft"),  # PROSE-MENTION :57
+    ("year-end-lab-retrospective-2026-12-24.md", "- The window is a program set, not 51 one-offs. Grouping (de"),  # PROSE-MENTION :79
+}
+
 
 def scan():
-    """Return list of (file, lineno, line) prediction-candidate hits."""
-    hits = []
+    """Return (hits, demoted): prediction-candidate (file, lineno, line)
+    triples, split into signal hits and benign-demoted hits."""
+    hits, demoted = [], []
     for path in sorted(glob.glob(os.path.join(PROPOSALS, "*.md"))):
         base = os.path.basename(path)
         try:
             with open(path, encoding="utf-8", errors="replace") as f:
                 for i, line in enumerate(f, 1):
                     if any(p.search(line) for p in PATTERNS):
-                        hits.append((base, i, line.strip()[:160]))
+                        s = line.strip()
+                        if ((base, s[:60]) in BENIGN_LINES
+                                or (TOOL_MENTION.search(s)
+                                    and not STRICT_FORM.search(s))):
+                            demoted.append((base, i, s[:160]))
+                        else:
+                            hits.append((base, i, s[:160]))
         except OSError:
             pass
-    return hits
+    return hits, demoted
 
 
 def main():
     as_json = "--json" in sys.argv
-    hits = scan()
+    hits, demoted = scan()
     # Drift detection: hits in files NOT covered by the curated registry.
     uncurated = [h for h in hits if h[0] not in CURATED_SOURCES]
+    demoted_uncurated = [h for h in demoted if h[0] not in CURATED_SOURCES]
     pending = [e for e in REGISTRY if e["status"] == "PENDING"]
     blocked = [e for e in REGISTRY if e["status"] == "BLOCKED-USER"]
 
@@ -290,7 +334,9 @@ def main():
         print(json.dumps({
             "registry": REGISTRY,
             "scanner_hits": len(hits),
+            "benign_demoted": len(demoted),
             "uncurated_hits": [{"file": f, "line": i, "text": t} for f, i, t in uncurated],
+            "benign_demoted_uncurated": [{"file": f, "line": i, "text": t} for f, i, t in demoted_uncurated],
         }, indent=1))
         return 0
 
@@ -312,7 +358,8 @@ def main():
             print(" %-13s %s" % (e["id"], e.get("result", "")))
     print()
     print("scanner: %d prediction-candidate lines in proposals/; %d in files outside the curated registry"
-          % (len(hits), len(uncurated)))
+          " (+%d benign-demoted, census 2026-12-30)"
+          % (len(hits), len(uncurated), len(demoted_uncurated)))
     for f, i, t in uncurated[:10]:
         print("  DRIFT? %s:%d %s" % (f, i, t))
     if len(uncurated) > 10:
