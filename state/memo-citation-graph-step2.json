@@ -1,0 +1,23 @@
+{
+ "ts": "2026-12-30T16:1x+01:00",
+ "project": "memo-citation-graph",
+ "step": 2,
+ "adjudication": {
+  "orphans_total": 49,
+  "memo_class": 0,
+  "ambiguous_body_only": 0,
+  "record_class": 49,
+  "verdict": "ALL 49 ORPHANS ARE RECORD-CLASS - zero memo numbers in title head or anywhere in body. The memo series (numbered memos) forms a fully-connected component modulo the known step-1 residual (memo#35 index-body gap). No memo-class orphan implies no missing memo-to-memo edge in the numbered series."
+ },
+ "tool_change": "memo-graph.py v2: adjudicate_orphans() added; orphan_adjudication block in report output and --json; conservation check 49==49 verified",
+ "dogfood": {
+  "live_rc0": true,
+  "json_conservation": "49 memo+ambig+record == 49 orphans",
+  "validate_rc0": true,
+  "bad_dir_rc2": true,
+  "ambiguous_branch": "FIRES only when memo# ref is outside the 5-line title head (first test put ref on line 3 -> head-window classified it memo-class, correctly); line-10 ref -> ambiguous_body_only rc0",
+  "head_window_note": "title head = first 5 lines; a memo# within the head counts as memo-class by design (extraction convention unchanged)"
+ },
+ "memo_vs_no_memo_decision": "NO-MEMO. Rationale: (1) clean negative result - orphans are record-class by construction, no derivation structure to narrate beyond step-1; (2) hub finding (physical-layer indeg 18) already recorded in step-1 artifact; (3) memo#56 barrenness precedent - fewer than 2 falsifiable mappings -> do not mint a memo. The mechanized adjudication (v2) is the durable output; future orphan sets classify themselves.",
+ "next_step": "none - CLOSED (DoD: tool rc0, >=3 chains validated step-1, orphans adjudicated, mirror synced, closed)"
+}

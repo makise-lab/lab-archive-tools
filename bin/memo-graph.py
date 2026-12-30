@@ -116,6 +116,27 @@ def build_edges(nodes, num2files):
     return list(seen.values()), unresolved
 
 
+def adjudicate_orphans(nodes, orphans):
+    """Classify each orphan: memo-class (memo #N in title head),
+    ambiguous (memo #N in body only - title-line extraction missed it),
+    or record-class (no memo number anywhere). Step-2 of memo-citation-graph."""
+    memo_class, ambiguous, record_class = [], [], []
+    for b in sorted(orphans):
+        text = nodes[b]["text"]
+        head = "\n".join(text.splitlines()[:5])
+        m = TITLE_RE.search(head)
+        if m:
+            memo_class.append({"file": b, "memo_no": int(m.group(1))})
+            continue
+        bm = TITLE_RE.search(text)
+        if bm:
+            ambiguous.append({"file": b, "memo_no_body": int(bm.group(1))})
+        else:
+            record_class.append(b)
+    return {"memo_class": memo_class, "ambiguous_body_only": ambiguous,
+            "record_class": record_class}
+
+
 def report(nodes, edges, unresolved, num2files):
     indeg, outdeg = {}, {}
     for s, d, *_ in edges:
@@ -135,6 +156,14 @@ def report(nodes, edges, unresolved, num2files):
     print(f"\n== orphans (in0/out0, non-index): {len(orphans)} ==")
     for o in sorted(orphans):
         print(f"  {o}")
+    adj = adjudicate_orphans(nodes, orphans)
+    print(f"\n== orphan adjudication: memo-class={len(adj['memo_class'])} "
+          f"ambiguous={len(adj['ambiguous_body_only'])} "
+          f"record-class={len(adj['record_class'])} ==")
+    for m in adj["memo_class"]:
+        print(f"  MEMO-CLASS #{m['memo_no']}: {m['file']}")
+    for a in adj["ambiguous_body_only"]:
+        print(f"  AMBIGUOUS (body-only #{a['memo_no_body']}): {a['file']}")
     if collisions:
         print("\n== memo-number collisions ==")
         for k, v in sorted(collisions.items()):
@@ -145,6 +174,7 @@ def report(nodes, edges, unresolved, num2files):
             print(f"  {u[0]} -> {u[1]}")
     return {"nodes": len(nodes), "edges": len(edges),
             "orphans": sorted(orphans),
+            "orphan_adjudication": adj,
             "hubs": [{"file": h, "indeg": indeg.get(h, 0)} for h in hubs],
             "collisions": {str(k): v for k, v in collisions.items()},
             "unresolved_count": len(unresolved)}
@@ -206,8 +236,10 @@ def main():
     if as_json:
         import json
         touched = {e[0] for e in edges} | {e[1] for e in edges}
+        orph = sorted(b for b in nodes if b not in touched)
         print(json.dumps({"nodes": len(nodes), "edges": len(edges),
-                          "orphans": sorted(b for b in nodes if b not in touched),
+                          "orphans": orph,
+                          "orphan_adjudication": adjudicate_orphans(nodes, orph),
                           "unresolved_count": len(unresolved)}, indent=1))
         sys.exit(0)
     report(nodes, edges, unresolved, num2files)
