@@ -62,8 +62,15 @@ def corpus_max_date(path=CORPUS):
 
 
 def classify(thread, corpus_mx):
-    txt = ' '.join(str(thread.get(k, ''))
-                   for k in ('topic', 'question', 'evidence'))
+    # 2026-12-30: tolerate bare-string threads (shape drift from writes
+    # outside add-thread). The check must not die on one bad entry - that
+    # is the instrument-artifact class (memo #1/#54): a degraded check
+    # reads as a green build while the gate is silently dead.
+    if isinstance(thread, str):
+        txt = thread
+    else:
+        txt = ' '.join(str(thread.get(k, ''))
+                       for k in ('topic', 'question', 'evidence'))
     dates = ISO_RE.findall(txt)
     dep = bool(CORPUS_DEP_RE.search(txt))
     if not dep:
@@ -103,7 +110,8 @@ def main(argv):
         rows = []
         for t in threads:
             cls, last = classify(t, corpus_mx)
-            rows.append({'topic': t.get('topic', '?'), 'class': cls,
+            topic = (t[:60] if isinstance(t, str) else t.get('topic', '?'))
+            rows.append({'topic': topic, 'class': cls,
                          'last_update': last})
         bad = [r for r in rows if r['class'] in ('STALE', 'UNDATED')]
         summary = ('%d threads | corpus n=%s max-date=%s | %d FRESH, '
