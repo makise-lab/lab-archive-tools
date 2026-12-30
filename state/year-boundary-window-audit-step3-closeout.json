@@ -1,0 +1,12 @@
+{
+ "project": "year-boundary-window-audit",
+ "closed_at": "2026-12-30 08:0x CET",
+ "dod_verification": {
+  "tool_live_rc0": "year-window-audit.py rc0 on full fleet: 1058 hits (68 FROZEN/448 PROVENANCE/268 FILENAME/6 ROLLING/268 CANDIDATE), VERDICT OK - all live-logic literals frozen/rolling or adjudicated safe (re-run 2026-12-30 08:01 CET)",
+  "adjudication_coverage": "state/year-window-adjudications.json 76 pairs live; alarm path dogfooded rc1->adjudicate->rc0 in step-2",
+  "defect_fix": "report-delivery-audit.py hardcoded-day regex parameterized on DAY; dogfooded rc0 with populated notebook side",
+  "mirror": "lab-archive-tools 8134e0d gh-api verified at step-2; step-3 closeout file synced in this commit"
+ },
+ "memo_vs_addendum_decision": "NO MEMO - tooling-class project (menu-e); the deliverable is the re-runnable instrument + adjudication table, not a research memo. Closeout recorded here + notebook line + state.json. No existing memo owns this topic for an addendum.",
+ "future_use": "Re-run mechanically at every year boundary (2027-01-01 executor lands 2 days out); new unadjudicated literals alarm rc1; adjudicate via --adjudicate."
+}
