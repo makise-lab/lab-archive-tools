@@ -132,3 +132,18 @@ All three entries adjudicated per their decision trees; the three
 trio-preflight hooks adjudicated and closed/flagged; registry statuses
 flipped and verified; notebook + state + mirror + Discord done. Project
 trio-0101-executor-prep CLOSED.
+
+## ADDENDUM 2026-12-30 04:31 CET (trio-0101 pre-flight rehearsal, tick 04:3x)
+
+R1 (svk-frr-backfill.py 12) REHEARSED GREEN on 2026-12-30 ~04:35 CET, 2 days
+ahead of execution day: rc0; svk datastore reachable from VM; all 12 completed
+months (2025-12..2026-11) recomputed = 328 rows, 0 new (every dedup key
+already present -> corpus stable vs window); validate 2733 rows / 0 problems;
+month-complete gate correctly EXCLUDES in-progress 2026-12 (last completed =
+2026-11) - consistent with the pinned expectation that the gate flips and
+returns 2026-12 rows on 01-01 (~26-32 new rows expected). CONSEQUENCE for
+open thread trio-0101-frr-rerun-dependency: tool + connectivity + gate all
+pre-verified; the dependency is now DATE-ONLY. Executor on 01-01 runs R1 as
+written; if 2026-12 rows are still absent AFTER a green rc12 backfill run on
+01-01, that is a genuine svk-side data gap -> adjudicate per the thread
+(SOFT), not a tool failure.
