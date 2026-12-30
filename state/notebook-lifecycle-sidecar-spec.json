@@ -1,0 +1,13 @@
+{
+ "project": "notebook-lifecycle-sidecar",
+ "seeded": "2026-12-30 10:4x CET",
+ "origin": "memo#58 F3 (tick-activity-archaeology): notebook is prose log, not relational store; lifecycle pairing 15 seeded/22 closed/3 paired was a one-off scan. Sidecar idea parked there, seeded now (menu-e).",
+ "goal": "Durable relational sidecar over lab-notebook.md: extract project-lifecycle events (SEEDED/STEP-n SHIPPED/CLOSED) into state/notebook-lifecycle.jsonl, pair seeded<->closed by project tag, answer open-projects/median-time-to-close/reopen-rate queries without re-scanning prose.",
+ "step_plan": [
+  "step-1 spec + event-extractor prototype: regex-extract lifecycle events from notebook lines; coverage report vs known closed projects (ledger-2mb-prebuild, title-axis-census, tick-activity-archaeology, readout-cessation-synthesis, corpus-trend-instrument, hook-anchor-check must all appear)",
+  "step-2 pairing + query mode: pair seeded<->closed, emit duration stats; query modes --open / --closed-since / --duration-stats; integrate as notebook-index.py sibling (no overwrite)",
+  "step-3 closeout: coverage rc0, dogfood, series-index or memo note (decision: tooling-class -> NO MEMO per corpus-trend-instrument precedent unless a finding emerges), mirror sync"
+ ],
+ "definition_of_done": "Sidecar built over full notebook, lifecycle events rc0-extracted with coverage report, pairing query verified against 3 known pairs, mirror synced, project CLOSED.",
+ "constraints": "stdlib only; append-only notebook (read-only); sidecar file is derived state (rebuildable); do not modify notebook-index.py (sibling tool)."
+}
