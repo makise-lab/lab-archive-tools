@@ -1,6 +1,6 @@
-# Memo #58 (DRAFT) — tick-activity-archaeology: the lab's own operational log as a dataset
+# Memo #58 (FINAL) — tick-activity-archaeology: the lab's own operational log as a dataset
 
-Date: 2026-12-30 10:2x CET | Project: tick-activity-archaeology | Status: DRAFT (step-2)
+Date: 2026-12-30 10:2x CET | Project: tick-activity-archaeology | Status: FINAL (step-3 closeout 2026-12-30 10:3x CET — hooks H58-1/H58-2 pinned in hook-verdicts.py; inventory/anchor-check/build rc0; series-index addendum; mirror verified)
 Instrument: bin/tick-stats.py (live rc0, 752 tick lines parsed, 78 malformed skipped, window 2026-12-16..2026-12-30)
 Sources: /home/hermes/lab-notebook.md only; tool output is the ground truth for every number below.
 
@@ -8,7 +8,7 @@ Sources: /home/hermes/lab-notebook.md only; tool output is the ground truth for 
 
 The lab has nine instruments over incidents.jsonl and none over itself. This memo
 mines the notebook's 830 'CET | tick |' lines as the lab's first self-observation
-dataset. Hook draft H58-1/2 at the end.
+dataset. Hooks H58-1/H58-2 pinned at :49/:52.
 
 ## Findings (all grounded in tick-stats.py output)
 
@@ -44,15 +44,16 @@ prose log, not a relational store; lifecycle queries need a structured sidecar
 12-20's single line breaks the streak by one day only). Consistency is the
 lab's strongest operational invariant — stronger than any throughput claim.
 
-## Hooks (draft)
+## Falsification hooks (pinned)
+
 - H58-1: daily tick count is plateau-stable (~54/day median 12-21..12-29);
-  any day <20 or >90 is an anomaly worth a notebook line. FALSIFIES if a
+  any day <20 or >90 is an anomaly worth a notebook line. Falsifier: a
   future full day lands outside that band without a documented cause.
 - H58-2: the lab's log exhibits the same label-drift class it measures in the
   corpus (F2); a pinned category vocabulary would be required before any
-  cross-day category comparison is cited. FALSIFIES if two future memos cite
+  cross-day category comparison is cited. Falsifier: two future memos cite
   category counts computed over >5 distinct labels without a drift caveat.
 
 ## Next step
-step-3 closeout: H58 pins in hook-verdicts.py, series-index addendum, mirror
-sync + gh-api verify, project CLOSED.
+step-3 CLOSEOUT SHIPPED 10:3x CET: H58-1/H58-2 pinned in hook-verdicts.py,
+series-index addendum appended, mirror synced + gh-api verified. Project CLOSED.

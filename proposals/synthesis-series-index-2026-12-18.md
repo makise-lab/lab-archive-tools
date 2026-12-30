@@ -845,3 +845,23 @@ Addendum 2026-12-30 07:1x CET (memo #56 consolidation-bridge-memo DRAFT->FINAL):
   Hooks pinned in section 5 at :105/:112/:118, verdicts in hook-verdicts.py
   (207/207 COMPLETE rc0); index roster row present (this line); mirror synced.
   Project CLOSED.
+
+Addendum 2026-12-30 09:47 CET (memo #57 readout-cessation-synthesis DRAFT->FINAL):
+- 2026-12-30: readout-cessation-synthesis-2026-12-30.md — memo #57 (FINAL, menu-b).
+  Delta: the discrimination rule for the READOUT-CESATION class named in memo #33 P5 —
+  3 classes (ABSENCE / MISPLACEMENT / CHANNEL-ROT) + SOCIAL-ABSENCE as a documented
+  variant of ABSENCE; 5-instance table (I1-I5) all classify; placement-first ordering
+  as the central design claim (H57-2). Hooks pinned in section 4 at :63/:68, verdicts
+  in hook-verdicts.py (209/209 COMPLETE rc0, anchor-check 0 drift); index roster row
+  present (this line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-30 10:3x CET (memo #58 tick-activity-archaeology DRAFT->FINAL):
+- 2026-12-30: tick-activity-archaeology-2026-12-30.md — memo #58 (FINAL, menu-a).
+  The lab's first self-observation memo: notebook mined as a dataset via
+  bin/tick-stats.py (752 tick lines). Findings: F1 throughput plateau ~54/day
+  median 12-21..29 (early burst was the 12-18 directive seed, not growth);
+  F2 80 distinct category labels = the lab's own actor-vocab-drift class;
+  F3 lifecycle not mechanically pairable (prose log, sidecar parked);
+  F4 zero idle streaks in window. Hooks H58-1/H58-2 pinned at :49/:52, verdicts
+  in hook-verdicts.py (211 entries COMPLETE rc0, anchor-check 0 drift); mirror
+  synced. Project CLOSED.

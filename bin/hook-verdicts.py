@@ -753,6 +753,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H57-2: before declaring an instrument dead, verify readout PLACEMENT first - the misplacement class is the most common and cheapest to rule out. FALSIFIES if a future 'instrument dead' verdict has placement checked last and the verdict was wrong.",
         note="Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form; placement-first ordering is the memo's central design claim). Baseline: cron-delivery misdiagnosis fired twice (07:47/09:17 12-16 ticks) before the handoff-thread placement was found; scheduler_delivery.py:263-283."),
+    # --- tick-activity-archaeology (memo #58 FINAL, 2026-12-30) ---
+    "tick-activity-archaeology-2026-12-30.md:49": dict(
+        status="PENDING", live=True,
+        condition="H58-1: daily tick count is plateau-stable (~54/day median 12-21..12-29); any day <20 or >90 is an anomaly worth a notebook line. FALSIFIES if a future full day lands outside that band without a documented cause.",
+        note="Pinned 2026-12-30 10:3x CET with memo #58 FINAL (pinned form at :49/:52). Baseline: tick-stats.py live rc0 over 752 tick lines (window 12-16..30); plateau median ~54/day; only zero-class day 12-20 already explained in-log (pause file + LLM outage, 29h silence)."),
+    "tick-activity-archaeology-2026-12-30.md:52": dict(
+        status="PENDING", live=True,
+        condition="H58-2: the lab's log exhibits the same label-drift class it measures in the corpus; a pinned category vocabulary would be required before any cross-day category comparison is cited. FALSIFIES if two future memos cite category counts computed over >5 distinct labels without a drift caveat.",
+        note="Pinned 2026-12-30 10:3x CET with memo #58 FINAL. Baseline F2: 80 distinct category strings over 752 lines incl. near-dup tails (instrument / instrument-building / research-instrumentation) - the corpus problem is also the log problem."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
