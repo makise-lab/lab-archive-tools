@@ -52,3 +52,25 @@ Execution notes when approved: stable-record-ids Option A backfill rides the sam
 
 ---
 Provenance: state/dup-decision-brief-step1.json (21-item cross-reference), state/dup-decision-brief-step2.json (7 adjudications + 6 re-verifications), memo#49 (kevt-fanout), memo#53 (title-axis V2), dup-pair-merge-consolidated-2026-12-18.md + addenda.
+
+
+---
+## ADDENDUM 2026-12-30 15:3x CET — FRESHNESS REMAP (n=175 -> n=189)
+
+Probe re-run on live corpus (n=189): all 12 confirmed A-pairs re-fired at UNCHANGED indices (append-only corpus; no records inserted before idx 175, so the index map above remains valid as-written). Queue arithmetic at live n: A = 12 drops, 189 -> 177; A+B = 13 drops, 189 -> 176.
+
+### New true pairs in the idx >= 175 window (+2, queue A grows 12 -> 14)
+
+| Pair | Event | Keep | Drop | Fact-loss caveat |
+|------|-------|------|------|------------------|
+| (168,179) | Wyoming state-of-emergency, same 12-28 declaration event, cross-day re-report | 179 (adds 30+ agencies, Maryland/Kansas sequence, confirmed data theft) | 168 | none material (179 superset; 'fourth US state' framing subsumed) |
+| (173,184) | Halo2Shell CVE-2026-160777 same zero-day, cross-day re-report | 184 (adds 220+ exploit requests, six-region offline, country/sector breadth, Bales disclosure) | 173 | **minor: 173's 'not in CISA KEV' + 'hosted patched within hours' details — merge summaries before drop** |
+
+Revised decision arithmetic at n=189: Option 1 = 14 drops, 189 -> 175. Option 2 = 15 drops (incl. PaperCut B), 189 -> 174. Option 3 flips unchanged in principle.
+
+### Class notes
+- idx183 (CISA KEV 28 Dec three-additions) joined the KEV boilerplate megacluster via sim(171,183)=0.62 — 12-member cluster now; stays scoped-out FP class per section C convention (KEV template, not merge).
+- DECAYS-class prediction check: ~1 new pair per 11 records projected ~1.3 new pairs over the 14-record growth; observed 2 true pairs — rate consistent, brief remains the DECAYS class (stales with corpus).
+- Probe totals now: 23 advisory clusters, 'would drop 38' transitive overcount (unchanged KEV-megacluster caveat).
+
+Provenance: bin/dedup-probe.py live run 2026-12-30 15:3x CET; record extracts idx 168/173/179/183/184; dup-decision-freshness precedent (12-28 step-1).
