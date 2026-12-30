@@ -1,0 +1,32 @@
+{
+ "project": "trio-0101-executor-prep",
+ "step": 1,
+ "generated": "2026-12-30T03:18:10+01:00",
+ "purpose": "Day-minus-2 baseline sweep of all three 2027-01-01 registry checks, so the Jan-1 executor compares against pinned D-2 values instead of improvising. Procedure pinned by new-year-trio-plan-2026-12-23.md; check commands rehearsed by trio-check-rehearsal-2026-12-23.md (steps 1-2 DONE).",
+ "KEV_DEC": {
+  "command": "python3 bin/kev-cadence.py (read F1 monthly table)",
+  "dec_2026_count_D2": 57,
+  "dec_2026_count_rehearsal_1223": 51,
+  "delta_note": "+6 in one week; drivers = 2026-12-16 batch (22) + 2026-12-18 batch (10). Threshold >=51 PRE-SATISFIED and monotonic (dateAdded counts are catalog-addition counts). Highest-month claim holds: 57 > Nov 44, Sep 43.",
+  "ytd_2026_D2": 383,
+  "executor_expectation": "Dec final count >=57 on 01-01 unless CISA revises; gate on KEV job success first (trio-plan step 1)."
+ },
+ "SC_CONC": {
+  "command": "python3 bin/source-concentration.py --recent-days 14",
+  "hhi_recent14_D2": 0.0194,
+  "n_D2": 149,
+  "domains_D2": 123,
+  "cutoff_D2": "2026-12-16",
+  "verdict_D2": "NOISE (reverted toward 0.0323 baseline)",
+  "rehearsal_1223_hhi": 0.0264,
+  "executor_expectation": "01-01 window (2026-12-18..2027-01-01) will differ in content; trio-plan vacuity clause (>=1 post-baseline record in window) governs. D-2 value is a comparison anchor, not the verdict."
+ },
+ "FRR_RERUN": {
+  "command": "python3 bin/frr-trend.py (default window; --start/--end for arbitrary)",
+  "rc_D2": 0,
+  "regression_note": "default window 2025-12..2026-11 (n=12 months) still reproduces ALL 12-19 memo-recorded numbers (SE4/up +7675.6 vs memo +7676 etc.) - tool verified, regression intact.",
+  "aggregates_window_D2": "2026-12 NOT yet ingested by svk fetcher -> the 01-01 re-test depends on that ingestion; if absent on 01-01, report SOURCE-VACUOUS branch (unlikely path per 12-23 datastore probe: ~0d publication lag).",
+  "executor_expectation": "run frr-trend.py, confirm window extended to include 2026-12, re-run results 1-3, adjudicate vs 12-19 memo."
+ },
+ "next_step": "step-2: assemble executor runbook (R0-R5 sequence: trio-plan steps + three trio-preflight hook adjudications (hook-verdicts :293/:297/:301) + registry status flips via prediction-registry.py) as proposals/trio-0101-executor-runbook-2026-12-30.md; step-3 execute on 01-01."
+}

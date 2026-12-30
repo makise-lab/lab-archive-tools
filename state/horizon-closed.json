@@ -7,6 +7,18 @@
   "frozen-archive": {
    "closed_at": "2026-12-28T12:46:26Z",
    "note": "fired 09:01Z, view live, project CLOSED 07:47"
+  },
+  "corpus-172": {
+   "closed_at": "2026-12-30T02:16:31Z",
+   "note": "executed 12-29 07:40 CET: gate MET at n=175, checks C/D SURVIVE, 4 hook verdicts flipped, watermark rebased 165->174 (digest-1229-runbook R2+R3)"
+  },
+  "ledger-2MB-bytes": {
+   "closed_at": "2026-12-30T02:16:31Z",
+   "note": "crossing 02:00 build 12-30; checklist R1-R5 executed 03:01 CET, verdict (a) holds at byte scale (ledger-2mb-prebuild CLOSED DoD MET)"
+  },
+  "s1-15th-resolution": {
+   "closed_at": "2026-12-30T02:16:31Z",
+   "note": "test executed 12-29 11:3x CET at n=17: gap +0.8pp, S1 NOT SUPPORTED, baseline regenerated (s1-selection-baseline STEP2 CLOSED)"
   }
  }
 }
