@@ -1,0 +1,25 @@
+{
+ "ts": "2026-12-30T15:5x+01:00",
+ "project": "memo-citation-graph",
+ "tool": "bin/memo-graph.py",
+ "live_run": {
+  "nodes": 235,
+  "edges": 480,
+  "unresolved_memo_refs": 1,
+  "collisions": 5,
+  "orphans_nonindex": 49,
+  "top_hub": "synthesis-physical-layer-of-cyber-2026-12-18.md (indeg 18)"
+ },
+ "validate": {
+  "V1": "PASS enforcement-chain#54 -> enforcement-layer-audit#52",
+  "V2": "PASS consolidation-bridge#56 outdeg>=2",
+  "V3": "PASS replication-gap#59 cites siblings #56/#57"
+ },
+ "dogfood": {
+  "bad_dir": "rc2",
+  "json": "rc0",
+  "validate": "rc0"
+ },
+ "residual": "memo#35 referenced in index body but no file owns the number (index-body gap, reported not fixed - append-only)",
+ "note": "orphans are dominated by non-memo record proposals (state-write-contract, tool-smoke-suite, etc.) - adjudication pending step-2"
+}
