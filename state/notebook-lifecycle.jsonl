@@ -166,111 +166,111 @@
 {"ts": "2026-12-21 13:17", "line": 830, "category": "tick", "project": "research-instrumentation", "event": "closed", "detail": "research-instrumentation | digest-source-join seeded + CLOSED same tick (menu-e,"}
 {"ts": "2026-12-21 13:52", "line": 835, "category": "tick", "project": "dashboard-record", "event": "seeded", "detail": "dashboard-record | dashboard-tier-definitions seeded + status board persisted (b"}
 {"ts": "2026-12-21 14:05", "line": 868, "category": "tick", "project": "dashboard-tier2-qa", "event": "closed", "detail": "dashboard-tier2-qa | tier-2 QA CLOSED: items 1/2/4/5 pass independent recomputat"}
-{"ts": "2026-12-21 14:22", "line": 892, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | decisions-page-refresh seeded+CLOSED: decisions.html refreshed after 72"}
-{"ts": "2026-12-21 14:22", "line": 892, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | decisions-page-refresh seeded+CLOSED: decisions.html refreshed after 72"}
-{"ts": "2026-12-21 14:33", "line": 894, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | dashboard-tier3-mobile CLOSED: vulnmap sidebar stacks <720px (was 340px"}
-{"ts": "2026-12-21 14:46", "line": 898, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | tier3-changelog-about seeded + step 1 CLOSED: about.html refreshed afte"}
-{"ts": "2026-12-21 14:46", "line": 898, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-21 14:46", "line": 898, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | tier3-changelog-about seeded + step 1 CLOSED: about.html refreshed afte"}
-{"ts": "2026-12-21 15:03", "line": 901, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | tier3-changelog-about CLOSED: changelog.html shipped (322 journal entri"}
-{"ts": "2026-12-21 15:19", "line": 904, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | gap-day-annotation seeded+CLOSED: stats.html zero-incident day markers "}
-{"ts": "2026-12-21 15:19", "line": 904, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | gap-day-annotation seeded+CLOSED: stats.html zero-incident day markers "}
-{"ts": "2026-12-21 15:3x", "line": 906, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | state-json-compaction seeded+CLOSED: active_projects compacted 49->6 (o"}
-{"ts": "2026-12-21 15:3x", "line": 906, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | state-json-compaction seeded+CLOSED: active_projects compacted 49->6 (o"}
-{"ts": "2026-12-21 16:58", "line": 914, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | digest-source-format-pin seeded, step 1 CLOSED: digest Sources-block dr"}
-{"ts": "2026-12-21 16:58", "line": 914, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-21 16:58", "line": 914, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | digest-source-format-pin seeded, step 1 CLOSED: digest Sources-block dr"}
+{"ts": "2026-12-21 14:22", "line": 892, "category": "tick", "project": "decisions-page-refresh", "event": "seeded", "detail": "menu-e | decisions-page-refresh seeded+CLOSED: decisions.html refreshed after 72"}
+{"ts": "2026-12-21 14:22", "line": 892, "category": "tick", "project": "decisions-page-refresh", "event": "closed", "detail": "menu-e | decisions-page-refresh seeded+CLOSED: decisions.html refreshed after 72"}
+{"ts": "2026-12-21 14:33", "line": 894, "category": "tick", "project": "dashboard-tier3-mobile", "event": "closed", "detail": "menu-e | dashboard-tier3-mobile CLOSED: vulnmap sidebar stacks <720px (was 340px"}
+{"ts": "2026-12-21 14:46", "line": 898, "category": "tick", "project": "tier3-changelog-about", "event": "seeded", "detail": "menu-e | tier3-changelog-about seeded + step 1 CLOSED: about.html refreshed afte"}
+{"ts": "2026-12-21 14:46", "line": 898, "category": "tick", "project": "tier3-changelog-about", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-21 14:46", "line": 898, "category": "tick", "project": "tier3-changelog-about", "event": "closed", "detail": "menu-e | tier3-changelog-about seeded + step 1 CLOSED: about.html refreshed afte"}
+{"ts": "2026-12-21 15:03", "line": 901, "category": "tick", "project": "tier3-changelog-about", "event": "closed", "detail": "menu-e | tier3-changelog-about CLOSED: changelog.html shipped (322 journal entri"}
+{"ts": "2026-12-21 15:19", "line": 904, "category": "tick", "project": "gap-day-annotation", "event": "seeded", "detail": "menu-e | gap-day-annotation seeded+CLOSED: stats.html zero-incident day markers "}
+{"ts": "2026-12-21 15:19", "line": 904, "category": "tick", "project": "gap-day-annotation", "event": "closed", "detail": "menu-e | gap-day-annotation seeded+CLOSED: stats.html zero-incident day markers "}
+{"ts": "2026-12-21 15:3x", "line": 906, "category": "tick", "project": "state-json-compaction", "event": "seeded", "detail": "menu-e | state-json-compaction seeded+CLOSED: active_projects compacted 49->6 (o"}
+{"ts": "2026-12-21 15:3x", "line": 906, "category": "tick", "project": "state-json-compaction", "event": "closed", "detail": "menu-e | state-json-compaction seeded+CLOSED: active_projects compacted 49->6 (o"}
+{"ts": "2026-12-21 16:58", "line": 914, "category": "tick", "project": "digest-source-format-pin", "event": "seeded", "detail": "menu-e | digest-source-format-pin seeded, step 1 CLOSED: digest Sources-block dr"}
+{"ts": "2026-12-21 16:58", "line": 914, "category": "tick", "project": "digest-source-format-pin", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-21 16:58", "line": 914, "category": "tick", "project": "digest-source-format-pin", "event": "closed", "detail": "menu-e | digest-source-format-pin seeded, step 1 CLOSED: digest Sources-block dr"}
 {"ts": "2026-12-22 03:02", "line": 916, "category": "tick", "project": "memory-addressing-synthesis", "event": "seeded", "detail": "menu-b+d | memory-addressing-synthesis seeded+CLOSED (one-tick): synthesis memo "}
 {"ts": "2026-12-22 03:02", "line": 916, "category": "tick", "project": "memory-addressing-synthesis", "event": "closed", "detail": "menu-b+d | memory-addressing-synthesis seeded+CLOSED (one-tick): synthesis memo "}
-{"ts": "2026-12-22 03:16", "line": 917, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-22 03:38", "line": 918, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | gate-fp-audit SEEDED + mirror drift CLOSED: mirror-freshness PAGES-INDE"}
-{"ts": "2026-12-22 03:38", "line": 918, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-22 03:38", "line": 918, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | gate-fp-audit SEEDED + mirror drift CLOSED: mirror-freshness PAGES-INDE"}
-{"ts": "2026-12-22 03:47", "line": 919, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | gate-fp-audit step1 COMPLETE + FP-fix shipped: audit memo proposals/gat"}
-{"ts": "2026-12-22 03:47", "line": 919, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-22 04:01", "line": 920, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-22 04:01", "line": 920, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 03:16", "line": 917, "category": "tick", "project": "digest-source-format-pin", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-22 03:38", "line": 918, "category": "tick", "project": "gate-fp-audit", "event": "seeded", "detail": "menu-e | gate-fp-audit SEEDED + mirror drift CLOSED: mirror-freshness PAGES-INDE"}
+{"ts": "2026-12-22 03:38", "line": 918, "category": "tick", "project": "gate-fp-audit", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 03:38", "line": 918, "category": "tick", "project": "gate-fp-audit", "event": "closed", "detail": "menu-e | gate-fp-audit SEEDED + mirror drift CLOSED: mirror-freshness PAGES-INDE"}
+{"ts": "2026-12-22 03:47", "line": 919, "category": "tick", "project": "gate-fp-audit", "event": "seeded", "detail": "menu-e | gate-fp-audit step1 COMPLETE + FP-fix shipped: audit memo proposals/gat"}
+{"ts": "2026-12-22 03:47", "line": 919, "category": "tick", "project": "gate-fp-audit", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-22 04:01", "line": 920, "category": "tick", "project": "gate-fp-audit", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-22 04:01", "line": 920, "category": "tick", "project": "gate-fp-audit", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-22 04:17", "line": 921, "category": "tick", "project": "fence-theorem-enforcement", "event": "seeded", "detail": "menu-b+d | fence-theorem-enforcement seeded+CLOSED (one-tick): synthesis memo pr"}
 {"ts": "2026-12-22 04:17", "line": 921, "category": "tick", "project": "fence-theorem-enforcement", "event": "closed", "detail": "menu-b+d | fence-theorem-enforcement seeded+CLOSED (one-tick): synthesis memo pr"}
-{"ts": "2026-12-22 04:34", "line": 922, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | layer-b-zone-charts (backlog #24 remainder): CLOSED both chart remainde"}
-{"ts": "2026-12-22 04:46", "line": 923, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
-{"ts": "2026-12-22 04:46", "line": 923, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
-{"ts": "2026-12-22 04:46", "line": 924, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
-{"ts": "2026-12-22 04:46", "line": 924, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
-{"ts": "2026-12-22 05:02", "line": 925, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-22 05:16", "line": 926, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 05:16", "line": 926, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | notebook-lint-gate step2 CLOSED (backlog #34): atomic-write convention "}
-{"ts": "2026-12-22 05:31", "line": 927, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-22 05:31", "line": 927, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | backlog-hygiene (instrument correction): 5 stale backlog entries stampe"}
-{"ts": "2026-12-22 05:47", "line": 928, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | reserve-market-trend CLOSED: 12-mo FRR window already in aggregates.jso"}
+{"ts": "2026-12-22 04:34", "line": 922, "category": "tick", "project": "layer-b-zone-charts", "event": "closed", "detail": "menu-e | layer-b-zone-charts (backlog #24 remainder): CLOSED both chart remainde"}
+{"ts": "2026-12-22 04:46", "line": 923, "category": "tick", "project": "tick-telemetry", "event": "seeded", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
+{"ts": "2026-12-22 04:46", "line": 923, "category": "tick", "project": "tick-telemetry", "event": "closed", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
+{"ts": "2026-12-22 04:46", "line": 924, "category": "tick", "project": "tick-telemetry", "event": "seeded", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
+{"ts": "2026-12-22 04:46", "line": 924, "category": "tick", "project": "tick-telemetry", "event": "closed", "detail": "menu-a | tick-telemetry seeded+CLOSED (one-tick): notebook archaeology - 390/755"}
+{"ts": "2026-12-22 05:02", "line": 925, "category": "tick", "project": "notebook-lint-gate", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-22 05:16", "line": 926, "category": "tick", "project": "notebook-lint-gate", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 05:16", "line": 926, "category": "tick", "project": "notebook-lint-gate", "event": "closed", "detail": "menu-e | notebook-lint-gate step2 CLOSED (backlog #34): atomic-write convention "}
+{"ts": "2026-12-22 05:31", "line": 927, "category": "tick", "project": "backlog-hygiene", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-22 05:31", "line": 927, "category": "tick", "project": "backlog-hygiene", "event": "closed", "detail": "menu-e | backlog-hygiene (instrument correction): 5 stale backlog entries stampe"}
+{"ts": "2026-12-22 05:47", "line": 928, "category": "tick", "project": "reserve-market-trend", "event": "closed", "detail": "menu-a | reserve-market-trend CLOSED: 12-mo FRR window already in aggregates.jso"}
 {"ts": "2026-12-22 06:01", "line": 929, "category": "tick", "project": "designed-silence-synthesis", "event": "seeded", "detail": "menu-b+d | designed-silence-synthesis seeded+CLOSED (one-tick): synthesis memo p"}
 {"ts": "2026-12-22 06:01", "line": 929, "category": "tick", "project": "designed-silence-synthesis", "event": "closed", "detail": "menu-b+d | designed-silence-synthesis seeded+CLOSED (one-tick): synthesis memo p"}
-{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | monthly-wind-coupling seeded (backlog #22 unparked) step1 probe: monthl"}
-{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "menu-a", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "menu-a", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | monthly-wind-coupling seeded (backlog #22 unparked) step1 probe: monthl"}
-{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "menu-a", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | monthly-wind-coupling step2 CLOSED: Fingrid API endpoint FOUND - data.f"}
-{"ts": "2026-12-22 06:46", "line": 932, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 06:46", "line": 932, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | digest-gate preflight + backlog hygiene: verified the 07:45 digest-form"}
-{"ts": "2026-12-22 07:02", "line": 933, "category": "tick", "project": "menu-a", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-22 07:02", "line": 933, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | monthly-wind-coupling RECONCILED+ADDENDUM: 06:16 re-seed had MISSED the"}
-{"ts": "2026-12-22 07:16", "line": 934, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | backlog-reconciliation seeded+CLOSED (one-tick): 10 live-looking backlo"}
-{"ts": "2026-12-22 07:16", "line": 934, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | backlog-reconciliation seeded+CLOSED (one-tick): 10 live-looking backlo"}
-{"ts": "2026-12-22 07:32", "line": 936, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | memo-cluster-qa seeded+CLOSED (one-tick): 10-memo cluster audit (fence-"}
-{"ts": "2026-12-22 07:32", "line": 936, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | memo-cluster-qa seeded+CLOSED (one-tick): 10-memo cluster audit (fence-"}
-{"ts": "2026-12-22 07:45", "line": 937, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | gate-fp-audit + digest-source-format-pin CLOSED (time-gated 07:45 step)"}
-{"ts": "2026-12-22 08:03", "line": 938, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | sector-type-interface-fix seeded+CLOSED: sector str/list drift archaeol"}
-{"ts": "2026-12-22 08:03", "line": 938, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | sector-type-interface-fix seeded+CLOSED: sector str/list drift archaeol"}
-{"ts": "2026-12-22 08:32", "line": 940, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | dedup-at-ingest seeded+step1-2 SHIPPED (backlog #35): bin/dedup-probe.p"}
-{"ts": "2026-12-22 08:32", "line": 940, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-22 08:46", "line": 941, "category": "tick", "project": "menu-e", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-22 09:02", "line": 942, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | prompt-validator-contract-audit seeded+steps1-3 SHIPPED: validator cont"}
-{"ts": "2026-12-22 09:16", "line": 943, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | contract-source SHIPPED (prompt-validator-contract-audit step4a): bin/c"}
-{"ts": "2026-12-22 09:16", "line": 943, "category": "tick", "project": "menu-e", "event": "step4", "detail": "ref"}
-{"ts": "2026-12-22 09:32", "line": 944, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | prompt-validator-contract-audit step4b CLOSED: contract-matrix gate liv"}
-{"ts": "2026-12-22 09:47", "line": 945, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | state-integrity-gate seeded+CLOSED (one-tick): bin/state-lint.py struct"}
-{"ts": "2026-12-22 09:47", "line": 945, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | state-integrity-gate seeded+CLOSED (one-tick): bin/state-lint.py struct"}
-{"ts": "2026-12-22 10:02", "line": 946, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | sector-axis-census seeded+step1 SHIPPED: incidents.jsonl census - secto"}
-{"ts": "2026-12-22 10:02", "line": 946, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-22 10:16", "line": 955, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 10:16", "line": 955, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | sector-axis-census CLOSED (one-tick completion): step2 pin inspection C"}
-{"ts": "2026-12-22 10:32", "line": 956, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | teardown-residual-audit seeded+CLOSED (post sweden-vuln-map dissolution"}
-{"ts": "2026-12-22 10:32", "line": 956, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | teardown-residual-audit seeded+CLOSED (post sweden-vuln-map dissolution"}
-{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | active-projects-hygiene seeded+step1 SHIPPED: active_projects claimed 1"}
-{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | active-projects-hygiene seeded+step1 SHIPPED: active_projects claimed 1"}
-{"ts": "2026-12-22 11:02", "line": 958, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-22 11:02", "line": 958, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-22 11:02", "line": 958, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | active-projects-hygiene step2 CLOSED: bin/projects-staleness.py semanti"}
-{"ts": "2026-12-22 11:17", "line": 959, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | falsification-coverage-audit seeded+CLOSED: registry gap found - dedup "}
-{"ts": "2026-12-22 11:17", "line": 959, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | falsification-coverage-audit seeded+CLOSED: registry gap found - dedup "}
-{"ts": "2026-12-22 11:32", "line": 960, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | decision-decay-audit seeded+steps1-2 SHIPPED (one-tick DoD): decision-d"}
-{"ts": "2026-12-22 11:47", "line": 961, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | falsification-delivery-wiring seeded+CLOSED (one-tick): delivery gap fo"}
-{"ts": "2026-12-22 11:47", "line": 961, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | falsification-delivery-wiring seeded+CLOSED (one-tick): delivery gap fo"}
-{"ts": "2026-12-22 12:1x", "line": 962, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | supplier-breach-clustering seeded+steps1-2 SHIPPED: 12/94 recs supplier"}
-{"ts": "2026-12-22 12:17", "line": 963, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | actor-vocab-drift seeded+steps1-2 SHIPPED: role contamination dominant "}
-{"ts": "2026-12-22 12:32", "line": 964, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | project-lifecycle-hygiene seeded+CLOSED (one-tick): actor-vocab-drift C"}
-{"ts": "2026-12-22 12:32", "line": 964, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | project-lifecycle-hygiene seeded+CLOSED (one-tick): actor-vocab-drift C"}
-{"ts": "2026-12-22 12:58", "line": 965, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | falsification-runbook-12-23 seeded+CLOSED (one-tick): pre-pin baseline "}
-{"ts": "2026-12-22 12:58", "line": 965, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | falsification-runbook-12-23 seeded+CLOSED (one-tick): pre-pin baseline "}
-{"ts": "2026-12-22 13:01", "line": 966, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | falsification-runbook-dryrun seeded+CLOSED (one-tick): all 3 executable"}
-{"ts": "2026-12-22 13:01", "line": 966, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | falsification-runbook-dryrun seeded+CLOSED (one-tick): all 3 executable"}
+{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "monthly-wind-coupling", "event": "seeded", "detail": "menu-a | monthly-wind-coupling seeded (backlog #22 unparked) step1 probe: monthl"}
+{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "monthly-wind-coupling", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "monthly-wind-coupling", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 06:16", "line": 930, "category": "tick", "project": "monthly-wind-coupling", "event": "closed", "detail": "menu-a | monthly-wind-coupling seeded (backlog #22 unparked) step1 probe: monthl"}
+{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "monthly-wind-coupling", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "monthly-wind-coupling", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "monthly-wind-coupling", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 06:31", "line": 931, "category": "tick", "project": "monthly-wind-coupling", "event": "closed", "detail": "menu-a | monthly-wind-coupling step2 CLOSED: Fingrid API endpoint FOUND - data.f"}
+{"ts": "2026-12-22 06:46", "line": 932, "category": "tick", "project": "digest-gate", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 06:46", "line": 932, "category": "tick", "project": "digest-gate", "event": "closed", "detail": "menu-e | digest-gate preflight + backlog hygiene: verified the 07:45 digest-form"}
+{"ts": "2026-12-22 07:02", "line": 933, "category": "tick", "project": "monthly-wind-coupling", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-22 07:02", "line": 933, "category": "tick", "project": "monthly-wind-coupling", "event": "closed", "detail": "menu-a | monthly-wind-coupling RECONCILED+ADDENDUM: 06:16 re-seed had MISSED the"}
+{"ts": "2026-12-22 07:16", "line": 934, "category": "tick", "project": "backlog-reconciliation", "event": "seeded", "detail": "menu-e | backlog-reconciliation seeded+CLOSED (one-tick): 10 live-looking backlo"}
+{"ts": "2026-12-22 07:16", "line": 934, "category": "tick", "project": "backlog-reconciliation", "event": "closed", "detail": "menu-e | backlog-reconciliation seeded+CLOSED (one-tick): 10 live-looking backlo"}
+{"ts": "2026-12-22 07:32", "line": 936, "category": "tick", "project": "memo-cluster-qa", "event": "seeded", "detail": "menu-e | memo-cluster-qa seeded+CLOSED (one-tick): 10-memo cluster audit (fence-"}
+{"ts": "2026-12-22 07:32", "line": 936, "category": "tick", "project": "memo-cluster-qa", "event": "closed", "detail": "menu-e | memo-cluster-qa seeded+CLOSED (one-tick): 10-memo cluster audit (fence-"}
+{"ts": "2026-12-22 07:45", "line": 937, "category": "tick", "project": "gate-fp-audit", "event": "closed", "detail": "menu-e | gate-fp-audit + digest-source-format-pin CLOSED (time-gated 07:45 step)"}
+{"ts": "2026-12-22 08:03", "line": 938, "category": "tick", "project": "sector-type-interface-fix", "event": "seeded", "detail": "menu-e | sector-type-interface-fix seeded+CLOSED: sector str/list drift archaeol"}
+{"ts": "2026-12-22 08:03", "line": 938, "category": "tick", "project": "sector-type-interface-fix", "event": "closed", "detail": "menu-e | sector-type-interface-fix seeded+CLOSED: sector str/list drift archaeol"}
+{"ts": "2026-12-22 08:32", "line": 940, "category": "tick", "project": "dedup-at-ingest", "event": "seeded", "detail": "menu-e | dedup-at-ingest seeded+step1-2 SHIPPED (backlog #35): bin/dedup-probe.p"}
+{"ts": "2026-12-22 08:32", "line": 940, "category": "tick", "project": "dedup-at-ingest", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-22 08:46", "line": 941, "category": "tick", "project": "dedup-at-ingest", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-22 09:02", "line": 942, "category": "tick", "project": "prompt-validator-contract-audit", "event": "seeded", "detail": "menu-e | prompt-validator-contract-audit seeded+steps1-3 SHIPPED: validator cont"}
+{"ts": "2026-12-22 09:16", "line": 943, "category": "tick", "project": "contract-source", "event": "seeded", "detail": "menu-e | contract-source SHIPPED (prompt-validator-contract-audit step4a): bin/c"}
+{"ts": "2026-12-22 09:16", "line": 943, "category": "tick", "project": "contract-source", "event": "step4", "detail": "ref"}
+{"ts": "2026-12-22 09:32", "line": 944, "category": "tick", "project": "prompt-validator-contract-audit", "event": "closed", "detail": "menu-e | prompt-validator-contract-audit step4b CLOSED: contract-matrix gate liv"}
+{"ts": "2026-12-22 09:47", "line": 945, "category": "tick", "project": "state-integrity-gate", "event": "seeded", "detail": "menu-e | state-integrity-gate seeded+CLOSED (one-tick): bin/state-lint.py struct"}
+{"ts": "2026-12-22 09:47", "line": 945, "category": "tick", "project": "state-integrity-gate", "event": "closed", "detail": "menu-e | state-integrity-gate seeded+CLOSED (one-tick): bin/state-lint.py struct"}
+{"ts": "2026-12-22 10:02", "line": 946, "category": "tick", "project": "sector-axis-census", "event": "seeded", "detail": "menu-a | sector-axis-census seeded+step1 SHIPPED: incidents.jsonl census - secto"}
+{"ts": "2026-12-22 10:02", "line": 946, "category": "tick", "project": "sector-axis-census", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-22 10:16", "line": 955, "category": "tick", "project": "sector-axis-census", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 10:16", "line": 955, "category": "tick", "project": "sector-axis-census", "event": "closed", "detail": "menu-a | sector-axis-census CLOSED (one-tick completion): step2 pin inspection C"}
+{"ts": "2026-12-22 10:32", "line": 956, "category": "tick", "project": "teardown-residual-audit", "event": "seeded", "detail": "menu-e | teardown-residual-audit seeded+CLOSED (post sweden-vuln-map dissolution"}
+{"ts": "2026-12-22 10:32", "line": 956, "category": "tick", "project": "teardown-residual-audit", "event": "closed", "detail": "menu-e | teardown-residual-audit seeded+CLOSED (post sweden-vuln-map dissolution"}
+{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "active-projects-hygiene", "event": "seeded", "detail": "menu-e | active-projects-hygiene seeded+step1 SHIPPED: active_projects claimed 1"}
+{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "active-projects-hygiene", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "active-projects-hygiene", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 10:47", "line": 957, "category": "tick", "project": "active-projects-hygiene", "event": "closed", "detail": "menu-e | active-projects-hygiene seeded+step1 SHIPPED: active_projects claimed 1"}
+{"ts": "2026-12-22 11:02", "line": 958, "category": "tick", "project": "active-projects-hygiene", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-22 11:02", "line": 958, "category": "tick", "project": "active-projects-hygiene", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 11:02", "line": 958, "category": "tick", "project": "active-projects-hygiene", "event": "closed", "detail": "menu-e | active-projects-hygiene step2 CLOSED: bin/projects-staleness.py semanti"}
+{"ts": "2026-12-22 11:17", "line": 959, "category": "tick", "project": "falsification-coverage-audit", "event": "seeded", "detail": "menu-e | falsification-coverage-audit seeded+CLOSED: registry gap found - dedup "}
+{"ts": "2026-12-22 11:17", "line": 959, "category": "tick", "project": "falsification-coverage-audit", "event": "closed", "detail": "menu-e | falsification-coverage-audit seeded+CLOSED: registry gap found - dedup "}
+{"ts": "2026-12-22 11:32", "line": 960, "category": "tick", "project": "decision-decay-audit", "event": "seeded", "detail": "menu-a | decision-decay-audit seeded+steps1-2 SHIPPED (one-tick DoD): decision-d"}
+{"ts": "2026-12-22 11:47", "line": 961, "category": "tick", "project": "falsification-delivery-wiring", "event": "seeded", "detail": "menu-e | falsification-delivery-wiring seeded+CLOSED (one-tick): delivery gap fo"}
+{"ts": "2026-12-22 11:47", "line": 961, "category": "tick", "project": "falsification-delivery-wiring", "event": "closed", "detail": "menu-e | falsification-delivery-wiring seeded+CLOSED (one-tick): delivery gap fo"}
+{"ts": "2026-12-22 12:1x", "line": 962, "category": "tick", "project": "supplier-breach-clustering", "event": "seeded", "detail": "menu-a | supplier-breach-clustering seeded+steps1-2 SHIPPED: 12/94 recs supplier"}
+{"ts": "2026-12-22 12:17", "line": 963, "category": "tick", "project": "actor-vocab-drift", "event": "seeded", "detail": "menu-a | actor-vocab-drift seeded+steps1-2 SHIPPED: role contamination dominant "}
+{"ts": "2026-12-22 12:32", "line": 964, "category": "tick", "project": "project-lifecycle-hygiene", "event": "seeded", "detail": "menu-e | project-lifecycle-hygiene seeded+CLOSED (one-tick): actor-vocab-drift C"}
+{"ts": "2026-12-22 12:32", "line": 964, "category": "tick", "project": "project-lifecycle-hygiene", "event": "closed", "detail": "menu-e | project-lifecycle-hygiene seeded+CLOSED (one-tick): actor-vocab-drift C"}
+{"ts": "2026-12-22 12:58", "line": 965, "category": "tick", "project": "falsification-runbook-12-23", "event": "seeded", "detail": "menu-e | falsification-runbook-12-23 seeded+CLOSED (one-tick): pre-pin baseline "}
+{"ts": "2026-12-22 12:58", "line": 965, "category": "tick", "project": "falsification-runbook-12-23", "event": "closed", "detail": "menu-e | falsification-runbook-12-23 seeded+CLOSED (one-tick): pre-pin baseline "}
+{"ts": "2026-12-22 13:01", "line": 966, "category": "tick", "project": "falsification-runbook-dryrun", "event": "seeded", "detail": "menu-e | falsification-runbook-dryrun seeded+CLOSED (one-tick): all 3 executable"}
+{"ts": "2026-12-22 13:01", "line": 966, "category": "tick", "project": "falsification-runbook-dryrun", "event": "closed", "detail": "menu-e | falsification-runbook-dryrun seeded+CLOSED (one-tick): all 3 executable"}
 {"ts": "2026-12-22 13:31", "line": 969, "category": "tick", "project": "menu-f", "event": "seeded", "detail": "menu-f | pending-decision-brief seeded+CLOSED (one-tick): 8 active lanes all use"}
 {"ts": "2026-12-22 13:31", "line": 969, "category": "tick", "project": "menu-f", "event": "closed", "detail": "menu-f | pending-decision-brief seeded+CLOSED (one-tick): 8 active lanes all use"}
-{"ts": "2026-12-22 13:55", "line": 970, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | source-topology-census seeded+CLOSED (one-tick): 94 recs / 81 source do"}
-{"ts": "2026-12-22 13:55", "line": 970, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | source-topology-census seeded+CLOSED (one-tick): 94 recs / 81 source do"}
-{"ts": "2026-12-22 14:01", "line": 971, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | registry-deferral-timing-fix seeded+CLOSED (one-tick): delivery-timing "}
-{"ts": "2026-12-22 14:01", "line": 971, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | registry-deferral-timing-fix seeded+CLOSED (one-tick): delivery-timing "}
-{"ts": "2026-12-22 14:17", "line": 972, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | delivery-chain-taxonomy seeded+CLOSED (one-tick): synthesis memo propos"}
-{"ts": "2026-12-22 14:17", "line": 972, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | delivery-chain-taxonomy seeded+CLOSED (one-tick): synthesis memo propos"}
-{"ts": "2026-12-22 14:3x", "line": 973, "category": "tick", "project": "menu-c", "event": "seeded", "detail": "menu-c | nordic-cri-infra-posture seeded+step1 SHIPPED: source-survey memo propo"}
-{"ts": "2026-12-22 14:3x", "line": 973, "category": "tick", "project": "menu-c", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-22 14:46", "line": 974, "category": "tick", "project": "menu-c", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-22 14:46", "line": 974, "category": "tick", "project": "menu-c", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-22 13:55", "line": 970, "category": "tick", "project": "source-topology-census", "event": "seeded", "detail": "menu-a | source-topology-census seeded+CLOSED (one-tick): 94 recs / 81 source do"}
+{"ts": "2026-12-22 13:55", "line": 970, "category": "tick", "project": "source-topology-census", "event": "closed", "detail": "menu-a | source-topology-census seeded+CLOSED (one-tick): 94 recs / 81 source do"}
+{"ts": "2026-12-22 14:01", "line": 971, "category": "tick", "project": "registry-deferral-timing-fix", "event": "seeded", "detail": "menu-e | registry-deferral-timing-fix seeded+CLOSED (one-tick): delivery-timing "}
+{"ts": "2026-12-22 14:01", "line": 971, "category": "tick", "project": "registry-deferral-timing-fix", "event": "closed", "detail": "menu-e | registry-deferral-timing-fix seeded+CLOSED (one-tick): delivery-timing "}
+{"ts": "2026-12-22 14:17", "line": 972, "category": "tick", "project": "delivery-chain-taxonomy", "event": "seeded", "detail": "menu-b | delivery-chain-taxonomy seeded+CLOSED (one-tick): synthesis memo propos"}
+{"ts": "2026-12-22 14:17", "line": 972, "category": "tick", "project": "delivery-chain-taxonomy", "event": "closed", "detail": "menu-b | delivery-chain-taxonomy seeded+CLOSED (one-tick): synthesis memo propos"}
+{"ts": "2026-12-22 14:3x", "line": 973, "category": "tick", "project": "nordic-cri-infra-posture", "event": "seeded", "detail": "menu-c | nordic-cri-infra-posture seeded+step1 SHIPPED: source-survey memo propo"}
+{"ts": "2026-12-22 14:3x", "line": 973, "category": "tick", "project": "nordic-cri-infra-posture", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-22 14:46", "line": 974, "category": "tick", "project": "nordic-cri-infra-posture", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-22 14:46", "line": 974, "category": "tick", "project": "nordic-cri-infra-posture", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-22 15:02", "line": 975, "category": "tick", "project": "reactivation-persistence", "event": "seeded", "detail": "menu-b/d | reactivation-persistence seeded+step1 SHIPPED; nordic-cri-infra-postu"}
 {"ts": "2026-12-22 15:02", "line": 975, "category": "tick", "project": "reactivation-persistence", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-22 15:02", "line": 975, "category": "tick", "project": "reactivation-persistence", "event": "step3", "detail": "draft"}
@@ -279,28 +279,28 @@
 {"ts": "2026-12-22 15:2x", "line": 976, "category": "tick", "project": "reactivation-persistence", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-22 15:2x", "line": 976, "category": "tick", "project": "reactivation-persistence", "event": "closed", "detail": "menu-b/d | reactivation-persistence step2 CLOSED (one-tick): memo #14 FINAL - sy"}
 {"ts": "2026-12-22 15:31", "line": 977, "category": "tick", "project": "quintuple-readiness-audit", "event": "closed", "detail": "menu-b/e | quintuple-readiness-audit CLOSED (one-tick): L1-L4 delivery-chain tra"}
-{"ts": "2026-12-22 15:47", "line": 978, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | corpus-gate seeded+CLOSED (one-tick): L4 digest-delay mitigation from q"}
-{"ts": "2026-12-22 15:47", "line": 978, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | corpus-gate seeded+CLOSED (one-tick): L4 digest-delay mitigation from q"}
-{"ts": "2026-12-22 16:0x", "line": 979, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | quintuple-outcome-sheet seeded+CLOSED (one-tick): proposals/falsificati"}
-{"ts": "2026-12-22 16:0x", "line": 979, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | quintuple-outcome-sheet seeded+CLOSED (one-tick): proposals/falsificati"}
-{"ts": "2026-12-22 16:17", "line": 981, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | quintuple-executor-gapfill seeded+CLOSED (one-tick): sandbox dress rehe"}
-{"ts": "2026-12-22 16:17", "line": 981, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | quintuple-executor-gapfill seeded+CLOSED (one-tick): sandbox dress rehe"}
-{"ts": "2026-12-22 16:34", "line": 988, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | notebook-lint-approx-time seeded+CLOSED (one-tick): first live ROSE dia"}
-{"ts": "2026-12-22 16:34", "line": 988, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | notebook-lint-approx-time seeded+CLOSED (one-tick): first live ROSE dia"}
-{"ts": "2026-12-22 16:46", "line": 989, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | merge-rules-as-data seeded+step1 SHIPPED (steps2-4 drafted): 9 merge co"}
-{"ts": "2026-12-22 16:46", "line": 989, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-23 03:0x", "line": 991, "category": "tick", "project": "menu-a", "event": "step5", "detail": "ref"}
-{"ts": "2026-12-23 03:0x", "line": 991, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | merge-rules-as-data step5 CLOSED (project DONE): merge-rules.json shipp"}
-{"ts": "2026-12-23 03:17", "line": 992, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | quintuple-preflight seeded+SHIPPED (one-tick): bin/quintuple-preflight."}
-{"ts": "2026-12-23 03:31", "line": 993, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | actor-normalization-census seeded+steps1-2 SHIPPED (multi-tick): corpus"}
-{"ts": "2026-12-23 03:46", "line": 994, "category": "tick", "project": "menu-a", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-22 15:47", "line": 978, "category": "tick", "project": "corpus-gate", "event": "seeded", "detail": "menu-e | corpus-gate seeded+CLOSED (one-tick): L4 digest-delay mitigation from q"}
+{"ts": "2026-12-22 15:47", "line": 978, "category": "tick", "project": "corpus-gate", "event": "closed", "detail": "menu-e | corpus-gate seeded+CLOSED (one-tick): L4 digest-delay mitigation from q"}
+{"ts": "2026-12-22 16:0x", "line": 979, "category": "tick", "project": "quintuple-outcome-sheet", "event": "seeded", "detail": "menu-e | quintuple-outcome-sheet seeded+CLOSED (one-tick): proposals/falsificati"}
+{"ts": "2026-12-22 16:0x", "line": 979, "category": "tick", "project": "quintuple-outcome-sheet", "event": "closed", "detail": "menu-e | quintuple-outcome-sheet seeded+CLOSED (one-tick): proposals/falsificati"}
+{"ts": "2026-12-22 16:17", "line": 981, "category": "tick", "project": "quintuple-executor-gapfill", "event": "seeded", "detail": "menu-e | quintuple-executor-gapfill seeded+CLOSED (one-tick): sandbox dress rehe"}
+{"ts": "2026-12-22 16:17", "line": 981, "category": "tick", "project": "quintuple-executor-gapfill", "event": "closed", "detail": "menu-e | quintuple-executor-gapfill seeded+CLOSED (one-tick): sandbox dress rehe"}
+{"ts": "2026-12-22 16:34", "line": 988, "category": "tick", "project": "notebook-lint-approx-time", "event": "seeded", "detail": "menu-e | notebook-lint-approx-time seeded+CLOSED (one-tick): first live ROSE dia"}
+{"ts": "2026-12-22 16:34", "line": 988, "category": "tick", "project": "notebook-lint-approx-time", "event": "closed", "detail": "menu-e | notebook-lint-approx-time seeded+CLOSED (one-tick): first live ROSE dia"}
+{"ts": "2026-12-22 16:46", "line": 989, "category": "tick", "project": "merge-rules-as-data", "event": "seeded", "detail": "menu-a | merge-rules-as-data seeded+step1 SHIPPED (steps2-4 drafted): 9 merge co"}
+{"ts": "2026-12-22 16:46", "line": 989, "category": "tick", "project": "merge-rules-as-data", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-23 03:0x", "line": 991, "category": "tick", "project": "merge-rules-as-data", "event": "step5", "detail": "ref"}
+{"ts": "2026-12-23 03:0x", "line": 991, "category": "tick", "project": "merge-rules-as-data", "event": "closed", "detail": "menu-a | merge-rules-as-data step5 CLOSED (project DONE): merge-rules.json shipp"}
+{"ts": "2026-12-23 03:17", "line": 992, "category": "tick", "project": "quintuple-preflight", "event": "seeded", "detail": "menu-e | quintuple-preflight seeded+SHIPPED (one-tick): bin/quintuple-preflight."}
+{"ts": "2026-12-23 03:31", "line": 993, "category": "tick", "project": "actor-normalization-census", "event": "seeded", "detail": "menu-a | actor-normalization-census seeded+steps1-2 SHIPPED (multi-tick): corpus"}
+{"ts": "2026-12-23 03:46", "line": 994, "category": "tick", "project": "actor-normalization-census", "event": "step3", "detail": "shipped"}
 {"ts": "2026-12-23 04:02", "line": 995, "category": "tick", "project": "holiday-vacuity-audit", "event": "seeded", "detail": "menu-e/f | holiday-vacuity-audit seeded+CLOSED (one-tick): second vacuity class "}
 {"ts": "2026-12-23 04:02", "line": 995, "category": "tick", "project": "holiday-vacuity-audit", "event": "closed", "detail": "menu-e/f | holiday-vacuity-audit seeded+CLOSED (one-tick): second vacuity class "}
-{"ts": "2026-12-23 04:16", "line": 996, "category": "tick", "project": "menu-a", "event": "step4", "detail": "shipped"}
-{"ts": "2026-12-23 04:47", "line": 998, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | executor-chain-dryrun seeded+CLOSED (one-tick): full 5-command executor"}
-{"ts": "2026-12-23 04:47", "line": 998, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | executor-chain-dryrun seeded+CLOSED (one-tick): full 5-command executor"}
-{"ts": "2026-12-23 05:17", "line": 1000, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | new-year-trio-plan seeded+CLOSED (one-tick): runbook recurrence warning"}
-{"ts": "2026-12-23 05:17", "line": 1000, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | new-year-trio-plan seeded+CLOSED (one-tick): runbook recurrence warning"}
+{"ts": "2026-12-23 04:16", "line": 996, "category": "tick", "project": "actor-normalization-census", "event": "step4", "detail": "shipped"}
+{"ts": "2026-12-23 04:47", "line": 998, "category": "tick", "project": "executor-chain-dryrun", "event": "seeded", "detail": "menu-e | executor-chain-dryrun seeded+CLOSED (one-tick): full 5-command executor"}
+{"ts": "2026-12-23 04:47", "line": 998, "category": "tick", "project": "executor-chain-dryrun", "event": "closed", "detail": "menu-e | executor-chain-dryrun seeded+CLOSED (one-tick): full 5-command executor"}
+{"ts": "2026-12-23 05:17", "line": 1000, "category": "tick", "project": "new-year-trio-plan", "event": "seeded", "detail": "menu-e | new-year-trio-plan seeded+CLOSED (one-tick): runbook recurrence warning"}
+{"ts": "2026-12-23 05:17", "line": 1000, "category": "tick", "project": "new-year-trio-plan", "event": "closed", "detail": "menu-e | new-year-trio-plan seeded+CLOSED (one-tick): runbook recurrence warning"}
 {"ts": "2026-12-23 05:31", "line": 1001, "category": "tick", "project": "ci-core-aggregate-sources", "event": "seeded", "detail": "menu-c/a | ci-core-aggregate-sources seeded+step1 SHIPPED: source census for the"}
 {"ts": "2026-12-23 05:31", "line": 1001, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-23 05:31", "line": 1001, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step3", "detail": "ref"}
@@ -308,239 +308,239 @@
 {"ts": "2026-12-23 05:5x", "line": 1002, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step3", "detail": "ref"}
 {"ts": "2026-12-23 05:5x", "line": 1002, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-23 05:5x", "line": 1002, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 06:04", "line": 1003, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step3 SHIPPED: seeded aggregates.jsonl +33 ro"}
-{"ts": "2026-12-23 06:04", "line": 1003, "category": "tick", "project": "menu-b", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-23 06:04", "line": 1004, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step3 SHIPPED: seeded aggregates.jsonl +33 ro"}
-{"ts": "2026-12-23 06:04", "line": 1004, "category": "tick", "project": "menu-b", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-23 06:18", "line": 1005, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step3b SHIPPED: PTS 2024 baseline PRIMARY-VER"}
-{"ts": "2026-12-23 06:32", "line": 1006, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step4 SHIPPED: Ei R2026:15 per-company tables"}
-{"ts": "2026-12-23 06:32", "line": 1006, "category": "tick", "project": "menu-b", "event": "step4", "detail": "shipped"}
-{"ts": "2026-12-23 06:48", "line": 1007, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step5 SHIPPED: Ei R2025:17 (2024 data) primar"}
-{"ts": "2026-12-23 06:48", "line": 1007, "category": "tick", "project": "menu-b", "event": "step5", "detail": "shipped"}
-{"ts": "2026-12-23 07:02", "line": 1009, "category": "tick", "project": "menu-b", "event": "step6", "detail": "shipped"}
-{"ts": "2026-12-23 07:02", "line": 1009, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | ci-core-aggregate-sources step6 SHIPPED + PROJECT CLOSED: dual-listed-c"}
+{"ts": "2026-12-23 06:04", "line": 1003, "category": "tick", "project": "ci-core-aggregate-sources", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step3 SHIPPED: seeded aggregates.jsonl +33 ro"}
+{"ts": "2026-12-23 06:04", "line": 1003, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-23 06:04", "line": 1004, "category": "tick", "project": "ci-core-aggregate-sources", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step3 SHIPPED: seeded aggregates.jsonl +33 ro"}
+{"ts": "2026-12-23 06:04", "line": 1004, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-23 06:18", "line": 1005, "category": "tick", "project": "ci-core-aggregate-sources", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step3b SHIPPED: PTS 2024 baseline PRIMARY-VER"}
+{"ts": "2026-12-23 06:32", "line": 1006, "category": "tick", "project": "ci-core-aggregate-sources", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step4 SHIPPED: Ei R2026:15 per-company tables"}
+{"ts": "2026-12-23 06:32", "line": 1006, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step4", "detail": "shipped"}
+{"ts": "2026-12-23 06:48", "line": 1007, "category": "tick", "project": "ci-core-aggregate-sources", "event": "seeded", "detail": "menu-b | ci-core-aggregate-sources step5 SHIPPED: Ei R2025:17 (2024 data) primar"}
+{"ts": "2026-12-23 06:48", "line": 1007, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step5", "detail": "shipped"}
+{"ts": "2026-12-23 07:02", "line": 1009, "category": "tick", "project": "ci-core-aggregate-sources", "event": "step6", "detail": "shipped"}
+{"ts": "2026-12-23 07:02", "line": 1009, "category": "tick", "project": "ci-core-aggregate-sources", "event": "closed", "detail": "menu-b | ci-core-aggregate-sources step6 SHIPPED + PROJECT CLOSED: dual-listed-c"}
 {"ts": "2026-12-23 07:24", "line": 1010, "category": "tick", "project": "subsea-cable-representation", "event": "seeded", "detail": "menu-a/c | subsea-cable-representation seeded+step1 SHIPPED: double-invisibility"}
 {"ts": "2026-12-23 07:24", "line": 1010, "category": "tick", "project": "subsea-cable-representation", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-23 07:32", "line": 1011, "category": "tick", "project": "subsea-cable-representation", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-23 07:32", "line": 1011, "category": "tick", "project": "subsea-cable-representation", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 08:17", "line": 1015, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | decision-numbers-refresh seeded+step1 SHIPPED: all pending-decision num"}
-{"ts": "2026-12-23 08:17", "line": 1015, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-23 08:3x", "line": 1017, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 08:3x", "line": 1017, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | decision-numbers-refresh step2 + R1-drift-resolution SHIPPED (actor-nor"}
-{"ts": "2026-12-23 08:46", "line": 1018, "category": "tick", "project": "menu-c", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-23 08:46", "line": 1018, "category": "tick", "project": "menu-c", "event": "step4", "detail": "ref"}
-{"ts": "2026-12-23 09:1x", "line": 1020, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | notebook-lint-concat SWEEP CLOSED: remaining 7 historical concats repai"}
-{"ts": "2026-12-23 09:32", "line": 1021, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | vocab-drift-rose-48 seeded+CLOSED (one-tick): ROSE 40->48 diagnosed - 1"}
-{"ts": "2026-12-23 09:32", "line": 1021, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | vocab-drift-rose-48 seeded+CLOSED (one-tick): ROSE 40->48 diagnosed - 1"}
-{"ts": "2026-12-23 09:47", "line": 1022, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | decisions-page-refresh seeded+CLOSED (one-tick): decisions.html was 26h"}
-{"ts": "2026-12-23 09:47", "line": 1022, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | decisions-page-refresh seeded+CLOSED (one-tick): decisions.html was 26h"}
-{"ts": "2026-12-23 10:18", "line": 1024, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | backlog-7 dataset-hygiene CLOSED (stale-target class): 'rec-31 NemesIIS"}
+{"ts": "2026-12-23 08:17", "line": 1015, "category": "tick", "project": "decision-numbers-refresh", "event": "seeded", "detail": "menu-a | decision-numbers-refresh seeded+step1 SHIPPED: all pending-decision num"}
+{"ts": "2026-12-23 08:17", "line": 1015, "category": "tick", "project": "decision-numbers-refresh", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-23 08:3x", "line": 1017, "category": "tick", "project": "decision-numbers-refresh", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 08:3x", "line": 1017, "category": "tick", "project": "decision-numbers-refresh", "event": "closed", "detail": "menu-a | decision-numbers-refresh step2 + R1-drift-resolution SHIPPED (actor-nor"}
+{"ts": "2026-12-23 08:46", "line": 1018, "category": "tick", "project": "subsea-cable-representation", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-23 08:46", "line": 1018, "category": "tick", "project": "subsea-cable-representation", "event": "step4", "detail": "ref"}
+{"ts": "2026-12-23 09:1x", "line": 1020, "category": "tick", "project": "notebook-lint-concat", "event": "closed", "detail": "menu-e | notebook-lint-concat SWEEP CLOSED: remaining 7 historical concats repai"}
+{"ts": "2026-12-23 09:32", "line": 1021, "category": "tick", "project": "vocab-drift-rose-48", "event": "seeded", "detail": "menu-a | vocab-drift-rose-48 seeded+CLOSED (one-tick): ROSE 40->48 diagnosed - 1"}
+{"ts": "2026-12-23 09:32", "line": 1021, "category": "tick", "project": "vocab-drift-rose-48", "event": "closed", "detail": "menu-a | vocab-drift-rose-48 seeded+CLOSED (one-tick): ROSE 40->48 diagnosed - 1"}
+{"ts": "2026-12-23 09:47", "line": 1022, "category": "tick", "project": "decisions-page-refresh", "event": "seeded", "detail": "menu-e | decisions-page-refresh seeded+CLOSED (one-tick): decisions.html was 26h"}
+{"ts": "2026-12-23 09:47", "line": 1022, "category": "tick", "project": "decisions-page-refresh", "event": "closed", "detail": "menu-e | decisions-page-refresh seeded+CLOSED (one-tick): decisions.html was 26h"}
+{"ts": "2026-12-23 10:18", "line": 1024, "category": "tick", "project": "backlog-7", "event": "closed", "detail": "menu-a | backlog-7 dataset-hygiene CLOSED (stale-target class): 'rec-31 NemesIIS"}
 {"ts": "2026-12-23 10:46", "line": 1025, "category": "tick", "project": "subsea-cable-representation", "event": "step4", "detail": "shipped"}
 {"ts": "2026-12-23 10:46", "line": 1025, "category": "tick", "project": "subsea-cable-representation", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-23 10:47", "line": 1026, "category": "tick", "project": "menu-e", "event": "step4", "detail": "ref"}
-{"ts": "2026-12-23 11:05", "line": 1027, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | proposals-link-sweep CLOSED: full URL sweep of proposals/ corpus (11 un"}
-{"ts": "2026-12-23 11:16", "line": 1028, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | corpus-temporal-archaeology seeded+step1 SHIPPED: bin/corpus-temporal.p"}
-{"ts": "2026-12-23 11:16", "line": 1028, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-23 11:16", "line": 1028, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 11:35", "line": 1029, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 11:35", "line": 1029, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 11:35", "line": 1029, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | corpus-temporal-archaeology step2 SHIPPED + PROJECT CLOSED: KEV-weighte"}
-{"ts": "2026-12-23 11:5x", "line": 1030, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-23 12:02", "line": 1031, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 12:02", "line": 1031, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | format-spec-convergence step2 SHIPPED + CLOSED: notebook-lint role-drif"}
-{"ts": "2026-12-23 12:19", "line": 1032, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | source-links-refresh + backlog-37 CLOSED: fresh check-source-links run "}
-{"ts": "2026-12-23 12:32", "line": 1033, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | ei-pre2024-backfill seeded+step1 SHIPPED: Ei 'Sveriges el- och naturgas"}
-{"ts": "2026-12-23 12:32", "line": 1033, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-23 12:47", "line": 1035, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 12:47", "line": 1035, "category": "tick", "project": "menu-a", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-23 12:47", "line": 1035, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | ei-pre2024-backfill step2 SHIPPED + PROJECT CLOSED: Layer-B exposure ea"}
-{"ts": "2026-12-23 14:1x", "line": 1040, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | quantification-refresh seeded+step1 SHIPPED: dup re-scan on live 106-re"}
-{"ts": "2026-12-23 14:1x", "line": 1040, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-23 14:17", "line": 1041, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 14:17", "line": 1041, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | quantification-refresh step2 SHIPPED + PROJECT CLOSED: live-corpus re-d"}
-{"ts": "2026-12-23 14:47", "line": 1043, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | trio-check-rehearsal seeded+step1 SHIPPED: all three 2027-01-01 checks "}
-{"ts": "2026-12-23 14:47", "line": 1043, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-23 14:47", "line": 1043, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 15:02", "line": 1044, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 15:02", "line": 1044, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 15:02", "line": 1044, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | trio-check-rehearsal step2+3 SHIPPED + PROJECT CLOSED: bin/frr-trend.py"}
+{"ts": "2026-12-23 10:47", "line": 1026, "category": "tick", "project": "link-rot-hygiene", "event": "step4", "detail": "ref"}
+{"ts": "2026-12-23 11:05", "line": 1027, "category": "tick", "project": "proposals-link-sweep", "event": "closed", "detail": "menu-e | proposals-link-sweep CLOSED: full URL sweep of proposals/ corpus (11 un"}
+{"ts": "2026-12-23 11:16", "line": 1028, "category": "tick", "project": "corpus-temporal-archaeology", "event": "seeded", "detail": "menu-a | corpus-temporal-archaeology seeded+step1 SHIPPED: bin/corpus-temporal.p"}
+{"ts": "2026-12-23 11:16", "line": 1028, "category": "tick", "project": "corpus-temporal-archaeology", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-23 11:16", "line": 1028, "category": "tick", "project": "corpus-temporal-archaeology", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-23 11:35", "line": 1029, "category": "tick", "project": "corpus-temporal-archaeology", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 11:35", "line": 1029, "category": "tick", "project": "corpus-temporal-archaeology", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-23 11:35", "line": 1029, "category": "tick", "project": "corpus-temporal-archaeology", "event": "closed", "detail": "menu-a | corpus-temporal-archaeology step2 SHIPPED + PROJECT CLOSED: KEV-weighte"}
+{"ts": "2026-12-23 11:5x", "line": 1030, "category": "tick", "project": "format-spec-convergence", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-23 12:02", "line": 1031, "category": "tick", "project": "format-spec-convergence", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 12:02", "line": 1031, "category": "tick", "project": "format-spec-convergence", "event": "closed", "detail": "menu-e | format-spec-convergence step2 SHIPPED + CLOSED: notebook-lint role-drif"}
+{"ts": "2026-12-23 12:19", "line": 1032, "category": "tick", "project": "source-links-refresh", "event": "closed", "detail": "menu-e | source-links-refresh + backlog-37 CLOSED: fresh check-source-links run "}
+{"ts": "2026-12-23 12:32", "line": 1033, "category": "tick", "project": "ei-pre2024-backfill", "event": "seeded", "detail": "menu-a | ei-pre2024-backfill seeded+step1 SHIPPED: Ei 'Sveriges el- och naturgas"}
+{"ts": "2026-12-23 12:32", "line": 1033, "category": "tick", "project": "ei-pre2024-backfill", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-23 12:47", "line": 1035, "category": "tick", "project": "ei-pre2024-backfill", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 12:47", "line": 1035, "category": "tick", "project": "ei-pre2024-backfill", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-23 12:47", "line": 1035, "category": "tick", "project": "ei-pre2024-backfill", "event": "closed", "detail": "menu-a | ei-pre2024-backfill step2 SHIPPED + PROJECT CLOSED: Layer-B exposure ea"}
+{"ts": "2026-12-23 14:1x", "line": 1040, "category": "tick", "project": "quantification-refresh", "event": "seeded", "detail": "menu-a | quantification-refresh seeded+step1 SHIPPED: dup re-scan on live 106-re"}
+{"ts": "2026-12-23 14:1x", "line": 1040, "category": "tick", "project": "quantification-refresh", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-23 14:17", "line": 1041, "category": "tick", "project": "quantification-refresh", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 14:17", "line": 1041, "category": "tick", "project": "quantification-refresh", "event": "closed", "detail": "menu-a | quantification-refresh step2 SHIPPED + PROJECT CLOSED: live-corpus re-d"}
+{"ts": "2026-12-23 14:47", "line": 1043, "category": "tick", "project": "trio-check-rehearsal", "event": "seeded", "detail": "menu-e | trio-check-rehearsal seeded+step1 SHIPPED: all three 2027-01-01 checks "}
+{"ts": "2026-12-23 14:47", "line": 1043, "category": "tick", "project": "trio-check-rehearsal", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-23 14:47", "line": 1043, "category": "tick", "project": "trio-check-rehearsal", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-23 15:02", "line": 1044, "category": "tick", "project": "trio-check-rehearsal", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 15:02", "line": 1044, "category": "tick", "project": "trio-check-rehearsal", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-23 15:02", "line": 1044, "category": "tick", "project": "trio-check-rehearsal", "event": "closed", "detail": "menu-e | trio-check-rehearsal step2+3 SHIPPED + PROJECT CLOSED: bin/frr-trend.py"}
 {"ts": "2026-12-23 15:3x", "line": 1047, "category": "tick", "project": "corpus-enrichment-readiness", "event": "seeded", "detail": "menu-a/f | corpus-enrichment-readiness SEEDED + step1 SHIPPED: gap census 106 re"}
 {"ts": "2026-12-23 15:3x", "line": 1047, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-23 15:3x", "line": 1047, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 15:49", "line": 1048, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 15:49", "line": 1048, "category": "tick", "project": "menu-a", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-23 15:49", "line": 1048, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 16:0x", "line": 1050, "category": "tick", "project": "menu-a", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-23 16:0x", "line": 1050, "category": "tick", "project": "menu-a", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-23 16:0x", "line": 1050, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | corpus-enrichment-readiness step3 SHIPPED + PROJECT CLOSED: decision-re"}
-{"ts": "2026-12-23 16:16", "line": 1051, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | notebook-lint-selftest SHIPPED (step1, project seeded): persistent 18-f"}
-{"ts": "2026-12-23 16:16", "line": 1051, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-23 16:31", "line": 1053, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-23 16:31", "line": 1053, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-23 16:31", "line": 1053, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | notebook-lint-selftest step2 SHIPPED + PROJECT CLOSED: selftest pre-gat"}
-{"ts": "2026-12-23 16:46", "line": 1054, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | contract-audit-gate step 4b SHIPPED + PROJECT CLOSED: bin/contract-matr"}
-{"ts": "2026-12-23 16:46", "line": 1054, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | contract-audit-gate step 4b SHIPPED + PROJECT CLOSED: bin/contract-matr"}
+{"ts": "2026-12-23 15:49", "line": 1048, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 15:49", "line": 1048, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-23 15:49", "line": 1048, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-23 16:0x", "line": 1050, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-23 16:0x", "line": 1050, "category": "tick", "project": "corpus-enrichment-readiness", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-23 16:0x", "line": 1050, "category": "tick", "project": "corpus-enrichment-readiness", "event": "closed", "detail": "menu-a | corpus-enrichment-readiness step3 SHIPPED + PROJECT CLOSED: decision-re"}
+{"ts": "2026-12-23 16:16", "line": 1051, "category": "tick", "project": "notebook-lint-selftest", "event": "seeded", "detail": "menu-e | notebook-lint-selftest SHIPPED (step1, project seeded): persistent 18-f"}
+{"ts": "2026-12-23 16:16", "line": 1051, "category": "tick", "project": "notebook-lint-selftest", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-23 16:31", "line": 1053, "category": "tick", "project": "notebook-lint-selftest", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-23 16:31", "line": 1053, "category": "tick", "project": "notebook-lint-selftest", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-23 16:31", "line": 1053, "category": "tick", "project": "notebook-lint-selftest", "event": "closed", "detail": "menu-e | notebook-lint-selftest step2 SHIPPED + PROJECT CLOSED: selftest pre-gat"}
+{"ts": "2026-12-23 16:46", "line": 1054, "category": "tick", "project": "contract-audit-gate", "event": "seeded", "detail": "menu-e | contract-audit-gate step 4b SHIPPED + PROJECT CLOSED: bin/contract-matr"}
+{"ts": "2026-12-23 16:46", "line": 1054, "category": "tick", "project": "contract-audit-gate", "event": "closed", "detail": "menu-e | contract-audit-gate step 4b SHIPPED + PROJECT CLOSED: bin/contract-matr"}
 {"ts": "2026-12-24 03:01", "line": 1055, "category": "tick", "project": "year-end-lab-retrospective", "event": "seeded", "detail": "menu-a/b | year-end-lab-retrospective SEEDED+step1 SHIPPED+PROJECT CLOSED: 10-da"}
 {"ts": "2026-12-24 03:01", "line": 1055, "category": "tick", "project": "year-end-lab-retrospective", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-24 03:01", "line": 1055, "category": "tick", "project": "year-end-lab-retrospective", "event": "closed", "detail": "menu-a/b | year-end-lab-retrospective SEEDED+step1 SHIPPED+PROJECT CLOSED: 10-da"}
-{"ts": "2026-12-24 03:17", "line": 1056, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | re-canonical-quote-awareness SHIPPED + CLOSED (one-tick, backlog #39): "}
-{"ts": "2026-12-24 03:32", "line": 1057, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | link-rot-audit SHIPPED + CLOSED (one-tick, backlog link-rot-audit): 10 "}
-{"ts": "2026-12-24 03:48", "line": 1058, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | link-rot-remedy SHIPPED+CLOSED (one-tick, residual of 03:32 audit): mem"}
-{"ts": "2026-12-24 04:01", "line": 1059, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | tool-inventory-audit SHIPPED+CLOSED (one-tick): bin/tool-inventory.py +"}
-{"ts": "2026-12-24 04:16", "line": 1060, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | site-link-audit SHIPPED+CLOSED (one-tick): bin/site-link-check.py - int"}
-{"ts": "2026-12-24 04:47", "line": 1062, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | trio-executor SHIPPED (follow-up to trio-check-rehearsal, closed projec"}
+{"ts": "2026-12-24 03:17", "line": 1056, "category": "tick", "project": "re-canonical-quote-awareness", "event": "closed", "detail": "menu-e | re-canonical-quote-awareness SHIPPED + CLOSED (one-tick, backlog #39): "}
+{"ts": "2026-12-24 03:32", "line": 1057, "category": "tick", "project": "link-rot-audit", "event": "closed", "detail": "menu-e | link-rot-audit SHIPPED + CLOSED (one-tick, backlog link-rot-audit): 10 "}
+{"ts": "2026-12-24 03:48", "line": 1058, "category": "tick", "project": "link-rot-remedy", "event": "closed", "detail": "menu-e | link-rot-remedy SHIPPED+CLOSED (one-tick, residual of 03:32 audit): mem"}
+{"ts": "2026-12-24 04:01", "line": 1059, "category": "tick", "project": "tool-inventory-audit", "event": "closed", "detail": "menu-e | tool-inventory-audit SHIPPED+CLOSED (one-tick): bin/tool-inventory.py +"}
+{"ts": "2026-12-24 04:16", "line": 1060, "category": "tick", "project": "site-link-audit", "event": "closed", "detail": "menu-e | site-link-audit SHIPPED+CLOSED (one-tick): bin/site-link-check.py - int"}
+{"ts": "2026-12-24 04:47", "line": 1062, "category": "tick", "project": "trio-executor", "event": "closed", "detail": "menu-e | trio-executor SHIPPED (follow-up to trio-check-rehearsal, closed projec"}
 {"ts": "2026-12-24 05:01", "line": 1063, "category": "tick", "project": "menu-f", "event": "closed", "detail": "menu-f | decision-binder-completion SHIPPED+CLOSED (one-tick): pending-decision-"}
-{"ts": "2026-12-24 05:22", "line": 1064, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | adhoc-fleet-smoke SHIPPED+CLOSED (one-tick): 22/22 MEMO-only ad-hoc too"}
-{"ts": "2026-12-24 05:45", "line": 1065, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | wind-p1-rehearsal seeded+step1 SHIPPED: WIND-P1 (due 2027-02-01) data-p"}
-{"ts": "2026-12-24 05:45", "line": 1065, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-24 05:45", "line": 1065, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-24 05:22", "line": 1064, "category": "tick", "project": "adhoc-fleet-smoke", "event": "closed", "detail": "menu-e | adhoc-fleet-smoke SHIPPED+CLOSED (one-tick): 22/22 MEMO-only ad-hoc too"}
+{"ts": "2026-12-24 05:45", "line": 1065, "category": "tick", "project": "wind-p1-rehearsal", "event": "seeded", "detail": "menu-e | wind-p1-rehearsal seeded+step1 SHIPPED: WIND-P1 (due 2027-02-01) data-p"}
+{"ts": "2026-12-24 05:45", "line": 1065, "category": "tick", "project": "wind-p1-rehearsal", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-24 05:45", "line": 1065, "category": "tick", "project": "wind-p1-rehearsal", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-24 06:03", "line": 1067, "category": "tick", "project": "wind-p2p3-rehearsal", "event": "seeded", "detail": "menu-b/e | wind-p2p3-rehearsal SEEDED + step1 SHIPPED: WIND-P2/P3 (due 2027-06-0"}
 {"ts": "2026-12-24 06:03", "line": 1067, "category": "tick", "project": "wind-p2p3-rehearsal", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-24 06:17", "line": 1068, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-24 06:17", "line": 1068, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | wind-p2p3-rehearsal steps 2+3 SHIPPED + PROJECT CLOSED: --p2p3 verdict "}
-{"ts": "2026-12-24 06:31", "line": 1069, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | registry-independence-convention SEEDED+SHIPPED+CLOSED (one-tick, backl"}
-{"ts": "2026-12-24 06:31", "line": 1069, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | registry-independence-convention SEEDED+SHIPPED+CLOSED (one-tick, backl"}
-{"ts": "2026-12-24 06:47", "line": 1070, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | trio-executor-timeout-hardening SHIPPED+CLOSED (one-tick, follow-up to "}
-{"ts": "2026-12-24 07:02", "line": 1071, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | balt-nbcc-se-rehearsal SHIPPED+CLOSED (one-tick): early-execution surve"}
-{"ts": "2026-12-24 07:24", "line": 1072, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | day-bar-crosslink SHIPPED+CLOSED (one-tick, backlog #15 residual): stat"}
-{"ts": "2026-12-24 07:47", "line": 1075, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | lit-esc-writer-forensics SHIPPED+CLOSED (one-tick, backlog #40 residual"}
-{"ts": "2026-12-24 08:01", "line": 1076, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | nord-dk-aar-rehearsal SHIPPED+CLOSED (one-tick): early-execution survey"}
-{"ts": "2026-12-24 08:16", "line": 1077, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | registry-readiness-index SHIPPED+CLOSED (one-tick, capstone of rehearsa"}
-{"ts": "2026-12-24 08:33", "line": 1078, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | dedup-live-first-fire SHIPPED+CLOSED (one-tick): first production firin"}
-{"ts": "2026-12-24 08:46", "line": 1079, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | ivanti-pair-adjudication SHIPPED+CLOSED (one-tick, residual of 08:33 de"}
+{"ts": "2026-12-24 06:17", "line": 1068, "category": "tick", "project": "wind-p2p3-rehearsal", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-24 06:17", "line": 1068, "category": "tick", "project": "wind-p2p3-rehearsal", "event": "closed", "detail": "menu-e | wind-p2p3-rehearsal steps 2+3 SHIPPED + PROJECT CLOSED: --p2p3 verdict "}
+{"ts": "2026-12-24 06:31", "line": 1069, "category": "tick", "project": "registry-independence-convention", "event": "seeded", "detail": "menu-e | registry-independence-convention SEEDED+SHIPPED+CLOSED (one-tick, backl"}
+{"ts": "2026-12-24 06:31", "line": 1069, "category": "tick", "project": "registry-independence-convention", "event": "closed", "detail": "menu-e | registry-independence-convention SEEDED+SHIPPED+CLOSED (one-tick, backl"}
+{"ts": "2026-12-24 06:47", "line": 1070, "category": "tick", "project": "trio-executor-timeout-hardening", "event": "closed", "detail": "menu-e | trio-executor-timeout-hardening SHIPPED+CLOSED (one-tick, follow-up to "}
+{"ts": "2026-12-24 07:02", "line": 1071, "category": "tick", "project": "balt-nbcc-se-rehearsal", "event": "closed", "detail": "menu-b | balt-nbcc-se-rehearsal SHIPPED+CLOSED (one-tick): early-execution surve"}
+{"ts": "2026-12-24 07:24", "line": 1072, "category": "tick", "project": "day-bar-crosslink", "event": "closed", "detail": "menu-e | day-bar-crosslink SHIPPED+CLOSED (one-tick, backlog #15 residual): stat"}
+{"ts": "2026-12-24 07:47", "line": 1075, "category": "tick", "project": "lit-esc-writer-forensics", "event": "closed", "detail": "menu-e | lit-esc-writer-forensics SHIPPED+CLOSED (one-tick, backlog #40 residual"}
+{"ts": "2026-12-24 08:01", "line": 1076, "category": "tick", "project": "nord-dk-aar-rehearsal", "event": "closed", "detail": "menu-b | nord-dk-aar-rehearsal SHIPPED+CLOSED (one-tick): early-execution survey"}
+{"ts": "2026-12-24 08:16", "line": 1077, "category": "tick", "project": "registry-readiness-index", "event": "closed", "detail": "menu-b | registry-readiness-index SHIPPED+CLOSED (one-tick, capstone of rehearsa"}
+{"ts": "2026-12-24 08:33", "line": 1078, "category": "tick", "project": "dedup-live-first-fire", "event": "closed", "detail": "menu-a | dedup-live-first-fire SHIPPED+CLOSED (one-tick): first production firin"}
+{"ts": "2026-12-24 08:46", "line": 1079, "category": "tick", "project": "ivanti-pair-adjudication", "event": "closed", "detail": "menu-a | ivanti-pair-adjudication SHIPPED+CLOSED (one-tick, residual of 08:33 de"}
 {"ts": "2026-12-24 09:04", "line": 1080, "category": "tick", "project": "menu-f", "event": "seeded", "detail": "menu-f | dedup-paraphrase-recall SEEDED+SHIPPED steps 1-3 (multi-tick project) |"}
 {"ts": "2026-12-24 09:04", "line": 1080, "category": "tick", "project": "menu-f", "event": "closed", "detail": "menu-f | dedup-paraphrase-recall SEEDED+SHIPPED steps 1-3 (multi-tick project) |"}
-{"ts": "2026-12-24 09:17", "line": 1081, "category": "tick", "project": "menu-e", "event": "step4", "detail": "shipped"}
-{"ts": "2026-12-24 09:17", "line": 1081, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-24 09:17", "line": 1081, "category": "tick", "project": "dedup-paraphrase-recall", "event": "step4", "detail": "shipped"}
+{"ts": "2026-12-24 09:17", "line": 1081, "category": "tick", "project": "dedup-paraphrase-recall", "event": "step3", "detail": "ref"}
 {"ts": "2026-12-24 09:32", "line": 1082, "category": "tick", "project": "decision-binder-d4-refresh", "event": "closed", "detail": "menu-b/e | decision-binder-d4-refresh SHIPPED+CLOSED (one-tick, decision-decay d"}
-{"ts": "2026-12-24 09:47", "line": 1083, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | merge-dryrun-rehearsal SHIPPED+CLOSED (one-tick): bin/merge-dryrun.py ="}
-{"ts": "2026-12-24 10:01", "line": 1084, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | brief-numbers-staleness-gate SHIPPED+CLOSED (one-tick): bin/brief-numbe"}
-{"ts": "2026-12-24 10:20", "line": 1085, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | decisions-page-refresh SHIPPED+CLOSED (one-tick, backlog #41): decision"}
-{"ts": "2026-12-24 10:47", "line": 1087, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | source-corroboration-census SHIPPED+CLOSED (one-tick): 120 recs/105 dom"}
-{"ts": "2026-12-24 11:17", "line": 1089, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | notebook-activity-profile SHIPPED+CLOSED (one-tick): lab's OWN log prof"}
-{"ts": "2026-12-24 11:31", "line": 1090, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | memo-staleness-census SEEDED+step1 SHIPPED (multi-tick, backlog-adjacen"}
-{"ts": "2026-12-24 11:31", "line": 1090, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-24 11:52", "line": 1091, "category": "tick", "project": "menu-b", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-24 11:52", "line": 1091, "category": "tick", "project": "menu-b", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-24 11:52", "line": 1091, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | memo-staleness-census step2 SHIPPED+PROJECT CLOSED (one-tick, menu-e re"}
-{"ts": "2026-12-24 12:01", "line": 1092, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | notebook-append-guard SHIPPED (one-tick, backlog #40 residual closed at"}
-{"ts": "2026-12-24 12:17", "line": 1093, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | state-surface-contract-repair SHIPPED+CLOSED (one-tick): three state-su"}
-{"ts": "2026-12-24 12:47", "line": 1095, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | notebook-split-line-repair SHIPPED+CLOSED (one-tick): lint ROSE 27->28 "}
-{"ts": "2026-12-24 13:01", "line": 1096, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | state-write-contract SEEDED+step1 SHIPPED (multi-tick): bin/state-write"}
-{"ts": "2026-12-24 13:01", "line": 1096, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-24 13:16", "line": 1097, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-24 13:16", "line": 1097, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | state-write-contract step2 ADOPTION tick2 SHIPPED+PROJECT CLOSED (one-t"}
+{"ts": "2026-12-24 09:47", "line": 1083, "category": "tick", "project": "merge-dryrun-rehearsal", "event": "closed", "detail": "menu-e | merge-dryrun-rehearsal SHIPPED+CLOSED (one-tick): bin/merge-dryrun.py ="}
+{"ts": "2026-12-24 10:01", "line": 1084, "category": "tick", "project": "brief-numbers-staleness-gate", "event": "closed", "detail": "menu-e | brief-numbers-staleness-gate SHIPPED+CLOSED (one-tick): bin/brief-numbe"}
+{"ts": "2026-12-24 10:20", "line": 1085, "category": "tick", "project": "decisions-page-refresh", "event": "closed", "detail": "menu-e | decisions-page-refresh SHIPPED+CLOSED (one-tick, backlog #41): decision"}
+{"ts": "2026-12-24 10:47", "line": 1087, "category": "tick", "project": "source-corroboration-census", "event": "closed", "detail": "menu-a | source-corroboration-census SHIPPED+CLOSED (one-tick): 120 recs/105 dom"}
+{"ts": "2026-12-24 11:17", "line": 1089, "category": "tick", "project": "notebook-activity-profile", "event": "closed", "detail": "menu-a | notebook-activity-profile SHIPPED+CLOSED (one-tick): lab's OWN log prof"}
+{"ts": "2026-12-24 11:31", "line": 1090, "category": "tick", "project": "memo-staleness-census", "event": "seeded", "detail": "menu-e | memo-staleness-census SEEDED+step1 SHIPPED (multi-tick, backlog-adjacen"}
+{"ts": "2026-12-24 11:31", "line": 1090, "category": "tick", "project": "memo-staleness-census", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-24 11:52", "line": 1091, "category": "tick", "project": "memo-staleness-census", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-24 11:52", "line": 1091, "category": "tick", "project": "memo-staleness-census", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-24 11:52", "line": 1091, "category": "tick", "project": "memo-staleness-census", "event": "closed", "detail": "menu-b | memo-staleness-census step2 SHIPPED+PROJECT CLOSED (one-tick, menu-e re"}
+{"ts": "2026-12-24 12:01", "line": 1092, "category": "tick", "project": "notebook-append-guard", "event": "closed", "detail": "menu-e | notebook-append-guard SHIPPED (one-tick, backlog #40 residual closed at"}
+{"ts": "2026-12-24 12:17", "line": 1093, "category": "tick", "project": "state-surface-contract-repair", "event": "closed", "detail": "menu-e | state-surface-contract-repair SHIPPED+CLOSED (one-tick): three state-su"}
+{"ts": "2026-12-24 12:47", "line": 1095, "category": "tick", "project": "notebook-split-line-repair", "event": "closed", "detail": "menu-e | notebook-split-line-repair SHIPPED+CLOSED (one-tick): lint ROSE 27->28 "}
+{"ts": "2026-12-24 13:01", "line": 1096, "category": "tick", "project": "state-write-contract", "event": "seeded", "detail": "menu-e | state-write-contract SEEDED+step1 SHIPPED (multi-tick): bin/state-write"}
+{"ts": "2026-12-24 13:01", "line": 1096, "category": "tick", "project": "state-write-contract", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-24 13:16", "line": 1097, "category": "tick", "project": "state-write-contract", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-24 13:16", "line": 1097, "category": "tick", "project": "state-write-contract", "event": "closed", "detail": "menu-e | state-write-contract step2 ADOPTION tick2 SHIPPED+PROJECT CLOSED (one-t"}
 {"ts": "2026-12-24 14:16", "line": 1101, "category": "tick", "project": "gate-coverage-map", "event": "seeded", "detail": "menu-e/b | gate-coverage-map SEEDED+step1 SHIPPED (multi-tick): failure-class->g"}
 {"ts": "2026-12-24 14:16", "line": 1101, "category": "tick", "project": "gate-coverage-map", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-24 14:16", "line": 1101, "category": "tick", "project": "gate-coverage-map", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-24 14:31", "line": 1102, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-24 14:31", "line": 1102, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-24 14:46", "line": 1103, "category": "tick", "project": "menu-b", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-24 14:46", "line": 1103, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | gate-coverage-map step3 SHIPPED+PROJECT CLOSED (one-tick, menu-b): DoD "}
-{"ts": "2026-12-24 15:01", "line": 1104, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | gate-canary-suite SEEDED+steps1-2 SHIPPED (multi-tick): hook inventory "}
-{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "menu-e", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | gate-canary-suite step3 SHIPPED+PROJECT CLOSED (one-tick): NO-HOOK hook"}
-{"ts": "2026-12-24 15:31", "line": 1106, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | handoff-reconstruction-test SEEDED+step1 SHIPPED (multi-tick): bin/cold"}
-{"ts": "2026-12-24 15:31", "line": 1106, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-24 15:31", "line": 1106, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | handoff-reconstruction-test step2 SHIPPED+PROJECT CLOSED (one-tick): Q9"}
-{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | handoff-reconstruction-test step2 SHIPPED+PROJECT CLOSED (one-tick): Q9"}
-{"ts": "2026-12-24 16:03", "line": 1108, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | canary-state-isolation SHIPPED+CLOSED (one-tick) \u2014 baseline pollution b"}
-{"ts": "2026-12-24 16:16", "line": 1109, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | retro-addendum-2 SHIPPED+CLOSED (one-tick, menu-b): year-end retrospect"}
-{"ts": "2026-12-24 16:16", "line": 1109, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | retro-addendum-2 SHIPPED+CLOSED (one-tick, menu-b): year-end retrospect"}
-{"ts": "2026-12-24 16:31", "line": 1110, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 03:01", "line": 1113, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | consolidation-synthesis SEEDED+step1 SHIPPED (multi-tick, menu-b/d): me"}
-{"ts": "2026-12-25 03:01", "line": 1113, "category": "tick", "project": "menu-b", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 03:16", "line": 1114, "category": "tick", "project": "menu-b", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 03:16", "line": 1114, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | consolidation-synthesis step2 SHIPPED+PROJECT CLOSED (multi-tick, menu-"}
-{"ts": "2026-12-25 03:45", "line": 1115, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | dup-rescan-120 SEEDED+step1 SHIPPED (multi-tick): corpus 3x grown since"}
-{"ts": "2026-12-25 03:45", "line": 1115, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 03:46", "line": 1116, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 03:46", "line": 1116, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | cve-overlap-advisory SEEDED+SHIPPED+CLOSED (one-tick): bin/dedup-probe."}
-{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | cve-overlap-advisory SEEDED+SHIPPED+CLOSED (one-tick): bin/dedup-probe."}
-{"ts": "2026-12-25 04:31", "line": 1119, "category": "tick", "project": "menu-d", "event": "seeded", "detail": "menu-d | berger-replication-history SEEDED+step1 SHIPPED (multi-tick, menu-d): m"}
-{"ts": "2026-12-25 04:31", "line": 1119, "category": "tick", "project": "menu-d", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 04:55", "line": 1120, "category": "tick", "project": "menu-d", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 04:55", "line": 1120, "category": "tick", "project": "menu-d", "event": "closed", "detail": "menu-d | berger-replication-history step2 SHIPPED+PROJECT CLOSED (multi-tick): m"}
-{"ts": "2026-12-25 05:17", "line": 1122, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | surface-drift-guard STEPS1+2 SHIPPED+CLOSED (one-tick): bin/surface-dri"}
-{"ts": "2026-12-25 05:46", "line": 1124, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | supplier-fanout-rescan SEEDED+step1 SHIPPED (multi-tick): 120-rec re-sc"}
-{"ts": "2026-12-25 05:46", "line": 1124, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 05:46", "line": 1124, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 06:02", "line": 1125, "category": "tick", "project": "menu-a", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 06:02", "line": 1125, "category": "tick", "project": "menu-a", "event": "closed", "detail": "menu-a | supplier-fanout-rescan step2 SHIPPED+PROJECT CLOSED (multi-tick, menu-a"}
-{"ts": "2026-12-25 06:25", "line": 1126, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 reg"}
-{"ts": "2026-12-25 06:25", "line": 1126, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 06:31", "line": 1127, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 06:31", "line": 1127, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | trio-check-dryrun step2 SHIPPED+PROJECT CLOSED (multi-tick): memo final"}
-{"ts": "2026-12-25 06:32", "line": 1128, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | link-rot-audit seed CORRECTED to DUPLICATE-CONFIRMED same-tick: backlog"}
-{"ts": "2026-12-25 06:47", "line": 1129, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | dissolution-checklist SEEDED+SHIPPED+CLOSED (one-tick): bin/dissolution"}
-{"ts": "2026-12-25 06:47", "line": 1129, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | dissolution-checklist SEEDED+SHIPPED+CLOSED (one-tick): bin/dissolution"}
-{"ts": "2026-12-25 07:03", "line": 1130, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | orphan-dead-disk-split SHIPPED+CLOSED (one-tick): dissolution-check.py "}
-{"ts": "2026-12-25 07:38", "line": 1132, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | coldread-probe-refresh-1225 STEPS1+2 SHIPPED+CLOSED (one-tick, menu-e):"}
+{"ts": "2026-12-24 14:31", "line": 1102, "category": "tick", "project": "gate-coverage-map", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-24 14:31", "line": 1102, "category": "tick", "project": "gate-coverage-map", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-24 14:46", "line": 1103, "category": "tick", "project": "gate-coverage-map", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-24 14:46", "line": 1103, "category": "tick", "project": "gate-coverage-map", "event": "closed", "detail": "menu-b | gate-coverage-map step3 SHIPPED+PROJECT CLOSED (one-tick, menu-b): DoD "}
+{"ts": "2026-12-24 15:01", "line": 1104, "category": "tick", "project": "gate-canary-suite", "event": "seeded", "detail": "menu-e | gate-canary-suite SEEDED+steps1-2 SHIPPED (multi-tick): hook inventory "}
+{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "gate-canary-suite", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "gate-canary-suite", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "gate-canary-suite", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-24 15:17", "line": 1105, "category": "tick", "project": "gate-canary-suite", "event": "closed", "detail": "menu-e | gate-canary-suite step3 SHIPPED+PROJECT CLOSED (one-tick): NO-HOOK hook"}
+{"ts": "2026-12-24 15:31", "line": 1106, "category": "tick", "project": "handoff-reconstruction-test", "event": "seeded", "detail": "menu-e | handoff-reconstruction-test SEEDED+step1 SHIPPED (multi-tick): bin/cold"}
+{"ts": "2026-12-24 15:31", "line": 1106, "category": "tick", "project": "handoff-reconstruction-test", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-24 15:31", "line": 1106, "category": "tick", "project": "handoff-reconstruction-test", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "handoff-reconstruction-test", "event": "seeded", "detail": "menu-e | handoff-reconstruction-test step2 SHIPPED+PROJECT CLOSED (one-tick): Q9"}
+{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "handoff-reconstruction-test", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "handoff-reconstruction-test", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-24 15:46", "line": 1107, "category": "tick", "project": "handoff-reconstruction-test", "event": "closed", "detail": "menu-e | handoff-reconstruction-test step2 SHIPPED+PROJECT CLOSED (one-tick): Q9"}
+{"ts": "2026-12-24 16:03", "line": 1108, "category": "tick", "project": "canary-state-isolation", "event": "closed", "detail": "menu-e | canary-state-isolation SHIPPED+CLOSED (one-tick) \u2014 baseline pollution b"}
+{"ts": "2026-12-24 16:16", "line": 1109, "category": "tick", "project": "retro-addendum-2", "event": "seeded", "detail": "menu-b | retro-addendum-2 SHIPPED+CLOSED (one-tick, menu-b): year-end retrospect"}
+{"ts": "2026-12-24 16:16", "line": 1109, "category": "tick", "project": "retro-addendum-2", "event": "closed", "detail": "menu-b | retro-addendum-2 SHIPPED+CLOSED (one-tick, menu-b): year-end retrospect"}
+{"ts": "2026-12-24 16:31", "line": 1110, "category": "tick", "project": "mirror-drift-repair", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 03:01", "line": 1113, "category": "tick", "project": "consolidation-synthesis", "event": "seeded", "detail": "menu-b | consolidation-synthesis SEEDED+step1 SHIPPED (multi-tick, menu-b/d): me"}
+{"ts": "2026-12-25 03:01", "line": 1113, "category": "tick", "project": "consolidation-synthesis", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 03:16", "line": 1114, "category": "tick", "project": "consolidation-synthesis", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 03:16", "line": 1114, "category": "tick", "project": "consolidation-synthesis", "event": "closed", "detail": "menu-b | consolidation-synthesis step2 SHIPPED+PROJECT CLOSED (multi-tick, menu-"}
+{"ts": "2026-12-25 03:45", "line": 1115, "category": "tick", "project": "dup-rescan-120", "event": "seeded", "detail": "menu-a | dup-rescan-120 SEEDED+step1 SHIPPED (multi-tick): corpus 3x grown since"}
+{"ts": "2026-12-25 03:45", "line": 1115, "category": "tick", "project": "dup-rescan-120", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 03:46", "line": 1116, "category": "tick", "project": "dup-rescan-120", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 03:46", "line": 1116, "category": "tick", "project": "dup-rescan-120", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "cve-overlap-advisory", "event": "seeded", "detail": "menu-e | cve-overlap-advisory SEEDED+SHIPPED+CLOSED (one-tick): bin/dedup-probe."}
+{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "cve-overlap-advisory", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "cve-overlap-advisory", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 04:02", "line": 1117, "category": "tick", "project": "cve-overlap-advisory", "event": "closed", "detail": "menu-e | cve-overlap-advisory SEEDED+SHIPPED+CLOSED (one-tick): bin/dedup-probe."}
+{"ts": "2026-12-25 04:31", "line": 1119, "category": "tick", "project": "berger-replication-history", "event": "seeded", "detail": "menu-d | berger-replication-history SEEDED+step1 SHIPPED (multi-tick, menu-d): m"}
+{"ts": "2026-12-25 04:31", "line": 1119, "category": "tick", "project": "berger-replication-history", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 04:55", "line": 1120, "category": "tick", "project": "berger-replication-history", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 04:55", "line": 1120, "category": "tick", "project": "berger-replication-history", "event": "closed", "detail": "menu-d | berger-replication-history step2 SHIPPED+PROJECT CLOSED (multi-tick): m"}
+{"ts": "2026-12-25 05:17", "line": 1122, "category": "tick", "project": "surface-drift-guard", "event": "closed", "detail": "menu-e | surface-drift-guard STEPS1+2 SHIPPED+CLOSED (one-tick): bin/surface-dri"}
+{"ts": "2026-12-25 05:46", "line": 1124, "category": "tick", "project": "supplier-fanout-rescan", "event": "seeded", "detail": "menu-a | supplier-fanout-rescan SEEDED+step1 SHIPPED (multi-tick): 120-rec re-sc"}
+{"ts": "2026-12-25 05:46", "line": 1124, "category": "tick", "project": "supplier-fanout-rescan", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 05:46", "line": 1124, "category": "tick", "project": "supplier-fanout-rescan", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 06:02", "line": 1125, "category": "tick", "project": "supplier-fanout-rescan", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 06:02", "line": 1125, "category": "tick", "project": "supplier-fanout-rescan", "event": "closed", "detail": "menu-a | supplier-fanout-rescan step2 SHIPPED+PROJECT CLOSED (multi-tick, menu-a"}
+{"ts": "2026-12-25 06:25", "line": 1126, "category": "tick", "project": "trio-check-dryrun", "event": "seeded", "detail": "menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 reg"}
+{"ts": "2026-12-25 06:25", "line": 1126, "category": "tick", "project": "trio-check-dryrun", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 06:31", "line": 1127, "category": "tick", "project": "trio-check-dryrun", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 06:31", "line": 1127, "category": "tick", "project": "trio-check-dryrun", "event": "closed", "detail": "menu-e | trio-check-dryrun step2 SHIPPED+PROJECT CLOSED (multi-tick): memo final"}
+{"ts": "2026-12-25 06:32", "line": 1128, "category": "tick", "project": "link-rot-audit", "event": "closed", "detail": "menu-e | link-rot-audit seed CORRECTED to DUPLICATE-CONFIRMED same-tick: backlog"}
+{"ts": "2026-12-25 06:47", "line": 1129, "category": "tick", "project": "dissolution-checklist", "event": "seeded", "detail": "menu-e | dissolution-checklist SEEDED+SHIPPED+CLOSED (one-tick): bin/dissolution"}
+{"ts": "2026-12-25 06:47", "line": 1129, "category": "tick", "project": "dissolution-checklist", "event": "closed", "detail": "menu-e | dissolution-checklist SEEDED+SHIPPED+CLOSED (one-tick): bin/dissolution"}
+{"ts": "2026-12-25 07:03", "line": 1130, "category": "tick", "project": "orphan-dead-disk-split", "event": "closed", "detail": "menu-e | orphan-dead-disk-split SHIPPED+CLOSED (one-tick): dissolution-check.py "}
+{"ts": "2026-12-25 07:38", "line": 1132, "category": "tick", "project": "coldread-probe-refresh-1225", "event": "closed", "detail": "menu-e | coldread-probe-refresh-1225 STEPS1+2 SHIPPED+CLOSED (one-tick, menu-e):"}
 {"ts": "2026-12-25 07:47", "line": 1133, "category": "tick", "project": "prediction-ledger-retrospective", "event": "closed", "detail": "menu-a/f | prediction-ledger-retrospective SHIPPED+CLOSED (one-tick): registry R"}
-{"ts": "2026-12-25 08:02", "line": 1134, "category": "tick", "project": "menu-a", "event": "seeded", "detail": "menu-a | supplier-fanout-132 SEEDED+step1 SHIPPED (multi-tick): 07:30 digest gre"}
-{"ts": "2026-12-25 08:02", "line": 1134, "category": "tick", "project": "menu-a", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 08:02", "line": 1134, "category": "tick", "project": "menu-a", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 08:02", "line": 1134, "category": "tick", "project": "supplier-fanout-132", "event": "seeded", "detail": "menu-a | supplier-fanout-132 SEEDED+step1 SHIPPED (multi-tick): 07:30 digest gre"}
+{"ts": "2026-12-25 08:02", "line": 1134, "category": "tick", "project": "supplier-fanout-132", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 08:02", "line": 1134, "category": "tick", "project": "supplier-fanout-132", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-25 08:18", "line": 1135, "category": "tick", "project": "data-archaeology", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-25 08:18", "line": 1135, "category": "tick", "project": "data-archaeology", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-25 08:18", "line": 1135, "category": "tick", "project": "data-archaeology", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 08:32", "line": 1136, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | state-write-adoption-bypass SHIPPED+CLOSED (one-tick): the 08:18 tick's"}
-{"ts": "2026-12-25 08:46", "line": 1137, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | state-write-journal STEPS1+2 SHIPPED+CLOSED (one-tick): closes the 08:3"}
-{"ts": "2026-12-25 08:46", "line": 1137, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | state-write-journal STEPS1+2 SHIPPED+CLOSED (one-tick): closes the 08:3"}
+{"ts": "2026-12-25 08:32", "line": 1136, "category": "tick", "project": "state-write-adoption-bypass", "event": "closed", "detail": "menu-e | state-write-adoption-bypass SHIPPED+CLOSED (one-tick): the 08:18 tick's"}
+{"ts": "2026-12-25 08:46", "line": 1137, "category": "tick", "project": "state-write-journal", "event": "seeded", "detail": "menu-e | state-write-journal STEPS1+2 SHIPPED+CLOSED (one-tick): closes the 08:3"}
+{"ts": "2026-12-25 08:46", "line": 1137, "category": "tick", "project": "state-write-journal", "event": "closed", "detail": "menu-e | state-write-journal STEPS1+2 SHIPPED+CLOSED (one-tick): closes the 08:3"}
 {"ts": "2026-12-25 09:01", "line": 1138, "category": "tick", "project": "default-creds-longtail", "event": "seeded", "detail": "menu-a/f | default-creds-longtail duplicate-seed resolved + census REFRESH SHIPP"}
 {"ts": "2026-12-25 09:01", "line": 1138, "category": "tick", "project": "default-creds-longtail", "event": "closed", "detail": "menu-a/f | default-creds-longtail duplicate-seed resolved + census REFRESH SHIPP"}
-{"ts": "2026-12-25 09:19", "line": 1139, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | tool-smoke-suite SEEDED+step1 SHIPPED (multi-tick): bin/tool-smoke.py m"}
-{"ts": "2026-12-25 09:19", "line": 1139, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | tool-smoke-suite STEP2 SHIPPED+CLOSED (multi-tick, menu-e): check-sourc"}
-{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "menu-e", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | tool-smoke-suite STEP3 SHIPPED+PROJECT FULLY CLOSED (menu-e): --heavy b"}
-{"ts": "2026-12-25 10:01", "line": 1142, "category": "tick", "project": "menu-b", "event": "seeded", "detail": "menu-b | presence-efficacy-synthesis SEEDED+CLOSED (one-tick): memo #15 synthesi"}
-{"ts": "2026-12-25 10:01", "line": 1142, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | presence-efficacy-synthesis SEEDED+CLOSED (one-tick): memo #15 synthesi"}
+{"ts": "2026-12-25 09:19", "line": 1139, "category": "tick", "project": "tool-smoke-suite", "event": "seeded", "detail": "menu-e | tool-smoke-suite SEEDED+step1 SHIPPED (multi-tick): bin/tool-smoke.py m"}
+{"ts": "2026-12-25 09:19", "line": 1139, "category": "tick", "project": "tool-smoke-suite", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "tool-smoke-suite", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "tool-smoke-suite", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "tool-smoke-suite", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "tool-smoke-suite", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 09:34", "line": 1140, "category": "tick", "project": "tool-smoke-suite", "event": "closed", "detail": "menu-e | tool-smoke-suite STEP2 SHIPPED+CLOSED (multi-tick, menu-e): check-sourc"}
+{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "tool-smoke-suite", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "tool-smoke-suite", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "tool-smoke-suite", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 09:46", "line": 1141, "category": "tick", "project": "tool-smoke-suite", "event": "closed", "detail": "menu-e | tool-smoke-suite STEP3 SHIPPED+PROJECT FULLY CLOSED (menu-e): --heavy b"}
+{"ts": "2026-12-25 10:01", "line": 1142, "category": "tick", "project": "presence-efficacy-synthesis", "event": "seeded", "detail": "menu-b | presence-efficacy-synthesis SEEDED+CLOSED (one-tick): memo #15 synthesi"}
+{"ts": "2026-12-25 10:01", "line": 1142, "category": "tick", "project": "presence-efficacy-synthesis", "event": "closed", "detail": "menu-b | presence-efficacy-synthesis SEEDED+CLOSED (one-tick): memo #15 synthesi"}
 {"ts": "2026-12-25 10:21", "line": 1143, "category": "tick", "project": "alarm-yield-census", "event": "seeded", "detail": "menu-a/f | alarm-yield-census SEEDED (multi-tick): step-1 keyword census shipped"}
 {"ts": "2026-12-25 10:21", "line": 1143, "category": "tick", "project": "alarm-yield-census", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-25 10:32", "line": 1144, "category": "tick", "project": "alarm-yield-census", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-25 10:32", "line": 1144, "category": "tick", "project": "alarm-yield-census", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-25 10:46", "line": 1145, "category": "tick", "project": "alarm-yield-census", "event": "step3", "detail": "shipped"}
 {"ts": "2026-12-25 10:46", "line": 1145, "category": "tick", "project": "alarm-yield-census", "event": "closed", "detail": "menu-a/f | alarm-yield-census STEP3 SHIPPED+PROJECT CLOSED (multi-tick): memo #1"}
-{"ts": "2026-12-25 11:01", "line": 1146, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | alarm-ledger-instrument SEEDED (multi-tick): step-1 design memo shipped"}
-{"ts": "2026-12-25 11:01", "line": 1146, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 11:01", "line": 1146, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 11:17", "line": 1147, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
-{"ts": "2026-12-25 11:17", "line": 1147, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 11:17", "line": 1147, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 11:45", "line": 1148, "category": "tick", "project": "menu-e", "event": "step3", "detail": "shipped"}
-{"ts": "2026-12-25 11:45", "line": 1148, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 12:16", "line": 1150, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-25 12:46", "line": 1152, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | orphan-state-cleanup SEEDED+step1 SHIPPED (multi-tick): backlog #44 con"}
-{"ts": "2026-12-25 12:46", "line": 1152, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 13:17", "line": 1154, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | alarm-ledger-instrument: 12:00 UTC build VERIFIED (2/3 timer-driven, ho"}
-{"ts": "2026-12-25 14:04", "line": 1156, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | alarm-ledger-instrument CLOSED: closeout verifier PASS (3/3 timer-drive"}
-{"ts": "2026-12-25 14:18", "line": 1157, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): "}
-{"ts": "2026-12-25 14:32", "line": 1158, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | report-layer-delivery-audit SHIPPED+CLOSED (one-tick): new bin/report-d"}
-{"ts": "2026-12-25 14:46", "line": 1159, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposal"}
-{"ts": "2026-12-25 15:02", "line": 1160, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the "}
-{"ts": "2026-12-25 15:16", "line": 1161, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-25 15:16", "line": 1161, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
-{"ts": "2026-12-25 15:16", "line": 1161, "category": "tick", "project": "menu-e", "event": "step3", "detail": "ref"}
-{"ts": "2026-12-25 15:31", "line": 1162, "category": "tick", "project": "menu-e", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 11:01", "line": 1146, "category": "tick", "project": "alarm-ledger-instrument", "event": "seeded", "detail": "menu-e | alarm-ledger-instrument SEEDED (multi-tick): step-1 design memo shipped"}
+{"ts": "2026-12-25 11:01", "line": 1146, "category": "tick", "project": "alarm-ledger-instrument", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 11:01", "line": 1146, "category": "tick", "project": "alarm-ledger-instrument", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 11:17", "line": 1147, "category": "tick", "project": "alarm-ledger-instrument", "event": "step2", "detail": "shipped"}
+{"ts": "2026-12-25 11:17", "line": 1147, "category": "tick", "project": "alarm-ledger-instrument", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 11:17", "line": 1147, "category": "tick", "project": "alarm-ledger-instrument", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 11:45", "line": 1148, "category": "tick", "project": "alarm-ledger-instrument", "event": "step3", "detail": "shipped"}
+{"ts": "2026-12-25 11:45", "line": 1148, "category": "tick", "project": "alarm-ledger-instrument", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 12:16", "line": 1150, "category": "tick", "project": "alarm-census-crosscheck", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-25 12:46", "line": 1152, "category": "tick", "project": "orphan-state-cleanup", "event": "seeded", "detail": "menu-e | orphan-state-cleanup SEEDED+step1 SHIPPED (multi-tick): backlog #44 con"}
+{"ts": "2026-12-25 12:46", "line": 1152, "category": "tick", "project": "orphan-state-cleanup", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 13:17", "line": 1154, "category": "tick", "project": "alarm-ledger-instrument", "event": "closed", "detail": "menu-e | alarm-ledger-instrument: 12:00 UTC build VERIFIED (2/3 timer-driven, ho"}
+{"ts": "2026-12-25 14:04", "line": 1156, "category": "tick", "project": "alarm-ledger-instrument", "event": "closed", "detail": "menu-e | alarm-ledger-instrument CLOSED: closeout verifier PASS (3/3 timer-drive"}
+{"ts": "2026-12-25 14:18", "line": 1157, "category": "tick", "project": "baseline-clobber-guard", "event": "closed", "detail": "menu-e | baseline-clobber-guard SHIPPED+CLOSED (one-tick, menu-e, backlog #49): "}
+{"ts": "2026-12-25 14:32", "line": 1158, "category": "tick", "project": "report-layer-delivery-audit", "event": "closed", "detail": "menu-e | report-layer-delivery-audit SHIPPED+CLOSED (one-tick): new bin/report-d"}
+{"ts": "2026-12-25 14:46", "line": 1159, "category": "tick", "project": "adoption-bypass", "event": "closed", "detail": "menu-b | adoption-bypass synthesis SHIPPED+CLOSED (one-tick, memo #16): proposal"}
+{"ts": "2026-12-25 15:02", "line": 1160, "category": "tick", "project": "trio-preflight-0101", "event": "closed", "detail": "menu-e | trio-preflight-0101 SHIPPED+CLOSED (one-tick): 7-days-out audit of the "}
+{"ts": "2026-12-25 15:16", "line": 1161, "category": "tick", "project": "hook-registry-census", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-25 15:16", "line": 1161, "category": "tick", "project": "hook-registry-census", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-25 15:16", "line": 1161, "category": "tick", "project": "hook-registry-census", "event": "step3", "detail": "ref"}
+{"ts": "2026-12-25 15:31", "line": 1162, "category": "tick", "project": "hook-registry-census", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-25 15:50", "line": 1163, "category": "tick", "project": "hook-registry-census", "event": "step3", "detail": "shipped"}
 {"ts": "2026-12-25 16:04", "line": 1164, "category": "tick", "project": "hook-extraction-hardening", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-25 16:04", "line": 1164, "category": "tick", "project": "hook-extraction-hardening", "event": "closed", "detail": "project | hook-extraction-hardening STEP 1 SHIPPED (backlog #50 consumed): hook-"}
-{"ts": "2026-12-25 16:16", "line": 1165, "category": "tick", "project": "menu-e", "event": "step4", "detail": "ref"}
-{"ts": "2026-12-25 16:16", "line": 1165, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, "}
+{"ts": "2026-12-25 16:16", "line": 1165, "category": "tick", "project": "hook-extraction-hardening", "event": "step4", "detail": "ref"}
+{"ts": "2026-12-25 16:16", "line": 1165, "category": "tick", "project": "hook-extraction-hardening", "event": "closed", "detail": "menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, "}
 {"ts": "2026-12-25 16:32", "line": 1167, "category": "tick", "project": "falsification-calendar", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-25 16:32", "line": 1167, "category": "tick", "project": "falsification-calendar", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-25 16:32", "line": 1167, "category": "tick", "project": "falsification-calendar", "event": "closed", "detail": "project | falsification-calendar STEP1 SHIPPED (new multi-tick project, menu-e/f"}
@@ -559,11 +559,11 @@
 {"ts": "2026-12-26 04:01", "line": 1173, "category": "tick", "project": "registry-watch-completion", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-26 04:01", "line": 1173, "category": "tick", "project": "registry-watch-completion", "event": "closed", "detail": "project | registry-watch-completion STEP 2+3 SHIPPED + PROJECT CLOSED (multi-tic"}
 {"ts": "2026-12-26 04:17", "line": 1174, "category": "tick", "project": "registry-watch-refinement", "event": "closed", "detail": "project | registry-watch-refinement SHIPPED+CLOSED (one-tick, parked residual of"}
-{"ts": "2026-12-26 04:32", "line": 1175, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | ledger-census-build-wiring SHIPPED+CLOSED (one-tick): alarm-ledger-cens"}
+{"ts": "2026-12-26 04:32", "line": 1175, "category": "tick", "project": "ledger-census-build-wiring", "event": "closed", "detail": "menu-e | ledger-census-build-wiring SHIPPED+CLOSED (one-tick): alarm-ledger-cens"}
 {"ts": "2026-12-26 04:46", "line": 1176, "category": "tick", "project": "falsification-board", "event": "closed", "detail": "project | falsification-board SHIPPED+CLOSED (one-tick, menu-e): bin/falsificati"}
 {"ts": "2026-12-26 05:03", "line": 1177, "category": "tick", "project": "falsification-board-verdict-link", "event": "closed", "detail": "project | falsification-board-verdict-link SHIPPED+CLOSED (one-tick, backlog #53"}
-{"ts": "2026-12-26 05:18", "line": 1178, "category": "tick", "project": "menu-b", "event": "closed", "detail": "menu-b | retro-addendum-3 SHIPPED+CLOSED (one-tick): year-end-lab-retrospective "}
-{"ts": "2026-12-26 05:33", "line": 1179, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | energy-charts-outage-probe: api.energy-charts.info returns HTTP 503 on "}
+{"ts": "2026-12-26 05:18", "line": 1178, "category": "tick", "project": "retro-addendum-3", "event": "closed", "detail": "menu-b | retro-addendum-3 SHIPPED+CLOSED (one-tick): year-end-lab-retrospective "}
+{"ts": "2026-12-26 05:33", "line": 1179, "category": "tick", "project": "energy-charts-outage-probe", "event": "closed", "detail": "menu-e | energy-charts-outage-probe: api.energy-charts.info returns HTTP 503 on "}
 {"ts": "2026-12-26 05:46", "line": 1180, "category": "tick", "project": "energy-data-fallback", "event": "seeded", "detail": "project | energy-data-fallback SEEDED+step1+step2-partial SHIPPED (new multi-tic"}
 {"ts": "2026-12-26 05:46", "line": 1180, "category": "tick", "project": "energy-data-fallback", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-26 05:46", "line": 1180, "category": "tick", "project": "energy-data-fallback", "event": "step2", "detail": "shipped"}
@@ -574,13 +574,13 @@
 {"ts": "2026-12-26 06:47", "line": 1184, "category": "tick", "project": "wind-structure-check", "event": "step4", "detail": "ref"}
 {"ts": "2026-12-26 06:47", "line": 1184, "category": "tick", "project": "wind-structure-check", "event": "step4", "detail": "ref"}
 {"ts": "2026-12-26 06:47", "line": 1184, "category": "tick", "project": "wind-structure-check", "event": "closed", "detail": "project | wind-structure-check SHIPPED+CLOSED (one-tick, energy-fallback STEP4 r"}
-{"ts": "2026-12-26 07:02", "line": 1185, "category": "tick", "project": "menu-e", "event": "step1", "detail": "shipped"}
-{"ts": "2026-12-26 07:02", "line": 1185, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-26 07:02", "line": 1185, "category": "tick", "project": "notebook-index", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-26 07:02", "line": 1185, "category": "tick", "project": "notebook-index", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-26 07:16", "line": 1186, "category": "tick", "project": "notebook-index", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-26 07:16", "line": 1186, "category": "tick", "project": "notebook-index", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-26 07:16", "line": 1186, "category": "tick", "project": "notebook-index", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-26 07:16", "line": 1186, "category": "tick", "project": "notebook-index", "event": "closed", "detail": "project | notebook-index STEP2 SHIPPED+CLOSED (one-tick, menu-e): --summary flag"}
-{"ts": "2026-12-26 07:37", "line": 1187, "category": "tick", "project": "menu-e", "event": "closed", "detail": "menu-e | memo-link-sweep SHIPPED+CLOSED (one-tick, backlog #37 consumed, menu-e/"}
+{"ts": "2026-12-26 07:37", "line": 1187, "category": "tick", "project": "memo-link-sweep", "event": "closed", "detail": "menu-e | memo-link-sweep SHIPPED+CLOSED (one-tick, backlog #37 consumed, menu-e/"}
 {"ts": "2026-12-26 07:47", "line": 1188, "category": "tick", "project": "link-rot-repair", "event": "seeded", "detail": "project | link-rot-repair SEEDED+step1+step2-partial SHIPPED (new multi-tick, ba"}
 {"ts": "2026-12-26 07:47", "line": 1188, "category": "tick", "project": "link-rot-repair", "event": "step1", "detail": "shipped"}
 {"ts": "2026-12-26 07:47", "line": 1188, "category": "tick", "project": "link-rot-repair", "event": "step2", "detail": "shipped"}
@@ -870,9 +870,9 @@
 {"ts": "2026-12-28 05:31", "line": 1298, "category": "tick", "project": "registry-drift-reconciliation", "event": "step3", "detail": "ref"}
 {"ts": "2026-12-28 05:31", "line": 1298, "category": "tick", "project": "registry-drift-reconciliation", "event": "step3", "detail": "ref"}
 {"ts": "2026-12-28 05:31", "line": 1298, "category": "tick", "project": "registry-drift-reconciliation", "event": "closed", "detail": "project | registry-drift-reconciliation STEP3 CLOSED: memo#35 DECISION = none - "}
-{"ts": "2026-12-28 06:04", "line": 1300, "category": "tick", "project": "menu-e", "event": "seeded", "detail": "menu-e | ec-recovery-backfill SEEDED+step1: energy-charts v2 RECOVERED day-8 (HT"}
-{"ts": "2026-12-28 06:04", "line": 1300, "category": "tick", "project": "menu-e", "event": "step1", "detail": "ref"}
-{"ts": "2026-12-28 06:04", "line": 1300, "category": "tick", "project": "menu-e", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-28 06:04", "line": 1300, "category": "tick", "project": "ec-recovery-backfill", "event": "seeded", "detail": "menu-e | ec-recovery-backfill SEEDED+step1: energy-charts v2 RECOVERED day-8 (HT"}
+{"ts": "2026-12-28 06:04", "line": 1300, "category": "tick", "project": "ec-recovery-backfill", "event": "step1", "detail": "ref"}
+{"ts": "2026-12-28 06:04", "line": 1300, "category": "tick", "project": "ec-recovery-backfill", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-28 06:18", "line": 1301, "category": "tick", "project": "ec-recovery-backfill", "event": "seeded", "detail": "project | ec-recovery-backfill STEP2 SHIPPED: revision-refresh path in ci-aggreg"}
 {"ts": "2026-12-28 06:18", "line": 1301, "category": "tick", "project": "ec-recovery-backfill", "event": "step2", "detail": "shipped"}
 {"ts": "2026-12-28 06:18", "line": 1301, "category": "tick", "project": "ec-recovery-backfill", "event": "step2", "detail": "ref"}
@@ -1218,3 +1218,10 @@
 {"ts": "2026-12-30 11:05", "line": 1450, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "step1", "detail": "ref"}
 {"ts": "2026-12-30 11:05", "line": 1450, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "step2", "detail": "ref"}
 {"ts": "2026-12-30 11:05", "line": 1450, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "closed", "detail": "project | notebook-lifecycle-sidecar step-1 HARDENED+COVERAGE rc0 (menu-e): extr"}
+{"ts": "2026-12-30 11:16", "line": 1452, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "seeded", "detail": "project | notebook-lifecycle-sidecar step-2+3 CLOSED (DoD MET) (menu-e): bin/not"}
+{"ts": "2026-12-30 11:16", "line": 1452, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-30 11:16", "line": 1452, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "step1", "detail": "shipped"}
+{"ts": "2026-12-30 11:16", "line": 1452, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "step2", "detail": "ref"}
+{"ts": "2026-12-30 11:16", "line": 1452, "category": "tick", "project": "notebook-lifecycle-sidecar", "event": "closed", "detail": "project | notebook-lifecycle-sidecar step-2+3 CLOSED (DoD MET) (menu-e): bin/not"}
+{"ts": "2026-12-30 11:32", "line": 1453, "category": "tick", "project": "year-end-retro-addendum-4", "event": "seeded", "detail": "project | year-end-retro-addendum-4 SEEDED+STEPS1-3 CLOSED (DoD MET) (menu-b): A"}
+{"ts": "2026-12-30 11:32", "line": 1453, "category": "tick", "project": "year-end-retro-addendum-4", "event": "closed", "detail": "project | year-end-retro-addendum-4 SEEDED+STEPS1-3 CLOSED (DoD MET) (menu-b): A"}

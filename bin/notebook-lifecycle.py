@@ -32,7 +32,12 @@ SIDECAR = "/home/makise/lab-archive/state/notebook-lifecycle.jsonl"
 
 LINE_RE = re.compile(r"^-?\s*(\d{4}-\d{2}-\d{2}) (\d{2}:\d{1,2}[xX]?)\s+(?:CET|UTC) \| ([^|]+) \| (.*)$")
 PROJ_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$")
-NOISE = re.compile(r"^(step[- ]?\d.*|v\d.*|h\d.*|memo#?\d.*|rc\d+.*|f\d+.*)$", re.I)
+# v3.4: menu tokens (menu-a..e, menu-c/a) added to NOISE - old-format notebook
+# lines carry the menu letter in the category position; without this, project_tag
+# returned 'menu-b'/'menu-c' as the project and swallowed the real project's
+# close events (sidecar-open-audit finding, 2026-12-30 11:4x: 19/20 'open' entries
+# were false opens; ci-core-aggregate-sources' PROJECT CLOSED line hid under menu-b).
+NOISE = re.compile(r"^(step[- ]?\d.*|v\d.*|h\d.*|memo#?\d.*|rc\d+.*|f\d+.*|menu[-/][a-e](/[a-e])?)$", re.I)
 CLOSED_RE = re.compile(r"\bclosed\b", re.I)
 SEEDED_RE = re.compile(r"\bseeded\b", re.I)
 STEP_RE = re.compile(r"\bstep[- ]?(\d)\b", re.I)
