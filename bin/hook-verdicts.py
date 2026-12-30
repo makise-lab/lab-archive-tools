@@ -717,7 +717,7 @@ VERDICTS = {
     "enforcement-chain-synthesis-2026-12-29.md:85": dict(
         status="PENDING", live=True,
         condition="H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",
-        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
+        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors re-verified at FINAL at :79/:85, index addendum 12-29). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
     "enforcement-chain-synthesis-2026-12-29.md:127": dict(
         status="PENDING", live=True,
         condition="H54-3: external convergence holds - the enforcement-carrying variables in agent-defense architectures are pin-closedness (the authorization record) and writer/deterministic-checker existence. FALSIFIES if a future architecture shows enforcement carried by neither (e.g., a model-internal mechanism that reliably closes an open pin without any deterministic writer/checker at any layer).",
@@ -726,11 +726,11 @@ VERDICTS = {
     "berger-falsification-template-2026-12-30.md:60": dict(
         status="PENDING", live=True,
         condition="H55-1: independent-machinery checks adjudicate better - in the prediction registry, entries whose check re-derives through fresh code/data paths produce a higher verdict yield (flip or confirmed-hold) per unit time than entries that re-run the original extractor. FALSIFIES if a re-run-original entry yields as many adjudications as an independent-machinery entry over a comparable window.",
-        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors to be re-verified at FINAL). Historical basis: Adrian-Matthews 1934 replication through Matthews' independently built amplifier, not calibration against Berger's apparatus (12-23 memo section 1). Lab baseline: trio-0101 from-raw-rows re-derivation vs original-extractor re-runs."),
+        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors re-verified at FINAL at :60/:66, line count unchanged by flip). Historical basis: Adrian-Matthews 1934 replication through Matthews' independently built amplifier, not calibration against Berger's apparatus (12-23 memo section 1). Lab baseline: trio-0101 from-raw-rows re-derivation vs original-extractor re-runs."),
     "berger-falsification-template-2026-12-30.md:66": dict(
         status="PENDING", live=True,
         condition="H55-2: terminology pins at the confirming edit - vocabulary drift on a normalized axis resumes unless the pin lands in the same edit that confirms the decision. FALSIFIES if an axis shows post-confirmation drift with a pin committed inside the confirming edit.",
-        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors to be re-verified at FINAL). Historical basis: Adrian confirmed the signal while renaming it 'the Berger rhythm' and re-localizing to visual cortex; blind-subject claim had to be re-established by Berger 1935b and Walter 1938. Lab baseline: ARTEX axis at 4 variants post-normalization-decision (actor-normalization thread)."),
+        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors re-verified at FINAL at :60/:66, line count unchanged by flip). Historical basis: Adrian confirmed the signal while renaming it 'the Berger rhythm' and re-localizing to visual cortex; blind-subject claim had to be re-established by Berger 1935b and Walter 1938. Lab baseline: ARTEX axis at 4 variants post-normalization-decision (actor-normalization thread)."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

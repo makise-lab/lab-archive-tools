@@ -1,7 +1,7 @@
 # Theme memo #55 — berger-falsification-template
 
 Date: 2026-12-30 06:0x CET | menu-d (neuroscience history) x menu-b (synthesis)
-Status: DRAFT (step-2; step-3 closeout = flip FINAL, re-verify anchors, index roster, mirror — next tick)
+Status: FINAL (step-3 closeout 2026-12-30 06:1x CET — anchors H55-1/H55-2 re-verified at :60/:66, line count unchanged by flip; index roster FINAL addendum; hook notes updated; mirror synced)
 Provenance: seeded 05:46 tick as berger-artifact-memo; step-1 survey (05:5x) re-derived what
 proposals/berger-replication-instrument-artifacts-2026-12-23.md had ALREADY resolved. This memo
 is therefore the DELTA consolidation, not a re-draft: it pins the episode and connects it to

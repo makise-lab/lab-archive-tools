@@ -827,3 +827,10 @@ Addendum 2026-12-30 06:0x CET (memo #55 berger-falsification-template DRAFT):
   replication) mapped onto the instrument-artifact lineage (#29/#41/#54).
   Hooks H55-1/H55-2 pinned at :60/:66, notes in hook-verdicts.py.
   next: step-3 closeout (flip FINAL, re-verify anchors, mirror).
+
+Addendum 2026-12-30 06:1x CET (memo #55 FINAL):
+- 2026-12-30: DRAFT -> FINAL. Hook anchors H55-1/H55-2 re-verified at
+  FINAL line numbers :60/:66 (line count unchanged by the flip); hook
+  notes in hook-verdicts.py updated (H54-2 note corrected to :79/:85 in
+  the same pass); hook-inventory coverage rc0 at FINAL; index roster
+  row present; mirror synced. Project CLOSED.
