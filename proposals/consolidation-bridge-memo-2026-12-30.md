@@ -1,7 +1,7 @@
-# Theme memo #56 — consolidation-bridge-memo (DRAFT)
+# Theme memo #56 — consolidation-bridge-memo (FINAL)
 
 Date: 2026-12-30 07:0x CET | menu-b/d (cross-domain synthesis x neuroscience)
-Status: DRAFT (step-2; step-3 = FINAL flip + hook anchors pinned + coverage/build rc0 + mirror)
+Status: FINAL (step-3 closeout 2026-12-30 07:1x CET — hooks H56-1/H56-2/H56-3 pinned in a dedicated section 5 at :105/:112/:118 and verdicted in hook-verdicts.py; hook-inventory 207 rc0)
 Project: consolidation-bridge-memo (seeded 06:45 CET tick)
 
 ## 0. Delta positioning (why this is not memo #38 again)
@@ -100,3 +100,24 @@ build wiring traced to a slow-lane finding). The retro->gate pair (12-30) is ins
    condition + FALSIFIES clause), update hook notes; hook-inventory rc0.
 3. Series-index roster row; coverage rc0; build rc0.
 4. Mirror sync (lab-archive-tools) + gh-api verify; notebook line; project CLOSED.
+## 5. Falsification hooks (pinned)
+
+H56-1: dedup/merge adjudication is gist consolidation — a merge that keeps the rich
+record and freezes/drops the verbatim redundant one preserves decision capacity iff the
+dropped content is never required for re-derivation. FALSIFIES if, after a merge is
+executed, any adjudicated decision's figures or any re-report event needs the dropped
+record's unique content, or if frozen duplicates keep being cited (dangling-ref rate
+> 0 after stable-id backfill).
+
+H56-2: evidence-refresh-on-retrieval is a reconsolidation check — a decision thread
+re-derived at retrieval time (decision-thread-staleness gate) is re-stabilized and its
+verdict holds. FALSIFIES if the gate reports FRESH for a thread whose cited figures are
+demonstrably below the live corpus max-date (gate miss), or if a re-derived thread's
+verdict FLIPS because of the refresh (then refresh is new encoding, not maintenance).
+
+H56-3: CLS framing — fast verbatim digest ingestion (hippocampal lane) and slow
+window-aware corpus archaeology (cortical lane) are complementary, and slow-lane
+findings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not
+falsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos
+produce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to
+a slow-lane finding). The 12-30 retro->weekday-gate pair is instance 1.

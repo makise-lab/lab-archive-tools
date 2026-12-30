@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-29T15:16:45Z",
+ "generated": "2026-12-30T06:16:27Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 201,
- "sections": 16,
+ "total": 207,
+ "sections": 17,
  "inline": 61,
- "fired_heuristic": 24,
+ "fired_heuristic": 25,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -147,6 +147,20 @@
    "text": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
   },
   {
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 60,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H55-1: independent-machinery checks adjudicate better — in the prediction registry, entries\nwhose check re-derives through fresh code/data paths produce a higher verdict yield (flip or\nconfirmed-hold) per unit time than entries that re-run the original extractor. FALSIFIES if a\nre-run-original entry yields as many adjudications as an independent-machinery entry over a\ncomparable window."
+  },
+  {
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 66,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H55-2: terminology pins at the confirming edit — vocabulary drift on a normalized axis\nresumes unless the pin lands in the same edit that confirms the decision. FALSIFIES if an\naxis shows post-confirmation drift with a pin committed inside the confirming edit."
+  },
+  {
    "file": "category-axis-census-2026-12-29.md",
    "line": 59,
    "class": "list-item",
@@ -194,6 +208,27 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook H38-1 (pinned at source 2026-12-28, event-driven, live): a shipped"
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 105,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H56-1: dedup/merge adjudication is gist consolidation — a merge that keeps the rich\nrecord and freezes/drops the verbatim redundant one preserves decision capacity iff the\ndropped content is never required for re-derivation. FALSIFIES if, after a merge is\nexecuted, any adjudicated decision's figures or any re-report event needs the dropped\nrecord's unique content, or if frozen duplicates keep being cited (dangling-ref rate\n> 0 after stable-id backfill)."
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 112,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H56-2: evidence-refresh-on-retrieval is a reconsolidation check — a decision thread\nre-derived at retrieval time (decision-thread-staleness gate) is re-stabilized and its\nverdict holds. FALSIFIES if the gate reports FRESH for a thread whose cited figures are\ndemonstrably below the live corpus max-date (gate miss), or if a re-derived thread's\nverdict FLIPS because of the refresh (then refresh is new encoding, not maintenance)."
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 118,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H56-3: CLS framing — fast verbatim digest ingestion (hippocampal lane) and slow\nwindow-aware corpus archaeology (cortical lane) are complementary, and slow-lane\nfindings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not\nfalsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos\nproduce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to\na slow-lane finding). The 12-30 retro->weekday-gate pair is instance 1."
   },
   {
    "file": "consolidation-retention-policy-2026-12-27.md",
@@ -523,6 +558,13 @@
    "class": "list-item",
    "fired_heuristic": true,
    "text": "H54-2: gates-on-closed-pins are free insurance — a build gate added to a\nzero-drift closed-pin field produces zero findings on the existing corpus.\nSpecimen: category-vocab-gate, 175/175 zero findings. FALSIFIES if a future\ngate-on-closed-pin reports a finding on a record conformant at write time."
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 127,
+   "class": "section",
+   "fired_heuristic": true,
+   "text": "H54-3: external convergence holds — the enforcement-carrying variables in\nagent-defense architectures are pin-closedness (the authorization record)\nand writer/deterministic-checker existence. FALSIFIES if a future\narchitecture shows enforcement carried by NEITHER (e.g., a model-internal\nmechanism that reliably closes an open pin without any deterministic\nwriter/checker at any layer)."
   },
   {
    "file": "enforcement-layer-audit-2026-12-29.md",
