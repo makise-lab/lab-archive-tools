@@ -817,3 +817,13 @@ Addendum 2026-12-29 16:3x CET (memo #54 step-3 CLOSED, DoD MET):
   hook-verdicts.py updated; hook-inventory coverage 201/201 COMPLETE
   rc0 at FINAL; index roster row present (this line); mirror synced.
   Project CLOSED.
+
+Addendum 2026-12-30 06:0x CET (memo #55 berger-falsification-template DRAFT):
+- 2026-12-30: berger-falsification-template-2026-12-30.md — memo #55 (DRAFT,
+  menu-d x menu-b). Delta consolidation of the 12-23 berger memo (which had
+  already resolved the menu's mis-dated "1932 replication" -> 1934 Adrian-
+  Matthews); new content = 4-phase falsification template (artifact suspicion
+  / independent-machinery replication / post-confirmation drift / stall-without-
+  replication) mapped onto the instrument-artifact lineage (#29/#41/#54).
+  Hooks H55-1/H55-2 pinned at :60/:66, notes in hook-verdicts.py.
+  next: step-3 closeout (flip FINAL, re-verify anchors, mirror).
