@@ -748,11 +748,11 @@ VERDICTS = {
     "readout-cessation-synthesis-2026-12-30.md:63": dict(
         status="PENDING", live=True,
         condition="H57-1: every documented gap instance in the lab corpus resolves to exactly one class (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of ABSENCE). FALSIFIES if a future instance survives all three discriminations as true unexplained absence, or if an instance's class membership flips on re-examination without new evidence.",
-        note="Pinned 2026-12-30 09:5x CET with memo #57 FINAL (section-4 pinned form). Baseline: 5-instance table I1-I5 all classify (memo#33 P5 ABSENCE / link-rot-audit CHANNEL-ROT / cron-delivery MISPLACEMENT / drift-trajectory F4 ABSENCE / memo#32 F32-1 SOCIAL-ABSENCE variant). I3 is the cheapest lesson: placement check before any 'delivery gap' verdict."),
+        note="Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form). Baseline: 5-instance table I1-I5 all classify (memo#33 P5 ABSENCE / link-rot-audit CHANNEL-ROT / cron-delivery MISPLACEMENT / drift-trajectory F4 ABSENCE / memo#32 F32-1 SOCIAL-ABSENCE variant). I3 is the cheapest lesson: placement check before any 'delivery gap' verdict."),
     "readout-cessation-synthesis-2026-12-30.md:68": dict(
         status="PENDING", live=True,
         condition="H57-2: before declaring an instrument dead, verify readout PLACEMENT first - the misplacement class is the most common and cheapest to rule out. FALSIFIES if a future 'instrument dead' verdict has placement checked last and the verdict was wrong.",
-        note="Pinned 2026-12-30 09:5x CET with memo #57 FINAL (section-4 pinned form; placement-first ordering is the memo's central design claim). Baseline: cron-delivery misdiagnosis fired twice (07:47/09:17 12-16 ticks) before the handoff-thread placement was found; scheduler_delivery.py:263-283."),
+        note="Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form; placement-first ordering is the memo's central design claim). Baseline: cron-delivery misdiagnosis fired twice (07:47/09:17 12-16 ticks) before the handoff-thread placement was found; scheduler_delivery.py:263-283."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

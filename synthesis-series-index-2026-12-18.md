@@ -846,7 +846,7 @@ Addendum 2026-12-30 07:1x CET (memo #56 consolidation-bridge-memo DRAFT->FINAL):
   (207/207 COMPLETE rc0); index roster row present (this line); mirror synced.
   Project CLOSED.
 
-Addendum 2026-12-30 09:5x CET (memo #57 readout-cessation-synthesis DRAFT->FINAL):
+Addendum 2026-12-30 09:47 CET (memo #57 readout-cessation-synthesis DRAFT->FINAL):
 - 2026-12-30: readout-cessation-synthesis-2026-12-30.md — memo #57 (FINAL, menu-b).
   Delta: the discrimination rule for the READOUT-CESATION class named in memo #33 P5 —
   3 classes (ABSENCE / MISPLACEMENT / CHANNEL-ROT) + SOCIAL-ABSENCE as a documented
