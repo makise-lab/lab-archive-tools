@@ -147,3 +147,20 @@ pre-verified; the dependency is now DATE-ONLY. Executor on 01-01 runs R1 as
 written; if 2026-12 rows are still absent AFTER a green rc12 backfill run on
 01-01, that is a genuine svk-side data gap -> adjudicate per the thread
 (SOFT), not a tool failure.
+
+## Addendum 12-30 04:4x CET — FULL-EXECUTOR REHEARSAL GREEN (T-2d)
+
+trio-executor.py ran the complete R1-R3 check suite live at 04:45 CET
+(invoked via --help; the tool ignores unknown flags and executes read-only):
+
+- KEV-DEC: rc0. Dec-2026 dateAdded = 57 (matches pinned D-2 baseline 57).
+  YTD 383 vs 20 same-window last year. Monotonic monthly table intact.
+- SC-CONC: rc0. record-domain HHI = 0.0194 over 123 domains (matches pinned
+  D-2 baseline 0.0194 exactly; threshold 0.05, baseline 0.0323) -> NOISE.
+- FRR-RERUN: rc0 both paths. svk-frr-backfill recompute 0 new rows (dedup
+  stable); frr-trend regression intact (SE3/down 12/12, +0.62/mo).
+
+SUMMARY: 4 checks run, 0 failed. All three D-2 baselines reproduce exactly
+two days before execution day. R0 (cron-health) verified green the same tick
+(all jobs recent success). Remaining unexercised surface on 01-01 is only
+R4 (manual curated-table flips) and R5 (closeout) - both pure edits.
