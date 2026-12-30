@@ -61,3 +61,26 @@ Falsification hooks (pinned at source):
 - H-2mb-3: if R2 FROZEN share falls below the 5% baseline at 2MB scale, the
   TIER-2 accumulated-premise is falsified at byte scale too (same inversion
   as the 5k checklist's second hook).
+## LIVE-FIRE EXECUTION — 2026-12-30 03:0x CET (tick, project ledger-2mb-prebuild step-3)
+
+Crossing: 2,002,631 B at 02:00:25 CET build (THRESHOLD MET emitted — H-2mb-1
+satisfied, watch line live). Review executed same-tick at 2,011,370 B / 8,753 rows.
+
+R1 GROWTH-MODEL GATE: trigger-eta.py --metric bytes rc0; backtest dev
+  12-27 +17.2% / 12-28 +6.2% / 12-29 +15.2% / 12-30 (crossing day) +17.2% —
+  ALL within +/-25%. H-2mb-2 satisfied; two-factor bytes model NOT reopened.
+R2 BYTE-SCALE RE-MEASURE: 8,753 rows (baseline 12-29 pre-baseline: 7,141);
+  v2 TRANSIENT=877 FROZEN=609 NOVEL=20 (non-OK=1,506). FROZEN share 6.96%
+  vs pre-baseline 6.85% (+0.11pp, <2pp threshold); bytes/row 229.8 vs 229.3
+  (+0.2%, <15% threshold). NO material shift — gate mix stable; 5k-review
+  scale assumptions carry.
+R3 READER-SCALE: census --summary 0.12s rc0; frozen-archive 0.26s rc0;
+  alarm-ledger --report 0.05s rc0. All far under the ~5s budget at 2MB.
+  No scale-degradation finding.
+R4 VERDICT: (a) — the 5k-review verdict ("FROZEN-view + class-aware census
+  sufficient; ledger remains append-only-forever") HOLDS AT 2MB BYTE SCALE.
+  Next review point is event-gated (any >2pp FROZEN-share or >15% B/row shift
+  at a later scale point), not a scheduled re-run.
+R5 RECORD: this addendum + notebook line + state.json + mirror sync.
+PROJECT ledger-2mb-prebuild CLOSED (DoD MET: checklist live, watch line
+verified rc0 in live builds, live-fire executed R1-R5 + recorded).
