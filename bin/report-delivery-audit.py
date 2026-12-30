@@ -19,10 +19,13 @@ def get(url):
 import sys, os
 DAY = sys.argv[1] if len(sys.argv)>1 else __import__('datetime').datetime.now().strftime('%Y-%m-%d')
 nb = []
-pat = re.compile(r'^2026-12-25 (\d\d):(\d\d) (?:CET|UTC\+01:00) \| tick \|')
+# 2026-12-30 year-boundary-window-audit step-1: notebook regex was hardcoded
+# '2026-12-25' while DAY defaults to today -> notebook side silently empty on
+# every other day. Parameterized on DAY (was a 12-25 one-off artifact).
+pat = re.compile(r'^' + DAY + r' (\d\d):(\d\d) (?:CET|UTC\+01:00) \| tick \|')
 fmt_drift = []
 for ln, line in enumerate(open('/home/hermes/lab-notebook.md'), 1):
-    m = re.match(r'^2026-12-25 (\d\d):(\d\d) (\S+) \| tick \|', line)
+    m = re.match(r'^' + DAY + r' (\d\d):(\d\d) (\S+) \| tick \|', line)
     if m:
         nb.append((int(m.group(1))*60+int(m.group(2)), m.group(3), ln, line[:90]))
         if m.group(3) != 'CET':

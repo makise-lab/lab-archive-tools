@@ -1,0 +1,58 @@
+{
+ "project": "year-boundary-window-audit",
+ "shipped": "2026-12-30 07:33 CET",
+ "scan": {
+  "files_with_date_literals": 83,
+  "raw_hits": 764,
+  "triaged_candidates": 482,
+  "note": "triage strips comment-tails + frozen-keyword lines; residual dominated by docstring provenance"
+ },
+ "adjudications": [
+  {
+   "tool": "report-delivery-audit.py:22,25",
+   "verdict": "DEFECT-FIXED",
+   "detail": "notebook regex hardcoded '2026-12-25' while DAY defaults to today -> notebook side silently empty every other day (one-off artifact class). Fixed: both regexes parameterized on DAY. Dogfooded 2026-12-30 rc0, notebook side populated."
+  },
+  {
+   "tool": "weekday-presence-gate.py:25",
+   "verdict": "SAFE",
+   "detail": "EFFECTIVE_START 2026-12-14 frozen-by-design (retro finding); end rolls with yesterday; zoneinfo path year-safe; fallback comment acknowledges boundary."
+  },
+  {
+   "tool": "build-archive.py:440 DIGEST_JOB_FIRST_DAY",
+   "verdict": "SAFE",
+   "detail": "frozen provenance constant."
+  },
+  {
+   "tool": "inclusion-lag.py:51,56 BAK_DATE/BACKFILL_INGEST",
+   "verdict": "SAFE",
+   "detail": "frozen replay constants (2026-12-15), tool is a replay of the 12-21 memo."
+  },
+  {
+   "tool": "source-concentration.py:31-35",
+   "verdict": "SAFE-YEAR-AWARE",
+   "detail": "explicitly documents fresh 2-week window behavior on/after 2027-01-01."
+  },
+  {
+   "tool": "prediction-registry.py due dates",
+   "verdict": "SAFE",
+   "detail": "2027-xx/2028 deadlines frozen by design; registry-recheck owns due logic."
+  },
+  {
+   "tool": "energy-v2-probe.py:27",
+   "verdict": "SAFE",
+   "detail": "fixed deterministic window 2026-11-01/02 by design."
+  },
+  {
+   "tool": "hook-status.py:34 STOP set",
+   "verdict": "LOW-RISK-NOTE",
+   "detail": "literal dates 2026-12-23/24/25 in stopword set; DATE_RE handles dates separately so no live-logic break; noted only."
+  },
+  {
+   "tool": "report-delivery-audit.py DAY default",
+   "verdict": "MINOR-NOTE",
+   "detail": "DAY defaults to VM UTC date while notebook lines are CET -> 1h mismatch window 00:00-01:00 Stockholm daily. Pre-existing; not fixed this tick."
+  }
+ ],
+ "next": "step-2 build bin/year-window-audit.py codifying the frozen/rolling/risky classifier + adjudication table so the 2027->2028 boundary re-runs mechanically; step-3 closeout + mirror"
+}
