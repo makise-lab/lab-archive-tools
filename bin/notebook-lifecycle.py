@@ -43,14 +43,24 @@ SEEDED_RE = re.compile(r"\bseeded\b", re.I)
 STEP_RE = re.compile(r"\bstep[- ]?(\d)\b", re.I)
 
 
-def project_tag(what):
+def project_tags(what):
+    """v3.5: ALL non-noise project tags on a line, in order, deduped.
+    Old project_tag() returned only the FIRST tag - the Class A false-open
+    mechanism (sidecar-open-audit 2026-12-30): a close line mentioning the
+    real project after another tag lost its close event."""
+    out = []
     for tok in what.split():
         tok_clean = tok.strip(".,:;()[]'\"")
         if not tok_clean or NOISE.match(tok_clean):
             continue
-        if PROJ_RE.match(tok_clean):
-            return tok_clean
-    return None
+        if PROJ_RE.match(tok_clean) and tok_clean not in out:
+            out.append(tok_clean)
+    return out
+
+
+def project_tag(what):
+    t = project_tags(what)
+    return t[0] if t else None
 
 
 def parse_ts(ts, line_no):
@@ -72,7 +82,9 @@ def events_from_line(lineno, raw):
     d, hhmm, cat, what = m.groups()
     ts = f"{d} {hhmm}"
     evs = []
-    proj = project_tag(what)
+    tags = project_tags(what)  # v3.5: primary tag on events; ALL tags in 'mentions'
+    prim = tags[0] if tags else None
+    others = tags[1:]
     if SEEDED_RE.search(what):
         evs.append(("seeded", what[:80]))
     for sm in STEP_RE.finditer(what):
@@ -82,7 +94,8 @@ def events_from_line(lineno, raw):
     if CLOSED_RE.search(what):
         evs.append(("closed", what[:80]))
     return [{"ts": ts, "line": lineno, "category": cat.strip(),
-             "project": proj, "event": e, "detail": dd} for e, dd in evs]
+             "project": prim, "event": e, "detail": dd,
+             **({"mentions": others} if others else {})} for e, dd in evs]
 
 
 def extract(notebook=NOTEBOOK):
@@ -132,11 +145,22 @@ def do_extract():
 
 
 def pair_projects(ev):
-    """project -> {'seeded': [ts...], 'closed': [ts...]}"""
+    """project -> {'seeded': [ts...], 'closed': [ts...]}
+    v3.5 Class A fix: CLOSED events are credited to the primary tag AND to
+    every tag in the line's 'mentions' (a close line names the real project
+    after another tag -> the old first-tag-only rule lost the close).
+    SEEDED stays primary-only: the word 'seeded' also occurs in meta-lines
+    ('seed from menu', 'seeded<->closed pairing') which would otherwise
+    credit every token on the line and flood the open list (tested: 452)."""
     by = defaultdict(lambda: {"seeded": [], "closed": []})
     for e in ev:
-        if e["project"] and e["event"] in ("seeded", "closed"):
-            by[e["project"]][e["event"]].append(e["ts"])
+        if e["event"] not in ("seeded", "closed"):
+            continue
+        targets = {e["project"]} if e["project"] else set()
+        if e["event"] == "closed":
+            targets.update(e.get("mentions", []))
+        for t in targets:
+            by[t][e["event"]].append(e["ts"])
     return dict(by)
 
 
