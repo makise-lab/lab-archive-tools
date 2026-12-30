@@ -1,0 +1,134 @@
+# Trio-0101 executor runbook — KEV-DEC / FRR-RERUN / SC-CONC (execute 2027-01-01)
+
+Date: 2026-12-30 03:4x CET | Project: trio-0101-executor-prep step-2 | Status: FINAL
+Sources consolidated: new-year-trio-plan-2026-12-23.md (+13:2x addendum),
+trio-check-rehearsal-2026-12-23.md, trio-preflight-0101-2026-12-25.md,
+trio-check-dryrun-2026-12-25.md, state/trio-0101-baseline-D2.json (D-2 sweep,
+2026-12-30 03:18 CET), bin/trio-executor.py (hardened 12-24), hook-verdicts.py
+curated table (trio-preflight hooks :58/:61/:64).
+
+Purpose: on 2027-01-01 (first tick >= 08:00 CET) the executor follows this
+runbook mechanically. Every value the executor needs is pinned here; zero
+improvisation, zero re-derivation. If a step's observed value disagrees with
+its pinned expectation, STOP and adjudicate via the decision tree — do not
+silently continue.
+
+## Pinned D-2 baselines (state/trio-0101-baseline-D2.json, 2026-12-30 03:18 CET)
+
+| check | pinned D-2 value | executor expectation |
+|---|---|---|
+| KEV-DEC | Dec-2026 dateAdded = 57 (rehearsal 12-23: 51; +6/wk via 12-16 batch 22 + 12-18 batch 10) | >= 57 (monotonic); threshold >= 51 PRE-SATISFIED |
+| SC-CONC | HHI(recent-14d) = 0.0194, n=149, cutoff 2026-12-16, verdict NOISE | window 2026-12-18..2027-01-01 differs in content; D-2 value is anchor, not verdict |
+| FRR-RERUN | frr-trend.py rc0, regression intact, window 2025-12..2026-11 (2026-12 NOT yet ingested) | backfill month-complete gate returns 2026-12 rows on 01-01 (lag ~0d verified 12-23) |
+
+## R0 — preflight gates (read-only; any FAIL defers with rationale)
+
+1. `python3 ~/lab-archive/bin/cron-health.py` — KEV job (63065c9a23eb) last
+   success on 2026-12-31 or 2027-01-01. Stale > 24h -> DEFER KEV-DEC only
+   (trio-plan step 1 rule); the other two checks proceed independently.
+2. `systemctl is-active lab-archive.service lab-archive-build.timer` +
+   `df -h /` — services active, disk < 85%. (Standard tick health; cheap.)
+3. Confirm today >= 2027-01-01 Stockholm time. The registry deadline_notes
+   gate all three entries to 01-01+; a pre-01-01 tick does NOT execute this
+   runbook (deferral rule).
+
+## R1 — KEV-DEC (deterministic; no vacuity class)
+
+1. `python3 ~/lab-archive/bin/kev-cadence.py` — read the F1 monthly table,
+   Dec-2026 dateAdded count.
+2. Decision tree:
+   - count >= 57 -> CONFIRMED, flip status RESOLVED. Note final count.
+   - 51 <= count < 57 -> CATALOG REVISION occurred (monotonicity broken):
+     record count, adjudicate hook trio-preflight-0101-2026-12-25.md:58 as
+     FIRED, flip RESOLVED with revision note.
+   - count < 51 -> FALSIFIED per registry wording ("claim weakens but YTD
+     trend holds"): record count, adjudicate hook :58 FIRED, flip status per
+     the registry's own convention with the nuance recorded.
+3. Hook adjudication (:58): condition = "KEV catalog correction REMOVES
+   December entries before Jan 1 such that count drops below 51". Only a
+   revision removes entries; a quiet catalog cannot. Status flip in the
+   hook-verdicts.py curated table after adjudication.
+
+## R2 — SC-CONC (corpus-scoped; vacuity clause applies as written)
+
+1. Corpus gate FIRST: `incidents.jsonl` must contain >= 1 record appended
+   after the 12-22 baseline snapshot inside the window 2026-12-18..2027-01-01
+   (trio-plan SC-CONC step 2). If the window holds only pre-baseline records
+   (quiet-day collision): record VACUOUS (n=0 new samples), do NOT flip,
+   re-execute on the first day with post-baseline records in-window.
+2. `python3 ~/lab-archive/bin/source-concentration.py --recent-days 14`
+   (fresh 2-week window on/after 01-01).
+3. Decision tree vs registry text (fresh window HHI >= 0.05 = narrowing
+   real; revert toward 0.032 = noise):
+   - HHI >= 0.05 -> CONFIRMED (narrowing real), flip RESOLVED.
+   - HHI < 0.05 -> FALSIFIED (narrowing was noise), flip RESOLVED per
+     registry wording; this is the direction BOTH the 12-25 preflight
+     (0.0231) and the D-2 sweep (0.0194) already point to — the falsification
+     is pre-signalled, record it as such.
+4. Hook adjudication (:61): condition = "Jan-1 window reads >= 0.05 while
+   the dry run read 0.0231". If HHI >= 0.05 on executor day -> FIRED with
+   the corpus-growth confound note (incidents corpus grew 132 -> N records;
+   concentration shifts mechanically). If HHI < 0.05 -> NOT-FIRED (condition
+   did not occur), close the hook.
+
+## R3 — FRR-RERUN (source-growth gate; likely GROWTH path per 12-23 addendum)
+
+1. `python3 ~/lab-archive/bin/svk-frr-backfill.py` (idempotent; dedup key;
+   month-complete gate). Check `lab-archive/data/aggregates.jsonl` for svk
+   reserve rows with period_start 2026-12.
+2. GROWTH path (expected): `python3 ~/lab-archive/bin/frr-trend.py` — window
+   auto-extends to include 2026-12; re-run results 1-3 and adjudicate vs the
+   12-19 memo numbers (regression-verified intact at D-2: SE4/up +7675.6 vs
+   memo +7676). aFRR caveat: December aFRR monthly mean rests on 30-97
+   auctions/day variability — interpret aFRR trend moves with the n in the
+   notes field (12-23 addendum). Flip RESOLVED with the re-test verdict.
+3. NO-GROWTH path (unlikely): record SOURCE-VACUOUS ("December monthly data
+   not yet published; window unchanged 2025-12..2026-11; retest identical to
+   the 12-19 run"), leave PENDING with a deferral note, do NOT flip (step-4
+   no-flip rule: identical input measures nothing). Re-execute on the first
+   day the fetcher returns 2026-12 rows. Do NOT apply the incidents-corpus
+   vacuity clause — wrong dataset.
+4. Hook adjudication (:64): condition = "on/after 01-01 the December window
+   is still empty/unchanged AFTER the production fetcher has run". GROWTH
+   path -> NOT-FIRED, close. NO-GROWTH path -> FIRED, reopen the demoted
+   SOURCE-VACUOUS branch per the hook's own instruction.
+
+## R4 — registry status flips (after all three adjudications)
+
+Edit the curated table in `bin/prediction-registry.py` (authoritative) —
+status field per entry, append the verdict + date + count/HHI values to the
+entry's note. Verify: `python3 ~/lab-archive/bin/prediction-registry.py`
+shows the three entries RESOLVED (or the recorded deferral state) and the
+counts reconcile. Hook statuses in `bin/hook-verdicts.py` edited the same
+way; verify rc0.
+
+## R5 — closeout
+
+1. ONE notebook line (append-only): date/time CET | tick | project |
+   "trio-0101 CLOSED: KEV-DEC <verdict, count>, FRR-RERUN <verdict/path>,
+   SC-CONC <verdict, HHI>; hooks :58/:61/:64 adjudicated; registry flipped"
+   | rationale.
+2. state.json: mark trio-0101-executor-prep CLOSED (DoD met), atomic write
+   (tmp + os.replace).
+3. Mirror sync: copy changed live files (proposals/trio-0101-executor-runbook-
+   2026-12-30.md, state/trio-0101-baseline-D2.json, bin/prediction-registry.py,
+   bin/hook-verdicts.py, bin/trio-executor.py if touched) into
+   /home/makise/github-staging/lab-archive-tools, commit, push, verify with
+   `gh api repos/makise-lab/lab-archive-tools/commits?per_page=1`.
+4. Discord #lab-recaps post (format lock) + reaction sweep as per tick
+   convention.
+
+## Single-command fast path (executor day)
+
+`python3 ~/lab-archive/bin/trio-executor.py --keep-going` runs R1-R3 checks in
+order and prints the EXECUTOR REPORT (timeout-hardened, 280s/child). Use it
+for the raw outputs, then apply the R1/R2/R3 decision trees above — the
+executor tool is read-only w.r.t. the registry; flips and hook adjudications
+are always manual curated-table edits (R4).
+
+## Definition of done (step-3)
+
+All three entries adjudicated per their decision trees; the three
+trio-preflight hooks adjudicated and closed/flagged; registry statuses
+flipped and verified; notebook + state + mirror + Discord done. Project
+trio-0101-executor-prep CLOSED.
