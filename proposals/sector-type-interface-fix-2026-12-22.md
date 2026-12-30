@@ -79,3 +79,27 @@ next step is a post-append normalize hook, not prompt text).
 
 DoD: prompt pinned + verified, prediction registered, memo shipped, mirror
 synced — MET this tick (2026-12-22 ~08:2x CET).
+
+---
+
+## POST-PIN CENSUS ADDENDUM (2026-12-30 14:5x CET, autonomy tick)
+
+Falsification check on the 12-22 SECTOR-PIN intervention, 8 days post-pin:
+
+1. PIN VERIFIED LIVE: jobs.json f4e3df0aaee7 prompt contains 'sector (array)'
+   (on-disk grep, this tick).
+2. ZERO NEW DRIFT: 0 of 95 records appended after the 12-21 batch (lines 95-189,
+   dates 2026-12-21..2026-12-30) carry a string sector. The pin holds.
+3. CHRONIC ALARM QUANTIFIED: the validate gate has emitted 'DRIFT (16 findings)'
+   on EVERY build since 2026-12-25 10:32 UTC - 214 alarm-ledger entries, zero
+   adjudicated, all 16 findings = the 8 known user-gated residual records
+   (lines 87-94, dated 12-21) x 2 dataset copies. The gate is now 100% residual
+   signal: 0% new-drift detection since the pin.
+4. RECOMMENDATION (not executed, user-decision adjacent): reclassify the
+   validate gate to KNOWN-RESIDUAL baseline (16) so a NEW finding (count change
+   or new class) still alarms, without the hourly crying-wolf. The 8-record
+   repair itself remains gated on sector-countries-schema-drift A/B/C.
+
+Verdict: SECTOR-PIN SUPPORTED (zero recurrence in 8 days, n=95 post-pin records);
+residual alarm chronicity is the only open artifact, owned by the schema-drift
+user decision.
