@@ -1,0 +1,16 @@
+{
+ "project": "kev-class-anatomy",
+ "step": "step-1 census",
+ "ts": "2026-12-30 16:1x CET",
+ "corpus_n": 189,
+ "findings": {
+  "kev_share_corpus": "34/189 = 18.0%",
+  "kev_share_vuln": "34/77 = 44.1% of vuln-category records carry a KEV reference",
+  "source_concentration": "cisa.gov dominates KEV sources (21 source-hits); non-KEV top domains are svt.se/fmcybersecurity/bleepingcomputer (news, not catalog)",
+  "cve_density": "34/34 KEV recs carry cve_ids vs 35/155 non-KEV (23%) - KEV class is CVE-anchored, non-KEV is not",
+  "intra_class_sim": "17 KEV intra-class pairs at title-sim>=0.3; top: {16,27}=1.0, {17,26}=0.9, {24,83}=0.57, {78,91}=0.53, {47,64}=0.44",
+  "structure_reveal": "the 'KEV boilerplate FP' class is NOT homogeneous: it contains (a) true same-event re-coverage pairs {16,27} ONLYOFFICE, {17,26} VMware vCenter, {47,64} 3-add batch; (b) batch-aggregate records {25} 'adds 22 vulnerabilities'; (c) single-CVE records {80,82}. The FP-scope-out label obscures (a)."
+ },
+ "note": "pairs {16,27} and {17,26} were already adjudicated TRUE in the 12-18 cve-crossref; {47,64} is in the megacluster. New quantification = class-level share + source/CVE structure, not new pairs.",
+ "next": "step-2 adjudicate internal structure vs existing merge queue; confirm FP-scope-out is correct or reclassify"
+}
