@@ -21,6 +21,9 @@ Conventions:
   - A project is 'paired' when >=1 seeded AND >=1 closed event exist;
     duration uses FIRST seeded -> LAST closed (same-tick projects emit
     closed-only and are excluded from duration stats, documented).
+  - v3.6 close detection: \\bclosed\\b OR (FINAL + DoD MET co-occur,
+    case-insensitive); tokens split on whitespace AND semicolons
+    (punctuation-join class, sidecar-open-audit residuals L1358/L1365).
   - rc0 ok, rc1 coverage/verification failure, rc2 bad input.
 """
 import json, os, re, statistics, sys
@@ -39,6 +42,13 @@ PROJ_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$")
 # were false opens; ci-core-aggregate-sources' PROJECT CLOSED line hid under menu-b).
 NOISE = re.compile(r"^(step[- ]?\d.*|v\d.*|h\d.*|memo#?\d.*|rc\d+.*|f\d+.*|menu[-/][a-e](/[a-e])?)$", re.I)
 CLOSED_RE = re.compile(r"\bclosed\b", re.I)
+# v3.6 close-phrasing-variant class (sidecar-open-audit residual L1365):
+# 'drift-trajectory-archaeology FINAL / DoD MET' carried no 'closed' token.
+# Rule requires FINAL and DoD MET to CO-OCCUR on the same line; corpus-wide
+# scan 2026-12-30 13:0x: lines matching (FINAL & DoD MET, no 'closed') =
+# exactly 1 (L1365) -> zero-collateral by construction. 'DoD MET' alone is
+# NOT sufficient (L1182 energy-data-fallback mentions it mid-step-3).
+CLOSED_VARIANT_RE = re.compile(r"\bFINAL\b.*\bDoD MET\b|\bDoD MET\b.*\bFINAL\b", re.I)
 SEEDED_RE = re.compile(r"\bseeded\b", re.I)
 STEP_RE = re.compile(r"\bstep[- ]?(\d)\b", re.I)
 
@@ -47,9 +57,15 @@ def project_tags(what):
     """v3.5: ALL non-noise project tags on a line, in order, deduped.
     Old project_tag() returned only the FIRST tag - the Class A false-open
     mechanism (sidecar-open-audit 2026-12-30): a close line mentioning the
-    real project after another tag lost its close event."""
+    real project after another tag lost its close event.
+    v3.6: tokens are split on semicolons as well as whitespace - the
+    punctuation-join class (sidecar-open-audit residual L1358):
+    'project;national-exercise-cadence' is one whitespace token whose
+    internal semicolon defeated PROJ_RE, losing the close event.
+    Corpus-wide scan 2026-12-30 13:0x: exactly 1 line carries a
+    semicolon-joined lowercase token, so the split is scope-bounded."""
     out = []
-    for tok in what.split():
+    for tok in re.split(r"[\s;]+", what):
         tok_clean = tok.strip(".,:;()[]'\"")
         if not tok_clean or NOISE.match(tok_clean):
             continue
@@ -91,7 +107,7 @@ def events_from_line(lineno, raw):
         st = "shipped" if re.search(r"shipped", what[sm.start():sm.start() + 40], re.I) else \
              ("draft" if re.search(r"draft", what[sm.start():sm.start() + 40], re.I) else "ref")
         evs.append((f"step{sm.group(1)}", st))
-    if CLOSED_RE.search(what):
+    if CLOSED_RE.search(what) or CLOSED_VARIANT_RE.search(what):  # v3.6 variant rule
         evs.append(("closed", what[:80]))
     return [{"ts": ts, "line": lineno, "category": cat.strip(),
              "project": prim, "event": e, "detail": dd,
