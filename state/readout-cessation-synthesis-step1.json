@@ -1,0 +1,60 @@
+{
+ "project": "readout-cessation-synthesis",
+ "seeded_at": "2026-12-30T09:16:22+01:00",
+ "goal": "Consolidate every documented instance of the readout-absent/absent-or-misplaced class (memo#33 P5 READOUT-CESATION, link-rot-audit FINDING-1 channel rot, cron-delivery thread misdiagnosis, build-history blind window, EEG P2 social-absence variant) into ONE memo (#57) with a three-way discrimination rule and falsifiable hooks.",
+ "step_plan": [
+  "step-1 evidence consolidation: instance table + class definitions + draft hooks (THIS TICK)",
+  "step-2 draft memo #57 with discrimination rule + falsifiers",
+  "step-3 FINAL + H57 pins + coverage/build rc0 + mirror sync + closeout"
+ ],
+ "definition_of_done": "memo #57 FINAL, hooks pinned with coverage rc0, build rc0, mirror gh-api verified.",
+ "instance_table": [
+  {
+   "id": "I1",
+   "instance": "NISÖ 2021: exercise ran (S8, PTS-ER-2021:32) but AAR never published (S9/S10 after 4 SE+EN searches)",
+   "class": "ABSENCE",
+   "source": "memo#33 P5 READOUT-CESATION; exercise-lineage notes G1",
+   "notebook": "12-28 03:31/03:46"
+  },
+  {
+   "id": "I2",
+   "instance": "CISA /news-events/alerts tree 404s with ZERO wayback copies - the readout CHANNEL rotted, not the content",
+   "class": "CHANNEL-ROT",
+   "source": "link-rot-audit-2026-12-24.md FINDING-1; dual-UA re-probe 12-24 03:48",
+   "notebook": "12-24 03:32/03:48"
+  },
+  {
+   "id": "I3",
+   "instance": "cron delivery: job fired, full body posted into handoff thread; channel feed empty -> misdiagnosed as delivery gap TWICE (12-16 07:47, 09:17) before architecture resolved",
+   "class": "MISPLACEMENT",
+   "source": "open thread cron-delivery-architecture RESOLVED 12-16; scheduler_delivery.py:263-283",
+   "notebook": "12-16"
+  },
+  {
+   "id": "I4",
+   "instance": "build-history blind window 12-22..12-25 (n=106 never recorded); vocab-drift-history was the higher-resolution substitute stream",
+   "class": "ABSENCE (instrument's own history)",
+   "source": "drift-trajectory-archaeology F4, 12-29 06:55",
+   "notebook": "12-29 06:55"
+  },
+  {
+   "id": "I5",
+   "instance": "EEG 1932-1940: confirmation existed but denial persisted 6+ yrs with better instruments - readout produced yet socially absent",
+   "class": "SOCIAL-ABSENCE (variant)",
+   "source": "memo#32 F32-1; eeg-artifact-source-notes P2",
+   "notebook": "12-27 15:46/16:02"
+  }
+ ],
+ "draft_hooks": {
+  "H57-1": "Every documented gap instance in the lab corpus resolves to exactly one of three classes: ABSENCE (never produced), MISPLACEMENT (produced elsewhere), CHANNEL-ROT (path rotted). Falsifier: an instance surviving all three discriminations as true unexplained absence.",
+  "H57-2": "Design rule: before declaring an instrument dead, verify readout PLACEMENT first (where does this instrument's readout land?) - I3 shows the misdiagnosis class is the most common and the cheapest to rule out."
+ },
+ "lab_ties": [
+  "memo#33 P5",
+  "memo#32 P2/F32-1",
+  "memo#29 GATE-ABSENT regime",
+  "cron-delivery-architecture thread",
+  "weekday-presence-gate vacuity class (zero-record weekdays = absence by non-ingestion)"
+ ],
+ "next_step": "step-2 draft memo #57"
+}
