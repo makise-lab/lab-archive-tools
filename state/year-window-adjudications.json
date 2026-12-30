@@ -1,0 +1,496 @@
+{
+ "build-archive.py": {
+  "2026-12-14": {
+   "by": "step-1 triage",
+   "detail": "DIGEST_JOB_FIRST_DAY frozen provenance constant",
+   "verdict": "SAFE"
+  },
+  "2026-12-22": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "HTML label provenance text (SCB valueTexts decode date)",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "HTML label provenance text (SCB valueTexts decode date)",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "coldread-probe.py": {
+  "2027-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "descriptive check-label string, not load-bearing date logic",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "contract-extract.py": {
+  "2026-12-22": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "pin/watch metadata strings recording schema-contract history",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "pin/watch metadata strings recording schema-contract history",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "cve-kev-crossref.py": {
+  "2026-12-17": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "verification-date provenance inside record note",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "decisions-drift.py": {
+  "2026-12-22": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "failure-mode provenance comment-as-string",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "failure-mode provenance comment-as-string",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "failure-mode provenance comment-as-string",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "dedup-benchmark.py": {
+  "2026-12-17": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "benchmark pair fixtures with scan-date labels",
+   "verdict": "SAFE-FIXTURE"
+  }
+ },
+ "energy-v2-probe.py": {
+  "2026-11-01": {
+   "by": "step-1 triage",
+   "detail": "fixed deterministic probe window by design",
+   "verdict": "SAFE"
+  },
+  "2026-11-02": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "fixed deterministic probe window (step-1 adjudication)",
+   "verdict": "SAFE-BY-DESIGN"
+  }
+ },
+ "gate-canary.py": {
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "fixture writes for canary selftest",
+   "verdict": "SAFE-FIXTURE"
+  }
+ },
+ "hook-status.py": {
+  "2026-12-23": {
+   "by": "step-1 triage",
+   "detail": "stopword-set literal; DATE_RE handles real dates",
+   "verdict": "LOW-RISK-NOTE"
+  },
+  "2026-12-24": {
+   "by": "step-1 triage",
+   "detail": "stopword-set literal; DATE_RE handles real dates",
+   "verdict": "LOW-RISK-NOTE"
+  },
+  "2026-12-25": {
+   "by": "step-1 triage",
+   "detail": "stopword-set literal; DATE_RE handles real dates",
+   "verdict": "LOW-RISK-NOTE"
+  }
+ },
+ "hook-verdicts.py": {
+  "2023-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-03-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-07-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-09": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-25": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-26": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-27": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-28": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-29": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-30": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-01-20": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-01-31": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-05-31": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-06": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-06-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-07-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2028-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "date inside note=/condition= provenance strings; historical record, never re-evaluated at boundary",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "inclusion-lag.py": {
+  "2026-12-15": {
+   "by": "step-1 triage",
+   "detail": "BAK_DATE/BACKFILL_INGEST frozen replay constants",
+   "verdict": "SAFE"
+  }
+ },
+ "mirror-freshness.py": {
+  "2026-12-22": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "directive/fix provenance strings",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "notebook-append.py": {
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "manual review 2026-12-30: provenance/fixture string",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "notebook-lint-selftest.py": {
+  "2026-12-21": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "hardcoded fixture lines for lint selftest; frozen by design",
+   "verdict": "SAFE-FIXTURE"
+  },
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "hardcoded fixture lines for lint selftest; frozen by design",
+   "verdict": "SAFE-FIXTURE"
+  },
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "hardcoded fixture lines for lint selftest; frozen by design",
+   "verdict": "SAFE-FIXTURE"
+  }
+ },
+ "notebook-lint.py": {
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "manual review 2026-12-30: provenance/fixture string",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "postpin-check.py": {
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "manual review 2026-12-30: provenance/fixture string",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "prediction-registry.py": {
+  "2026-01-14": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2026-03-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2026-12": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2026-12-22": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2026-12-24": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2026-12-28": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-01-04": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-02-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-05": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-06-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-07-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2027-12-31": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  },
+  "2028-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "deadline/stamp literals; registry-recheck.py owns due logic (step-1 adjudication)",
+   "verdict": "SAFE-FROZEN-DEADLINE"
+  }
+ },
+ "registry-recheck.py": {
+  "2026-12": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "proposals references + method-note strings",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "proposals references + method-note strings",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "proposals references + method-note strings",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "proposals references + method-note strings",
+   "verdict": "SAFE-HISTORICAL"
+  },
+  "2027-05": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "proposals references + method-note strings",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "report-delivery-audit.py": {
+  "2026-12-25": {
+   "by": "step-1 triage",
+   "detail": "notebook regex hardcoded DAY; fixed by parameterizing on DAY 07:3x; dogfooded rc0",
+   "verdict": "DEFECT-FIXED"
+  }
+ },
+ "residual-audit.py": {
+  "2027-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "dates as search keywords in residual-audit keyword list",
+   "verdict": "SAFE-KEYWORD"
+  },
+  "2027-01-04": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "dates as search keywords in residual-audit keyword list",
+   "verdict": "SAFE-KEYWORD"
+  },
+  "2027-07-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "dates as search keywords in residual-audit keyword list",
+   "verdict": "SAFE-KEYWORD"
+  },
+  "2028-01-01": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "dates as search keywords in residual-audit keyword list",
+   "verdict": "SAFE-KEYWORD"
+  }
+ },
+ "selfaudit.py": {
+  "2026-12-23": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "manual review 2026-12-30: provenance/fixture string",
+   "verdict": "SAFE-HISTORICAL"
+  }
+ },
+ "weekday-presence-gate.py": {
+  "2026-12-14": {
+   "by": "step-1 triage",
+   "detail": "EFFECTIVE_START frozen-by-design retro finding 1",
+   "verdict": "SAFE"
+  }
+ },
+ "wind-coupling.py": {
+  "2026-12": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "pre-registered default window 2026-12..2027-05, overridable via --start/--end",
+   "verdict": "SAFE-BY-DESIGN"
+  },
+  "2027-05": {
+   "adjudicated_at": "2026-12-30T06:46:40Z",
+   "by": "year-boundary-window-audit step-2 bulk triage",
+   "detail": "pre-registered default window 2026-12..2027-05, overridable via --start/--end",
+   "verdict": "SAFE-BY-DESIGN"
+  }
+ }
+}
