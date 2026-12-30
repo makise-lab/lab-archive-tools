@@ -1,0 +1,32 @@
+{
+ "project": "replication-gap-memo",
+ "step": "1",
+ "ts": "2026-12-30T14:0x CET",
+ "lab_class_census": {
+  "recording_gap_lines": 7,
+  "late_record_lines": 10,
+  "all_repairs_dated": "2026-12-30",
+  "failure_classes": {
+   "missing-terminal-line": 8,
+   "residual-wired": 5,
+   "successor-or-absorber-tag": 5,
+   "category-column": 3,
+   "name-collision": 2,
+   "consumed-no-terminal": 2,
+   "close-attribution": 1
+  },
+  "note": "classes overlap (a line may cite several causes); counts from grep of LATE-RECORD/recording-gap lines",
+  "sidecar_open_after_repairs": 0,
+  "instruments_now_enforcing": [
+   "notebook-lifecycle.py v3.7 (close variants)",
+   "notebook-completeness.py (tick self-check)",
+   "decision-thread-staleness (build gate)"
+  ]
+ },
+ "historical_anchor_candidates": [
+  "Berger 1929 alpha rhythm discovery + 1930-33 replication/interpretation disputes (eyes-closed vs eyes-open, alpha-as-idle-marker overclaim)",
+  "the general replication-crisis taxonomy: failed replication vs mis-specified replication vs attribution failure (right result, wrong locus)",
+  "mapping hypothesis: LATE-RECORD classes ~ historical modes - missing-terminal-line ~ 'effect claimed, protocol never published at the locus'; successor-tag/close-attribution ~ 'result replicated under a different name/locus'; name-collision ~ 'taxonomic confusion about what was measured'"
+ ],
+ "open_question": "does the mapping produce >=2 FALSIFIABLE hooks (e.g. a class that exists in the lab log but has no historical analogue, or vice versa), or is it decorative analogy only? Decide at step-2 draft; barrenness-retire rule applies (memo#56 H56-3 precedent)."
+}
