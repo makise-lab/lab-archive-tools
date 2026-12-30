@@ -74,3 +74,24 @@ Revised decision arithmetic at n=189: Option 1 = 14 drops, 189 -> 175. Option 2 
 - Probe totals now: 23 advisory clusters, 'would drop 38' transitive overcount (unchanged KEV-megacluster caveat).
 
 Provenance: bin/dedup-probe.py live run 2026-12-30 15:3x CET; record extracts idx 168/173/179/183/184; dup-decision-freshness precedent (12-28 step-1).
+
+---
+
+## Addendum 2 — 2026-12-30 16:3x CET (kev-class-anatomy step-2): queue A 14 -> 16, FP scope-out split
+
+The KEV-reference class (34 records with a KEV mention in title/summary, re-derived at live n=189) was adjudicated structurally against this brief. The "KEV boilerplate FP" scope-out is **partially correct — the class splits**. Two true same-event pairs were masked by the convention:
+
+| Pair | Event | Keep | Drop | Fact-loss caveat |
+|------|-------|------|------|------------------|
+| (101,116) RECOVERED | CISA KEV 22 Dec two-additions (ServiceNow AI Platform + Apple iOS), same date, identical CVE set {CVE-2026-138442, CVE-2026-145459}, identical cisa.gov alert URL | 116 (290-char summary, 3 sources, sandbox-escape + iOS 27.3.1 detail) | 101 | none (101 strict subset) |
+| (171,183) NEW | CISA KEV 28 Dec three-additions (Movable Type, SonicWall SMA1000, Rocket), same date, identical 3-CVE set, both single-source cisa.gov | 171 (sumlen 115>111; 'actively exploited' + explicit date + FCEB framing) | 183 | **minor: 183's 'SonicWall SMA1000 auth bypass' vendor/exploit-class detail — merge into 171 before drop ((173,184) precedent)** |
+
+**Why (101,116) was missing:** adjudicated TRUE DUP 2026-12-29 10:31 (source-topology-refresh step-2) with explicit routing "+2 pairs to the dup-pair-merge queue"; this brief seeded 4h later absorbed only {115,139} — its provenance line omits the source-topology addendum. The pair was absent from queue A through FINAL and the 12-30 remap. STRUCTURAL NOTE: title-sim cannot find it (jac(101,116)=0.27 < 0.3 threshold); only the CVE-overlap/source-topology channel surfaces it — the 12-29 D4 lesson ("CVE-overlap channel, not title tokenization, is the arbiter") applies to the class scan itself.
+
+**Why (171,183) was masked:** the 12-30 remap scoped idx183 out via title-sim megacluster convention (sim 0.62) without running the CVE channel. Identical CVE set + same date = upstream same-day class per the {101,116} precedent -> TRUE.
+
+**Scope-out verdict per pair (all remaining intra-class pairs correctly scoped out):** template bridges over different events {16,17}{16,25}{16,26}{16,47}{17,27}{25,26}{25,27}{26,27}{27,47}{32,82}{33,82}{63,115}{139,152}; partial-overlap angle variant {63,78} (8/10 CVE overlap, NOT dup per 129/152 precedent); re-report {78,91} (section C); confirmed FP {25,152} (zero CVE overlap); family-path pairs {16,27}{17,26} (memo#53 V2) and {47,64}+{82} (12-25 event scope) ride memo#49 family adjudications as designed. Batch/aggregate singletons {25}{63}{119}{160}{182}: no pair candidate.
+
+**Revised decision arithmetic at n=189:** queue A = **16 pairs**. Option 1 = 16 drops, 189 -> 173. Option 2 (incl. PaperCut B) = 17 drops, 189 -> 172. Sections B/C unchanged. DECAYS check: (171,183) is a genuine new-pair arrival at n=189; rate remains ~1 pair/11 recs, consistent.
+
+Provenance: state/kev-class-anatomy-step1.json + step2.json; source-topology-census-2026-12-22.md addendum (12-29 10:3x); dup-rescan-120-2026-12-25.md; Addendum 1 above (12-30 remap).
