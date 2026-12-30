@@ -227,6 +227,15 @@ REGISTRY = [
         "check": "manual: classify R1 notebook-append refusal/WARN rows in state/alarm-ledger.jsonl dated after 2026-12-28T13:16Z against the state/r1-inversion-recheck.json taxonomy; expectation pipe-in-what class == 0 (WARN sanitizer-repair rows are OK - visible repairs, not refusals)",
         "status": "PENDING",
     },
+    {
+        "id": "HOOK-AGING",
+        "statement": "Hook fleet age >=30d makes lifecycle-aging measurable: re-run bin/hook-lifecycle-census.py at the 2027-01-20 window; at n=10 shape did NOT discriminate outcome (S2 MONITOR, 2026-12-27); if the aged fleet still shows no shape-vs-outcome discrimination, retire the shape taxonomy as a predictive device (keep descriptive only, per backlog #62).",
+        "source": "hook-lifecycle-behavior-audit step2 (2026-12-27) + idea_backlog #62; wired 2026-12-30 by sidecar-open-residual-adjudication - the dated residual lived only in backlog prose (residual-trigger-audit 12-28 scanned active_projects, not idea_backlog)",
+        "deadline": "2027-01-20",
+        "deadline_note": "fleet >=30d from the 12-2x memo seeds; earliest measurable aging window",
+        "check": "python3 bin/hook-lifecycle-census.py --today 2027-01-20 (or later); compare B_aging spreads + resolved-shape discrimination vs the 2026-12-27 UNMEASURABLE baseline (state/hook-lifecycle-census.json); adjudicate S2 retirement per backlog #62",
+        "status": "PENDING",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.
