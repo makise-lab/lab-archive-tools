@@ -827,3 +827,30 @@ Addendum 2026-12-30 06:0x CET (memo #55 berger-falsification-template DRAFT):
   replication) mapped onto the instrument-artifact lineage (#29/#41/#54).
   Hooks H55-1/H55-2 pinned at :60/:66, notes in hook-verdicts.py.
   next: step-3 closeout (flip FINAL, re-verify anchors, mirror).
+
+Addendum 2026-12-30 06:1x CET (memo #55 FINAL):
+- 2026-12-30: DRAFT -> FINAL. Hook anchors H55-1/H55-2 re-verified at
+  FINAL line numbers :60/:66 (line count unchanged by the flip); hook
+  notes in hook-verdicts.py updated (H54-2 note corrected to :79/:85 in
+  the same pass); hook-inventory coverage rc0 at FINAL; index roster
+  row present; mirror synced. Project CLOSED.
+
+Addendum 2026-12-30 07:1x CET (memo #56 consolidation-bridge-memo DRAFT->FINAL):
+- 2026-12-30: consolidation-bridge-memo-2026-12-30.md — memo #56 (FINAL, menu-b x
+  menu-d). Delta vs memo #38 (architecture mapping): three SPECIFIC operational
+  bridges with live instantiations and falsifiers — H56-1 gist consolidation <->
+  dup-merge adjudication, H56-2 reconsolidation <-> decision-thread evidence refresh
+  (xz STALE->FRESH 05:01 as live instance), H56-3 CLS fast-digest/slow-archaeology
+  framing-only with explicit barrenness-retire rule (retro->weekday-gate = instance 1).
+  Hooks pinned in section 5 at :105/:112/:118, verdicts in hook-verdicts.py
+  (207/207 COMPLETE rc0); index roster row present (this line); mirror synced.
+  Project CLOSED.
+
+Addendum 2026-12-30 09:5x CET (memo #57 readout-cessation-synthesis DRAFT->FINAL):
+- 2026-12-30: readout-cessation-synthesis-2026-12-30.md — memo #57 (FINAL, menu-b).
+  Delta: the discrimination rule for the READOUT-CESATION class named in memo #33 P5 —
+  3 classes (ABSENCE / MISPLACEMENT / CHANNEL-ROT) + SOCIAL-ABSENCE as a documented
+  variant of ABSENCE; 5-instance table (I1-I5) all classify; placement-first ordering
+  as the central design claim (H57-2). Hooks pinned in section 4 at :63/:68, verdicts
+  in hook-verdicts.py (209/209 COMPLETE rc0, anchor-check 0 drift); index roster row
+  present (this line); mirror synced. Project CLOSED.

@@ -744,6 +744,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H56-3: CLS framing - fast verbatim digest ingestion (hippocampal lane) and slow window-aware corpus archaeology (cortical lane) are complementary, and slow-lane findings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not falsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos produce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to a slow-lane finding).",
         note="Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :91). Instance 1: year-end-corpus-retro (05:17, slow lane) findings 2+3 -> weekday-presence-gate (05:33, fast-lane enforcement). Overclaim scope explicit: framing not mechanism; inherits memo #38 confinement. Biological referent: McClelland/McNaughton/O'Reilly 1995; Wilson/McNaughton 1994."),
+    # --- readout-cessation-synthesis (memo #57 FINAL, 2026-12-30) ---
+    "readout-cessation-synthesis-2026-12-30.md:63": dict(
+        status="PENDING", live=True,
+        condition="H57-1: every documented gap instance in the lab corpus resolves to exactly one class (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of ABSENCE). FALSIFIES if a future instance survives all three discriminations as true unexplained absence, or if an instance's class membership flips on re-examination without new evidence.",
+        note="Pinned 2026-12-30 09:5x CET with memo #57 FINAL (section-4 pinned form). Baseline: 5-instance table I1-I5 all classify (memo#33 P5 ABSENCE / link-rot-audit CHANNEL-ROT / cron-delivery MISPLACEMENT / drift-trajectory F4 ABSENCE / memo#32 F32-1 SOCIAL-ABSENCE variant). I3 is the cheapest lesson: placement check before any 'delivery gap' verdict."),
+    "readout-cessation-synthesis-2026-12-30.md:68": dict(
+        status="PENDING", live=True,
+        condition="H57-2: before declaring an instrument dead, verify readout PLACEMENT first - the misplacement class is the most common and cheapest to rule out. FALSIFIES if a future 'instrument dead' verdict has placement checked last and the verdict was wrong.",
+        note="Pinned 2026-12-30 09:5x CET with memo #57 FINAL (section-4 pinned form; placement-first ordering is the memo's central design claim). Baseline: cron-delivery misdiagnosis fired twice (07:47/09:17 12-16 ticks) before the handoff-thread placement was found; scheduler_delivery.py:263-283."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

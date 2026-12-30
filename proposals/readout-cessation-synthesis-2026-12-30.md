@@ -1,7 +1,7 @@
 # Theme memo #57 — readout-cessation-synthesis (DRAFT)
 
 Date: 2026-12-30 09:3x CET | menu-b (cross-domain synthesis)
-Status: DRAFT (step-2; step-3 = FINAL flip + H57 pins + coverage/build rc0 + mirror + closeout)
+Status: FINAL (step-3 closeout 2026-12-30 09:5x CET — hooks H57-1/H57-2 pinned at :63/:68 in hook-verdicts.py; inventory/anchor-check/build rc0; series-index addendum; mirror verified)
 Project: readout-cessation-synthesis (seeded 09:16 CET tick)
 
 ## 0. Positioning
@@ -58,7 +58,7 @@ at the second. Keeping three classes with a documented variant beats inflating t
    readout was never produced — record the window explicitly (I4's blind-window pattern)
    so future searches know the gap is structural, not accidental.
 
-## 4. Falsification hooks (draft — pinned at step-3)
+## 4. Falsification hooks (pinned)
 
 - H57-1: every documented gap instance in the lab corpus resolves to exactly one class
   (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of
