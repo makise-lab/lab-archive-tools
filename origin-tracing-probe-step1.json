@@ -1,0 +1,23 @@
+{
+  "project": "origin-tracing-probe",
+  "step": "step-1+2",
+  "ts": "2026-12-30T16:46:00+01:00",
+  "inspiration": "arXiv:2612.31782 persistence audit (read 16:31 deep-slot): diff persistent state, trace each change to origin",
+  "census": {
+    "window": "last 120 non-empty notebook lines (L~1367-1481)",
+    "attributable": {
+      "tick": 109,
+      "legacy_tick": 2,
+      "deep-slot": 2,
+      "literature": 1
+    },
+    "unattributed": 6
+  },
+  "adjudication": {
+    "L1358": "double-timestamp write glitch (2026-12-29 06:01 CET | 2026-12-29 06:0x CET | tick) - known class, repaired by notebook-lifecycle v3.6 semicolon tokenization (13:02 tick)",
+    "L1403-L1406": "continuation lines of the deep-slot literature block (header-bearing entry; bullets + rationale line lack the header token)",
+    "L1481": "continuation of the 16:31 deep-slot entry (indented Summary body)",
+    "true_orphans": 0
+  },
+  "verdict": "ORIGIN-TRACE VIABLE, NO NEW GATE: 114/120 directly attributable; all 6 unattributed explained by 2 benign classes (1 known-glitch line already covered by v3.6 sidecar, 5 continuation lines under header-bearing entries). The paper's 'trace each change to origin' maps cleanly onto the notebook's existing writer-token convention; the only failures are formatting artifacts, not writer ambiguity. Wire-or-retire decision: RETIRE (no gate needed - the convention already enforces origin at write time for 95% of lines, and the residual classes are cosmetic)."
+}
