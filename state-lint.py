@@ -13,7 +13,7 @@ Checks (all read-only):
   1. parses as JSON            -> else TRUNCATED/UNPARSEABLE (the 04:47 class)
   2. required keys present, right types:
        last_tick  str|null
-       recent     list[str]
+       recent             list[str] | dated dict {'ts','summary'} (2026-12-30 convention)
        open_threads list[dict] w/ str topic+question
        idea_backlog list
        active_projects list[dict] w/ str name+goal+next_step
@@ -55,9 +55,16 @@ def lint(path):
     else:
         if len(rec) > MAX_RECENT:
             findings.append('recent over cap %d>%d' % (len(rec), MAX_RECENT))
-        bad = [i for i, x in enumerate(rec) if not isinstance(x, str)]
+        def _ok_recent(x):
+            # 2026-12-30 dated-dict convention (notebook-record-completeness
+            # decision): str (legacy/informational) OR {'ts': str, 'summary': str}
+            if isinstance(x, str):
+                return True
+            return (isinstance(x, dict) and isinstance(x.get('ts'), str)
+                    and isinstance(x.get('summary'), str))
+        bad = [i for i, x in enumerate(rec) if not _ok_recent(x)]
         if bad:
-            findings.append('recent non-str entries at %s' % bad[:5])
+            findings.append('recent malformed entries at %s' % bad[:5])
     ot = d.get('open_threads')
     if not isinstance(ot, list):
         findings.append('open_threads not a list')
