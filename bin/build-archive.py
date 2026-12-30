@@ -1977,6 +1977,32 @@ def main():
         print('pin-gate-matrix: WARN %s' % _epg)
         _alarm_ledger('pin-gate-matrix', 'WARN',
                       'pin-gate-matrix: WARN %s' % _epg)
+    # weekday-presence gate (wired 2026-12-30 05:3x CET tick,
+    # weekday-presence-gate project step-2): alarms on zero-record WEEKDAYS
+    # inside the corpus effective window (>=2026-12-14 per year-end retro
+    # finding 1); current day excluded (03:00 build precedes 07:30 digest).
+    # rc1 = ALARM, rc0 = OK, other = WARN. Runtime <0.1 s. Non-fatal.
+    try:
+        import subprocess as _spw, sys as _sysw
+        _wp = _spw.run([_sysw.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'weekday-presence-gate.py')],
+                       capture_output=True, text=True, timeout=60)
+        _wp_sum = ((_wp.stdout or _wp.stderr).strip()
+                   .replace('\n', ' | ')[:300] or 'rc=%d' % _wp.returncode)
+        if _wp.returncode == 0:
+            print('weekday-presence: OK ' + _wp_sum)
+            _alarm_ledger('weekday-presence', 'OK', _wp_sum)
+        elif _wp.returncode == 1:
+            print('weekday-presence: ALARM ' + _wp_sum)
+            _alarm_ledger('weekday-presence', 'FAIL', _wp_sum)
+        else:
+            print('weekday-presence: WARN ' + _wp_sum)
+            _alarm_ledger('weekday-presence', 'WARN', _wp_sum)
+    except Exception as _epw:
+        print('weekday-presence: WARN %s' % _epw)
+        _alarm_ledger('weekday-presence', 'WARN',
+                      'weekday-presence: WARN %s' % _epw)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.
