@@ -164,3 +164,92 @@ SUMMARY: 4 checks run, 0 failed. All three D-2 baselines reproduce exactly
 two days before execution day. R0 (cron-health) verified green the same tick
 (all jobs recent success). Remaining unexercised surface on 01-01 is only
 R4 (manual curated-table flips) and R5 (closeout) - both pure edits.
+
+## Addendum 2026-12-30 06:4x CET — R4 PRE-ANCHOR KIT (trio-0101-r4-preanchor step-2)
+
+Project: trio-0101-r4-preanchor (menu-e). Goal: R4 on 01-01 is verify-and-apply,
+not on-the-spot drafting. Every old_string below was verified UNIQUE against the
+live files at 06:4x CET (prediction-registry.py check+status pairs x3, hook
+dict keys x3). House style for flips: status RESOLVED + blank line + "result"
+field (matches FALSI-WIRE/SUPPLIER-FANOUT entries); hook flips: status +
+live=False + note append. <V> = value filled from the R1-R3 executor outputs
+at execution time. After each edit batch: run `python3 bin/prediction-registry.py`
+and `python3 bin/hook-verdicts.py` (rc0), then registry-recheck must show the
+three trio entries no longer DUE.
+
+### R4.1 KEV-DEC (prediction-registry.py, anchor = kev-cadence check line + status)
+old:
+        "check": "bin/kev-cadence.py (single command)",
+        "status": "PENDING",
+Branch A (count >= 51, expected; D-2 baseline 57):
+new:
+        "check": "bin/kev-cadence.py (single command)",
+        "status": "RESOLVED",
+
+        "result": "PASS (<V=Dec-2026 count> >= 51; highest-month claim holds; executor <date>)",
+Branch B (count < 51 — catalog correction):
+new:
+        "check": "bin/kev-cadence.py (single command)",
+        "status": "RESOLVED",
+
+        "result": "WEAKENED (<V> < 51; claim weakens, YTD trend holds; hook :58 FIRED — see R4.4)",
+
+### R4.2 FRR-RERUN (anchor = svk-frr-backfill check line + status)
+old:
+        "check": "bin/svk-frr-backfill.py && bin/frr-trend.py (single command; frr-trend default window auto-extends to include 2026-12 once the production fetcher ingests it)",
+        "status": "PENDING",
+Branch A (GROWTH path — December window grew after production fetcher):
+new:
+        "check": "bin/svk-frr-backfill.py && bin/frr-trend.py (single command; frr-trend default window auto-extends to include 2026-12 once the production fetcher ingests it)",
+        "status": "RESOLVED",
+
+        "result": "PASS (December window grew: <V=new row count>; trend re-tested with Dec in window: <verdict from frr-trend>; hook :64 NOT-FIRED)",
+Branch B (NO-GROWTH — window empty/unchanged AFTER green backfill on 01-01):
+new:
+        "check": "bin/svk-frr-backfill.py && bin/frr-trend.py (single command; frr-trend default window auto-extends to include 2026-12 once the production fetcher ingests it)",
+        "status": "RESOLVED",
+
+        "result": "SOURCE-VACUOUS REOPENED (<V>; demoted 12-23 branch reinstated per hook :64 FIRED; svk-side data gap adjudication per open thread trio-0101-frr-rerun-dependency, SOFT)",
+
+### R4.3 SC-CONC (anchor = source-concentration check line + status)
+old:
+        "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
+        "status": "PENDING",
+Branch A (HHI >= 0.05 — narrowing real):
+new:
+        "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
+        "status": "RESOLVED",
+
+        "result": "CONFIRMED (HHI <V> >= 0.05 on fresh 2-week window; narrowing was real; hook :61 FIRED-with-confound-note if dry-run delta noted)",
+Branch B (HHI reverts toward 0.032 baseline — narrowing was noise):
+new:
+        "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
+        "status": "RESOLVED",
+
+        "result": "NOISE (HHI <V> reverts toward 0.032 baseline; second-half narrowing was noise; D-2 baseline 0.0194 recorded)",
+
+### R4.4 trio-preflight hooks (hook-verdicts.py; each key unique, verified)
+:58 KEV-DEC monotonicity — NOT-FIRED (Branch A above) / FIRED (Branch B):
+old: "trio-preflight-0101-2026-12-25.md:58": dict(
+        status="PENDING", live=True,
+new NOT-FIRED: "trio-preflight-0101-2026-12-25.md:58": dict(
+        status="NOT-FIRED", live=False,
+(+ note append: "ADJUDICATED <date>: Dec count <V> >= 51, no catalog correction removed entries; condition unmet.")
+new FIRED: status="FIRED", live=False (+ note append: "ADJUDICATED <date>: catalog correction dropped Dec below 51 (<V>); KEV-DEC reopens per condition.")
+:61 SC-CONC concentration shift — FIRED iff Jan-1 window >= 0.05 while dry run read 0.0231:
+old: "trio-preflight-0101-2026-12-25.md:61": dict(
+        status="PENDING", live=True,
+new (Branch A): status="FIRED", live=False (+ note: "ADJUDICATED <date>: window HHI <V> >= 0.05 vs dry-run 0.0231; corpus-growth confound noted per condition.")
+new (Branch B): status="NOT-FIRED", live=False (+ note: "ADJUDICATED <date>: window HHI <V> < 0.05; no concentration shift; condition unmet.")
+:64 FRR-RERUN December-growth premise — FIRED on NO-GROWTH:
+old: "trio-preflight-0101-2026-12-24.md:64" -> NOTE: actual key is trio-preflight-0101-2026-12-25.md:64
+old: "trio-preflight-0101-2026-12-25.md:64": dict(
+        status="PENDING", live=True,
+new (Branch A GROWTH): status="NOT-FIRED", live=False (+ note: "ADJUDICATED <date>: December window grew (<V> rows); GROWTH premise held.")
+new (Branch B NO-GROWTH): status="FIRED", live=False (+ note: "ADJUDICATED <date>: window unchanged after green backfill; SOURCE-VACUOUS branch reopened.")
+
+### Execution-order note
+Apply R4.4 hook flips in the SAME edit pass as the matching R4.x registry flip
+(each registry branch names its hook outcome), then verify both tools rc0.
+Do NOT flip ahead of the R1-R3 adjudications — the kit pre-writes the text,
+the executor day supplies <V> and picks the branch.
