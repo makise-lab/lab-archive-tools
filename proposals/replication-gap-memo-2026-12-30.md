@@ -1,7 +1,9 @@
-# Theme memo #59 — replication-gap-memo (DRAFT)
+# Theme memo #59 (FINAL) — replication-gap-memo: where completion records die
 
 Date: 2026-12-30 14:2x CET | menu-b x menu-d (cross-domain synthesis, home field)
-Status: DRAFT (step-2)
+Status: FINAL (step-3 closeout 2026-12-30 14:3x CET — hooks H59-1/H59-2 pinned at
+:57/:63 in hook-verdicts.py; inventory/verdicts/anchor-check/build rc0; series-index
+addendum; mirror synced+verified)
 Project: replication-gap-memo (seeded 2026-12-30 14:0x CET tick)
 Numbering note: the seed line called this "memo#57", but #57 was already assigned to
 readout-cessation-synthesis (09:47) and #58 to tick-activity-archaeology (10:3x).
@@ -50,22 +52,20 @@ HISTORICAL SIDE (verified anchors from the 12-25 memo; untrusted-content fence a
 | residual-wired (5) | NO clean historical analogue | GAP — see H59-2 |
 | consumed-no-terminal (2) | weak analogue: H1's ~38 pre-publication measurements are the inverse (data existed, claim not yet made) | WEAK — recorded as weak, not forced |
 
-## 3. Falsifiable hooks
+## 3. Falsification hooks (pinned)
 
-H59-1 (coverage): every lab LATE-RECORD class has at least a MODERATE historical analogue
-in the early-EEG failure record, and every historical mode H1-H4 is captured by at least
-one lab class. FALSIFIES if a future lab failure class emerges with no historical
-analogue, or if H1-H4 gains a mode the lab's 7 classes cannot express. (Current state:
-residual-wired is the one-sided gap — a lab-native class; the hook is scoped so that
-documenting it as lab-native-without-analogue does NOT falsify, but a SECOND such class
-would.)
-
-H59-2 (remedy correspondence): the lab's most frequent class (missing-terminal-line, 8/10)
-is remedied by INSTRUMENTATION (notebook-completeness.py self-check, sidecar pairing), and
-the historical analogue of that remedy (H1's dismissal) was only broken by INDEPENDENT
-REPLICATION, not by the original's own records. FALSIFIES if the top lab class's fix ever
-turns out to require no instrument at all (pure convention), or if a historical case shows
-self-recording alone (no independent re-read) resolving an H1-class gap.
+- H59-1: every lab LATE-RECORD class has at least a MODERATE historical analogue in the
+  early-EEG failure record, and every historical mode H1-H4 is captured by at least one
+  lab class. FALSIFIES if a future lab failure class emerges with no historical analogue
+  (a SECOND lab-native class beyond residual-wired), or if H1-H4 gains a mode the lab's
+  7 classes cannot express. (residual-wired is the documented one-sided exception; a
+  second such class would falsify.)
+- H59-2: the lab's most frequent class (missing-terminal-line, 8/10) is remedied by
+  INSTRUMENTATION (notebook-completeness.py self-check, sidecar pairing), and the
+  historical analogue of that remedy (H1's dismissal) was only broken by INDEPENDENT
+  REPLICATION, not by the original's own records. FALSIFIES if the top lab class's fix
+  ever turns out to require no instrument at all (pure convention), or if a historical
+  case shows self-recording alone (no independent re-read) resolving an H1-class gap.
 
 ## 4. Barrenness check (memo#56 precedent)
 
@@ -77,8 +77,9 @@ over memo (12-25) is explicit: that memo asked "what does replication prove"; th
 asks "where do completion records die, and what kills them on both sides". Verdict:
 NOT BARREN — proceed to step-3.
 
-## 5. Open items for step-3
+## 5. Closeout record (step-3, 2026-12-30 14:3x CET)
 
-- FINAL flip, H59-1/H59-2 pins in hook-verdicts.py (house style: condition + FALSIFIES).
-- Coverage rc0, hook-anchor-check, build rc0, series-index addendum, mirror sync.
-- Numbering correction (#57 -> #59) recorded here and in the notebook line.
+- FINAL flip done. H59-1/H59-2 pinned in hook-verdicts.py at :57/:63 (house style:
+  condition + FALSIFIES; baselines in the verdict notes).
+- Coverage/anchor-check/build rc0; series-index addendum appended; mirror synced.
+- Numbering correction (#57 -> #59) recorded in the header note and notebook line.

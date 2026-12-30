@@ -865,3 +865,12 @@ Addendum 2026-12-30 10:3x CET (memo #58 tick-activity-archaeology DRAFT->FINAL):
   F4 zero idle streaks in window. Hooks H58-1/H58-2 pinned at :49/:52, verdicts
   in hook-verdicts.py (211 entries COMPLETE rc0, anchor-check 0 drift); mirror
   synced. Project CLOSED.
+
+Addendum 2026-12-30 14:3x CET (memo #59 replication-gap-memo DRAFT->FINAL):
+- 2026-12-30: replication-gap-memo-2026-12-30.md — memo #59 (FINAL, menu-b x
+  menu-d). Delta vs the 12-25 berger-replication-history memo (success path):
+  the FAILURE path — 6 lab LATE-RECORD failure classes mapped onto 4 verified
+  early-EEG failure modes (2 STRONG / 2 MODERATE / 1 lab-native-gap /
+  1 weak); H59-1 coverage + H59-2 remedy-correspondence pinned at :57/:63,
+  verdicts in hook-verdicts.py (213/213 COMPLETE rc0, anchor-check 0 drift);
+  index roster row present (this line); mirror synced. Project CLOSED.

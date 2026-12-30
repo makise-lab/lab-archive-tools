@@ -762,6 +762,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H58-2: the lab's log exhibits the same label-drift class it measures in the corpus; a pinned category vocabulary would be required before any cross-day category comparison is cited. FALSIFIES if two future memos cite category counts computed over >5 distinct labels without a drift caveat.",
         note="Pinned 2026-12-30 10:3x CET with memo #58 FINAL. Baseline F2: 80 distinct category strings over 752 lines incl. near-dup tails (instrument / instrument-building / research-instrumentation) - the corpus problem is also the log problem."),
+    # --- replication-gap-memo (memo #59 FINAL, 2026-12-30) ---
+    "replication-gap-memo-2026-12-30.md:57": dict(
+        status="PENDING", live=True,
+        condition="H59-1: every lab LATE-RECORD class has at least a MODERATE historical analogue in the early-EEG failure record, and every historical mode H1-H4 is captured by at least one lab class. FALSIFIES if a future lab failure class emerges with no historical analogue (a SECOND lab-native class beyond residual-wired), or if H1-H4 gains a mode the lab's 7 classes cannot express.",
+        note="Pinned 2026-12-30 14:3x CET with memo #59 FINAL (pinned form at :57/:63). Baseline: 10 LATE-RECORD repairs 12-30, 7 failure classes (state/replication-gap-memo-step1.json); mapping 2 STRONG / 2 MODERATE / 1 lab-native-gap (residual-wired, documented one-sided exception) / 1 weak; H1-H4 anchors from the 12-25 berger-replication-history memo."),
+    "replication-gap-memo-2026-12-30.md:63": dict(
+        status="PENDING", live=True,
+        condition="H59-2: the lab's most frequent LATE-RECORD class (missing-terminal-line, 8/10) is remedied by instrumentation (notebook-completeness.py self-check, sidecar pairing), while the historical analogue of that remedy (H1 dismissal) was broken only by independent replication. FALSIFIES if the top lab class's fix is ever shown to require no instrument (pure convention), or if a historical case shows self-recording alone resolving an H1-class gap.",
+        note="Pinned 2026-12-30 14:3x CET with memo #59 FINAL. Baseline: notebook-completeness.py wired non-fatal into the hourly build (12-30 13:3x); census counts in state/replication-gap-memo-step1.json."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
