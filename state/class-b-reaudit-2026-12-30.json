@@ -1,0 +1,35 @@
+{
+  "project": "class-b-reaudit",
+  "ts": "2026-12-30 13:2x CET",
+  "input": "notebook-lifecycle.py --open v3.6 -> 12 entries (== 11:47-audit Class-B 'parked/no-close-evidence' set)",
+  "method": "full-line grep of each tag in lab-notebook.md; every mention read, not just first-token matches",
+  "findings": {
+    "false_seed_header": [
+      {"tag": "always-post", "line": 18, "evidence": "policy header block line ('every tick posts a short Discord summary'), not a lifecycle log line; seeded event is header contamination"}
+    ],
+    "false_seed_column": [
+      {"tag": "literature-review", "line": 1285, "evidence": "3rd field is the category column value 'literature-review' on a deep-slot line for eeg-legitimation-history; tag is not a project at all"}
+    ],
+    "close_phrasing_variant": [
+      {"tag": "dup-rescan-120", "line": 1116, "evidence": "'step2 SHIPPED (one-tick closure of DoD)' - explicit terminal line; CLOSED_RE \\bclosed\\b misses 'closure'; CLOSED_VARIANT_RE requires FINAL+DoD-MET co-occurrence, this says 'closure of DoD'"},
+      {"tag": "sector-country-matrix", "line": 1412, "evidence": "LATE-RECORD line documents 'step2+3 shipped 12-29 06:4x (memo#43 FINAL ... mirror 8cf560b)' - terminal event recorded but neither 'closed' nor FINAL+DoD-MET co-occurrence on one line"}
+    ],
+    "name_collision_or_umbrella": [
+      {"tag": "contract-source", "line": 943, "evidence": "shipped as prompt-validator-contract-audit step4a; already adjudicated '1 substep FP' in 12-28 registry-drift step2 (L1297) - not an independent project"},
+      {"tag": "dashboard-record", "line": 835, "evidence": "seeded as dashboard-tier-definitions; successor lines use dashboard-tier3-* tokens (L893-897); tag renamed mid-lifecycle"},
+      {"tag": "research-forensics", "line": 808, "evidence": "umbrella tag reused to seed source-concentration-audit; coverage-gap-forensics + source-concentration-audit are the real paired projects"}
+    ],
+    "missing_close_record": [
+      {"tag": "binder-numbers-derivation", "lines": [1237, 1238], "evidence": "step2 line says 'step2 was the seeded next_step' - terminal by design but no close line ever written; needs owner confirmation, tentatively closed-at-step2"},
+      {"tag": "dup-decision-freshness", "lines": [1329, 1330], "evidence": "step1+step2 shipped, step2 was the stated 'next'; no close line; tentatively closed-at-step2 pending confirmation"}
+    ],
+    "truly_parked": [
+      {"tag": "hook-lifecycle-behavior-audit", "evidence": "residual aging re-run date-gated ~2027-01-20 (backlog: fleet >=30d)"},
+      {"tag": "r1-inversion-recheck", "evidence": "registry R1C-RECHECK due 2027-01-04 - date-gated"},
+      {"tag": "supplier-breach-clustering", "evidence": "residual folded into swedish-ci-posture recount, blocked on dup-pair-merge-decision (user-gated)"}
+    ]
+  },
+  "tally": {"false_seed": 2, "close_phrasing_variant": 2, "name_collision_umbrella": 3, "missing_close_record": 2, "truly_parked": 3, "total": 12},
+  "conclusion": "Class-B 'parked' set was overcounted: at most 3 of 12 are genuinely unfinished work. 9 are sidecar extraction defects (2 seed-contamination classes, 2 close-phrasing classes, 3 tag-hygiene classes, 2 missing-close-record). The 11:47 audit's Class-B adjudication inherited the sidecar's token-level view and misclassified extraction defects as parked projects.",
+  "next_step": "step-2: patch notebook-lifecycle.py for the 4 fixable classes (header-line exclusion, close-variant 'closure of DOD' + LATE-RECORD-FINAL detection or documented exclusion, umbrella-tag handling), re-extract, verify --open drops to the truly-parked set; step-3: close + mirror sync"
+}

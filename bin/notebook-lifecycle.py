@@ -49,7 +49,9 @@ CLOSED_RE = re.compile(r"\bclosed\b", re.I)
 # exactly 1 (L1365) -> zero-collateral by construction. 'DoD MET' alone is
 # NOT sufficient (L1182 energy-data-fallback mentions it mid-step-3).
 CLOSED_VARIANT_RE = re.compile(r"\bFINAL\b.*\bDoD MET\b|\bDoD MET\b.*\bFINAL\b", re.I)
-SEEDED_RE = re.compile(r"\bseeded\b", re.I)
+CLOSED_VARIANT2_RE = re.compile(r"\bclosure of (?:the )?DoD\b", re.I)  # v3.7: dup-rescan-120 L1116 'one-tick closure of DoD'; corpus scan: exactly 1 line
+CLOSED_VARIANT3_RE = re.compile(r"\bLATE-RECORD\b.*\bFINAL\b|\bFINAL\b.*\bLATE-RECORD\b", re.I)  # v3.7: sector-country-matrix L1412 late record; corpus scan: exactly 1 line
+SEEDED_RE = re.compile(r"\bseeded\b(?!\s*/)", re.I)
 STEP_RE = re.compile(r"\bstep[- ]?(\d)\b", re.I)
 
 
@@ -97,8 +99,22 @@ def events_from_line(lineno, raw):
         return []
     d, hhmm, cat, what = m.groups()
     ts = f"{d} {hhmm}"
+    if cat.strip() == "policy":  # v3.7: standing-directive lines are
+        return []                # meta-instructions, not lifecycle events
     evs = []
     tags = project_tags(what)  # v3.5: primary tag on events; ALL tags in 'mentions'
+    # v3.7 category-column strip (class-b-reaudit false_seed_column class): on
+    # 5-field lines the category column bleeds into what as its first segment;
+    # when that segment is itself the first tag and stripping still leaves >=1
+    # tag, the category was mistaken for the project (L835, L1285, L794/L808).
+    # Conservative: never empties the tag list; never touches prose-first.
+    if " | " in what:
+        _first, _rest = what.split(" | ", 1)
+        _f = _first.strip()
+        if _f and " " not in _f and tags and tags[0] == _f:
+            _rt = project_tags(_rest)
+            if _rt:
+                tags = _rt
     prim = tags[0] if tags else None
     others = tags[1:]
     if SEEDED_RE.search(what):
@@ -107,7 +123,8 @@ def events_from_line(lineno, raw):
         st = "shipped" if re.search(r"shipped", what[sm.start():sm.start() + 40], re.I) else \
              ("draft" if re.search(r"draft", what[sm.start():sm.start() + 40], re.I) else "ref")
         evs.append((f"step{sm.group(1)}", st))
-    if CLOSED_RE.search(what) or CLOSED_VARIANT_RE.search(what):  # v3.6 variant rule
+    if (CLOSED_RE.search(what) or CLOSED_VARIANT_RE.search(what)
+            or CLOSED_VARIANT2_RE.search(what) or CLOSED_VARIANT3_RE.search(what)):  # v3.6 variant; v3.7 variants
         evs.append(("closed", what[:80]))
     return [{"ts": ts, "line": lineno, "category": cat.strip(),
              "project": prim, "event": e, "detail": dd,
