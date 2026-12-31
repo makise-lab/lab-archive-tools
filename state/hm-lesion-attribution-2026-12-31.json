@@ -1,0 +1,53 @@
+{
+ "project": "hm-lesion-attribution-memo",
+ "memo": 62,
+ "step": "1-2 (source survey + H62-2 read-only probe)",
+ "mode": "READ-ONLY",
+ "thesis": "H.M.'s lesion-attribution problem (1953-1957) as the historical falsification structure for the lab's merge adjudication: the 1957 paper's OWN caution - lesion complex (hippocampus + amygdala + parahippocampal gyrus + uncus, asymmetric extent), conclusion limited to 'the anterior hippocampus and hippocampal gyrus, either separately or together, are critically concerned in the retention of current experience' - shows a record's SURFACE cannot adjudicate what it carries. Attribution required dissociation (Milner 1962 mirror-tracing: procedural survives without declarative recall) and lesion-scope narrowing (R.B. CA1-only lesion suffices, J Neurosci 6:2950 1986; temporal lobe -> CA1). The lab's dup-pair merges are the same class: count/size/title-sim cannot adjudicate identity-bearing content.",
+ "sources_pinned": [
+  "lab-notebook.md L385 (2026-12-17 11:01 CET research-note: H.M. 4-source cross-verified)",
+  "Scoville & Milner 1957, J Neurol Neurosurg Psychiatry 20:11-21, PMID 13406589 (pinned in memo#6 sources; lab-notebook L618: tested 2+8 patients, ~8cm from temporal tips, anterior two-thirds hippocampus + gyrus + uncus + amygdala; caution quote)",
+  "Milner 1962 mirror-tracing -> multiple memory systems (memo#6 source 2)",
+  "R.B. CA1-only lesion, J Neurosci 6:2950 1986 (memo#6 source 3: lesion-scope narrowing lineage)",
+  "memo#61 lashley-distributed-memory :39 (Scoville-Milner 1957 lineage reference) + M1/M2 results",
+  "proposals/dup-decision-brief-2026-12-29.md rows 8/9/11 + Addendum 2 (173,184)+(171,183): keep/drop directions + lost-fact sides"
+ ],
+ "step2_H62-2_probe": {
+  "question": "Ribot temporal-gradient analog: do merge fact-losses fall on the NEWER (re-report) side - older stratum resists - or on the OLDER side?",
+  "method": "read-only: 5 LOSS pairs of queue A; keep/drop + lost-fact side from dup-decision-brief table rows; pair dates from site/data/incidents.jsonl (n=200 at probe time - 12-31 07:30 digest added 11 recs; indices stable under append-only)",
+  "result": {
+   "pairs_tested": 5,
+   "loss_on_OLDER_side": [
+    [
+     92,
+     149
+    ],
+    [
+     141,
+     148
+    ],
+    [
+     173,
+     184
+    ]
+   ],
+   "loss_on_NEWER_side_same_date_ties": [
+    [
+     49,
+     68
+    ],
+    [
+     171,
+     183
+    ]
+   ]
+  },
+  "verdict": "RIBOT ANALOGY FAILS as predictor: 3/5 losses sit on the OLDER side; the 2 apparent 'newer-side' cases are same-date ties resolved by ingest order. The corpus resistance axis is NOT temporal - records do not decay with age (append-only, no decay); the keep-rich convention is richness-driven, not date-driven. INFORMATIVE INVERSION for memo#62: the lab HAS a gradient, but it is citation-based, not temporal - positional rec-NN refs decay at the next append/reorder (83% disturbed by pending merges, memo#6), and the title-anchor layer moved orphans 38->15. Temporal gradient (Ribot 1881, reproduced by surgery in Scoville-Milner 1957) has no corpus counterpart; citation anchor is the corpus's trace-strength axis."
+ },
+ "hooks_draft": {
+  "H62-1": "1957 attribution caution was correct: merge adjudication is resolved by content-identity evidence (CVE sets, unique-fact inventory, keep-rich direction), never by record-count policy. Inherits #61 M1; this probe adds direction evidence (loss side follows richness, not date).",
+  "H62-2": "Ribot temporal gradient has no corpus counterpart; the resistance axis is citation/anchoring, not age. Verdict: FAILS-as-predictor with informative inversion (pinned at FINAL)."
+ },
+ "next_step": "step-3: memo#62 DRAFT+FINAL + H62-1/H62-2 pins + coverage rc0 + series-index roster row + mirror + closeout",
+ "ts": "2026-12-31 07:16"
+}
