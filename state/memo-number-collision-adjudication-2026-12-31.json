@@ -1,0 +1,46 @@
+{
+ "ts": "2026-12-31T04:4x+01:00",
+ "project": "memo-number-collision-adjudication",
+ "menu": "e/b",
+ "scope": "Step-1 residual of memo-citation-graph: the 5 memo-number collisions reported 15:47 12-30 ('reported not fixed') were never adjudicated; step-2 closed orphans only. This tick adjudicates all 5 + the memo#35 index-body gap.",
+ "method": "read-only: re-ran bin/memo-graph.py load() to get head-extracted memo_no per file + num2files; read each colliding file's first 5 lines; read the series-index lines that fed the index-derived mappings; read the index addendum that adjudicates #35.",
+ "collisions": {
+  "2": {
+   "files": ["synthesis-physical-layer-of-cyber-2026-12-18.md (owner, title '# Theme memo #2')", "synthesis-physical-layer-baltic-addendum-2026-12-21.md (title '# Theme memo #2 (addendum)')"],
+   "class": "ADDENDUM-REUSE",
+   "verdict": "FALSE - addendum is a derivative document that explicitly reuses the parent number with an '(addendum)' qualifier in its own title line. Both head extractions are real; ownership is the 12-18 original. Convention: addenda share the parent number, marked."
+  },
+  "6": {
+   "files": ["synthesis-consolidation-memory-economy-2026-12-19.md (owner, title '# Synthesis memo #6')", "note-layer-citation-index-2026-12-19.md (head 'extends:' line cites memo #6)"],
+   "class": "HEAD-CITATION",
+   "verdict": "FALSE - the index file cites memo #6 inside its head (extends line), not as ownership. Head extraction cannot distinguish a title-claim from a head citation."
+  },
+  "15": {
+   "files": ["synthesis-presence-efficacy-ladder-2026-12-25.md (owner, title '# Synthesis memo #15')", "alarm-yield-census-2026-12-25.md (head contains '(memo #15, synthesis-presence-efficacy-ladder-2026-12-25.md)')"],
+   "class": "HEAD-POINTER (self-identifying)",
+   "verdict": "FALSE - the census head contains an explicit pointer that NAMES the owner file inline; the citation is self-adjudicating."
+  },
+  "24": {
+   "files": ["eeg-legitimation-history-2026-12-27.md (owner, title '# Memo #24')", "disproof-shape-audit-2026-12-27.md (head memo_no=27; #24 assignment is INDEX-DERIVED)"],
+   "class": "INDEX-PREDECESSOR-LINE",
+   "verdict": "FALSE - index addendum line 383 '**#27 disproof-shape-audit-2026-12-27.md** (menu-b/d, memo #24 F-lab-4 residual)' pairs the filename with its PREDECESSOR number via the idx-line regexes. The file's own head declares #27."
+  },
+  "27": {
+   "files": ["disproof-shape-audit-2026-12-27.md (owner, head 'Series: synthesis memo #27' + index line 383 '#27')", "shape-classifier-v2-2026-12-27.md (head memo_no=28; #27 assignment is INDEX-DERIVED)"],
+   "class": "INDEX-PREDECESSOR-LINE",
+   "verdict": "FALSE - index addendum line 390 '**#28 shape-classifier-v2-2026-12-27.md** (menu-e, memo #27 sec-5 residual)' pairs the filename with predecessor #27. Same regex class as #24."
+  }
+ },
+ "memo35_gap": {
+  "ref": "synthesis-series-index-2026-12-18.md body L535: 'Memo #35 deemed unnecessary (closure belongs in memo #34 sec-6)'",
+  "verdict": "NOT A GAP - the index body itself adjudicated #35 as a deliberate skip (addendum 2026-12-28 05:31, registry-drift-reconciliation closure). The step-1 'unresolved ref' is the tool failing to see a prose-level adjudication, not a missing memo. Number series is contiguous-by-design (deliberate skips adjudicated in place)."
+ },
+ "verdict": "5/5 collisions FALSE, 0 true collisions; numbered series number-consistent (every number 2..60 single owner except #2 = owner + marked addendum). Zero renumbering needed; append-only preserved trivially.",
+ "conventions_established": [
+  "ADDENDUM-REUSE: a derivative document may reuse its parent's number iff its title line carries an explicit qualifier ((addendum)/addendum); ownership stays with the original.",
+  "HEAD-CITATION vs HEAD-CLAIM: only a title-line '#' claim or a 'Series: synthesis memo #N' line is ownership; 'extends:'/'Predecessors:'/'(memo #N, file)' head lines are citations.",
+  "INDEX-PREDECESSOR-LINE: an index addendum line of form '**#N file.md** (... memo #M ... residual)' maps the file to N, not M; the predecessor reference inside the parenthetical must not create ownership."
+ ],
+ "tool_hardening_next_step": "memo-graph.py: (1) head extraction should classify ownership claims ('#' title line, 'Series:' line) vs citations ('extends:', 'Predecessors:', '(memo #N, file)' pointer) and only count claims into num2files; (2) idx-line regex should prefer the leading '**#N filename**' pattern over a later 'memo #M' mention on the same line. Expected post-fix: collisions 5->0, edges unchanged (ambig edges for these numbers resolve to the true owner). NOT done this tick (budget); residual wired.",
+ "dogfood": "read-only tick; memo-graph live rc0 nodes=236 edges=485 unchanged (adjudication does not modify the tool)"
+}
