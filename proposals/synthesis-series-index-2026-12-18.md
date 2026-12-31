@@ -977,3 +977,21 @@ Addendum 2026-12-31 13:3x CET (memo #66 lab-first-month-review DRAFT->FINAL):
   anchor-check v3.3 OK); index roster row present (this line); mirror
   synced. Project CLOSED. The growth trajectory IS the story: the
   retrospective is only possible because the corpus is 23 days old.
+
+Addendum 2026-12-31 14:2x CET (memo #67 grandmother-cell-identity DRAFT->FINAL):
+- 2026-12-31: synthesis-grandmother-cell-identity-2026-12-31.md — memo #67
+  (FINAL, menu-d/b, multi-tick seeded 13:4x, steps 1-3 closed). The
+  grandmother-cell debate (Lettvin c.1969 -> Konorski -> Barlow 1972 ->
+  Quiroga 2005 -> 2008 'sparse but not grandmother' resolution) as the
+  falsification template for the lab identity-channel rule. H67-1 SUPPORTED
+  with 1 documented exception (14/15 queue pairs carry identity on a field
+  COMBINATION; falsifier (161,172) already quarantined); H67-2 falsifier
+  FAILS to hold (25/200=12.5% label-reified, Swedish-municipal class);
+  H67-3 NOT BARREN — URL-axis census surfaces pair (177,191) Norrköpings
+  kommun 12-29, containment-blind (0.406<0.60), added to
+  dup-decision-brief-2026-12-29.md as a Section-B-style pending item at
+  FINAL. H67-1/2/3 pinned at :179/:186/:192; verdicts in hook-verdicts.py
+  (232/232 gate rc0, 0 missing/0 orphan, anchor-check OK); index roster row
+  present (this line); mirror synced. Project CLOSED. The historical
+  resolution IS the merge rule: identity lives in the sparse combination,
+  never in one dedicated field.

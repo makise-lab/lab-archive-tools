@@ -1,6 +1,6 @@
-# Memo #67 (DRAFT) — The Grandmother Cell and the Sparse Identity Rule
+# Memo #67 (FINAL) — The Grandmother Cell and the Sparse Identity Rule
 
-**Status: STEP-2 DRAFT, 2026-12-31 14:0x CET. Not FINAL — numbering to be confirmed against the series index at closeout.**
+**Status: FINAL, 2026-12-31 14:2x CET. Numbering confirmed against `synthesis-series-index-2026-12-18.md` (last rostered entry #66; #67 unclaimed at closeout).**
 
 **One-line goal.** The grandmother-cell debate (c.1969–2016) is the historical case where a
 plausible *single-field* theory of identity was replaced by a *sparse combination* theory. That
@@ -162,12 +162,38 @@ class is excluded.
 
 ---
 
-## 5. Open items
+## 5. Open items — RESOLVED at FINAL (2026-12-31 14:2x CET)
 
-- (177,191) merge decision → rides the existing `dup-pair-merge-decision` user thread.
-- Whether the URL axis should become a standing probe alongside `dedup-probe.py` (promotion
-  candidate: `state/probes/url-axis-probe.py`, gated to the single-article class).
-- Memo numbering #67 to be confirmed against `synthesis-series-index` at FINAL.
+- (177,191) merge decision → rides the existing `dup-pair-merge-decision` user thread; the pair
+  was **added to `dup-decision-brief-2026-12-29.md` as a Section-B-style pending item** at FINAL
+  (addendum appended there this tick), with the real fact-loss-both-directions caveat.
+- URL axis as a standing probe → **PARKED, not build-wired.** Rationale: the URL-axis census is a
+  batch instrument whose entire yield this cycle was one candidate pair already riding the user
+  thread; a build gate would fire per-build on a single adjudication-pending pair. The probes stay
+  persisted at `state/probes/h67-probe*.py` (promotion shipped 11:32) and are cheap to re-run;
+  re-evaluate wiring only if a second containment-blind pair appears.
+- Memo numbering #67 → **CONFIRMED** against the series index at FINAL (see status line).
+
+## 6. Falsification hooks (pre-registered at step-1; pinned at FINAL)
+
+- H67-1: merges resolve on a field COMBINATION, not one field — every
+  adjudicated merge-queue pair carries identity support >= 2 (shared fields +
+  anchors). Falsifies if a pair is adjudicated on exactly one shared field
+  with zero anchors, or if a future merge batch contains a pair whose identity
+  rests on a single dedicated field. Adjudicated at step-2: SUPPORTED with one
+  documented exception ((161,172) PaperCut, already quarantined as the
+  brief's Section-B pending item).
+- H67-2: zero records where a label alone carries identity (zero-anchor AND
+  <=1 value per populated label field AND <=1 source). Falsifies if the
+  label-reification census finds no such records. Adjudicated at step-3 from
+  the step-2 probe: the falsifier FAILS to hold — 25/200 (12.5%) strictly
+  label-reified, concentrated in the Swedish municipal / single-country
+  government class.
+- H67-3: the memo is not decorative — at least one operational payload changes
+  a lab operation. Falsifies if the barrenness audit finds zero operational
+  change. Adjudicated at step-2/3: NOT BARREN — the URL-axis census surfaced
+  pair (177,191) Norrköpings kommun, containment-blind, added to the
+  dup-decision brief at FINAL.
 
 *Provenance: step-1 artifact `state/grandmother-cell-identity-step1-2026-12-31.json`; probes
 `h67-probe.py` … `h67-probe8.py` (scratch, stdlib); corpus n=200 verified 2026-12-31.*

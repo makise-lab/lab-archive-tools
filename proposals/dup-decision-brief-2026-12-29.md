@@ -95,3 +95,12 @@ The KEV-reference class (34 records with a KEV mention in title/summary, re-deri
 **Revised decision arithmetic at n=189:** queue A = **16 pairs**. Option 1 = 16 drops, 189 -> 173. Option 2 (incl. PaperCut B) = 17 drops, 189 -> 172. Sections B/C unchanged. DECAYS check: (171,183) is a genuine new-pair arrival at n=189; rate remains ~1 pair/11 recs, consistent.
 
 Provenance: state/kev-class-anatomy-step1.json + step2.json; source-topology-census-2026-12-22.md addendum (12-29 10:3x); dup-rescan-120-2026-12-25.md; Addendum 1 above (12-30 remap).
+Addendum 2026-12-31 14:2x CET (memo #67 URL-axis finding — new Section-B-style pending item):
+- (177,191) Norrköpings kommun 2026-12-29 — same SVT article URL, same date, same category.
+  Swedish title vs English title; token containment 0.406 < 0.60 threshold, i.e. invisible to
+  the containment probe because the identity signal lives in the source field, not lexical
+  overlap. UNADJUDICATED by both the merge queue and every prior cycle. NOT auto-included:
+  real fact-loss caveat in BOTH directions (191 carries sealed-entry-path/no-backdoor facts;
+  177 carries Polisen/IMY/MCF notification + scheduling/payroll/HR scope) -> merge-by-summary
+  if approved. Detection channel: URL axis (memo #67 section 3, the H67-3 payload). Provenance:
+  state/grandmother-cell-identity-step2-2026-12-31.json.

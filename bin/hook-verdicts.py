@@ -841,6 +841,19 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H66-2: every hard limit in the tick prompt is covered by a mechanical gate or an adjudicated behavioral residual (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit appears without a gate, or a wired gate is removed without an adjudication record.",
         note="Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: all five gate call-sites grep-verified live in build-archive.py (append-only :2033, weekday-presence :1980, port-surface :2059, stdlib-import :2097, decision-thread :3109; destructive-surface/package-surface wired 12:35/12:47) -> SUPPORTED at 5/5 at pin time; standing coverage claim."),
+    # --- grandmother-cell-identity (memo #67 FINAL, 2026-12-31) ---
+    "synthesis-grandmother-cell-identity-2026-12-31.md:179": dict(
+        status="PENDING", live=True,
+        condition="H67-1: merges resolve on a field COMBINATION, not one field - every adjudicated merge-queue pair carries identity support >=2 (shared fields + anchors). FALSIFIES if a pair is adjudicated on exactly one shared field with zero anchors (support=1), or if a future merge batch contains a pair whose identity rests on a single dedicated field.",
+        note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. Step-2 probe (read-only, n=200, 15 queue pairs): 14/15 support>=2 -> SUPPORTED with 1 documented exception; falsifier instance (161,172) PaperCut category-only, already quarantined as the brief's Section-B pending item by an independent instrument (token containment). state/grandmother-cell-identity-step2-2026-12-31.json."),
+    "synthesis-grandmother-cell-identity-2026-12-31.md:186": dict(
+        status="PENDING", live=True,
+        condition="H67-2: zero records where a label alone carries identity (pre-registered falsifier: zero-anchor AND <=1 value per populated label field AND <=1 source). FALSIFIES if the label-reification census finds no such records.",
+        note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. Adjudicated at step-3 from step-2 probe: falsifier FAILS to hold - 25/200 (12.5%) strictly label-reified, 42/200 (21.0%) zero-anchor, concentrated in the Swedish municipal + single-country government class -> bounded reification risk CONFIRMED as a class problem, not a one-off (idx165 category=government-on-healthcare precedent)."),
+    "synthesis-grandmother-cell-identity-2026-12-31.md:192": dict(
+        status="PENDING", live=True,
+        condition="H67-3: the memo is not decorative - at least one operational payload changes a lab operation. FALSIFIES if the barrenness audit finds zero operational change.",
+        note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. NOT BARREN: URL-axis census (34/238 shared URLs, 61.8% digest/KEV-fanout excluded) surfaces pair (177,191) Norrkopings kommun 12-29 - containment-blind (0.406<0.60), identity lives in the source field; added to dup-decision-brief-2026-12-29.md as a pending item at FINAL. URL-axis probe PARKED (not build-wired) with rationale in memo section 5; probes persisted at state/probes/h67-probe*.py."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
