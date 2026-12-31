@@ -1,0 +1,19 @@
+{
+  "project": "quartet-rubric-memo",
+  "memo": "#65",
+  "step": "step-2 (DRAFT + H65-1 concordance probe + H65-2 barrenness audit)",
+  "ts": "2026-12-31 10:47 CET",
+  "memo_file": "proposals/quartet-adjudication-rubric-2026-12-31.md (DRAFT)",
+  "h65_1_concordance": {
+    "verdict_concordance": "14/16",
+    "falsification_threshold": ">=3 contradictions; NOT reached -> SUPPORTED at verdict level",
+    "misses": ["(0,10) Atlas Copco", "(1,9) Sundsvall"],
+    "miss_adjudication": "event-entity identity channel absent from pre-registered channel set (CVE/title-Jaccard/source); both same-event pairs carry shared entity token + same date",
+    "rubric_amendment": "Q1': identity channel set MUST include event-entity channel; itself corpus-facing + falsifiable (memo#65 section 2)",
+    "caveat_level": "5/5 brief caveats confirmed substantive on human read; NEW caveat found (12,22) NemesIIS - idx12 uniquely carries Maryland state-of-emergency + federal courts + SSA connections, brief says 'none' -> summary-merge before drop; (115,139) runtime pair 17 unique tokens on 115 side -> summary-merge treatment at execution"
+  },
+  "h65_2_barrenness": "SUPPORTED - 4/4 clauses inherit pinned corpus-facing hooks (hook-verdicts.py :786/:798/:811/:820; memos :107/:102/:109/:119); zero new untestable claims; memo#56 H56-3 precedent honored",
+  "probe_artifact": "state/quartet-rubric-concordance-results-2026-12-31.json (16-pair table: channels, uniq/distinct counts, verdict+caveat concordance flags)",
+  "probe_script": "scratch quartet-rubric-concordance.py (read-only vs live corpus n=200; pair indices <=184 unaffected by 11-record in-window growth)",
+  "next_step": "step-3: FINAL flip + H65-1/H65-2 pins in hook-verdicts.py + hook-inventory refresh + anchor-check + build rc0 + series-index addendum + mirror sync + gh-api verify"
+}
