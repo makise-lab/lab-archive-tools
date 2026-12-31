@@ -15,6 +15,16 @@ Design decisions (pinned):
   - Weekday zero -> rc 1 (alarm). Weekend zero -> informational note.
   - Clean -> rc 0. Input error -> rc 2.
 
+Holiday addendum (2026-12-31 03:3x CET, holiday-presence-fix):
+  Swedish public holidays that fall on a weekday are demoted from ALARM to
+  informational, same class as weekend zeros. Rationale: on nyarsdagen /
+  trettondedag jul / good friday / easter monday / ascension day / juldag /
+  andre juldagen a zero-record day is the EXPECTED state (quiet news day),
+  not a missed-run signal; the digest still runs, there is just less to
+  ingest. Midsommardagen and allihelsedagen are Saturdays by construction
+  (since 2005/2001) so they never affect the weekday class and are skipped.
+  Holiday computation is stdlib-only: fixed dates + Meeus easter algorithm.
+
 Non-fatal wiring into build-archive.py follows the pin-gate-matrix pattern.
 Read-only. Stdlib only.
 """
@@ -27,6 +37,62 @@ STOCKHOLM = datetime.timezone(datetime.timedelta(hours=1))  # CET; CEST handled
                                                           # by date math only on
                                                           # year boundaries - see
                                                           # note below.
+
+# --- Swedish public holidays (stdlib computation) -------------------------
+_FIXED_HOLIDAYS = {  # (month, day) -> name; weekday-capable ones only matter
+    (1, 1): "nyarsdagen",
+    (1, 6): "trettondedag jul",
+    (6, 6): "sveriges nationaldag",
+    (12, 25): "juldagen",
+    (12, 26): "andre juldagen",
+}
+# Midsommardagen (Sat) and allihelsedagen (Sat) are Saturdays by construction
+# since 2005/2001 -> never weekday-class; not listed.
+
+
+def _easter(y):
+    """Meeus/Jones/Butcher Gregorian easter algorithm."""
+    a = y % 19
+    b = y // 100
+    c = y % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return datetime.date(y, month, day)
+
+
+def swedish_holidays(year):
+    """Set of ISO dates of Swedish public holidays falling in `year`."""
+    hol = set()
+    for (mo, dy), name in _FIXED_HOLIDAYS.items():
+        try:
+            hol.add(datetime.date(year, mo, dy).isoformat())
+        except ValueError:
+            pass
+    e = _easter(year)
+    for delta, name in ((-2, "langfredagen"), (1, "paskarmandag"),
+                        (39, "Kristi himmelfartsdag")):
+        d = e + datetime.timedelta(days=delta)
+        if d.year == year:
+            hol.add(d.isoformat())
+    return hol
+
+
+_HOLIDAY_CACHE = {}
+
+
+def holidays_for(d):
+    if d.year not in _HOLIDAY_CACHE:
+        _HOLIDAY_CACHE[d.year] = swedish_holidays(d.year)
+    return d.isoformat() in _HOLIDAY_CACHE[d.year]
 
 
 def stockholm_today():
@@ -58,14 +124,19 @@ def main():
         print("weekday-presence-gate: OK window not yet open (effective "
               "start %s)" % EFFECTIVE_START.isoformat())
         return 0
-    weekday_zeros, weekend_zeros, checked = [], [], 0
+    weekday_zeros, weekend_zeros, holiday_zeros, checked = [], [], [], 0
     d = EFFECTIVE_START
     while d <= end:
         checked += 1
         n = per.get(d.isoformat(), 0)
         if n == 0:
-            (weekend_zeros if d.weekday() >= 5 else weekday_zeros).append(
-                "%s(%s)" % (d.isoformat(), d.strftime("%a")))
+            tag = "%s(%s)" % (d.isoformat(), d.strftime("%a"))
+            if d.weekday() >= 5:
+                weekend_zeros.append(tag)
+            elif holidays_for(d):
+                holiday_zeros.append(tag)
+            else:
+                weekday_zeros.append(tag)
         d += datetime.timedelta(days=1)
     if weekday_zeros:
         print("weekday-presence-gate: ALARM %d zero-record weekdays in "
@@ -75,7 +146,9 @@ def main():
         return 1
     note = ""
     if weekend_zeros:
-        note = " (weekend zeros, informational: %s)" % ", ".join(weekend_zeros)
+        note += " (weekend zeros, informational: %s)" % ", ".join(weekend_zeros)
+    if holiday_zeros:
+        note += " (holiday zeros, informational: %s)" % ", ".join(holiday_zeros)
     print("weekday-presence-gate: OK 0 zero-record weekdays in effective "
           "window [%s..%s], %d days checked, %d records%s"
           % (EFFECTIVE_START.isoformat(), end.isoformat(), checked,
