@@ -282,3 +282,13 @@ VERDICT: the 01-01 surface is STILL R4 manual flips + R5 closeout only.
 The R4 kit is valid AS WRITTEN; no kit amendment needed. R0 item 1
 (KEV job last-success on 12-31 or 01-01) remains the only live dependency,
 adjudicated by the 09:00 CET KEV job tomorrow.
+
+## Addendum 2026-12-31 11:47 CET — D-1 ANCHOR REVALIDATION (trio-0101-r4-preanchor)
+
+hook-verdicts.py was edited 5x on 12-31 (H61/H62/H63/H64/H65 pins, 07:3x-11:02)
+after the 03:2x resweep. All 6 R4 kit anchors re-verified UNIQUE against the
+live files at 11:47 CET (R4.1-R4.3 registry pairs x3 = 1 each; R4.4a-c hook
+keys x3 = 1 each); prediction-registry.py + hook-verdicts.py both rc0.
+trio-executor.py ran live same tick: green (KEV-DEC rc0 Dec=72, SC-CONC rc0).
+Artifact: state/trio-anchor-revalidation-2026-12-31.json. The 01-01 executor
+day remains verify-and-apply; no kit rewrite needed.
