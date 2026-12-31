@@ -854,6 +854,19 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H67-3: the memo is not decorative - at least one operational payload changes a lab operation. FALSIFIES if the barrenness audit finds zero operational change.",
         note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. NOT BARREN: URL-axis census (34/238 shared URLs, 61.8% digest/KEV-fanout excluded) surfaces pair (177,191) Norrkopings kommun 12-29 - containment-blind (0.406<0.60), identity lives in the source field; added to dup-decision-brief-2026-12-29.md as a pending item at FINAL. URL-axis probe PARKED (not build-wired) with rationale in memo section 5; probes persisted at state/probes/h67-probe*.py."),
+    # --- cell-assembly-identity (memo #68 FINAL, 2026-12-31) ---
+    "cell-assembly-identity-2026-12-31.md:45": dict(
+        status="PENDING", live=True,
+        condition="H68-1: every identity-axis value unique to a dropped record is carried by >=1 other corpus record or survives in the kept record's title/summary (Hebbian equipotentiality at merge time). FALSIFIES if a future drop is the sole bearer of an identity field with no alternate pathway - grandmother-style 1:1 deletion.",
+        note="Pinned 2026-12-31 15:0x CET with memo #68 FINAL. Adjudicated SUPPORTED at record level at step-2 via corpus-wide alternate-pathway probe (state/probes/h68-equipotentiality-probe.py, n=200, all 13 queue pairs + (177,191) both directions): every brief-direction drop leaves an alternate; strict-field sole-bearers fire on 6 pairs, 5/6 adjudicated field/token variants (H67-2 gap class), the 6th lives in the non-brief direction. Standing claim: the alternate-pathway check gates every future drop (merge-practice amendment, memo section 3). state/cell-assembly-identity-step2-2026-12-31.json."),
+    "cell-assembly-identity-2026-12-31.md:46": dict(
+        status="FIRED-PARTIAL", live=False,
+        condition="H68-2: memo #67's identity-channel rule is entailed by Hebb 1949's assembly definition. FALSIFIES if any clause of #67's rule has no Hebbian antecedent.",
+        note="FIRED-PARTIAL 2026-12-31 15:0x CET, adjudicated at step-3 and pinned with memo #68 FINAL. Core identity-in-combination clause entailed (S1 verified verbatim via PMC8566713, pp.69-74); redundancy-tolerance clause IS Hebb's equipotentiality verbatim (S2 p.74, x4 independent sources); BUT the operational label-reification detail (#67 H67-2, 12.5% Swedish-municipal class) has NO direct Hebbian antecedent, and McDougall prior art (S3; Hebb p.70 'not his idea, but an old one') forces a precedence footnote. Consequence: #67's rule cited as 'Hebbian in core, lab-original in operational detail' - genealogy downgraded from entailment to partial inheritance. Resolved."),
+    "cell-assembly-identity-2026-12-31.md:47": dict(
+        status="NOT-FIRED", live=False,
+        condition="H68-3: barrenness pre-registration - retire the memo as decorative if neither H68-1 nor H68-2 yields an operational change.",
+        note="NOT-FIRED (NOT BARREN) 2026-12-31 15:0x CET, resolved at step-2/3 and pinned with memo #68 FINAL: the H68-1 probe produced the merge-practice amendment (alternate-pathway check before every drop; backfill into the merged record on failure), extending the dup-decision brief's caveat column from facts to identity-field values. The memo stands. Resolved."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

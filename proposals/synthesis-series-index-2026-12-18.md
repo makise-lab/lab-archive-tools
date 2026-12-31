@@ -995,3 +995,21 @@ Addendum 2026-12-31 14:2x CET (memo #67 grandmother-cell-identity DRAFT->FINAL):
   present (this line); mirror synced. Project CLOSED. The historical
   resolution IS the merge rule: identity lives in the sparse combination,
   never in one dedicated field.
+
+Addendum 2026-12-31 15:0x CET (memo #68 cell-assembly-identity DRAFT->FINAL):
+- 2026-12-31: cell-assembly-identity-2026-12-31.md — memo #68 (FINAL, menu-d/b,
+  multi-tick seeded 14:3x, steps 1-3 closed). Hebb 1949 cell assemblies as the
+  theoretical origin of the identity-channel rule: assembly = coalition that
+  fires together with built-in equipotentiality (S1/S2 full-text verified,
+  pp.69-74). H68-1 SUPPORTED at record level — corpus-wide alternate-pathway
+  probe: every brief-direction drop leaves an alternate; 6 strict-field
+  sole-bearer hits, 5/6 adjudicated field/token variants (H67-2 gap class).
+  H68-2 FIRED-PARTIAL — core clause entailed, but the label-reification detail
+  has no Hebbian antecedent and McDougall prior art forces a precedence
+  footnote; #67's rule cited as 'Hebbian in core, lab-original in operational
+  detail'. H68-3 NOT BARREN — merge-practice amendment shipped (alternate-
+  pathway check before every drop, backfill on failure). H68-1/2/3 pinned at
+  :45/:46/:47; verdicts in hook-verdicts.py (235/235 gate rc0, 0 missing/0
+  orphan, anchor-check OK); index roster row present (this line); mirror
+  synced. Project CLOSED. The 1949 template IS the merge gate: a drop is
+  Hebbian iff the identity survives in alternates.
