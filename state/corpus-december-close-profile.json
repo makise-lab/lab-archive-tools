@@ -3,66 +3,80 @@
  "memo": "#60",
  "derived_at": "2026-12-31T04:0x CET",
  "source": "site/data/incidents.jsonl (append-only)",
- "n": 189,
+ "n": 200,
  "date_range": [
   "2026-12-08",
   "2026-12-30"
  ],
  "distinct_days": 20,
  "category": {
-  "sweden": 56,
-  "government": 56,
-  "vuln": 77
+  "sweden": 59,
+  "government": 60,
+  "vuln": 81
  },
- "cve_anchored": 69,
- "kev_referenced": 34,
+ "cve_anchored": 72,
+ "kev_referenced": 38,
  "sector_top": [
   [
-   "cross-sector",
+   "[\"cross-sector\"]",
    14
   ],
   [
    "[]",
-   7
+   10
   ],
   [
-   "government",
+   "[\"government\"]",
    6
   ],
   [
-   "retail",
+   "[\"retail\"]",
    5
   ],
   [
-   "municipal",
+   "[\"provincial government\"]",
    4
   ]
  ],
  "source_top": [
   [
-   "protego.me",
-   5
+   "www.cisa.gov",
+   31
   ],
   [
-   "0daynews.com",
-   5
+   "www.svt.se",
+   15
   ],
   [
-   "cisa.gov feeds/alerts",
+   "www.bleepingcomputer.com",
    12
   ],
   [
-   "thewarrecord.com",
-   4
+   "fmcybersecurity.com",
+   9
   ],
   [
-   "zerodayfeed.com",
-   4
+   "www.securityweek.com",
+   8
+  ],
+  [
+   "cybersixt.com",
+   6
+  ],
+  [
+   "www.cert.se",
+   5
+  ],
+  [
+   "protego.me",
+   5
   ]
  ],
  "daily_tail": {
-  "2026-12-29": 12,
-  "2026-12-30": 1
+  "2026-12-29": 14,
+  "2026-12-30": 9
  },
- "baseline_rule": "H60-2: drift without documented corpus event falsifies baseline stability"
+ "baseline_rule": "H60-2: drift without documented corpus event falsifies baseline stability",
+ "amended_at": "2026-12-31T08:5x CET",
+ "amendment": "H60-2 adjudication: 07:30 CET digest ingest appended 11 in-window recs (idx 189-199, dates 12-28..12-30; append-only gate rc0 = pure appends, no merge/repair/collector change). Original close profile n=189 preserved in .bak-20261231T085x and memo#60. source_top switched to mechanical netloc counts (hand-crafted labels not comparable)."
 }
