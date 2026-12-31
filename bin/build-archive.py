@@ -3158,6 +3158,30 @@ def main():
         _alarm_ledger('destructive-surface-check', 'WARN',
                       'destructive-surface-check: WARN %s' % _eds)
 
+    # package-surface-audit gate (wired 2026-12-31 12:4x CET tick,
+    # project package-surface-audit step 2): closes the install-without-
+    # import residual of the 'stdlib only, never install packages' hard
+    # limit (hard-limit-gate-coverage-audit 12:35 adjudication). Guards the
+    # INSTALL surface via importlib.metadata vs a baseline snapshot;
+    # NEW/VERSION-CHANGED alarm, REMOVED informational. Non-fatal, same
+    # lint-gate pattern.
+    try:
+        import subprocess as _spsa
+        import sys as _syssa
+        _jsa = _spsa.run(
+            [_syssa.executable,
+             str(HOME / 'lab-archive' / 'bin' /
+                 'package-surface-audit.py')],
+            capture_output=True, text=True, timeout=60)
+        for _ls in (_jsa.stdout or '').splitlines():
+            if _ls.startswith('package-surface-audit:'):
+                print(_ls)
+                _alarm_ledger_auto('package-surface-audit', _ls)
+    except Exception as _esa:
+        print('package-surface-audit: WARN %s' % _esa)
+        _alarm_ledger('package-surface-audit', 'WARN',
+                      'package-surface-audit: WARN %s' % _esa)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.

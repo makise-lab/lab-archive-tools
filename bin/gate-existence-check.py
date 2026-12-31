@@ -45,6 +45,7 @@ EXPECTED = {
     'citation-index':        (20, 'citation orphans (informational)'),
     'gate-canary':           (21, 'gate efficacy (canary drills)'),
     'destructive-surface-check': (22, 'destructive-command proxy (persistent-path roster floors)'),
+    'package-surface-audit': (23, 'install-surface guard (stdlib-only hard limit, importlib.metadata vs baseline)'),
 }
 
 RE_LABEL = re.compile(r'^([a-z][a-z0-9-]*)(?:: |$)')
