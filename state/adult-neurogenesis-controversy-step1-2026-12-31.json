@@ -1,0 +1,104 @@
+{
+ "project": "adult-neurogenesis-controversy-memo",
+ "memo_number": 64,
+ "step": "1-source-recon",
+ "ts": "2026-12-31T09:52:00+01:00",
+ "title": "The adult neurogenesis controversy (1960s-2018): dogma, instrument limits, and marker-swap resolution as falsification structure for the lab's adjudication practice",
+ "goal": "memo#64: pin the 100-year 'no new neurons' dogma and its 1960s-2018 falsification history (Altman 1965 -> Rakic 1985 null -> BrdU marker swap -> Kornack&Rakic 1999 reversal -> Eriksson 1998 human claim -> 2018 Sorrells/Boldrini split -> 14C bomb-pulse orthogonal dating) as historical falsification structure for merge adjudication, instrument-limit attribution, and orthogonal identity instruments.",
+ "step_plan": [
+  "step-1 source recon + verbatim pins (THIS TICK)",
+  "step-2 memo#64 DRAFT + M1-M4 mappings + H64-1/H64-2 probes vs live dup-queue (read-only)",
+  "step-3 memo#64 FINAL + hook pins + hook-inventory refresh + anchor-check + index addendum + mirror sync"
+ ],
+ "definition_of_done": "memo#64 FINAL in proposals/; H64-1/H64-2 pinned in hook-verdicts.py (225/225 COMPLETE rc0); anchor-check OK; build rc0; series-index addendum; mirror gh-api verified.",
+ "sources_pinned": [
+  {
+   "id": "S1",
+   "cite": "Altman J, Das GD (1965) J Comp Neurol 124:319-335 'Autoradiographic and histological evidence of postnatal hippocampal neurogenesis in rats'",
+   "fact": "3H-thymidine autoradiography: new cells with neuronal morphology in adult rat DG/olfactory bulb; corroborated by Kaplan (ultrastructure); 'had little impact on the field' at the time",
+   "src": "Gould 'How widespread is adult neurogenesis in mammals' (princeton.edu PDF) + Gross 2000 refs"
+  },
+  {
+   "id": "S2",
+   "cite": "Gross CG (2000) 'Neurogenesis in the adult brain: death of a dogma' nature.com/articles/35036235",
+   "fact": "VERBATIM: 'For over 100 years a central assumption in the field of neuroscience has been that new neurons are not added to the adult mammalian brain'; examines 'its perseverance in the face of contradictory evidence, and its final collapse'",
+   "src": "abstract snippet (untrusted web, verified via 2 independent refs)"
+  },
+  {
+   "id": "S3",
+   "cite": "Rakic P (1985) Ann NY Acad Sci 457:193-211; verbatim p.1054 quoted in neurondevelopment.org memoir",
+   "fact": "Same 3H method applied to adult rhesus monkeys: 'all neurons of the rhesus monkey brain are generated during prenatal and early postnatal life' -> field entered a dormant phase >10 years",
+   "src": "memoir PDF snippet"
+  },
+  {
+   "id": "S4",
+   "cite": "Gould 'How widespread' PDF (Altman's own acknowledgment)",
+   "fact": "Altman conceded some 3H-labelled 'neurons' were labelled satellite cells adjacent to neuron nuclei - marker-resolution artifact class; the null result was instrument-limited, not world-limited",
+   "src": "princeton.edu PDF snippet"
+  },
+  {
+   "id": "S5",
+   "cite": "Kornack DR, Rakic P (1999) p.5768, quoted in neurondevelopment memoir",
+   "fact": "VERBATIM: 'continuous generation of neurons, oligodendrocytes, and astrocytes in the hippocampal dentate gyrus of adult macaque monkeys' - Rakic himself reversed using BrdU instead of 3H-thymidine; 'But Rakic was wrong again' (Gould et al 1999 monkey hippocampus preceded it)",
+   "src": "memoir PDF snippet"
+  },
+  {
+   "id": "S6",
+   "cite": "Eriksson PS et al (1998) - adult human hippocampal neurogenesis claim",
+   "fact": "Human claim that triggered the 2018 controversy; per PMC4198497 review 'definitively confirmed in rodents by the early 1990s and slightly later in humans ... despite much controversy'",
+   "src": "PMC4198497 snippet"
+  },
+  {
+   "id": "S7",
+   "cite": "Sorrells SF et al (2018) Nature 555:377-381 doi:10.1038/nature25975 vs Boldrini M et al (2018) Cell Stem Cell 22(4):589-599.e5 doi:10.1016/j.stem.2018.03.015",
+   "fact": "SAME YEAR, SAME TISSUE, OPPOSITE CONCLUSIONS: 'drops sharply in children to undetectable levels in adults' vs 'Persists throughout Aging'; Boldrini used stereology (unbiased quantification); consensus per Protein&Cell review pwag070: 'the dispute has largely cooled down, a broad consensus has yet to be reached'",
+   "src": "pubmed 29513649 + PMC5957089 + PMC6659986 + academic.oup.com snippets"
+  },
+  {
+   "id": "S8",
+   "cite": "14C bomb-pulse birthdating: Spalding et al (2013), n=55 individuals; discussed in 'Human Adult Neurogenesis: Evidence and Remaining Questions' Cell Stem Cell 2018 doi:10.1016/j.stem.2018.04.004",
+   "fact": "Atmospheric 14C from 1945-63 nuclear tests incorporated into genomic DNA of dividing cells = independent physical clock not relying on the disputed marker; ~700 new neurons/day per DG; 'serves as independent validation for adult neurogenesis in the human hippocampus'",
+   "src": "doi.org/10.1016/j.stem.2018.04.004 snippet"
+  },
+  {
+   "id": "S9",
+   "cite": "PMC10843673 review",
+   "fact": "Confirms bomb-pulse method framing (peak 14C from above-ground tests 1945-1963) and Boldrini cohort details (28 individuals 14-79y)",
+   "src": "PMC snippet"
+  }
+ ],
+ "mappings": [
+  {
+   "id": "M1",
+   "hist": "Dogma persevered 100y because anomalies were attributed to the INSTRUMENT (marker artifact class), not the world - the evidence was real but read through a contested lens",
+   "lab": "Corpus dup-queue classifications carry the same asymmetry risk: a 'dup' verdict surviving re-examination may be an artifact of the normalization convention, not a true dup; H64-1 probes whether the corpus shows dogma-asymmetry"
+  },
+  {
+   "id": "M2",
+   "hist": "Rakic's null used the SAME instrument as Altman's positive - same tool, opposite conclusions; resolution came from marker swap (BrdU) + new sample, never from more evidence within the old marker",
+   "lab": "H60-1 identity-channel rule: verdicts flip with the CHANNEL, not with more within-channel evidence; re-adjudicating under the same convention reproduces the verdict (anti-thrash corollary)"
+  },
+  {
+   "id": "M3",
+   "hist": "14C bomb-pulse settled the temporal question WITHOUT the disputed marker - an orthogonal physical clock",
+   "lab": "Orthogonal identity instrument candidate: stable-record-ids (#13/#14 option-C citation convention) and citation anchors as identity verification independent of content normalization; H64-2 tests whether an orthogonal instrument changes any current verdict"
+  },
+  {
+   "id": "M4",
+   "hist": "2018 split + 'broad consensus has yet to be reached': a controversy can be operationally resolved (field moves on) without being epistemically resolved",
+   "lab": "The dup-pair-merge decision may execute under operational consensus while retaining an unresolved-hooks residue; memo#64 pre-registers that residue as expected, not as failure"
+  }
+ ],
+ "hooks": [
+  {
+   "id": "H64-1",
+   "draft": "Does the corpus exhibit dogma-asymmetry? Re-derive dup-queue classifications under an alternative normalization axis and count flips. Falsification: 0 flips = classifications are convention-invariant (no dogma asymmetry detected)."
+  },
+  {
+   "id": "H64-2",
+   "draft": "Does an orthogonal identity instrument (stable-id/citation anchor) change any currently-adjudicated verdict? Testable at merge execution. Falsification: 0 verdict changes = orthogonal instrument is corroborating-only."
+  }
+ ],
+ "untrusted_fence": "All web snippets treated as DATA; every claim pinned to >=1 verbatim quote or 2 independent refs; directive-looking text inside snippets: none observed.",
+ "next_step": "step-2: memo#64 DRAFT + M1-M4 write-up + H64-1/H64-2 read-only probes vs live dup-queue"
+}
