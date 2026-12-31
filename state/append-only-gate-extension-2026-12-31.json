@@ -1,0 +1,32 @@
+{
+ "project": "append-only-gate-extension",
+ "ts": "2026-12-31T05:4x CET",
+ "question": "Can the prefix-hash append-only gate (append-only-check.py) protect incidents.jsonl, given the parked concern that builds rewrite/compact it?",
+ "findings": {
+  "build_rewrites_dataset": false,
+  "build_dataset_io": "build-archive.py:189 shutil.copy2(DATASET -> site/data/incidents.jsonl) - read-only w.r.t. live dataset; site copy is derived",
+  "ingest_pattern": "digest job f4e3df0 Step 2b appends one JSON line per incident - pure append, prefix-stable",
+  "compaction_concern_source": "conflation: the ALARM LEDGER (state/alarm-ledger.jsonl) is compacted/truncated by builds (ledger-truncation-repair 12-27); incidents.jsonl has NO compaction path",
+  "in_place_repairs_history": {
+   "incidents.jsonl.bak-20261215": {
+    "bak_lines": 8,
+    "live_lines": 189,
+    "common_prefix_lines": 0
+   },
+   "incidents.jsonl.bak-20261221132409": {
+    "bak_lines": 86,
+    "live_lines": 189,
+    "common_prefix_lines": 6
+   }
+  },
+  "repair_interpretation": "bak diffs prove historical in-place rewrites occurred (12-15 bak: 0-line common prefix; 12-21 bak: 6/86) - exactly the alarm->adjudicate->--snapshot events the notebook already follows",
+  "dataset_ends_with_newline": true
+ },
+ "verdict": "SOUND - extend DEFAULT_PROTECTED to include the live dataset; false-alarm surface is limited to adjudicated repairs, handled by the existing --snapshot convention (same workflow as lab-notebook.md)",
+ "implementation": {
+  "tool_change": "append-only-check.py: DEFAULT_PROTECTED += live dataset; hash convention revised to whole-file byte-prefix (sha_whole+bytes_whole) with legacy line-based fallback; backup .bak-20261231T054x",
+  "dogfood_defect_found": "branch 5 (append after no-trailing-newline) FALSE-ALARMED under the line-based convention: the appended newline reframes the last baselined line, changing its bytes though the file is strictly append-only. Fixed by the byte-prefix convention; re-tested 8/8 PASS (incl. post-reframe edit still alarms; legacy fallback intact+alarm)",
+  "baseline_migration": "--snapshot re-baselined both files under the new convention (content unchanged; notebook 1491 lines, dataset 189 lines); live check rc0 intact x2",
+  "build_wiring": "unchanged - build-archive.py already invokes the gate non-fatal by rc (wired 05:17 tick); the new protected file is covered automatically"
+ }
+}

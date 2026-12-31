@@ -16,11 +16,15 @@ Modes:
   --show             print the baseline and exit.
 
 Baseline: state/append-only-baseline.json  {path: {lines, sha256, snapshotted}}
-Hash convention: sha256 of "\n".join(first_n_lines_bytes), where each line
-retains its own trailing newline except the final line if the file ends
-without one — implemented as sha256 of the first (byte offset) prefix, with
-the offset located by counting newlines. (Byte-prefix hashing avoids any
-line-join ambiguity entirely.)
+Hash convention (2026-12-31 revision, project append-only-gate-extension):
+the baseline is always taken at the file's full current size, so the true
+append-only invariant is "the original BYTES remain a prefix of the file".
+Entries therefore carry sha_whole (sha256 of the whole file at baseline)
+and bytes_whole; checks compare sha256 of the current file's first
+bytes_whole bytes. This is immune to the line-reframing false alarm that
+the legacy line-based prefix digest suffered when a newline was later
+appended to a file whose last line lacked one (dogfood branch 5, 2026-12-31).
+Legacy entries without sha_whole fall back to the line-based prefix digest.
 
 Exit codes: 0 = all intact (or first-sight snapshots), 1 = drift alarm.
 Stdlib only. Backward compatible with build wiring via rc.
@@ -35,6 +39,11 @@ BASE = os.path.expanduser("~/lab-archive")
 BASELINE = os.path.join(BASE, "state", "append-only-baseline.json")
 DEFAULT_PROTECTED = [
     os.path.expanduser("~/lab-notebook.md"),
+    # 2026-12-31 05:4x CET tick (project append-only-gate-extension): live
+    # dataset head protected; adjudicated repairs follow the same
+    # alarm -> adjudicate -> --snapshot convention as the notebook.
+    # Adjudication artifact: state/append-only-gate-extension-2026-12-31.json
+    os.path.expanduser("~/.hermes/cache/threat-dataset/incidents.jsonl"),
 ]
 
 
@@ -52,17 +61,34 @@ def save_baseline(b):
     os.replace(tmp, BASELINE)
 
 
-def prefix_digest(path, nlines):
-    """sha256 over the exact bytes of the first nlines lines (readline-based,
-    each line retains its trailing newline). Returns (digest, complete) where
-    complete=False means the file ended before nlines lines were read."""
+def whole_digest(path):
+    """sha256 of the ENTIRE file at baseline time + its byte size. The
+    append-only invariant is that these original bytes remain a prefix of
+    the file forever. Returns (sha256, nbytes)."""
     h = hashlib.sha256()
+    n = 0
     with open(path, "rb") as f:
-        for _ in range(nlines):
-            line = f.readline()
-            if not line:
+        while True:
+            chunk = f.read(1 << 20)
+            if not chunk:
+                break
+            h.update(chunk)
+            n += len(chunk)
+    return h.hexdigest(), n
+
+
+def prefix_digest(path, nbytes):
+    """sha256 over the first nbytes bytes of the file. Returns
+    (digest, complete) where complete=False means the file is shorter."""
+    h = hashlib.sha256()
+    n = 0
+    with open(path, "rb") as f:
+        while n < nbytes:
+            chunk = f.read(min(1 << 20, nbytes - n))
+            if not chunk:
                 return h.hexdigest(), False
-            h.update(line)
+            h.update(chunk)
+            n += len(chunk)
     return h.hexdigest(), True
 
 
@@ -72,6 +98,21 @@ def count_lines(path):
         for _ in f:
             n += 1
     return n
+
+
+def legacy_prefix_digest(path, nlines):
+    """OLD convention (pre-2026-12-31): sha256 over the exact bytes of the
+    first nlines lines, readline-based. Kept only so baseline entries
+    written before the sha_whole revision still verify; re-baseline with
+    --snapshot migrates them."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for _ in range(nlines):
+            line = f.readline()
+            if not line:
+                return h.hexdigest(), False
+            h.update(line)
+    return h.hexdigest(), True
 
 
 def main():
@@ -98,31 +139,47 @@ def main():
             continue
         total = count_lines(p)
         if p not in bl:
-            dig, _ = prefix_digest(p, total)
-            bl[p] = {"lines": total, "sha256": dig, "snapshotted": now,
-                     "note": "first-sight snapshot"}
+            wdig, wbytes = whole_digest(p)
+            bl[p] = {"lines": total, "sha256": wdig, "bytes_whole": wbytes,
+                     "snapshotted": now, "note": "first-sight snapshot"}
             noted.append(f"{p}: FIRST-SIGHT snapshot at {total} lines")
             continue
         entry = bl[p]
-        n = entry["lines"]
-        if total < n:
-            alarms.append(f"{p}: SHRUNK {total} < baselined {n} lines")
-            continue
-        dig, ok = prefix_digest(p, n)
-        if not ok:
-            alarms.append(f"{p}: file ends before baselined {n} lines")
-        elif dig != entry["sha256"]:
-            alarms.append(f"{p}: PREFIX DRIFT — first {n} lines changed "
-                          f"(in-place edit of history)")
+        if "bytes_whole" in entry:
+            # new convention: original bytes must remain a prefix
+            n = entry["bytes_whole"]
+            if total < entry["lines"]:
+                alarms.append(f"{p}: SHRUNK {total} < baselined "
+                              f"{entry['lines']} lines")
+                continue
+            dig, ok = prefix_digest(p, n)
+            if not ok:
+                alarms.append(f"{p}: file ends before baselined "
+                              f"{n} bytes")
+            elif dig != entry["sha256"]:
+                alarms.append(f"{p}: PREFIX DRIFT — original {n} bytes "
+                              f"changed (in-place edit of history)")
+            # else intact
         else:
-            pass  # intact
+            # legacy convention (line-based prefix digest)
+            n = entry["lines"]
+            if total < n:
+                alarms.append(f"{p}: SHRUNK {total} < baselined {n} lines")
+                continue
+            dig, ok = legacy_prefix_digest(p, n)
+            if not ok:
+                alarms.append(f"{p}: file ends before baselined {n} lines")
+            elif dig != entry["sha256"]:
+                alarms.append(f"{p}: PREFIX DRIFT — first {n} lines changed "
+                              f"(in-place edit of history)")
 
     if mode == "snapshot":
         for p in prot:
             if os.path.exists(p):
                 total = count_lines(p)
-                dig, _ = prefix_digest(p, total)
-                bl[p] = {"lines": total, "sha256": dig, "snapshotted": now,
+                wdig, wbytes = whole_digest(p)
+                bl[p] = {"lines": total, "sha256": wdig,
+                         "bytes_whole": wbytes, "snapshotted": now,
                          "note": "re-baselined"}
         save_baseline(bl)
         print(f"snapshot: {len(prot)} file(s) re-baselined at {now}")

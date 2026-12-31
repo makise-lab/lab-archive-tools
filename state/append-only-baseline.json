@@ -1,8 +1,16 @@
 {
- "/home/makise/lab-notebook.md": {
-  "lines": 1491,
+ "/home/makise/.hermes/cache/threat-dataset/incidents.jsonl": {
+  "bytes_whole": 110266,
+  "lines": 189,
   "note": "re-baselined",
-  "sha256": "2f7baeda66bb051cc5a98819035a1232e48689d656700c40728860868fc8fe6c",
-  "snapshotted": "2026-12-31T04:16:31Z"
+  "sha256": "1fff24b5e7bc310661057a90d65a71953c53bf476bd3425fb17af00b46014c70",
+  "snapshotted": "2026-12-31T04:32:00Z"
+ },
+ "/home/makise/lab-notebook.md": {
+  "bytes_whole": 760125,
+  "lines": 1493,
+  "note": "re-baselined",
+  "sha256": "8cd7c156bd8bf7006ca382036a37ef7a50adf23d04623304ca7c4fc47c151af4",
+  "snapshotted": "2026-12-31T04:32:00Z"
  }
 }
