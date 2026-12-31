@@ -164,3 +164,58 @@ Corpus: n=200 (live). Supersedes four individually-stale decision threads.
 - web CMS -> other
 - web server -> other
 - web-server -> other
+
+---
+
+## Decisions recorded + execution log (2026-12-31, batch)
+
+All four approved **as recommended** by the user in one batch; executed same session.
+Pre-edit backup: `incidents.jsonl.bak-20261231-170454` (n=200).
+
+### D1 — Sector vocabulary: MINIMAL FIX (approved)
+- 8 scalar sector records (idx 86–93) wrapped into lists. ✓ (zero non-list sectors remain)
+- Public/admin family collapsed to `"government"` — the fold caught the whole
+  public/admin family, including a few labels the initial census count missed
+  (federal, immigration, justice, law-enforcement, interior, parliament, civil
+  registry, business registry); all are government bodies, all → `"government"`.
+- IT-domain / vendor labels left as-is (descriptive). ✓
+- **Judgment call:** `"state-owned energy"` (2 instances) → `"energy"`
+  (sector-preserving; the "state-owned" ownership modifier dropped), NOT
+  `"government"`. Rationale: the sector field records the sector touched; "energy"
+  keeps that signal. Trivial to flip to "government" if you prefer.
+- Records changed: **82**.
+
+### D2 — Countries: FULL COUNTRY NAMES (approved)
+- 76 ISO-2 instances across **71** records → full names (incl. the previously
+  unmapped SK→Slovakia, LT→Lithuania, LY→Libya). Scope markers (global/cross-sector)
+  preserved. Zero ISO-2 codes remain in the corpus.
+
+### D3 — Actors: ADD AGENT-ACTOR + NORMALIZE ARTEX (approved)
+- ARTEX family normalized: 3 descriptor variants → `"ARTEX"` (**3** records changed;
+  3 records already `"ARTEX"` untouched). The original descriptor strings are
+  preserved in a new per-record `actor_descriptors` sidecar field (the validator
+  tolerates extra fields). Only `ARTEX` remains as an actor string.
+- **AGENT-ACTOR** adopted as a standing actor-classification class. Source: the
+  AI-role census (`ai-role-census-2026-12-29.md` §5 / memo#45 F2) — it is an
+  AI-role class (ATTACK-TOOL / PRODUCT-TARGET / AGENT-ACTOR / DEFENDER / INCIDENTAL),
+  **not** part of the 12-19 five-class actor taxonomy (A–E). It carries the F2
+  agency-claim boundary: "AI agent" (agentic) vs "AI-assisted" (tool-mediated) are
+  distinct attack topologies. Per §5 the classification lives in `state/`; **no
+  corpus edit** was made for this part.
+
+### D4 — XZ backdoor: KEEP WINDOW-SCOPED (approved)
+- Corpus remains strictly Dec-2026 window-scoped — all 200 records dated
+  2026-12-08 .. 2026-12-30. XZ Utils backdoor / CVE-2024-3094 stays a historic
+  memo reference. No data change.
+
+### Verification
+- `validate-dataset.py`: canonical=200 site=200, schema OK, copy parity **CLEAN**.
+- `build-archive.py` re-run: site copy synced, derived pages regenerated (n=200/81/70).
+- Digest job `f4e3df0aaee7` Step 2b patched to prevent recurrence: sector=array +
+  public/admin→government, countries=full names, actors=canonical (ARTEX fold).
+- Mirror: `lab-archive-tools` pushed this package (ddc905f, then re-synced with this
+  execution log).
+
+NOTE: the "Canonical sector label map (full)" section above is the mapping for the
+**rejected** full-remap alternative (11 buckets); it is reference only. The executed
+minimal fix collapsed the public/admin family to "government" and left other labels.
