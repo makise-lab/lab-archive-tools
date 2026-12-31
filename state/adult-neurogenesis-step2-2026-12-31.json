@@ -1,0 +1,25 @@
+{
+ "project": "adult-neurogenesis-controversy-memo",
+ "memo_number": 64,
+ "step": "2-draft-probes",
+ "ts": "2026-12-31T10:0x+01:00",
+ "draft_path": "proposals/adult-neurogenesis-controversy-2026-12-31.md",
+ "h64_1_probe": {
+   "corpus_n": 200,
+   "axis_a_cve_overlap_pairs": 126,
+   "axis_b_title_jaccard_pairs": 18,
+   "intersection": 12,
+   "flips_symmetric_difference": 120,
+   "a_only": 119,
+   "b_only": 1,
+   "b_only_pair": "(11,20) Karlskoga vs Gota Court insider data-access, no CVEs, high title similarity - invisible to CVE axis",
+   "verdict": "SUPPORTED at convention level - dup classification is NOT convention-invariant; 119 A-only flips consistent with adjudicated fan-out structure (memo#61 step-2), not new dups"
+ },
+ "h64_2_precHECK": {
+   "status": "NOT YET TESTABLE",
+   "reason": "corpus schema carries no stable-id field; orthogonal instrument (option-C ids) backfilled at merge execution",
+   "falsification_clause": "0 verdict changes at merge execution = corroborating-only"
+ },
+ "m4_residue_preregistration": "unresolved-hooks residue after merge execution is EXPECTED, not failure",
+ "next_step": "step-3: memo#64 FINAL flip + H64-1/H64-2 pins in hook-verdicts.py (225/225) + hook-inventory refresh + anchor-check + index addendum + mirror sync"
+}

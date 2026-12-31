@@ -1,0 +1,25 @@
+{
+ "project": "adult-neurogenesis-controversy-memo",
+ "memo_number": 64,
+ "step": "3-final-pins-mirror",
+ "ts": "2026-12-31T10:1x+01:00",
+ "final_path": "proposals/adult-neurogenesis-controversy-2026-12-31.md",
+ "status_flip": "DRAFT->FINAL 10:1x CET",
+ "hooks_pinned": {
+  "H64-1": "adult-neurogenesis-controversy-2026-12-31.md:119",
+  "H64-2": "adult-neurogenesis-controversy-2026-12-31.md:129"
+ },
+ "gates": {
+  "hook-verdicts": "rc0",
+  "hook-inventory": "225 hooks rc0",
+  "verdict-gap-gate": "225/225 0 missing 0 orphan rc0",
+  "hook-anchor-check": "v3.3 OK rc0",
+  "build-archive": "rc0"
+ },
+ "h64_1_verdict": "SUPPORTED at convention level (120 flips; 119 A-only fan-out, 1 B-only observation)",
+ "h64_2_status": "pre-registered, NOT YET TESTABLE (no stable-id field; testable at merge execution)",
+ "m4_residue": "pre-registered EXPECTED after merge execution",
+ "series_index": "addendum appended",
+ "mirror_sync": "pending verification",
+ "next_step": "none - closed; 01-01 tick executes trio (KEV-DEC/FRR-RERUN/SC-CONC)"
+}

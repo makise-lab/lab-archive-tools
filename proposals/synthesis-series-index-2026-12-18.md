@@ -926,3 +926,20 @@ Addendum 2026-12-31 09:3x CET (memo #63 korsakoff-attribution DRAFT->FINAL):
   H63-3 pinned at :102/:109/:114; verdicts in hook-verdicts.py (223/223
   COMPLETE rc0, 0 orphans, anchor-check OK); index roster row present (this
   line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 10:1x CET (memo #64 adult-neurogenesis-controversy DRAFT->FINAL):
+- 2026-12-31: adult-neurogenesis-controversy-2026-12-31.md — memo #64 (FINAL,
+  menu-d x menu-b, multi-tick seeded 09:4x, steps 1-3 closed). The adult
+  neurogenesis controversy (1960s-2018) pinned as the INSTRUMENT-attribution
+  falsification structure: 100y 'no new neurons' dogma (Gross 2000), the
+  instrument-limited null (Rakic 1985 + Altman satellite-cell concession),
+  the BrdU marker-swap reversal (Kornack & Rakic 1999), the orthogonal 14C
+  bomb-pulse clock (Spalding 2013), and the same-year 2018 split (Sorrells
+  vs Boldrini) operationally resolved but epistemically open. M1-M4
+  mappings; step-2 H64-1 probe FIRED (120 convention flips at n=200; 119
+  A-only adjudicated fan-out structure, 1 B-only CVE-blind observation
+  (11,20)) -> SUPPORTED at convention level. H64-1/H64-2 pinned at :119/:129;
+  verdicts in hook-verdicts.py (225/225 gate rc0, 0 missing/0 orphan,
+  anchor-check OK); index roster row present (this line); mirror synced.
+  Project CLOSED. Historical-falsification quartet complete (#61 policy /
+  #62 attribution / #63 cost / #64 instrument).

@@ -814,6 +814,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H63-3: the Korsakoff correction came from a FRAME change, not from accumulating more data inside the old clinical frame; connects memo#9 (instruments manufacture units) to attribution. FALSIFIES if documentary evidence shows the cause was established primarily by clinical case-series accumulation within the same frame; Murawieff 1897 counts as an early within-frame move and must be acknowledged, not erased (M3).",
         note="Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Baseline: thiamine biochemistry (Peters 1930s-40s) + animal models completed the correction (S3/S4); currently SUPPORTED with the M3 within-frame caveat."),
+    # --- adult-neurogenesis-controversy (memo #64 FINAL, 2026-12-31) ---
+    "adult-neurogenesis-controversy-2026-12-31.md:119": dict(
+        status="PENDING", live=True,
+        condition="H64-1: a 'dup' verdict under the current identity-channel convention is NOT convention-invariant - re-classifying the dup queue under an alternative normalization axis changes classifications. FALSIFIES if re-derivation under a second convention yields 0 classification flips (convention-invariance), or if every flip is shown to be a NEW true dup rather than a convention-driven re-classification of adjudicated structure.",
+        note="Pinned 2026-12-31 10:1x CET with memo #64 FINAL. Step-2 probe FIRED (state/adult-neurogenesis-step2-2026-12-31.json): n=200, CVE-overlap axis 126 pairs vs title-Jaccard axis 18, intersection 12, FLIPS 120 (119 A-only = adjudicated fan-out families per memo#61, 1 B-only observation (11,20) Karlskoga/Gota insider data-access, CVE-blind) -> SUPPORTED at convention level; dup classifications must carry normalization-axis metadata. Historical structure: 100y 'no new neurons' dogma survived because anomalies were attributed to the marker (instrument), not the world (Gross 2000; Rakic 1985 null was instrument-limited per Altman's satellite-cell concession)."),
+    "adult-neurogenesis-controversy-2026-12-31.md:129": dict(
+        status="PENDING", live=True,
+        condition="H64-2: an orthogonal identity instrument (option-C stable record ids, backfilled at merge execution) changes adjudicated dup verdicts. FALSIFIES (corroborating-only) if 0 verdicts change at merge execution.",
+        note="Pinned 2026-12-31 10:1x CET with memo #64 FINAL. NOT YET TESTABLE: corpus schema carries no stable-id field; testable at merge execution after the option-C backfill. Historical structure: 14C bomb-pulse (Spalding 2013) settled the temporal question with an instrument independent of the disputed marker; M4 residue after merge execution pre-registered as EXPECTED, not failure."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
