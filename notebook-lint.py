@@ -291,6 +291,43 @@ def scan(path):
     return counts, other_samples, concat_samples, role_samples
 
 
+TICK_WINDOW_S = 900  # +/-15 min: tick activity correlates notebook+state writes
+
+
+def _state_journal_epochs():
+    """Epochs from the autonomy state-write journal: every tick journals at
+    least one state.json write (state-write.py subcommands journal
+    internally; the raw-write fallback convention journals explicitly), so
+    journal epochs are a proxy for 'a trusted tick was active around this
+    time'. Path resolved per-candidate (/home/hermes symlink vs Path.home()).
+    """
+    cands = [Path('/home/hermes/.hermes/cache/autonomy/'
+                 'state-write-journal.jsonl'),
+             Path.home() / '.hermes/cache/autonomy/'
+                        'state-write-journal.jsonl']
+    epochs = []
+    seen = set()
+    for p in cands:
+        rp = str(p.resolve()) if p.exists() else str(p)
+        if rp in seen or not p.exists():
+            continue
+        seen.add(rp)
+        try:
+            for line in p.read_text(encoding='utf-8').splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    e = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(e.get('epoch'), (int, float)):
+                    epochs.append(e['epoch'])
+        except OSError:
+            pass
+    return epochs
+
+
 def bypass_findings(nb):
     """BYPASS-SUSPECTED detector (backlog #47, 2026-12-25): mirrors
     state-lint.py's adoption-bypass instrumentation. If a journal exists
@@ -299,12 +336,22 @@ def bypass_findings(nb):
     notebook outside notebook-append.py. Journal absent => silent baseline
     (no false alarm pre-instrumentation). Only entries whose recorded path
     matches the linted notebook count (the --file scratch pattern shares
-    journal naming across directories)."""
-    findings = []
+    journal naming across directories).
+
+    TICK-WINDOW UPGRADE (2026-12-31, bypass-class-mechanization): the raw
+    tick-append path was adjudicated benign 3x (12-31 07:47 note: the
+    detector cannot distinguish a trusted tick's raw append from an unknown
+    writer). The autonomy state-write journal disambiguates: a notebook
+    mtime within +/-TICK_WINDOW_S of a journaled state write => trusted
+    raw-writer class => BYPASS-INFO (printed, does not set rc); otherwise
+    the classic BYPASS-SUSPECTED finding stands. Line-format risk of raw
+    appends is covered independently by scan() (canon/other classes).
+    Returns (findings, infos)."""
+    findings, infos = [], []
     try:
         jpath = nb.with_name('notebook-append-journal.jsonl')
         if not jpath.exists():
-            return findings
+            return findings, infos
         last_epoch = None
         for line in jpath.read_text(encoding='utf-8').splitlines():
             line = line.strip()
@@ -318,16 +365,26 @@ def bypass_findings(nb):
                     and isinstance(e.get('epoch'), (int, float))):
                 last_epoch = e['epoch']
         if last_epoch is None:
-            return findings
+            return findings, infos
         nm = nb.stat().st_mtime
         if nm > last_epoch + 5:
-            findings.append(
-                'BYPASS-SUSPECTED notebook mtime %.0f newer than last '
-                'journaled append %.0f (written outside '
-                'notebook-append.py?)' % (nm, last_epoch))
+            near = [e for e in _state_journal_epochs()
+                    if abs(e - nm) <= TICK_WINDOW_S]
+            if near:
+                infos.append(
+                    'BYPASS-INFO notebook mtime %.0f is %.0fs from a '
+                    'journaled tick state-write (trusted raw-writer class; '
+                    'notebook-append.py not used; line format covered by '
+                    'scan())' % (nm, min(abs(e - nm) for e in near)))
+            else:
+                findings.append(
+                    'BYPASS-SUSPECTED notebook mtime %.0f newer than last '
+                    'journaled append %.0f, no tick state-write within '
+                    '+/-%ds (written outside notebook-append.py?)'
+                    % (nm, last_epoch, TICK_WINDOW_S))
     except OSError:
         pass
-    return findings
+    return findings, infos
 
 
 def main():
@@ -428,7 +485,7 @@ def main():
     # BYPASS-SUSPECTED (backlog #47, 2026-12-25): independent alarm class,
     # orthogonal to the ROSE baseline; skipped for isolated fixture/canary
     # runs (--state-dir) so drills cannot fire it spuriously.
-    bypass = [] if a.state_dir else bypass_findings(nb)
+    bypass, bypass_info = ([], []) if a.state_dir else bypass_findings(nb)
 
     logline = counts['canon'] + counts['canon-bullet']
     if a.json:
@@ -437,6 +494,7 @@ def main():
                           'concat_samples': concat_samples,
                           'role_samples': role_samples,
                           'bypass_findings': bypass,
+                          'bypass_info': bypass_info,
                           'baseline_write_refused': fixture_clobber},
                          indent=1))
     else:
@@ -469,7 +527,7 @@ def main():
             if dr > 0:
                 for s in role_samples:
                     print('  ROLE-DRIFT sample: %s' % s)
-        for b in bypass:
+        for b in bypass + bypass_info:
             print('  ' + b)
     return 3 if (verdict == 'ROSE' or bypass) else 0
 
