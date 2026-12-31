@@ -832,6 +832,41 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H65-2: the rubric adds no untestable claims - every clause inherits a pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1). FALSIFIES if a future audit shows any clause untestable in isolation from its inherited hook, or if one of the four inherited hooks is retired while its clause remains.",
         note="Pinned 2026-12-31 11:0x CET with memo #65 FINAL. Step-2 barrenness audit: SUPPORTED 4/4 (inherited hooks at memos #61-#64 :107/:102/:109/:119); zero new untestable claims; memo#56 H56-3 precedent honored."),
+    # --- lab-first-month-review (memo #66 FINAL, 2026-12-31) ---
+    "lab-first-month-review-2026-12-31.md:77": dict(
+        status="PENDING", live=True,
+        condition="H66-1: every quantitative claim in memo #66 is re-derivable from live tool output at any future time (corpus-trend.py / wc / ls / prediction-registry.py --list / gate-existence-check label table). FALSIFIES if a re-run finds any table cell diverging beyond the documented drift window (baseline re-pin events like the H60-2 one are documented, not divergence).",
+        note="Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: full re-derivation run the same tick - corpus n=200 window 12-08..12-30 MATCH (corpus-trend rc0), bin tools 123 MATCH, proposals 242 MATCH, registry 22 entries (12 PENDING/1 BLOCKED-USER/9 RESOLVED) MATCH, notebook 1524 = 1523 + 1 append-only line (documented drift, not divergence) -> SUPPORTED at pin time; standing re-derivable."),
+    "lab-first-month-review-2026-12-31.md:88": dict(
+        status="PENDING", live=True,
+        condition="H66-2: every hard limit in the tick prompt is covered by a mechanical gate or an adjudicated behavioral residual (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit appears without a gate, or a wired gate is removed without an adjudication record.",
+        note="Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: all five gate call-sites grep-verified live in build-archive.py (append-only :2033, weekday-presence :1980, port-surface :2059, stdlib-import :2097, decision-thread :3109; destructive-surface/package-surface wired 12:35/12:47) -> SUPPORTED at 5/5 at pin time; standing coverage claim."),
+    # --- grandmother-cell-identity (memo #67 FINAL, 2026-12-31) ---
+    "synthesis-grandmother-cell-identity-2026-12-31.md:179": dict(
+        status="PENDING", live=True,
+        condition="H67-1: merges resolve on a field COMBINATION, not one field - every adjudicated merge-queue pair carries identity support >=2 (shared fields + anchors). FALSIFIES if a pair is adjudicated on exactly one shared field with zero anchors (support=1), or if a future merge batch contains a pair whose identity rests on a single dedicated field.",
+        note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. Step-2 probe (read-only, n=200, 15 queue pairs): 14/15 support>=2 -> SUPPORTED with 1 documented exception; falsifier instance (161,172) PaperCut category-only, already quarantined as the brief's Section-B pending item by an independent instrument (token containment). state/grandmother-cell-identity-step2-2026-12-31.json."),
+    "synthesis-grandmother-cell-identity-2026-12-31.md:186": dict(
+        status="PENDING", live=True,
+        condition="H67-2: zero records where a label alone carries identity (pre-registered falsifier: zero-anchor AND <=1 value per populated label field AND <=1 source). FALSIFIES if the label-reification census finds no such records.",
+        note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. Adjudicated at step-3 from step-2 probe: falsifier FAILS to hold - 25/200 (12.5%) strictly label-reified, 42/200 (21.0%) zero-anchor, concentrated in the Swedish municipal + single-country government class -> bounded reification risk CONFIRMED as a class problem, not a one-off (idx165 category=government-on-healthcare precedent)."),
+    "synthesis-grandmother-cell-identity-2026-12-31.md:192": dict(
+        status="PENDING", live=True,
+        condition="H67-3: the memo is not decorative - at least one operational payload changes a lab operation. FALSIFIES if the barrenness audit finds zero operational change.",
+        note="Pinned 2026-12-31 14:2x CET with memo #67 FINAL. NOT BARREN: URL-axis census (34/238 shared URLs, 61.8% digest/KEV-fanout excluded) surfaces pair (177,191) Norrkopings kommun 12-29 - containment-blind (0.406<0.60), identity lives in the source field; added to dup-decision-brief-2026-12-29.md as a pending item at FINAL. URL-axis probe PARKED (not build-wired) with rationale in memo section 5; probes persisted at state/probes/h67-probe*.py."),
+    # --- cell-assembly-identity (memo #68 FINAL, 2026-12-31) ---
+    "cell-assembly-identity-2026-12-31.md:45": dict(
+        status="PENDING", live=True,
+        condition="H68-1: every identity-axis value unique to a dropped record is carried by >=1 other corpus record or survives in the kept record's title/summary (Hebbian equipotentiality at merge time). FALSIFIES if a future drop is the sole bearer of an identity field with no alternate pathway - grandmother-style 1:1 deletion.",
+        note="Pinned 2026-12-31 15:0x CET with memo #68 FINAL. Adjudicated SUPPORTED at record level at step-2 via corpus-wide alternate-pathway probe (state/probes/h68-equipotentiality-probe.py, n=200, all 13 queue pairs + (177,191) both directions): every brief-direction drop leaves an alternate; strict-field sole-bearers fire on 6 pairs, 5/6 adjudicated field/token variants (H67-2 gap class), the 6th lives in the non-brief direction. Standing claim: the alternate-pathway check gates every future drop (merge-practice amendment, memo section 3). state/cell-assembly-identity-step2-2026-12-31.json."),
+    "cell-assembly-identity-2026-12-31.md:46": dict(
+        status="FIRED-PARTIAL", live=False,
+        condition="H68-2: memo #67's identity-channel rule is entailed by Hebb 1949's assembly definition. FALSIFIES if any clause of #67's rule has no Hebbian antecedent.",
+        note="FIRED-PARTIAL 2026-12-31 15:0x CET, adjudicated at step-3 and pinned with memo #68 FINAL. Core identity-in-combination clause entailed (S1 verified verbatim via PMC8566713, pp.69-74); redundancy-tolerance clause IS Hebb's equipotentiality verbatim (S2 p.74, x4 independent sources); BUT the operational label-reification detail (#67 H67-2, 12.5% Swedish-municipal class) has NO direct Hebbian antecedent, and McDougall prior art (S3; Hebb p.70 'not his idea, but an old one') forces a precedence footnote. Consequence: #67's rule cited as 'Hebbian in core, lab-original in operational detail' - genealogy downgraded from entailment to partial inheritance. Resolved."),
+    "cell-assembly-identity-2026-12-31.md:47": dict(
+        status="NOT-FIRED", live=False,
+        condition="H68-3: barrenness pre-registration - retire the memo as decorative if neither H68-1 nor H68-2 yields an operational change.",
+        note="NOT-FIRED (NOT BARREN) 2026-12-31 15:0x CET, resolved at step-2/3 and pinned with memo #68 FINAL: the H68-1 probe produced the merge-practice amendment (alternate-pathway check before every drop; backfill into the merged record on failure), extending the dup-decision brief's caveat column from facts to identity-field values. The memo stands. Resolved."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
