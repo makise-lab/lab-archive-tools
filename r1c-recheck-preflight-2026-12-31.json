@@ -1,0 +1,19 @@
+{
+ "project": "r1c-recheck-preflight",
+ "preflighted_at": "2026-12-31 04:16 CET",
+ "purpose": "De-risk the 2027-01-04 R1C-RECHECK manual check a day early (read-only), same pattern as trio-0101-frr-preflight (12-31 03:03).",
+ "registry_entry": "R1C-RECHECK due 2027-01-04: pipe-in-what class in R1 notebook-append refusal census sits at ~0 after the 2026-12-28T13:16Z sanitizer ship; recurrence falsifies 'the convention is structural'; recurrence path = sanitizer bypass (raw shell append) owned by notebook-lint BYPASS-SUSPECTED.",
+ "census": {
+  "cutoff": "2026-12-28T13:16Z (sanitizer ship, 14:16 CET)",
+  "r1_rows_after_cutoff": 21,
+  "ship_time_test_burst_131613_131617Z": "9 rows = notebook-append.py self-test battery at ship time (/tmp/x.md rc3 x3, /na-test.md rc3 x3, sanitize WARN x2, --strict pipe-FAIL x1); NOT production rows",
+  "production_pipe_refusal_FAILs": 0,
+  "production_pipe_WARN_sanitized": 7,
+  "warn_span": "2026-12-28T14:16:46Z -> 2026-12-29T06:40:00Z (repair-flow class per runbook F3 taxonomy: detect->repair, gate working as designed)",
+  "notebook_lint_BYPASS_SUSPECTED_after_ship": 0,
+  "other_post_ship_refusals": "4x missing-fields FAIL (role/rationale/category classes) - distinct class, outside prediction scope"
+ },
+ "verdict_preflight": "PREDICTION ON TRACK: production pipe-in-what refusal count 0 in the 2.5-day post-ship window; the single pipe FAIL is a --strict self-test case at the ship second; bypass channel (notebook-lint BYPASS-SUSPECTED) silent. Expected 01-04 outcome: convention holds, class stays at ~0.",
+ "caveat": "WARN-sanitized rows show writers still emit pipes and the sanitizer catches them at input - the convention is enforced-by-sanitizer, not writer-internalized; the 01-04 check should keep counting both classes separately (refusal vs repair-flow), per runbook F3.",
+ "next_step": "2027-01-04 tick: execute R1C-RECHECK per registry check line (classify R1 rows dated after 2026-12-28T13:16Z in alarm-ledger.jsonl against this preflight baseline; expect 0 refusal-class recurrences + 0 BYPASS-SUSPECTED; flip registry entry)."
+}
