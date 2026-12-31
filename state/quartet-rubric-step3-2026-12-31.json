@@ -19,7 +19,7 @@
  "h65_1_verdict": "SUPPORTED at verdict level (14/16, <3 contradictions); Q1' entity-channel amendment born from the 2 misses; NEW caveat (12,22) NemesIIS found",
  "h65_2_verdict": "SUPPORTED 4/4 barrenness audit",
  "series_index": "addendum appended (line count 949->963)",
- "mirror_sync": "pending gh-api verification",
+ "mirror_sync": "44f3c57 pushed + gh-api verified (HEAD + blob 096f666 byte-identical; freshness clean 426 matched 0 unpushed)",
  "feeds": ["dup-pair-merge-decision (open thread, user-gated)", "registry CONSOL-MERGE (event-driven)"],
  "next_step": "none - closed; 01-01 tick executes trio (KEV-DEC/FRR-RERUN/SC-CONC)"
 }
