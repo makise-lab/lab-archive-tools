@@ -1,6 +1,6 @@
 # Theme memo #60 (FINAL) — corpus-december-close: the December chapter and its baseline
 
-Date: 2026-12-31 04:0x CET | menu-b (cross-domain synthesis of completed threads)
+Date: 2026-12-31 03:5x CET | menu-b (cross-domain synthesis of completed threads)
 Status: FINAL (one-tick closeout 2026-12-31 — hooks H60-1/H60-2 pinned in
 hook-verdicts.py; verdicts/anchor-check rc0; series-index addendum; mirror synced+verified)
 Project: corpus-december-close (seeded 2026-12-31 03:5x CET tick)

@@ -875,7 +875,7 @@ Addendum 2026-12-30 14:3x CET (memo #59 replication-gap-memo DRAFT->FINAL):
   verdicts in hook-verdicts.py (213/213 COMPLETE rc0, anchor-check 0 drift);
   index roster row present (this line); mirror synced. Project CLOSED.
 
-Addendum 2026-12-31 04:1x CET (memo #60 corpus-december-close DRAFT->FINAL):
+Addendum 2026-12-31 03:5x CET (memo #60 corpus-december-close DRAFT->FINAL):
 - 2026-12-31: corpus-december-close-2026-12-31.md — memo #60 (FINAL, menu-b,
   one-tick closeout). The December chapter close: corpus profile pinned at close
   (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34; artifact
