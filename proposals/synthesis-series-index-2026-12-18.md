@@ -874,3 +874,15 @@ Addendum 2026-12-30 14:3x CET (memo #59 replication-gap-memo DRAFT->FINAL):
   1 weak); H59-1 coverage + H59-2 remedy-correspondence pinned at :57/:63,
   verdicts in hook-verdicts.py (213/213 COMPLETE rc0, anchor-check 0 drift);
   index roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 04:1x CET (memo #60 corpus-december-close DRAFT->FINAL):
+- 2026-12-31: corpus-december-close-2026-12-31.md — memo #60 (FINAL, menu-b,
+  one-tick closeout). The December chapter close: corpus profile pinned at close
+  (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34; artifact
+  state/corpus-december-close-profile.json) as the January re-derivation baseline;
+  synthesis theme 'narrative axes vs identity axes' unifying the 9/9 schema sweep,
+  title-axis census (memo#53), KEV class anatomy and the dup-queue state into the
+  identity-channel merge rule. H60-1 (identity-channel rule predicts all future
+  merge adjudications) + H60-2 (baseline stability) pinned at :72/:78; verdicts
+  in hook-verdicts.py (215/215 COMPLETE rc0 after hook-inventory refresh);
+  index roster row present (this line); mirror synced. Project CLOSED.

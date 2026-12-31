@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-29T12:47:42Z",
+ "generated": "2026-12-31T02:46:52Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 197,
+ "total": 215,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 7,
-  "PENDING": 144,
+  "PENDING": 162,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 33
  },
  "coverage": {
-  "inventory_items": 197,
-  "verdicts": 197,
+  "inventory_items": 215,
+  "verdicts": 215,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -61,6 +61,16 @@
    "condition": "The stamp compare uses Path.resolve(); a symlinked notebook path that resolves differently false-positives the provenance check."
   },
   {
+   "key": "berger-falsification-template-2026-12-30.md:60",
+   "status": "PENDING",
+   "condition": "H55-1: independent-machinery checks adjudicate better - in the prediction registry, entries whose check re-derives through fresh code/data paths produce a higher verdict yield (flip or confirmed-hold) per unit time than entries that re-run the original extractor. FALSIFIES if a re-run-original entry yields as many adjudications as an independent-machinery entry over a comparable window."
+  },
+  {
+   "key": "berger-falsification-template-2026-12-30.md:66",
+   "status": "PENDING",
+   "condition": "H55-2: terminology pins at the confirming edit - vocabulary drift on a normalized axis resumes unless the pin lands in the same edit that confirms the decision. FALSIFIES if an axis shows post-confirmation drift with a pin committed inside the confirming edit."
+  },
+  {
    "key": "category-axis-census-2026-12-29.md:59",
    "status": "PENDING",
    "condition": "H50-1: the category vocabulary stays closed at exactly {vuln, government, sweden}, scalar form. FALSIFIES if any future digest batch introduces a 4th label, a list-form category, or an empty category."
@@ -74,6 +84,21 @@
    "key": "consolidation-analogy-2026-12-28.md:87",
    "status": "PENDING",
    "condition": "H38-1: a shipped memo claim later found to REQUIRE a raw-ledger row that was available in the derived FROZEN layer at ship time falsifies the 12-18/12:18 sufficiency verdict; first such claim flips SUFFICIENT -> INSUFFICIENT and reopens consolidation review as CONSOL-MERGE-class work."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:105",
+   "status": "PENDING",
+   "condition": "H56-1: dedup/merge adjudication is gist consolidation - a merge that keeps the rich record and freezes/drops the verbatim redundant one preserves decision capacity iff the dropped content is never required for re-derivation. FALSIFIES if, after a merge is executed, any adjudicated decision's figures or any re-report event needs the dropped record's unique content, or if frozen duplicates keep being cited (dangling-ref rate > 0 after stable-id backfill)."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:112",
+   "status": "PENDING",
+   "condition": "H56-2: evidence-refresh-on-retrieval is a reconsolidation check - a decision thread re-derived at retrieval time (decision-thread-staleness gate) is re-stabilized and its verdict holds. FALSIFIES if the gate reports FRESH for a thread whose cited figures are demonstrably below the live corpus max-date (gate miss), or if a re-derived thread's verdict FLIPS because of the refresh (then refresh is new encoding, not maintenance)."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:118",
+   "status": "PENDING",
+   "condition": "H56-3: CLS framing - fast verbatim digest ingestion (hippocampal lane) and slow window-aware corpus archaeology (cortical lane) are complementary, and slow-lane findings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not falsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos produce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to a slow-lane finding)."
   },
   {
    "key": "consolidation-retention-policy-2026-12-27.md:67",
@@ -109,6 +134,16 @@
    "key": "core-scope-hook-convention-2026-12-27.md:52",
    "status": "PENDING",
    "condition": "AUTO-STUB at memo ship/edit: H26-1 (CORE): if any future verdict on a multi-claim memo records a scope-only refutation as a whole-memo failure (thesis marked dead or NOT-FIRED when only a scope claim died), the convention failed at its primary purpose; re-adjudicate the clause-2 semantics before the next multi-claim ship. H26-2 Curate the real falsification condition at next adjudication."
+  },
+  {
+   "key": "corpus-december-close-2026-12-31.md:72",
+   "status": "PENDING",
+   "condition": "H60-1: the identity-channel rule predicts every future merge adjudication: a pair with zero shared CVE ids is NOT merged unless it belongs to an adjudicated upstream-same-day class (the {101,116}/{171,183} precedent). FALSIFIES if a future zero-CVE-overlap pair is adjudicated TRUE without such a class, or if an identity-channel match is adjudicated NOT-dup without a documented re-report/continuation reason."
+  },
+  {
+   "key": "corpus-december-close-2026-12-31.md:78",
+   "status": "PENDING",
+   "condition": "H60-2: the section-1 profile (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34) is the December baseline. FALSIFIES (as a stable baseline) if a January re-derivation shows the profile changing without a documented corpus event (merge execution, collector change, backfill) - i.e. if the numbers were window-dependent rather than append-only-stable. Re-derive mechanically at the first January build; drift without cause is the falsification."
   },
   {
    "key": "coverage-inclusion-lag-2026-12-21.md:148",
@@ -254,6 +289,21 @@
    "key": "enforcement-chain-synthesis-2026-12-27.md:217",
    "status": "PENDING",
    "condition": "H31-3R (PAIRED) - testable sibling of the :140 F31-3 inversion hook (memo#31 addendum-4, backlog #64 re-spec). Pairs the two rungs on the ONE artifact class where both genuinely meet: NOTEBOOK-LINE-QUALITY. R1 rung = notebook-append.py write-time validation (ledger src=notebook-append.py: FAIL refusals + WARN sanitized rows); R3 rung = notebook-lint.py read-time drift alarms (ledger src=notebook-lint: extra-pipe/loose/other/concat classes). FIRED if either: (a) LITERAL INVERSION - any rolling 7-day window in which BOTH rungs report >0 on the paired class and R1 event count > R3 alarm count; or (b) WRITE-TIME BYPASS - any notebook-lint alarm on a line with no corresponding notebook-append event in the same build window (raw-append class, notebook-lint BYPASS-SUSPECTED territory). VACUITY GUARD: post-sanitizer (12-28 14:16 CET) R1 repairs lines before they land, so R1>=1 with R3=0 does NOT fire (ladder working by construction, not bypass). Baseline at pin: R1=11 real refusals 12-27T14:16Z..12-28T12:31Z (census state/r1-inversion-recheck.json); R3=0 notebook-lint ledger rows since 12-22 wiring (baseline OTHER=27 stable, delta-alarm design). Anchor: alarm-ledger.jsonl src in {notebook-append.py, notebook-lint} with ts windows. The :140 hook stands PENDING as written (untestable per F4 empty gate-set intersection); this is the testable sibling, not a flip of :140."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-29.md:79",
+   "status": "PENDING",
+   "condition": "H54-1: pin-closedness upgrade contains drift - on every append, a field whose prompt pin was upgraded open->closed shows zero NEW violations of the pinned axis. FALSIFIES if any closed-pin field later shows a violation of its own pinned axis."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-29.md:85",
+   "status": "PENDING",
+   "condition": "H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-29.md:127",
+   "status": "PENDING",
+   "condition": "H54-3: external convergence holds - the enforcement-carrying variables in agent-defense architectures are pin-closedness (the authorization record) and writer/deterministic-checker existence. FALSIFIES if a future architecture shows enforcement carried by neither (e.g., a model-internal mechanism that reliably closes an open pin without any deterministic writer/checker at any layer)."
   },
   {
    "key": "enforcement-layer-audit-2026-12-29.md:100",
@@ -566,9 +616,29 @@
    "condition": "H17-3 decision-decoupling: if the user approves R1 role=vessel but the category-scope thread stays parked and a later tick shows vessel events STILL unarchivable, the coupling claim is confirmed in the strong form (role alone insufficient). Fires on observation, not action."
   },
   {
+   "key": "readout-cessation-synthesis-2026-12-30.md:63",
+   "status": "PENDING",
+   "condition": "H57-1: every documented gap instance in the lab corpus resolves to exactly one class (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of ABSENCE). FALSIFIES if a future instance survives all three discriminations as true unexplained absence, or if an instance's class membership flips on re-examination without new evidence."
+  },
+  {
+   "key": "readout-cessation-synthesis-2026-12-30.md:68",
+   "status": "PENDING",
+   "condition": "H57-2: before declaring an instrument dead, verify readout PLACEMENT first - the misplacement class is the most common and cheapest to rule out. FALSIFIES if a future 'instrument dead' verdict has placement checked last and the verdict was wrong."
+  },
+  {
    "key": "registry-watch-completion-2026-12-26.md:69",
    "status": "PENDING",
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs."
+  },
+  {
+   "key": "replication-gap-memo-2026-12-30.md:57",
+   "status": "PENDING",
+   "condition": "H59-1: every lab LATE-RECORD class has at least a MODERATE historical analogue in the early-EEG failure record, and every historical mode H1-H4 is captured by at least one lab class. FALSIFIES if a future lab failure class emerges with no historical analogue (a SECOND lab-native class beyond residual-wired), or if H1-H4 gains a mode the lab's 7 classes cannot express."
+  },
+  {
+   "key": "replication-gap-memo-2026-12-30.md:63",
+   "status": "PENDING",
+   "condition": "H59-2: the lab's most frequent LATE-RECORD class (missing-terminal-line, 8/10) is remedied by instrumentation (notebook-completeness.py self-check, sidecar pairing), while the historical analogue of that remedy (H1 dismissal) was broken only by independent replication. FALSIFIES if the top lab class's fix is ever shown to require no instrument (pure convention), or if a historical case shows self-recording alone resolving an H1-class gap."
   },
   {
    "key": "sector-country-matrix-2026-12-29.md:23",
@@ -699,6 +769,26 @@
    "key": "synthesis-series-layer-map-2026-12-26.md:94",
    "status": "PENDING",
    "condition": "If any future non-synthesis memo pair forms an m2m citation chain (like #23 -> #21+#22) that the index roster does NOT get an addendum line for, the star convention has a silent gap outside the synthesis layer."
+  },
+  {
+   "key": "tick-activity-archaeology-2026-12-30.md:49",
+   "status": "PENDING",
+   "condition": "H58-1: daily tick count is plateau-stable (~54/day median 12-21..12-29); any day <20 or >90 is an anomaly worth a notebook line. FALSIFIES if a future full day lands outside that band without a documented cause."
+  },
+  {
+   "key": "tick-activity-archaeology-2026-12-30.md:52",
+   "status": "PENDING",
+   "condition": "H58-2: the lab's log exhibits the same label-drift class it measures in the corpus; a pinned category vocabulary would be required before any cross-day category comparison is cited. FALSIFIES if two future memos cite category counts computed over >5 distinct labels without a drift caveat."
+  },
+  {
+   "key": "title-axis-census-2026-12-29.md:88",
+   "status": "PENDING",
+   "condition": "H53-1: title never fabricates a CVE - title_only stays 0 on every append (no record whose title names a CVE absent from cve_ids). FALSIFIES if any future record carries a title CVE missing from its cve_ids field (the narrative axis would have started outrunning the structured one)."
+  },
+  {
+   "key": "title-axis-census-2026-12-29.md:92",
+   "status": "PENDING",
+   "condition": "H53-2: title similarity without CVE sharing continues to mark continuity, not duplication - on every append, new title-similarity families without shared CVEs adjudicate to entity-continuation/re-coverage/multi-angle, never to true dups. FALSIFIES if a new no-CVE title family is adjudicated a genuine dup pair (the CVE arbitrator would have a counterexample, and D1-only detection would regain a false-positive class)."
   },
   {
    "key": "tool-smoke-suite-2026-12-25.md:68",
@@ -953,6 +1043,26 @@
    "note": "Split out of heading-only :37 by hook-inventory hardening (backlog #50). No symlink false-positive observed. Live."
   },
   {
+   "key": "berger-falsification-template-2026-12-30.md:60",
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 60,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H55-1: independent-machinery checks adjudicate better - in the prediction registry, entries whose check re-derives through fresh code/data paths produce a higher verdict yield (flip or confirmed-hold) per unit time than entries that re-run the original extractor. FALSIFIES if a re-run-original entry yields as many adjudications as an independent-machinery entry over a comparable window.",
+   "note": "Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors re-verified at FINAL at :60/:66, line count unchanged by flip). Historical basis: Adrian-Matthews 1934 replication through Matthews' independently built amplifier, not calibration against Berger's apparatus (12-23 memo section 1). Lab baseline: trio-0101 from-raw-rows re-derivation vs original-extractor re-runs."
+  },
+  {
+   "key": "berger-falsification-template-2026-12-30.md:66",
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 66,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H55-2: terminology pins at the confirming edit - vocabulary drift on a normalized axis resumes unless the pin lands in the same edit that confirms the decision. FALSIFIES if an axis shows post-confirmation drift with a pin committed inside the confirming edit.",
+   "note": "Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors re-verified at FINAL at :60/:66, line count unchanged by flip). Historical basis: Adrian confirmed the signal while renaming it 'the Berger rhythm' and re-localizing to visual cortex; blind-subject claim had to be re-established by Berger 1935b and Walter 1938. Lab baseline: ARTEX axis at 4 variants post-normalization-decision (actor-normalization thread)."
+  },
+  {
    "key": "category-axis-census-2026-12-29.md:59",
    "file": "category-axis-census-2026-12-29.md",
    "line": 59,
@@ -1021,6 +1131,36 @@
    "live": true,
    "condition": "H38-1: a shipped memo claim later found to REQUIRE a raw-ledger row that was available in the derived FROZEN layer at ship time falsifies the 12-18/12:18 sufficiency verdict; first such claim flips SUFFICIENT -> INSUFFICIENT and reopens consolidation review as CONSOL-MERGE-class work.",
    "note": "Pinned at source 2026-12-28 by consolidation-analogy step 2 (memo#38 \u00a79). Event-driven, indefinite window. Live."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:105",
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 105,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H56-1: dedup/merge adjudication is gist consolidation - a merge that keeps the rich record and freezes/drops the verbatim redundant one preserves decision capacity iff the dropped content is never required for re-derivation. FALSIFIES if, after a merge is executed, any adjudicated decision's figures or any re-report event needs the dropped record's unique content, or if frozen duplicates keep being cited (dangling-ref rate > 0 after stable-id backfill).",
+   "note": "Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :37). Baseline specimen: dup-decision-brief-2026-12-29.md 12 confirmed pairs 175->163 with per-pair fact-loss caveats; merge-dryrun-refresh encodes the plan as one verified command. Biological referent: Klinzing 2019 / Squire 2015 gist consolidation."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:112",
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 112,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H56-2: evidence-refresh-on-retrieval is a reconsolidation check - a decision thread re-derived at retrieval time (decision-thread-staleness gate) is re-stabilized and its verdict holds. FALSIFIES if the gate reports FRESH for a thread whose cited figures are demonstrably below the live corpus max-date (gate miss), or if a re-derived thread's verdict FLIPS because of the refresh (then refresh is new encoding, not maintenance).",
+   "note": "Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :62). Live instantiation both directions: xz-backdoor-incident-scope STALE->FRESH 2026-12-30 05:01 verdict held (maintenance reading supported, 1 data point); 04:24 state-shape-repair green-but-dead gates = reconsolidation check passing without touching the trace. Biological referent: Nader/Schafe/LeDoux 2000."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:118",
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 118,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H56-3: CLS framing - fast verbatim digest ingestion (hippocampal lane) and slow window-aware corpus archaeology (cortical lane) are complementary, and slow-lane findings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not falsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos produce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to a slow-lane finding).",
+   "note": "Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :91). Instance 1: year-end-corpus-retro (05:17, slow lane) findings 2+3 -> weekday-presence-gate (05:33, fast-lane enforcement). Overclaim scope explicit: framing not mechanism; inherits memo #38 confinement. Biological referent: McClelland/McNaughton/O'Reilly 1995; Wilson/McNaughton 1994."
   },
   {
    "key": "consolidation-retention-policy-2026-12-27.md:67",
@@ -1121,6 +1261,26 @@
    "live": true,
    "condition": "AUTO-STUB at memo ship/edit: H26-1 (CORE): if any future verdict on a multi-claim memo records a scope-only refutation as a whole-memo failure (thesis marked dead or NOT-FIRED when only a scope claim died), the convention failed at its primary purpose; re-adjudicate the clause-2 semantics before the next multi-claim ship. H26-2 Curate the real falsification condition at next adjudication.",
    "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-27T08:46:10Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item core-scope-hook-convention-2026-12-27.md:52. Condition curated 09:5x CET from memo #26 sec-4 H26-1 (CORE): layer-tagged hook; scope-only refutation must not be recorded as whole-claim failure."
+  },
+  {
+   "key": "corpus-december-close-2026-12-31.md:72",
+   "file": "corpus-december-close-2026-12-31.md",
+   "line": 72,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H60-1: the identity-channel rule predicts every future merge adjudication: a pair with zero shared CVE ids is NOT merged unless it belongs to an adjudicated upstream-same-day class (the {101,116}/{171,183} precedent). FALSIFIES if a future zero-CVE-overlap pair is adjudicated TRUE without such a class, or if an identity-channel match is adjudicated NOT-dup without a documented re-report/continuation reason.",
+   "note": "Pinned 2026-12-31 04:0x CET with memo #60 FINAL (pinned form at :72/:78). Baseline: every December adjudication landed on the identity channel - title-sim blind to (101,116) jac=0.27, KEV boilerplate bridging distinct same-day events, title geography strict subset of countries axis 0 contradictions (memo#53 F2)."
+  },
+  {
+   "key": "corpus-december-close-2026-12-31.md:78",
+   "file": "corpus-december-close-2026-12-31.md",
+   "line": 78,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H60-2: the section-1 profile (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34) is the December baseline. FALSIFIES (as a stable baseline) if a January re-derivation shows the profile changing without a documented corpus event (merge execution, collector change, backfill) - i.e. if the numbers were window-dependent rather than append-only-stable. Re-derive mechanically at the first January build; drift without cause is the falsification.",
+   "note": "Pinned 2026-12-31 04:0x CET with memo #60 FINAL. Baseline artifact: state/corpus-december-close-profile.json (computed live from append-only incidents.jsonl at close). Barrenness rule in memo section 5: if H60-2 fires at the first January re-derivation AND no January merge adjudication tests H60-1, the memo retires to descriptive-only."
   },
   {
    "key": "coverage-inclusion-lag-2026-12-21.md:148",
@@ -1471,6 +1631,36 @@
    "live": true,
    "condition": "H31-3R (PAIRED) - testable sibling of the :140 F31-3 inversion hook (memo#31 addendum-4, backlog #64 re-spec). Pairs the two rungs on the ONE artifact class where both genuinely meet: NOTEBOOK-LINE-QUALITY. R1 rung = notebook-append.py write-time validation (ledger src=notebook-append.py: FAIL refusals + WARN sanitized rows); R3 rung = notebook-lint.py read-time drift alarms (ledger src=notebook-lint: extra-pipe/loose/other/concat classes). FIRED if either: (a) LITERAL INVERSION - any rolling 7-day window in which BOTH rungs report >0 on the paired class and R1 event count > R3 alarm count; or (b) WRITE-TIME BYPASS - any notebook-lint alarm on a line with no corresponding notebook-append event in the same build window (raw-append class, notebook-lint BYPASS-SUSPECTED territory). VACUITY GUARD: post-sanitizer (12-28 14:16 CET) R1 repairs lines before they land, so R1>=1 with R3=0 does NOT fire (ladder working by construction, not bypass). Baseline at pin: R1=11 real refusals 12-27T14:16Z..12-28T12:31Z (census state/r1-inversion-recheck.json); R3=0 notebook-lint ledger rows since 12-22 wiring (baseline OTHER=27 stable, delta-alarm design). Anchor: alarm-ledger.jsonl src in {notebook-append.py, notebook-lint} with ts windows. The :140 hook stands PENDING as written (untestable per F4 empty gate-set intersection); this is the testable sibling, not a flip of :140.",
    "note": "Pinned 14:33 CET at memo#31 addendum-4 ship (r1r3-respec project, consumes backlog #64). First measurement window opens at pin time; the first positive R3 alarm is the hook's first real test (branch b). Falsification of the re-spec itself: if a future census shows the paired class is ALSO empty by construction (notebook-lint never alarms on any line class notebook-append validates), the re-spec dies the same way :140 did and the ladder ranking stays untested on paired classes."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-29.md:79",
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 79,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H54-1: pin-closedness upgrade contains drift - on every append, a field whose prompt pin was upgraded open->closed shows zero NEW violations of the pinned axis. FALSIFIES if any closed-pin field later shows a violation of its own pinned axis.",
+   "note": "Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT; anchors RE-VERIFIED at FINAL line numbers :79/:85 on step-3 closeout 16:3x (memo flipped to FINAL, line count unchanged). Baseline specimen: sector type axis 81/81 list-typed post-12-22 pin (memo#52 H52-1 controls the same axis; H54-1 generalizes the mechanism across fields)."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-29.md:85",
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 85,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",
+   "note": "Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors re-verified at FINAL at :79/:85, index addendum 12-29). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."
+  },
+  {
+   "key": "enforcement-chain-synthesis-2026-12-29.md:127",
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 127,
+   "class": "section",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H54-3: external convergence holds - the enforcement-carrying variables in agent-defense architectures are pin-closedness (the authorization record) and writer/deterministic-checker existence. FALSIFIES if a future architecture shows enforcement carried by neither (e.g., a model-internal mechanism that reliably closes an open pin without any deterministic writer/checker at any layer).",
+   "note": "Pinned 2026-12-29 ~16:5x CET with memo #54 addendum (external literature leg). Baseline: SGuard arXiv:2612.42606 (deterministic policy engine + TrustStore at the gateway; writer-existence leg) and Rebuke arXiv:2612.28020 ('approval admits concrete values without expanding existing authorization rules'; pin-closedness leg) - both claims verified against the arXiv abstracts this tick, not summaries."
   },
   {
    "key": "enforcement-layer-audit-2026-12-29.md:100",
@@ -2283,6 +2473,26 @@
    "note": "The DoD line at memo :15 mentions \"falsification hooks pinned\"; the real hooks are H17-1/2/3 at :55/:59/:64 (re-pin 2026-12-27: memo header edit shifted lines +1)."
   },
   {
+   "key": "readout-cessation-synthesis-2026-12-30.md:63",
+   "file": "readout-cessation-synthesis-2026-12-30.md",
+   "line": 63,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H57-1: every documented gap instance in the lab corpus resolves to exactly one class (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of ABSENCE). FALSIFIES if a future instance survives all three discriminations as true unexplained absence, or if an instance's class membership flips on re-examination without new evidence.",
+   "note": "Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form). Baseline: 5-instance table I1-I5 all classify (memo#33 P5 ABSENCE / link-rot-audit CHANNEL-ROT / cron-delivery MISPLACEMENT / drift-trajectory F4 ABSENCE / memo#32 F32-1 SOCIAL-ABSENCE variant). I3 is the cheapest lesson: placement check before any 'delivery gap' verdict."
+  },
+  {
+   "key": "readout-cessation-synthesis-2026-12-30.md:68",
+   "file": "readout-cessation-synthesis-2026-12-30.md",
+   "line": 68,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H57-2: before declaring an instrument dead, verify readout PLACEMENT first - the misplacement class is the most common and cheapest to rule out. FALSIFIES if a future 'instrument dead' verdict has placement checked last and the verdict was wrong.",
+   "note": "Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form; placement-first ordering is the memo's central design claim). Baseline: cron-delivery misdiagnosis fired twice (07:47/09:17 12-16 ticks) before the handoff-thread placement was found; scheduler_delivery.py:263-283."
+  },
+  {
    "key": "registry-watch-completion-2026-12-26.md:69",
    "file": "registry-watch-completion-2026-12-26.md",
    "line": 69,
@@ -2291,6 +2501,26 @@
    "live": true,
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "replication-gap-memo-2026-12-30.md:57",
+   "file": "replication-gap-memo-2026-12-30.md",
+   "line": 57,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H59-1: every lab LATE-RECORD class has at least a MODERATE historical analogue in the early-EEG failure record, and every historical mode H1-H4 is captured by at least one lab class. FALSIFIES if a future lab failure class emerges with no historical analogue (a SECOND lab-native class beyond residual-wired), or if H1-H4 gains a mode the lab's 7 classes cannot express.",
+   "note": "Pinned 2026-12-30 14:3x CET with memo #59 FINAL (pinned form at :57/:63). Baseline: 10 LATE-RECORD repairs 12-30, 7 failure classes (state/replication-gap-memo-step1.json); mapping 2 STRONG / 2 MODERATE / 1 lab-native-gap (residual-wired, documented one-sided exception) / 1 weak; H1-H4 anchors from the 12-25 berger-replication-history memo."
+  },
+  {
+   "key": "replication-gap-memo-2026-12-30.md:63",
+   "file": "replication-gap-memo-2026-12-30.md",
+   "line": 63,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H59-2: the lab's most frequent LATE-RECORD class (missing-terminal-line, 8/10) is remedied by instrumentation (notebook-completeness.py self-check, sidecar pairing), while the historical analogue of that remedy (H1 dismissal) was broken only by independent replication. FALSIFIES if the top lab class's fix is ever shown to require no instrument (pure convention), or if a historical case shows self-recording alone resolving an H1-class gap.",
+   "note": "Pinned 2026-12-30 14:3x CET with memo #59 FINAL. Baseline: notebook-completeness.py wired non-fatal into the hourly build (12-30 13:3x); census counts in state/replication-gap-memo-step1.json."
   },
   {
    "key": "sector-country-matrix-2026-12-29.md:23",
@@ -2621,6 +2851,46 @@
    "live": true,
    "condition": "If any future non-synthesis memo pair forms an m2m citation chain (like #23 -> #21+#22) that the index roster does NOT get an addendum line for, the star convention has a silent gap outside the synthesis layer.",
    "note": "Pinned 2026-12-27 07:0x CET. F1: first outside-layer chain observed 12-27 (supplier-clock-coupling cites swedish-ci-posture + incident-temporal-structure)."
+  },
+  {
+   "key": "tick-activity-archaeology-2026-12-30.md:49",
+   "file": "tick-activity-archaeology-2026-12-30.md",
+   "line": 49,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H58-1: daily tick count is plateau-stable (~54/day median 12-21..12-29); any day <20 or >90 is an anomaly worth a notebook line. FALSIFIES if a future full day lands outside that band without a documented cause.",
+   "note": "Pinned 2026-12-30 10:3x CET with memo #58 FINAL (pinned form at :49/:52). Baseline: tick-stats.py live rc0 over 752 tick lines (window 12-16..30); plateau median ~54/day; only zero-class day 12-20 already explained in-log (pause file + LLM outage, 29h silence)."
+  },
+  {
+   "key": "tick-activity-archaeology-2026-12-30.md:52",
+   "file": "tick-activity-archaeology-2026-12-30.md",
+   "line": 52,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H58-2: the lab's log exhibits the same label-drift class it measures in the corpus; a pinned category vocabulary would be required before any cross-day category comparison is cited. FALSIFIES if two future memos cite category counts computed over >5 distinct labels without a drift caveat.",
+   "note": "Pinned 2026-12-30 10:3x CET with memo #58 FINAL. Baseline F2: 80 distinct category strings over 752 lines incl. near-dup tails (instrument / instrument-building / research-instrumentation) - the corpus problem is also the log problem."
+  },
+  {
+   "key": "title-axis-census-2026-12-29.md:88",
+   "file": "title-axis-census-2026-12-29.md",
+   "line": 88,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H53-1: title never fabricates a CVE - title_only stays 0 on every append (no record whose title names a CVE absent from cve_ids). FALSIFIES if any future record carries a title CVE missing from its cve_ids field (the narrative axis would have started outrunning the structured one).",
+   "note": "Pinned 2026-12-29 ~14:4x CET with memo #53 FINAL. Baseline: 0/175 title_only (25 field_only + 40 both); mismatches concentrate in title-similarity families ([12,22,64,78,91,102,115]) where titles enumerate some-but-not-all batch CVEs. cve_ids is the canonical structured axis; title is a narrative projection (step-2 F1 direction verdict)."
+  },
+  {
+   "key": "title-axis-census-2026-12-29.md:92",
+   "file": "title-axis-census-2026-12-29.md",
+   "line": 92,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H53-2: title similarity without CVE sharing continues to mark continuity, not duplication - on every append, new title-similarity families without shared CVEs adjudicate to entity-continuation/re-coverage/multi-angle, never to true dups. FALSIFIES if a new no-CVE title family is adjudicated a genuine dup pair (the CVE arbitrator would have a counterexample, and D1-only detection would regain a false-positive class).",
+   "note": "Pinned 2026-12-29 ~14:4x CET with memo #53 FINAL. Baseline: 12/12 D-families adjudicated at step-2 (10 entity-continuation/re-coverage, 1 near-title re-report [124,135] Sater, 1 same-day multi-angle [121,134] BankID). The CVE axis arbitrates dup vs continuity; D1 title similarity is candidate-generation only."
   },
   {
    "key": "tool-smoke-suite-2026-12-25.md:68",

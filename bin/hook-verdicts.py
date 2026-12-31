@@ -771,6 +771,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H59-2: the lab's most frequent LATE-RECORD class (missing-terminal-line, 8/10) is remedied by instrumentation (notebook-completeness.py self-check, sidecar pairing), while the historical analogue of that remedy (H1 dismissal) was broken only by independent replication. FALSIFIES if the top lab class's fix is ever shown to require no instrument (pure convention), or if a historical case shows self-recording alone resolving an H1-class gap.",
         note="Pinned 2026-12-30 14:3x CET with memo #59 FINAL. Baseline: notebook-completeness.py wired non-fatal into the hourly build (12-30 13:3x); census counts in state/replication-gap-memo-step1.json."),
+    # --- corpus-december-close (memo #60 FINAL, 2026-12-31) ---
+    "corpus-december-close-2026-12-31.md:72": dict(
+        status="PENDING", live=True,
+        condition="H60-1: the identity-channel rule predicts every future merge adjudication: a pair with zero shared CVE ids is NOT merged unless it belongs to an adjudicated upstream-same-day class (the {101,116}/{171,183} precedent). FALSIFIES if a future zero-CVE-overlap pair is adjudicated TRUE without such a class, or if an identity-channel match is adjudicated NOT-dup without a documented re-report/continuation reason.",
+        note="Pinned 2026-12-31 04:0x CET with memo #60 FINAL (pinned form at :72/:78). Baseline: every December adjudication landed on the identity channel - title-sim blind to (101,116) jac=0.27, KEV boilerplate bridging distinct same-day events, title geography strict subset of countries axis 0 contradictions (memo#53 F2)."),
+    "corpus-december-close-2026-12-31.md:78": dict(
+        status="PENDING", live=True,
+        condition="H60-2: the section-1 profile (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34) is the December baseline. FALSIFIES (as a stable baseline) if a January re-derivation shows the profile changing without a documented corpus event (merge execution, collector change, backfill) - i.e. if the numbers were window-dependent rather than append-only-stable. Re-derive mechanically at the first January build; drift without cause is the falsification.",
+        note="Pinned 2026-12-31 04:0x CET with memo #60 FINAL. Baseline artifact: state/corpus-december-close-profile.json (computed live from append-only incidents.jsonl at close). Barrenness rule in memo section 5: if H60-2 fires at the first January re-derivation AND no January merge adjudication tests H60-1, the memo retires to descriptive-only."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

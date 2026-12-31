@@ -1,0 +1,68 @@
+{
+ "project": "corpus-december-close",
+ "memo": "#60",
+ "derived_at": "2026-12-31T04:0x CET",
+ "source": "site/data/incidents.jsonl (append-only)",
+ "n": 189,
+ "date_range": [
+  "2026-12-08",
+  "2026-12-30"
+ ],
+ "distinct_days": 20,
+ "category": {
+  "sweden": 56,
+  "government": 56,
+  "vuln": 77
+ },
+ "cve_anchored": 69,
+ "kev_referenced": 34,
+ "sector_top": [
+  [
+   "cross-sector",
+   14
+  ],
+  [
+   "[]",
+   7
+  ],
+  [
+   "government",
+   6
+  ],
+  [
+   "retail",
+   5
+  ],
+  [
+   "municipal",
+   4
+  ]
+ ],
+ "source_top": [
+  [
+   "protego.me",
+   5
+  ],
+  [
+   "0daynews.com",
+   5
+  ],
+  [
+   "cisa.gov feeds/alerts",
+   12
+  ],
+  [
+   "thewarrecord.com",
+   4
+  ],
+  [
+   "zerodayfeed.com",
+   4
+  ]
+ ],
+ "daily_tail": {
+  "2026-12-29": 12,
+  "2026-12-30": 1
+ },
+ "baseline_rule": "H60-2: drift without documented corpus event falsifies baseline stability"
+}
