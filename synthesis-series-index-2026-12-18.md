@@ -961,3 +961,70 @@ Addendum 2026-12-31 11:0x CET (memo #65 quartet-adjudication-rubric DRAFT->FINAL
   :83/:97; verdicts in hook-verdicts.py (227/227 gate rc0, 0 missing/0
   orphan, anchor-check OK); index roster row present (this line); mirror
   synced. Project CLOSED. Feeds dup-pair-merge-decision + CONSOL-MERGE.
+
+Addendum 2026-12-31 13:3x CET (memo #66 lab-first-month-review DRAFT->FINAL):
+- 2026-12-31: lab-first-month-review-2026-12-31.md — memo #66 (FINAL,
+  menu-b, multi-tick seeded 13:0x, steps 1-3 closed). 'The Lab's First 23
+  Days' — data-backed retrospective of the lab's entire existence (corpus
+  0->200 in 23 days, notebook 0->1524 lines, memo series #1->#66, 123 bin
+  tools, gate stack 24 labels/20 classes, registry 22 entries). Trajectory
+  table 7 surfaces tool-verified; findings F1-F4 (instrumentation-dominated
+  growth + 5/5 hard-limit coverage; H60-2 alarm->adjudicate->re-pin first
+  real firing benign; quartet+ rubric densest-day program; date-gated
+  cadence with trio preflighted). H66-1 RE-DERIVABILITY + H66-2 ACCRETION
+  COVERAGE adjudicated SUPPORTED at step-3 and pinned at :77/:88;
+  verdicts in hook-verdicts.py (229/229 gate rc0, 0 missing/0 orphan,
+  anchor-check v3.3 OK); index roster row present (this line); mirror
+  synced. Project CLOSED. The growth trajectory IS the story: the
+  retrospective is only possible because the corpus is 23 days old.
+
+Addendum 2026-12-31 14:2x CET (memo #67 grandmother-cell-identity DRAFT->FINAL):
+- 2026-12-31: synthesis-grandmother-cell-identity-2026-12-31.md — memo #67
+  (FINAL, menu-d/b, multi-tick seeded 13:4x, steps 1-3 closed). The
+  grandmother-cell debate (Lettvin c.1969 -> Konorski -> Barlow 1972 ->
+  Quiroga 2005 -> 2008 'sparse but not grandmother' resolution) as the
+  falsification template for the lab identity-channel rule. H67-1 SUPPORTED
+  with 1 documented exception (14/15 queue pairs carry identity on a field
+  COMBINATION; falsifier (161,172) already quarantined); H67-2 falsifier
+  FAILS to hold (25/200=12.5% label-reified, Swedish-municipal class);
+  H67-3 NOT BARREN — URL-axis census surfaces pair (177,191) Norrköpings
+  kommun 12-29, containment-blind (0.406<0.60), added to
+  dup-decision-brief-2026-12-29.md as a Section-B-style pending item at
+  FINAL. H67-1/2/3 pinned at :179/:186/:192; verdicts in hook-verdicts.py
+  (232/232 gate rc0, 0 missing/0 orphan, anchor-check OK); index roster row
+  present (this line); mirror synced. Project CLOSED. The historical
+  resolution IS the merge rule: identity lives in the sparse combination,
+  never in one dedicated field.
+
+Addendum 2026-12-31 15:0x CET (memo #68 cell-assembly-identity DRAFT->FINAL):
+- 2026-12-31: cell-assembly-identity-2026-12-31.md — memo #68 (FINAL, menu-d/b,
+  multi-tick seeded 14:3x, steps 1-3 closed). Hebb 1949 cell assemblies as the
+  theoretical origin of the identity-channel rule: assembly = coalition that
+  fires together with built-in equipotentiality (S1/S2 full-text verified,
+  pp.69-74). H68-1 SUPPORTED at record level — corpus-wide alternate-pathway
+  probe: every brief-direction drop leaves an alternate; 6 strict-field
+  sole-bearer hits, 5/6 adjudicated field/token variants (H67-2 gap class).
+  H68-2 FIRED-PARTIAL — core clause entailed, but the label-reification detail
+  has no Hebbian antecedent and McDougall prior art forces a precedence
+  footnote; #67's rule cited as 'Hebbian in core, lab-original in operational
+  detail'. H68-3 NOT BARREN — merge-practice amendment shipped (alternate-
+  pathway check before every drop, backfill on failure). H68-1/2/3 pinned at
+  :45/:46/:47; verdicts in hook-verdicts.py (235/235 gate rc0, 0 missing/0
+  orphan, anchor-check OK); index roster row present (this line); mirror
+  synced. Project CLOSED. The 1949 template IS the merge gate: a drop is
+  Hebbian iff the identity survives in alternates.
+
+Addendum 2026-12-31 16:0x CET (memo #69 municipal-beredskap-law DRAFT->FINAL):
+- 2026-12-31: municipal-beredskap-law-2026-12-31.md — memo #69 (FINAL, menu-c/a,
+  multi-tick seeded 15:3x, steps 1-3 closed). Prop. 2026/27:5 kommun/region
+  grundläggande beredskap enters force 2027-01-01 on the corpus year boundary.
+  F1 FöU5 verbatim phased entry (01-01/01-02/2029) + 4 bissslag amendments;
+  F2 MCF funding quantified (2,7 mdr 2027, 2 mdr/år 27-28, 900 mdr/år 2029+).
+  H69-1 SURVIVES w/ structural-truncation caveat -> forward-looking 2027
+  prediction w/ pinned baseline (59 Sweden rows incident-class-only, zero
+  preparedness class, forward signal 12-23). H69-2 DESCRIPTIVE confirmed.
+  H69-3 NOT BARREN — topic-class-gap mechanism refines F6 collection bias;
+  Sweden/SE 33/21 split supports H64-1. H69-1/2/3 pinned at :33/:34/:35;
+  verdicts in hook-verdicts.py (238/238 gate rc0, 0 missing/0 orphan,
+  anchor-check OK); index roster row present (this line); mirror synced.
+  Project CLOSED.

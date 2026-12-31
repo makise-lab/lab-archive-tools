@@ -1,0 +1,35 @@
+{
+ "project": "municipal-beredskap-law-memo",
+ "step": "step-3 FINAL + pins + gate + build + mirror",
+ "shipped_at": "2026-12-31T16:0x CET",
+ "memo": "proposals/municipal-beredskap-law-2026-12-31.md (36 lines, FINAL)",
+ "numbering": "#69 CONFIRMED vs series index (last rostered #68)",
+ "pins": {
+  "H69-1": {
+   "line": 33,
+   "status": "PENDING",
+   "live": true,
+   "adjudication": "falsifier does NOT fire inside window (structural truncation); converted to forward-looking 2027 prediction with pinned baseline (n=200: 59 Sweden rows incident-class-only, zero preparedness class, forward signal 12-23)"
+  },
+  "H69-2": {
+   "line": 34,
+   "status": "DESCRIPTIVE",
+   "live": false,
+   "adjudication": "descriptive mapping confirmed at step-2 (FöU5 verbatim phased entry); no falsifier pre-registered"
+  },
+  "H69-3": {
+   "line": 35,
+   "status": "NOT-FIRED",
+   "live": false,
+   "adjudication": "NOT BARREN - topic-class-gap refines F6; Sweden/SE 33/21 supports H64-1; pinned baseline makes bias measurable in 2027"
+  }
+ },
+ "gates": {
+  "hook-inventory": "238 hooks",
+  "verdict-gap-gate": "238/238, 0 missing, 0 orphan, rc0",
+  "hook-anchor-check": "v3.3 OK, 238 entries, 0 drift",
+  "build-archive": "rc0; mirror-freshness flagged MISSING/DRIFTED as expected pre-sync"
+ },
+ "index_addendum": "appended to proposals/synthesis-series-index-2026-12-18.md",
+ "project_status": "CLOSED - DoD MET"
+}
