@@ -1,0 +1,23 @@
+{
+  "project": "stdlib-import-audit",
+  "date": "2026-12-31",
+  "goal": "mechanical guard on the 'never install packages; stdlib only' hard limit",
+  "tool": "bin/stdlib-import-audit.py",
+  "method": "AST scan of all bin/*.py imports (any nesting incl. try/except and functions); classify STDLIB (sys.stdlib_module_names + __future__) / LOCAL (relative imports, sibling stems, hyphen-normalized stems) / THIRD-PARTY (alarm)",
+  "live_result": {
+    "rc": 0,
+    "files": 121,
+    "imports": 686,
+    "verdict": "all STDLIB/LOCAL - zero third-party imports fleet-wide"
+  },
+  "dogfood": [
+    "synthetic dir requests+flask -> rc1 ALARM with file:line:module",
+    "bad dir -> rc2",
+    "sibling import (import ok, ok.py present) -> LOCAL, no finding",
+    "try/except optional import (ujson) -> alarms (correct per adjudication: limit is 'never install', not 'never reference')",
+    "LIVE FIRST RUN caught registry-recheck.py:34 'prediction_registry' -> adjudicated LOCAL: hyphenated sibling prediction-registry.py loaded via sys.path/importlib fallback; tool hardened with hyphen-normalized stems; re-run rc0"
+  ],
+  "limitations_adjudicated": "dynamic importlib.import_module('x') string args not resolved (importlib itself stdlib; known instance memo-graph.py loads siblings via importlib.util - LOCAL anyway)",
+  "build_gate": "wired non-fatal into build-archive.py after port-surface gate (backup .bak-20261231T064x); live build ledger row 'stdlib-import OK 121 files 686 imports'",
+  "adjacent_finding": "tool-smoke notebook-lint rc=3 = known BYPASS-SUSPECTED class (07:35 tick raw append lacks journal entry; same class as 12-28 tool-smoke-flake-diagnosis); benign, 3rd occurrence"
+}
