@@ -2003,6 +2003,33 @@ def main():
         print('weekday-presence: WARN %s' % _epw)
         _alarm_ledger('weekday-presence', 'WARN',
                       'weekday-presence: WARN %s' % _epw)
+    # H60-2 baseline re-derivation gate (wired 2026-12-31 06:5x CET tick,
+    # h60-2-rederivation project): mechanically re-derives the memo#60
+    # December profile from the live corpus and diffs vs the pinned baseline
+    # (state/corpus-december-close-profile.json). rc1 = DRIFT (falsification
+    # candidate per H60-2 - adjudicate against documented corpus events),
+    # rc0 = OK, other = WARN. Non-fatal. Runtime <0.5 s.
+    try:
+        import subprocess as _spb, sys as _sysb
+        _hb = _spb.run([_sysb.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'corpus-baseline-rederive.py')],
+                       capture_output=True, text=True, timeout=60)
+        _hb_sum = ((_hb.stdout or _hb.stderr).strip()
+                   .replace('\n', ' | ')[:300] or 'rc=%d' % _hb.returncode)
+        if _hb.returncode == 0:
+            print('h60-2-baseline: OK ' + _hb_sum)
+            _alarm_ledger('h60-2-baseline', 'OK', _hb_sum)
+        elif _hb.returncode == 1:
+            print('h60-2-baseline: ALARM ' + _hb_sum)
+            _alarm_ledger('h60-2-baseline', 'FAIL', _hb_sum)
+        else:
+            print('h60-2-baseline: WARN ' + _hb_sum)
+            _alarm_ledger('h60-2-baseline', 'WARN', _hb_sum)
+    except Exception as _ehb:
+        print('h60-2-baseline: WARN %s' % _ehb)
+        _alarm_ledger('h60-2-baseline', 'WARN',
+                      'h60-2-baseline: WARN %s' % _ehb)
     # append-only integrity gate (wired 2026-12-31 05:2x CET tick,
     # append-only-integrity-gate project step-2): prefix-hash check on the
     # baselined head of protected append-only files (lab-notebook.md);

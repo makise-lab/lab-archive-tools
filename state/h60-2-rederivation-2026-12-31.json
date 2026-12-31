@@ -1,0 +1,20 @@
+{
+ "project": "h60-2-rederivation",
+ "ts": "2026-12-31 06:5x CET",
+ "gap": "memo#60 H60-2 promises 're-derive mechanically at the first January build'; the December profile was derived by hand (03:5x tick) and NO tool existed to reproduce it - the promise was unmechanized",
+ "shipped": "bin/corpus-baseline-rederive.py (stdlib, read-only): re-derives 8 core profile fields + advisory source_top, diffs vs state/corpus-december-close-profile.json; WINDOW-SCOPED to baseline date_range so January appends cannot false-drift; rc0 OK / rc1 DRIFT (H60-2 falsification candidate) / rc2 input error",
+ "derivation_rules_pinned": {
+  "kev_referenced": "'kev' anywhere in record JSON (whole-record rule reproduces pinned 34; narrow title+sources blob gives 23 - rule drift would masquerade as corpus drift)",
+  "sector_top": "labels normalised (single-element JSON list -> bare label) to match baseline serialisation",
+  "daily_tail": "baseline serialisation defect adjudicated: dates stored as char lists, counts dropped -> compare DATES ONLY, counts advisory",
+  "source_top": "ADVISORY only - baseline labels partly hand-crafted ('cisa.gov feeds/alerts' aggregate); mechanical netloc counts reported, never alarm"
+ },
+ "dogfood": [
+  "live rc0: 8/8 core fields MATCH pinned baseline (n=189, 20 days, 12-08..12-30)",
+  "perturbed baseline (n=188): rc1 DRIFT on n - alarm branch works",
+  "window-scope: synthetic 2027-01-02 append excluded, core fields stable - PASS",
+  "in-window mutation (category flip): drift detected - PASS"
+ ],
+ "wiring": "build-archive.py non-fatal gate 'h60-2-baseline' (weekday-presence pattern, rc0 OK/rc1 FAIL/rc2+ WARN ledger), backup .bak-20261231T0655; live build rc0 with ledger OK row",
+ "first_january_build_expectation": "rc0 as long as the December window is untouched; rc1 on the first January build means an in-window event (merge execution, repair, backfill) - adjudicate cause per H60-2 before treating as falsification"
+}
