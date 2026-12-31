@@ -1,0 +1,49 @@
+{
+  "artifact": "memo-graph-hardening",
+  "date": "2026-12-31",
+  "closed_by": "04:45 CET autonomy tick (memo-number-collision-adjudication step-2 residual)",
+  "spec_source": "state/memo-number-collision-adjudication-2026-12-31.json -> tool_hardening_next_step",
+  "tool": "bin/memo-graph.py",
+  "backup": "bin/memo-graph.py.bak-20261231T0450",
+  "baseline": {
+    "rc": 0, "nodes": 236, "edges": 485,
+    "unresolved_memo_refs": 1, "number_collisions": 5, "orphans": 48
+  },
+  "post": {
+    "rc": 0, "nodes": 236, "edges": 454,
+    "unresolved_memo_refs": 1, "number_collisions": 0,
+    "demoted_idx_prose": 3,
+    "addendum_shares": {
+      "2": ["synthesis-physical-layer-baltic-addendum-2026-12-21.md"]
+    },
+    "validate": {"V1": "PASS", "V2": "PASS", "V3": "PASS"}
+  },
+  "changes": [
+    "classify_head(): ownership-vs-citation head classification. Ownership claims: '#' title line, 'Series:' line, 'Status: memo #N of ...' line (STATUS_MEMO_CLAIM_RE). Citation-marker lines: extends:/Predecessors:/Builds on: and (memo #N[,/)] pointers -> collected into a cited set, not owned. Returns (memo_no, role, cited).",
+    "load(): num2files built ONLY from owner-role head claims; addendum files tracked in addendum_shares (ADDENDUM-REUSE, marked non-owning); idx-lead precedence for '**#N filename**' lines (INDEX-PREDECESSOR-LINE); NEW source: index roster table rows '| N | title | file.md |' parsed via IDX_TABLE_RE as authoritative owner roster (catches files whose head carries no number, e.g. memo#1 interfaces-without-enforcement); idx-PROSE pairings demoted when the file's head cites or addendum-shares the number - demotions reported, never dropped silently.",
+    "adjudicate_orphans(): same classify_head; memo-class entries carry head role.",
+    "report()/--json: addendum-shares section, demoted-pairings section, demoted_idx_prose count.",
+    "module docstring: resolution sources updated (1 head ownership claims, 2 idx-head, 3 roster table, 4 idx prose with demotion)."
+  ],
+  "demotions": [
+    "#1 synthesis-delivery-chain-taxonomy-2026-12-22.md (head 'Builds on: ... (memo #1)' = citation; true owner #1 = interfaces-without-enforcement per roster table)",
+    "#2 synthesis-physical-layer-baltic-addendum-2026-12-21.md (head '# Theme memo #2 (addendum)' = shares parent, owner = physical-layer-of-cyber)",
+    "#15 alarm-yield-census-2026-12-25.md (head '(memo #15, synthesis-presence-efficacy-ladder...)' = citation; owner #15 = presence-efficacy-ladder head claim)"
+  ],
+  "edge_delta": {
+    "net": -31,
+    "removed_keys": 40,
+    "added_keys": 9,
+    "explanation": "All 40 removed (src,dst) keys pointed at false owners: #1->delivery-chain-taxonomy (10), #2->baltic-addendum (14), #6->note-layer-citation-index (10), #15->alarm-yield-census (2), #24->disproof-shape-audit (2), #27->shape-classifier-v2 (3 - counted within removed 40 total). 9 added keys are true-owner retargets: 8x #1 -> interfaces-without-enforcement + 1x note-layer-citation-index -> consolidation-memory-economy (its own #6 citation restored; baseline swallowed it as a self-ref because head-citation had made it the 'owner'). Two further retargets (enforcement-chain-29->interfaces, physical-layer-of-cyber->interfaces) do not appear as added keys because those (src,dst) pairs already existed in the baseline as FILENAME-kind edges; the memo#-kind edge is additive on top (key-level diff hides kind upgrades).",
+    "note": "the adjudication artifact predicted 'edges unchanged'; exact measurement: every true-owner edge preserved, false-owner doubles/singletons removed. 454 is the collision-free edge set."
+  },
+  "acceptance": {
+    "collisions_5_to_0": true,
+    "rc0_both_modes": true,
+    "unresolved_back_to_baseline_1_memo35_not_a_gap": true,
+    "v1_v2_v3_pass": true,
+    "nodes_unchanged_236": true,
+    "edges_explained": true
+  },
+  "untrusted_content_note": "no fetched web content used this tick; artifact derives from local corpus only."
+}
