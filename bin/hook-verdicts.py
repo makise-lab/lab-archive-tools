@@ -867,6 +867,19 @@ VERDICTS = {
         status="NOT-FIRED", live=False,
         condition="H68-3: barrenness pre-registration - retire the memo as decorative if neither H68-1 nor H68-2 yields an operational change.",
         note="NOT-FIRED (NOT BARREN) 2026-12-31 15:0x CET, resolved at step-2/3 and pinned with memo #68 FINAL: the H68-1 probe produced the merge-practice amendment (alternate-pathway check before every drop; backfill into the merged record on failure), extending the dup-decision brief's caveat column from facts to identity-field values. The memo stands. Resolved."),
+    # --- municipal-beredskap-law (memo #69 FINAL, 2026-12-31) ---
+    "municipal-beredskap-law-2026-12-31.md:33": dict(
+        status="PENDING", live=True,
+        condition="H69-1: the 2027-01-01 law raises the volume/standardization of municipal preparedness disclosures, so the Swedish municipal collection bias becomes less of an artifact over time. FALSIFIES if 2027 collection shows no preparedness-class Swedish municipal records while incident-class volume stays flat.",
+        note="Pinned 2026-12-31 16:0x CET with memo #69 FINAL. Adjudicated at step-2 via corpus probe (state/probes/h69-corpus-probe.py, n=200): falsifier does NOT fire inside the window - 59 Sweden rows ALL incident-class, ZERO preparedness-plan class, but forward signal exists (12-23 civil-defence-minister record, 9 days pre-entry). Structural-truncation caveat: corpus predates the law, so the claim converts to a forward-looking 2027 prediction with the pinned baseline (59 incident-only Sweden rows, zero preparedness class). state/municipal-beredskap-law-step2-2026-12-31.json."),
+    "municipal-beredskap-law-2026-12-31.md:34": dict(
+        status="DESCRIPTIVE", live=False,
+        condition="H69-2: the law's phased entry (2027-01-01/01-02/2029-01-01) is a real-world instance of the lab's staged-adjudication pattern. Descriptive mapping only - no falsifier pre-registered (n/a).",
+        note="CONFIRMED 2026-12-31 16:0x CET at step-2/3 and pinned with memo #69 FINAL: mapping exact in structure (major rule first, residual deferred, deepest changes last - FöU5 verbatim phased entry). External validity point for the lab's phase design only; no corpus test. Resolved."),
+    "municipal-beredskap-law-2026-12-31.md:35": dict(
+        status="NOT-FIRED", live=False,
+        condition="H69-3: barrenness pre-registration - retire the memo as decorative if no clause connects to a live lab instrument (dup queue, identity channel, collection bias). FALSIFIES if the connection audit finds zero.",
+        note="NOT-FIRED (NOT BARREN) 2026-12-31 16:0x CET, resolved at step-2/3 and pinned with memo #69 FINAL: two live connections - (1) topic-class-gap mechanism refines the F6 collection-bias verdict (label-reified-class-audit 15:16, 14/25 sweden identity-fragile); (2) 'Sweden'/'SE' 33/21 split supports H64-1 normalization-axis metadata. Operational payload: pinned baseline converts the bias finding into a measurable 2027 claim; the probe is the year-boundary instrument. The memo stands. Resolved."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

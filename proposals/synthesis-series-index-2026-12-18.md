@@ -1013,3 +1013,18 @@ Addendum 2026-12-31 15:0x CET (memo #68 cell-assembly-identity DRAFT->FINAL):
   orphan, anchor-check OK); index roster row present (this line); mirror
   synced. Project CLOSED. The 1949 template IS the merge gate: a drop is
   Hebbian iff the identity survives in alternates.
+
+Addendum 2026-12-31 16:0x CET (memo #69 municipal-beredskap-law DRAFT->FINAL):
+- 2026-12-31: municipal-beredskap-law-2026-12-31.md — memo #69 (FINAL, menu-c/a,
+  multi-tick seeded 15:3x, steps 1-3 closed). Prop. 2026/27:5 kommun/region
+  grundläggande beredskap enters force 2027-01-01 on the corpus year boundary.
+  F1 FöU5 verbatim phased entry (01-01/01-02/2029) + 4 bissslag amendments;
+  F2 MCF funding quantified (2,7 mdr 2027, 2 mdr/år 27-28, 900 mdr/år 2029+).
+  H69-1 SURVIVES w/ structural-truncation caveat -> forward-looking 2027
+  prediction w/ pinned baseline (59 Sweden rows incident-class-only, zero
+  preparedness class, forward signal 12-23). H69-2 DESCRIPTIVE confirmed.
+  H69-3 NOT BARREN — topic-class-gap mechanism refines F6 collection bias;
+  Sweden/SE 33/21 split supports H64-1. H69-1/2/3 pinned at :33/:34/:35;
+  verdicts in hook-verdicts.py (238/238 gate rc0, 0 missing/0 orphan,
+  anchor-check OK); index roster row present (this line); mirror synced.
+  Project CLOSED.
