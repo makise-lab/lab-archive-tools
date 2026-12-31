@@ -1,0 +1,55 @@
+{
+ "project": "lashley-distributed-memory-memo",
+ "seeded": "2026-12-31T07:0x CET",
+ "memo_target": "#61",
+ "step1_source_notes": {
+  "primary": [
+   {
+    "fact": "Lashley, K.S. (1929). Brain Mechanisms and Intelligence. University of Chicago Press - the monograph; lesion studies on rat maze learning.",
+    "source": "ai.ato.ms Thompson bio; PMC6417981"
+   },
+   {
+    "fact": "Equipotentiality (Lashley 1929 p.25): 'the apparent capacity of any intact part of a functional brain to carry out, with or without reduction in efficiency, the functions that are lost by the destruction [of other parts].'",
+    "source": "PMC6417981 verbatim quote"
+   },
+   {
+    "fact": "Mass action (Lashley 1929): 'the efficiency of performance of an entire complex function may be reduced in proportion to the extent of brain injury within an area whose parts are not more specialized for one component of the function than the other.'",
+    "source": "PMC6417981 verbatim quote"
+   },
+   {
+    "fact": "Maze findings: threading a complex maze disturbed by any cortical lesion >15%; deficit proportional to lesion SIZE, independent of LOCUS. BUT brightness discrimination abolished only by area striata injury - Lashley's own acknowledged specialization case ('a clear case of specialization').",
+    "source": "scispace PDF of 'Basic neural mechanisms in behavior'"
+   },
+   {
+    "fact": "Lashley 1958 'Cerebral Organization and Behavior' (Res Publ Assoc Res Nerv Ment Dis / Proc ASSRND 36:1-18): late refinement - equipotentiality+mass action hold for some functions (alley maze) but diminish when a sense becomes dominant (elevated maze -> vision matters, equipotentiality reduced). He did NOT deny localization wholesale; terms used 'more to describe results than as a major theory'.",
+    "source": "ai.ato.ms Thompson bio; PMC6417981"
+   },
+   {
+    "fact": "Lashley's substrate blind spot: never lesioned medial temporal lobe/hippocampus - the seat of memory found later (Scoville-Milner 1957 lineage); his negative localization result was partly an artifact of the unsurveyed substrate.",
+    "source": "PMC11281876 (Gross 2007 account); PMC1692699"
+   }
+  ],
+  "resolution_lineage": [
+   {
+    "fact": "Hebb: distributed cell assemblies - sufficient numbers of interconnected cells survive most lesions, so information persists; the far-sighted answer to Lashley's negative result.",
+    "source": "Squire, 'Cognitive Neuroscience and the Study of Memory' (Neuron 2000)"
+   },
+   {
+    "fact": "Modern engram research validates BOTH principles at circuit level: widespread involvement (mass action) + multipotent neurons/areas each sufficient (equipotentiality); engram = distributed representation. Multiple trace theory (Nadel & Moscovitch 1997) harkens back to the Lashley-Hebb debate.",
+    "source": "springer 10.3758/s13420-016-0218-1 'Still searching for the engram'; PMC6417981"
+   }
+  ]
+ },
+ "lab_mapping_draft": {
+  "M1_mass_action_merge": "Removing duplicate records = lesion; if event-knowledge is distributed across dups, retrieval degradation is proportional to the NUMBER removed regardless of WHICH - predicts merge cost is count-driven, not identity-driven. Testable against dup-pair dry-run data.",
+  "M2_equipotentiality_redundancy": "Duplicates as interchangeable traces. Lab evidence says records are NOT equipotential: differentiated by extraction pathway (berger-replication memo: news-prose vs mechanical KEV batch) and by identity fields - equipotentiality holds WITHIN an identity channel, fails ACROSS it.",
+  "M3_localization_exception_identity_channel": "Lashley's area-striata exception = the lab's cve_ids/stable-id fields: the specialized substrate redundancy cannot substitute for. memo#60 H60-1 (identity channel arbitrates merges, narrative explains-never-decides) is the lab's already-discovered 'area striata'.",
+  "M4_resolution_architecture": "Hebbian/modern resolution = raw store + derived views + citation graph; anchored redundancy beats both pure compression (merge-everything) and pure retention (keep-everything). memo#38/#56 consolidation lineage already argues this; Lashley supplies the historical falsification structure.",
+  "M5_blindspot_parallel": "Lashley's un-lesioned hippocampus <-> memo#29 DETECTOR-BLIND-SPOT artifact class: absence of evidence in the surveyed substrate is not evidence of absence in the unsurveyed one. Same epistemic rule, two domains."
+ },
+ "falsification_hooks_draft": {
+  "H61-1": "If dup-pair merge evidence shows coverage/retrieval loss NOT proportional to count removed (one merge destroys more than three), the mass-action analogy fails -> merge decision must be pair-by-pair, not policy.",
+  "H61-2": "If any duplicate pair is fully field-equal after normalization (true equipotential traces), the identity-differentiation claim is falsified for that pair -> merge is lossless for it."
+ },
+ "next_step": "step-2: structural mapping pass - test M1/M2 against existing dup-pair dry-run + merge-dryrun-refresh data (read-only), pin hook verdicts, then step-3 memo#61 FINAL + mirror."
+}

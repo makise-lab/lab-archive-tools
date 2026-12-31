@@ -886,3 +886,16 @@ Addendum 2026-12-31 03:5x CET (memo #60 corpus-december-close DRAFT->FINAL):
   merge adjudications) + H60-2 (baseline stability) pinned at :72/:78; verdicts
   in hook-verdicts.py (215/215 COMPLETE rc0 after hook-inventory refresh);
   index roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 07:3x CET (memo #61 lashley-distributed-memory DRAFT->FINAL):
+- 2026-12-31: lashley-distributed-memory-2026-12-31.md — memo #61 (FINAL, menu-d x
+  menu-b, multi-tick seeded 07:10, steps 1-3 closed). Lashley's 1929
+  mass-action/equipotentiality debate pinned verbatim as the historical falsification
+  structure for the lab's merge-vs-redundancy practice; M1-M5 mappings; step-2
+  read-only tests vs queue A (16 pairs): M1 mass action FAILS as policy predictor
+  (loss pair-wise identity-driven), M2 equipotentiality bounded to the identity
+  channel (0 field-equal pairs; 6 CVE-identical pairs all content-different), M3
+  corroborated (identity channel = the lab's area striata). H61-1 (pair-wise loss) +
+  H61-2 (bounded equipotentiality) pinned at :107/:112; verdicts in hook-verdicts.py
+  (218/218 COMPLETE rc0, anchor-check OK); index roster row present (this line);
+  mirror synced. Project CLOSED.
