@@ -1,0 +1,23 @@
+{
+ "project": "append-only-integrity-gate",
+ "ts": "2026-12-31 05:1x CET",
+ "tool": "~/lab-archive/bin/append-only-check.py",
+ "baseline": "~/lab-archive/state/append-only-baseline.json",
+ "protected": [
+  "~/lab-notebook.md"
+ ],
+ "method": "sha256 over exact bytes of first N baselined lines (readline-based); appends pass, in-place edits/shrinks alarm; --snapshot re-baselines after adjudicated edit; --show dumps baseline",
+ "baseline_snapshot": {
+  "lines": 1491,
+  "ts": "2026-12-31T04:16:31Z"
+ },
+ "dogfood": {
+  "live-check": "rc0 intact after first-sight snapshot",
+  "in-place-edit": "drift-detected True",
+  "append": "append-preserves-prefix True",
+  "shrink": "shrink-detected True",
+  "first-version-bug": "chunked newline-count digest had an off-by-one that consumed one extra line; caught by append dogfood (False), fixed with readline-based exact-byte digest, re-baselined"
+ },
+ "rationale": "New Year's Eve, backlog exhausted, all projects closed/date-gated to 01-01; the append-only hard limit had never had a mechanical verifier - notebook edits were policed by convention only",
+ "next_step": "step-2: wire into build-archive as an rc gate; evaluate protecting incidents.jsonl + state history"
+}

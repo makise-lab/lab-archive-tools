@@ -1939,6 +1939,96 @@ def main():
     except Exception as _ets:
         print('tool-smoke: WARN %s' % _ets)
         _alarm_ledger('tool-smoke', 'WARN', 'tool-smoke: WARN %s' % _ets)
+    # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
+    # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
+    # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).
+    # rc1 = DIVERGENCE vs memo#52 EXPECTED (prompt/gate edits or drift-state
+    # changes since the audit) - converts silent schema-tooling regression into
+    # an alarmed class. Runtime ~0.05 s. Non-fatal.
+    try:
+        import subprocess as _spg, sys as _sysg
+        _pg = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'pin-gate-matrix.py'),
+                        '--check'],
+                       capture_output=True, text=True, timeout=60)
+        _pg_lines = ((_pg.stdout or '').strip().splitlines())
+        _pg_div = [_l.strip() for _l in _pg_lines
+                   if 'DIVERGENCES' in _l or 'expected' in _l]
+        if _pg.returncode == 0:
+            _pg_n = (_pg_lines[0].split('@ ')[-1].split(' ')[0]
+                     if _pg_lines and '@ ' in _pg_lines[0] else '?')
+            _pg_sum = ('pin-gate-matrix: OK matrix matches memo#52 EXPECTED '
+                       '(@ %s)' % _pg_n)
+            print(_pg_sum)
+            _alarm_ledger('pin-gate-matrix', 'OK', _pg_sum)
+        elif _pg.returncode == 1:
+            _pg_sum = 'pin-gate-matrix: DIVERGENCE ' + ' | '.join(_pg_div[:6])
+            print(_pg_sum)
+            _alarm_ledger('pin-gate-matrix', 'FAIL', _pg_sum)
+            for _l in _pg_div:
+                print('pin-gate-matrix:   ' + _l)
+        else:
+            _pg_sum = ('pin-gate-matrix: WARN '
+                       + ((_pg.stdout or _pg.stderr).strip().replace('\n', ' | ')[:200]
+                          or 'rc=%d' % _pg.returncode))
+            print(_pg_sum)
+            _alarm_ledger('pin-gate-matrix', 'WARN', _pg_sum)
+    except Exception as _epg:
+        print('pin-gate-matrix: WARN %s' % _epg)
+        _alarm_ledger('pin-gate-matrix', 'WARN',
+                      'pin-gate-matrix: WARN %s' % _epg)
+    # weekday-presence gate (wired 2026-12-30 05:3x CET tick,
+    # weekday-presence-gate project step-2): alarms on zero-record WEEKDAYS
+    # inside the corpus effective window (>=2026-12-14 per year-end retro
+    # finding 1); current day excluded (03:00 build precedes 07:30 digest).
+    # rc1 = ALARM, rc0 = OK, other = WARN. Runtime <0.1 s. Non-fatal.
+    try:
+        import subprocess as _spw, sys as _sysw
+        _wp = _spw.run([_sysw.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'weekday-presence-gate.py')],
+                       capture_output=True, text=True, timeout=60)
+        _wp_sum = ((_wp.stdout or _wp.stderr).strip()
+                   .replace('\n', ' | ')[:300] or 'rc=%d' % _wp.returncode)
+        if _wp.returncode == 0:
+            print('weekday-presence: OK ' + _wp_sum)
+            _alarm_ledger('weekday-presence', 'OK', _wp_sum)
+        elif _wp.returncode == 1:
+            print('weekday-presence: ALARM ' + _wp_sum)
+            _alarm_ledger('weekday-presence', 'FAIL', _wp_sum)
+        else:
+            print('weekday-presence: WARN ' + _wp_sum)
+            _alarm_ledger('weekday-presence', 'WARN', _wp_sum)
+    except Exception as _epw:
+        print('weekday-presence: WARN %s' % _epw)
+        _alarm_ledger('weekday-presence', 'WARN',
+                      'weekday-presence: WARN %s' % _epw)
+    # append-only integrity gate (wired 2026-12-31 05:2x CET tick,
+    # append-only-integrity-gate project step-2): prefix-hash check on the
+    # baselined head of protected append-only files (lab-notebook.md);
+    # rc1 = ALARM (in-place edit/shrink of history), rc0 = OK/intact.
+    # Non-fatal. Runtime <0.1 s.
+    try:
+        import subprocess as _spo, sys as _syso
+        _ao = _spo.run([_syso.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'append-only-check.py')],
+                       capture_output=True, text=True, timeout=60)
+        _ao_sum = ((_ao.stdout or _ao.stderr).strip()
+                   .replace('\n', ' | ')[:300] or 'rc=%d' % _ao.returncode)
+        if _ao.returncode == 0:
+            print('append-only: OK ' + _ao_sum)
+            _alarm_ledger('append-only', 'OK', _ao_sum)
+        elif _ao.returncode == 1:
+            print('append-only: ALARM ' + _ao_sum)
+            _alarm_ledger('append-only', 'FAIL', _ao_sum)
+        else:
+            print('append-only: WARN ' + _ao_sum)
+            _alarm_ledger('append-only', 'WARN', _ao_sum)
+    except Exception as _epao:
+        print('append-only: WARN %s' % _epao)
+        _alarm_ledger('append-only', 'WARN',
+                      'append-only: WARN %s' % _epao)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.
