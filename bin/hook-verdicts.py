@@ -801,6 +801,19 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H62-2: the Ribot temporal gradient has no corpus counterpart; the resistance axis is citation/anchoring, not age. PINNED at FINAL with verdict FAILS-as-predictor + informative inversion. FALSIFIES if a future merge batch shows fact-loss side tracking record AGE independent of richness (older-side losses systematically exceeding newer-side across >=5 new loss pairs), or if the citation-anchor axis is shown NOT to decay under appends (positional ref stability 100% across a reorder).",
         note="Pinned 2026-12-31 08:3x CET with memo #62 FINAL. Step-2 probe (read-only): 3/5 LOSS pairs on OLDER side, 2/5 same-date ties; temporal axis fails; citation anchor is the trace-strength axis (83% positional rec-NN refs disturbed by pending merges, memo#6; title-anchor orphans 38->15)."),
+    # --- korsakoff-attribution (memo #63 FINAL, 2026-12-31) ---
+    "korsakoff-attribution-2026-12-31.md:102": dict(
+        status="PENDING", live=True,
+        condition="H63-1: label-cause decoupling is the DEFAULT failure mode of syndrome naming - a label attached to an observation cluster persists after its causal attribution has been falsified. FALSIFIES if a historical syndrome label's cause was corrected WITHIN the same measurement frame with the same instruments, or if the decoupling window is <10 y by source dates.",
+        note="Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Korsakoff baseline: 1889 label -> thiamine cause 1950s, ~60 y, frame change (S1/S4/S5); currently SUPPORTED."),
+    "korsakoff-attribution-2026-12-31.md:109": dict(
+        status="PENDING", live=True,
+        condition="H63-2: at least one corpus label field exhibits label-cause decoupling - the label persists after/without the underlying event class shifting. FALSIFIES if the January-build re-derivation + title-axis-census data (memo#53) show every label field tracks its cause with no persistent decoupling.",
+        note="Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Step-2 probe (read-only, n=200): PARTIALLY SUPPORTED at vocabulary level - sector field 130+ variants, public-domain synonym family unmapped ('public sector'/'government'/'municipal'/'local government'/'public administration' coexist); temporal decoupling untestable in 20d window. Live decision point = open thread sector-vocabulary-decision (state/korsakoff-step2-2026-12-31.json)."),
+    "korsakoff-attribution-2026-12-31.md:114": dict(
+        status="PENDING", live=True,
+        condition="H63-3: the Korsakoff correction came from a FRAME change, not from accumulating more data inside the old clinical frame; connects memo#9 (instruments manufacture units) to attribution. FALSIFIES if documentary evidence shows the cause was established primarily by clinical case-series accumulation within the same frame; Murawieff 1897 counts as an early within-frame move and must be acknowledged, not erased (M3).",
+        note="Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Baseline: thiamine biochemistry (Peters 1930s-40s) + animal models completed the correction (S3/S4); currently SUPPORTED with the M3 within-frame caveat."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

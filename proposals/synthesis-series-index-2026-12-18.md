@@ -912,3 +912,17 @@ Addendum 2026-12-31 08:3x CET (memo #62 hm-lesion-attribution DRAFT->FINAL):
   has no corpus counterpart) pinned at :102/:110; verdicts in hook-verdicts.py
   (220/220 COMPLETE rc0, anchor-check OK); index roster row present (this line);
   mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 09:3x CET (memo #63 korsakoff-attribution DRAFT->FINAL):
+- 2026-12-31: korsakoff-attribution-2026-12-31.md — memo #63 (FINAL, menu-d x
+  menu-b, multi-tick seeded 09:0x, steps 1-3 closed). Korsakoff attribution error
+  (1889 label -> 1950s thiamine cause, ~60 y decoupling) pinned as the historical
+  case of label-cause decoupling; completes the attribution triad (#61 why
+  count-policy fails / #62 how attribution must work / #63 the cost of a
+  60-year-wrong attribution). M1-M3 mappings (vocabulary-level decoupling;
+  frame change = memo#9; Murawieff within-frame caveat); step-2 probe H63-2
+  PARTIALLY SUPPORTED at vocabulary level (sector field 130+ variants, synonym
+  family unmapped; temporal decoupling untestable in 20d window). H63-1/H63-2/
+  H63-3 pinned at :102/:109/:114; verdicts in hook-verdicts.py (223/223
+  COMPLETE rc0, 0 orphans, anchor-check OK); index roster row present (this
+  line); mirror synced. Project CLOSED.

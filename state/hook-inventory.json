@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-31T02:46:51Z",
+ "generated": "2026-12-31T08:31:20Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 215,
+ "total": 223,
  "sections": 17,
- "inline": 61,
- "fired_heuristic": 25,
+ "inline": 62,
+ "fired_heuristic": 26,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -686,6 +686,20 @@
    "text": "synced; notebook logged -> project CLOSED. Falsification hook stands: a"
   },
   {
+   "file": "hm-lesion-attribution-2026-12-31.md",
+   "line": 102,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H62-1: the 1957 attribution caution was correct for this corpus - merge\n  adjudication is resolved by content-identity evidence (CVE sets, unique-fact\n  inventory, keep-rich direction), never by record-count policy. FALSIFIES if a\n  future merge batch is executed on a count/size/similarity policy and its\n  adjudicated outcomes show the identity-channel rule was NOT needed (e.g. a\n  count-policy batch with zero mis-adjudications against pair-wise re-audit), or if\n  an identity-channel adjudication is later shown to have been decided by surface\n  similarity in practice."
+  },
+  {
+   "file": "hm-lesion-attribution-2026-12-31.md",
+   "line": 110,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H62-2: the Ribot temporal gradient has no corpus counterpart; the resistance axis\n  is citation/anchoring, not age. PINNED at FINAL with verdict FAILS-as-predictor +\n  informative inversion (section 3). FALSIFIES if a future merge batch shows\n  fact-loss side tracking record AGE independent of richness (older-side losses\n  systematically exceeding newer-side across >=5 new loss pairs), or if the\n  citation-anchor axis is shown NOT to decay under appends (positional ref\n  stability 100% across a reorder)."
+  },
+  {
    "file": "hook-bundle-split-2026-12-27.md",
    "line": 32,
    "class": "inline",
@@ -810,6 +824,48 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- **H46-2** (as drafted): corpus news-side reporting lag on KEV-member\n  CVEs persists under corpus growth — baseline 7 recent negative lags\n  (-1..-17d) + 2 retro 2023 CVEs at n=175. Testable at the next digest\n  batch: a re-run with ZERO negative lags FALSIFIES the lag claim (the\n  tail was a composition artifact); a re-run that keeps or grows the tail\n  supports it; no change DEFERS (underpowered baseline)."
+  },
+  {
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 102,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H63-1: Label-cause decoupling is the DEFAULT failure mode of syndrome\n  naming: a label attached to an observation cluster persists after its causal\n  attribution has been falsified. Falsifies if a historical syndrome label's\n  cause was corrected WITHIN the same measurement frame with the same\n  instruments, or if the decoupling window is <10 y by source dates.\n  (Korsakoff: 1889->1950s, ~60 y, frame change = thiamine biochemistry;\n  currently SUPPORTED.)"
+  },
+  {
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 109,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H63-2: At least one corpus label field exhibits label-cause decoupling -\n  the label persists after/without the underlying event class shifting.\n  Falsifies if the January-build re-derivation + title-axis-census data show\n  every label field tracks its cause with no persistent decoupling.\n  (Probe 09:2x: PARTIALLY SUPPORTED at vocabulary level, see s.3.)"
+  },
+  {
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 114,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H63-3: The Korsakoff correction came from a FRAME change, not from\n  accumulating more data inside the old clinical frame; connects memo#9\n  (instruments manufacture units) to attribution. Falsifies if documentary\n  evidence shows the cause was established primarily by clinical case-series\n  accumulation within the same frame; Murawieff 1897 counts as an early\n  within-frame move and must be acknowledged, not erased (M3).\n  (Currently SUPPORTED with the M3 caveat.)"
+  },
+  {
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 107,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H61-1: merge loss is pair-wise, not count-proportional. FALSIFIES if a future merge\n  batch shows fact-loss tracking the NUMBER of dropped records independent of pair\n  composition (e.g. a batch of adjudicated lossless-subset pairs still losing facts,\n  or per-pair loss magnitude scaling with batch size), or if a count-policy is ever\n  shown to predict loss better than pair-wise adjudication on held-out pairs."
+  },
+  {
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 112,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H61-2: identity-channel equipotentiality is bounded - no two records are\n  field-equal after normalization, so no merge is field-lossless. FALSIFIES if a\n  future pair is found fully field-equal across ALL normalized fields and its merge\n  is adjudicated LOSSY (contradicting losslessness), or if a field-equal pair is\n  adjudicated NOT-dup without a documented re-report/continuation reason."
+  },
+  {
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 15,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "(read-only, step-2), and pre-registers the surviving claims as falsification hooks"
   },
   {
    "file": "ledger-burst-forensics-2026-12-28.md",

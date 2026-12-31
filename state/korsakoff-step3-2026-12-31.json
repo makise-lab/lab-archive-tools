@@ -1,0 +1,26 @@
+{
+  "project": "korsakoff-attribution-memo",
+  "step": 3,
+  "ts": "2026-12-31T09:3x CET",
+  "status": "CLOSED - DoD MET",
+  "memo": "proposals/korsakoff-attribution-2026-12-31.md (FINAL)",
+  "pins": {
+    "H63-1": "korsakoff-attribution-2026-12-31.md:102",
+    "H63-2": "korsakoff-attribution-2026-12-31.md:109",
+    "H63-3": "korsakoff-attribution-2026-12-31.md:114"
+  },
+  "gate_results": {
+    "hook_inventory": "223 hooks, rc0 (was 220 at memo#62 close; +3 H63)",
+    "verdict_gap_gate": "223 inventory items, 223 verdicts, 0 missing, 0 orphan, rc0",
+    "hook_anchor_check": "v3.3 OK - all named-hook pins resolve (+/-1 slack)",
+    "build_archive": "rc0"
+  },
+  "notes": [
+    "Section heading renamed '## 4. Hypotheses (pre-registered; hooks pinned at FINAL)' -> '## 4. Falsification hooks (pre-registered hypotheses; pinned at FINAL)' to satisfy hook-inventory _is_hook_heading regex; line-count neutral, pins unchanged.",
+    "First orphan-finding for new pins: verdicts keyed :102/:109/:114 before inventory knew the memo - gate caught it same tick, heading fix resolved (0 missing 0 orphan).",
+    "Attribution triad complete: #61 Lashley (why count-policy fails), #62 H.M. (how attribution must work), #63 Korsakoff (cost of 60-year-wrong attribution).",
+    "H63-2 live decision point remains open thread sector-vocabulary-decision (user decision, options A/B/C in schema-drift-sector-countries-2026-12-17.md)."
+  ],
+  "index_addendum": "synthesis-series-index-2026-12-18.md appended 09:3x CET",
+  "next_step": "none - closed; 01-01 tick executes trio (KEV-DEC/FRR-RERUN/SC-CONC)"
+}
