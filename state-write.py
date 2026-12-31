@@ -75,6 +75,22 @@ def _is_str_list(x):
     return isinstance(x, list) and all(isinstance(i, str) for i in x)
 
 
+def _is_valid_recent_list(x):
+    """recent shape gate, 2026-12-30 convention (notebook-record-completeness
+    decision): list of str (legacy/informational) OR dated dict
+    {'ts': 'YYYY-MM-DD HH:MM', 'summary': str} (date-matchable)."""
+    if not isinstance(x, list):
+        return False
+    for i in x:
+        if isinstance(i, str):
+            continue
+        if (isinstance(i, dict) and isinstance(i.get('ts'), str)
+                and isinstance(i.get('summary'), str)):
+            continue
+        return False
+    return True
+
+
 def validate_state(doc):
     """Return list of contract findings for a parsed state document."""
     f = []
@@ -88,8 +104,8 @@ def validate_state(doc):
         f.append('last_tick not str|null (%s)' % type(lt).__name__)
     rec = doc.get('recent')
     if 'recent' in doc:
-        if not _is_str_list(rec):
-            f.append('recent not list[str]')
+        if not _is_valid_recent_list(rec):
+            f.append('recent not list[str|dated-dict]')
         elif len(rec) > MAX_RECENT:
             f.append('recent over cap %d > %d' % (len(rec), MAX_RECENT))
     th = doc.get('open_threads')
@@ -179,7 +195,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('sub', choices=['validate', 'set-last-tick', 'push-recent',
                                     'update-project', 'add-project',
-                                    'add-thread', 'add-backlog', 'fix-recent-shape'])
+                                    'add-thread', 'add-backlog', 'fix-recent-shape',
+                                    'fix-thread-shape', 'mark-backlog'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--state', default=str(STATE))
     a = ap.parse_args()
@@ -203,8 +220,17 @@ def main():
     elif a.sub == 'push-recent':
         if len(a.args) != 1:
             print('state-write: push-recent needs LINE arg'); return 2
+        line = a.args[0]
+        # dated-dict form (decision 2026-12-30, notebook-record-completeness):
+        # accept a JSON object argument so tool-mediated writes can produce
+        # the date-matchable {'ts','summary'} shape without bypassing this tool.
+        if line.lstrip().startswith('{'):
+            try:
+                line = json.loads(line)
+            except json.JSONDecodeError:
+                pass  # keep as plain string
         rec = doc.setdefault('recent', [])
-        rec.append(a.args[0])
+        rec.append(line)
         if len(rec) > MAX_RECENT:
             dropped = len(rec) - MAX_RECENT
             doc['recent'] = rec[-MAX_RECENT:]
@@ -277,6 +303,55 @@ def main():
             print('state-write: fix-recent-shape: nothing to repair')
             return 0
         print('state-write: fix-recent-shape: repaired %d entries' % repaired)
+
+    elif a.sub == 'fix-thread-shape':
+        # 2026-12-30: bare-string open_threads entries (written outside
+        # add-thread) crash dict-expecting consumers - decision-thread-staleness
+        # ERRORed rc2 from the 03:00 UTC build and state-lint flagged the
+        # malformed entry. Faithful repair: full text preserved verbatim in
+        # 'question'; 'topic' derived from the pre-colon prefix (slugified)
+        # or the first 60 chars when no colon is present.
+        import re as _re
+        th = doc.get('open_threads', [])
+        repaired = 0
+        for i, t in enumerate(th):
+            if not isinstance(t, str):
+                continue
+            head = t.split(':', 1)[0] if ':' in t[:80] else t[:60]
+            topic = _re.sub(r'[^a-z0-9]+', '-', head.lower()).strip('-')[:60]
+            th[i] = {'topic': topic or 'untitled-thread', 'question': t}
+            repaired += 1
+        if not repaired:
+            print('state-write: fix-thread-shape: nothing to repair')
+            return 0
+        print('state-write: fix-thread-shape: repaired %d entries' % repaired)
+
+    elif a.sub == 'mark-backlog':
+        # set/replace the 'status' field of backlog entries matching SUBSTR
+        # (adjudication hygiene; e.g. CONSUMED markers on stale candidates).
+        if len(a.args) != 2:
+            print('state-write: mark-backlog needs SUBSTR STATUS'); return 2
+        sub_s, status = a.args[0], a.args[1]
+        import re as _re
+        bl = doc.get('idea_backlog', [])
+        hit = 0
+        for i, e in enumerate(bl):
+            txt = e if isinstance(e, str) else json.dumps(e, ensure_ascii=False)
+            if sub_s not in txt:
+                continue
+            if isinstance(e, dict):
+                e['status'] = status
+            else:
+                # wrap into the canonical {id,idea} shape the validate gate
+                # requires; id = leading '#NN' token when present.
+                m = _re.match(r'#\d+', e)
+                bl[i] = {'id': m.group(0) if m else '', 'idea': e,
+                         'status': status}
+            hit += 1
+        if not hit:
+            print('state-write: mark-backlog: no entry matching %r' % sub_s)
+            return 2
+        print('state-write: mark-backlog: updated %d entries' % hit)
 
     return commit(path, doc, a.sub)
 

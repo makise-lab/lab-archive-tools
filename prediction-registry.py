@@ -37,7 +37,7 @@ REGISTRY = [
         "statement": "Dec-2026/Jan-2027 wind share >35% months keep SE1/SE2 down-spread at or above ~+10 EUR-MW (winter baseline elevation).",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-02-01",
-        "deadline_note": "re-run after 2027-01 completes | OPERATIONALIZATION STAMPED 2026-12-24 (wind-p1-rehearsal step 3, PROVISIONAL - user veto window open until 2027-02-01): executor = single command 'python3 bin/wind-coupling.py --p1' (stdlib, read-only; regression-verified 16/16 vs the 12-21 memo table 2026-12-24). Defaults = literal pre-registration reading: months Dec-2026+Jan-2027, each evaluated only if wind share >35% (non-qualifying month = vacuous); zones SE1+SE2 require=ALL; threshold down-spread >= +10.0 EUR-MW strict. PREREQUISITE after 2027-01-31: re-run bin/ci-aggregates-fetch.py AND bin/svk-frr-backfill.py so complete 2026-12/2027-01 rows exist on BOTH sides (2026-12 wind row currently PARTIAL - tool flags it, forces INCONCLUSIVE). Open question for user (ALL-vs-EITHER zones is the ambiguous point; SE2 is the fragile side per in-sample half-falsification): see open_threads wind-p1-ops-confirm.",
+        "deadline_note": "re-run after 2027-01 completes | OPERATIONALIZATION STAMPED 2026-12-24 (wind-p1-rehearsal step 3, PROVISIONAL - user veto window open until 2027-02-01): executor = single command 'python3 bin/wind-coupling.py --p1' (stdlib, read-only; regression-verified 16/16 vs the 12-21 memo table 2026-12-24). Defaults = literal pre-registration reading: months Dec-2026+Jan-2027, each evaluated only if wind share >35% (non-qualifying month = vacuous); zones SE1+SE2 require=ALL; threshold down-spread >= +10.0 EUR-MW strict. PREREQUISITE after 2027-01-31: re-run bin/ci-aggregates-fetch.py AND bin/svk-frr-backfill.py so complete 2026-12/2027-01 rows exist on BOTH sides (2026-12 wind row currently PARTIAL - tool flags it, forces INCONCLUSIVE). Open question for user (ALL-vs-EITHER zones is the ambiguous point; SE2 is the fragile side per in-sample half-falsification): see open_threads wind-p1-ops-confirm. | GATE ADOPTED 2026-12-26 (backlog #56, wind-structure-check-2026-12-26.md): executor MUST first run 'python3 bin/wind-structure-check.py' (structure-preserving regression gate, baseline pinned 16/16 cells); STRUCTURE-FLIP alarm (rc1 = sign/significance-class change vs baseline) BLOCKS verdict interpretation until adjudicated; magnitude drift = INFO only, not an alarm.",
         "check": "bin/wind-coupling.py --p1 (single command; see deadline_note)",
         "status": "PENDING",
     },
@@ -46,7 +46,7 @@ REGISTRY = [
         "statement": "First-difference coupling sign (SE1/SE2/SE3 positive) persists in the 2026-12..2027-05 window; if all three flip, the 12-month result is window-specific.",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-06-01",
-        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): executor = PREREQUISITE after 2027-05-31: 'python3 bin/ci-aggregates-fetch.py && python3 bin/svk-frr-backfill.py' (backfill default 12 covers the entire pinned window in one pass; neither fetcher is scheduled - ingestion is ad-hoc, verified 12-24), THEN single command 'python3 bin/wind-coupling.py --p2p3' (stdlib, read-only; default window 2026-12..2027-05; baseline signs regression-verified vs the 12-21 memo 12-24). Verdict semantics pinned: FALSIFIED iff SE1+SE2+SE3 fd signs ALL negative (literal 'if all three flip'); otherwise CONFIRMED w/ partial-persistence note; INCONCLUSIVE rc2 if fd n<3 or any PARTIAL month. Composite rc: 2 inconclusive > 1 falsified > 0 confirmed. Open question for user (fd-vs-level for SE4, affects P3 not P2): open_threads wind-p2p3-fd-vs-level.",
+        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): executor = PREREQUISITE after 2027-05-31: 'python3 bin/ci-aggregates-fetch.py && python3 bin/svk-frr-backfill.py' (backfill default 12 covers the entire pinned window in one pass; neither fetcher is scheduled - ingestion is ad-hoc, verified 12-24), THEN single command 'python3 bin/wind-coupling.py --p2p3' (stdlib, read-only; default window 2026-12..2027-05; baseline signs regression-verified vs the 12-21 memo 12-24). Verdict semantics pinned: FALSIFIED iff SE1+SE2+SE3 fd signs ALL negative (literal 'if all three flip'); otherwise CONFIRMED w/ partial-persistence note; INCONCLUSIVE rc2 if fd n<3 or any PARTIAL month. Composite rc: 2 inconclusive > 1 falsified > 0 confirmed. Open question for user (fd-vs-level for SE4, affects P3 not P2): open_threads wind-p2p3-fd-vs-level. | GATE ADOPTED 2026-12-26 (backlog #56, wind-structure-check-2026-12-26.md): executor MUST first run 'python3 bin/wind-structure-check.py' (baseline pinned 16/16); STRUCTURE-FLIP alarm (rc1) BLOCKS verdict interpretation until adjudicated; mixed-source corpora (scb-fallback rows) are expected to shift magnitudes 0.02-0.07 without structure change - compare STRUCTURE not literals (H-fallback-drift hook: >15pp disagreement triggers source-stratified analysis).",
         "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
         "status": "PENDING",
     },
@@ -55,7 +55,7 @@ REGISTRY = [
         "statement": "SE4 negative coupling sign persists (import-market mechanism, not a wind artifact).",
         "source": "wind-coupling-test-2026-12-21.md",
         "deadline": "2027-06-01",
-        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): same prerequisite + same single command 'python3 bin/wind-coupling.py --p2p3' as WIND-P2 (one pass evaluates both). Verdict semantics pinned PROVISIONALLY: FALSIFIED iff SE4 fd sign POSITIVE, else CONFIRMED; fd used for consistency with P2's first-difference scope even though the SE4 baseline significance was on LEVEL (-0.613 p<.05; fd -0.536 n.s.) - fd-vs-level ambiguity flagged for user (open_threads wind-p2p3-fd-vs-level); under a level reading the executor would instead compare level signs (baseline -0.613).",
+        "deadline_note": "rolling window through 2027-05 | REHEARSED 2026-12-24 (wind-p2p3-rehearsal step 3, PROVISIONAL - user veto window open until 2027-06-01): same prerequisite + same single command 'python3 bin/wind-coupling.py --p2p3' as WIND-P2 (one pass evaluates both). Verdict semantics pinned PROVISIONALLY: FALSIFIED iff SE4 fd sign POSITIVE, else CONFIRMED; fd used for consistency with P2's first-difference scope even though the SE4 baseline significance was on LEVEL (-0.613 p<.05; fd -0.536 n.s.) - fd-vs-level ambiguity flagged for user (open_threads wind-p2p3-fd-vs-level); under a level reading the executor would instead compare level signs (baseline -0.613). | GATE ADOPTED 2026-12-26 (backlog #56): same wind-structure-check.py prerequisite as WIND-P2 (P3 rides the same --p2p3 pass); STRUCTURE-FLIP blocks verdict interpretation.",
         "check": "bin/wind-coupling.py --p2p3 after prerequisite fetch pass (single command; see deadline_note)",
         "status": "PENDING",
     },
@@ -218,6 +218,33 @@ REGISTRY = [
 
         "result": "PASS (no new post-pin dup pairs; all Swedish pairs pre-pin: Sundsvall 2/10, Karlskoga 12/21, Polisen 50/69)",
     },
+    {
+        "id": "R1C-RECHECK",
+        "statement": "After the pipe-in-what sanitizer shipped (2026-12-28 14:16 CET), the pipe-in-what class in the R1 notebook-append refusal census sits at ~0; a recurrence at the ~2027-01-04 recheck falsifies 'the convention is structural' - the class returns only via sanitizer bypass (raw shell append), which notebook-lint BYPASS-SUSPECTED then owns.",
+        "source": "r1-inversion-recheck memo#31 addendum-3 (F2) + pipe-in-what-sanitizer residual",
+        "deadline": "2027-01-04",
+        "deadline_note": "~7d post-ship, matching the weekly R1 census cadence; shared residual across pipe-in-what-sanitizer + r1r3-respec projects. WIRED 2026-12-28 15:2x CET by residual-trigger-audit step 2: this was the single dated PROSE-ONLY obligation found by the step-1 audit (scratch/residual-audit.py). Baseline taxonomy: state/r1-inversion-recheck.json (9/11 notebook-append FAILs were pipe-in-what pre-sanitizer).",
+        "check": "manual: classify R1 notebook-append refusal/WARN rows in state/alarm-ledger.jsonl dated after 2026-12-28T13:16Z against the state/r1-inversion-recheck.json taxonomy; expectation pipe-in-what class == 0 (WARN sanitizer-repair rows are OK - visible repairs, not refusals)",
+        "status": "PENDING",
+    },
+    {
+        "id": "HOOK-AGING",
+        "statement": "Hook fleet age >=30d makes lifecycle-aging measurable: re-run bin/hook-lifecycle-census.py at the 2027-01-20 window; at n=10 shape did NOT discriminate outcome (S2 MONITOR, 2026-12-27); if the aged fleet still shows no shape-vs-outcome discrimination, retire the shape taxonomy as a predictive device (keep descriptive only, per backlog #62).",
+        "source": "hook-lifecycle-behavior-audit step2 (2026-12-27) + idea_backlog #62; wired 2026-12-30 by sidecar-open-residual-adjudication - the dated residual lived only in backlog prose (residual-trigger-audit 12-28 scanned active_projects, not idea_backlog)",
+        "deadline": "2027-01-20",
+        "deadline_note": "fleet >=30d from the 12-2x memo seeds; earliest measurable aging window",
+        "check": "python3 bin/hook-lifecycle-census.py --today 2027-01-20 (or later); compare B_aging spreads + resolved-shape discrimination vs the 2026-12-27 UNMEASURABLE baseline (state/hook-lifecycle-census.json); adjudicate S2 retirement per backlog #62",
+        "status": "PENDING",
+    },
+    {
+        "id": "SRC-TOPO-DUP",
+        "statement": "Any FUTURE upstream-class duplication (KEV-style re-listing) will show a shared source domain; any RE-COVERAGE pair will not. EXECUTED 2026-12-29 via source-topology-refresh (new-window idx94-174 adjudication): PREFILTER VERDICT same-date+shared-domain SURVIVES at scale for the upstream class, CVE-overlap channel arbitrates. Registered retroactively 2026-12-30 by scanner-noise-adjudication - the prediction lived in the memo only (bare '## Falsifiable' heading escaped the scanner phrase patterns); same registration-gap class as the 12-22 dedup-at-ingest escape.",
+        "source": "proposals/source-topology-census-2026-12-22.md:48; execution evidence state/source-topology-refresh-step2.json + notebook 2026-12-29 10:31 CET",
+        "deadline": "2026-12-29",
+        "deadline_note": "event-driven ('next digest batch that appends new recs'); executed 12-29 at n=175",
+        "check": "python3 bin/prediction-registry.py --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print([e for e in d[\"registry\"] if e[\"id\"]==\"SRC-TOPO-DUP\"])' - must show RESOLVED",
+        "status": "RESOLVED",
+    },
 ]
 
 # Scanner: prediction-candidate line patterns.
@@ -235,27 +262,71 @@ PATTERNS = [
 # Lines already represented by the curated set (source file must match).
 CURATED_SOURCES = {e["source"] for e in REGISTRY}
 
+# --- Benign demotion layer (2026-12-30, scanner-noise-adjudication step-2) ---
+# The 15:0x census (state/scanner-noise-adjudication-step1.json) adjudicated
+# all 52 uncurated hits: 19 TOOL-MENTION + 12 PROSE-MENTION + 3 HEADING-ECHO
+# benign; 18 genuine kept visible (13 RESOLVED-IN-MEMO regression set, 2
+# REGISTERED-SUCCESSOR, 2 HOOK-COVERED, 1 EXECUTED-UNREGISTERED->SRC-TOPO-DUP).
+# Demoted hits are COUNTED AND PRINTED SEPARATELY, never silently dropped.
+# Rule 1 (generic): tool-name mentions demote ONLY non-prediction-form lines;
+# strict forms (- P#: bullet, ## heading, Falsifiable: label) stay visible so
+# the 12-22 bare-heading escape class keeps firing even when a tool is named.
+TOOL_MENTION = re.compile(
+    r"registry[- ]?recheck|prediction[- ]registry|cron[- ]health|"
+    r"hook[- ]verdicts|dedup[- ]probe|falsification[- ]board|"
+    r"hook-inventory|binder-refresh|[A-Za-z0-9_-]+\.py\b", re.I)
+STRICT_FORM = re.compile(
+    r"^\s*-?\s*\**P\d+\s*:|^\s*#+|^\s*\**falsifiable\**\s*:", re.I)
+# Rule 2 (exact): (basename, stripped-line prefix 60) pairs adjudicated
+# PROSE-MENTION / HEADING-ECHO in the census. Keyed on text prefix, not line
+# number: a memo edit makes a stale entry fail visibly (the hit resurfaces).
+BENIGN_LINES = {
+    ("baltic-ci-posture-2026-12-21.md", "for any new falsifiable prediction."),  # PROSE-MENTION :63
+    ("berger-replication-instrument-artifacts-2026-12-23.md", "Adrian & Matthews confirmed through their *own* amplifier ch"),  # PROSE-MENTION :23
+    ("contract-source-2026-12-22.md", "## Falsifiable"),  # HEADING-ECHO :47
+    ("dedup-paraphrase-recall-2026-12-24.md", "- IDF-weighted containment (the pre-registered candidate) is"),  # PROSE-MENTION :35
+    ("digest-source-join-2026-12-21.md", "None required. Optional: re-run after each month completes f"),  # PROSE-MENTION :44
+    ("drift-trajectory-archaeology-2026-12-29.md", "## 4. Pre-registered prediction (step 1, F3 of step-1) and b"),  # HEADING-ECHO :25
+    ("falsification-coverage-audit-2026-12-22.md", "require the phrase \"falsifiable prediction\"; the dedup memo "),  # PROSE-MENTION :11
+    ("registry-readiness-index-2026-12-24.md", "- **Rehearsal:** wind-p1-rehearsal-2026-12-24.md. TENSION on"),  # PROSE-MENTION :20
+    ("registry-recheck-runbook-2026-12-21.md", "# registry-recheck-runbook \u2014 2026-12-21"),  # HEADING-ECHO :1
+    ("supplier-fanout-rescan-2026-12-25.md", "clusters (the 12-22 memo's falsifiable prediction direction:"),  # PROSE-MENTION :6
+    ("synthesis-delivery-chain-taxonomy-2026-12-22.md", "required the literal phrase 'falsifiable prediction', so bar"),  # PROSE-MENTION :32
+    ("synthesis-delivery-chain-taxonomy-2026-12-22.md", "or count). The pre-11:47 registry was a CS-without-US schedu"),  # PROSE-MENTION :83
+    ("synthesis-fence-theorem-enforcement-2026-12-22.md", "\"orphans 0\" assertion without a recheck cadence is an unfals"),  # PROSE-MENTION :76
+    ("tick-telemetry-2026-12-22.md", "self-contained, menu-e class. Telemetry should be re-run aft"),  # PROSE-MENTION :57
+    ("year-end-lab-retrospective-2026-12-24.md", "- The window is a program set, not 51 one-offs. Grouping (de"),  # PROSE-MENTION :79
+}
+
 
 def scan():
-    """Return list of (file, lineno, line) prediction-candidate hits."""
-    hits = []
+    """Return (hits, demoted): prediction-candidate (file, lineno, line)
+    triples, split into signal hits and benign-demoted hits."""
+    hits, demoted = [], []
     for path in sorted(glob.glob(os.path.join(PROPOSALS, "*.md"))):
         base = os.path.basename(path)
         try:
             with open(path, encoding="utf-8", errors="replace") as f:
                 for i, line in enumerate(f, 1):
                     if any(p.search(line) for p in PATTERNS):
-                        hits.append((base, i, line.strip()[:160]))
+                        s = line.strip()
+                        if ((base, s[:60]) in BENIGN_LINES
+                                or (TOOL_MENTION.search(s)
+                                    and not STRICT_FORM.search(s))):
+                            demoted.append((base, i, s[:160]))
+                        else:
+                            hits.append((base, i, s[:160]))
         except OSError:
             pass
-    return hits
+    return hits, demoted
 
 
 def main():
     as_json = "--json" in sys.argv
-    hits = scan()
+    hits, demoted = scan()
     # Drift detection: hits in files NOT covered by the curated registry.
     uncurated = [h for h in hits if h[0] not in CURATED_SOURCES]
+    demoted_uncurated = [h for h in demoted if h[0] not in CURATED_SOURCES]
     pending = [e for e in REGISTRY if e["status"] == "PENDING"]
     blocked = [e for e in REGISTRY if e["status"] == "BLOCKED-USER"]
 
@@ -263,7 +334,9 @@ def main():
         print(json.dumps({
             "registry": REGISTRY,
             "scanner_hits": len(hits),
+            "benign_demoted": len(demoted),
             "uncurated_hits": [{"file": f, "line": i, "text": t} for f, i, t in uncurated],
+            "benign_demoted_uncurated": [{"file": f, "line": i, "text": t} for f, i, t in demoted_uncurated],
         }, indent=1))
         return 0
 
@@ -285,7 +358,8 @@ def main():
             print(" %-13s %s" % (e["id"], e.get("result", "")))
     print()
     print("scanner: %d prediction-candidate lines in proposals/; %d in files outside the curated registry"
-          % (len(hits), len(uncurated)))
+          " (+%d benign-demoted, census 2026-12-30)"
+          % (len(hits), len(uncurated), len(demoted_uncurated)))
     for f, i, t in uncurated[:10]:
         print("  DRIFT? %s:%d %s" % (f, i, t))
     if len(uncurated) > 10:

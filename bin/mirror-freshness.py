@@ -55,6 +55,16 @@ CHECK_DIRS = [
     ('bin', 'bin', '.py'),
     ('proposals', 'proposals', '.md'),
     ('proposals', 'proposals', '.json'),
+    # 2026-12-31 06:4x CET (mirror-drift-scan residual): the repo keeps
+    # ROOT-LEVEL COPIES of tools (mirror rule: root + bin copies). The
+    # root copies sat ungated since ~12-24 and 18 had silently drifted
+    # from live bin/ by 12-31. lsub=bin msub='' compares live bin/*.py
+    # against the repo root. 4th field 'rootopt': root copies are an
+    # OPT-IN subset - a live tool with no root copy is informational
+    # (NO-ROOT-COPY), not a MISSING-IN-MIRROR finding; DRIFTED (both
+    # exist, bytes differ) and ORPHAN (root copy, no live counterpart)
+    # remain findings.
+    ('bin', '', '.py', 'rootopt'),
 ]
 
 
@@ -108,7 +118,9 @@ def main():
     findings = []          # list of (class, path)
     regen = []             # REGEN-TRANSIENT paths (info, rc-neutral)
     per_dir = {}
-    for lsub, msub, suffix in CHECK_DIRS:
+    for entry in CHECK_DIRS:
+        lsub, msub, suffix = entry[:3]
+        rootopt = len(entry) > 3 and entry[3] == 'rootopt'
         live_dir = LIVE / lsub
         mir_dir = MIRROR / msub
         if not live_dir.is_dir():
@@ -116,11 +128,16 @@ def main():
         live_files = sorted(p.name for p in live_dir.iterdir()
                             if p.suffix == suffix and p.is_file())
         matched = 0
+        no_copy = []
         for name in live_files:
             lp = live_dir / name
             mp = mir_dir / name
             if not mp.exists():
-                findings.append(('MISSING-IN-MIRROR', '%s/%s' % (lsub, name)))
+                if rootopt:
+                    # opt-in subset: no root copy is expected, not a defect
+                    no_copy.append(name)
+                else:
+                    findings.append(('MISSING-IN-MIRROR', '%s/%s' % (lsub, name)))
             else:
                 try:
                     lb = lp.read_bytes()
@@ -148,8 +165,15 @@ def main():
         # key must be suffix-qualified: two CHECK_DIRS entries can share
         # one lsub (proposals .md + .json since 2026-12-26); a bare lsub
         # key let the second entry clobber the first in the summary.
-        per_dir['%s%s' % (lsub, suffix)] = {'live': len(live_files),
-                                            'matched': matched}
+        # 2026-12-31: also msub-qualified - ('bin','bin','.py') and
+        # ('bin','','.py') (root copies) would otherwise both key 'bin.py'.
+        _k = '%s%s%s' % (lsub,
+                         '' if msub == lsub else '-' + (msub or 'root'),
+                         suffix)
+        _d = {'live': len(live_files), 'matched': matched}
+        if rootopt and no_copy:
+            _d['no_root_copy'] = len(no_copy)
+        per_dir[_k] = _d
 
     # ---- Pages repo (sweden-vuln-map): dissolved 2026-12-22, checks removed
     # (builder byte-compare + index feed-payload compare are gone with it)

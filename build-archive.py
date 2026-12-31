@@ -3434,18 +3434,48 @@ def main():
                         str(HOME / 'lab-archive' / 'bin' / 'mirror-freshness.py')],
                        capture_output=True, text=True, timeout=60)
         _mf_lines = _mf.stdout.splitlines()
+        # 2026-12-31 06:4x CET fix (mirror-drift-scan residual): the old
+        # wiring collapsed rc!=0 into the summary line only, so per-finding
+        # identity ('DRIFTED bin/x.py' lines mirror-freshness prints) was
+        # lost in the build log and NOTHING reached the alarm ledger.
+        # Evidence: the 06:00 CET build DID flag the build-archive.py
+        # drift (bin.py 117/118) 16 min before the 06:16 audit found it
+        # manually - the gate fired but its output was unobservable.
+        # Now: per-finding lines echoed (capped) + ledger journal,
+        # same pattern as port-surface (wired 2026-12-31 06:0x).
+        _mf_findings = [l for l in _mf_lines
+                        if l.startswith('mirror-freshness: ')
+                        and not l.startswith(('mirror-freshness: clean',
+                                              'mirror-freshness: idle-clean',
+                                              'mirror-freshness: REGEN',
+                                              'mirror-freshness: WARN',
+                                              'mirror-freshness: DRIFT DETECTED'))]
         if _mf.returncode == 0:
             _clean = [l for l in _mf_lines if 'clean' in l]
-            print('mirror-freshness: %s' % (
-                _clean[0].split('clean - ', 1)[-1] if _clean
-                else _mf_lines[0] if _mf_lines else 'clean'))
+            _cleanline = (_clean[0].split('clean - ', 1)[-1] if _clean
+                          else _mf_lines[0] if _mf_lines else 'clean')
+            print('mirror-freshness: %s' % _cleanline)
+            _alarm_ledger('mirror-freshness', 'OK', _cleanline)
         else:
             _det = [l for l in _mf_lines if 'DRIFT DETECTED' in l]
             print('mirror-freshness: WARN %s' % (
                 _det[0].split('DRIFT DETECTED - ', 1)[-1] if _det
                 else (_mf_lines[0] if _mf_lines else 'rc=%d' % _mf.returncode)))
+            for _l in _mf_findings[:10]:
+                print('mirror-freshness: finding %s'
+                      % _l.split('mirror-freshness: ', 1)[-1])
+            _alarm_ledger('mirror-freshness', 'FAIL',
+                          '%d finding(s): %s' % (
+                              len(_mf_findings),
+                              '; '.join(l.split('mirror-freshness: ', 1)[-1]
+                                        for l in _mf_findings[:5])))
     except Exception as _emf:
         print('mirror-freshness: WARN %s' % _emf)
+        try:
+            _alarm_ledger('mirror-freshness', 'WARN',
+                          'wiring exception: %s' % _emf)
+        except Exception:
+            pass
 
     # incident-profile informational line (wired 2026-12-19 ~09:5x CET
     # tick, incident-corpus-archaeology project step 3): reproducible

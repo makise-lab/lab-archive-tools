@@ -31,9 +31,23 @@ CHECKS = [
 FRR_TREND = [sys.executable, os.path.join(BIN, "frr-trend.py")]
 
 
+TIMEOUT_RC = 124  # convention: same code as coreutils `timeout`
+CHECK_TIMEOUT = 280  # seconds per child check
+
 def run(cmd):
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=280)
-    return p.returncode, (p.stdout or "") + (p.stderr or "")
+    """Run a check; return (rc, output). TimeoutExpired is caught and
+    reported as rc=124 with partial output, so a hung child degrades to a
+    loud FAIL line instead of crashing the executor mid-report
+    (hardened 2026-12-24; pre-hardening a >CHECK_TIMEOUT child raised
+    TimeoutExpired out of main(), truncating the EXECUTOR REPORT)."""
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=CHECK_TIMEOUT)
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired as e:
+        out = (e.output or b"") if isinstance(e.output, bytes) else (e.output or "")
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", "replace")
+        return TIMEOUT_RC, out + f"\n[trio-executor] TIMEOUT after {CHECK_TIMEOUT}s: {' '.join(cmd)}"
 
 
 def key_lines(out, keys, cap=6):
@@ -54,7 +68,7 @@ def main():
     results = []
     for name, cmd, keys in CHECKS:
         rc, out = run(cmd)
-        tag = "OK " if rc == 0 else "FAIL"
+        tag = "OK " if rc == 0 else ("TMO " if rc == TIMEOUT_RC else "FAIL")
         print(f"[{tag}] {name}: rc={rc}")
         for l in key_lines(out, keys):
             print(f"    {name} | {l}")

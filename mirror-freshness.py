@@ -10,17 +10,26 @@ observable at every hourly build so staleness cannot recur silently.
 Checks:
   1. live bin/*.py  vs mirror bin/<name>   -> MISSING-IN-MIRROR / DRIFTED
   2. live proposals/*.md vs mirror copy    -> same classes
-  3. live build-dashboard.py + site/dashboard.html feed payload vs the
-     sweden-vuln-map Pages repo copies (builder byte-compare; index
-     payload-compare tolerating timestamp-only churn)
+  3. (removed 2026-12-22: the sweden-vuln-map project was dissolved at
+     user request - Pages builder/index payload checks no longer apply)
   4. mirror unpushed commits (@{u}..HEAD)  -> UNPUSHED
-  5. mirror last-commit age > --stale-hours (default 96) -> STALE
+  5. mirror last-commit age > --stale-hours (default 96) -> STALE only
+     when content findings exist; if content is clean + unpushed=0 the
+     result is 'idle-clean' (STALE-on-quiet fix, gate-fp-audit step 2)
 data/ is excluded by design: aggregates.jsonl is regenerated every
 build, so transient mirror drift there is expected, not a defect.
 
 Exit codes: 0 = clean; 1 = drift/stale/unpushed detected.
 The build wires this as a NON-FATAL informational line (same pattern as
 citation-format / prediction-registry / source-concentration).
+
+2026-12-26 14:0x CET tick fix: REGEN-TRANSIENT class. field-coverage.py
+regenerates proposals/field-coverage-2026-12-17.md with a fresh header
+timestamp every hourly build, so byte-compare vs the mirror flags DRIFTED
+hourly - the same 'transient drift is expected' situation data/ exclusions
+document. A diff confined to lines that differ ONLY in a
+YYYY-MM-DD HH:MM stamp is classified REGEN-TRANSIENT (info line, counted
+matched, rc-neutral). Genuine content drift still classifies DRIFTED.
 
 Usage: mirror-freshness.py [--stale-hours N] [--json]
 """
@@ -37,9 +46,25 @@ LIVE = HOME / 'lab-archive'
 MIRROR = HOME / 'github-staging' / 'lab-archive-tools'
 
 # (live subdir, mirror subdir, file suffix)
+# 2026-12-26 13:2x CET tick: added .json to proposals - the R1 sidecar
+# JSON (actor-roles-draft) drifted 40->49 roles at the 13:03 sidecar-
+# drift-refresh milestone while the gate only watched .md/.py, so the
+# drift was invisible to the hourly build line. Lesson: every file class
+# a milestone ships must be in CHECK_DIRS, not just the prose class.
 CHECK_DIRS = [
     ('bin', 'bin', '.py'),
     ('proposals', 'proposals', '.md'),
+    ('proposals', 'proposals', '.json'),
+    # 2026-12-31 06:4x CET (mirror-drift-scan residual): the repo keeps
+    # ROOT-LEVEL COPIES of tools (mirror rule: root + bin copies). The
+    # root copies sat ungated since ~12-24 and 18 had silently drifted
+    # from live bin/ by 12-31. lsub=bin msub='' compares live bin/*.py
+    # against the repo root. 4th field 'rootopt': root copies are an
+    # OPT-IN subset - a live tool with no root copy is informational
+    # (NO-ROOT-COPY), not a MISSING-IN-MIRROR finding; DRIFTED (both
+    # exist, bytes differ) and ORPHAN (root copy, no live counterpart)
+    # remain findings.
+    ('bin', '', '.py', 'rootopt'),
 ]
 
 
@@ -47,6 +72,33 @@ def git(*args):
     r = subprocess.run(['git', '-C', str(MIRROR)] + list(args),
                        capture_output=True, text=True, timeout=30)
     return r.returncode, r.stdout.strip(), r.stderr.strip()
+
+
+# 2026-12-26 14:0x CET: REGEN-TRANSIENT classifier. True when two texts
+# differ ONLY in lines whose difference is confined to a date-time stamp
+# (YYYY-MM-DD HH:MM or YYYY-MM-DD). Regenerated reports (field-coverage.py
+# header, future similar tools) flip their stamp every build; that is
+# expected churn, not mirror staleness. A stamp-equal-but-content-different
+# pair returns False and classifies DRIFTED as before.
+_STAMP_RE = re.compile(r'\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?')
+
+
+def _stamp_norm(line):
+    return _STAMP_RE.sub('<TS>', line)
+
+
+def regen_only(lb, mb):
+    try:
+        la = lb.decode('utf-8', 'replace').splitlines()
+        lb2 = mb.decode('utf-8', 'replace').splitlines()
+    except Exception:
+        return False
+    if len(la) != len(lb2):
+        return False
+    diff = [i for i in range(len(la)) if la[i] != lb2[i]]
+    if not diff:
+        return False  # identical bytes handled by caller
+    return all(_stamp_norm(la[i]) == _stamp_norm(lb2[i]) for i in diff)
 
 
 def main():
@@ -64,8 +116,11 @@ def main():
         return 1
 
     findings = []          # list of (class, path)
+    regen = []             # REGEN-TRANSIENT paths (info, rc-neutral)
     per_dir = {}
-    for lsub, msub, suffix in CHECK_DIRS:
+    for entry in CHECK_DIRS:
+        lsub, msub, suffix = entry[:3]
+        rootopt = len(entry) > 3 and entry[3] == 'rootopt'
         live_dir = LIVE / lsub
         mir_dir = MIRROR / msub
         if not live_dir.is_dir():
@@ -73,15 +128,30 @@ def main():
         live_files = sorted(p.name for p in live_dir.iterdir()
                             if p.suffix == suffix and p.is_file())
         matched = 0
+        no_copy = []
         for name in live_files:
             lp = live_dir / name
             mp = mir_dir / name
             if not mp.exists():
-                findings.append(('MISSING-IN-MIRROR', '%s/%s' % (lsub, name)))
+                if rootopt:
+                    # opt-in subset: no root copy is expected, not a defect
+                    no_copy.append(name)
+                else:
+                    findings.append(('MISSING-IN-MIRROR', '%s/%s' % (lsub, name)))
             else:
                 try:
-                    if lp.read_bytes() == mp.read_bytes():
+                    lb = lp.read_bytes()
+                    mb = mp.read_bytes()
+                    if lb == mb:
                         matched += 1
+                    elif regen_only(lb, mb):
+                        # 2026-12-26 fix: diff confined to YYYY-MM-DD HH:MM
+                        # stamps = regenerated file (e.g. field-coverage.py
+                        # rewrites its header timestamp every hourly build).
+                        # Expected transient, not a defect - same principle
+                        # as the data/ exclusions above.
+                        matched += 1
+                        regen.append('%s/%s' % (lsub, name))
                     else:
                         findings.append(('DRIFTED', '%s/%s' % (lsub, name)))
                 except OSError as e:
@@ -92,46 +162,21 @@ def main():
                          if p.suffix == suffix and p.is_file()}
             for name in sorted(mir_files - set(live_files)):
                 findings.append(('ORPHAN-IN-MIRROR', '%s/%s' % (msub, name)))
-        per_dir[lsub] = {'live': len(live_files), 'matched': matched}
+        # key must be suffix-qualified: two CHECK_DIRS entries can share
+        # one lsub (proposals .md + .json since 2026-12-26); a bare lsub
+        # key let the second entry clobber the first in the summary.
+        # 2026-12-31: also msub-qualified - ('bin','bin','.py') and
+        # ('bin','','.py') (root copies) would otherwise both key 'bin.py'.
+        _k = '%s%s%s' % (lsub,
+                         '' if msub == lsub else '-' + (msub or 'root'),
+                         suffix)
+        _d = {'live': len(live_files), 'matched': matched}
+        if rootopt and no_copy:
+            _d['no_root_copy'] = len(no_copy)
+        per_dir[_k] = _d
 
-    # ---- Pages repo (sweden-vuln-map): builder copy + index payload
-    PAGES = HOME / 'github-staging' / 'sweden-vuln-map'
-    live_builder = LIVE / 'bin' / 'build-dashboard.py'
-    pages_builder = PAGES / 'bin' / 'build-dashboard.py'
-    if PAGES.is_dir():
-        if pages_builder.exists() and live_builder.exists():
-            try:
-                if live_builder.read_bytes() != pages_builder.read_bytes():
-                    findings.append(('PAGES-BUILDER-DRIFTED',
-                                     'bin/build-dashboard.py'))
-            except OSError as e:
-                findings.append(('UNREADABLE',
-                                 'pages builder (%s)' % e))
-        elif not pages_builder.exists():
-            findings.append(('PAGES-BUILDER-MISSING', 'bin/build-dashboard.py'))
-    # index.html feed payload vs live dashboard.html feed payload
-    # (payload-compare tolerates timestamp-only churn by design)
-    def feed_payload(path):
-        try:
-            txt = path.read_text(encoding='utf-8')
-        except OSError:
-            return None
-        m = re.search(r'<script type="application/json" id="feed-data">(.*?)'
-                      r'</script>', txt, re.S)
-        if not m:
-            return None
-        try:
-            return json.loads(m.group(1).replace('\\u003c', '<'))
-        except ValueError:
-            return 'PARSE-ERR'
-    live_dash = LIVE / 'site' / 'dashboard.html'
-    pages_index = PAGES / 'index.html'
-    if PAGES.is_dir() and pages_index.exists() and live_dash.exists():
-        a, b = feed_payload(live_dash), feed_payload(pages_index)
-        if a is not None and b is not None and a != b:
-            findings.append(('PAGES-INDEX-DRIFTED',
-                             'index.html feed payload differs from '
-                             'site/dashboard.html'))
+    # ---- Pages repo (sweden-vuln-map): dissolved 2026-12-22, checks removed
+    # (builder byte-compare + index feed-payload compare are gone with it)
 
     # unpushed commits
     unpushed = []
@@ -152,9 +197,20 @@ def main():
             age_h = round((time.time() - int(out)) / 3600.0, 1)
         except ValueError:
             pass
+    # STALE-on-quiet fix (gate-fp-audit step 2, 2026-12-22): age alone
+    # is only a defect when there is something to sync. If every content
+    # check matched and unpushed == 0 (findings empty at this point),
+    # the mirror is simply idle between milestones - Pages/mirror pushes
+    # are data-gated by design, so quiet days legitimately age past the
+    # threshold. Suppress STALE and report 'idle-clean' instead. When any
+    # content finding exists, STALE fires exactly as before.
+    idle_clean = False
     if age_h is not None and age_h > stale_hours:
-        findings.append(('STALE', 'last commit %.1fh ago > %dh threshold'
-                         % (age_h, stale_hours)))
+        if findings:
+            findings.append(('STALE', 'last commit %.1fh ago > %dh threshold'
+                             % (age_h, stale_hours)))
+        else:
+            idle_clean = True
 
     total_live = sum(v['live'] for v in per_dir.values())
     total_match = sum(v['matched'] for v in per_dir.values())
@@ -168,15 +224,24 @@ def main():
     if as_json:
         print(json.dumps({'summary': summary, 'per_dir': per_dir,
                           'unpushed': len(unpushed),
-                          'age_hours': age_h,
+                          'age_hours': age_h, 'idle_clean': idle_clean,
+                          'regen_transient': regen,
                           'findings': [{'class': c, 'path': p}
                                        for c, p in findings]},
                          indent=1))
     else:
+        for p in regen:
+            print('mirror-freshness: REGEN-TRANSIENT %s '
+                  '(stamp-only diff vs mirror; regenerated file, expected)' % p)
         if findings:
             for c, p in findings:
                 print('mirror-freshness: %s %s' % (c, p))
             print('mirror-freshness: DRIFT DETECTED - %s' % summary)
+        elif idle_clean:
+            print('mirror-freshness: idle-clean - %s '
+                  '(age %.1fh > %dh but nothing to sync; STALE suppressed '
+                  'per gate-fp-audit 2026-12-22)'
+                  % (summary, age_h, stale_hours))
         else:
             print('mirror-freshness: clean - %s' % summary)
     return 1 if findings else 0

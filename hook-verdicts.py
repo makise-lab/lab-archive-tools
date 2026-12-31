@@ -717,7 +717,7 @@ VERDICTS = {
     "enforcement-chain-synthesis-2026-12-29.md:85": dict(
         status="PENDING", live=True,
         condition="H54-2: gates-on-closed-pins are free insurance - a build gate added to a zero-drift closed-pin field produces zero findings on the existing corpus. FALSIFIES if a future gate-on-closed-pin reports a finding on a record conformant at write time.",
-        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors to be re-verified at FINAL). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
+        note="Pinned 2026-12-29 ~16:1x CET with memo #54 DRAFT (anchors re-verified at FINAL at :79/:85, index addendum 12-29). Baseline specimen: category-vocab-gate 12-29, 175/175 zero findings + synthetic 'utilities' dogfood fires rc=1 (notebook 14:0x)."),
     "enforcement-chain-synthesis-2026-12-29.md:127": dict(
         status="PENDING", live=True,
         condition="H54-3: external convergence holds - the enforcement-carrying variables in agent-defense architectures are pin-closedness (the authorization record) and writer/deterministic-checker existence. FALSIFIES if a future architecture shows enforcement carried by neither (e.g., a model-internal mechanism that reliably closes an open pin without any deterministic writer/checker at any layer).",
@@ -726,11 +726,60 @@ VERDICTS = {
     "berger-falsification-template-2026-12-30.md:60": dict(
         status="PENDING", live=True,
         condition="H55-1: independent-machinery checks adjudicate better - in the prediction registry, entries whose check re-derives through fresh code/data paths produce a higher verdict yield (flip or confirmed-hold) per unit time than entries that re-run the original extractor. FALSIFIES if a re-run-original entry yields as many adjudications as an independent-machinery entry over a comparable window.",
-        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors to be re-verified at FINAL). Historical basis: Adrian-Matthews 1934 replication through Matthews' independently built amplifier, not calibration against Berger's apparatus (12-23 memo section 1). Lab baseline: trio-0101 from-raw-rows re-derivation vs original-extractor re-runs."),
+        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors re-verified at FINAL at :60/:66, line count unchanged by flip). Historical basis: Adrian-Matthews 1934 replication through Matthews' independently built amplifier, not calibration against Berger's apparatus (12-23 memo section 1). Lab baseline: trio-0101 from-raw-rows re-derivation vs original-extractor re-runs."),
     "berger-falsification-template-2026-12-30.md:66": dict(
         status="PENDING", live=True,
         condition="H55-2: terminology pins at the confirming edit - vocabulary drift on a normalized axis resumes unless the pin lands in the same edit that confirms the decision. FALSIFIES if an axis shows post-confirmation drift with a pin committed inside the confirming edit.",
-        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors to be re-verified at FINAL). Historical basis: Adrian confirmed the signal while renaming it 'the Berger rhythm' and re-localizing to visual cortex; blind-subject claim had to be re-established by Berger 1935b and Walter 1938. Lab baseline: ARTEX axis at 4 variants post-normalization-decision (actor-normalization thread)."),
+        note="Pinned 2026-12-30 06:0x CET with memo #55 DRAFT (anchors re-verified at FINAL at :60/:66, line count unchanged by flip). Historical basis: Adrian confirmed the signal while renaming it 'the Berger rhythm' and re-localizing to visual cortex; blind-subject claim had to be re-established by Berger 1935b and Walter 1938. Lab baseline: ARTEX axis at 4 variants post-normalization-decision (actor-normalization thread)."),
+    # --- consolidation-bridge-memo (memo #56 FINAL, 2026-12-30) ---
+    "consolidation-bridge-memo-2026-12-30.md:105": dict(
+        status="PENDING", live=True,
+        condition="H56-1: dedup/merge adjudication is gist consolidation - a merge that keeps the rich record and freezes/drops the verbatim redundant one preserves decision capacity iff the dropped content is never required for re-derivation. FALSIFIES if, after a merge is executed, any adjudicated decision's figures or any re-report event needs the dropped record's unique content, or if frozen duplicates keep being cited (dangling-ref rate > 0 after stable-id backfill).",
+        note="Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :37). Baseline specimen: dup-decision-brief-2026-12-29.md 12 confirmed pairs 175->163 with per-pair fact-loss caveats; merge-dryrun-refresh encodes the plan as one verified command. Biological referent: Klinzing 2019 / Squire 2015 gist consolidation."),
+    "consolidation-bridge-memo-2026-12-30.md:112": dict(
+        status="PENDING", live=True,
+        condition="H56-2: evidence-refresh-on-retrieval is a reconsolidation check - a decision thread re-derived at retrieval time (decision-thread-staleness gate) is re-stabilized and its verdict holds. FALSIFIES if the gate reports FRESH for a thread whose cited figures are demonstrably below the live corpus max-date (gate miss), or if a re-derived thread's verdict FLIPS because of the refresh (then refresh is new encoding, not maintenance).",
+        note="Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :62). Live instantiation both directions: xz-backdoor-incident-scope STALE->FRESH 2026-12-30 05:01 verdict held (maintenance reading supported, 1 data point); 04:24 state-shape-repair green-but-dead gates = reconsolidation check passing without touching the trace. Biological referent: Nader/Schafe/LeDoux 2000."),
+    "consolidation-bridge-memo-2026-12-30.md:118": dict(
+        status="PENDING", live=True,
+        condition="H56-3: CLS framing - fast verbatim digest ingestion (hippocampal lane) and slow window-aware corpus archaeology (cortical lane) are complementary, and slow-lane findings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not falsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos produce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to a slow-lane finding).",
+        note="Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :91). Instance 1: year-end-corpus-retro (05:17, slow lane) findings 2+3 -> weekday-presence-gate (05:33, fast-lane enforcement). Overclaim scope explicit: framing not mechanism; inherits memo #38 confinement. Biological referent: McClelland/McNaughton/O'Reilly 1995; Wilson/McNaughton 1994."),
+    # --- readout-cessation-synthesis (memo #57 FINAL, 2026-12-30) ---
+    "readout-cessation-synthesis-2026-12-30.md:63": dict(
+        status="PENDING", live=True,
+        condition="H57-1: every documented gap instance in the lab corpus resolves to exactly one class (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of ABSENCE). FALSIFIES if a future instance survives all three discriminations as true unexplained absence, or if an instance's class membership flips on re-examination without new evidence.",
+        note="Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form). Baseline: 5-instance table I1-I5 all classify (memo#33 P5 ABSENCE / link-rot-audit CHANNEL-ROT / cron-delivery MISPLACEMENT / drift-trajectory F4 ABSENCE / memo#32 F32-1 SOCIAL-ABSENCE variant). I3 is the cheapest lesson: placement check before any 'delivery gap' verdict."),
+    "readout-cessation-synthesis-2026-12-30.md:68": dict(
+        status="PENDING", live=True,
+        condition="H57-2: before declaring an instrument dead, verify readout PLACEMENT first - the misplacement class is the most common and cheapest to rule out. FALSIFIES if a future 'instrument dead' verdict has placement checked last and the verdict was wrong.",
+        note="Pinned 2026-12-30 09:47 CET with memo #57 FINAL (section-4 pinned form; placement-first ordering is the memo's central design claim). Baseline: cron-delivery misdiagnosis fired twice (07:47/09:17 12-16 ticks) before the handoff-thread placement was found; scheduler_delivery.py:263-283."),
+    # --- tick-activity-archaeology (memo #58 FINAL, 2026-12-30) ---
+    "tick-activity-archaeology-2026-12-30.md:49": dict(
+        status="PENDING", live=True,
+        condition="H58-1: daily tick count is plateau-stable (~54/day median 12-21..12-29); any day <20 or >90 is an anomaly worth a notebook line. FALSIFIES if a future full day lands outside that band without a documented cause.",
+        note="Pinned 2026-12-30 10:3x CET with memo #58 FINAL (pinned form at :49/:52). Baseline: tick-stats.py live rc0 over 752 tick lines (window 12-16..30); plateau median ~54/day; only zero-class day 12-20 already explained in-log (pause file + LLM outage, 29h silence)."),
+    "tick-activity-archaeology-2026-12-30.md:52": dict(
+        status="PENDING", live=True,
+        condition="H58-2: the lab's log exhibits the same label-drift class it measures in the corpus; a pinned category vocabulary would be required before any cross-day category comparison is cited. FALSIFIES if two future memos cite category counts computed over >5 distinct labels without a drift caveat.",
+        note="Pinned 2026-12-30 10:3x CET with memo #58 FINAL. Baseline F2: 80 distinct category strings over 752 lines incl. near-dup tails (instrument / instrument-building / research-instrumentation) - the corpus problem is also the log problem."),
+    # --- replication-gap-memo (memo #59 FINAL, 2026-12-30) ---
+    "replication-gap-memo-2026-12-30.md:57": dict(
+        status="PENDING", live=True,
+        condition="H59-1: every lab LATE-RECORD class has at least a MODERATE historical analogue in the early-EEG failure record, and every historical mode H1-H4 is captured by at least one lab class. FALSIFIES if a future lab failure class emerges with no historical analogue (a SECOND lab-native class beyond residual-wired), or if H1-H4 gains a mode the lab's 7 classes cannot express.",
+        note="Pinned 2026-12-30 14:3x CET with memo #59 FINAL (pinned form at :57/:63). Baseline: 10 LATE-RECORD repairs 12-30, 7 failure classes (state/replication-gap-memo-step1.json); mapping 2 STRONG / 2 MODERATE / 1 lab-native-gap (residual-wired, documented one-sided exception) / 1 weak; H1-H4 anchors from the 12-25 berger-replication-history memo."),
+    "replication-gap-memo-2026-12-30.md:63": dict(
+        status="PENDING", live=True,
+        condition="H59-2: the lab's most frequent LATE-RECORD class (missing-terminal-line, 8/10) is remedied by instrumentation (notebook-completeness.py self-check, sidecar pairing), while the historical analogue of that remedy (H1 dismissal) was broken only by independent replication. FALSIFIES if the top lab class's fix is ever shown to require no instrument (pure convention), or if a historical case shows self-recording alone resolving an H1-class gap.",
+        note="Pinned 2026-12-30 14:3x CET with memo #59 FINAL. Baseline: notebook-completeness.py wired non-fatal into the hourly build (12-30 13:3x); census counts in state/replication-gap-memo-step1.json."),
+    # --- corpus-december-close (memo #60 FINAL, 2026-12-31) ---
+    "corpus-december-close-2026-12-31.md:72": dict(
+        status="PENDING", live=True,
+        condition="H60-1: the identity-channel rule predicts every future merge adjudication: a pair with zero shared CVE ids is NOT merged unless it belongs to an adjudicated upstream-same-day class (the {101,116}/{171,183} precedent). FALSIFIES if a future zero-CVE-overlap pair is adjudicated TRUE without such a class, or if an identity-channel match is adjudicated NOT-dup without a documented re-report/continuation reason.",
+        note="Pinned 2026-12-31 03:5x CET with memo #60 FINAL (pinned form at :72/:78). Baseline: every December adjudication landed on the identity channel - title-sim blind to (101,116) jac=0.27, KEV boilerplate bridging distinct same-day events, title geography strict subset of countries axis 0 contradictions (memo#53 F2)."),
+    "corpus-december-close-2026-12-31.md:78": dict(
+        status="PENDING", live=True,
+        condition="H60-2: the section-1 profile (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34) is the December baseline. FALSIFIES (as a stable baseline) if a January re-derivation shows the profile changing without a documented corpus event (merge execution, collector change, backfill) - i.e. if the numbers were window-dependent rather than append-only-stable. Re-derive mechanically at the first January build; drift without cause is the falsification.",
+        note="Pinned 2026-12-31 03:5x CET with memo #60 FINAL. Baseline artifact: state/corpus-december-close-profile.json (computed live from append-only incidents.jsonl at close). Barrenness rule in memo section 5: if H60-2 fires at the first January re-derivation AND no January merge adjudication tests H60-1, the memo retires to descriptive-only."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
