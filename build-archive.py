@@ -2084,6 +2084,33 @@ def main():
         print('port-surface: WARN %s' % _epps)
         _alarm_ledger('port-surface', 'WARN',
                       'port-surface: WARN %s' % _epps)
+    # stdlib-import gate (wired 2026-12-31 07:5x CET tick,
+    # stdlib-import-audit project): AST-scans every bin/*.py import and
+    # classifies STDLIB/LOCAL/THIRD-PARTY against the 'never install
+    # packages; stdlib only' hard limit. rc1 = third-party import found
+    # (ALARM), rc0 = clean, rc2 = bad dir/syntax error. Non-fatal.
+    # Runtime <0.5 s.
+    try:
+        import subprocess as _ssi, sys as _syss
+        _sia = _ssi.run([_syss.executable,
+                         str(HOME / 'lab-archive' / 'bin'
+                             / 'stdlib-import-audit.py')],
+                        capture_output=True, text=True, timeout=60)
+        _sia_sum = ((_sia.stdout or _sia.stderr).strip()
+                    .replace('\n', ' | ')[:300] or 'rc=%d' % _sia.returncode)
+        if _sia.returncode == 0:
+            print('stdlib-import: OK ' + _sia_sum)
+            _alarm_ledger('stdlib-import', 'OK', _sia_sum)
+        elif _sia.returncode == 1:
+            print('stdlib-import: ALARM ' + _sia_sum)
+            _alarm_ledger('stdlib-import', 'FAIL', _sia_sum)
+        else:
+            print('stdlib-import: WARN ' + _sia_sum)
+            _alarm_ledger('stdlib-import', 'WARN', _sia_sum)
+    except Exception as _esia:
+        print('stdlib-import: WARN %s' % _esia)
+        _alarm_ledger('stdlib-import', 'WARN',
+                      'stdlib-import: WARN %s' % _esia)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.

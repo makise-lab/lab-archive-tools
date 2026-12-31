@@ -780,6 +780,27 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H60-2: the section-1 profile (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34) is the December baseline. FALSIFIES (as a stable baseline) if a January re-derivation shows the profile changing without a documented corpus event (merge execution, collector change, backfill) - i.e. if the numbers were window-dependent rather than append-only-stable. Re-derive mechanically at the first January build; drift without cause is the falsification.",
         note="Pinned 2026-12-31 03:5x CET with memo #60 FINAL. Baseline artifact: state/corpus-december-close-profile.json (computed live from append-only incidents.jsonl at close). Barrenness rule in memo section 5: if H60-2 fires at the first January re-derivation AND no January merge adjudication tests H60-1, the memo retires to descriptive-only."),
+    # --- lashley-distributed-memory (memo #61 FINAL, 2026-12-31) ---
+    "lashley-distributed-memory-2026-12-31.md:107": dict(
+        status="PENDING", live=True,
+        condition="H61-1: merge loss is pair-wise, not count-proportional. FALSIFIES if a future merge batch shows fact-loss tracking the NUMBER of dropped records independent of pair composition (e.g. a batch of adjudicated lossless-subset pairs still losing facts, or per-pair loss magnitude scaling with batch size), or if a count-policy is ever shown to predict loss better than pair-wise adjudication on held-out pairs.",
+        note="Pinned 2026-12-31 07:3x CET with memo #61 FINAL (pinned form at :107/:112). Baseline: step-2 read-only test (state/lashley-step2-2026-12-31.json) - 16 queue-A pairs, 9 lossless subsets / 5 loss / 2 undetermined; loss pair-wise identity-driven, uncorrelated with the 16-drop count; Lashley 1929 mass action fails as policy predictor for the same reason."),
+    "lashley-distributed-memory-2026-12-31.md:15": dict(
+        status="EXTRACTION-FP", live=False,
+        condition="(fragment) positioning-section reference 'H61-1/H61-2' naming the hooks; not self-contained. Real hooks live at :107 and :112."),
+    "lashley-distributed-memory-2026-12-31.md:112": dict(
+        status="PENDING", live=True,
+        condition="H61-2: identity-channel equipotentiality is bounded - no two records are field-equal after normalization, so no merge is field-lossless. FALSIFIES if a future pair is found fully field-equal across ALL normalized fields and its merge is adjudicated LOSSY (contradicting losslessness), or if a field-equal pair is adjudicated NOT-dup without a documented re-report/continuation reason.",
+        note="Pinned 2026-12-31 07:3x CET with memo #61 FINAL. Baseline: step-2 found 0 field-equal pairs in queue A; 6 CVE-identical pairs all differ in title/summary/source - identity channel arbitrates, never interchangeable (Lashley area-striata specialization exception maps onto the identity channel, M3)."),
+    # --- hm-lesion-attribution (memo #62 FINAL, 2026-12-31) ---
+    "hm-lesion-attribution-2026-12-31.md:102": dict(
+        status="PENDING", live=True,
+        condition="H62-1: the 1957 attribution caution was correct for this corpus - merge adjudication is resolved by content-identity evidence (CVE sets, unique-fact inventory, keep-rich direction), never by record-count policy. FALSIFIES if a future merge batch is executed on a count/size/similarity policy and its adjudicated outcomes show the identity-channel rule was NOT needed (e.g. a count-policy batch with zero mis-adjudications against pair-wise re-audit), or if an identity-channel adjudication is later shown to have been decided by surface similarity in practice.",
+        note="Pinned 2026-12-31 08:3x CET with memo #62 FINAL. Inherits memo#61 M1 (count-policy fails as predictor); adds direction evidence - H62-2 probe shows loss sides follow richness, not date (state/hm-lesion-attribution-2026-12-31.json). Scoville-Milner 1957 caution: complex lesion -> conclude only what dissociation supports."),
+    "hm-lesion-attribution-2026-12-31.md:110": dict(
+        status="PENDING", live=True,
+        condition="H62-2: the Ribot temporal gradient has no corpus counterpart; the resistance axis is citation/anchoring, not age. PINNED at FINAL with verdict FAILS-as-predictor + informative inversion. FALSIFIES if a future merge batch shows fact-loss side tracking record AGE independent of richness (older-side losses systematically exceeding newer-side across >=5 new loss pairs), or if the citation-anchor axis is shown NOT to decay under appends (positional ref stability 100% across a reorder).",
+        note="Pinned 2026-12-31 08:3x CET with memo #62 FINAL. Step-2 probe (read-only): 3/5 LOSS pairs on OLDER side, 2/5 same-date ties; temporal axis fails; citation anchor is the trace-strength axis (83% positional rec-NN refs disturbed by pending merges, memo#6; title-anchor orphans 38->15)."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
