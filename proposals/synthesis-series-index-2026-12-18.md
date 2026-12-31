@@ -961,3 +961,19 @@ Addendum 2026-12-31 11:0x CET (memo #65 quartet-adjudication-rubric DRAFT->FINAL
   :83/:97; verdicts in hook-verdicts.py (227/227 gate rc0, 0 missing/0
   orphan, anchor-check OK); index roster row present (this line); mirror
   synced. Project CLOSED. Feeds dup-pair-merge-decision + CONSOL-MERGE.
+
+Addendum 2026-12-31 13:3x CET (memo #66 lab-first-month-review DRAFT->FINAL):
+- 2026-12-31: lab-first-month-review-2026-12-31.md — memo #66 (FINAL,
+  menu-b, multi-tick seeded 13:0x, steps 1-3 closed). 'The Lab's First 23
+  Days' — data-backed retrospective of the lab's entire existence (corpus
+  0->200 in 23 days, notebook 0->1524 lines, memo series #1->#66, 123 bin
+  tools, gate stack 24 labels/20 classes, registry 22 entries). Trajectory
+  table 7 surfaces tool-verified; findings F1-F4 (instrumentation-dominated
+  growth + 5/5 hard-limit coverage; H60-2 alarm->adjudicate->re-pin first
+  real firing benign; quartet+ rubric densest-day program; date-gated
+  cadence with trio preflighted). H66-1 RE-DERIVABILITY + H66-2 ACCRETION
+  COVERAGE adjudicated SUPPORTED at step-3 and pinned at :77/:88;
+  verdicts in hook-verdicts.py (229/229 gate rc0, 0 missing/0 orphan,
+  anchor-check v3.3 OK); index roster row present (this line); mirror
+  synced. Project CLOSED. The growth trajectory IS the story: the
+  retrospective is only possible because the corpus is 23 days old.

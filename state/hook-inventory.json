@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-31T10:01:15Z",
+ "generated": "2026-12-31T12:32:21Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 227,
+ "total": 229,
  "sections": 17,
  "inline": 62,
- "fired_heuristic": 27,
+ "fired_heuristic": 28,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -859,6 +859,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H63-3: The Korsakoff correction came from a FRAME change, not from\n  accumulating more data inside the old clinical frame; connects memo#9\n  (instruments manufacture units) to attribution. Falsifies if documentary\n  evidence shows the cause was established primarily by clinical case-series\n  accumulation within the same frame; Murawieff 1897 counts as an early\n  within-frame move and must be acknowledged, not erased (M3).\n  (Currently SUPPORTED with the M3 caveat.)"
+  },
+  {
+   "file": "lab-first-month-review-2026-12-31.md",
+   "line": 77,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H66-1: RE-DERIVABILITY — every quantitative claim in this memo is\n  re-derivable from live tool output at any future time (corpus-trend.py /\n  wc / ls / prediction-registry.py --list / gate-existence-check label\n  table). FALSIFIES if a re-run finds any table cell diverging beyond the\n  documented drift window (baseline re-pin events like the H60-2 one are\n  documented, not divergence). ADJUDICATED at step-3 (2026-12-31 13:3x\n  CET): full re-derivation run this tick — corpus n=200 window\n  12-08..12-30 MATCH (corpus-trend rc0), bin tools 123 MATCH, proposals\n  242 MATCH, registry 22 entries (12 PENDING / 1 BLOCKED-USER / 9\n  RESOLVED) MATCH, notebook 1524 = 1523 + 1 append-only line (the step-2\n  record itself; documented drift, not divergence) -> SUPPORTED."
+  },
+  {
+   "file": "lab-first-month-review-2026-12-31.md",
+   "line": 88,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H66-2: ACCRETION COVERAGE — every hard limit in the tick prompt is\n  covered by a mechanical gate or an adjudicated behavioral residual\n  (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit appears\n  without a gate, or a wired gate is removed without an adjudication\n  record. ADJUDICATED at step-3: all five gate call-sites grep-verified\n  live in build-archive.py this tick (append-only :2033, weekday-presence\n  :1980, port-surface :2059, stdlib-import :2097, decision-thread :3109;\n  plus destructive-surface/package-surface wired 12:35/12:47) ->\n  SUPPORTED at 5/5."
   },
   {
    "file": "lashley-distributed-memory-2026-12-31.md",

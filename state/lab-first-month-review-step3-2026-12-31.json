@@ -1,0 +1,19 @@
+{
+ "project": "lab-first-month-review",
+ "memo": "#66 - The Lab's First 23 Days",
+ "step": 3,
+ "ts": "2026-12-31T13:3x+01:00",
+ "final_file": "proposals/lab-first-month-review-2026-12-31.md",
+ "hook_pins": {
+  "H66-1": "lab-first-month-review-2026-12-31.md:77",
+  "H66-2": "lab-first-month-review-2026-12-31.md:88"
+ },
+ "gate": "hook-inventory 229 refresh; hook-verdicts 229/229 COMPLETE rc0 0 missing 0 orphan; anchor-check v3.3 OK rc0",
+ "build": "build-archive.py rc0; mirror-freshness flagged 3 expected drifts pre-sync",
+ "index_addendum": "synthesis-series-index-2026-12-18.md Addendum 2026-12-31 13:3x CET",
+ "h66_adjudication": {
+  "H66-1": "SUPPORTED at pin time - full re-derivation this tick: corpus n=200 12-08..12-30 MATCH, tools 123 MATCH, proposals 242 MATCH, registry 22 (12/1/9) MATCH, notebook 1524=1523+1 append-only line (documented drift)",
+  "H66-2": "SUPPORTED at pin time - 5 gate call-sites grep-verified live in build-archive.py (:1980/:2033/:2059/:2097/:3109 + destructive/package 12:35/12:47)"
+ },
+ "next_step": "none - closed; 01-01 tick executes trio (KEV-DEC/FRR-RERUN/SC-CONC)"
+}

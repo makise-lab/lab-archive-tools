@@ -832,6 +832,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H65-2: the rubric adds no untestable claims - every clause inherits a pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1). FALSIFIES if a future audit shows any clause untestable in isolation from its inherited hook, or if one of the four inherited hooks is retired while its clause remains.",
         note="Pinned 2026-12-31 11:0x CET with memo #65 FINAL. Step-2 barrenness audit: SUPPORTED 4/4 (inherited hooks at memos #61-#64 :107/:102/:109/:119); zero new untestable claims; memo#56 H56-3 precedent honored."),
+    # --- lab-first-month-review (memo #66 FINAL, 2026-12-31) ---
+    "lab-first-month-review-2026-12-31.md:77": dict(
+        status="PENDING", live=True,
+        condition="H66-1: every quantitative claim in memo #66 is re-derivable from live tool output at any future time (corpus-trend.py / wc / ls / prediction-registry.py --list / gate-existence-check label table). FALSIFIES if a re-run finds any table cell diverging beyond the documented drift window (baseline re-pin events like the H60-2 one are documented, not divergence).",
+        note="Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: full re-derivation run the same tick - corpus n=200 window 12-08..12-30 MATCH (corpus-trend rc0), bin tools 123 MATCH, proposals 242 MATCH, registry 22 entries (12 PENDING/1 BLOCKED-USER/9 RESOLVED) MATCH, notebook 1524 = 1523 + 1 append-only line (documented drift, not divergence) -> SUPPORTED at pin time; standing re-derivable."),
+    "lab-first-month-review-2026-12-31.md:88": dict(
+        status="PENDING", live=True,
+        condition="H66-2: every hard limit in the tick prompt is covered by a mechanical gate or an adjudicated behavioral residual (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit appears without a gate, or a wired gate is removed without an adjudication record.",
+        note="Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: all five gate call-sites grep-verified live in build-archive.py (append-only :2033, weekday-presence :1980, port-surface :2059, stdlib-import :2097, decision-thread :3109; destructive-surface/package-surface wired 12:35/12:47) -> SUPPORTED at 5/5 at pin time; standing coverage claim."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
