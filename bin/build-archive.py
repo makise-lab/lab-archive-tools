@@ -3137,6 +3137,27 @@ def main():
         _alarm_ledger('decision-thread-staleness', 'WARN',
                       'decision-thread-staleness: WARN %s' % _edts)
 
+    # destructive-surface-check gate (wired 2026-12-31 12:2x CET tick,
+    # project hard-limit-gate-coverage-audit step 2): proxy for the
+    # no-destructive-commands hard limit - persistent-path roster with
+    # raise-only size floors; rm/empty/truncation of a roster path
+    # alarms within the hour. Non-fatal, same lint-gate pattern.
+    try:
+        import subprocess as _spds
+        import sys as _syss
+        _jds = _spds.run([_syss.executable,
+                          str(HOME / 'lab-archive' / 'bin' /
+                              'destructive-surface-check.py')],
+                         capture_output=True, text=True, timeout=60)
+        for _lnds in (_jds.stdout or '').splitlines():
+            if _lnds.startswith('destructive-surface-check:'):
+                print(_lnds)
+                _alarm_ledger_auto('destructive-surface-check', _lnds)
+    except Exception as _eds:
+        print('destructive-surface-check: WARN %s' % _eds)
+        _alarm_ledger('destructive-surface-check', 'WARN',
+                      'destructive-surface-check: WARN %s' % _eds)
+
     # changelog page render (wired 2026-12-21 15:0x CET tick, project
     # tier3-changelog-about step 2): site/changelog.html is a derived view of
     # the append-only lab journal. Non-fatal, same lint-gate pattern.

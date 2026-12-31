@@ -90,6 +90,9 @@ def main():
                                   ['--selftest']))
     results.append(drill_selftest('contract-matrix-gate',
                                   'contract-matrix-gate.py', ['--selftest']))
+    results.append(drill_selftest('destructive-surface-check',
+                                  'destructive-surface-check.py',
+                                  ['--selftest']))
 
     # --- fixture drills (verified alarm semantics 15:0x inventory) ---
     # state-lint takes --state PATH; call constructed manually below.
