@@ -1,0 +1,77 @@
+{
+ "project": "grandmother-cell-identity-memo",
+ "step": "step-2 DRAFT + read-only probes",
+ "ts": "2026-12-31T14:0x CET",
+ "corpus_n": 200,
+ "memo_draft": "proposals/synthesis-grandmother-cell-identity-2026-12-31.md",
+ "probes_promoted": [
+  "h67-probe.py",
+  "h67-probe2.py",
+  "h67-probe3.py",
+  "h67-probe4.py",
+  "h67-probe5.py",
+  "h67-probe6.py",
+  "h67-probe7.py",
+  "h67-probe8.py"
+ ],
+ "H67_1": {
+  "verdict": "SUPPORTED with 1 documented exception",
+  "pairs_profiled": 15,
+  "support_ge2": 14,
+  "falsifier_instance": "(161,172) category-only, support=1",
+  "note": "the falsifier pair is the brief's Section-B pending item, independently withheld by the containment probe"
+ },
+ "H67_2": {
+  "verdict": "FALSIFIER DOES NOT HOLD",
+  "zero_anchor_records": "42/200 (21.0%)",
+  "no_actors_no_cve": "69/200 (34.5%)",
+  "label_reified_strict": "25/200 (12.5%)",
+  "label_reified_idx": [
+   0,
+   1,
+   10,
+   20,
+   35,
+   42,
+   44,
+   45,
+   50,
+   51,
+   54,
+   55,
+   58,
+   59,
+   75,
+   96,
+   109,
+   111,
+   113,
+   118,
+   123,
+   128,
+   167,
+   180,
+   199
+  ],
+  "class": "Swedish municipal + single-country government items dominate"
+ },
+ "H67_3": {
+  "verdict": "NOT BARREN - one operational payload (see new_finding)"
+ },
+ "new_finding": {
+  "title": "URL axis finds a duplicate the containment probe is structurally blind to",
+  "shared_urls": "34/238 (14.3%)",
+  "same_url_pairs": 93,
+  "digest_or_kev_fanout": "21/34 shared URLs (61.8%), 83.9% of pairs",
+  "single_article_candidates": 5,
+  "prior_cycle_adjudicated": [
+   "(96,109)",
+   "(132,142)",
+   "(112,113)",
+   "(126,136)"
+  ],
+  "UNADJUDICATED": "(177,191) Norrkopings kommun 2026-12-29, same SVT URL, containment 0.406 < 0.60 threshold",
+  "action": "add to dup-decision brief as pending item; merge by summary (fact-loss both directions)"
+ },
+ "next_step": "step-3 FINAL: confirm memo numbering vs series index, wire URL-axis probe into build or park with rationale, hook pins, mirror sync"
+}
