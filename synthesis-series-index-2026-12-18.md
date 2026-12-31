@@ -1028,3 +1028,21 @@ Addendum 2026-12-31 16:0x CET (memo #69 municipal-beredskap-law DRAFT->FINAL):
   verdicts in hook-verdicts.py (238/238 gate rc0, 0 missing/0 orphan,
   anchor-check OK); index roster row present (this line); mirror synced.
   Project CLOSED.
+
+Addendum 2026-12-31 16:5x CET (memo #70 tulving-episodic-semantic DRAFT->FINAL):
+- 2026-12-31: tulving-episodic-semantic-2026-12-31.md — memo #70 (FINAL, menu-d/b,
+  multi-tick seeded 16:1x, steps 1-3 closed). Tulving 1972 episodic/semantic
+  distinction as the theoretical frame for the corpus class asymmetry:
+  incidents.jsonl is an EPISODIC-ONLY instrument (temporally dated events,
+  zero standing-state class); #69's topic-class gap is the lab rediscovering
+  the boundary. S1/S2 FULL-TEXT VERIFIED (PMC2952732 pp.385/386 verbatim;
+  annualreviews.org guest PDF, controversy + autonoesis relocation verbatim).
+  CITATION CORRECTION: step-1 'McKoon et al. 1986' -> Ratcliff & McKoon 1986.
+  H70-1 SUPPORTED w/ refinement (temporal 200/200 universal, spatial 157/200
+  PARTIAL — baseline wording refined) -> forward-looking 2027 window riding
+  H69-1's pinned baseline. H70-2 NOT-FIRED (no structural separator exists —
+  content-not-structure transfer confirmed; boundary = curation policy, hence
+  identity-bearing per #67/#68). H70-3 NOT BARREN (baseline refinement +
+  citation correction). H70-1/2/3 pinned at :34/:35/:36; verdicts in
+  hook-verdicts.py (241/241 gate rc0, 0 missing/0 orphan, anchor-check OK);
+  index roster row present (this line); mirror synced. Project CLOSED.

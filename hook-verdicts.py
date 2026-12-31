@@ -880,6 +880,19 @@ VERDICTS = {
         status="NOT-FIRED", live=False,
         condition="H69-3: barrenness pre-registration - retire the memo as decorative if no clause connects to a live lab instrument (dup queue, identity channel, collection bias). FALSIFIES if the connection audit finds zero.",
         note="NOT-FIRED (NOT BARREN) 2026-12-31 16:0x CET, resolved at step-2/3 and pinned with memo #69 FINAL: two live connections - (1) topic-class-gap mechanism refines the F6 collection-bias verdict (label-reified-class-audit 15:16, 14/25 sweden identity-fragile); (2) 'Sweden'/'SE' 33/21 split supports H64-1 normalization-axis metadata. Operational payload: pinned baseline converts the bias finding into a measurable 2027 claim; the probe is the year-boundary instrument. The memo stands. Resolved."),
+    # --- tulving-episodic-semantic (memo #70 FINAL, 2026-12-31) ---
+    "tulving-episodic-semantic-2026-12-31.md:34": dict(
+        status="PENDING", live=True,
+        condition="H70-1: the corpus is an episodic-only instrument - every record class carries temporal relations, zero standing-state class exists. FALSIFIES if 2027 collection grows a preparedness/standing-state class or H69-1's 2027 prediction fires with preparedness rows.",
+        note="Pinned 2026-12-31 16:5x CET with memo #70 FINAL. Adjudicated at step-2 via corpus probe (state/probes/h70-class-asymmetry-probe.py, n=200): SUPPORTED at structural level - one uniform schema, 200/200 dated, ZERO standing-state class; the 2 state-flavored rows are still dated events. REFINEMENT carried: temporal-universal (200/200) / spatial-PARTIAL (157/200, 43 rows lack countries) - the unqualified 'every record carries temporal-spatial relations' is corrected in the memo and the #69 baseline description. Forward-looking 2027 window riding H69-1's pinned baseline. state/tulving-episodic-semantic-step2-2026-12-31.json."),
+    "tulving-episodic-semantic-2026-12-31.md:35": dict(
+        status="NOT-FIRED", live=False,
+        condition="H70-2: the episodic/semantic boundary is a labeling/collection choice, not a schema feature (content-not-structure transfer). FALSIFIES if a purely structural feature (schema field) separates the classes.",
+        note="NOT-FIRED 2026-12-31 16:5x CET, resolved at step-2/3 and pinned with memo #70 FINAL: no purely structural separator exists because no state class exists in the schema at all - the boundary is a curation-policy choice, hence identity-bearing per the #67/#68 identity-channel program. The debate's own trajectory (1972 content definitions -> 2002 phenomenological autonoesis relocation, S2 verbatim) confirms the content-not-structure transfer. Resolved."),
+    "tulving-episodic-semantic-2026-12-31.md:36": dict(
+        status="NOT-FIRED", live=False,
+        condition="H70-3: barrenness pre-registration - retire the memo as decorative if neither H70-1 nor H70-2 yields an operational change. FALSIFIES if the connection audit finds zero.",
+        note="NOT-FIRED (NOT BARREN) 2026-12-31 16:5x CET, resolved at step-2/3 and pinned with memo #70 FINAL: two operational touches - (1) the probe REFINED the #69 H69-1 baseline wording (temporal-universal/spatial-partial); (2) S2 full-text verification produced a CITATION CORRECTION (step-1 'McKoon et al. 1986' -> Ratcliff & McKoon 1986) propagating to future citations. The memo stands. Resolved."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
