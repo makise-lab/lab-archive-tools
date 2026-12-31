@@ -1,0 +1,33 @@
+{
+ "project": "trio-0101-postedit-resweep",
+ "ts": "2026-12-31T03:19:00+01:00",
+ "anchors": {
+  "R4.1 KEV-DEC": 1,
+  "R4.2 FRR-RERUN": 1,
+  "R4.3 SC-CONC": 1,
+  "R4.4a hook:58": 1,
+  "R4.4b hook:61": 1,
+  "R4.4c hook:64": 1
+ },
+ "anchors_verdict": "ALL 6 UNIQUE vs live files post-12-30-edits; registry diff bak-20261230T1516->live = demotion layer L264+ only, curated table untouched",
+ "tools_rc0": [
+  "prediction-registry.py",
+  "hook-verdicts.py",
+  "registry-recheck.py"
+ ],
+ "executor_rerun": {
+  "rc": "4/4 green",
+  "kev_dec_2026_12": 57,
+  "sc_conc_hhi": 0.019,
+  "sc_conc_domains": 124,
+  "frr_new_rows": 0,
+  "frr_trend": "SE3/down 12/12 +0.62/mo intact"
+ },
+ "vacuity_precheck": {
+  "corpus_n": 189,
+  "in_window_1218_0101": 131,
+  "post_baseline_ge_1223": 79,
+  "verdict": "VACUOUS branch cannot fire (79x margin)"
+ },
+ "verdict": "01-01 surface = R4 manual flips + R5 closeout only; R4 kit valid AS WRITTEN; only live dependency = R0 KEV job success tomorrow"
+}
