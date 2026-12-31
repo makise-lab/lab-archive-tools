@@ -253,3 +253,32 @@ Apply R4.4 hook flips in the SAME edit pass as the matching R4.x registry flip
 (each registry branch names its hook outcome), then verify both tools rc0.
 Do NOT flip ahead of the R1-R3 adjudications — the kit pre-writes the text,
 the executor day supplies <V> and picks the branch.
+
+## Addendum 2026-12-31 03:2x CET — POST-EDIT SURFACE RESWEEP (trio-0101-postedit-resweep)
+
+The 12-30 afternoon edits (prediction-registry.py 14:16/15:16 scanner
+demotion layer; hook-verdicts.py 13:32) postdate both the 06:4x R4 kit
+verification and the 04:4x full-executor rehearsal. Resweep read-only
+03:16-03:18 CET 12-31:
+
+1. R4 ANCHORS: all 6 old_strings (R4.1-R4.3 registry check+status pairs,
+   R4.4a-c hook keys) re-verified UNIQUE against live files. The registry
+   diff bak-20261230T1516 -> live confirms the edit added ONLY the benign
+   demotion layer at L264+; curated-table anchors untouched. prediction-
+   registry / hook-verdicts / registry-recheck all rc0 post-edit.
+2. FULL EXECUTOR RERUN: trio-executor.py 4/4 rc0. KEV-DEC Dec-2026 = 57
+   (D-2 baseline reproduced exactly, monotonic). SC-CONC HHI 0.0190 / 124
+   domains = matches the 12-30 12:18 preflight; D-2 anchor 0.0194 stands;
+   verdict remains gated on the 01-01 fresh window per runbook. FRR-RERUN:
+   backfill dedup stable (0 new, 2026-12 correctly gated out), frr-trend
+   regression intact (SE3/down 12/12 +0.62/mo).
+3. SC-CONC VACUITY PRE-CHECK: incidents corpus n=189 (max date 12-30);
+   131 records dated inside window 2026-12-18..2027-01-01, of which 79
+   post-baseline (>=12-23). The >=1 post-baseline-record gate is satisfied
+   with 79x margin -> the VACUOUS branch cannot fire tomorrow even on a
+   quiet digest day.
+
+VERDICT: the 01-01 surface is STILL R4 manual flips + R5 closeout only.
+The R4 kit is valid AS WRITTEN; no kit amendment needed. R0 item 1
+(KEV job last-success on 12-31 or 01-01) remains the only live dependency,
+adjudicated by the 09:00 CET KEV job tomorrow.
