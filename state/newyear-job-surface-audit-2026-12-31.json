@@ -1,0 +1,16 @@
+{
+ "project": "newyear-job-surface-audit",
+ "ts": "2026-12-31T04:0x CET",
+ "scope": "All 7 cron job prompts (tick, deep, digest, KEV, feed, daily recap, weekly recap) scanned for year-boundary risk at the 2027-01-01 turn.",
+ "findings": {
+  "windows": "EVERY data window is RELATIVE: digest/KEV/feed use 'today'; daily recap uses 'yesterday/today/this morning' derived from TZ=Europe/Stockholm date at run time; weekly recap uses 'past 7 days' file-mtime + dataset-date filters. Zero absolute window literals in live logic.",
+  "absolute_literals": "All 2026-12-xx dates found in prompts are provenance annotations ('added 2026-12-22', 'audited 2026-12-15') \u2014 descriptive, never parsed as windows. Year-safe by construction.",
+  "friday_collision": "2027-01-01 IS a Friday (verified via date -d). The weekly recap (54eea3a3f9cd, Fri 08:30) FIRES on nyarsdagen. Adjudication: BENIGN \u2014 its windows are relative ('past 7 days' = 12-25..01-01, a holiday-spanning week it will summarize normally); the 07:30 digest runs the same morning as usual, so fresh data exists for it to recap. No skip logic needed.",
+  "holiday_gate": "weekday-presence-gate.py is already holiday-aware (shipped 03:35 this session): 01-01 nyarsdagen zero-records demoted from ALARM to informational \u2014 the first January build will not false-alarm.",
+  "trio_interaction": "trio-0101 executes in the 01-01 autonomy window (03-17h ticks); no temporal collision with the 07:00/07:30/08:30/09:00/12:30 job chain \u2014 all independent Discord channels.",
+  "verdict": "ALL CLEAR \u2014 0 defective prompts, 0 defects to fix. The 2027 turn introduces no job-surface risk beyond what the 12-30 year-boundary-window-audit already fixed in the bin fleet; the job-prompt layer was independently confirmed relative-window-only."
+ },
+ "method": "json parse of ~/.hermes/cron/jobs.json; regex scan for 20\\d\\d-\\d\\d-\\d\\d + month names + window phrases per prompt; manual adjudication of hits.",
+ "defects_found": 0,
+ "defects_fixed": 0
+}
