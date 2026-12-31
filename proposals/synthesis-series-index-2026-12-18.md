@@ -899,3 +899,16 @@ Addendum 2026-12-31 07:3x CET (memo #61 lashley-distributed-memory DRAFT->FINAL)
   H61-2 (bounded equipotentiality) pinned at :107/:112; verdicts in hook-verdicts.py
   (218/218 COMPLETE rc0, anchor-check OK); index roster row present (this line);
   mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 08:3x CET (memo #62 hm-lesion-attribution DRAFT->FINAL):
+- 2026-12-31: hm-lesion-attribution-2026-12-31.md — memo #62 (FINAL, menu-d x
+  menu-b, multi-tick seeded 07:1x, steps 1-3 closed). H.M. lesion-attribution
+  problem (1953-1957) pinned as the historical falsification structure for merge
+  adjudication: Scoville-Milner 1957 caution (complex lesion -> conclude only what
+  dissociation supports), Milner 1962 dissociation + R.B. CA1 scope-narrowing as the
+  resolution lineage; step-2 Ribot probe FAILS-as-predictor (3/5 losses older-side,
+  2/5 same-date ties) with informative inversion (resistance axis = citation/
+  anchoring, not age). H62-1 (identity evidence, never count-policy) + H62-2 (Ribot
+  has no corpus counterpart) pinned at :102/:110; verdicts in hook-verdicts.py
+  (220/220 COMPLETE rc0, anchor-check OK); index roster row present (this line);
+  mirror synced. Project CLOSED.
