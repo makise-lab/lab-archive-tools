@@ -1,0 +1,359 @@
+{
+ "project": "lashley-distributed-memory-memo",
+ "step": 2,
+ "mode": "READ-ONLY test vs adjudicated dup-pair data",
+ "corpus_n": 189,
+ "queue_a_pairs": 16,
+ "M1_test": {
+  "question": "Is merge fact-loss proportional to COUNT removed (mass action), or identity/subset-driven?",
+  "loss_pairs": 5,
+  "lossless_pairs": 9,
+  "direction_undetermined": 2,
+  "loss_detail": [
+   {
+    "pair": [
+     49,
+     68
+    ],
+    "caveat": "LOSS:2-unique-facts"
+   },
+   {
+    "pair": [
+     92,
+     149
+    ],
+    "caveat": "LOSS:framing"
+   },
+   {
+    "pair": [
+     141,
+     148
+    ],
+    "caveat": "LOSS:minor-attribution"
+   },
+   {
+    "pair": [
+     173,
+     184
+    ],
+    "caveat": "LOSS:minor-details"
+   },
+   {
+    "pair": [
+     171,
+     183
+    ],
+    "caveat": "LOSS:minor-vendor-detail"
+   }
+  ],
+  "verdict": "MASS-ACTION ANALOGY FAILS as a policy predictor: fact-loss is not proportional to count removed - it is pair-wise and identity-driven (subset relation + which unique facts the dropped record carries). 11/16 pairs are lossless subsets irrespective of the 16-drop policy total; the 5 loss pairs lose 1-2 SPECIFIC facts each (jaktregister emails, SecurityIntel attribution, vendor detail), uncorrelated with record size. H61-1 direction CONFIRMED as testable: merge decisions must be pair-by-pair, never policy-driven on count alone."
+ },
+ "M2_test": {
+  "question": "Does any queue-A pair become fully field-equal after normalization (equipotential traces)?",
+  "field_equal_pairs": [],
+  "cve_identical_pairs": [
+   [
+    12,
+    22
+   ],
+   [
+    115,
+    139
+   ],
+   [
+    24,
+    83
+   ],
+   [
+    92,
+    149
+   ],
+   [
+    101,
+    116
+   ],
+   [
+    171,
+    183
+   ]
+  ],
+  "title_equal_pairs": [],
+  "verdict": "ZERO queue-A pairs fully field-equal after normalization - even the CVE-identical pairs ({101,116} identical 2-CVE set, {171,183} identical 3-CVE set) differ in summary/source fields. Equipotentiality holds only WITHIN the identity channel (cve_ids) as a merge ARBITER, never as full interchangeability: H61-2 does not fire; identity-differentiation claim SURVIVES. Merge is lossless only in the subset sense, never the field-equal sense."
+ },
+ "per_pair": [
+  {
+   "pair": [
+    0,
+    10
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries",
+    "date",
+    "sector"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    1,
+    9
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries",
+    "date"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    11,
+    20
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "date"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    12,
+    22
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "cve_ids",
+    "date",
+    "sector"
+   ],
+   "cve_overlap": [
+    "CVE-2026-142748"
+   ],
+   "cve_identical": true,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    100,
+    112
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "direction-set-at-execution"
+  },
+  {
+   "pair": [
+    115,
+    139
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries"
+   ],
+   "cve_overlap": [
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-156441",
+    "CVE-2026-156442"
+   ],
+   "cve_identical": true,
+   "title_eq": false,
+   "caveat": "direction-set-at-execution"
+  },
+  {
+   "pair": [
+    24,
+    83
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "cve_ids",
+    "date"
+   ],
+   "cve_overlap": [
+    "CVE-2026-131524"
+   ],
+   "cve_identical": true,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    49,
+    68
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries",
+    "date"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "LOSS:2-unique-facts"
+  },
+  {
+   "pair": [
+    92,
+    149
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "cve_ids"
+   ],
+   "cve_overlap": [
+    "CVE-2026-145459"
+   ],
+   "cve_identical": true,
+   "title_eq": false,
+   "caveat": "LOSS:framing"
+  },
+  {
+   "pair": [
+    121,
+    134
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries",
+    "date",
+    "sector"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    141,
+    148
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "actors",
+    "category",
+    "sector"
+   ],
+   "cve_overlap": [
+    "CVE-2026-107101"
+   ],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "LOSS:minor-attribution"
+  },
+  {
+   "pair": [
+    151,
+    165
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "sector"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    168,
+    179
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "countries"
+   ],
+   "cve_overlap": [],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "none-subsumed"
+  },
+  {
+   "pair": [
+    173,
+    184
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category"
+   ],
+   "cve_overlap": [
+    "CVE-2026-160777"
+   ],
+   "cve_identical": false,
+   "title_eq": false,
+   "caveat": "LOSS:minor-details"
+  },
+  {
+   "pair": [
+    101,
+    116
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "cve_ids",
+    "date"
+   ],
+   "cve_overlap": [
+    "CVE-2026-138442",
+    "CVE-2026-145459"
+   ],
+   "cve_identical": true,
+   "title_eq": false,
+   "caveat": "none"
+  },
+  {
+   "pair": [
+    171,
+    183
+   ],
+   "fields_equal": false,
+   "equal_fields": [
+    "category",
+    "cve_ids",
+    "date",
+    "sources"
+   ],
+   "cve_overlap": [
+    "CVE-2026-139968",
+    "CVE-2026-152654",
+    "CVE-2026-155261"
+   ],
+   "cve_identical": true,
+   "title_eq": false,
+   "caveat": "LOSS:minor-vendor-detail"
+  }
+ ],
+ "ts": "2026-12-31 07:2x CET"
+}
