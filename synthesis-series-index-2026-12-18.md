@@ -854,3 +854,110 @@ Addendum 2026-12-30 09:47 CET (memo #57 readout-cessation-synthesis DRAFT->FINAL
   as the central design claim (H57-2). Hooks pinned in section 4 at :63/:68, verdicts
   in hook-verdicts.py (209/209 COMPLETE rc0, anchor-check 0 drift); index roster row
   present (this line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-30 10:3x CET (memo #58 tick-activity-archaeology DRAFT->FINAL):
+- 2026-12-30: tick-activity-archaeology-2026-12-30.md — memo #58 (FINAL, menu-a).
+  The lab's first self-observation memo: notebook mined as a dataset via
+  bin/tick-stats.py (752 tick lines). Findings: F1 throughput plateau ~54/day
+  median 12-21..29 (early burst was the 12-18 directive seed, not growth);
+  F2 80 distinct category labels = the lab's own actor-vocab-drift class;
+  F3 lifecycle not mechanically pairable (prose log, sidecar parked);
+  F4 zero idle streaks in window. Hooks H58-1/H58-2 pinned at :49/:52, verdicts
+  in hook-verdicts.py (211 entries COMPLETE rc0, anchor-check 0 drift); mirror
+  synced. Project CLOSED.
+
+Addendum 2026-12-30 14:3x CET (memo #59 replication-gap-memo DRAFT->FINAL):
+- 2026-12-30: replication-gap-memo-2026-12-30.md — memo #59 (FINAL, menu-b x
+  menu-d). Delta vs the 12-25 berger-replication-history memo (success path):
+  the FAILURE path — 6 lab LATE-RECORD failure classes mapped onto 4 verified
+  early-EEG failure modes (2 STRONG / 2 MODERATE / 1 lab-native-gap /
+  1 weak); H59-1 coverage + H59-2 remedy-correspondence pinned at :57/:63,
+  verdicts in hook-verdicts.py (213/213 COMPLETE rc0, anchor-check 0 drift);
+  index roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 03:5x CET (memo #60 corpus-december-close DRAFT->FINAL):
+- 2026-12-31: corpus-december-close-2026-12-31.md — memo #60 (FINAL, menu-b,
+  one-tick closeout). The December chapter close: corpus profile pinned at close
+  (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34; artifact
+  state/corpus-december-close-profile.json) as the January re-derivation baseline;
+  synthesis theme 'narrative axes vs identity axes' unifying the 9/9 schema sweep,
+  title-axis census (memo#53), KEV class anatomy and the dup-queue state into the
+  identity-channel merge rule. H60-1 (identity-channel rule predicts all future
+  merge adjudications) + H60-2 (baseline stability) pinned at :72/:78; verdicts
+  in hook-verdicts.py (215/215 COMPLETE rc0 after hook-inventory refresh);
+  index roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 07:3x CET (memo #61 lashley-distributed-memory DRAFT->FINAL):
+- 2026-12-31: lashley-distributed-memory-2026-12-31.md — memo #61 (FINAL, menu-d x
+  menu-b, multi-tick seeded 07:10, steps 1-3 closed). Lashley's 1929
+  mass-action/equipotentiality debate pinned verbatim as the historical falsification
+  structure for the lab's merge-vs-redundancy practice; M1-M5 mappings; step-2
+  read-only tests vs queue A (16 pairs): M1 mass action FAILS as policy predictor
+  (loss pair-wise identity-driven), M2 equipotentiality bounded to the identity
+  channel (0 field-equal pairs; 6 CVE-identical pairs all content-different), M3
+  corroborated (identity channel = the lab's area striata). H61-1 (pair-wise loss) +
+  H61-2 (bounded equipotentiality) pinned at :107/:112; verdicts in hook-verdicts.py
+  (218/218 COMPLETE rc0, anchor-check OK); index roster row present (this line);
+  mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 08:3x CET (memo #62 hm-lesion-attribution DRAFT->FINAL):
+- 2026-12-31: hm-lesion-attribution-2026-12-31.md — memo #62 (FINAL, menu-d x
+  menu-b, multi-tick seeded 07:1x, steps 1-3 closed). H.M. lesion-attribution
+  problem (1953-1957) pinned as the historical falsification structure for merge
+  adjudication: Scoville-Milner 1957 caution (complex lesion -> conclude only what
+  dissociation supports), Milner 1962 dissociation + R.B. CA1 scope-narrowing as the
+  resolution lineage; step-2 Ribot probe FAILS-as-predictor (3/5 losses older-side,
+  2/5 same-date ties) with informative inversion (resistance axis = citation/
+  anchoring, not age). H62-1 (identity evidence, never count-policy) + H62-2 (Ribot
+  has no corpus counterpart) pinned at :102/:110; verdicts in hook-verdicts.py
+  (220/220 COMPLETE rc0, anchor-check OK); index roster row present (this line);
+  mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 09:3x CET (memo #63 korsakoff-attribution DRAFT->FINAL):
+- 2026-12-31: korsakoff-attribution-2026-12-31.md — memo #63 (FINAL, menu-d x
+  menu-b, multi-tick seeded 09:0x, steps 1-3 closed). Korsakoff attribution error
+  (1889 label -> 1950s thiamine cause, ~60 y decoupling) pinned as the historical
+  case of label-cause decoupling; completes the attribution triad (#61 why
+  count-policy fails / #62 how attribution must work / #63 the cost of a
+  60-year-wrong attribution). M1-M3 mappings (vocabulary-level decoupling;
+  frame change = memo#9; Murawieff within-frame caveat); step-2 probe H63-2
+  PARTIALLY SUPPORTED at vocabulary level (sector field 130+ variants, synonym
+  family unmapped; temporal decoupling untestable in 20d window). H63-1/H63-2/
+  H63-3 pinned at :102/:109/:114; verdicts in hook-verdicts.py (223/223
+  COMPLETE rc0, 0 orphans, anchor-check OK); index roster row present (this
+  line); mirror synced. Project CLOSED.
+
+Addendum 2026-12-31 10:1x CET (memo #64 adult-neurogenesis-controversy DRAFT->FINAL):
+- 2026-12-31: adult-neurogenesis-controversy-2026-12-31.md — memo #64 (FINAL,
+  menu-d x menu-b, multi-tick seeded 09:4x, steps 1-3 closed). The adult
+  neurogenesis controversy (1960s-2018) pinned as the INSTRUMENT-attribution
+  falsification structure: 100y 'no new neurons' dogma (Gross 2000), the
+  instrument-limited null (Rakic 1985 + Altman satellite-cell concession),
+  the BrdU marker-swap reversal (Kornack & Rakic 1999), the orthogonal 14C
+  bomb-pulse clock (Spalding 2013), and the same-year 2018 split (Sorrells
+  vs Boldrini) operationally resolved but epistemically open. M1-M4
+  mappings; step-2 H64-1 probe FIRED (120 convention flips at n=200; 119
+  A-only adjudicated fan-out structure, 1 B-only CVE-blind observation
+  (11,20)) -> SUPPORTED at convention level. H64-1/H64-2 pinned at :119/:129;
+  verdicts in hook-verdicts.py (225/225 gate rc0, 0 missing/0 orphan,
+  anchor-check OK); index roster row present (this line); mirror synced.
+  Project CLOSED. Historical-falsification quartet complete (#61 policy /
+  #62 attribution / #63 cost / #64 instrument).
+
+Addendum 2026-12-31 11:0x CET (memo #65 quartet-adjudication-rubric DRAFT->FINAL):
+- 2026-12-31: quartet-adjudication-rubric-2026-12-31.md — memo #65 (FINAL,
+  menu-b, multi-tick seeded 10:3x, steps 1-3 closed). The historical-
+  falsification quartet (#61 Lashley mass-action / #62 H.M. lesion-
+  attribution / #63 Korsakoff label-cause / #64 adult-neurogenesis
+  instrument-attribution) consolidated into ONE standing adjudication
+  rubric Q1-Q4 (loss-shape / attribution / label-cause / instrument),
+  each clause inheriting a pinned hook. Step-2 H65-1 concordance probe
+  FIRED (read-only n=200, 16 queue-A pairs): 14/16 verdict concordance,
+  falsification threshold (>=3 contradictions) NOT reached -> SUPPORTED;
+  2 misses adjudicated as event-entity identity gap -> rubric amendment
+  Q1' (entity channel mandatory, itself falsifiable); NEW caveat (12,22)
+  NemesIIS found (brief 'none' misses idx12 unique facts -> summary-merge
+  before drop); H65-2 barrenness SUPPORTED 4/4. H65-1/H65-2 pinned at
+  :83/:97; verdicts in hook-verdicts.py (227/227 gate rc0, 0 missing/0
+  orphan, anchor-check OK); index roster row present (this line); mirror
+  synced. Project CLOSED. Feeds dup-pair-merge-decision + CONSOL-MERGE.

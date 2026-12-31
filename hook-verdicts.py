@@ -823,6 +823,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H64-2: an orthogonal identity instrument (option-C stable record ids, backfilled at merge execution) changes adjudicated dup verdicts. FALSIFIES (corroborating-only) if 0 verdicts change at merge execution.",
         note="Pinned 2026-12-31 10:1x CET with memo #64 FINAL. NOT YET TESTABLE: corpus schema carries no stable-id field; testable at merge execution after the option-C backfill. Historical structure: 14C bomb-pulse (Spalding 2013) settled the temporal question with an instrument independent of the disputed marker; M4 residue after merge execution pre-registered as EXPECTED, not failure."),
+    # --- quartet-adjudication-rubric (memo #65 FINAL, 2026-12-31) ---
+    "quartet-adjudication-rubric-2026-12-31.md:83": dict(
+        status="PENDING", live=True,
+        condition="H65-1: the quartet rubric Q1-Q4 reproduces the adjudicated queue-A brief verdicts without a third-contradiction divergence - concordance >=14/16 on the 16-pair adjudicated set (falsification threshold >=3 contradictions), every miss adjudicable as a channel-set gap rather than a verdict error. FALSIFIES if a future re-application to a merge batch yields >=3 contradictions against the brief verdicts, or if amendment Q1' (event-entity channel mandatory) is shown NOT to fire on the (0,10)/(1,9)-class pairs it was written for.",
+        note="Pinned 2026-12-31 11:0x CET with memo #65 FINAL. Step-2 concordance probe FIRED (state/quartet-rubric-concordance-results-2026-12-31.json): 14/16 verdict concordance, threshold NOT reached -> SUPPORTED at verdict level; 2 misses ((0,10) Atlas Copco, (1,9) Sundsvall) carry no CVE/title/source overlap -> event-entity identity gap -> Q1' amendment (itself falsifiable); caveat level 5/5 brief caveats confirmed + NEW caveat (12,22) NemesIIS (summary-merge before drop). Feeds dup-pair-merge-decision + registry CONSOL-MERGE."),
+    "quartet-adjudication-rubric-2026-12-31.md:97": dict(
+        status="PENDING", live=True,
+        condition="H65-2: the rubric adds no untestable claims - every clause inherits a pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1). FALSIFIES if a future audit shows any clause untestable in isolation from its inherited hook, or if one of the four inherited hooks is retired while its clause remains.",
+        note="Pinned 2026-12-31 11:0x CET with memo #65 FINAL. Step-2 barrenness audit: SUPPORTED 4/4 (inherited hooks at memos #61-#64 :107/:102/:109/:119); zero new untestable claims; memo#56 H56-3 precedent honored."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

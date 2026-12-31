@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-31T08:31:20Z",
+ "generated": "2026-12-31T10:01:15Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 223,
+ "total": 227,
  "sections": 17,
  "inline": 62,
- "fired_heuristic": 26,
+ "fired_heuristic": 27,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -33,6 +33,20 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "estimate — the falsification hook below is the real test."
+  },
+  {
+   "file": "adult-neurogenesis-controversy-2026-12-31.md",
+   "line": 119,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H64-1: Dogma-asymmetry: a 'dup' verdict under the current identity-channel\n  convention is NOT convention-invariant - re-classifying the dup queue under\n  an alternative normalization axis changes classifications. FALSIFIES if\n  re-derivation under a second convention yields 0 classification flips\n  (convention-invariance), or if every flip is shown to be a NEW true dup\n  rather than a convention-driven re-classification of adjudicated structure.\n  (Step-2 probe FIRED at n=200: 120 flips; 119 A-only = adjudicated fan-out\n  families (memo#61), 1 B-only observation (11,20); currently SUPPORTED at\n  the convention level - dup classifications must carry their normalization\n  axis as metadata.)"
+  },
+  {
+   "file": "adult-neurogenesis-controversy-2026-12-31.md",
+   "line": 129,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H64-2: An orthogonal identity instrument (option-C stable record ids,\n  backfilled at merge execution) changes adjudicated dup verdicts. FALSIFIES\n  (corroborating-only) if 0 verdicts change at merge execution. NOT YET\n  TESTABLE: the corpus schema carries no stable-id field; testable at merge\n  execution after the option-C backfill. Pre-registered with the\n  falsification clause above."
   },
   {
    "file": "ai-role-census-2026-12-29.md",
@@ -1202,6 +1216,20 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "a measurement (not an assertion); falsification hooks pinned; series-index"
+  },
+  {
+   "file": "quartet-adjudication-rubric-2026-12-31.md",
+   "line": 83,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H65-1: The quartet rubric Q1-Q4 reproduces the adjudicated queue-A brief\n  verdicts without a third-contradiction divergence - concordance >=14/16 on\n  the 16-pair adjudicated set (falsification threshold: >=3 contradictions),\n  and every miss is adjudicable as a channel-set gap rather than a verdict\n  error. FALSIFIES if a future re-application to a merge batch yields >=3\n  contradictions against the brief verdicts, or if amendment Q1' (event-entity\n  channel mandatory) is shown NOT to fire on the (0,10)/(1,9)-class pairs it\n  was written for. ADJUDICATED at step-2 (read-only, n=200, 14/16,\n  threshold not reached -> SUPPORTED at verdict level; caveat level 5/5 brief\n  caveats confirmed + NEW caveat (12,22) NemesIIS found; the 2 misses\n  ((0,10) Atlas Copco, (1,9) Sundsvall) carry no CVE/title/source overlap and\n  are adjudicated as an event-entity identity gap -> Q1' amendment, itself\n  falsifiable: FALSIFIES if a future merge batch shows an entity-shared pair\n  adjudicated NOT-dup on content grounds.)"
+  },
+  {
+   "file": "quartet-adjudication-rubric-2026-12-31.md",
+   "line": 97,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H65-2: The rubric adds no untestable claims - every clause inherits a\n  pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1).\n  FALSIFIES if a future audit shows any clause untestable in isolation from\n  its inherited hook, or if one of the four inherited hooks is retired while\n  its clause remains. ADJUDICATED at step-2: SUPPORTED 4/4 (hooks at\n  :107/:102/:109/:119 of memos #61-#64); zero new untestable claims; the\n  only new claims are H65-1 itself (now adjudicated) and amendment Q1'\n  (falsifiable above); memo#56 H56-3 precedent honored."
   },
   {
    "file": "readout-cessation-synthesis-2026-12-30.md",

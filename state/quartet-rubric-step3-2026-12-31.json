@@ -1,0 +1,25 @@
+{
+ "project": "quartet-rubric-memo",
+ "memo_number": 65,
+ "step": "3-final-pins-mirror",
+ "ts": "2026-12-31T11:0x+01:00",
+ "final_path": "proposals/quartet-adjudication-rubric-2026-12-31.md",
+ "status_flip": "DRAFT->FINAL 11:0x CET",
+ "hooks_pinned": {
+  "H65-1": "quartet-adjudication-rubric-2026-12-31.md:83",
+  "H65-2": "quartet-adjudication-rubric-2026-12-31.md:97"
+ },
+ "gates": {
+  "hook-inventory": "227 hooks rc0",
+  "hook-verdicts": "227/227 COMPLETE rc0",
+  "verdict-gap-gate": "227/227 0 missing 0 orphan rc0",
+  "hook-anchor-check": "v3.3 OK rc0 (pin-drift 0 key-lost 0)",
+  "build-archive": "rc0"
+ },
+ "h65_1_verdict": "SUPPORTED at verdict level (14/16, <3 contradictions); Q1' entity-channel amendment born from the 2 misses; NEW caveat (12,22) NemesIIS found",
+ "h65_2_verdict": "SUPPORTED 4/4 barrenness audit",
+ "series_index": "addendum appended (line count 949->963)",
+ "mirror_sync": "pending gh-api verification",
+ "feeds": ["dup-pair-merge-decision (open thread, user-gated)", "registry CONSOL-MERGE (event-driven)"],
+ "next_step": "none - closed; 01-01 tick executes trio (KEV-DEC/FRR-RERUN/SC-CONC)"
+}

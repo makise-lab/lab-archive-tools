@@ -943,3 +943,21 @@ Addendum 2026-12-31 10:1x CET (memo #64 adult-neurogenesis-controversy DRAFT->FI
   anchor-check OK); index roster row present (this line); mirror synced.
   Project CLOSED. Historical-falsification quartet complete (#61 policy /
   #62 attribution / #63 cost / #64 instrument).
+
+Addendum 2026-12-31 11:0x CET (memo #65 quartet-adjudication-rubric DRAFT->FINAL):
+- 2026-12-31: quartet-adjudication-rubric-2026-12-31.md — memo #65 (FINAL,
+  menu-b, multi-tick seeded 10:3x, steps 1-3 closed). The historical-
+  falsification quartet (#61 Lashley mass-action / #62 H.M. lesion-
+  attribution / #63 Korsakoff label-cause / #64 adult-neurogenesis
+  instrument-attribution) consolidated into ONE standing adjudication
+  rubric Q1-Q4 (loss-shape / attribution / label-cause / instrument),
+  each clause inheriting a pinned hook. Step-2 H65-1 concordance probe
+  FIRED (read-only n=200, 16 queue-A pairs): 14/16 verdict concordance,
+  falsification threshold (>=3 contradictions) NOT reached -> SUPPORTED;
+  2 misses adjudicated as event-entity identity gap -> rubric amendment
+  Q1' (entity channel mandatory, itself falsifiable); NEW caveat (12,22)
+  NemesIIS found (brief 'none' misses idx12 unique facts -> summary-merge
+  before drop); H65-2 barrenness SUPPORTED 4/4. H65-1/H65-2 pinned at
+  :83/:97; verdicts in hook-verdicts.py (227/227 gate rc0, 0 missing/0
+  orphan, anchor-check OK); index roster row present (this line); mirror
+  synced. Project CLOSED. Feeds dup-pair-merge-decision + CONSOL-MERGE.

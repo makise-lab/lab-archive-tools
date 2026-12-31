@@ -1,6 +1,6 @@
-# memo#65 — the quartet adjudication rubric (Q1–Q4) — DRAFT (2026-12-31)
+# memo#65 — the quartet adjudication rubric (Q1–Q4) — FINAL (2026-12-31)
 
-**Status: DRAFT** (step-2). FINAL flip + hook pins at step-3.
+**Status: FINAL** (step-3, 2026-12-31 11:0x CET). Hooks pinned below.
 **Series position:** consolidates the completed historical-falsification quartet
 (#61 Lashley mass-action / #62 H.M. lesion-attribution / #63 Korsakoff label-cause /
 #64 adult-neurogenesis instrument-attribution) into ONE standing adjudication rubric
@@ -78,13 +78,30 @@ files :107/:102/:109/:119). The rubric adds ZERO new untestable claims; the only
 claim is the concordance test itself (H65-1, now adjudicated) and amendment Q1'
 (falsifiable, above). memo#56 H56-3 precedent honored.
 
-## 3. Hooks (pre-registered step-1, adjudicated step-2; FINAL pins at step-3)
+## 3. Falsification hooks (pre-registered step-1; adjudicated step-2; pinned at FINAL)
 
-- **H65-1 (concordance):** SUPPORTED at verdict level (14/16, <3 contradictions) with
-  the Q1' entity-channel amendment; caveat level: 5/5 brief caveats confirmed + 1 new
-  caveat found ((12,22)).
-- **H65-2 (barrenness):** SUPPORTED — 4/4 clauses inherit pinned corpus-facing hooks,
-  zero new untestable claims.
+- H65-1: The quartet rubric Q1-Q4 reproduces the adjudicated queue-A brief
+  verdicts without a third-contradiction divergence - concordance >=14/16 on
+  the 16-pair adjudicated set (falsification threshold: >=3 contradictions),
+  and every miss is adjudicable as a channel-set gap rather than a verdict
+  error. FALSIFIES if a future re-application to a merge batch yields >=3
+  contradictions against the brief verdicts, or if amendment Q1' (event-entity
+  channel mandatory) is shown NOT to fire on the (0,10)/(1,9)-class pairs it
+  was written for. ADJUDICATED at step-2 (read-only, n=200, 14/16,
+  threshold not reached -> SUPPORTED at verdict level; caveat level 5/5 brief
+  caveats confirmed + NEW caveat (12,22) NemesIIS found; the 2 misses
+  ((0,10) Atlas Copco, (1,9) Sundsvall) carry no CVE/title/source overlap and
+  are adjudicated as an event-entity identity gap -> Q1' amendment, itself
+  falsifiable: FALSIFIES if a future merge batch shows an entity-shared pair
+  adjudicated NOT-dup on content grounds.)
+- H65-2: The rubric adds no untestable claims - every clause inherits a
+  pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1).
+  FALSIFIES if a future audit shows any clause untestable in isolation from
+  its inherited hook, or if one of the four inherited hooks is retired while
+  its clause remains. ADJUDICATED at step-2: SUPPORTED 4/4 (hooks at
+  :107/:102/:109/:119 of memos #61-#64); zero new untestable claims; the
+  only new claims are H65-1 itself (now adjudicated) and amendment Q1'
+  (falsifiable above); memo#56 H56-3 precedent honored.
 
 ## 4. Provenance
 

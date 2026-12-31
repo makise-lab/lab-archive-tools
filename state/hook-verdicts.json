@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-31T02:46:52Z",
+ "generated": "2026-12-31T10:01:48Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 215,
+ "total": 227,
  "counts_by_status": {
   "FIRED": 7,
   "FIRED-PARTIAL": 2,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 7,
-  "PENDING": 162,
+  "PENDING": 173,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
-  "EXTRACTION-FP": 33
+  "EXTRACTION-FP": 34
  },
  "coverage": {
-  "inventory_items": 215,
-  "verdicts": 215,
+  "inventory_items": 227,
+  "verdicts": 227,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -24,6 +24,16 @@
    "key": "actor-vocab-drift-2026-12-22.md:30",
    "status": "PENDING-UNPINNED",
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook."
+  },
+  {
+   "key": "adult-neurogenesis-controversy-2026-12-31.md:119",
+   "status": "PENDING",
+   "condition": "H64-1: a 'dup' verdict under the current identity-channel convention is NOT convention-invariant - re-classifying the dup queue under an alternative normalization axis changes classifications. FALSIFIES if re-derivation under a second convention yields 0 classification flips (convention-invariance), or if every flip is shown to be a NEW true dup rather than a convention-driven re-classification of adjudicated structure."
+  },
+  {
+   "key": "adult-neurogenesis-controversy-2026-12-31.md:129",
+   "status": "PENDING",
+   "condition": "H64-2: an orthogonal identity instrument (option-C stable record ids, backfilled at merge execution) changes adjudicated dup verdicts. FALSIFIES (corroborating-only) if 0 verdicts change at merge execution."
   },
   {
    "key": "ai-role-census-2026-12-29.md:40",
@@ -351,6 +361,16 @@
    "condition": "Row C re-open trigger: a 3rd post-adoption state shape defect (contract-hole escalation, per the 13:16 hook) re-opens the decision."
   },
   {
+   "key": "hm-lesion-attribution-2026-12-31.md:102",
+   "status": "PENDING",
+   "condition": "H62-1: the 1957 attribution caution was correct for this corpus - merge adjudication is resolved by content-identity evidence (CVE sets, unique-fact inventory, keep-rich direction), never by record-count policy. FALSIFIES if a future merge batch is executed on a count/size/similarity policy and its adjudicated outcomes show the identity-channel rule was NOT needed (e.g. a count-policy batch with zero mis-adjudications against pair-wise re-audit), or if an identity-channel adjudication is later shown to have been decided by surface similarity in practice."
+  },
+  {
+   "key": "hm-lesion-attribution-2026-12-31.md:110",
+   "status": "PENDING",
+   "condition": "H62-2: the Ribot temporal gradient has no corpus counterpart; the resistance axis is citation/anchoring, not age. PINNED at FINAL with verdict FAILS-as-predictor + informative inversion. FALSIFIES if a future merge batch shows fact-loss side tracking record AGE independent of richness (older-side losses systematically exceeding newer-side across >=5 new loss pairs), or if the citation-anchor axis is shown NOT to decay under appends (positional ref stability 100% across a reorder)."
+  },
+  {
    "key": "hook-extraction-hardening-2026-12-25.md:50",
    "status": "PENDING",
    "condition": "If the hardened extractor LOSES any key the 36-item inventory had (other than the 5 intentional heading->list-item replacements), the refactor regressed."
@@ -404,6 +424,31 @@
    "key": "kev-corpus-latency-2026-12-29.md:107",
    "status": "PENDING",
    "condition": "H46-2: corpus news-side reporting lag on KEV-member CVEs persists under corpus growth - baseline 7 recent negative lags (-1..-17d) + 2 retro 2023 CVEs at n=175. A re-run with ZERO negative lags FALSIFIES (tail was a composition artifact); tail kept or grown supports it; no change DEFERS (underpowered baseline)."
+  },
+  {
+   "key": "korsakoff-attribution-2026-12-31.md:102",
+   "status": "PENDING",
+   "condition": "H63-1: label-cause decoupling is the DEFAULT failure mode of syndrome naming - a label attached to an observation cluster persists after its causal attribution has been falsified. FALSIFIES if a historical syndrome label's cause was corrected WITHIN the same measurement frame with the same instruments, or if the decoupling window is <10 y by source dates."
+  },
+  {
+   "key": "korsakoff-attribution-2026-12-31.md:109",
+   "status": "PENDING",
+   "condition": "H63-2: at least one corpus label field exhibits label-cause decoupling - the label persists after/without the underlying event class shifting. FALSIFIES if the January-build re-derivation + title-axis-census data (memo#53) show every label field tracks its cause with no persistent decoupling."
+  },
+  {
+   "key": "korsakoff-attribution-2026-12-31.md:114",
+   "status": "PENDING",
+   "condition": "H63-3: the Korsakoff correction came from a FRAME change, not from accumulating more data inside the old clinical frame; connects memo#9 (instruments manufacture units) to attribution. FALSIFIES if documentary evidence shows the cause was established primarily by clinical case-series accumulation within the same frame; Murawieff 1897 counts as an early within-frame move and must be acknowledged, not erased (M3)."
+  },
+  {
+   "key": "lashley-distributed-memory-2026-12-31.md:107",
+   "status": "PENDING",
+   "condition": "H61-1: merge loss is pair-wise, not count-proportional. FALSIFIES if a future merge batch shows fact-loss tracking the NUMBER of dropped records independent of pair composition (e.g. a batch of adjudicated lossless-subset pairs still losing facts, or per-pair loss magnitude scaling with batch size), or if a count-policy is ever shown to predict loss better than pair-wise adjudication on held-out pairs."
+  },
+  {
+   "key": "lashley-distributed-memory-2026-12-31.md:112",
+   "status": "PENDING",
+   "condition": "H61-2: identity-channel equipotentiality is bounded - no two records are field-equal after normalization, so no merge is field-lossless. FALSIFIES if a future pair is found fully field-equal across ALL normalized fields and its merge is adjudicated LOSSY (contradicting losslessness), or if a field-equal pair is adjudicated NOT-dup without a documented re-report/continuation reason."
   },
   {
    "key": "ledger-burst-forensics-2026-12-28.md:53",
@@ -614,6 +659,16 @@
    "key": "physical-layer-synthesis-2026-12-26.md:64",
    "status": "PENDING",
    "condition": "H17-3 decision-decoupling: if the user approves R1 role=vessel but the category-scope thread stays parked and a later tick shows vessel events STILL unarchivable, the coupling claim is confirmed in the strong form (role alone insufficient). Fires on observation, not action."
+  },
+  {
+   "key": "quartet-adjudication-rubric-2026-12-31.md:83",
+   "status": "PENDING",
+   "condition": "H65-1: the quartet rubric Q1-Q4 reproduces the adjudicated queue-A brief verdicts without a third-contradiction divergence - concordance >=14/16 on the 16-pair adjudicated set (falsification threshold >=3 contradictions), every miss adjudicable as a channel-set gap rather than a verdict error. FALSIFIES if a future re-application to a merge batch yields >=3 contradictions against the brief verdicts, or if amendment Q1' (event-entity channel mandatory) is shown NOT to fire on the (0,10)/(1,9)-class pairs it was written for."
+  },
+  {
+   "key": "quartet-adjudication-rubric-2026-12-31.md:97",
+   "status": "PENDING",
+   "condition": "H65-2: the rubric adds no untestable claims - every clause inherits a pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1). FALSIFIES if a future audit shows any clause untestable in isolation from its inherited hook, or if one of the four inherited hooks is retired while its clause remains."
   },
   {
    "key": "readout-cessation-synthesis-2026-12-30.md:63",
@@ -881,6 +936,26 @@
    "live": false,
    "condition": "(fragment) 'estimate - the falsification hook below is the real test.'",
    "note": "Caveats-section fragment pointing at the hooks below; not self-contained. Real hooks live at :70 and :74."
+  },
+  {
+   "key": "adult-neurogenesis-controversy-2026-12-31.md:119",
+   "file": "adult-neurogenesis-controversy-2026-12-31.md",
+   "line": 119,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H64-1: a 'dup' verdict under the current identity-channel convention is NOT convention-invariant - re-classifying the dup queue under an alternative normalization axis changes classifications. FALSIFIES if re-derivation under a second convention yields 0 classification flips (convention-invariance), or if every flip is shown to be a NEW true dup rather than a convention-driven re-classification of adjudicated structure.",
+   "note": "Pinned 2026-12-31 10:1x CET with memo #64 FINAL. Step-2 probe FIRED (state/adult-neurogenesis-step2-2026-12-31.json): n=200, CVE-overlap axis 126 pairs vs title-Jaccard axis 18, intersection 12, FLIPS 120 (119 A-only = adjudicated fan-out families per memo#61, 1 B-only observation (11,20) Karlskoga/Gota insider data-access, CVE-blind) -> SUPPORTED at convention level; dup classifications must carry normalization-axis metadata. Historical structure: 100y 'no new neurons' dogma survived because anomalies were attributed to the marker (instrument), not the world (Gross 2000; Rakic 1985 null was instrument-limited per Altman's satellite-cell concession)."
+  },
+  {
+   "key": "adult-neurogenesis-controversy-2026-12-31.md:129",
+   "file": "adult-neurogenesis-controversy-2026-12-31.md",
+   "line": 129,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H64-2: an orthogonal identity instrument (option-C stable record ids, backfilled at merge execution) changes adjudicated dup verdicts. FALSIFIES (corroborating-only) if 0 verdicts change at merge execution.",
+   "note": "Pinned 2026-12-31 10:1x CET with memo #64 FINAL. NOT YET TESTABLE: corpus schema carries no stable-id field; testable at merge execution after the option-C backfill. Historical structure: 14C bomb-pulse (Spalding 2013) settled the temporal question with an instrument independent of the disputed marker; M4 residue after merge execution pre-registered as EXPECTED, not failure."
   },
   {
    "key": "ai-role-census-2026-12-29.md:40",
@@ -1270,7 +1345,7 @@
    "status": "PENDING",
    "live": true,
    "condition": "H60-1: the identity-channel rule predicts every future merge adjudication: a pair with zero shared CVE ids is NOT merged unless it belongs to an adjudicated upstream-same-day class (the {101,116}/{171,183} precedent). FALSIFIES if a future zero-CVE-overlap pair is adjudicated TRUE without such a class, or if an identity-channel match is adjudicated NOT-dup without a documented re-report/continuation reason.",
-   "note": "Pinned 2026-12-31 04:0x CET with memo #60 FINAL (pinned form at :72/:78). Baseline: every December adjudication landed on the identity channel - title-sim blind to (101,116) jac=0.27, KEV boilerplate bridging distinct same-day events, title geography strict subset of countries axis 0 contradictions (memo#53 F2)."
+   "note": "Pinned 2026-12-31 03:5x CET with memo #60 FINAL (pinned form at :72/:78). Baseline: every December adjudication landed on the identity channel - title-sim blind to (101,116) jac=0.27, KEV boilerplate bridging distinct same-day events, title geography strict subset of countries axis 0 contradictions (memo#53 F2)."
   },
   {
    "key": "corpus-december-close-2026-12-31.md:78",
@@ -1280,7 +1355,7 @@
    "status": "PENDING",
    "live": true,
    "condition": "H60-2: the section-1 profile (n=189, 20 active days, category 56/56/77, cve-anchored 69, KEV 34) is the December baseline. FALSIFIES (as a stable baseline) if a January re-derivation shows the profile changing without a documented corpus event (merge execution, collector change, backfill) - i.e. if the numbers were window-dependent rather than append-only-stable. Re-derive mechanically at the first January build; drift without cause is the falsification.",
-   "note": "Pinned 2026-12-31 04:0x CET with memo #60 FINAL. Baseline artifact: state/corpus-december-close-profile.json (computed live from append-only incidents.jsonl at close). Barrenness rule in memo section 5: if H60-2 fires at the first January re-derivation AND no January merge adjudication tests H60-1, the memo retires to descriptive-only."
+   "note": "Pinned 2026-12-31 03:5x CET with memo #60 FINAL. Baseline artifact: state/corpus-december-close-profile.json (computed live from append-only incidents.jsonl at close). Barrenness rule in memo section 5: if H60-2 fires at the first January re-derivation AND no January merge adjudication tests H60-1, the memo retires to descriptive-only."
   },
   {
    "key": "coverage-inclusion-lag-2026-12-21.md:148",
@@ -1813,6 +1888,26 @@
    "note": "Fragment; the standing hook lives at :56."
   },
   {
+   "key": "hm-lesion-attribution-2026-12-31.md:102",
+   "file": "hm-lesion-attribution-2026-12-31.md",
+   "line": 102,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H62-1: the 1957 attribution caution was correct for this corpus - merge adjudication is resolved by content-identity evidence (CVE sets, unique-fact inventory, keep-rich direction), never by record-count policy. FALSIFIES if a future merge batch is executed on a count/size/similarity policy and its adjudicated outcomes show the identity-channel rule was NOT needed (e.g. a count-policy batch with zero mis-adjudications against pair-wise re-audit), or if an identity-channel adjudication is later shown to have been decided by surface similarity in practice.",
+   "note": "Pinned 2026-12-31 08:3x CET with memo #62 FINAL. Inherits memo#61 M1 (count-policy fails as predictor); adds direction evidence - H62-2 probe shows loss sides follow richness, not date (state/hm-lesion-attribution-2026-12-31.json). Scoville-Milner 1957 caution: complex lesion -> conclude only what dissociation supports."
+  },
+  {
+   "key": "hm-lesion-attribution-2026-12-31.md:110",
+   "file": "hm-lesion-attribution-2026-12-31.md",
+   "line": 110,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H62-2: the Ribot temporal gradient has no corpus counterpart; the resistance axis is citation/anchoring, not age. PINNED at FINAL with verdict FAILS-as-predictor + informative inversion. FALSIFIES if a future merge batch shows fact-loss side tracking record AGE independent of richness (older-side losses systematically exceeding newer-side across >=5 new loss pairs), or if the citation-anchor axis is shown NOT to decay under appends (positional ref stability 100% across a reorder).",
+   "note": "Pinned 2026-12-31 08:3x CET with memo #62 FINAL. Step-2 probe (read-only): 3/5 LOSS pairs on OLDER side, 2/5 same-date ties; temporal axis fails; citation anchor is the trace-strength axis (83% positional rec-NN refs disturbed by pending merges, memo#6; title-anchor orphans 38->15)."
+  },
+  {
    "key": "hook-bundle-split-2026-12-27.md:32",
    "file": "hook-bundle-split-2026-12-27.md",
    "line": 32,
@@ -1991,6 +2086,66 @@
    "live": true,
    "condition": "H46-2: corpus news-side reporting lag on KEV-member CVEs persists under corpus growth - baseline 7 recent negative lags (-1..-17d) + 2 retro 2023 CVEs at n=175. A re-run with ZERO negative lags FALSIFIES (tail was a composition artifact); tail kept or grown supports it; no change DEFERS (underpowered baseline).",
    "note": "Pinned 2026-12-29 ~09:2x CET with memo #46 FINAL (survives class exclusion AND fresh snapshot; F3 composition effect documented - lag stats are first-appearance-sensitive). Underpowered: testable at the next digest batch re-run."
+  },
+  {
+   "key": "korsakoff-attribution-2026-12-31.md:102",
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 102,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H63-1: label-cause decoupling is the DEFAULT failure mode of syndrome naming - a label attached to an observation cluster persists after its causal attribution has been falsified. FALSIFIES if a historical syndrome label's cause was corrected WITHIN the same measurement frame with the same instruments, or if the decoupling window is <10 y by source dates.",
+   "note": "Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Korsakoff baseline: 1889 label -> thiamine cause 1950s, ~60 y, frame change (S1/S4/S5); currently SUPPORTED."
+  },
+  {
+   "key": "korsakoff-attribution-2026-12-31.md:109",
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 109,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H63-2: at least one corpus label field exhibits label-cause decoupling - the label persists after/without the underlying event class shifting. FALSIFIES if the January-build re-derivation + title-axis-census data (memo#53) show every label field tracks its cause with no persistent decoupling.",
+   "note": "Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Step-2 probe (read-only, n=200): PARTIALLY SUPPORTED at vocabulary level - sector field 130+ variants, public-domain synonym family unmapped ('public sector'/'government'/'municipal'/'local government'/'public administration' coexist); temporal decoupling untestable in 20d window. Live decision point = open thread sector-vocabulary-decision (state/korsakoff-step2-2026-12-31.json)."
+  },
+  {
+   "key": "korsakoff-attribution-2026-12-31.md:114",
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 114,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H63-3: the Korsakoff correction came from a FRAME change, not from accumulating more data inside the old clinical frame; connects memo#9 (instruments manufacture units) to attribution. FALSIFIES if documentary evidence shows the cause was established primarily by clinical case-series accumulation within the same frame; Murawieff 1897 counts as an early within-frame move and must be acknowledged, not erased (M3).",
+   "note": "Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Baseline: thiamine biochemistry (Peters 1930s-40s) + animal models completed the correction (S3/S4); currently SUPPORTED with the M3 within-frame caveat."
+  },
+  {
+   "key": "lashley-distributed-memory-2026-12-31.md:107",
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 107,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H61-1: merge loss is pair-wise, not count-proportional. FALSIFIES if a future merge batch shows fact-loss tracking the NUMBER of dropped records independent of pair composition (e.g. a batch of adjudicated lossless-subset pairs still losing facts, or per-pair loss magnitude scaling with batch size), or if a count-policy is ever shown to predict loss better than pair-wise adjudication on held-out pairs.",
+   "note": "Pinned 2026-12-31 07:3x CET with memo #61 FINAL (pinned form at :107/:112). Baseline: step-2 read-only test (state/lashley-step2-2026-12-31.json) - 16 queue-A pairs, 9 lossless subsets / 5 loss / 2 undetermined; loss pair-wise identity-driven, uncorrelated with the 16-drop count; Lashley 1929 mass action fails as policy predictor for the same reason."
+  },
+  {
+   "key": "lashley-distributed-memory-2026-12-31.md:112",
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 112,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H61-2: identity-channel equipotentiality is bounded - no two records are field-equal after normalization, so no merge is field-lossless. FALSIFIES if a future pair is found fully field-equal across ALL normalized fields and its merge is adjudicated LOSSY (contradicting losslessness), or if a field-equal pair is adjudicated NOT-dup without a documented re-report/continuation reason.",
+   "note": "Pinned 2026-12-31 07:3x CET with memo #61 FINAL. Baseline: step-2 found 0 field-equal pairs in queue A; 6 CVE-identical pairs all differ in title/summary/source - identity channel arbitrates, never interchangeable (Lashley area-striata specialization exception maps onto the identity channel, M3)."
+  },
+  {
+   "key": "lashley-distributed-memory-2026-12-31.md:15",
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 15,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) positioning-section reference 'H61-1/H61-2' naming the hooks; not self-contained. Real hooks live at :107 and :112.",
+   "note": ""
   },
   {
    "key": "ledger-burst-forensics-2026-12-28.md:53",
@@ -2471,6 +2626,26 @@
    "live": false,
    "condition": "DoD-sentence fragment \"a measurement (not an assertion); falsification hooks pinned; series-index\" - not self-contained.",
    "note": "The DoD line at memo :15 mentions \"falsification hooks pinned\"; the real hooks are H17-1/2/3 at :55/:59/:64 (re-pin 2026-12-27: memo header edit shifted lines +1)."
+  },
+  {
+   "key": "quartet-adjudication-rubric-2026-12-31.md:83",
+   "file": "quartet-adjudication-rubric-2026-12-31.md",
+   "line": 83,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H65-1: the quartet rubric Q1-Q4 reproduces the adjudicated queue-A brief verdicts without a third-contradiction divergence - concordance >=14/16 on the 16-pair adjudicated set (falsification threshold >=3 contradictions), every miss adjudicable as a channel-set gap rather than a verdict error. FALSIFIES if a future re-application to a merge batch yields >=3 contradictions against the brief verdicts, or if amendment Q1' (event-entity channel mandatory) is shown NOT to fire on the (0,10)/(1,9)-class pairs it was written for.",
+   "note": "Pinned 2026-12-31 11:0x CET with memo #65 FINAL. Step-2 concordance probe FIRED (state/quartet-rubric-concordance-results-2026-12-31.json): 14/16 verdict concordance, threshold NOT reached -> SUPPORTED at verdict level; 2 misses ((0,10) Atlas Copco, (1,9) Sundsvall) carry no CVE/title/source overlap -> event-entity identity gap -> Q1' amendment (itself falsifiable); caveat level 5/5 brief caveats confirmed + NEW caveat (12,22) NemesIIS (summary-merge before drop). Feeds dup-pair-merge-decision + registry CONSOL-MERGE."
+  },
+  {
+   "key": "quartet-adjudication-rubric-2026-12-31.md:97",
+   "file": "quartet-adjudication-rubric-2026-12-31.md",
+   "line": 97,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H65-2: the rubric adds no untestable claims - every clause inherits a pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1). FALSIFIES if a future audit shows any clause untestable in isolation from its inherited hook, or if one of the four inherited hooks is retired while its clause remains.",
+   "note": "Pinned 2026-12-31 11:0x CET with memo #65 FINAL. Step-2 barrenness audit: SUPPORTED 4/4 (inherited hooks at memos #61-#64 :107/:102/:109/:119); zero new untestable claims; memo#56 H56-3 precedent honored."
   },
   {
    "key": "readout-cessation-synthesis-2026-12-30.md:63",
