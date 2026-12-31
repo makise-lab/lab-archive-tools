@@ -1,0 +1,21 @@
+{
+ "ts": "2026-12-31 03:0x CET",
+ "project": "trio-0101-frr-preflight",
+ "finding": "FRR-RERUN dependency DE-RISKED one day early",
+ "svk_side": {
+  "afrr_records": 1936,
+  "mfrr_records": 5942,
+  "coverage": "2026-12-01T00:00Z .. 2026-12-31T22:00Z (full month present)"
+ },
+ "simulation": {
+  "method": "read-only fetch_month('2026-12') via svk-frr-backfill module import; no append",
+  "rows_computed": 32,
+  "price_rows": 16,
+  "volume_rows": 16,
+  "dedup_collisions_vs_existing_2733": 0,
+  "sample": "svk/aFRR-price/SE1/down 13.205 EUR-MW (681 hourly auctions)"
+ },
+ "window_logic": "completed_months(12) TODAY = 2025-12..2026-11 (Dec excluded in-progress, consistent w/ preflight 12-30); at 2027-01-01 02:00 UTC tick the window becomes 2026-01..2026-12 and the 32 rows append cleanly",
+ "verdict": "01-01 check command 'svk-frr-backfill.py && frr-trend.py' will ingest December and extend the window; SOURCE-VACUOUS branch (open thread trio-0101-frr-rerun-dependency) expected NOT to fire",
+ "caveat": "last-hour (12-31 23:00 UTC) auction may lag svk publication at tick time; monthly means carry N-auction counts in notes - frr-trend readings are on whatever N exists"
+}
