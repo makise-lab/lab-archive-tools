@@ -2029,6 +2029,34 @@ def main():
         print('append-only: WARN %s' % _epao)
         _alarm_ledger('append-only', 'WARN',
                       'append-only: WARN %s' % _epao)
+    # port-surface gate (wired 2026-12-31 06:1x CET tick, port-surface-audit
+    # project step-2): LISTEN-socket surface vs adjudicated baseline;
+    # rc1 = ALARM (new listener or bind widened past baseline scope),
+    # rc0 = OK (info-only drift: port-changed/missing), other = WARN.
+    # Guards the hard limit "no new listening ports / no exposure beyond
+    # the private interface without a report first". Runtime ~1-2 s
+    # (proc scan). Non-fatal.
+    try:
+        import subprocess as _spp, sys as _syst
+        _ps = _spp.run([_syst.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'port-surface-audit.py')],
+                       capture_output=True, text=True, timeout=60)
+        _ps_lines = ((_ps.stdout or _ps.stderr).strip()
+                     .replace('\n', ' | ')[:300] or 'rc=%d' % _ps.returncode)
+        if _ps.returncode == 0:
+            print('port-surface: OK ' + _ps_lines)
+            _alarm_ledger('port-surface', 'OK', _ps_lines)
+        elif _ps.returncode == 1:
+            print('port-surface: ALARM ' + _ps_lines)
+            _alarm_ledger('port-surface', 'FAIL', _ps_lines)
+        else:
+            print('port-surface: WARN ' + _ps_lines)
+            _alarm_ledger('port-surface', 'WARN', _ps_lines)
+    except Exception as _epps:
+        print('port-surface: WARN %s' % _epps)
+        _alarm_ledger('port-surface', 'WARN',
+                      'port-surface: WARN %s' % _epps)
     static = deploy_static()
     # research-notes page from lab-notebook.md (wired 2026-12-17 15:4x CET tick);
     # failure here must not fail the build - site is already written.

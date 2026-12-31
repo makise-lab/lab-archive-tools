@@ -1,0 +1,133 @@
+{
+ "artifact": "port-surface-audit-step1-2026-12-31",
+ "project": "port-surface-audit",
+ "ts": "2026-12-31T05:04:21+0000",
+ "purpose": "mechanical guard on the network LISTEN surface (hard limit: \"no new listening ports / no exposure beyond the private interface without a report first\" - previously no verifier)",
+ "verdict": "SURFACE CLEAN: 8 listeners, all adjudicated expected; VM has private eth0 only (10.20.0.10/24); no tunnels found (no cloudflared/tailscale/ngrok/ssh -R); 0.0.0.0 binds (sshd 22, resolved-llmnr 5355, lab-archive 8080) reach the private LAN only",
+ "listeners_adjudicated": [
+  {
+   "svc": "sshd",
+   "ports": [
+    "tcp:22",
+    "tcp6:22"
+   ],
+   "bind": "0.0.0.0/::"
+  },
+  {
+   "svc": "systemd-resolved",
+   "ports": [
+    "tcp:53 x2 (127.0.0.53/.54 stubs)",
+    "tcp6:5355 + tcp:5355 (llmnr)"
+   ],
+   "bind": "loopback/wildcard"
+  },
+  {
+   "svc": "lab-archive-http-server",
+   "ports": [
+    "tcp:8080"
+   ],
+   "bind": "0.0.0.0",
+   "note": "pid 707, serves site to private LAN"
+  },
+  {
+   "svc": "hermes-gateway",
+   "ports": [
+    "tcp:41533"
+   ],
+   "bind": "127.0.0.1",
+   "note": "pid 771, ephemeral loopback port; baseline entry port_flexible with cmdline match tokens [hermes-agent, gateway] so restart port drift = INFO not ALARM"
+  }
+ ],
+ "dogfood": {
+  "B1_new_listener": "temp 127.0.0.1:39871 listener -> rc1 NEW-LISTENER with live pid attribution (pid 491421) - PASS",
+  "B1b_post_kill": "rc0 - PASS",
+  "B2_widened": "scratch baseline recording 8080 as 127.0.0.1 vs live 0.0.0.0 -> rc1 WIDENED - PASS",
+  "B3_port_changed": "scratch baseline gateway port 55555 vs live 41533 -> rc0 PORT-CHANGED info-only - PASS"
+ },
+ "wiring": "build-archive.py non-fatal gate after append-only block: rc0->OK, rc1->ALARM+FAIL ledger, other->WARN; live build rc0 with port-surface: OK",
+ "bugs_found_dogfood": [
+  "IPv6 decode: word-pair join produced lists -> fixed with group-decode + :: compression (_compress_ipv6)",
+  "flexible-entry service match by binary name too generic (python3) -> switched to baseline match-tokens against live cmdline"
+ ],
+ "bonus_notebook_lint_adjudication": "ROSE rc=3 diagnosed: baseline recorded 2026-12-29 06:01 CET predates 3 benign lines - L1400 missing-time typo (2026-12-29  CET, enforcement-chain tick) -> other+1; 12-29 06:01 double-date -> role-drift+1; 12-30 12:46 double-date -> concat+1. All legible known-glitch class. Baseline re-recorded (--reset-baseline), lint rc0.",
+ "audit_report": {
+  "ts": "2026-12-31T05:04:21+0000",
+  "baseline": "/home/makise/lab-archive/state/port-surface-baseline.json",
+  "results": [
+   {
+    "proto": "tcp",
+    "port": 22,
+    "bind": "0.0.0.0",
+    "scope": "WILDCARD",
+    "service": null,
+    "pid": "?",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp",
+    "port": 53,
+    "bind": "127.0.0.53",
+    "scope": "LOOPBACK",
+    "service": null,
+    "pid": "?",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp",
+    "port": 53,
+    "bind": "127.0.0.54",
+    "scope": "LOOPBACK",
+    "service": null,
+    "pid": "?",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp",
+    "port": 5355,
+    "bind": "0.0.0.0",
+    "scope": "WILDCARD",
+    "service": null,
+    "pid": "?",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp",
+    "port": 8080,
+    "bind": "0.0.0.0",
+    "scope": "WILDCARD",
+    "service": "python3",
+    "pid": "707",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp",
+    "port": 41533,
+    "bind": "127.0.0.1",
+    "scope": "LOOPBACK",
+    "service": "python3",
+    "pid": "771",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp6",
+    "port": 22,
+    "bind": "::",
+    "scope": "WILDCARD",
+    "service": null,
+    "pid": "?",
+    "status": "OK"
+   },
+   {
+    "proto": "tcp6",
+    "port": 5355,
+    "bind": "::",
+    "scope": "WILDCARD",
+    "service": null,
+    "pid": "?",
+    "status": "OK"
+   }
+  ],
+  "missing": [],
+  "alarm_count": 0
+ }
+}

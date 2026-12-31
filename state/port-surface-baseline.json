@@ -1,0 +1,68 @@
+{
+ "baselined_at": "2026-12-31T05:02:06+0000",
+ "entries": [
+  {
+   "proto": "tcp",
+   "port": 22,
+   "bind": "0.0.0.0",
+   "scope": "WILDCARD",
+   "service": "sshd"
+  },
+  {
+   "proto": "tcp",
+   "port": 53,
+   "bind": "127.0.0.53",
+   "scope": "LOOPBACK",
+   "service": "systemd-resolved-stub"
+  },
+  {
+   "proto": "tcp",
+   "port": 53,
+   "bind": "127.0.0.54",
+   "scope": "LOOPBACK",
+   "service": "systemd-resolved-stub"
+  },
+  {
+   "proto": "tcp",
+   "port": 5355,
+   "bind": "0.0.0.0",
+   "scope": "WILDCARD",
+   "service": "systemd-resolved-llmnr"
+  },
+  {
+   "proto": "tcp",
+   "port": 8080,
+   "bind": "0.0.0.0",
+   "scope": "WILDCARD",
+   "service": "lab-archive-http-server"
+  },
+  {
+   "proto": "tcp",
+   "port": 41533,
+   "bind": "127.0.0.1",
+   "scope": "LOOPBACK",
+   "service": "hermes-gateway",
+   "port_flexible": true,
+   "note": "hermes gateway binds an ephemeral loopback port; restart changes port = INFO not ALARM",
+   "match": [
+    "hermes-agent",
+    "gateway"
+   ]
+  },
+  {
+   "proto": "tcp6",
+   "port": 22,
+   "bind": "::",
+   "scope": "WILDCARD",
+   "service": "sshd"
+  },
+  {
+   "proto": "tcp6",
+   "port": 5355,
+   "bind": "::",
+   "scope": "WILDCARD",
+   "service": "systemd-resolved-llmnr"
+  }
+ ],
+ "adjudicated_at": "2026-12-31T06:1x CET port-surface-audit step-1: all 8 listeners expected; VM has private eth0 only (10.20.0.10/24), no tunnels (no cloudflared/tailscale/ngrok/ssh -R); 0.0.0.0 binds reach private LAN only"
+}
