@@ -1,0 +1,9 @@
+{
+ "project": "calendar-coverage-audit",
+ "step": "step-3 closeout re-run at hook-surface change",
+ "ts": "2027-01-01T13:45:00+01:00",
+ "trigger": "hook-verdicts.json flipped 13:32 CET (H29-1 PENDING->FIRED-PARTIAL, resolved 36) - hook-surface change after project seed 13:19:52",
+ "result": "rc0 no gaps; PENDING set re-derived post-flip; DATE=10 mapped=8 adj=2 (unchanged adjudications)",
+ "audit_output": "calendar-coverage-audit: PENDING hooks classified DATE=10 EVENT=153 STANDING=17\ndate-gated mapped to calendar: 8\n  MAP  baltic-ci-comparison-2026-12-21.md:132 -> BALT-NBCC-SE\n  MAP  consolidation-bridge-memo-2026-12-30.md:118 -> H56-3 barrenness\n  MAP  energy-data-fallback-2026-12-26.md:62 -> WIND-P2/P3 + energy-v2\n  MAP  energy-data-fallback-2026-12-26.md:67 -> WIND-P2/P3 + energy-v2\n  MAP  nordic-ci-comparison-2026-12-21.md:129 -> NORD-DK-AAR\n  MAP  wind-coupling-test-2026-12-21.md:133 -> WIND-P1/P2/P3\n  MAP  wind-coupling-test-2026-12-21.md:137 -> WIND-P1/P2/P3\n  MAP  wind-coupling-test-2026-12-21.md:141 -> WIND-P1/P2/P3\n  ADJ  falsification-board-2026-12-26.md:34 | H2 event-driven; 2027-01-01 is a parenthetical example, not a gate\n  ADJ  municipal-beredskap-law-2026-12-31.md:33 | H69-1 year-scale corpus reference (2027 collection), no fixed date\nno gaps — every date-gated PENDING hook maps to the q1 calendar\n",
+ "dod": "audit green on live data at a hook-surface change, calendar complete - MET"
+}
