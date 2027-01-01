@@ -1996,7 +1996,7 @@ def main():
     except Exception as _eua:
         print('anchor-leak: WARN %s' % _eua)
         _alarm_ledger('anchor-leak', 'WARN', 'anchor-leak: WARN %s' % _eua)
-    # proposal-decay gate (wired 2027-01-01 09:2x CET tick,
+    # proposal-decay gate (wired 2027-01-01 09:0x CET tick,
     # proposal-decay-census step 3): recurring staleness census over
     # proposals/ - pinned numeric claims adjudicated against the corpus
     # size AT THE DOCUMENT'S DATE (date-axis reference + 3-day ingest-lag
