@@ -2459,6 +2459,28 @@ def main():
     except Exception as _e5v:
         print('state-backup-verify: WARN %s' % _e5v)
 
+    # user-question-watch gate (wired 2027-01-01 16:3x CET tick, project
+    # user-question-watch step 2): watches the USER->LAB direction - flags
+    # #general user messages older than --age-min with no textual bot reply
+    # after. Non-fatal: rc1 (unanswered found) prints a WARN line + alarm
+    # ledger; rc2 (fetch/token error) degrades to a note. Never fails build.
+    try:
+        import subprocess as _spuq
+        import sys as _sysuq
+        _ruq = _spuq.run([_sysuq.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'user-question-watch.py')],
+                         capture_output=True, text=True, timeout=40)
+        _outq = (_ruq.stdout or _ruq.stderr).strip() or 'rc=%d' % _ruq.returncode
+        if _ruq.returncode == 0:
+            print('user-question-watch: %s' % _outq.splitlines()[-1])
+        else:
+            _wq = 'user-question-watch: WARN ' + ' | '.join(_outq.splitlines())
+            print(_wq)
+            if _ruq.returncode == 1:
+                _alarm_ledger('user-question-watch', 'UNANSWERED', _wq)
+    except Exception as _euq:
+        print('user-question-watch: WARN %s' % _euq)
+
     # post-build sync guard (wired 2026-12-17 21:1x CET tick): build() copies
     # the canonical dataset to site/data/incidents.jsonl; deploy-sync.py
     # verifies the copy landed byte-identical. Catches a swallowed copy failure
