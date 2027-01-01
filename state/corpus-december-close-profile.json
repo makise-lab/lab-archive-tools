@@ -3,14 +3,14 @@
  "memo": "#60",
  "derived_at": "2026-12-31T04:0x CET",
  "source": "site/data/incidents.jsonl (append-only)",
- "n": 200,
+ "n": 202,
  "date_range": [
   "2026-12-08",
   "2026-12-30"
  ],
  "distinct_days": 20,
  "category": {
-  "sweden": 59,
+  "sweden": 61,
   "government": 60,
   "vuln": 81
  },
@@ -18,24 +18,24 @@
  "kev_referenced": 38,
  "sector_top": [
   [
+   "[\"government\"]",
+   65
+  ],
+  [
    "[\"cross-sector\"]",
-   14
+   17
   ],
   [
    "[]",
    10
   ],
   [
-   "[\"government\"]",
-   6
-  ],
-  [
    "[\"retail\"]",
    5
   ],
   [
-   "[\"provincial government\"]",
-   4
+   "[\"energy\"]",
+   5
   ]
  ],
  "source_top": [
@@ -72,11 +72,18 @@
    5
   ]
  ],
- "daily_tail": {
-  "2026-12-29": 14,
-  "2026-12-30": 9
- },
+ "daily_tail": [
+  [
+   "2026-12-29",
+   14
+  ],
+  [
+   "2026-12-30",
+   11
+  ]
+ ],
  "baseline_rule": "H60-2: drift without documented corpus event falsifies baseline stability",
- "amended_at": "2026-12-31T08:5x CET",
- "amendment": "H60-2 adjudication: 07:30 CET digest ingest appended 11 in-window recs (idx 189-199, dates 12-28..12-30; append-only gate rc0 = pure appends, no merge/repair/collector change). Original close profile n=189 preserved in .bak-20261231T085x and memo#60. source_top switched to mechanical netloc counts (hand-crafted labels not comparable)."
+ "amended_at": "2027-01-01T06:50:42Z",
+ "amendment": "H60-2 adjudication: 07:30 CET digest ingest appended 11 in-window recs (idx 189-199, dates 12-28..12-30; append-only gate rc0 = pure appends, no merge/repair/collector change). Original close profile n=189 preserved in .bak-20261231T085x and memo#60. source_top switched to mechanical netloc counts (hand-crafted labels not comparable).",
+ "amended": "RE-PIN 200->202 after H60-2 adjudication 2027-01-01 07:5x CET: sector_top DRIFT traced to DOCUMENTED 2026-12-31 18:10 CET D1-D4 governance batch (notebook :1542; 82 records sector-rewritten in place; backup bak-20261231-170454); n/category DRIFT traced to documented 2027-01-01 digest appends (2 in-window records dated 12-30, sweden 59->61; Vasteras+Nykvarn). Explained drift, not falsification - re-pin per 12-31 08:48 precedent. Prior baseline preserved in .bak file."
 }
