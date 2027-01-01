@@ -1,0 +1,29 @@
+{
+ "probe": "h73-3-gate-rate",
+ "ts": "2027-01-01 11:17",
+ "gated_builds": 10,
+ "precondition_min": 3,
+ "verdict": "SUPPORTED",
+ "post_gate": {
+  "total_candidates": 0,
+  "per_build": 0.0,
+  "per_day_equiv": 0.0,
+  "window_hours": 2.97,
+  "window_start": "2027-01-01 08:04 UTC",
+  "window_end": "2027-01-01 11:02 UTC"
+ },
+ "baseline": {
+  "mech_per_day": 5.667,
+  "adj_per_day": 0.667,
+  "mech_per_build": 0.2361,
+  "adj_per_build": 0.0278,
+  "era_days": 3.0
+ },
+ "caveats": {
+  "window_hours": 2.97,
+  "corpus_delta_during_window": 0,
+  "flat_corpus": true,
+  "note": "SHORT WINDOW: verdict rests on 10 builds / 3.0 h over a holiday with flat corpus (n=209 flat); zero candidate-generating events occurred by construction. Lag-window suppression (<3d-old docs) blinds the instrument to fresh staleness for 3 days by design. RE-VERIFY at the first non-holiday build day with corpus growth (earliest 2027-01-02) and at the 01-04 R1C check."
+ },
+ "h74_2_dependency": "COUNT AXIS supplied (per-build candidate measurement now re-runnable); outcome axis still needs a schedule experiment (memo#74 H74-2 PENDING, unchanged)."
+}

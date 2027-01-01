@@ -118,3 +118,24 @@ exactly what re-checking buys back cheaply.
   measurement on the lab's own material, exactly as claimed in section 1.
 - H73-3 — PENDING; window opens after >=3 builds with the gate live (~01-02).
 - Artifact: state/ebbinghaus-savings-step2-2027-01-01.json.
+
+## 8. POST-FINAL ADJUDICATION — H73-3 (2027-01-01 12:2x CET, appended; FINAL status unchanged)
+
+- H73-3 — SUPPORTED (SHORT-WINDOW). The hook's operative precondition (gate
+  has run >=3 times) was MET at 08:04-11:02 UTC today: 10 gated builds, all
+  candidates=0 QUIET. Post-gate rate 0.0 per-build (0.0/day-equivalent) is
+  below the pre-gate baseline under BOTH definitions: mechanical (17
+  candidates / 3d era = 0.236/build) and adjudicated (2 STALE-PIN / 3d =
+  0.028/build). The falsifier (rates match or exceed baseline) did NOT fire.
+- Caveats: window = 3.0 h over a holiday with FLAT corpus (n=209, zero new
+  records = zero candidate-generating events by construction); the census
+  lag-window suppresses <3d-old docs by design, so fresh staleness could not
+  surface in-window. Verdict stands as SUPPORTED-SHORT-WINDOW with a standing
+  re-verify residual: first non-holiday build day with corpus growth
+  (earliest 2027-01-02) + the 01-04 R1C check.
+- H74-2 dependency: the COUNT AXIS the memo#74 outcome axis awaited is now
+  supplied (per-build candidate measurement re-runnable via probe); the
+  outcome axis itself still needs a schedule experiment (PENDING, unchanged).
+- Probe: state/probes/h73-3-gate-rate.py (3-branch dogfood green: live
+  SUPPORTED rc0 / synthetic FALSIFIED rc1 / INSUFFICIENT rc2 + garbage
+  tolerance); artifact state/h73-3-adjudication-2027-01-01.json.

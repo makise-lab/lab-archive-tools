@@ -1,0 +1,81 @@
+{
+ "artifact": "q1-gated-work-calendar",
+ "created": "2027-01-01T10:35:00+01:00",
+ "purpose": "Single dated view of all date-gated lab commitments so no tick loses one across state surfaces (state.json active_projects/idea_backlog, prediction registry, memo hooks).",
+ "date_gated": [
+  {
+   "due": "2027-01-04",
+   "item": "R1C-RECHECK",
+   "source": "prediction registry (due 01-04); r1c-recheck-preflight project ACTIVE date-gated",
+   "action": "classify R1 refusal/WARN rows in state/alarm-ledger.jsonl after 2026-12-28T13:16Z; expect pipe-in-what class == 0; flip registry; close project"
+  },
+  {
+   "due": "2027-01-20",
+   "item": "HOOK-AGING",
+   "source": "prediction registry; backlog #62 PARKED (outside stamp vocab)",
+   "action": "python3 bin/hook-lifecycle-census.py --today 2027-01-20; adjudicate S2 shape-taxonomy retirement per #62"
+  },
+  {
+   "due": "2027-02-01",
+   "item": "WIND-P1",
+   "source": "prediction registry",
+   "action": "bin/wind-coupling.py --p1; Dec-Jan wind share >35% months keep SE1/SE2 down-spread >= ~+10 EUR-MW"
+  },
+  {
+   "due": "2027-06-01",
+   "item": "WIND-P2 + WIND-P3 (and energy-v2-probe re-run before 2027-06 executor per backlog #54)",
+   "source": "prediction registry; backlog #54-recon",
+   "action": "prerequisite fetch pass then bin/wind-coupling.py --p2p3; re-run bin/energy-v2-probe.py first (SE coverage guard)"
+  },
+  {
+   "due": "2027-07-01",
+   "item": "BALT-NBCC-SE",
+   "source": "prediction registry (manual)",
+   "action": "manual source survey: RIA/CERT.LV/Swedish MCF/NBCC member-list; Sweden joins NBCC by due date"
+  },
+  {
+   "due": "2028-01-01",
+   "item": "NORD-DK-AAR",
+   "source": "prediction registry (manual)",
+   "action": "manual web survey Energinet/Energistyrelsen/Brs for >=1 published exercise/assessment doc"
+  }
+ ],
+ "event_gated": [
+  {
+   "item": "P-GAP",
+   "trigger": "corpus growth",
+   "action": "bin/inclusion-lag.py PASS/FAIL at >=80% lag<=2d baseline re-test"
+  },
+  {
+   "item": "CONSOL-CHAIN",
+   "trigger": "coldread probe run",
+   "action": "bin/coldread-probe.py rc0"
+  },
+  {
+   "item": "CONSOL-MERGE",
+   "trigger": "dup-pair-merge execution (blocked on user decision)",
+   "action": "build line citation-index orphan/consolidated counts"
+  }
+ ],
+ "user_decision_backlog": [
+  "dup-pair-merge-decision (Option1 200->183 / Option2 200->181, tool pre-staged, merge-dryrun verified 01-01)",
+  "actor-normalization-decision (ARTEX 4 variants + 3 new unmapped)",
+  "sector-vocabulary-decision",
+  "sector-countries-schema-drift (A/B/C in schema-drift proposal)",
+  "xz-backdoor-incident-scope",
+  "cron-delivery-architecture (in-thread vs in-channel)"
+ ],
+ "completed_this_week": [
+  "trio KEV-DEC/FRR-RERUN/SC-CONC executed+flipped 01-01 08:04",
+  "ebbinghaus-savings-decay closed 01-01 10:04 (H73-3 residual above)",
+  "proposal-decay-census closed 01-01 09:16",
+  "backlog-reconciliation closed 01-01 10:17",
+  {
+   "due": "~2027-01-02",
+   "item": "H73-3 adjudication window opens (>=3 gated builds with proposal-decay gate live)",
+   "source": "memo#73 hook :75 PENDING; proposals/ebbinghaus-savings-decay-2027-01-01.md",
+   "action": "re-run build gate count; if >=3 adjudicate repetition-slow-fade, flip hook",
+   "status": "DONE 2027-01-01 12:2x CET - adjudicated EARLY (precondition >=3 gated builds met: 10 builds 08:04-11:02 UTC); SUPPORTED-SHORT-WINDOW; artifact state/h73-3-adjudication-2027-01-01.json; re-verify residual rides first non-holiday growth day + 01-04 R1C"
+  }
+ ]
+}

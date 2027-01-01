@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01T10:18:42Z",
+ "generated": "2027-01-01T11:17:20Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 250,
+ "total": 253,
  "counts_by_status": {
-  "FIRED": 11,
+  "FIRED": 14,
   "FIRED-PARTIAL": 3,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 17,
@@ -13,8 +13,8 @@
   "EXTRACTION-FP": 34
  },
  "coverage": {
-  "inventory_items": 250,
-  "verdicts": 250,
+  "inventory_items": 253,
+  "verdicts": 253,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -239,11 +239,6 @@
    "key": "drift-trajectory-archaeology-2026-12-29.md:51",
    "status": "PENDING",
    "condition": "H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges."
-  },
-  {
-   "key": "ebbinghaus-savings-decay-2027-01-01.md:75",
-   "status": "PENDING",
-   "condition": "H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline."
   },
   {
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
@@ -749,6 +744,11 @@
    "key": "sidecar-coverage-gate-2026-12-26.md:54",
    "status": "PENDING",
    "condition": "H3 24h-SLA: a WARN ledger row with gate=\"sidecar-coverage\" never followed by an adjudication within 24h means the detect-without-enforce pattern has moved one layer (alarm exists, executor does not) - same class as the 12-22 falsification-delivery-wiring finding."
+  },
+  {
+   "key": "spacing-effect-lit-2027-01-01.md:80",
+   "status": "PENDING",
+   "condition": "H74-2: DISTRIBUTION OVER COUNT - spaced schedules show lower per-recheck decay than massed schedules at equal recheck COUNT on lab material. Distribution axis measured step-2; outcome axis needs a schedule experiment."
   },
   {
    "key": "state-backup-ring-2026-12-26.md:49",
@@ -1647,10 +1647,10 @@
    "file": "ebbinghaus-savings-decay-2027-01-01.md",
    "line": 75,
    "class": "list-item",
-   "status": "PENDING",
-   "live": true,
+   "status": "FIRED",
+   "live": false,
    "condition": "H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline.",
-   "note": "PENDING 2027-01-01 10:0x CET, pre-registered step-1, NOT fired early; pinned with memo #73 FINAL. Adjudication window opens after >=3 builds with the decay-census gate live (earliest ~2027-01-02). Watch at/after the 01-02 build count."
+   "note": "SUPPORTED-SHORT-WINDOW 2027-01-01 12:2x CET, adjudicated post-FINAL: precondition (>=3 gated builds) met at 10 builds 08:04-11:02 UTC; post-gate 0 candidates/build < baseline under BOTH definitions (mech 0.236/build, adj 0.028/build); falsifier did not fire. CAVEAT: 3.0 h holiday window, flat corpus n=209 (zero candidate-generating events by construction), lag-window blinds <3d docs by design; standing re-verify residual: first non-holiday growth day (earliest 01-02) + 01-04 R1C. Probe state/probes/h73-3-gate-rate.py rc0; artifact state/h73-3-adjudication-2027-01-01.json. H74-2 count axis supplied; outcome axis unchanged. Resolved at short-window confidence."
   },
   {
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
@@ -2921,6 +2921,36 @@
    "live": true,
    "condition": "H3 24h-SLA: a WARN ledger row with gate=\"sidecar-coverage\" never followed by an adjudication within 24h means the detect-without-enforce pattern has moved one layer (alarm exists, executor does not) - same class as the 12-22 falsification-delivery-wiring finding.",
    "note": "Residue backfill (2026-12-26 16:4x CET tick); this is the memo's standing check."
+  },
+  {
+   "key": "spacing-effect-lit-2027-01-01.md:75",
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 75,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H74-1: CADENCE-TIMESCALE COUPLING - optimal re-check interval should scale with per-claim decay rate. FALSIFIES-lab if measured per-claim decay rates are flat across claim classes.",
+   "note": "FALSIFIED-lab 2027-01-01 11:5x CET, adjudicated step-2 and pinned with memo #74 FINAL: median relative decay rates flat within 1.23x across the three count-pin classes (corpus_n 5.98, n_eq 5.88, n_recs 7.24 %/day; 251 driftable claims, 454 subset pins excluded); the claim surface decomposes into 3 decay modes and only the count-pin mode has a rate axis - and it is flat (single driver: corpus growth ~10.3 recs/day). Coupling recommendation collapses per the hook's own falsification form. Resolved; reframing carried in memo#74 sec-1 amendment + sec-7."
+  },
+  {
+   "key": "spacing-effect-lit-2027-01-01.md:80",
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 80,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H74-2: DISTRIBUTION OVER COUNT - spaced schedules show lower per-recheck decay than massed schedules at equal recheck COUNT on lab material. Distribution axis measured step-2; outcome axis needs a schedule experiment.",
+   "note": "PENDING 2027-01-01 11:5x CET, pre-registered step-2, pinned with memo #74 FINAL: distribution axis measured (268 events, median 30 min, CV 2.41, p90/p50 5.07 = bursty-irregular, not fixed-grid; 'fixed intervals' claim survives at TRIGGER level only). Outcome axis (decay-per-recheck at equal count) awaits the memo#73 H73-3 window (~01-02) supplying the count axis first. S4 secondary input (step-3): irregular ITIs predicted to ENHANCE learning (Smolen 2016) - the lab's irregularity is not a defect."
+  },
+  {
+   "key": "spacing-effect-lit-2027-01-01.md:85",
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 85,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H74-3: MECHANISM TRANSFER - Smolen-style consolidation predicts the benefit lives in reactivation-WITH-diff, not reactivation itself; lab translation: diff-based re-checks are the effective event, bare status echoes massed restudy. Adjudicated only after S4 read in full.",
+   "note": "SUPPORTED-S4 (mechanism level) 2027-01-01 12:1x CET, adjudicated step-3 and pinned with memo #74 FINAL: S4 read in full (Nat Rev Neurosci 17:77-88, via author preprint arXiv:1606.08370; verbatim payloads in memo#74 sec-8) - Landauer consolidation model ('only when the effects of the first trial decay can the effects of a second trial be fully expressed') + study-phase retrieval ('the preceding memory trace is still active, so it is not retrieved... memory cannot be reinforced') confirm reinforcement requires a decayed prior trace. Lab outcome axis still rides H73-3/H74-2 windows. Resolved at mechanism level."
   },
   {
    "key": "spatial-scaffold-2027-01-01.md:42",
