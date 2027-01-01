@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-31T10:01:48Z",
+ "generated": "2027-01-01T03:32:07Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 227,
+ "total": 247,
  "counts_by_status": {
-  "FIRED": 7,
-  "FIRED-PARTIAL": 2,
+  "FIRED": 9,
+  "FIRED-PARTIAL": 3,
   "FIRED-ADJACENT": 1,
-  "NOT-FIRED": 7,
-  "PENDING": 173,
+  "NOT-FIRED": 14,
+  "PENDING": 182,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 34
  },
  "coverage": {
-  "inventory_items": 227,
-  "verdicts": 227,
+  "inventory_items": 247,
+  "verdicts": 247,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -89,6 +89,11 @@
    "key": "category-axis-census-2026-12-29.md:62",
    "status": "PENDING",
    "condition": "H50-2: category=sweden <-> SE-in-countries 1:1 holds in both directions on every append, under the F2 event-centeredness scope rule (mention-only records stay unlabeled). FALSIFIES on any directional break; a future batch labeling a mention-only record sweden REFINES the scope rule rather than falsifying F1."
+  },
+  {
+   "key": "cell-assembly-identity-2026-12-31.md:45",
+   "status": "PENDING",
+   "condition": "H68-1: every identity-axis value unique to a dropped record is carried by >=1 other corpus record or survives in the kept record's title/summary (Hebbian equipotentiality at merge time). FALSIFIES if a future drop is the sole bearer of an identity field with no alternate pathway - grandmother-style 1:1 deletion."
   },
   {
    "key": "consolidation-analogy-2026-12-28.md:87",
@@ -441,6 +446,16 @@
    "condition": "H63-3: the Korsakoff correction came from a FRAME change, not from accumulating more data inside the old clinical frame; connects memo#9 (instruments manufacture units) to attribution. FALSIFIES if documentary evidence shows the cause was established primarily by clinical case-series accumulation within the same frame; Murawieff 1897 counts as an early within-frame move and must be acknowledged, not erased (M3)."
   },
   {
+   "key": "lab-first-month-review-2026-12-31.md:77",
+   "status": "PENDING",
+   "condition": "H66-1: every quantitative claim in memo #66 is re-derivable from live tool output at any future time (corpus-trend.py / wc / ls / prediction-registry.py --list / gate-existence-check label table). FALSIFIES if a re-run finds any table cell diverging beyond the documented drift window (baseline re-pin events like the H60-2 one are documented, not divergence)."
+  },
+  {
+   "key": "lab-first-month-review-2026-12-31.md:88",
+   "status": "PENDING",
+   "condition": "H66-2: every hard limit in the tick prompt is covered by a mechanical gate or an adjudicated behavioral residual (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit appears without a gate, or a wired gate is removed without an adjudication record."
+  },
+  {
    "key": "lashley-distributed-memory-2026-12-31.md:107",
    "status": "PENDING",
    "condition": "H61-1: merge loss is pair-wise, not count-proportional. FALSIFIES if a future merge batch shows fact-loss tracking the NUMBER of dropped records independent of pair composition (e.g. a batch of adjudicated lossless-subset pairs still losing facts, or per-pair loss magnitude scaling with batch size), or if a count-policy is ever shown to predict loss better than pair-wise adjudication on held-out pairs."
@@ -531,6 +546,11 @@
    "condition": "If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the \"(N docs)\" claim regex was silently dropped."
   },
   {
+   "key": "municipal-beredskap-law-2026-12-31.md:33",
+   "status": "PENDING",
+   "condition": "H69-1: the 2027-01-01 law raises the volume/standardization of municipal preparedness disclosures, so the Swedish municipal collection bias becomes less of an artifact over time. FALSIFIES if 2027 collection shows no preparedness-class Swedish municipal records while incident-class volume stays flat."
+  },
+  {
    "key": "national-exercise-cadence-2026-12-29.md:36",
    "status": "PENDING",
    "condition": "H42-1R (cadence-recurrence coupling, 2026-baseline): when NCSC \u00e5rsber\u00e4ttelse 2026 publishes, count 2026 exercise events month-resolved and compare vs the 2025 baseline (8 NCSC-tagged, Oct peak). Material cadence change (outside +/-25% per month-cluster or a new peak month) WHILE CSK/NRSB recurrence language persists unchanged falsifies the coupling premise in the decoupled direction; memo#40 F2 national analogue re-scoped as coincidence-of-cadence. Instrument fails to publish a comparable count -> F3 instrument-inception constraint extends, hook re-defers."
@@ -609,6 +629,11 @@
    "key": "orphan-state-cleanup-2026-12-25.md:71",
    "status": "PENDING",
    "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete."
+  },
+  {
+   "key": "pattern-separation-decay-2027-01-01.md:104",
+   "status": "PENDING",
+   "condition": "H72-3: barrenness - a build-blocking gate would yield zero new un-adjudicated clusters in 7 days. FALSIFIES if the blocking gate produces zero new clusters in its first week (then the memo is decorative) OR adjudication shows the gate changes nothing."
   },
   {
    "key": "pending-decision-brief-2026-12-22.md:196",
@@ -791,6 +816,21 @@
    "condition": "If the first post-merge build shows the consolidated record count NOT rising (dup pairs still present), the entry's own check falsifies the merge premise directly."
   },
   {
+   "key": "synthesis-grandmother-cell-identity-2026-12-31.md:179",
+   "status": "PENDING",
+   "condition": "H67-1: merges resolve on a field COMBINATION, not one field - every adjudicated merge-queue pair carries identity support >=2 (shared fields + anchors). FALSIFIES if a pair is adjudicated on exactly one shared field with zero anchors (support=1), or if a future merge batch contains a pair whose identity rests on a single dedicated field."
+  },
+  {
+   "key": "synthesis-grandmother-cell-identity-2026-12-31.md:186",
+   "status": "PENDING",
+   "condition": "H67-2: zero records where a label alone carries identity (pre-registered falsifier: zero-anchor AND <=1 value per populated label field AND <=1 source). FALSIFIES if the label-reification census finds no such records."
+  },
+  {
+   "key": "synthesis-grandmother-cell-identity-2026-12-31.md:192",
+   "status": "PENDING",
+   "condition": "H67-3: the memo is not decorative - at least one operational payload changes a lab operation. FALSIFIES if the barrenness audit finds zero operational change."
+  },
+  {
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
    "status": "PENDING",
    "condition": "Monotone subsumption is falsified by any future incident where a rung-N check passes while a rung-(N-1) failure goes undetected, or by a new failure class the ladder does not predict. A ninth instance in the OPPOSITE direction is the first real test."
@@ -869,6 +909,11 @@
    "key": "trio-preflight-0101-2026-12-25.md:64",
    "status": "PENDING",
    "condition": "If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch."
+  },
+  {
+   "key": "tulving-episodic-semantic-2026-12-31.md:34",
+   "status": "PENDING",
+   "condition": "H70-1: the corpus is an episodic-only instrument - every record class carries temporal relations, zero standing-state class exists. FALSIFIES if 2027 collection grows a preparedness/standing-state class or H69-1's 2027 prediction fires with preparedness rows."
   },
   {
    "key": "wind-coupling-test-2026-12-21.md:133",
@@ -1166,6 +1211,36 @@
    "live": false,
    "condition": "Prose cross-reference at memo line 125 to the H1/H2 hooks pinned at physical-layer-blindspot-census-2026-12-26.md:55/58; not a self-contained hook of its own.",
    "note": "Coverage-drift repair #5 (2026-12-26 14:5x CET tick): the 12:0x addendum text was itself extracted as a hook item one tick after the verdict table was finalized - the addendum-about-pin class; the pinned H1/H2 verdicts at :55/:58 are the live ones."
+  },
+  {
+   "key": "cell-assembly-identity-2026-12-31.md:45",
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 45,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H68-1: every identity-axis value unique to a dropped record is carried by >=1 other corpus record or survives in the kept record's title/summary (Hebbian equipotentiality at merge time). FALSIFIES if a future drop is the sole bearer of an identity field with no alternate pathway - grandmother-style 1:1 deletion.",
+   "note": "Pinned 2026-12-31 15:0x CET with memo #68 FINAL. Adjudicated SUPPORTED at record level at step-2 via corpus-wide alternate-pathway probe (state/probes/h68-equipotentiality-probe.py, n=200, all 13 queue pairs + (177,191) both directions): every brief-direction drop leaves an alternate; strict-field sole-bearers fire on 6 pairs, 5/6 adjudicated field/token variants (H67-2 gap class), the 6th lives in the non-brief direction. Standing claim: the alternate-pathway check gates every future drop (merge-practice amendment, memo section 3). state/cell-assembly-identity-step2-2026-12-31.json."
+  },
+  {
+   "key": "cell-assembly-identity-2026-12-31.md:46",
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 46,
+   "class": "list-item",
+   "status": "FIRED-PARTIAL",
+   "live": false,
+   "condition": "H68-2: memo #67's identity-channel rule is entailed by Hebb 1949's assembly definition. FALSIFIES if any clause of #67's rule has no Hebbian antecedent.",
+   "note": "FIRED-PARTIAL 2026-12-31 15:0x CET, adjudicated at step-3 and pinned with memo #68 FINAL. Core identity-in-combination clause entailed (S1 verified verbatim via PMC8566713, pp.69-74); redundancy-tolerance clause IS Hebb's equipotentiality verbatim (S2 p.74, x4 independent sources); BUT the operational label-reification detail (#67 H67-2, 12.5% Swedish-municipal class) has NO direct Hebbian antecedent, and McDougall prior art (S3; Hebb p.70 'not his idea, but an old one') forces a precedence footnote. Consequence: #67's rule cited as 'Hebbian in core, lab-original in operational detail' - genealogy downgraded from entailment to partial inheritance. Resolved."
+  },
+  {
+   "key": "cell-assembly-identity-2026-12-31.md:47",
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 47,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H68-3: barrenness pre-registration - retire the memo as decorative if neither H68-1 nor H68-2 yields an operational change.",
+   "note": "NOT-FIRED (NOT BARREN) 2026-12-31 15:0x CET, resolved at step-2/3 and pinned with memo #68 FINAL: the H68-1 probe produced the merge-practice amendment (alternate-pathway check before every drop; backfill into the merged record on failure), extending the dup-decision brief's caveat column from facts to identity-field values. The memo stands. Resolved."
   },
   {
    "key": "consolidation-analogy-2026-12-28.md:46",
@@ -2118,6 +2193,26 @@
    "note": "Pinned 2026-12-31 09:3x CET with memo #63 FINAL. Baseline: thiamine biochemistry (Peters 1930s-40s) + animal models completed the correction (S3/S4); currently SUPPORTED with the M3 within-frame caveat."
   },
   {
+   "key": "lab-first-month-review-2026-12-31.md:77",
+   "file": "lab-first-month-review-2026-12-31.md",
+   "line": 77,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H66-1: every quantitative claim in memo #66 is re-derivable from live tool output at any future time (corpus-trend.py / wc / ls / prediction-registry.py --list / gate-existence-check label table). FALSIFIES if a re-run finds any table cell diverging beyond the documented drift window (baseline re-pin events like the H60-2 one are documented, not divergence).",
+   "note": "Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: full re-derivation run the same tick - corpus n=200 window 12-08..12-30 MATCH (corpus-trend rc0), bin tools 123 MATCH, proposals 242 MATCH, registry 22 entries (12 PENDING/1 BLOCKED-USER/9 RESOLVED) MATCH, notebook 1524 = 1523 + 1 append-only line (documented drift, not divergence) -> SUPPORTED at pin time; standing re-derivable."
+  },
+  {
+   "key": "lab-first-month-review-2026-12-31.md:88",
+   "file": "lab-first-month-review-2026-12-31.md",
+   "line": 88,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H66-2: every hard limit in the tick prompt is covered by a mechanical gate or an adjudicated behavioral residual (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit appears without a gate, or a wired gate is removed without an adjudication record.",
+   "note": "Pinned 2026-12-31 13:3x CET with memo #66 FINAL. Adjudicated at step-3: all five gate call-sites grep-verified live in build-archive.py (append-only :2033, weekday-presence :1980, port-surface :2059, stdlib-import :2097, decision-thread :3109; destructive-surface/package-surface wired 12:35/12:47) -> SUPPORTED at 5/5 at pin time; standing coverage claim."
+  },
+  {
    "key": "lashley-distributed-memory-2026-12-31.md:107",
    "file": "lashley-distributed-memory-2026-12-31.md",
    "line": 107,
@@ -2348,6 +2443,36 @@
    "note": "Residue backfill (2026-12-26 16:4x CET tick): hook predates the 13:46 all-memos run; that run reported STALE-by-22 on all 3 surfaces (not NO-CLAIMS), so the condition has not fired. The 13:46 notebook line already records the NO-CLAIMS=regex-dropped reading."
   },
   {
+   "key": "municipal-beredskap-law-2026-12-31.md:33",
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 33,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H69-1: the 2027-01-01 law raises the volume/standardization of municipal preparedness disclosures, so the Swedish municipal collection bias becomes less of an artifact over time. FALSIFIES if 2027 collection shows no preparedness-class Swedish municipal records while incident-class volume stays flat.",
+   "note": "Pinned 2026-12-31 16:0x CET with memo #69 FINAL. Adjudicated at step-2 via corpus probe (state/probes/h69-corpus-probe.py, n=200): falsifier does NOT fire inside the window - 59 Sweden rows ALL incident-class, ZERO preparedness-plan class, but forward signal exists (12-23 civil-defence-minister record, 9 days pre-entry). Structural-truncation caveat: corpus predates the law, so the claim converts to a forward-looking 2027 prediction with the pinned baseline (59 incident-only Sweden rows, zero preparedness class). state/municipal-beredskap-law-step2-2026-12-31.json."
+  },
+  {
+   "key": "municipal-beredskap-law-2026-12-31.md:34",
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 34,
+   "class": "list-item",
+   "status": "DESCRIPTIVE",
+   "live": false,
+   "condition": "H69-2: the law's phased entry (2027-01-01/01-02/2029-01-01) is a real-world instance of the lab's staged-adjudication pattern. Descriptive mapping only - no falsifier pre-registered (n/a).",
+   "note": "CONFIRMED 2026-12-31 16:0x CET at step-2/3 and pinned with memo #69 FINAL: mapping exact in structure (major rule first, residual deferred, deepest changes last - F\u00f6U5 verbatim phased entry). External validity point for the lab's phase design only; no corpus test. Resolved."
+  },
+  {
+   "key": "municipal-beredskap-law-2026-12-31.md:35",
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 35,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H69-3: barrenness pre-registration - retire the memo as decorative if no clause connects to a live lab instrument (dup queue, identity channel, collection bias). FALSIFIES if the connection audit finds zero.",
+   "note": "NOT-FIRED (NOT BARREN) 2026-12-31 16:0x CET, resolved at step-2/3 and pinned with memo #69 FINAL: two live connections - (1) topic-class-gap mechanism refines the F6 collection-bias verdict (label-reified-class-audit 15:16, 14/25 sweden identity-fragile); (2) 'Sweden'/'SE' 33/21 split supports H64-1 normalization-axis metadata. Operational payload: pinned baseline converts the bias finding into a measurable 2027 claim; the probe is the year-boundary instrument. The memo stands. Resolved."
+  },
+  {
    "key": "national-exercise-cadence-2026-12-29.md:36",
    "file": "national-exercise-cadence-2026-12-29.md",
    "line": 36,
@@ -2516,6 +2641,36 @@
    "live": true,
    "condition": "If R1 executes and the next dissolution-check run still lists the 3 files as on-disk ORPHAN-DEAD, the move was incomplete.",
    "note": "Split out of heading-only :66 by hook-inventory hardening (backlog #50). R1 not yet executed (awaits user decision). Live."
+  },
+  {
+   "key": "pattern-separation-decay-2027-01-01.md:98",
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 98,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H72-1: advisory-only gate = interface-without-enforcement; post-hoc separation DECAYS. FALSIFIES if the decision queue stays stable across corpus growth.",
+   "note": "FIRED-SUPPORTED 2027-01-01 04:4x CET, adjudicated step-1/2 and pinned with memo #72 FINAL: the brief was scoped at n=189 (12-30); by the 12-31 build (n=200) and before ANY user decision the queue grew +1 true pair (182,197), +4 family membership changes (Tankbar/Wyoming/Halo2Shell/KEV-28Dec) and 1 invalidated singleton verdict. Decay quantified: ~1 queue-affecting change per 2.2 records. Probe state/probes promoted from step-1 artifact. Resolved."
+  },
+  {
+   "key": "pattern-separation-decay-2027-01-01.md:101",
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 101,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H72-2: re-coverage events cluster by event age; families grow faster than the queue can be refreshed. FALSIFIES if new family changes are uniformly distributed over event age.",
+   "note": "FIRED-SUPPORTED 2027-01-01 04:4x CET, adjudicated step-2 and pinned with memo #72 FINAL: all 4 family changes (12-30->12-31 window) are cross-day re-reports of events inside the corpus window 12-28..12-30 - clustering by event age confirmed; families grow faster than manual refresh. Rate re-measurement 1 change/2.2 recs (5x the previously recorded ~1 pair/11 recs, because family-membership changes were never counted). Resolved."
+  },
+  {
+   "key": "pattern-separation-decay-2027-01-01.md:104",
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 104,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H72-3: barrenness - a build-blocking gate would yield zero new un-adjudicated clusters in 7 days. FALSIFIES if the blocking gate produces zero new clusters in its first week (then the memo is decorative) OR adjudication shows the gate changes nothing.",
+   "note": "PENDING 2027-01-01 04:4x CET, pre-registered step-1, NOT fired early. Adjudication window opens 2027-01-08 (needs the gate change + 7 days of corpus growth). Watch at/after the 01-08 tick."
   },
   {
    "key": "pending-decision-brief-2026-12-22.md:196",
@@ -2748,6 +2903,36 @@
    "note": "Residue backfill (2026-12-26 16:4x CET tick); this is the memo's standing check."
   },
   {
+   "key": "spatial-scaffold-2027-01-01.md:42",
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 42,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H71-1: place-less records are class-clustered, not random. FALSIFIES if uniform across categories proportional to base rates.",
+   "note": "NOT-FIRED 2027-01-01 03:5x CET, adjudicated step-2 and pinned with memo #71 FINAL: 43/43 place-less records are category=vuln (single-class cluster; falsifier dead - government 60/60 and sweden 59/59 place-bearing). Step-2 refinement carried: 30/37 (81%) of CVE-bearing place-less vuln records are duplicate copies of place-bearing same-event records (countries attached per-record, not per-event); 13 genuine anchorless residuals (PaperCut x5 + Anacron x2 arcs + 6 singletons). Probe state/probes/h71-spatial-scaffold-probe.py rc0. Resolved."
+  },
+  {
+   "key": "spatial-scaffold-2027-01-01.md:43",
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 43,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H71-2: the cognitive-map frame holds at source level (episodic encoding spatially indexed; place-less episode = incomplete temporal-spatial relations). FALSIFIES if S1/S2/S3 fail full-text verification.",
+   "note": "NOT-FIRED 2027-01-01 03:5x CET, adjudicated step-2 and pinned with memo #71 FINAL: S1 pinned to O'Keefe & Dostrovsky Brain Res 1971 doi:10.1016/0006-8993(71)90358-1 (via PubMed 658182 reference lists); S2 Nobel 2014 press release verbatim ('positioning system in the brain'); S3 episodic-spatial coupling verbatim from the same press release. Frame holds; memo#70's spatial-partial caveat re-explained as curation artifact. Resolved."
+  },
+  {
+   "key": "spatial-scaffold-2027-01-01.md:44",
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 44,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H71-3: barrenness pre-registration - retire the memo as decorative if it changes no operation. FALSIFIES if the connection audit finds zero.",
+   "note": "NOT-FIRED (NOT BARREN) 2027-01-01 03:5x CET, adjudicated step-3 and pinned with memo #71 FINAL: two operational payloads - (1) cross-referenced pair inventory: of 30 CVE-matched place-less/place-bearing pairs, 9 already in dup-decision-brief tuples, 6 family-covered, 15 NOT in any brief tuple or family list (NemesIIS arc x4, late-Dec KEV digest fanout x3, 8 one-off CVE reports) - the countries-axis blind spot memo#67 H67-3 identified on the URL axis, independently confirmed; the 15 route to family-level adjudication (memo#49 class), not the pair queue. (2) anchor-leak lint candidate: 37 CVE ids shared across >=2 records with divergent countries fields - 'same CVE set, divergent countries' validate check parked as backlog item (rides the pending dup-decision user call). The memo stands. Resolved."
+  },
+  {
    "key": "state-backup-ring-2026-12-26.md:49",
    "file": "state-backup-ring-2026-12-26.md",
    "line": 49,
@@ -2906,6 +3091,36 @@
    "live": true,
    "condition": "If the first post-merge build shows the consolidated record count NOT rising (dup pairs still present), the entry's own check falsifies the merge premise directly.",
    "note": "Pinned 2026-12-26 by registry-watch-completion step 2 (CONSOL-MERGE merge-execution branch). Names CONSOL-MERGE -> condition-match watch edge. Event-driven. Live."
+  },
+  {
+   "key": "synthesis-grandmother-cell-identity-2026-12-31.md:179",
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 179,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H67-1: merges resolve on a field COMBINATION, not one field - every adjudicated merge-queue pair carries identity support >=2 (shared fields + anchors). FALSIFIES if a pair is adjudicated on exactly one shared field with zero anchors (support=1), or if a future merge batch contains a pair whose identity rests on a single dedicated field.",
+   "note": "Pinned 2026-12-31 14:2x CET with memo #67 FINAL. Step-2 probe (read-only, n=200, 15 queue pairs): 14/15 support>=2 -> SUPPORTED with 1 documented exception; falsifier instance (161,172) PaperCut category-only, already quarantined as the brief's Section-B pending item by an independent instrument (token containment). state/grandmother-cell-identity-step2-2026-12-31.json."
+  },
+  {
+   "key": "synthesis-grandmother-cell-identity-2026-12-31.md:186",
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 186,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H67-2: zero records where a label alone carries identity (pre-registered falsifier: zero-anchor AND <=1 value per populated label field AND <=1 source). FALSIFIES if the label-reification census finds no such records.",
+   "note": "Pinned 2026-12-31 14:2x CET with memo #67 FINAL. Adjudicated at step-3 from step-2 probe: falsifier FAILS to hold - 25/200 (12.5%) strictly label-reified, 42/200 (21.0%) zero-anchor, concentrated in the Swedish municipal + single-country government class -> bounded reification risk CONFIRMED as a class problem, not a one-off (idx165 category=government-on-healthcare precedent)."
+  },
+  {
+   "key": "synthesis-grandmother-cell-identity-2026-12-31.md:192",
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 192,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H67-3: the memo is not decorative - at least one operational payload changes a lab operation. FALSIFIES if the barrenness audit finds zero operational change.",
+   "note": "Pinned 2026-12-31 14:2x CET with memo #67 FINAL. NOT BARREN: URL-axis census (34/238 shared URLs, 61.8% digest/KEV-fanout excluded) surfaces pair (177,191) Norrkopings kommun 12-29 - containment-blind (0.406<0.60), identity lives in the source field; added to dup-decision-brief-2026-12-29.md as a pending item at FINAL. URL-axis probe PARKED (not build-wired) with rationale in memo section 5; probes persisted at state/probes/h67-probe*.py."
   },
   {
    "key": "synthesis-presence-efficacy-ladder-2026-12-25.md:68",
@@ -3116,6 +3331,36 @@
    "live": true,
    "condition": "If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch.",
    "note": "Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live."
+  },
+  {
+   "key": "tulving-episodic-semantic-2026-12-31.md:34",
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 34,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H70-1: the corpus is an episodic-only instrument - every record class carries temporal relations, zero standing-state class exists. FALSIFIES if 2027 collection grows a preparedness/standing-state class or H69-1's 2027 prediction fires with preparedness rows.",
+   "note": "Pinned 2026-12-31 16:5x CET with memo #70 FINAL. Adjudicated at step-2 via corpus probe (state/probes/h70-class-asymmetry-probe.py, n=200): SUPPORTED at structural level - one uniform schema, 200/200 dated, ZERO standing-state class; the 2 state-flavored rows are still dated events. REFINEMENT carried: temporal-universal (200/200) / spatial-PARTIAL (157/200, 43 rows lack countries) - the unqualified 'every record carries temporal-spatial relations' is corrected in the memo and the #69 baseline description. Forward-looking 2027 window riding H69-1's pinned baseline. state/tulving-episodic-semantic-step2-2026-12-31.json."
+  },
+  {
+   "key": "tulving-episodic-semantic-2026-12-31.md:35",
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 35,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H70-2: the episodic/semantic boundary is a labeling/collection choice, not a schema feature (content-not-structure transfer). FALSIFIES if a purely structural feature (schema field) separates the classes.",
+   "note": "NOT-FIRED 2026-12-31 16:5x CET, resolved at step-2/3 and pinned with memo #70 FINAL: no purely structural separator exists because no state class exists in the schema at all - the boundary is a curation-policy choice, hence identity-bearing per the #67/#68 identity-channel program. The debate's own trajectory (1972 content definitions -> 2002 phenomenological autonoesis relocation, S2 verbatim) confirms the content-not-structure transfer. Resolved."
+  },
+  {
+   "key": "tulving-episodic-semantic-2026-12-31.md:36",
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 36,
+   "class": "list-item",
+   "status": "NOT-FIRED",
+   "live": false,
+   "condition": "H70-3: barrenness pre-registration - retire the memo as decorative if neither H70-1 nor H70-2 yields an operational change. FALSIFIES if the connection audit finds zero.",
+   "note": "NOT-FIRED (NOT BARREN) 2026-12-31 16:5x CET, resolved at step-2/3 and pinned with memo #70 FINAL: two operational touches - (1) the probe REFINED the #69 H69-1 baseline wording (temporal-universal/spatial-partial); (2) S2 full-text verification produced a CITATION CORRECTION (step-1 'McKoon et al. 1986' -> Ratcliff & McKoon 1986) propagating to future citations. The memo stands. Resolved."
   },
   {
    "key": "wind-coupling-test-2026-12-21.md:133",

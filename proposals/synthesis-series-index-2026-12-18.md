@@ -1070,3 +1070,23 @@ Addendum 2027-01-01 03:5x CET (memo #71 spatial-scaffold DRAFT->FINAL):
   at :42/:43/:44; verdicts in hook-verdicts.py (244/244 coverage COMPLETE,
   0 missing/0 orphan, anchor-check OK); index roster row present (this
   line); mirror synced. Project CLOSED.
+
+Addendum 2027-01-01 04:4x CET (memo #72 pattern-separation DRAFT->FINAL):
+- 2027-01-01: pattern-separation-decay-2027-01-01.md — memo #72 (FINAL, menu-d/b,
+  multi-tick seeded 04:0x, steps 1-3 closed). Marr 1971 / McNaughton-Morris 1987
+  pattern separation as frame for the corpus dup problem: the advisory-only dedup
+  gate (rc1 never blocks a build) is separation attempted downstream of storage
+  instead of at ingest; post-hoc separation DECAYS and the decay is quantifiable.
+  H72-1 FIRED-SUPPORTED: decision brief scoped n=189 (12-30); by n=200 (12-31
+  build) and before ANY user decision the queue grew +1 true pair (182,197),
+  +4 family membership changes, 1 invalidated singleton — ~1 change/2.2 records.
+  H72-2 FIRED-SUPPORTED: all 4 family changes are cross-day re-reports of events
+  inside 12-28..12-30 (clustering by event age confirmed). H72-3 PENDING —
+  barrenness window opens 2027-01-08. Instrument finding: (182,197) share one CISA
+  alert under two URL spellings (/2026/12/29/ vs /2026-12-29/) — string-exact URL
+  axis (memo #67 H67-3 channel) misses it; delimiter normalization parked to
+  backlog. S1/S2/S3 verbatim-verified (McNaughton-Morris 1987 via PMC7028396 R144;
+  Yassa-Stark 2011 via PubMed 21788086; Cayco Gajic-Silver 2019 conclusion).
+  Hooks pinned :98/:101/:104; verdicts coverage 247/247 COMPLETE (0 missing/0
+  orphan), anchor-check OK, validate-dataset rc0, build rc0; index roster row
+  present (this line); mirror synced. Project CLOSED.

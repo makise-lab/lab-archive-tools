@@ -906,6 +906,19 @@ VERDICTS = {
         status="NOT-FIRED", live=False,
         condition="H71-3: barrenness pre-registration - retire the memo as decorative if it changes no operation. FALSIFIES if the connection audit finds zero.",
         note="NOT-FIRED (NOT BARREN) 2027-01-01 03:5x CET, adjudicated step-3 and pinned with memo #71 FINAL: two operational payloads - (1) cross-referenced pair inventory: of 30 CVE-matched place-less/place-bearing pairs, 9 already in dup-decision-brief tuples, 6 family-covered, 15 NOT in any brief tuple or family list (NemesIIS arc x4, late-Dec KEV digest fanout x3, 8 one-off CVE reports) - the countries-axis blind spot memo#67 H67-3 identified on the URL axis, independently confirmed; the 15 route to family-level adjudication (memo#49 class), not the pair queue. (2) anchor-leak lint candidate: 37 CVE ids shared across >=2 records with divergent countries fields - 'same CVE set, divergent countries' validate check parked as backlog item (rides the pending dup-decision user call). The memo stands. Resolved."),
+    # --- pattern-separation-decay (memo #72 FINAL, 2027-01-01) ---
+    "pattern-separation-decay-2027-01-01.md:98": dict(
+        status="FIRED", live=False,
+        condition="H72-1: advisory-only gate = interface-without-enforcement; post-hoc separation DECAYS. FALSIFIES if the decision queue stays stable across corpus growth.",
+        note="FIRED-SUPPORTED 2027-01-01 04:4x CET, adjudicated step-1/2 and pinned with memo #72 FINAL: the brief was scoped at n=189 (12-30); by the 12-31 build (n=200) and before ANY user decision the queue grew +1 true pair (182,197), +4 family membership changes (Tankbar/Wyoming/Halo2Shell/KEV-28Dec) and 1 invalidated singleton verdict. Decay quantified: ~1 queue-affecting change per 2.2 records. Probe state/probes promoted from step-1 artifact. Resolved."),
+    "pattern-separation-decay-2027-01-01.md:101": dict(
+        status="FIRED", live=False,
+        condition="H72-2: re-coverage events cluster by event age; families grow faster than the queue can be refreshed. FALSIFIES if new family changes are uniformly distributed over event age.",
+        note="FIRED-SUPPORTED 2027-01-01 04:4x CET, adjudicated step-2 and pinned with memo #72 FINAL: all 4 family changes (12-30->12-31 window) are cross-day re-reports of events inside the corpus window 12-28..12-30 - clustering by event age confirmed; families grow faster than manual refresh. Rate re-measurement 1 change/2.2 recs (5x the previously recorded ~1 pair/11 recs, because family-membership changes were never counted). Resolved."),
+    "pattern-separation-decay-2027-01-01.md:104": dict(
+        status="PENDING", live=True,
+        condition="H72-3: barrenness - a build-blocking gate would yield zero new un-adjudicated clusters in 7 days. FALSIFIES if the blocking gate produces zero new clusters in its first week (then the memo is decorative) OR adjudication shows the gate changes nothing.",
+        note="PENDING 2027-01-01 04:4x CET, pre-registered step-1, NOT fired early. Adjudication window opens 2027-01-08 (needs the gate change + 7 days of corpus growth). Watch at/after the 01-08 tick.",),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

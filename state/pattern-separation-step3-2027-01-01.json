@@ -1,0 +1,20 @@
+{
+ "project": "pattern-separation-memo",
+ "step": 3,
+ "closed_at": "2027-01-01T04:4x CET",
+ "memo": "proposals/pattern-separation-decay-2027-01-01.md FINAL",
+ "numbering": "#72 confirmed vs synthesis-series-index (last rostered #71, addendum 2027-01-01 03:5x)",
+ "hooks_pinned": {
+  "pattern-separation-decay-2027-01-01.md:98": "H72-1 FIRED SUPPORTED (queue decay quantified ~1 change/2.2 recs)",
+  "pattern-separation-decay-2027-01-01.md:101": "H72-2 FIRED SUPPORTED (all family changes cross-day re-reports)",
+  "pattern-separation-decay-2027-01-01.md:104": "H72-3 PENDING live (window opens 2027-01-08)"
+ },
+ "gates": {
+  "hook-inventory+verdicts": "rc0, coverage 247/247 COMPLETE, 0 missing 0 orphan",
+  "hook-anchor-check": "rc0 OK (entries=247, pin-drift=0)",
+  "validate-dataset": "rc0 schema OK",
+  "build-archive": "rc0"
+ },
+ "index": "synthesis-series-index-2026-12-18.md addendum appended",
+ "next": "H72-3 adjudication window 2027-01-08; dup-decision user call still blocking 5 downstream items"
+}

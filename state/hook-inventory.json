@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-31T12:32:21Z",
+ "generated": "2027-01-01T03:31:35Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 229,
+ "total": 247,
  "sections": 17,
  "inline": 62,
- "fired_heuristic": 28,
+ "fired_heuristic": 31,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -194,6 +194,27 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py"
+  },
+  {
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 45,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H68-1: the lab's merge adjudications instantiate Hebb's equipotentiality clause — every identity-axis value unique to a dropped record is carried by >=1 other corpus record or survives in the kept record's title/summary. Falsifies if a future drop is the SOLE bearer of an identity field with no alternate pathway (grandmother-style 1:1 deletion). Adjudicated at step-2: SUPPORTED at record level (all 13 queue pairs + (177,191); strict-field sole-bearers fire on 6 pairs, 5/6 adjudicated field/token variants per H67-2's gap class; the one non-surviving value lives in the non-brief direction)."
+  },
+  {
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 46,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H68-2: memo #67's identity-channel rule is entailed by Hebb 1949's assembly definition. Falsifies if any clause of #67's rule has no Hebbian antecedent. Adjudicated at step-3: FIRED-PARTIAL — core clause entailed (S1), redundancy tolerance verbatim (S2), but the operational label-reification detail (#67 H67-2) has no direct antecedent and McDougall prior art (S3) forces a precedence footnote; genealogy downgraded from entailment to partial inheritance."
+  },
+  {
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 47,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H68-3: barrenness pre-registration — retire the memo as decorative if neither hypothesis yields an operational change. Adjudicated at step-2/3: NOT BARREN — the H68-1 probe produced the merge-practice amendment (alternate-pathway check before every drop, backfill on failure), extending the dup-decision brief's caveat column from facts to identity-field values."
   },
   {
    "file": "consolidation-analogy-2026-12-28.md",
@@ -1036,6 +1057,27 @@
    "text": "Falsification hook: if a future --all-memos run reports NO-CLAIMS for surface #3,"
   },
   {
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 33,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H69-1: the law raises the volume/standardization of municipal preparedness disclosures, so the Swedish municipal collection bias becomes less of an artifact over time. Falsifies if 2027 collection shows no preparedness-class Swedish municipal records while incident-class volume stays flat (baseline pinned at n=200: 59 Sweden rows, zero preparedness class, one forward signal 12-23). Adjudicated at step-2/3: falsifier does NOT fire inside the window (structural truncation caveat); converted to forward-looking prediction with pinned baseline."
+  },
+  {
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 34,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H69-2: the phased entry is a real-world instance of staged adjudication — descriptive mapping only. No falsifier pre-registered (n/a). Confirmed at step-2: mapping exact in structure."
+  },
+  {
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 35,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H69-3: barrenness pre-registration — retire the memo as decorative if no clause connects to a live lab instrument. Falsifies if the connection audit finds zero. Adjudicated at step-2/3: NOT BARREN — topic-class-gap mechanism refines F6, normalization-axis split supports H64-1, and the pinned baseline makes the bias claim measurable in 2027."
+  },
+  {
    "file": "national-exercise-cadence-2026-12-29.md",
    "line": 36,
    "class": "list-item",
@@ -1153,6 +1195,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
+  },
+  {
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 98,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H72-1 (:44): advisory-only gate = interface-without-enforcement; post-hoc separation\n  DECAYS. Adjudicated step-1/2: FIRED-SUPPORTED — queue grew +1 true pair, +4 family\n  changes, 1 invalidated singleton before any user decision; ~1 change/2.2 records. Pinned."
+  },
+  {
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 101,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H72-2 (:53): re-coverage events cluster by event age; families outgrow manual refresh.\n  Adjudicated step-2: FIRED-SUPPORTED — all 4 family changes are cross-day re-reports of\n  events inside 12-28..12-30. Pinned."
+  },
+  {
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 104,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H72-3 (:61): barrenness — a build-blocking gate yields zero new un-adjudicated clusters\n  in 7 days. PENDING — adjudication window opens 2027-01-08. Live."
   },
   {
    "file": "pending-decision-brief-2026-12-22.md",
@@ -1316,6 +1379,27 @@
    "text": "- H3: a WARN ledger row with gate='sidecar-coverage' never followed by an\n  adjudication within 24h -> the detect-without-enforce pattern has simply\n  moved one layer (alarm exists, executor does not) — same class as the\n  12-22 falsification-delivery-wiring finding."
   },
   {
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 42,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H71-1 (:42): place-less records are class-clustered, not random. Falsified if uniform across categories. Adjudicated step-2: SUPPORTED (43/43 vuln). Refinement: 81% duplication artifact; ~13 genuine anchorless residuals."
+  },
+  {
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 43,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H71-2 (:43): cognitive-map frame verified at source level. Adjudicated step-2: VERIFIED (S1/S2/S3 full text)."
+  },
+  {
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 44,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H71-3 (:44): barrenness pre-registration. Adjudicated step-3: NOT BARREN — two payloads (§5): 15 previously-unqueued dup pairs + anchor-leak lint candidate (37 divergent-countries CVE ids)."
+  },
+  {
    "file": "state-backup-ring-2026-12-26.md",
    "line": 49,
    "class": "list-item",
@@ -1426,6 +1510,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "2. CONSOL-MERGE (merge-execution branch): if the first post-merge build\n   shows the consolidated record count NOT rising (dup pairs still present),\n   the entry's own check falsifies the merge premise directly."
+  },
+  {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 179,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H67-1: merges resolve on a field COMBINATION, not one field — every\n  adjudicated merge-queue pair carries identity support >= 2 (shared fields +\n  anchors). Falsifies if a pair is adjudicated on exactly one shared field\n  with zero anchors, or if a future merge batch contains a pair whose identity\n  rests on a single dedicated field. Adjudicated at step-2: SUPPORTED with one\n  documented exception ((161,172) PaperCut, already quarantined as the\n  brief's Section-B pending item)."
+  },
+  {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 186,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H67-2: zero records where a label alone carries identity (zero-anchor AND\n  <=1 value per populated label field AND <=1 source). Falsifies if the\n  label-reification census finds no such records. Adjudicated at step-3 from\n  the step-2 probe: the falsifier FAILS to hold — 25/200 (12.5%) strictly\n  label-reified, concentrated in the Swedish municipal / single-country\n  government class."
+  },
+  {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 192,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H67-3: the memo is not decorative — at least one operational payload changes\n  a lab operation. Falsifies if the barrenness audit finds zero operational\n  change. Adjudicated at step-2/3: NOT BARREN — the URL-axis census surfaced\n  pair (177,191) Norrköpings kommun, containment-blind, added to the\n  dup-decision brief at FINAL."
   },
   {
    "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
@@ -1573,6 +1678,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +\n  frr-trend) shows the December 2026 window still empty or unchanged after\n  the production fetcher has run, the \"December window expected to GROW\"\n  premise is falsified — record it and reopen the demoted SOURCE-VACUOUS\n  branch for adjudication. (Pinned 2026-12-26 by falsification-calendar\n  step 3: this memo previously covered only 2 of the 3 trio entries;\n  FRR-RERUN had no hook watch anywhere.)"
+  },
+  {
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 34,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H70-1: the corpus is an episodic-only instrument — every record class carries temporal relations, zero standing-state class exists. Falsifies if 2027 collection grows a preparedness/standing-state class or H69-1's 2027 prediction fires with preparedness rows (baseline pinned at n=200: temporal 200/200, spatial 157/200, 59 Sweden rows incident-class-only, zero preparedness class). Adjudicated at step-2/3: SUPPORTED at structural level with the spatial-partial refinement; forward-looking 2027 window."
+  },
+  {
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 35,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H70-2: the episodic/semantic boundary is a labeling/collection choice, not a schema feature (content-not-structure transfer). Falsifies if a purely structural feature (schema field) separates the classes. Adjudicated at step-2/3: falsifier does NOT fire — no state class exists in the schema; boundary is curation policy, hence identity-bearing per #67/#68."
+  },
+  {
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 36,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H70-3: barrenness pre-registration — retire the memo as decorative if neither H70-1 nor H70-2 changes any operation. Falsifies if the connection audit finds zero. Adjudicated at step-2/3: NOT BARREN — baseline-wording refinement + citation correction (Ratcliff & McKoon 1986) both touch live text."
   },
   {
    "file": "wind-coupling-test-2026-12-21.md",

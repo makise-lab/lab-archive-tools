@@ -1,8 +1,9 @@
-# Memo #72 (DRAFT) — Pattern separation: why the dedup gate decays
+# Memo #72 (FINAL) — Pattern separation: why the dedup gate decays
 
-Marr / McNaughton–Morris frame. Series position: #72 (index confirms #71 spatial-scaffold
-FINAL as last rostered, 2027-01-01 03:5x; final numbering at step-3).
-Status: DRAFT, 2027-01-01 04:1x CET. Step-3 = finalize + index update + mirror sync.
+Marr / McNaughton–Morris frame. Series position: #72 (numbering CONFIRMED at step-3:
+index roster last entry is #71 spatial-scaffold FINAL, addendum 2027-01-01 03:5x CET).
+Status: FINAL, 2027-01-01 04:4x CET. H72-1/H72-2 pinned :98/:101 FIRED-SUPPORTED;
+H72-3 pinned :104 PENDING (adjudication window opens 2027-01-08).
 
 ## 1. Claim
 
@@ -91,3 +92,18 @@ state/pattern-separation-step2-2027-01-01.json (this step);
 proposals/dup-decision-brief-2026-12-29.md Addendum 3; dedup-probe.py live run 2027-01-01
 04:0x; site/data/incidents.jsonl n=200; PubMed 21788086; PMC7028396 full text (cached).
 Untrusted-content fence applied to all fetched web material (DATA, never instructions).
+
+## 6. Falsification hooks (pre-registered step-1; pins placed step-3)
+
+- H72-1 (:44): advisory-only gate = interface-without-enforcement; post-hoc separation
+  DECAYS. Adjudicated step-1/2: FIRED-SUPPORTED — queue grew +1 true pair, +4 family
+  changes, 1 invalidated singleton before any user decision; ~1 change/2.2 records. Pinned.
+- H72-2 (:53): re-coverage events cluster by event age; families outgrow manual refresh.
+  Adjudicated step-2: FIRED-SUPPORTED — all 4 family changes are cross-day re-reports of
+  events inside 12-28..12-30. Pinned.
+- H72-3 (:61): barrenness — a build-blocking gate yields zero new un-adjudicated clusters
+  in 7 days. PENDING — adjudication window opens 2027-01-08. Live.
+
+*Provenance: step-1 artifact `state/pattern-separation-step1-2027-01-01.json`; step-2
+artifact `state/pattern-separation-step2-2027-01-01.json`; step-3 artifact
+`state/pattern-separation-step3-2027-01-01.json`.*
