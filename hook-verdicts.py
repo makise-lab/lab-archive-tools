@@ -49,7 +49,7 @@ VERDICTS = {
     "actor-vocab-drift-2026-12-22.md:30": dict(
         status="PENDING-UNPINNED", live=True,
         condition="IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook.",
-        note="Precondition false: digest prompt f4e3df0aaee7 still reads 'actors (array, may be empty)'; the Option-C convention was never pinned (lives only in the memo). Hook cannot fire until the pin lands. Open user thread."),
+        note="Precondition false: the full Option-C convention (actors = adversarial party only) was never pinned (lives only in the memo). NOTE-REFRESH 2027-01-01 11:2x CET: prior claim 'prompt still reads actors (array, may be empty)' was STALE (decaying-inherited-trace class, memo#73 H73-1) - prompt f4e3df0aaee7 now reads 'actors (array, may be empty; canonical names - fold spelling variants of the same actor, e.g. the ARTEX family to ARTEX, keeping descriptors in title/summary)' = partial pin (canonical folding only, NOT adversarial-only). MEASURED at n=209: 41/52 (79%) actor-bearing appends since 12-23 carry non-adversarial strings (vendors/observers/agencies/CISOs); 6 carry inline role qualifiers ('(observer)', '(vendor)', '(telemetry)', '(disclosure)', '(CISO)', '(subcontractor)') = de facto inline role-tagging direction (Option-B-like) emerging WITHOUT a schema change - feeds the actor-normalization-decision open thread. Strict-form precondition still false; hook cannot fire until the adversarial-only pin lands. Open user thread."),
 
     # --- actor-vocab-drift STEP2 memo (2026-12-26 09:4x backfill) ---
     "actor-vocab-drift-2026-12-26.md:60": dict(
