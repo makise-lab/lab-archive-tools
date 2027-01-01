@@ -95,3 +95,30 @@ Addendum (closeout, 2027-01-01 06:31 CET, decision-consolidation-package STEP3):
   change per 2.2 records while awaiting decision).
 - Mirror: proposals/decision-package-2027-01-01.md synced to
   github-staging/lab-archive-tools (commit + gh-api verified).
+
+## Addendum — 2027-01-01 08:2x CET (completeness fix, one-tick)
+
+FINDING: the package's "true pending-decision count: 2 (+1 optional)" is INCOMPLETE.
+decisions.html card 6 (KEV flag, backlog #9) is an independent owner-gated decision
+not covered by item 2's chain (items 7/8 are: card 7 IS item 2, card 8 rides the
+stable-id-backfill pre-staged downstream). Corrected pending surface = 3 decisions
++ 1 optional:
+
+### 4. KEV flag (backlog #9) — USER DECISION
+
+Question: derived-at-build `kev_confirmed` (Option D, RECOMMENDED) vs stored
+per-record field (Option A). Option D derivation already partially live in
+build-archive.py (aggregate n_kev in build-history + changelog snapshot only);
+the two memo deliverables never shipped: per-record derived value in site/data/
+and the stats.html counter.
+
+Current numbers (2027-01-01 07:00 UTC build, supersedes memo's stale 49-rec era):
+209 incidents, 82 CVEs linked, 70 KEV-listed (~33% of CVE-bearing records).
+Memo's pitfall argument (KEV membership is a moving truth; stored booleans rot)
+stands unchanged.
+
+Recommendation: approve Option D; ship the two residual deliverables
+(deployed-data derived value + stats counter). Zero dataset schema change.
+Downstream: none — independent of items 1-3.
+
+Memo: proposals/kev-flag-proposal-2026-12-18.md (+ 12-26 verification addendum).
