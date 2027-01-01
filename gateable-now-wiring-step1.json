@@ -1,0 +1,25 @@
+{
+ "project": "gateable-now-wiring",
+ "step": "step-1 coverage audit",
+ "generated": "2027-01-01 12:34 CET",
+ "premise": "memo#29 (instrument-artifact-lineage): standing gate stack catches 1/6 (17%) of artifact classes in its own supposed domain; GATEABLE-NOW taxonomy (3/6) is the actionable residual; memo#1 thesis (unenforced contracts drift silently) applied to the lab's own gates.",
+ "classes": {
+  "EXTRACTION-KEYING": {
+   "coverage": "PARTIAL",
+   "evidence": "notebook-completeness.py live (tick-prompt self-check gate); dataset-integrity.py wired into build-archive.py (:2283); truncation_scan.py EXISTS in bin but NOT wired into build-archive.py (grep: 0 refs); memo#29 said all 4 instances predate these instruments.",
+   "action": "step-3 adjudication: wire truncation_scan into build non-fatal, or record a no-wire reason."
+  },
+  "WRITER-PATH": {
+   "coverage": "ADEQUATE",
+   "evidence": "concat variant gated since 2026-12-24 (notebook-lint RE_LIT_ESC_CONCAT, quote-aware); trailing literal-\\n variant (instance-6 class) deliberately unmatched as cosmetic; measured NOW: 0 trailing instances in lab-notebook.md.",
+   "action": "none - class currently clean; no new wiring justified by evidence."
+  },
+  "REFERENCE-RESOLUTION": {
+   "coverage": "ZERO standing gates",
+   "evidence": "no reference-resolution lint in bin/ or build-archive.py; seed state/extraction-fp-audit.json names 2 FP artifact classes: clock-times-parsed-as-line-refs ('recorded 12:47'), cross-file-shorthand-resolved-same-file ('the :68 ladder hook').",
+   "action": "step-2: ship stdlib reference-resolution lint; dogfood against the 2 named FP artifact classes; wire non-fatal."
+  }
+ },
+ "verdict": "1 of 3 GATEABLE-NOW classes needs new construction (REFERENCE-RESOLUTION); 1 needs a wiring adjudication (EXTRACTION-KEYING truncation_scan); 1 is evidence-clean (WRITER-PATH).",
+ "reaction_sweep": "no limefrukt reactions in last 10 #general messages (12:3x CET)"
+}
