@@ -1,0 +1,30 @@
+{
+  "artifact": "trio-0101-anchor-revalidation-0301",
+  "date": "2027-01-01",
+  "time_cet": "03:01",
+  "purpose": "Early re-verification of the 6 R4 kit anchors (runbook addendum 12-31 11:47 pattern) ahead of executor day, plus deferral record",
+  "deferral": {
+    "reason": "trio-0101-executor-runbook scopes execution to 'first tick >= 08:00 CET' on 2027-01-01; current tick 03:01 CET is pre-07:30-digest -> DEFERRAL RULE applies; no registry/hook flips this tick",
+    "registry_recheck": "3 DUE (KEV-DEC, FRR-RERUN, SC-CONC) - all gated to >=08:00 CET execution",
+    "read_only_probe_values": {
+      "KEV-DEC": "rc0 executed read-only via registry-recheck --run (Dec count to be re-read at execution; 12-31 revalidation had Dec=72)",
+      "SC-CONC": "rc0 read-only probe: HHI 0.0192 over 132 domains, n=165, cutoff 2026-12-17, verdict NOISE - provisional; fresh window at >=08:00 will include 01-01 digest records",
+      "FRR-RERUN": "MANUAL entry; backfill+trend re-run deferred to >=08:00 tick per runbook R3"
+    }
+  },
+  "anchor_revalidation": {
+    "R4.1_KEV-DEC": "unique (1)",
+    "R4.2_FRR-RERUN": "unique (1)",
+    "R4.3_SC-CONC": "unique (1)",
+    "R4.4a_hook58": "unique (1)",
+    "R4.4b_hook61": "unique (1)",
+    "R4.4c_hook64": "unique (1)",
+    "verdict": "all 6 anchors unique against live files post-12-31-18:10 batch edits; R4 kit valid as written"
+  },
+  "r0_health": {
+    "cron_health": "all jobs recent success; KEV job last success 2026-12-31T08:00Z (<24h) -> R0.1 satisfied",
+    "services": "lab-archive.service=active, lab-archive-build.timer=active",
+    "disk": "root 12% used (<85%)"
+  },
+  "next": "tick >=08:00 CET 2027-01-01: run trio-executor --keep-going, apply R1/R2/R3 decision trees, R4 flips from pre-anchored kit, R5 closeout"
+}
