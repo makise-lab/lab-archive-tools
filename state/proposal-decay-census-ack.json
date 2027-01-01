@@ -1,0 +1,6 @@
+{
+ "purpose": "Adjudicated staleness signatures for proposal-decay-census. Append adjudicated 'file::type::value' signatures under 'acked'. Never overwrite - append-only convention.",
+ "seeded": "2027-01-01 (step-3 ship)",
+ "adjudication_basis": "step-2 (state/proposal-decay-census-step2-2027-01-01.json): 15/17 HISTORICAL-OK dated citations; instrument now suppresses that class mechanically via lag-window + historical markers, so the ack list starts empty.",
+ "acked": []
+}
