@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T13:00:43Z",
+ "generated": "2027-01-01T13:32:05Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
  "total": 253,
  "counts_by_status": {
@@ -3105,7 +3105,7 @@
    "status": "PENDING",
    "live": true,
    "condition": "H21-2: if the dup-pair-merge executes and the merged corpus yields a distinct-event count above 40 (estimate ~31 low by >30%), the clustering method is unreliable and future censuses must wait for stable record ids.",
-   "note": "Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live."
+   "note": "Split from the :66 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 06:0x CET with memo #21 step-3. Individual hooks live. | 2027-01-01 14:3x swedish-recount step-2: PRE-MERGE recount adjudicated NOT-FIRED (33 distinct events <= 40 at n=209; state/swedish-recount-2027-01-01.json) BUT self-referential (clustering = the tested method); literal form needs merge execution + stable ids. Residual wired as registry entry H21-2-POSTMERGE (BLOCKED-USER on dup-pair-merge-decision); executable spec proposals/swedish-recount-h21-2-residual-2027-01-01.md; predicted NOT-FIRED (event count structurally merge-invariant). Status stays PENDING - precondition (merge execution) unmet."
   },
   {
    "key": "swedish-ci-posture-2026-12-27.md:78",

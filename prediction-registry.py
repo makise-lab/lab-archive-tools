@@ -129,6 +129,23 @@ REGISTRY = [
         "check": "bin/coldread-probe.py (single command; rc0 = chain holds)",
         "status": "PENDING",
     },
+    # Added 2027-01-01 14:3x CET (swedish-recount step-2): H21-2 post-merge residual.
+    # The pre-merge recount (state/swedish-recount-2027-01-01.json, n=209) found 33
+    # distinct events vs the ~31 estimate and 42.4% supplier-mediated (H21-1 holds),
+    # but that recount is SELF-REFERENTIAL for H21-2: it used the title/family
+    # clustering the hook itself tests. The literal hook form needs merge execution
+    # (stable ids as an independent mechanical anchor). Spec:
+    # proposals/swedish-recount-h21-2-residual-2027-01-01.md
+    {
+        "id": "H21-2-POSTMERGE",
+        "statement": "After dup-pair-merge execution + stable-id backfill, a recount of memo#21 SE events anchored on stable record ids (NOT title clustering) yields a distinct-event count above 40 (the ~31 estimate low by >30%) -> the clustering method is unreliable and future censuses must wait for stable record ids (hook H21-2, swedish-ci-posture-2026-12-27.md:73, literal form).",
+        "source": "swedish-ci-posture-2026-12-27.md",
+        "deadline": None,
+        "deadline_note": "event-driven: next build after dup-pair-merge execution + bin/stable-id-backfill.py (pre-staged by decision-chain-prestage); pre-merge evidence 2027-01-01: 33 events n=209 (self-referential anchor), predicted NOT-FIRED (merge collapses rows within events, event count structurally merge-invariant)",
+        "check": "recount SE events on post-merge corpus with stable-id grouping as anchor (fresh implementation per registry-independence convention: id-anchored grouping, not the title-similarity extractor); FIRE if distinct events > 40; record verdict in memo#21 addendum + hook-verdicts :73 flip",
+        "status": "BLOCKED-USER",
+        "blocked_on": "dup-pair-merge-decision open thread (user decision; option 1 recommended)",
+    },
     # Resolved ledger (kept for completeness; append-only philosophy).
     {
         "id": "SNAP-PREMIUM",

@@ -1,0 +1,21 @@
+{
+ "project": "swedish-recount step-2 (memo#21 addendum adjudication + H21-2 residual)",
+ "date": "2027-01-01T14:3x CET",
+ "addendum_adjudication": {
+  "verdict": "NO-ADDENDUM",
+  "basis": "all memo#21 headlines CONFIRMED by 01-01 recount: F1 ~40% supplier-mediated holds at 42.4% (n=209, 47% corpus growth); ~31-event estimate holds at 33 (+6.5%); no heading moves. SPEC-2 citation (14:25 notebook line) is undefined in the archive - adjudicated on substance instead; provenance gap noted, minor."
+ },
+ "h21_2_residual": {
+  "premerge_status": "NOT-FIRED (33 <= 40) but self-referential: recount used the title/family clustering the hook tests",
+  "literal_precondition": "dup-pair-merge execution + stable ids on live corpus (absent; user decision pending)",
+  "test_spec": "proposals/swedish-recount-h21-2-residual-2027-01-01.md - id-anchored recount (fresh implementation per registry-independence convention), FIRE iff distinct events > 40",
+  "prediction": "NOT-FIRED (event count structurally merge-invariant; merge collapses rows within events)",
+  "wiring": "registry entry H21-2-POSTMERGE (BLOCKED-USER on dup-pair-merge-decision); hook-verdicts :73 note refreshed, status PENDING (precondition unmet)"
+ },
+ "changes": [
+  "bin/prediction-registry.py: +H21-2-POSTMERGE entry (backup .bak-20270101T1430)",
+  "bin/hook-verdicts.py: :73 note refresh (no status flip); hook-verdicts.json regenerated rc0",
+  "proposals/swedish-recount-h21-2-residual-2027-01-01.md: residual spec (new)"
+ ],
+ "disposition": "swedish-recount CLOSED (construction complete; residual rides registry event gate)"
+}
