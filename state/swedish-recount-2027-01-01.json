@@ -1,0 +1,257 @@
+{
+ "project": "swedish-recount (backlog idx4 residual of memo#21)",
+ "date": "2027-01-01T14:2x CET",
+ "corpus_n": 209,
+ "se_linked_rows": 64,
+ "se_row_share_pct": 30.6,
+ "distinct_events": 33,
+ "memo21_baseline": {
+  "events": "~31 (estimate, n=142 era)",
+  "supplier_share_event_level": "~40% (12-13 of ~31)"
+ },
+ "recount": {
+  "supplier_mediated_events": 14,
+  "supplier_share_pct": 42.4
+ },
+ "hooks": {
+  "H21-1": "HOLDS - supplier-mediated 42.4% at event level (>=30% bar; baseline ~40% unchanged within noise)",
+  "H21-2": "NOT-FIRED-premerge - 33 distinct <= 40 bar; literal form (post-merge corpus) still formally pending merge execution (stable ids absent from live corpus; mapping artifact is dogfood-era)"
+ },
+ "method": "memo#21 step-2 clustering re-applied on live n=209: roster 47 rows remapped 47/47 by title match (append-only, positions stable), +17 new SE rows since 12-27 (Tankbar/Update System municipal wave dominates: 9 rows -> 1 event), family-queue clusters + title-similarity merge >0.55, hand adjudication of 33 events; every SE row assigned exactly once (assert passed)",
+ "caveats": [
+  "stable-id mechanical anchor NOT yet available on live corpus (merge execution pending user approval window); recount uses title/family clustering = the very method H21-2 tests, so the recount is self-referential for H21-2 until post-merge",
+  "memo#21 roster idx values remained valid (no drops since 12-27) - verified 47/47 title match",
+  "Tankbar wave counted as 1 event (single supplier breach, multi-municipality fanout) - consistent with memo#21 treatment of Yotpo->IKEA x3 as one event"
+ ],
+ "events": {
+  "atlas-copco-ongoing": {
+   "rows": [
+    0,
+    10,
+    36
+   ],
+   "mechanism": "DIRECT"
+  },
+  "sundsvall": {
+   "rows": [
+    1,
+    9
+   ],
+   "mechanism": "DIRECT"
+  },
+  "karlskoga-insider": {
+   "rows": [
+    11,
+    20
+   ],
+   "mechanism": "DIRECT"
+  },
+  "payex-coop": {
+   "rows": [
+    35,
+    53
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "caia-cosmetics": {
+   "rows": [
+    54
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "norce-teknikmagasinet": {
+   "rows": [
+    70,
+    122
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "sater": {
+   "rows": [
+    124,
+    135
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "polisen-nvr-supplier": {
+   "rows": [
+    49,
+    68
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "bankid-ddos-wave": {
+   "rows": [
+    86,
+    95,
+    121,
+    134
+   ],
+   "mechanism": "DDOS"
+  },
+  "akira-takedown": {
+   "rows": [
+    8,
+    56,
+    106
+   ],
+   "mechanism": "ENFORCEMENT-VOICE"
+  },
+  "ikea-yotpo": {
+   "rows": [
+    69,
+    97,
+    110
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "imy-notification-wave": {
+   "rows": [
+    18,
+    98,
+    107,
+    143
+   ],
+   "mechanism": "OBSERVER-VOICE"
+  },
+  "cert-se-ncsc-advisories": {
+   "rows": [
+    96,
+    109,
+    133,
+    155
+   ],
+   "mechanism": "OBSERVER-VOICE"
+  },
+  "civil-defence-minister": {
+   "rows": [
+    108
+   ],
+   "mechanism": "OBSERVER-VOICE"
+  },
+  "ivanti-global-wave": {
+   "rows": [
+    118
+   ],
+   "mechanism": "GLOBAL-CONTEXT"
+  },
+  "nemesiis-wave": {
+   "rows": [
+    67
+   ],
+   "mechanism": "GLOBAL-CONTEXT"
+  },
+  "nykvarn-waste-ransomware": {
+   "rows": [
+    51,
+    201
+   ],
+   "mechanism": "DIRECT"
+  },
+  "osby": {
+   "rows": [
+    111
+   ],
+   "mechanism": "DIRECT"
+  },
+  "retain24-giftcard": {
+   "rows": [
+    37
+   ],
+   "mechanism": "DIRECT"
+  },
+  "sala-heby-energi": {
+   "rows": [
+    132,
+    142
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "sjobo": {
+   "rows": [
+    34
+   ],
+   "mechanism": "DIRECT"
+  },
+  "spelpaus-ddos": {
+   "rows": [
+    120
+   ],
+   "mechanism": "DDOS"
+  },
+  "thegentlemen-sas": {
+   "rows": [
+    19
+   ],
+   "mechanism": "DIRECT"
+  },
+  "oskarshamn": {
+   "rows": [
+    50
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "ale-cabonline": {
+   "rows": [
+    52
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "holy-greens": {
+   "rows": [
+    55
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "apohem": {
+   "rows": [
+    94
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "affarsverken": {
+   "rows": [
+    123
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "electrolux-australia": {
+   "rows": [
+    154
+   ],
+   "mechanism": "DIRECT"
+  },
+  "tankbar-municipal-wave": {
+   "rows": [
+    153,
+    166,
+    175,
+    176,
+    178,
+    189,
+    200
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  },
+  "norrkoping-intrusion": {
+   "rows": [
+    177,
+    191
+   ],
+   "mechanism": "DIRECT"
+  },
+  "dnb-finans": {
+   "rows": [
+    190,
+    202
+   ],
+   "mechanism": "DIRECT"
+  },
+  "bright-energy-kalmar": {
+   "rows": [
+    167
+   ],
+   "mechanism": "SUPPLIER-MEDIATED"
+  }
+ }
+}
