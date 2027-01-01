@@ -2432,6 +2432,33 @@ def main():
     except Exception as _e5:
         print('state-backup: WARN %s' % _e5)
 
+    # restore-readiness-wiring step 2 (wired 2027-01-01 14:5x CET tick):
+    # H1 ring-integrity enforcement. The snapshot above proves the ring
+    # GROWS; this proves the ring is RESTORABLE (newest member parses +
+    # key shapes match live). Hook H1 (state-backup-ring-2026-12-26.md:49)
+    # conditions on '--verify rc0 at any build'; audit F1 found the
+    # condition was satisfied only outside builds (memo#1 pattern:
+    # claimed interface, unenforced). Non-fatal: rc!=0 or exception
+    # prints a WARN line only, never fails the build.
+    try:
+        import subprocess as _sp5v
+        import sys as _sys5v
+        _r5v = _sp5v.run([_sys5v.executable,
+                          str(HOME / 'lab-archive' / 'bin' / 'state-backup.py'),
+                          '--verify'],
+                         capture_output=True, text=True, timeout=30)
+        _out5v = (_r5v.stdout or _r5v.stderr).strip() or 'rc=%d' % _r5v.returncode
+        if not _out5v.startswith('state-backup'):
+            _out5v = 'state-backup-verify: ' + _out5v
+        if _r5v.returncode == 0:
+            print(_out5v)
+        else:
+            _w5v = _out5v.replace('state-backup: ', 'state-backup-verify: WARN ', 1)
+            print(_w5v)
+            _alarm_ledger('state-backup-verify', 'WARN', _w5v)
+    except Exception as _e5v:
+        print('state-backup-verify: WARN %s' % _e5v)
+
     # post-build sync guard (wired 2026-12-17 21:1x CET tick): build() copies
     # the canonical dataset to site/data/incidents.jsonl; deploy-sync.py
     # verifies the copy landed byte-identical. Catches a swallowed copy failure

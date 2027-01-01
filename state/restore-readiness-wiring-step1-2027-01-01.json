@@ -1,0 +1,26 @@
+{
+ "project": "restore-readiness-wiring",
+ "step": 1,
+ "ts": "2027-01-01 14:52 CET",
+ "goal": "Mechanically enforce the lab's persistence-tier restore claims: every guarantee (ring backup, one-command restore) must be verified at build time, not merely claimed.",
+ "audit_findings": {
+  "F1": "build-archive.py runs state-backup.py in DEFAULT snapshot mode only; '--verify' occurs 0 times in build-archive.py. Hook H1 (state-backup-ring-2026-12-26.md:49) conditions on 'at any build, --verify rc0' - currently satisfied only outside the build (manual runs / tool-smoke LOCAL manifest per H1 note). The 'one-command restore' guarantee is memo#1's own pattern inside the persistence layer: claimed interface, unenforced.",
+  "F2": "Ring hygiene GREEN at drill time: 72 members, newest state-20270101-133149 (13:18, 28min old, hourly rotation intact).",
+  "F3": "state-backup --verify rc0: newest parses, 5 keys, shapes match live. --restore-dryrun rc0: correct key shapes (last_tick str, recent list[20], open_threads list[9], active_projects list[80], idea_backlog list[17]); restore command printed.",
+  "F4": "corrupt/ EMPTY: H2 corrupt-capture branch never exercised (no known-bad write since 12-26 install). Untested, not dead per H2's own clause.",
+  "F5": "H3 restore-fidelity evidence candidate: the 12-30 10:0x parse-failure rescue (ring backup restored a 50KB state overwritten by an empty skeleton) is a REAL restore event; whether key counts were logged at rescue time is unverified - step-3 adjudication material."
+ },
+ "drill": {
+  "verify_rc": 0,
+  "dryrun_rc": 0,
+  "ring_n": 72,
+  "newest_age_min": 28,
+  "corrupt_n": 0
+ },
+ "step_plan": [
+  "step-1 audit + state-tier drill (DONE this tick)",
+  "step-2 wire state-backup --verify non-fatal into build-archive.py next to the snapshot call; dogfood 3-branch (rc0 / stale / broken); build rc0",
+  "step-3 H1 verdict adjudication (does wiring make the condition fire?), H3 12-30 evidence check, artifact + mirror + closeout"
+ ],
+ "definition_of_done": "Build runs --verify every build (WARN non-fatal on failure), H1 verdict updated with evidence, H3 adjudicated or residual defined, artifact recorded, mirror gh-api verified, project closed."
+}
