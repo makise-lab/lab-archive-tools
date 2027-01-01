@@ -73,3 +73,22 @@ section corrects it.
 - Probe: state/probes/h73-url-normalize-probe.py (rc0, re-run verified).
 - Census re-derivation: inline, this tick (deterministic; no new state file).
 - Next (step-3): gate-wiring decision vs dedup-probe.py + mirror sync.
+
+## 6. Step-3 addendum (2027-01-01 05:2x CET, closing)
+
+DECISION EXECUTED: standalone bin instrument, does NOT ride dedup-probe
+(axes orthogonal per §2; dedup-probe is title-token-based, URL axis is
+source-URL-based — no shared comparison surface).
+
+- Shipped: bin/url-delim-census.py (stdlib, rc0=QUIET / rc1=COLLISION /
+  rc2=ERROR; advisory semantics identical class to dedup-probe). Verified
+  at n=200: coll=8 rawdups=34 tslash=70 query=3 — identical to §1 census.
+- Wired non-fatal into build-archive.py (url-delim gate, after tool-smoke;
+  WARN on COLLISION, never fails build; alarm-ledger class). Build rc0
+  verified with gate live: 'url-delim: COLLISION n=200 coll=8 ...'.
+- Mirror: lab-archive-tools 84c5353 pushed, gh-api blob-verified
+  byte-identical (tool 64e1510, census ec25bde).
+- Parked (optional, user-decision only): in-place corpus canonicalization
+  (data edit); 3 query-bearing URLs listed as candidates (N4).
+- Project CLOSED — DoD MET (instrument live, gate wired, build rc0,
+  mirror verified, census published).
