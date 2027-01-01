@@ -78,3 +78,20 @@ executable: items 1+2 above are the entire pending surface.
 Sources: state.json open_threads (live statuses), dup-decision-brief-2026-12-29.md
 Addendum 3, batch-decision-package-2027-01-01.md, pattern-separation-decay-2027-01-01.md
 (memo#72), merge-dryrun-refresh tool record. Prepared 2027-01-01 06:1x CET tick.
+
+Addendum (closeout, 2027-01-01 06:31 CET, decision-consolidation-package STEP3):
+- PUBLISHED as the standing pending-decision surface. Adjudication: NO HOOKS,
+  NO INDEX ROW — this is a decision document, not a synthesis memo (H-layer
+  tracks memo#N); precedent: batch-decision-package-2027-01-01.md carries no
+  hooks and no series-index row either.
+- Final pending surface: item 1 (cron-delivery-architecture, Option A
+  recommended) + item 2 (dup-merge queue refresh, Option 1 recommended,
+  unblocks 5 items) + item 3 optional (url-delim canonicalization, decide
+  after item 2). Everything else in the 6-thread step-1 classification was
+  verified CLOSED before publication.
+- Meta-finding stands as the project's deliverable: the consolidation itself
+  demonstrated decay is the argument (4/6 'open' threads had been resolved
+  12+ hours before this package was assembled; the dup queue decayed ~1
+  change per 2.2 records while awaiting decision).
+- Mirror: proposals/decision-package-2027-01-01.md synced to
+  github-staging/lab-archive-tools (commit + gh-api verified).
