@@ -1,0 +1,96 @@
+{
+ "step": 2,
+ "project": "spacing-effect-lit-memo",
+ "ts": "2027-01-01T10:47+00:00",
+ "scope": "H74-1/H74-2 measurement: re-verification interval distribution + per-claim decay spread",
+ "A_reverification_cadence": {
+  "all_ticks": {
+   "n_events": 863,
+   "n_intervals": 862,
+   "median_min": 15.0,
+   "p25_min": 14.0,
+   "p75_min": 16.0,
+   "min_min": 0.0,
+   "max_min": 1770.0,
+   "mean_min": 27.5,
+   "cv": 3.485,
+   "p90_p50_ratio": 1.87
+  },
+  "reverification_events": {
+   "n_events": 268,
+   "n_intervals": 267,
+   "median_min": 30.0,
+   "p25_min": 15.0,
+   "p75_min": 60.0,
+   "min_min": 0.0,
+   "max_min": 2601.0,
+   "mean_min": 88.5,
+   "cv": 2.41,
+   "p90_p50_ratio": 5.07
+  },
+  "rev_keywords": "re-check/re-verify/re-run/re-derive/re-test/re-pin/re-sweep/re-adjudicate/falsification/trio-executed/verdict-day/gate-re-run/rebuild"
+ },
+ "B_growth_rates": {
+  "corpus_records_total": 209,
+  "corpus_mean_daily_increment_last14": 10.29,
+  "notebook_lines_total": 1452,
+  "notebook_mean_daily_line_growth": 54.6
+ },
+ "C_per_claim_decay_spread": {
+  "corpus_n": {
+   "n_claims": 110,
+   "n_driftable": 37,
+   "n_subset_excluded": 60,
+   "n_anchor_excluded": 0,
+   "median_days_of_accumulated_drift": 3.6,
+   "max_days_of_accumulated_drift": 10.1,
+   "median_relative_drift_pct": 21.51,
+   "median_relative_decay_rate_pct_per_day": 5.98
+  },
+  "coverage": {
+   "n_claims": 754,
+   "n_driftable": 0,
+   "n_subset_excluded": 0,
+   "n_anchor_excluded": 0,
+   "median_days_of_accumulated_drift": null,
+   "max_days_of_accumulated_drift": null,
+   "median_relative_drift_pct": null,
+   "median_relative_decay_rate_pct_per_day": null
+  },
+  "n_eq": {
+   "n_claims": 221,
+   "n_driftable": 134,
+   "n_subset_excluded": 85,
+   "n_anchor_excluded": 0,
+   "median_days_of_accumulated_drift": 3.3,
+   "max_days_of_accumulated_drift": 10.1,
+   "median_relative_drift_pct": 19.43,
+   "median_relative_decay_rate_pct_per_day": 5.88
+  },
+  "n_recs": {
+   "n_claims": 444,
+   "n_driftable": 80,
+   "n_subset_excluded": 309,
+   "n_anchor_excluded": 0,
+   "median_days_of_accumulated_drift": 6.5,
+   "max_days_of_accumulated_drift": 10.1,
+   "median_relative_drift_pct": 47.18,
+   "median_relative_decay_rate_pct_per_day": 7.24
+  },
+  "notebook_ln": {
+   "n_claims": 47,
+   "n_driftable": 0,
+   "n_subset_excluded": 0,
+   "n_anchor_excluded": 47,
+   "median_days_of_accumulated_drift": null,
+   "max_days_of_accumulated_drift": null,
+   "median_relative_drift_pct": null,
+   "median_relative_decay_rate_pct_per_day": null
+  }
+ },
+ "interpretation_notes": [
+  "H74-1 test: if median accumulated drift (relative %) is flat across claim classes, uniform cadence is fine (FALSIFIED-lab); if classes differ by >2x, coupling supported. drift_days = (live-pinned)/rate assumes pin made at live==pinned; lower-bound estimate.",
+  "H74-2 test: CV and p90/p50 ratio of reverification intervals characterize schedule regularity; low CV = fixed-interval (massed-form), high = spaced-form. Outcome axis (decay-per-recheck at equal count) awaits H73-3 (~01-02).",
+  "subset pins (<50% of live total) excluded from drift math: they track subset growth, not corpus total; notebook_ln claims are line anchors (append-only => numerically drift-free), excluded; excluded counts reported per class."
+ ]
+}
