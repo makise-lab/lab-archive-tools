@@ -1,0 +1,8659 @@
+{
+ "step": 1,
+ "ts": "2027-01-01T08:3x CET",
+ "project": "proposal-decay-census",
+ "motivation": "consolidation/package decay meta-findings (2027-01-01 06:16/06:32): pinned numbers in documents decay silently; build a mechanical staleness census",
+ "patterns": [
+  "n_eq",
+  "n_recs",
+  "coverage",
+  "corpus_n",
+  "notebook_ln"
+ ],
+ "totals": {
+  "files": 253,
+  "claims": 2125,
+  "files_with_claims": 230
+ },
+ "live_truth": {
+  "corpus_records": 209,
+  "notebook_lines": 1440,
+  "proposals_files": 253,
+  "memo_files": 11
+ },
+ "top_oldest_claim_files": [
+  {
+   "path": "schema-decisions-2026-12-16.md",
+   "age_days": 15.5,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    }
+   ]
+  },
+  {
+   "path": "near-duplicate-analysis-2026-12-16.md",
+   "age_days": 15.4,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "16 records"
+    }
+   ]
+  },
+  {
+   "path": "actors-json-staleness-2026-12-17.md",
+   "age_days": 15.3,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "coverage",
+     "text": "8/8"
+    }
+   ]
+  },
+  {
+   "path": "schema-drift-repair-map-2026-12-17.md",
+   "age_days": 15.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "32/32"
+    }
+   ]
+  },
+  {
+   "path": "schema-drift-sector-countries-2026-12-17.md",
+   "age_days": 15.0,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 recs"
+    }
+   ]
+  },
+  {
+   "path": "dup-scan-2026-12-17.md",
+   "age_days": 14.9,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "24 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "28 records"
+    },
+    {
+     "type": "coverage",
+     "text": "14/32"
+    },
+    {
+     "type": "coverage",
+     "text": "25/26"
+    },
+    {
+     "type": "coverage",
+     "text": "16/17"
+    }
+   ]
+  },
+  {
+   "path": "cve-kev-crossref-2026-12-17.md",
+   "age_days": 14.6,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "15 record"
+    },
+    {
+     "type": "coverage",
+     "text": "8/8"
+    },
+    {
+     "type": "coverage",
+     "text": "32/33"
+    },
+    {
+     "type": "coverage",
+     "text": "22/22"
+    },
+    {
+     "type": "coverage",
+     "text": "32/33"
+    }
+   ]
+  },
+  {
+   "path": "cve-crossref-2026-12-18.md",
+   "age_days": 14.0,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "26/49"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-naming-folklore-drift-2026-12-18.md",
+   "age_days": 13.9,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "vocab-drift-quantification-2026-12-18.md",
+   "age_days": 13.8,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 record"
+    }
+   ]
+  },
+  {
+   "path": "citation-index-2026-12-18.md",
+   "age_days": 13.7,
+   "n_claims": 12,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "coverage",
+     "text": "21/49"
+    },
+    {
+     "type": "coverage",
+     "text": "26/49"
+    },
+    {
+     "type": "coverage",
+     "text": "22/49"
+    },
+    {
+     "type": "coverage",
+     "text": "27/49"
+    },
+    {
+     "type": "coverage",
+     "text": "3/4"
+    },
+    {
+     "type": "coverage",
+     "text": "13/16"
+    },
+    {
+     "type": "coverage",
+     "text": "25/26"
+    },
+    {
+     "type": "coverage",
+     "text": "31/32"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-instrument-trust-replication-2026-12-18.md",
+   "age_days": 13.7,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2026/12"
+    },
+    {
+     "type": "coverage",
+     "text": "404/410"
+    },
+    {
+     "type": "coverage",
+     "text": "01/10"
+    },
+    {
+     "type": "coverage",
+     "text": "32/12"
+    },
+    {
+     "type": "coverage",
+     "text": "35/13"
+    },
+    {
+     "type": "coverage",
+     "text": "53/14"
+    },
+    {
+     "type": "coverage",
+     "text": "02/14"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 404"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook\n2026"
+    }
+   ]
+  },
+  {
+   "path": "title-anchor-layer-2026-12-18.md",
+   "age_days": 13.7,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "coverage",
+     "text": "38/49"
+    },
+    {
+     "type": "coverage",
+     "text": "38/49"
+    },
+    {
+     "type": "coverage",
+     "text": "15/49"
+    },
+    {
+     "type": "coverage",
+     "text": "48/49"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus as citation-index.py, 22"
+    }
+   ]
+  },
+  {
+   "path": "aggregate-trend-analysis-2026-12-19.md",
+   "age_days": 13.2,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "39/40"
+    },
+    {
+     "type": "coverage",
+     "text": "7/11"
+    }
+   ]
+  },
+  {
+   "path": "swedish-ci-coverage-2026-12-19.md",
+   "age_days": 13.2,
+   "n_claims": 17,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "13\nrecords"
+    },
+    {
+     "type": "coverage",
+     "text": "5/13"
+    },
+    {
+     "type": "coverage",
+     "text": "0/10"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    }
+   ]
+  },
+  {
+   "path": "note-layer-citation-index-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "38/49"
+    },
+    {
+     "type": "coverage",
+     "text": "38/65"
+    },
+    {
+     "type": "coverage",
+     "text": "02/17"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus: 33"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (65"
+    }
+   ]
+  },
+  {
+   "path": "sector-demand-vs-coverage-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "752 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "64/65"
+    },
+    {
+     "type": "coverage",
+     "text": "5/13"
+    }
+   ]
+  },
+  {
+   "path": "svk-aggregation-design-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "759 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "191 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "016 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "460 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "191 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-aggregates-vs-events-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "6/13"
+    },
+    {
+     "type": "coverage",
+     "text": "15/04"
+    },
+    {
+     "type": "coverage",
+     "text": "191/2"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-ot-escalation-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2015/2016"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "3/5"
+    }
+   ]
+  }
+ ],
+ "claim_type_counts": {
+  "n_eq": 221,
+  "n_recs": 444,
+  "coverage": 754,
+  "corpus_n": 110,
+  "notebook_ln": 47
+ },
+ "all_files": [
+  {
+   "path": "actor-role-typology-brief-2026-12-23.md",
+   "age_days": 5.8,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "36 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "36 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "36 records"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "coverage",
+     "text": "49/49"
+    },
+    {
+     "type": "coverage",
+     "text": "130/140"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grew 106"
+    }
+   ]
+  },
+  {
+   "path": "actor-roster-reclass-2026-12-28.md",
+   "age_days": 3.7,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=18"
+    },
+    {
+     "type": "n_recs",
+     "text": "166\n  records"
+    },
+    {
+     "type": "coverage",
+     "text": "73/73"
+    },
+    {
+     "type": "coverage",
+     "text": "61/73"
+    },
+    {
+     "type": "coverage",
+     "text": "15/18"
+    },
+    {
+     "type": "coverage",
+     "text": "24/38"
+    },
+    {
+     "type": "coverage",
+     "text": "14/38"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grew 18"
+    }
+   ]
+  },
+  {
+   "path": "actor-variant-census-2026-12-23.md",
+   "age_days": 9.2,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "36 records"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: site/data/incidents.jsonl, 94"
+    }
+   ]
+  },
+  {
+   "path": "actor-vocab-drift-2026-12-22.md",
+   "age_days": 9.8,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "36 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "36 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 records"
+    },
+    {
+     "type": "coverage",
+     "text": "58/94"
+    },
+    {
+     "type": "coverage",
+     "text": "20/36"
+    }
+   ]
+  },
+  {
+   "path": "actor-vocab-drift-2026-12-26.md",
+   "age_days": 5.9,
+   "n_claims": 16,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "20 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 records"
+    }
+   ]
+  },
+  {
+   "path": "actors-json-staleness-2026-12-17.md",
+   "age_days": 15.3,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "coverage",
+     "text": "8/8"
+    }
+   ]
+  },
+  {
+   "path": "adhoc-fleet-smoke-2026-12-24.md",
+   "age_days": 8.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "22/22"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "15/12"
+    },
+    {
+     "type": "coverage",
+     "text": "16/12"
+    },
+    {
+     "type": "coverage",
+     "text": "18/12"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    }
+   ]
+  },
+  {
+   "path": "adult-neurogenesis-controversy-2026-12-31.md",
+   "age_days": 0.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=55"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus n=200"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 2026"
+    }
+   ]
+  },
+  {
+   "path": "aggregate-trend-analysis-2026-12-19.md",
+   "age_days": 13.2,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "39/40"
+    },
+    {
+     "type": "coverage",
+     "text": "7/11"
+    }
+   ]
+  },
+  {
+   "path": "ai-role-census-2026-12-29.md",
+   "age_days": 3.0,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "175 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "37 records"
+    },
+    {
+     "type": "coverage",
+     "text": "2/175"
+    },
+    {
+     "type": "coverage",
+     "text": "36/175"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (n=175"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus — baseline n=1"
+    }
+   ]
+  },
+  {
+   "path": "alarm-ledger-census-2026-12-26.md",
+   "age_days": 6.2,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "712 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "712 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "20 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 row"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    },
+    {
+     "type": "coverage",
+     "text": "00/13"
+    },
+    {
+     "type": "coverage",
+     "text": "20/20"
+    }
+   ]
+  },
+  {
+   "path": "alarm-ledger-instrument-2026-12-25.md",
+   "age_days": 6.8,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "40 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "75 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "6/7"
+    },
+    {
+     "type": "coverage",
+     "text": "16/13"
+    },
+    {
+     "type": "coverage",
+     "text": "32/11"
+    },
+    {
+     "type": "coverage",
+     "text": "00/13"
+    },
+    {
+     "type": "coverage",
+     "text": "1/3"
+    },
+    {
+     "type": "coverage",
+     "text": "20/20"
+    }
+   ]
+  },
+  {
+   "path": "alarm-yield-census-2026-12-25.md",
+   "age_days": 6.9,
+   "n_claims": 18,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "166 / 1142"
+    },
+    {
+     "type": "coverage",
+     "text": "142/143"
+    },
+    {
+     "type": "coverage",
+     "text": "12/23"
+    },
+    {
+     "type": "coverage",
+     "text": "13/24"
+    },
+    {
+     "type": "coverage",
+     "text": "1/0"
+    },
+    {
+     "type": "coverage",
+     "text": "1/0"
+    },
+    {
+     "type": "coverage",
+     "text": "2/0"
+    },
+    {
+     "type": "coverage",
+     "text": "1/0"
+    },
+    {
+     "type": "coverage",
+     "text": "1/0"
+    },
+    {
+     "type": "coverage",
+     "text": "0/3"
+    },
+    {
+     "type": "coverage",
+     "text": "0/2"
+    },
+    {
+     "type": "coverage",
+     "text": "0/1"
+    }
+   ]
+  },
+  {
+   "path": "arrival-latency-2026-12-29.md",
+   "age_days": 3.2,
+   "n_claims": 22,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=54"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=149"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=54"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=149"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=54"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=54"
+    },
+    {
+     "type": "n_recs",
+     "text": "21 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 record"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 record"
+    },
+    {
+     "type": "n_recs",
+     "text": "26 records"
+    }
+   ]
+  },
+  {
+   "path": "backlog-reconciliation-2026-12-22.md",
+   "age_days": 10.1,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "34/34"
+    }
+   ]
+  },
+  {
+   "path": "balt-nbcc-se-rehearsal-2026-12-24.md",
+   "age_days": 6.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2026/01"
+    }
+   ]
+  },
+  {
+   "path": "baltic-ci-comparison-2026-12-21.md",
+   "age_days": 6.2,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2025/1"
+    },
+    {
+     "type": "coverage",
+     "text": "10/2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 2026"
+    }
+   ]
+  },
+  {
+   "path": "baltic-ci-posture-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "baseline-clobber-guard-2026-12-25.md",
+   "age_days": 6.8,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "17/19"
+    },
+    {
+     "type": "coverage",
+     "text": "23/23"
+    }
+   ]
+  },
+  {
+   "path": "batch-decision-package-2027-01-01.md",
+   "age_days": 0.6,
+   "n_claims": 14,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "102 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "coverage",
+     "text": "81/81"
+    },
+    {
+     "type": "coverage",
+     "text": "156/200"
+    },
+    {
+     "type": "coverage",
+     "text": "200/81"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus governance (generated 2026"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: n=200"
+    }
+   ]
+  },
+  {
+   "path": "berger-falsification-template-2026-12-30.md",
+   "age_days": 2.1,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "1/3"
+    }
+   ]
+  },
+  {
+   "path": "berger-replication-history-2026-12-25.md",
+   "age_days": 7.2,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "10/52"
+    },
+    {
+     "type": "coverage",
+     "text": "1/10"
+    },
+    {
+     "type": "coverage",
+     "text": "0/19"
+    }
+   ]
+  },
+  {
+   "path": "berger-replication-instrument-artifacts-2026-12-23.md",
+   "age_days": 8.8,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "1133 records"
+    },
+    {
+     "type": "coverage",
+     "text": "1/10"
+    },
+    {
+     "type": "coverage",
+     "text": "1975/1976"
+    },
+    {
+     "type": "coverage",
+     "text": "1/10"
+    }
+   ]
+  },
+  {
+   "path": "brief-numbers-check-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    },
+    {
+     "type": "coverage",
+     "text": "94/94"
+    },
+    {
+     "type": "coverage",
+     "text": "106/120"
+    },
+    {
+     "type": "coverage",
+     "text": "120/120"
+    },
+    {
+     "type": "coverage",
+     "text": "18/19"
+    }
+   ]
+  },
+  {
+   "path": "build-history-restore-2026-12-25.md",
+   "age_days": 7.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=120"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "17/05"
+    },
+    {
+     "type": "coverage",
+     "text": "1 / 3"
+    },
+    {
+     "type": "coverage",
+     "text": "120/58"
+    },
+    {
+     "type": "coverage",
+     "text": "52 / 14"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grew to 120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus composition (94"
+    }
+   ]
+  },
+  {
+   "path": "canary-state-isolation-2026-12-24.md",
+   "age_days": 6.0,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "category-axis-census-2026-12-29.md",
+   "age_days": 2.8,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=18"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=2"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=18"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "157\nrecords"
+    },
+    {
+     "type": "n_recs",
+     "text": "403 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "4/9"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: incidents.jsonl live n=175"
+    }
+   ]
+  },
+  {
+   "path": "category-scope-2026-12-18.md",
+   "age_days": 5.9,
+   "n_claims": 19,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "9 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 records"
+    },
+    {
+     "type": "coverage",
+     "text": "0/49"
+    },
+    {
+     "type": "coverage",
+     "text": "2/16"
+    },
+    {
+     "type": "coverage",
+     "text": "6/20"
+    },
+    {
+     "type": "coverage",
+     "text": "6/20"
+    }
+   ]
+  },
+  {
+   "path": "cell-assembly-identity-2026-12-31.md",
+   "age_days": 0.7,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "coverage",
+     "text": "5/6"
+    },
+    {
+     "type": "coverage",
+     "text": "5/6"
+    },
+    {
+     "type": "coverage",
+     "text": "5/6"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus n=200"
+    }
+   ]
+  },
+  {
+   "path": "ci-aggregate-ingestion-sources-2026-12-19.md",
+   "age_days": 6.0,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "40 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "223 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "7/11"
+    },
+    {
+     "type": "coverage",
+     "text": "6/13"
+    }
+   ]
+  },
+  {
+   "path": "ci-aggregate-sources-2026-12-23.md",
+   "age_days": 9.1,
+   "n_claims": 28,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "206 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2025 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "33 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "20 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "82 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "26 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "14 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    }
+   ]
+  },
+  {
+   "path": "ci-dual-listed-companies-2026-12-23.md",
+   "age_days": 9.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "2351 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "15/17"
+    },
+    {
+     "type": "coverage",
+     "text": "0/87"
+    },
+    {
+     "type": "coverage",
+     "text": "0/20"
+    }
+   ]
+  },
+  {
+   "path": "citation-index-2026-12-18.md",
+   "age_days": 13.7,
+   "n_claims": 12,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "coverage",
+     "text": "21/49"
+    },
+    {
+     "type": "coverage",
+     "text": "26/49"
+    },
+    {
+     "type": "coverage",
+     "text": "22/49"
+    },
+    {
+     "type": "coverage",
+     "text": "27/49"
+    },
+    {
+     "type": "coverage",
+     "text": "3/4"
+    },
+    {
+     "type": "coverage",
+     "text": "13/16"
+    },
+    {
+     "type": "coverage",
+     "text": "25/26"
+    },
+    {
+     "type": "coverage",
+     "text": "31/32"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "consolidation-analogy-2026-12-28.md",
+   "age_days": 3.7,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "166 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "305 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "1037/0735"
+    },
+    {
+     "type": "coverage",
+     "text": "1037/0033"
+    },
+    {
+     "type": "coverage",
+     "text": "23/23"
+    },
+    {
+     "type": "coverage",
+     "text": "18/12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 166"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 166"
+    }
+   ]
+  },
+  {
+   "path": "consolidation-bridge-memo-2026-12-30.md",
+   "age_days": 2.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=18"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 175"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-retro (slow lane, 05"
+    }
+   ]
+  },
+  {
+   "path": "consolidation-lag-analogy-2026-12-23.md",
+   "age_days": 8.8,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=42"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=106"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "coverage",
+     "text": "42/106"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus edits; feeds D5"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-temporal-archaeology F3"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (2026"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-temporal step 2"
+    }
+   ]
+  },
+  {
+   "path": "consolidation-retention-policy-2026-12-27.md",
+   "age_days": 4.0,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "25 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "4169 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "305 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "113/113"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    }
+   ]
+  },
+  {
+   "path": "consolidation-synthesis-2026-12-25.md",
+   "age_days": 7.2,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "1037/0033"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "31/15"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "contract-source-2026-12-22.md",
+   "age_days": 10.0,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "core-scope-hook-convention-2026-12-27.md",
+   "age_days": 4.9,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "141/141"
+    }
+   ]
+  },
+  {
+   "path": "corpus-december-close-2026-12-31.md",
+   "age_days": 1.2,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n = 189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_recs",
+     "text": "189 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 records"
+    },
+    {
+     "type": "coverage",
+     "text": "9/9"
+    },
+    {
+     "type": "coverage",
+     "text": "69/189"
+    },
+    {
+     "type": "coverage",
+     "text": "34/189"
+    },
+    {
+     "type": "coverage",
+     "text": "5/189"
+    },
+    {
+     "type": "coverage",
+     "text": "9/9"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-december-close (seeded 2026"
+    }
+   ]
+  },
+  {
+   "path": "corpus-enrichment-readiness-2026-12-23.md",
+   "age_days": 8.7,
+   "n_claims": 22,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "106 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "39 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "39 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "26 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "31 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "88/106"
+    },
+    {
+     "type": "coverage",
+     "text": "22/22"
+    },
+    {
+     "type": "coverage",
+     "text": "1/22"
+    },
+    {
+     "type": "coverage",
+     "text": "24/38"
+    },
+    {
+     "type": "coverage",
+     "text": "19/39"
+    },
+    {
+     "type": "coverage",
+     "text": "8/13"
+    }
+   ]
+  },
+  {
+   "path": "corpus-temporal-archaeology-2026-12-23.md",
+   "age_days": 5.8,
+   "n_claims": 27,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=106"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "73 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "73/106"
+    },
+    {
+     "type": "coverage",
+     "text": "19/20"
+    },
+    {
+     "type": "coverage",
+     "text": "42/106"
+    }
+   ]
+  },
+  {
+   "path": "country-axis-census-2026-12-29.md",
+   "age_days": 2.9,
+   "n_claims": 12,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=94"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=94"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "175 records"
+    },
+    {
+     "type": "coverage",
+     "text": "76/155"
+    },
+    {
+     "type": "coverage",
+     "text": "38/175"
+    },
+    {
+     "type": "coverage",
+     "text": "21/21"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: incidents.jsonl live n=175"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-temporal F4"
+    }
+   ]
+  },
+  {
+   "path": "coverage-inclusion-lag-2026-12-21.md",
+   "age_days": 6.2,
+   "n_claims": 28,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "26 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "15 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "76/86"
+    }
+   ]
+  },
+  {
+   "path": "cron-failure-taxonomy-2026-12-21.md",
+   "age_days": 11.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "6 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "00/18"
+    },
+    {
+     "type": "coverage",
+     "text": "53/57"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus profile (step 1"
+    }
+   ]
+  },
+  {
+   "path": "cron-ref-check-2026-12-24.md",
+   "age_days": 7.8,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "cve-144435-attribution-verified-2026-12-17.md",
+   "age_days": 15.2,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "cve-crossref-2026-12-18.md",
+   "age_days": 14.0,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "26/49"
+    }
+   ]
+  },
+  {
+   "path": "cve-kev-crossref-2026-12-17.md",
+   "age_days": 14.6,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "15 record"
+    },
+    {
+     "type": "coverage",
+     "text": "8/8"
+    },
+    {
+     "type": "coverage",
+     "text": "32/33"
+    },
+    {
+     "type": "coverage",
+     "text": "22/22"
+    },
+    {
+     "type": "coverage",
+     "text": "32/33"
+    }
+   ]
+  },
+  {
+   "path": "dashboard-tier-definitions-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "2\nrecord"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "11/11"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "100/100"
+    },
+    {
+     "type": "coverage",
+     "text": "39/39"
+    },
+    {
+     "type": "coverage",
+     "text": "0/24"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "4/5"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L522"
+    }
+   ]
+  },
+  {
+   "path": "dashboard-tier2-qa-results-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "47 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "4/5"
+    },
+    {
+     "type": "coverage",
+     "text": "47/47"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "2/2"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "47/47"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "4/5"
+    }
+   ]
+  },
+  {
+   "path": "date-axis-census-2026-12-29.md",
+   "age_days": 2.8,
+   "n_claims": 13,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "175 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "31 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "23 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "175/175"
+    },
+    {
+     "type": "coverage",
+     "text": "175/175"
+    },
+    {
+     "type": "coverage",
+     "text": "175/175"
+    },
+    {
+     "type": "coverage",
+     "text": "24/31"
+    },
+    {
+     "type": "coverage",
+     "text": "10/31"
+    },
+    {
+     "type": "coverage",
+     "text": "21/31"
+    },
+    {
+     "type": "coverage",
+     "text": "175/175"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: incidents.jsonl live n=175"
+    }
+   ]
+  },
+  {
+   "path": "dead-link-vantage-classification-2026-12-26.md",
+   "age_days": 5.9,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "decision-chain-prestage-step2-2027-01-01.md",
+   "age_days": 0.1,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=106"
+    },
+    {
+     "type": "n_recs",
+     "text": "47 rows"
+    }
+   ]
+  },
+  {
+   "path": "decision-chain-prestage-step3-runbook-2027-01-01.md",
+   "age_days": 0.1,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "17/19"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus; 6"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 200"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grew since 07"
+    }
+   ]
+  },
+  {
+   "path": "decision-decay-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 14,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "45 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "45 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "16 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "17/18"
+    },
+    {
+     "type": "coverage",
+     "text": "16/08"
+    }
+   ]
+  },
+  {
+   "path": "decision-numbers-refresh-2026-12-23.md",
+   "age_days": 9.0,
+   "n_claims": 24,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "12 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "22 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "63 records"
+    },
+    {
+     "type": "coverage",
+     "text": "38/41"
+    },
+    {
+     "type": "coverage",
+     "text": "26/40"
+    }
+   ]
+  },
+  {
+   "path": "decision-package-2027-01-01.md",
+   "age_days": 0.0,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "coverage",
+     "text": "25/25"
+    },
+    {
+     "type": "coverage",
+     "text": "4/6"
+    },
+    {
+     "type": "coverage",
+     "text": "7/8"
+    }
+   ]
+  },
+  {
+   "path": "decisions-page-refresh-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "19/39"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus enrichment approval (39"
+    }
+   ]
+  },
+  {
+   "path": "dedup-at-ingest-2026-12-22.md",
+   "age_days": 10.0,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "9 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "67/0"
+    },
+    {
+     "type": "coverage",
+     "text": "38/0"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "1/1"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus run, 94"
+    }
+   ]
+  },
+  {
+   "path": "dedup-paraphrase-recall-2026-12-24.md",
+   "age_days": 8.0,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "15/16"
+    },
+    {
+     "type": "coverage",
+     "text": "15/16"
+    },
+    {
+     "type": "coverage",
+     "text": "105/104"
+    },
+    {
+     "type": "coverage",
+     "text": "18/19"
+    },
+    {
+     "type": "coverage",
+     "text": "102/101"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus-wide delta (all 120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus = 11"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus): primary 27"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 120"
+    }
+   ]
+  },
+  {
+   "path": "default-credential-longtail-2026-12-18.md",
+   "age_days": 7.0,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "132 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "132 records"
+    },
+    {
+     "type": "coverage",
+     "text": "63/78"
+    },
+    {
+     "type": "coverage",
+     "text": "9/49"
+    },
+    {
+     "type": "coverage",
+     "text": "14/132"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus grew 49"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "digest-1229-runbook-2026-12-28.md",
+   "age_days": 3.2,
+   "n_claims": 20,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_recs",
+     "text": "166 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "166 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "166 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "166/172"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-172"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus >= 172"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-172"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-172"
+    }
+   ]
+  },
+  {
+   "path": "digest-format-gate-2026-12-22.md",
+   "age_days": 10.2,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "16/12"
+    },
+    {
+     "type": "coverage",
+     "text": "18/12"
+    }
+   ]
+  },
+  {
+   "path": "digest-source-format-pin-2026-12-21.md",
+   "age_days": 10.7,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "digest-source-join-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=86"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "coverage",
+     "text": "76/8"
+    },
+    {
+     "type": "coverage",
+     "text": "32/33"
+    },
+    {
+     "type": "coverage",
+     "text": "59/62"
+    }
+   ]
+  },
+  {
+   "path": "disproof-shape-audit-2026-12-27.md",
+   "age_days": 4.9,
+   "n_claims": 12,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "coverage",
+     "text": "31/32"
+    },
+    {
+     "type": "coverage",
+     "text": "62/65"
+    },
+    {
+     "type": "coverage",
+     "text": "28/33"
+    },
+    {
+     "type": "coverage",
+     "text": "55/58"
+    },
+    {
+     "type": "coverage",
+     "text": "133/137"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "9/10"
+    },
+    {
+     "type": "coverage",
+     "text": "1/10"
+    },
+    {
+     "type": "coverage",
+     "text": "8/10"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus distinct events >40"
+    }
+   ]
+  },
+  {
+   "path": "dissolution-check-2026-12-25.md",
+   "age_days": 7.1,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "0/1"
+    }
+   ]
+  },
+  {
+   "path": "drift-recurrence-census-2026-12-27.md",
+   "age_days": 3.9,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "166 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "52/52"
+    },
+    {
+     "type": "coverage",
+     "text": "49/58"
+    }
+   ]
+  },
+  {
+   "path": "drift-trajectory-archaeology-2026-12-29.md",
+   "age_days": 3.0,
+   "n_claims": 25,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=153"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=106"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=8"
+    },
+    {
+     "type": "n_recs",
+     "text": "9 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "9 records"
+    }
+   ]
+  },
+  {
+   "path": "dup-decision-brief-2026-12-29.md",
+   "age_days": 0.2,
+   "n_claims": 33,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    }
+   ]
+  },
+  {
+   "path": "dup-pair-merge-consolidated-2026-12-18.md",
+   "age_days": 8.0,
+   "n_claims": 19,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "43 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "45 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "84 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "93 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "105 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "104 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "104 records"
+    },
+    {
+     "type": "coverage",
+     "text": "4/5"
+    },
+    {
+     "type": "coverage",
+     "text": "4/5"
+    },
+    {
+     "type": "coverage",
+     "text": "35/53"
+    }
+   ]
+  },
+  {
+   "path": "dup-rescan-120-2026-12-25.md",
+   "age_days": 3.8,
+   "n_claims": 14,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "46 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "138/147"
+    },
+    {
+     "type": "coverage",
+     "text": "7/25"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (2026"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus has grown to 120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus dates span 2026"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus after merge: ~105"
+    }
+   ]
+  },
+  {
+   "path": "dup-scan-2026-12-17.md",
+   "age_days": 14.9,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "24 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "28 records"
+    },
+    {
+     "type": "coverage",
+     "text": "14/32"
+    },
+    {
+     "type": "coverage",
+     "text": "25/26"
+    },
+    {
+     "type": "coverage",
+     "text": "16/17"
+    }
+   ]
+  },
+  {
+   "path": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
+   "age_days": 4.7,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "11/14"
+    },
+    {
+     "type": "coverage",
+     "text": "11/14"
+    },
+    {
+     "type": "coverage",
+     "text": "151/151"
+    },
+    {
+     "type": "coverage",
+     "text": "0/0"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L459"
+    }
+   ]
+  },
+  {
+   "path": "eeg-artifact-lineage-2026-12-29.md",
+   "age_days": 3.1,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "1133 records"
+    },
+    {
+     "type": "coverage",
+     "text": "10/14"
+    },
+    {
+     "type": "coverage",
+     "text": "4/14"
+    },
+    {
+     "type": "coverage",
+     "text": "23/23"
+    },
+    {
+     "type": "coverage",
+     "text": "6/7"
+    },
+    {
+     "type": "coverage",
+     "text": "14/14"
+    },
+    {
+     "type": "coverage",
+     "text": "10/4"
+    }
+   ]
+  },
+  {
+   "path": "eeg-legitimation-history-2026-12-27.md",
+   "age_days": 5.0,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "73 records"
+    },
+    {
+     "type": "coverage",
+     "text": "1902/1907"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "133/133"
+    }
+   ]
+  },
+  {
+   "path": "ei-pre2024-backfill-2026-12-23.md",
+   "age_days": 6.0,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "56 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2023 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "2022/2023"
+    },
+    {
+     "type": "coverage",
+     "text": "26/0"
+    },
+    {
+     "type": "coverage",
+     "text": "80/19"
+    },
+    {
+     "type": "coverage",
+     "text": "34/0"
+    },
+    {
+     "type": "coverage",
+     "text": "77/24"
+    }
+   ]
+  },
+  {
+   "path": "energy-data-fallback-2026-12-26.md",
+   "age_days": 4.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "826 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2733 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    }
+   ]
+  },
+  {
+   "path": "enforcement-chain-synthesis-2026-12-27.md",
+   "age_days": 3.7,
+   "n_claims": 21,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=8"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=14"
+    },
+    {
+     "type": "n_recs",
+     "text": "2904 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2904 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2953 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "28 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "5370 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "1/14"
+    },
+    {
+     "type": "coverage",
+     "text": "1/6"
+    },
+    {
+     "type": "coverage",
+     "text": "148/148"
+    }
+   ]
+  },
+  {
+   "path": "enforcement-chain-synthesis-2026-12-29.md",
+   "age_days": 2.7,
+   "n_claims": 12,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "1/14"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    },
+    {
+     "type": "coverage",
+     "text": "81/81"
+    },
+    {
+     "type": "coverage",
+     "text": "175/175"
+    },
+    {
+     "type": "coverage",
+     "text": "81/81"
+    },
+    {
+     "type": "coverage",
+     "text": "81/81"
+    },
+    {
+     "type": "coverage",
+     "text": "175/175"
+    },
+    {
+     "type": "coverage",
+     "text": "176/195"
+    },
+    {
+     "type": "coverage",
+     "text": "6/52"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "enforcement-layer-audit-2026-12-29.md",
+   "age_days": 2.7,
+   "n_claims": 19,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "81 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "175\nrecords"
+    },
+    {
+     "type": "n_recs",
+     "text": "175 records"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    }
+   ]
+  },
+  {
+   "path": "event-horizon-watch-2026-12-28.md",
+   "age_days": 3.9,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "172 records"
+    },
+    {
+     "type": "coverage",
+     "text": "4717/5000"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus >=172"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-172"
+    }
+   ]
+  },
+  {
+   "path": "exercise-lineage-detection-gaps-2026-12-28.md",
+   "age_days": 4.2,
+   "n_claims": 15,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "coverage",
+     "text": "11/14"
+    },
+    {
+     "type": "coverage",
+     "text": "2010/2012"
+    },
+    {
+     "type": "coverage",
+     "text": "2018/2021"
+    },
+    {
+     "type": "coverage",
+     "text": "2010/2012"
+    },
+    {
+     "type": "coverage",
+     "text": "2021/2022"
+    },
+    {
+     "type": "coverage",
+     "text": "2010/2012"
+    },
+    {
+     "type": "coverage",
+     "text": "1/5"
+    },
+    {
+     "type": "coverage",
+     "text": "3/5"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "11/14"
+    },
+    {
+     "type": "coverage",
+     "text": "2010/2012"
+    }
+   ]
+  },
+  {
+   "path": "falsification-board-2026-12-26.md",
+   "age_days": 6.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "11 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "11/11"
+    },
+    {
+     "type": "coverage",
+     "text": "11/11"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "falsification-calendar-2026-12-25.md",
+   "age_days": 6.2,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "10/11"
+    },
+    {
+     "type": "coverage",
+     "text": "25/26"
+    },
+    {
+     "type": "coverage",
+     "text": "3/11"
+    },
+    {
+     "type": "coverage",
+     "text": "8/11"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "coverage",
+     "text": "3/11"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    },
+    {
+     "type": "coverage",
+     "text": "3/11"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    }
+   ]
+  },
+  {
+   "path": "falsification-coverage-audit-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "falsification-delivery-wiring-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "falsification-outcomes-12-23-2026-12-22.md",
+   "age_days": 9.0,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/94"
+    },
+    {
+     "type": "coverage",
+     "text": "2/10"
+    },
+    {
+     "type": "coverage",
+     "text": "12/21"
+    },
+    {
+     "type": "coverage",
+     "text": "50/69"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-gate.py --target-date 2026"
+    }
+   ]
+  },
+  {
+   "path": "falsification-runbook-12-23-2026-12-22.md",
+   "age_days": 8.8,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=0"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=0"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: 94"
+    }
+   ]
+  },
+  {
+   "path": "field-coverage-2026-12-17.md",
+   "age_days": 0.0,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "209 records"
+    },
+    {
+     "type": "coverage",
+     "text": "209/209"
+    },
+    {
+     "type": "coverage",
+     "text": "209/209"
+    },
+    {
+     "type": "coverage",
+     "text": "209/209"
+    },
+    {
+     "type": "coverage",
+     "text": "92/209"
+    },
+    {
+     "type": "coverage",
+     "text": "198/209"
+    },
+    {
+     "type": "coverage",
+     "text": "166/209"
+    },
+    {
+     "type": "coverage",
+     "text": "75/209"
+    },
+    {
+     "type": "coverage",
+     "text": "209/209"
+    },
+    {
+     "type": "coverage",
+     "text": "209/209"
+    }
+   ]
+  },
+  {
+   "path": "gap-day-annotation-2026-12-21.md",
+   "age_days": 10.7,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "09/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "16/12"
+    },
+    {
+     "type": "coverage",
+     "text": "19/12"
+    },
+    {
+     "type": "coverage",
+     "text": "20/12"
+    },
+    {
+     "type": "coverage",
+     "text": "19/12"
+    }
+   ]
+  },
+  {
+   "path": "gate-canary-suite-2026-12-24.md",
+   "age_days": 7.7,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "8/8"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "12/21"
+    },
+    {
+     "type": "coverage",
+     "text": "1/22"
+    }
+   ]
+  },
+  {
+   "path": "gate-coverage-map-2026-12-24.md",
+   "age_days": 6.7,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "47/13"
+    },
+    {
+     "type": "coverage",
+     "text": "21/21"
+    },
+    {
+     "type": "coverage",
+     "text": "2/21"
+    },
+    {
+     "type": "coverage",
+     "text": "1/21"
+    },
+    {
+     "type": "coverage",
+     "text": "18/19"
+    },
+    {
+     "type": "coverage",
+     "text": "47/13"
+    },
+    {
+     "type": "coverage",
+     "text": "21/21"
+    },
+    {
+     "type": "coverage",
+     "text": "52/52"
+    },
+    {
+     "type": "coverage",
+     "text": "7/8"
+    }
+   ]
+  },
+  {
+   "path": "gate-fp-audit-2026-12-22.md",
+   "age_days": 10.0,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=11"
+    },
+    {
+     "type": "coverage",
+     "text": "51/86"
+    }
+   ]
+  },
+  {
+   "path": "handoff-reconstruction-test-2026-12-24.md",
+   "age_days": 7.0,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "16 records"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "7/10"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    },
+    {
+     "type": "coverage",
+     "text": "23/12"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    }
+   ]
+  },
+  {
+   "path": "hm-lesion-attribution-2026-12-31.md",
+   "age_days": 1.0,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "coverage",
+     "text": "3/5"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus lacks). Memo #62"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L385"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L618"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L385"
+    }
+   ]
+  },
+  {
+   "path": "holiday-vacuity-audit-2026-12-23.md",
+   "age_days": 9.2,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=0"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=0"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-gate.py (12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-gate.py docstring lines 16"
+    }
+   ]
+  },
+  {
+   "path": "hook-bundle-split-2026-12-27.md",
+   "age_days": 5.0,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "133/133"
+    },
+    {
+     "type": "coverage",
+     "text": "15/15"
+    }
+   ]
+  },
+  {
+   "path": "hook-extraction-hardening-2026-12-25.md",
+   "age_days": 6.7,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "hook-registry-census-2026-12-25.md",
+   "age_days": 6.7,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "36/36"
+    },
+    {
+     "type": "coverage",
+     "text": "36/36"
+    }
+   ]
+  },
+  {
+   "path": "incident-corpus-archaeology-2026-12-19.md",
+   "age_days": 12.9,
+   "n_claims": 16,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "68 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "68 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 records"
+    },
+    {
+     "type": "coverage",
+     "text": "48/68"
+    },
+    {
+     "type": "coverage",
+     "text": "39/68"
+    },
+    {
+     "type": "coverage",
+     "text": "7/68"
+    },
+    {
+     "type": "coverage",
+     "text": "5/18"
+    }
+   ]
+  },
+  {
+   "path": "incident-temporal-structure-2026-12-27.md",
+   "age_days": 5.1,
+   "n_claims": 19,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=23"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=20"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=14"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=15"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=142"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2\n  rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 recs"
+    }
+   ]
+  },
+  {
+   "path": "instrument-artifact-lineage-2026-12-27.md",
+   "age_days": 4.8,
+   "n_claims": 14,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "coverage",
+     "text": "1/14"
+    },
+    {
+     "type": "coverage",
+     "text": "2/14"
+    },
+    {
+     "type": "coverage",
+     "text": "11/14"
+    },
+    {
+     "type": "coverage",
+     "text": "1/6"
+    },
+    {
+     "type": "coverage",
+     "text": "1/6"
+    },
+    {
+     "type": "coverage",
+     "text": "3/6"
+    },
+    {
+     "type": "coverage",
+     "text": "1/6"
+    },
+    {
+     "type": "coverage",
+     "text": "2/6"
+    },
+    {
+     "type": "coverage",
+     "text": "145/145"
+    },
+    {
+     "type": "coverage",
+     "text": "0/0"
+    },
+    {
+     "type": "coverage",
+     "text": "1/6"
+    }
+   ]
+  },
+  {
+   "path": "instrument-shape-audit-2026-12-27.md",
+   "age_days": 5.2,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "interfaces-without-enforcement-2026-12-21.md",
+   "age_days": 11.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    }
+   ]
+  },
+  {
+   "path": "kev-cadence-archaeology-2026-12-19.md",
+   "age_days": 12.9,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=1861"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "coverage",
+     "text": "396/1861"
+    },
+    {
+     "type": "coverage",
+     "text": "1861/1861"
+    },
+    {
+     "type": "coverage",
+     "text": "992/1861"
+    },
+    {
+     "type": "coverage",
+     "text": "27/24"
+    },
+    {
+     "type": "coverage",
+     "text": "24/24"
+    },
+    {
+     "type": "coverage",
+     "text": "13/8"
+    },
+    {
+     "type": "coverage",
+     "text": "1861/1861"
+    },
+    {
+     "type": "coverage",
+     "text": "157/1704"
+    }
+   ]
+  },
+  {
+   "path": "kev-corpus-latency-2026-12-29.md",
+   "age_days": 3.0,
+   "n_claims": 16,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "14\nrecords"
+    },
+    {
+     "type": "n_recs",
+     "text": "19 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "58/75"
+    },
+    {
+     "type": "coverage",
+     "text": "55/75"
+    },
+    {
+     "type": "coverage",
+     "text": "44/58"
+    },
+    {
+     "type": "coverage",
+     "text": "41/42"
+    },
+    {
+     "type": "coverage",
+     "text": "13/33"
+    },
+    {
+     "type": "coverage",
+     "text": "44/58"
+    }
+   ]
+  },
+  {
+   "path": "kev-fanout-census-2026-12-29.md",
+   "age_days": 2.9,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "175 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "52 records"
+    },
+    {
+     "type": "coverage",
+     "text": "52/175"
+    },
+    {
+     "type": "coverage",
+     "text": "52/11"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: incidents.jsonl live n=175"
+    }
+   ]
+  },
+  {
+   "path": "kev-flag-proposal-2026-12-18.md",
+   "age_days": 5.7,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "26 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 records"
+    },
+    {
+     "type": "coverage",
+     "text": "22/22"
+    },
+    {
+     "type": "coverage",
+     "text": "22/49"
+    },
+    {
+     "type": "coverage",
+     "text": "55/61"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 49"
+    }
+   ]
+  },
+  {
+   "path": "korsakoff-attribution-2026-12-31.md",
+   "age_days": 1.0,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 records"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "9/9"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus n=200"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus window is 20"
+    }
+   ]
+  },
+  {
+   "path": "lab-first-month-review-2026-12-31.md",
+   "age_days": 0.8,
+   "n_claims": 20,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2\n  record"
+    },
+    {
+     "type": "coverage",
+     "text": "4/5"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "14/16"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    }
+   ]
+  },
+  {
+   "path": "lashley-distributed-memory-2026-12-31.md",
+   "age_days": 1.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    }
+   ]
+  },
+  {
+   "path": "layer-b-zone-charts-2026-12-22.md",
+   "age_days": 10.2,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "ledger-burst-forensics-2026-12-28.md",
+   "age_days": 3.8,
+   "n_claims": 18,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "25 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "4169 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "17 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "310 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 row"
+    },
+    {
+     "type": "n_recs",
+     "text": "4259 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 row"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "25 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "38 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "5036 rows"
+    }
+   ]
+  },
+  {
+   "path": "ledger-census-build-wiring-2026-12-26.md",
+   "age_days": 6.0,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "747 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "759\n  rows"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus size; rc=0"
+    }
+   ]
+  },
+  {
+   "path": "link-rot-audit-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "2023 row"
+    },
+    {
+     "type": "coverage",
+     "text": "401/403"
+    },
+    {
+     "type": "coverage",
+     "text": "8/10"
+    },
+    {
+     "type": "coverage",
+     "text": "8/10"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus URL sweep re-run (21"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "LL 404"
+    }
+   ]
+  },
+  {
+   "path": "link-rot-repair-2026-12-26.md",
+   "age_days": 6.0,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "503 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "16 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "403/401"
+    },
+    {
+     "type": "coverage",
+     "text": "10/14"
+    }
+   ]
+  },
+  {
+   "path": "lit-esc-writer-forensics-2026-12-24.md",
+   "age_days": 8.0,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "894/1068"
+    },
+    {
+     "type": "coverage",
+     "text": "444/541"
+    },
+    {
+     "type": "coverage",
+     "text": "23/23"
+    }
+   ]
+  },
+  {
+   "path": "memo-citation-graph-2026-12-26.md",
+   "age_days": 6.0,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "memo-cluster-qa-2026-12-22.md",
+   "age_days": 10.0,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    }
+   ]
+  },
+  {
+   "path": "memo-link-sweep-2026-12-26.md",
+   "age_days": 5.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "401/403"
+    },
+    {
+     "type": "coverage",
+     "text": "405/429"
+    },
+    {
+     "type": "coverage",
+     "text": "404/410"
+    },
+    {
+     "type": "coverage",
+     "text": "404/410"
+    },
+    {
+     "type": "coverage",
+     "text": "40/40"
+    }
+   ]
+  },
+  {
+   "path": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "age_days": 4.9,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "26/27"
+    },
+    {
+     "type": "coverage",
+     "text": "134/134"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    },
+    {
+     "type": "coverage",
+     "text": "134/134"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "139/139"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    }
+   ]
+  },
+  {
+   "path": "memo-staleness-census-2026-12-24.md",
+   "age_days": 5.8,
+   "n_claims": 14,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "104 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "coverage",
+     "text": "42/133"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus was 94"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus claim: 4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-wide exposure is SMALL (3"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus = 120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-size milestone (appended 2026"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grew 120"
+    }
+   ]
+  },
+  {
+   "path": "merge-dryrun-rehearsal-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "19/19"
+    },
+    {
+     "type": "coverage",
+     "text": "18/19"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus; resolves keep/drop per V1"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus 120"
+    }
+   ]
+  },
+  {
+   "path": "merge-rules-spec-2026-12-22.md",
+   "age_days": 9.2,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    }
+   ]
+  },
+  {
+   "path": "mirror-freshness-gate-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "36/36"
+    },
+    {
+     "type": "coverage",
+     "text": "58/58"
+    },
+    {
+     "type": "coverage",
+     "text": "94/94"
+    }
+   ]
+  },
+  {
+   "path": "monthly-wind-source-feasibility-2026-12-21.md",
+   "age_days": 8.9,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "2203 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2206 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "42 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "2880/2880"
+    },
+    {
+     "type": "coverage",
+     "text": "36/39"
+    },
+    {
+     "type": "coverage",
+     "text": "2980/2976"
+    },
+    {
+     "type": "coverage",
+     "text": "2972/2976"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    }
+   ]
+  },
+  {
+   "path": "municipal-beredskap-law-2026-12-31.md",
+   "age_days": 0.7,
+   "n_claims": 15,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "coverage",
+     "text": "2026/27"
+    },
+    {
+     "type": "coverage",
+     "text": "2026/27"
+    },
+    {
+     "type": "coverage",
+     "text": "01 / 01"
+    },
+    {
+     "type": "coverage",
+     "text": "02 / 2029"
+    },
+    {
+     "type": "coverage",
+     "text": "14/25"
+    },
+    {
+     "type": "coverage",
+     "text": "33/21"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    }
+   ]
+  },
+  {
+   "path": "national-exercise-cadence-2026-12-29.md",
+   "age_days": 3.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "2023/2024"
+    }
+   ]
+  },
+  {
+   "path": "near-duplicate-analysis-2026-12-16.md",
+   "age_days": 15.4,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "16 records"
+    }
+   ]
+  },
+  {
+   "path": "new-year-trio-plan-2026-12-23.md",
+   "age_days": 8.8,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=0"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    },
+    {
+     "type": "n_recs",
+     "text": "407 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "192 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "502 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "97 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "12\nrows"
+    }
+   ]
+  },
+  {
+   "path": "nord-dk-aar-rehearsal-2026-12-24.md",
+   "age_days": 6.0,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "6/3"
+    },
+    {
+     "type": "coverage",
+     "text": "819/820"
+    },
+    {
+     "type": "coverage",
+     "text": "15/12"
+    },
+    {
+     "type": "coverage",
+     "text": "2024/2025"
+    }
+   ]
+  },
+  {
+   "path": "nordic-ci-comparison-2026-12-21.md",
+   "age_days": 6.2,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "124/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "310/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "434/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "135/2026"
+    },
+    {
+     "type": "coverage",
+     "text": "433/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "78/2019"
+    },
+    {
+     "type": "coverage",
+     "text": "89/90"
+    },
+    {
+     "type": "coverage",
+     "text": "86/99"
+    },
+    {
+     "type": "coverage",
+     "text": "15/2026"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 2026"
+    }
+   ]
+  },
+  {
+   "path": "nordic-ci-source-survey-2026-12-21.md",
+   "age_days": 6.0,
+   "n_claims": 25,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "310/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "2022/2557"
+    },
+    {
+     "type": "coverage",
+     "text": "124/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "3/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "6/3"
+    },
+    {
+     "type": "coverage",
+     "text": "258/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "1075/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "2026/11"
+    },
+    {
+     "type": "coverage",
+     "text": "16/12"
+    },
+    {
+     "type": "coverage",
+     "text": "06/05"
+    },
+    {
+     "type": "coverage",
+     "text": "27/01"
+    },
+    {
+     "type": "coverage",
+     "text": "06/05"
+    }
+   ]
+  },
+  {
+   "path": "nordic-cri-infra-posture-2026-12-22.md",
+   "age_days": 6.0,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "9 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "9/10"
+    },
+    {
+     "type": "coverage",
+     "text": "2025/26"
+    },
+    {
+     "type": "coverage",
+     "text": "2025/26"
+    },
+    {
+     "type": "coverage",
+     "text": "46/94"
+    },
+    {
+     "type": "coverage",
+     "text": "38/60"
+    },
+    {
+     "type": "coverage",
+     "text": "2025/26"
+    }
+   ]
+  },
+  {
+   "path": "note-layer-citation-index-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "38/49"
+    },
+    {
+     "type": "coverage",
+     "text": "38/65"
+    },
+    {
+     "type": "coverage",
+     "text": "02/17"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus: 33"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (65"
+    }
+   ]
+  },
+  {
+   "path": "note-matcher-shortnote-calibration-2026-12-21.md",
+   "age_days": 10.9,
+   "n_claims": 13,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2/4"
+    },
+    {
+     "type": "coverage",
+     "text": "4/8"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    },
+    {
+     "type": "coverage",
+     "text": "45/20"
+    },
+    {
+     "type": "coverage",
+     "text": "46/19"
+    },
+    {
+     "type": "coverage",
+     "text": "5/7"
+    },
+    {
+     "type": "coverage",
+     "text": "6/8"
+    },
+    {
+     "type": "coverage",
+     "text": "3/50"
+    },
+    {
+     "type": "coverage",
+     "text": "6/8"
+    },
+    {
+     "type": "coverage",
+     "text": "46/08"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus-wide, exactly 3"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus): **181"
+    }
+   ]
+  },
+  {
+   "path": "notebook-activity-profile-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "15/16"
+    },
+    {
+     "type": "coverage",
+     "text": "23/24"
+    },
+    {
+     "type": "coverage",
+     "text": "26/26"
+    },
+    {
+     "type": "coverage",
+     "text": "23/38"
+    },
+    {
+     "type": "coverage",
+     "text": "37/17"
+    },
+    {
+     "type": "coverage",
+     "text": "29/25"
+    },
+    {
+     "type": "coverage",
+     "text": "15/16"
+    }
+   ]
+  },
+  {
+   "path": "notebook-append-guard-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "9/9"
+    },
+    {
+     "type": "coverage",
+     "text": "3/5"
+    }
+   ]
+  },
+  {
+   "path": "notebook-append-journal-2026-12-25.md",
+   "age_days": 6.8,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "8/8"
+    },
+    {
+     "type": "coverage",
+     "text": "23/23"
+    }
+   ]
+  },
+  {
+   "path": "notebook-index-2026-12-26.md",
+   "age_days": 6.1,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "notebook_ln",
+     "text": "L1180"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L895"
+    }
+   ]
+  },
+  {
+   "path": "notebook-lint-approx-time-class-2026-12-22.md",
+   "age_days": 6.0,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "notebook-lint-gate-2026-12-22.md",
+   "age_days": 10.1,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "333/404"
+    },
+    {
+     "type": "coverage",
+     "text": "404/404"
+    },
+    {
+     "type": "coverage",
+     "text": "333/404"
+    }
+   ]
+  },
+  {
+   "path": "notebook-record-completeness-step2-2026-12-30.md",
+   "age_days": 2.2,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "3/3"
+    },
+    {
+     "type": "coverage",
+     "text": "29/12"
+    }
+   ]
+  },
+  {
+   "path": "notebook-self-census-2026-12-28.md",
+   "age_days": 4.1,
+   "n_claims": 15,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=72"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "72/72"
+    },
+    {
+     "type": "coverage",
+     "text": "8 / 93"
+    },
+    {
+     "type": "coverage",
+     "text": "5 / 60"
+    },
+    {
+     "type": "coverage",
+     "text": "8 / 53"
+    },
+    {
+     "type": "coverage",
+     "text": "3 / 50"
+    },
+    {
+     "type": "coverage",
+     "text": "6/8"
+    },
+    {
+     "type": "coverage",
+     "text": "153/153"
+    },
+    {
+     "type": "coverage",
+     "text": "72/72"
+    },
+    {
+     "type": "coverage",
+     "text": "54/54"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus at census time: 1293"
+    }
+   ]
+  },
+  {
+   "path": "notebook-split-line-repair-2026-12-24.md",
+   "age_days": 7.8,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "nrsb-posture-mapping-2026-12-29.md",
+   "age_days": 3.2,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=51"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 records"
+    },
+    {
+     "type": "coverage",
+     "text": "48/51"
+    },
+    {
+     "type": "coverage",
+     "text": "3/51"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (n=166"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus is all 2026"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus growth batch where >50"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus; F4"
+    }
+   ]
+  },
+  {
+   "path": "orphan-state-cleanup-2026-12-25.md",
+   "age_days": 6.8,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "pattern-separation-decay-2027-01-01.md",
+   "age_days": 0.2,
+   "n_claims": 13,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "coverage",
+     "text": "2026/12"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus = CA3"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus reached n=200"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus window (12"
+    }
+   ]
+  },
+  {
+   "path": "pending-decision-brief-2026-12-22.md",
+   "age_days": 5.1,
+   "n_claims": 22,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "101 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2462 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "114/135"
+    },
+    {
+     "type": "coverage",
+     "text": "22/49"
+    }
+   ]
+  },
+  {
+   "path": "physical-layer-blindspot-census-2026-12-26.md",
+   "age_days": 5.9,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "142 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "142 records"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "1/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "97/97"
+    }
+   ]
+  },
+  {
+   "path": "physical-layer-cyber-memo-2026-12-29.md",
+   "age_days": 2.9,
+   "n_claims": 24,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=3"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=18"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 records"
+    },
+    {
+     "type": "coverage",
+     "text": "8/2026"
+    },
+    {
+     "type": "coverage",
+     "text": "30/175"
+    },
+    {
+     "type": "coverage",
+     "text": "3/175"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    },
+    {
+     "type": "coverage",
+     "text": "14/175"
+    },
+    {
+     "type": "coverage",
+     "text": "3/3"
+    }
+   ]
+  },
+  {
+   "path": "physical-layer-cyber-synthesis-2026-12-27.md",
+   "age_days": 4.8,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "17/18"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L428"
+    }
+   ]
+  },
+  {
+   "path": "physical-layer-synthesis-2026-12-26.md",
+   "age_days": 5.7,
+   "n_claims": 22,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "109/109"
+    },
+    {
+     "type": "coverage",
+     "text": "02/10"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "18/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "postpin-slice-tool-2026-12-23.md",
+   "age_days": 9.2,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus gate), then `python3"
+    }
+   ]
+  },
+  {
+   "path": "prediction-ledger-retrospective-2026-12-25.md",
+   "age_days": 7.0,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=8"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=2"
+    },
+    {
+     "type": "coverage",
+     "text": "11/12"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "50/50"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    }
+   ]
+  },
+  {
+   "path": "projects-staleness-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "prompt-validator-contract-audit-2026-12-22.md",
+   "age_days": 10.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    }
+   ]
+  },
+  {
+   "path": "quartet-adjudication-rubric-2026-12-31.md",
+   "age_days": 0.9,
+   "n_claims": 13,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "14/16"
+    },
+    {
+     "type": "coverage",
+     "text": "17/0"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "14/16"
+    },
+    {
+     "type": "coverage",
+     "text": "14/16"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus n=200"
+    }
+   ]
+  },
+  {
+   "path": "quintuple-preflight-2026-12-23.md",
+   "age_days": 9.2,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus gate as the L4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus mtime unchanged since 12"
+    }
+   ]
+  },
+  {
+   "path": "readout-cessation-synthesis-2026-12-30.md",
+   "age_days": 1.9,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=106"
+    },
+    {
+     "type": "coverage",
+     "text": "31/03"
+    }
+   ]
+  },
+  {
+   "path": "record-citation-census-2026-12-21.md",
+   "age_days": 10.7,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "86 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "coverage",
+     "text": "21/135"
+    },
+    {
+     "type": "coverage",
+     "text": "114/135"
+    },
+    {
+     "type": "coverage",
+     "text": "71/86"
+    },
+    {
+     "type": "coverage",
+     "text": "26/86"
+    }
+   ]
+  },
+  {
+   "path": "registry-independence-convention-2026-12-24.md",
+   "age_days": 8.1,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=105"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    }
+   ]
+  },
+  {
+   "path": "registry-readiness-index-2026-12-24.md",
+   "age_days": 8.0,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_recs",
+     "text": "01 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    },
+    {
+     "type": "coverage",
+     "text": "12/2027"
+    },
+    {
+     "type": "coverage",
+     "text": "6/3"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus: full merge set = 10"
+    }
+   ]
+  },
+  {
+   "path": "registry-recheck-runbook-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "registry-watch-completion-2026-12-26.md",
+   "age_days": 6.2,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "11/11"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    },
+    {
+     "type": "coverage",
+     "text": "5/11"
+    },
+    {
+     "type": "coverage",
+     "text": "11/11"
+    },
+    {
+     "type": "coverage",
+     "text": "11/11"
+    }
+   ]
+  },
+  {
+   "path": "replication-gap-memo-2026-12-30.md",
+   "age_days": 1.7,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "8/10"
+    }
+   ]
+  },
+  {
+   "path": "reserve-market-snapshot-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    }
+   ]
+  },
+  {
+   "path": "reserve-market-trend-2026-12-22.md",
+   "age_days": 10.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=5"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=2"
+    }
+   ]
+  },
+  {
+   "path": "reserve-market-trend-test-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 17,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=10"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=4"
+    },
+    {
+     "type": "n_recs",
+     "text": "1604 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "30 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "298 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "534 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "30/30"
+    },
+    {
+     "type": "coverage",
+     "text": "1/12"
+    },
+    {
+     "type": "coverage",
+     "text": "7/10"
+    },
+    {
+     "type": "coverage",
+     "text": "9/12"
+    },
+    {
+     "type": "coverage",
+     "text": "9/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "schema-decisions-2026-12-16.md",
+   "age_days": 15.5,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    }
+   ]
+  },
+  {
+   "path": "schema-drift-repair-map-2026-12-17.md",
+   "age_days": 15.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "32/32"
+    }
+   ]
+  },
+  {
+   "path": "schema-drift-sector-countries-2026-12-17.md",
+   "age_days": 15.0,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "14 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "18 recs"
+    }
+   ]
+  },
+  {
+   "path": "sector-axis-census-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 records"
+    }
+   ]
+  },
+  {
+   "path": "sector-country-matrix-2026-12-29.md",
+   "age_days": 3.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    },
+    {
+     "type": "coverage",
+     "text": "0/10"
+    },
+    {
+     "type": "coverage",
+     "text": "0/36"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (memo#40"
+    }
+   ]
+  },
+  {
+   "path": "sector-demand-vs-coverage-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "752 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "64/65"
+    },
+    {
+     "type": "coverage",
+     "text": "5/13"
+    }
+   ]
+  },
+  {
+   "path": "sector-type-interface-fix-2026-12-22.md",
+   "age_days": 1.7,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=95"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "95 records"
+    },
+    {
+     "type": "coverage",
+     "text": "15/16"
+    }
+   ]
+  },
+  {
+   "path": "shadow-fleet-actor-class-2026-12-26.md",
+   "age_days": 5.9,
+   "n_claims": 17,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=4"
+    },
+    {
+     "type": "coverage",
+     "text": "55/12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus | notebook L407"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus) | ordinary merchant (2"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (n=4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus yet — all 4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus will need the class — 4"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook L407"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook L407"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L605"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L606"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook L605"
+    }
+   ]
+  },
+  {
+   "path": "shape-classifier-v2-2026-12-27.md",
+   "age_days": 4.2,
+   "n_claims": 19,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=113"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "39/39"
+    },
+    {
+     "type": "coverage",
+     "text": "38/39"
+    },
+    {
+     "type": "coverage",
+     "text": "72/105"
+    },
+    {
+     "type": "coverage",
+     "text": "10/10"
+    },
+    {
+     "type": "coverage",
+     "text": "39/105"
+    },
+    {
+     "type": "coverage",
+     "text": "67/105"
+    },
+    {
+     "type": "coverage",
+     "text": "4/8"
+    },
+    {
+     "type": "coverage",
+     "text": "4/8"
+    },
+    {
+     "type": "coverage",
+     "text": "38/39"
+    }
+   ]
+  },
+  {
+   "path": "sidecar-coverage-gate-2026-12-26.md",
+   "age_days": 5.8,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "142 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "49/49"
+    },
+    {
+     "type": "coverage",
+     "text": "48/49"
+    },
+    {
+     "type": "coverage",
+     "text": "49/49"
+    }
+   ]
+  },
+  {
+   "path": "site-link-audit-2026-12-24.md",
+   "age_days": 8.2,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    }
+   ]
+  },
+  {
+   "path": "source-concentration-audit-2026-12-21.md",
+   "age_days": 10.9,
+   "n_claims": 27,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=43"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "57 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "43 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "43 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "57 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    }
+   ]
+  },
+  {
+   "path": "source-corroboration-census-2026-12-24.md",
+   "age_days": 7.9,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "coverage",
+     "text": "77/120"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "coverage",
+     "text": "77/120"
+    },
+    {
+     "type": "coverage",
+     "text": "26/46"
+    },
+    {
+     "type": "coverage",
+     "text": "27/38"
+    },
+    {
+     "type": "coverage",
+     "text": "20/36"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus: 120"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus-temporal burst structure (12"
+    }
+   ]
+  },
+  {
+   "path": "source-link-check-2026-12-17.md",
+   "age_days": 8.2,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "32 records"
+    },
+    {
+     "type": "coverage",
+     "text": "52/53"
+    },
+    {
+     "type": "coverage",
+     "text": "25/26"
+    },
+    {
+     "type": "coverage",
+     "text": "2026/12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus recs 24"
+    }
+   ]
+  },
+  {
+   "path": "source-topology-census-2026-12-22.md",
+   "age_days": 2.9,
+   "n_claims": 24,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=81"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "9 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "23 recs"
+    }
+   ]
+  },
+  {
+   "path": "spatial-scaffold-2027-01-01.md",
+   "age_days": 0.2,
+   "n_claims": 21,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "43 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "81 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "coverage",
+     "text": "157/200"
+    },
+    {
+     "type": "coverage",
+     "text": "43/43"
+    },
+    {
+     "type": "coverage",
+     "text": "1016/0006"
+    },
+    {
+     "type": "coverage",
+     "text": "43/43"
+    }
+   ]
+  },
+  {
+   "path": "stable-record-ids-2026-12-18.md",
+   "age_days": 8.8,
+   "n_claims": 13,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "57 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "93 records"
+    },
+    {
+     "type": "coverage",
+     "text": "16/27"
+    },
+    {
+     "type": "coverage",
+     "text": "17/28"
+    },
+    {
+     "type": "coverage",
+     "text": "29/35"
+    },
+    {
+     "type": "coverage",
+     "text": "64/82"
+    },
+    {
+     "type": "coverage",
+     "text": "186/186"
+    },
+    {
+     "type": "coverage",
+     "text": "114/135"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (window now 2026"
+    }
+   ]
+  },
+  {
+   "path": "state-backup-ring-2026-12-26.md",
+   "age_days": 5.7,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "3/72"
+    }
+   ]
+  },
+  {
+   "path": "state-integrity-gate-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "state-surface-contract-repair-2026-12-24.md",
+   "age_days": 7.8,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "10/17"
+    }
+   ]
+  },
+  {
+   "path": "state-write-adoption-bypass-2026-12-25.md",
+   "age_days": 7.0,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "state-write-contract-2026-12-24.md",
+   "age_days": 7.8,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "10/17"
+    },
+    {
+     "type": "coverage",
+     "text": "0/3"
+    }
+   ]
+  },
+  {
+   "path": "state-write-journal-2026-12-25.md",
+   "age_days": 7.0,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "subsea-cable-representation-2026-12-23.md",
+   "age_days": 5.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2351 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "706/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "706/2025"
+    },
+    {
+     "type": "coverage",
+     "text": "0/94"
+    }
+   ]
+  },
+  {
+   "path": "supplier-breach-clustering-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "94 records"
+    },
+    {
+     "type": "coverage",
+     "text": "12/94"
+    },
+    {
+     "type": "coverage",
+     "text": "9/10"
+    },
+    {
+     "type": "coverage",
+     "text": "6/9"
+    }
+   ]
+  },
+  {
+   "path": "supplier-clock-coupling-2026-12-27.md",
+   "age_days": 5.1,
+   "n_claims": 15,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=47"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=47"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=29"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=29"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "n_recs",
+     "text": "47 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "172 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "8/21"
+    },
+    {
+     "type": "coverage",
+     "text": "2/5"
+    },
+    {
+     "type": "coverage",
+     "text": "7/21"
+    },
+    {
+     "type": "coverage",
+     "text": "5/12"
+    },
+    {
+     "type": "coverage",
+     "text": "2/8"
+    }
+   ]
+  },
+  {
+   "path": "supplier-fanout-132-2026-12-25.md",
+   "age_days": 6.0,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "132 records"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus 132"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus sits at 0"
+    },
+    {
+     "type": "corpus_n",
+     "text": "Corpus precedent: the 12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grows (next digest 07"
+    }
+   ]
+  },
+  {
+   "path": "supplier-fanout-rescan-2026-12-25.md",
+   "age_days": 7.1,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (94"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus — the 12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus at 06"
+    }
+   ]
+  },
+  {
+   "path": "surface-drift-guard-2026-12-25.md",
+   "age_days": 7.1,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "4/4"
+    }
+   ]
+  },
+  {
+   "path": "svk-aggregation-design-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "759 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "191 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "016 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "460 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "191 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    }
+   ]
+  },
+  {
+   "path": "swedish-ci-coverage-2026-12-19.md",
+   "age_days": 13.2,
+   "n_claims": 17,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "7 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "6 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "4 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "13\nrecords"
+    },
+    {
+     "type": "coverage",
+     "text": "5/13"
+    },
+    {
+     "type": "coverage",
+     "text": "0/10"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    }
+   ]
+  },
+  {
+   "path": "swedish-ci-exercise-posture-2026-12-21.md",
+   "age_days": 8.2,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "2023 row"
+    },
+    {
+     "type": "coverage",
+     "text": "2021/22"
+    },
+    {
+     "type": "coverage",
+     "text": "2021/22"
+    },
+    {
+     "type": "coverage",
+     "text": "2024/25"
+    },
+    {
+     "type": "coverage",
+     "text": "2024/25"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus: MSB790"
+    }
+   ]
+  },
+  {
+   "path": "swedish-ci-exercise-synthesis-2026-12-21.md",
+   "age_days": 11.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "2206 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2206 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "2010/2012"
+    },
+    {
+     "type": "coverage",
+     "text": "6/13"
+    },
+    {
+     "type": "coverage",
+     "text": "4/11"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 2026"
+    }
+   ]
+  },
+  {
+   "path": "swedish-ci-posture-2026-12-18.md",
+   "age_days": 8.2,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "2023 row"
+    },
+    {
+     "type": "coverage",
+     "text": "2024/25"
+    },
+    {
+     "type": "coverage",
+     "text": "1/10"
+    },
+    {
+     "type": "coverage",
+     "text": "2024/25"
+    },
+    {
+     "type": "coverage",
+     "text": "2024/25"
+    }
+   ]
+  },
+  {
+   "path": "swedish-ci-posture-2026-12-27.md",
+   "age_days": 5.1,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "142 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "47 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "3 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "47/142"
+    }
+   ]
+  },
+  {
+   "path": "sweep-dead-split-2026-12-26.md",
+   "age_days": 5.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "0 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "8/8"
+    },
+    {
+     "type": "coverage",
+     "text": "401/403"
+    },
+    {
+     "type": "coverage",
+     "text": "8/8"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (8"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-adoption-bypass-2026-12-25.md",
+   "age_days": 6.7,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "coverage",
+     "text": "13/13"
+    },
+    {
+     "type": "coverage",
+     "text": "6/7"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-aggregates-vs-events-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "13 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "554 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "6/13"
+    },
+    {
+     "type": "coverage",
+     "text": "15/04"
+    },
+    {
+     "type": "coverage",
+     "text": "191/2"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-cipher-seams-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "4/5"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-consolidation-memory-economy-2026-12-19.md",
+   "age_days": 6.2,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "43 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "11 records"
+    },
+    {
+     "type": "coverage",
+     "text": "27/49"
+    },
+    {
+     "type": "coverage",
+     "text": "27/49"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-content-addressed-memory-2026-12-22.md",
+   "age_days": 10.2,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "86 records"
+    },
+    {
+     "type": "coverage",
+     "text": "17/10"
+    },
+    {
+     "type": "coverage",
+     "text": "46/11"
+    },
+    {
+     "type": "coverage",
+     "text": "01/13"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-delivery-chain-taxonomy-2026-12-22.md",
+   "age_days": 9.8,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "synthesis-designed-silence-2026-12-22.md",
+   "age_days": 10.1,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "synthesis-discovery-record-seams-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "synthesis-fence-theorem-enforcement-2026-12-22.md",
+   "age_days": 10.2,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "0/5"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "40/25"
+    },
+    {
+     "type": "coverage",
+     "text": "02/21"
+    },
+    {
+     "type": "coverage",
+     "text": "32/21"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "age_days": 0.8,
+   "n_claims": 14,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "25 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    },
+    {
+     "type": "n_recs",
+     "text": "28 records"
+    },
+    {
+     "type": "coverage",
+     "text": "14/15"
+    },
+    {
+     "type": "coverage",
+     "text": "42/200"
+    },
+    {
+     "type": "coverage",
+     "text": "69/200"
+    },
+    {
+     "type": "coverage",
+     "text": "25/200"
+    },
+    {
+     "type": "coverage",
+     "text": "14/15"
+    },
+    {
+     "type": "coverage",
+     "text": "25/200"
+    },
+    {
+     "type": "coverage",
+     "text": "25/200"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-hippocampal-map-simulator-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "3/3"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-instrument-trust-replication-2026-12-18.md",
+   "age_days": 13.7,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2026/12"
+    },
+    {
+     "type": "coverage",
+     "text": "404/410"
+    },
+    {
+     "type": "coverage",
+     "text": "01/10"
+    },
+    {
+     "type": "coverage",
+     "text": "32/12"
+    },
+    {
+     "type": "coverage",
+     "text": "35/13"
+    },
+    {
+     "type": "coverage",
+     "text": "53/14"
+    },
+    {
+     "type": "coverage",
+     "text": "02/14"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 404"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook\n2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-interfaces-without-enforcement-2026-12-18.md",
+   "age_days": 7.8,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "01/03"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-naming-folklore-drift-2026-12-18.md",
+   "age_days": 13.9,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-neuro-methods-lineage-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "16 / 2026"
+    },
+    {
+     "type": "coverage",
+     "text": "31/16"
+    },
+    {
+     "type": "coverage",
+     "text": "4/6"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-ot-escalation-2026-12-19.md",
+   "age_days": 13.1,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2015/2016"
+    },
+    {
+     "type": "coverage",
+     "text": "1/2"
+    },
+    {
+     "type": "coverage",
+     "text": "3/5"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-physical-layer-baltic-addendum-2026-12-21.md",
+   "age_days": 10.8,
+   "n_claims": 4,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "2025/1"
+    },
+    {
+     "type": "coverage",
+     "text": "01/10"
+    },
+    {
+     "type": "coverage",
+     "text": "706/2025"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-physical-layer-of-cyber-2026-12-18.md",
+   "age_days": 5.9,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "01/10"
+    },
+    {
+     "type": "coverage",
+     "text": "01/10"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/12"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "notebook 2026"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "age_days": 6.9,
+   "n_claims": 5,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "22/12"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "coverage",
+     "text": "25/25"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-reactivation-persistence-2026-12-22.md",
+   "age_days": 9.7,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "11 recs"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-series-index-2026-12-18.md",
+   "age_days": 0.2,
+   "n_claims": 196,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=29"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=166"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=3"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=18"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-series-layer-map-2026-12-26.md",
+   "age_days": 5.1,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "13 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "22/46"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-sweden-alarm-institution-loop-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=1"
+    },
+    {
+     "type": "coverage",
+     "text": "2015/16"
+    },
+    {
+     "type": "coverage",
+     "text": "2015/16"
+    },
+    {
+     "type": "coverage",
+     "text": "2015/16"
+    },
+    {
+     "type": "coverage",
+     "text": "7/11"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus grew (43"
+    }
+   ]
+  },
+  {
+   "path": "synthesis-worm-remediation-surface-2026-12-19.md",
+   "age_days": 13.0,
+   "n_claims": 1,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=2"
+    }
+   ]
+  },
+  {
+   "path": "teardown-residual-audit-2026-12-22.md",
+   "age_days": 9.9,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "46/46"
+    },
+    {
+     "type": "coverage",
+     "text": "83/83"
+    }
+   ]
+  },
+  {
+   "path": "tick-activity-archaeology-2026-12-30.md",
+   "age_days": 1.9,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "76/83"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (F2"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L781"
+    }
+   ]
+  },
+  {
+   "path": "tick-telemetry-2026-12-22.md",
+   "age_days": 10.2,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "336 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "54 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "5/7"
+    }
+   ]
+  },
+  {
+   "path": "title-anchor-layer-2026-12-18.md",
+   "age_days": 13.7,
+   "n_claims": 7,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "coverage",
+     "text": "38/49"
+    },
+    {
+     "type": "coverage",
+     "text": "38/49"
+    },
+    {
+     "type": "coverage",
+     "text": "15/49"
+    },
+    {
+     "type": "coverage",
+     "text": "48/49"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus as citation-index.py, 22"
+    }
+   ]
+  },
+  {
+   "path": "title-axis-census-2026-12-29.md",
+   "age_days": 2.7,
+   "n_claims": 15,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "25 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "10 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "9/9"
+    },
+    {
+     "type": "coverage",
+     "text": "40/175"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    },
+    {
+     "type": "coverage",
+     "text": "18/53"
+    },
+    {
+     "type": "coverage",
+     "text": "11/52"
+    },
+    {
+     "type": "coverage",
+     "text": "4/70"
+    },
+    {
+     "type": "coverage",
+     "text": "12/52"
+    },
+    {
+     "type": "coverage",
+     "text": "10/12"
+    },
+    {
+     "type": "coverage",
+     "text": "0/175"
+    }
+   ]
+  },
+  {
+   "path": "tool-inventory-audit-2026-12-24.md",
+   "age_days": 8.2,
+   "n_claims": 0,
+   "claims": []
+  },
+  {
+   "path": "tool-smoke-suite-2026-12-25.md",
+   "age_days": 6.9,
+   "n_claims": 6,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "0/1"
+    },
+    {
+     "type": "coverage",
+     "text": "25/25"
+    },
+    {
+     "type": "coverage",
+     "text": "22/12"
+    },
+    {
+     "type": "coverage",
+     "text": "25/25"
+    },
+    {
+     "type": "coverage",
+     "text": "27/27"
+    },
+    {
+     "type": "coverage",
+     "text": "25/25"
+    }
+   ]
+  },
+  {
+   "path": "trio-0101-executor-runbook-2026-12-30.md",
+   "age_days": 0.9,
+   "n_claims": 20,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=149"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=0"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "1 record"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "328 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "2733 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "131 records"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "trio-0101-preflight-2026-12-30.md",
+   "age_days": 1.8,
+   "n_claims": 3,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=154"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "1867/1867"
+    }
+   ]
+  },
+  {
+   "path": "trio-check-dryrun-2026-12-25.md",
+   "age_days": 7.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=120"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=76"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=119"
+    },
+    {
+     "type": "n_recs",
+     "text": "2407 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 recs"
+    },
+    {
+     "type": "coverage",
+     "text": "0 / 0"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (120"
+    }
+   ]
+  },
+  {
+   "path": "trio-check-rehearsal-2026-12-23.md",
+   "age_days": 8.2,
+   "n_claims": 10,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=105"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=105"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=105"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=105"
+    },
+    {
+     "type": "n_recs",
+     "text": "106 records"
+    },
+    {
+     "type": "coverage",
+     "text": "0323/0"
+    },
+    {
+     "type": "coverage",
+     "text": "1/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "51 / 0"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    }
+   ]
+  },
+  {
+   "path": "trio-preflight-0101-2026-12-25.md",
+   "age_days": 4.7,
+   "n_claims": 15,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=129"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=148"
+    },
+    {
+     "type": "n_recs",
+     "text": "2433 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "132 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "148 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2704 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "7/7"
+    },
+    {
+     "type": "coverage",
+     "text": "1920/2976"
+    },
+    {
+     "type": "coverage",
+     "text": "4/4"
+    },
+    {
+     "type": "coverage",
+     "text": "24 / 0"
+    },
+    {
+     "type": "coverage",
+     "text": "25 / 0"
+    },
+    {
+     "type": "coverage",
+     "text": "25/12"
+    }
+   ]
+  },
+  {
+   "path": "tulving-episodic-semantic-2026-12-31.md",
+   "age_days": 0.7,
+   "n_claims": 17,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "200 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "43 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "200/200"
+    },
+    {
+     "type": "coverage",
+     "text": "157/200"
+    },
+    {
+     "type": "coverage",
+     "text": "200/200"
+    },
+    {
+     "type": "coverage",
+     "text": "157/200"
+    },
+    {
+     "type": "coverage",
+     "text": "200/200"
+    }
+   ]
+  },
+  {
+   "path": "url-delimiter-census-2027-01-01.md",
+   "age_days": 0.1,
+   "n_claims": 9,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=189"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=200"
+    },
+    {
+     "type": "n_recs",
+     "text": "2 records"
+    },
+    {
+     "type": "coverage",
+     "text": "130/140"
+    },
+    {
+     "type": "coverage",
+     "text": "131/141"
+    }
+   ]
+  },
+  {
+   "path": "vocab-drift-quantification-2026-12-18.md",
+   "age_days": 13.8,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "n_recs",
+     "text": "49 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 record"
+    }
+   ]
+  },
+  {
+   "path": "wind-coupling-test-2026-12-21.md",
+   "age_days": 6.0,
+   "n_claims": 13,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=11"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=11"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=2"
+    },
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 row"
+    },
+    {
+     "type": "coverage",
+     "text": "262 / 3"
+    },
+    {
+     "type": "coverage",
+     "text": "16/06"
+    }
+   ]
+  },
+  {
+   "path": "wind-p1-rehearsal-2026-12-24.md",
+   "age_days": 8.1,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 row"
+    },
+    {
+     "type": "n_recs",
+     "text": "01 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "01 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "3/4"
+    },
+    {
+     "type": "coverage",
+     "text": "1/4"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    },
+    {
+     "type": "coverage",
+     "text": "03 / 1"
+    },
+    {
+     "type": "coverage",
+     "text": "54 / 5"
+    },
+    {
+     "type": "coverage",
+     "text": "12/2027"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    }
+   ]
+  },
+  {
+   "path": "wind-p2p3-rehearsal-2026-12-24.md",
+   "age_days": 8.1,
+   "n_claims": 8,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=12"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 row"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 row"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    },
+    {
+     "type": "coverage",
+     "text": "0/1"
+    },
+    {
+     "type": "coverage",
+     "text": "2/3"
+    },
+    {
+     "type": "coverage",
+     "text": "5/5"
+    },
+    {
+     "type": "notebook_ln",
+     "text": "L 2026"
+    }
+   ]
+  },
+  {
+   "path": "wind-structure-check-2026-12-26.md",
+   "age_days": 5.8,
+   "n_claims": 2,
+   "claims": [
+    {
+     "type": "coverage",
+     "text": "12/16"
+    },
+    {
+     "type": "coverage",
+     "text": "16/16"
+    }
+   ]
+  },
+  {
+   "path": "year-end-corpus-retro-2026-12-30.md",
+   "age_days": 2.1,
+   "n_claims": 11,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=175"
+    },
+    {
+     "type": "n_recs",
+     "text": "5 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "32 recs"
+    },
+    {
+     "type": "n_recs",
+     "text": "0 records"
+    },
+    {
+     "type": "coverage",
+     "text": "12/12"
+    },
+    {
+     "type": "coverage",
+     "text": "12/13"
+    },
+    {
+     "type": "coverage",
+     "text": "30/12"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus sits in W51"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus (warn if a weekday has 0"
+    },
+    {
+     "type": "corpus_n",
+     "text": "corpus is a well-formed December-2026"
+    }
+   ]
+  },
+  {
+   "path": "year-end-lab-retrospective-2026-12-24.md",
+   "age_days": 1.9,
+   "n_claims": 35,
+   "claims": [
+    {
+     "type": "n_eq",
+     "text": "n=211"
+    },
+    {
+     "type": "n_recs",
+     "text": "8 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "2407 rows"
+    },
+    {
+     "type": "n_recs",
+     "text": "120 records"
+    },
+    {
+     "type": "n_recs",
+     "text": "12 rows"
+    },
+    {
+     "type": "coverage",
+     "text": "17/18"
+    },
+    {
+     "type": "coverage",
+     "text": "73/106"
+    },
+    {
+     "type": "coverage",
+     "text": "7/7"
+    },
+    {
+     "type": "coverage",
+     "text": "18/18"
+    },
+    {
+     "type": "coverage",
+     "text": "40/40"
+    },
+    {
+     "type": "coverage",
+     "text": "18/19"
+    },
+    {
+     "type": "coverage",
+     "text": "102/101"
+    }
+   ]
+  }
+ ]
+}
