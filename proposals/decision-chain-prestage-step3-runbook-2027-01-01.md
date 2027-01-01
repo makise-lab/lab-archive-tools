@@ -116,3 +116,8 @@ One user sitting unblocks blocks 0-4; the only construction left is the
 block-2 tool itself.
 
 Untrusted-content note: no web sources fetched this step; all inputs local.
+---
+
+## Addendum 2027-01-01 08:5x CET — EXPECT-block staleness note (proposal-decay-census step-2)
+
+Blocks pinned at n=200 ('corpus 200 -> 183') predate the 07:00 UTC build (corpus 209). Live re-run of merge-dryrun.py this tick: 17 drops reproduce, **209 -> 192**. EXECUTION RULE: do not treat the pinned EXPECT strings as literal; re-derive block-1 output at execution time and compare drop COUNT (17) + event identities, not absolute record totals. stable-id-backfill mapping will accordingly be 192-slot at execution.

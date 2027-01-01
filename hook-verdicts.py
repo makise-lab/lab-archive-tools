@@ -291,17 +291,17 @@ VERDICTS = {
 
     # --- trio-preflight-0101 ---
     "trio-preflight-0101-2026-12-25.md:58": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens.",
-        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live."),
+        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live. ADJUDICATED 2027-01-01: Dec count 72 >= 51, no catalog correction removed entries; condition unmet."),
     "trio-preflight-0101-2026-12-25.md:61": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound.",
-        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live."),
+        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live. ADJUDICATED 2027-01-01: window HHI 0.0204 < 0.05; no concentration shift; condition unmet."),
     "trio-preflight-0101-2026-12-25.md:64": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch.",
-        note="Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live."),
+        note="Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live. ADJUDICATED 2027-01-01: December window grew (32 rows ingested, 2759->2791); GROWTH premise held."),
 
     # --- falsification-calendar (H1/H2 pinned in the step-1 memo) ---
     "falsification-calendar-2026-12-25.md:31": dict(
@@ -919,6 +919,19 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H72-3: barrenness - a build-blocking gate would yield zero new un-adjudicated clusters in 7 days. FALSIFIES if the blocking gate produces zero new clusters in its first week (then the memo is decorative) OR adjudication shows the gate changes nothing.",
         note="PENDING 2027-01-01 04:3x CET, pre-registered step-1, NOT fired early. Adjudication window opens 2027-01-08 (needs the gate change + 7 days of corpus growth). Watch at/after the 01-08 tick.",),
+    # --- ebbinghaus-savings-decay (memo #73 FINAL, 2027-01-01) ---
+    "ebbinghaus-savings-decay-2027-01-01.md:61": dict(
+        status="FIRED", live=False,
+        condition="H73-1: STALE-PIN CONCENTRATION - documents older than the corpus-growth inflection carry strictly more stale pins than post-inflection docs. FALSIFIES if a recently-authored doc carries a stale pin.",
+        note="FIRED-literal + REFORMULATED-SUPPORTED 2027-01-01 10:0x CET, adjudicated step-2 and pinned with memo #73 FINAL: the stated expectation FAILED - both STALE-PIN files (decision-package item-2, step3-runbook) are dated 01-01, AFTER the inflection (records 201-209 dated 12-30/12-31), so the literal falsifier (recently-authored doc carries a stale pin) OBSERVED. The reformulated claim holds: stale pins follow INHERITANCE CHAINS from the n=200-era dup-queue arithmetic, not document age - Ebbinghaus reading: the decayed trace is the inherited number, never re-encoded against the live corpus. Resolved."),
+    "ebbinghaus-savings-decay-2027-01-01.md:69": dict(
+        status="FIRED", live=False,
+        condition="H73-2: SAVINGS REPRODUCTION - merge-dryrun re-run on the live corpus recovers the same 17 drop-events as the 12-29 brief while pinned totals differ. FALSIFIES if the event sets diverge.",
+        note="SUPPORTED 2027-01-01 10:0x CET, adjudicated step-2 and pinned with memo #73 FINAL: merge-dryrun re-run both modes rc0 (base 17 events 209->192; --with-b 19 events 209->190); all 12 original brief pairs reproduce with UNCHANGED keep/drop directions; only the pinned totals decayed (200->183 -> 209->192) = the savings measurement on lab material: structure retained, arithmetic forgotten, relearning recovered the plan at ~zero derivation cost. Resolved."),
+    "ebbinghaus-savings-decay-2027-01-01.md:75": dict(
+        status="PENDING", live=True,
+        condition="H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline.",
+        note="PENDING 2027-01-01 10:0x CET, pre-registered step-1, NOT fired early; pinned with memo #73 FINAL. Adjudication window opens after >=3 builds with the decay-census gate live (earliest ~2027-01-02). Watch at/after the 01-02 build count.",),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

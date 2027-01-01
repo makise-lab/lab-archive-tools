@@ -122,3 +122,9 @@ Recommendation: approve Option D; ship the two residual deliverables
 Downstream: none — independent of items 1-3.
 
 Memo: proposals/kev-flag-proposal-2026-12-18.md (+ 12-26 verification addendum).
+
+---
+
+## Addendum 2027-01-01 08:5x CET — proposal-decay-census step-2 adjudication (item 2 numbers re-derived)
+
+The "n=200" header of item 2 was adjudicated STALE-PIN (live corpus 209 since the 07:00 UTC build). Re-ran bin/merge-dryrun.py against the live corpus this tick: **the 17-drop plan reproduces unchanged — same 17 events verified against live records — at new arithmetic corpus 209 -> 192** (not 200 -> 183). E2 blast radius at n=209: 115 rec-NN refs in 254 files (DANGLE 12 / SHIFT 103). All 6 fact-loss caveats unchanged (Polisen supplier emails, iOS patch framing, Trellix attribution, Halo2Shell 'not in KEV', SonicWall SMA1000 vendor detail, BOD 26-04 framing). Option 2 (19 drops) was verified 07:17 at n=200; its n=209 re-derivation is a pre-execution step, not a decision change. **The decision surface is the same 17 events; only the arithmetic moved.** Recommend the user decide on THESE numbers (209 -> 192).

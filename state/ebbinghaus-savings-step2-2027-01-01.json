@@ -1,0 +1,27 @@
+{
+ "step": 2,
+ "ts": "2027-01-01T09:5x+01:00",
+ "project": "ebbinghaus-savings-decay",
+ "scope": "adjudicate H73-1 (stale-pin concentration) and H73-2 (savings reproduction) per memo#73 section 4 test lines",
+ "H73-1": {
+  "verdict": "FALSIFIED-LITERAL / REFORMULATED-SUPPORTED",
+  "evidence": [
+   "live census re-run rc0 QUIET candidates=0 (files=255 judged=255 claims=2078 suppressed-lag=357 suppressed-hist=6) - the date-axis instrument now judges the 2 stale files non-candidates post-addendum",
+   "the 2 STALE-PIN files (decision-package-2027-01-01.md, decision-chain-prestage-step3-runbook-2027-01-01.md) are BOTH dated 2027-01-01 - AFTER the corpus inflection (records 201-209 dated 12-30/12-31; corpus >=202 by 01-01 06:50 per h60-2 re-pin)",
+   "literal test expectation 'the 2 stale files predate the inflection, 0 post-inflection stale' FALSIFIED: both stale files postdate it; recently-authored docs DO carry stale pins",
+   "reformulated claim SUPPORTED: stale pins follow INHERITANCE CHAINS not doc age - both stale pins were copies of the n=200-era dup-queue arithmetic (12-29/12-30 queue) carried into 01-01 decision docs without re-derivation against the live corpus (already 202-209 at authoring time); the 15 HISTORICAL-OK files include equally post-inflection docs whose pins were dated-provenance references"
+  ]
+ },
+ "H73-2": {
+  "verdict": "SUPPORTED",
+  "evidence": [
+   "merge-dryrun base mode rc0: all 17 events verified against live corpus, plan reproduces 209->192",
+   "merge-dryrun --with-b mode rc0: 19 events, 209->190 (adds Norrkoping 191/177 UNADJUDICATED pair)",
+   "event-identity diff vs 12-29 brief: all 12 original pairs present with UNCHANGED keep/drop directions (Atlas 10/0, Sundsvall 9/1, Karlskoga 11/20, NemesIIS 22/12, Omaha 112/100, ThaiCERT 115/139, Cisco 24/83, Polisen 49/68, iOS 149/92, BankID 121/134, Trellix 148/141, Orlando 151/165) + 5 addendum events (Wyoming, Halo2Shell, KEV-28Dec, KEV-29Dec, KEV-22Dec)",
+   "arithmetic decayed exactly as predicted: 200->183 (n=200 era) vs 209->192 (live) - structure retained, totals forgotten = the savings measurement",
+   "caveats: 6 fact-loss caveats unchanged across re-runs"
+  ]
+ },
+ "H73-3": "PENDING - window opens after >=3 builds with the decay gate live (gate wired 09:04; earliest adjudication ~01-02)",
+ "next": "step-3 FINAL flip only when H73-1/2 pinned; index addendum; anchor-check rc0; build rc0; mirror sync"
+}

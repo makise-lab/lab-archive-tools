@@ -66,7 +66,9 @@ REGISTRY = [
         "deadline": "2027-01-01",
         "deadline_note": "Jan 1+ with the full December catalog. REHEARSAL 2026-12-23: Dec count already 51 (threshold met 8 d early; 'highest month' holds vs Nov 44); counts monotonic -> executor expectation mechanically RESOLVED unless catalog revised; see proposals/trio-check-rehearsal-2026-12-23.md",
         "check": "bin/kev-cadence.py (single command)",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (72 >= 51; highest-month claim holds: Dec-2026 72 vs Nov-2026 44, highest month of 2026; D-2 baseline 57 monotonic to 72 under final catalog 2026.12.30; executor 2027-01-01)",
     },
     {
         "id": "FRR-RERUN",
@@ -75,7 +77,9 @@ REGISTRY = [
         "deadline": "2027-01-01",
         "deadline_note": "after Jan 1, 2027; SOURCE-VACUOUS branch demoted 2026-12-23: datastore probe showed daily FRR observations land with ~0 d lag (mfrr 192 rows/day uniform, afrr intermittent but present every day, schedule published ahead of wall clock) - December window expected to GROW on 01-01; see trio-plan memo addendum. REHEARSAL 2026-12-23: backfill idempotent rc0 (2407->2407, 0 new, Dec incomplete as expected); trend half now TOOLIZED - bin/frr-trend.py reproduces all 12-19 memo numbers (regression-verified incl. window-month-index slope convention); see proposals/trio-check-rehearsal-2026-12-23.md",
         "check": "bin/svk-frr-backfill.py && bin/frr-trend.py (single command; frr-trend default window auto-extends to include 2026-12 once the production fetcher ingests it)",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "PASS (December window grew: 32 new rows ingested, 2759->2791 validate 0 problems; trend re-tested with Dec in window (n=13): 12-19 directional results hold — SE1/SE2 down-asymmetry deltas remain positive (+4.62/+3.63 vs pre-Dec +5.75/+4.66, attenuated by Dec dilution of H2 mean), SE3/down aFRR premium 13/13 positive +0.70/mo, SE4/up volume growth persists (+7475 MW/mo vs memo +7676); aFRR-Dec caveat per 12-23 addendum (30-97 auctions/day); hook :64 NOT-FIRED; executor 2027-01-01)",
     },
     {
         "id": "P-GAP",
@@ -102,7 +106,9 @@ REGISTRY = [
         "deadline": "2027-01-01",
         "deadline_note": "Jan 1+ with a fresh 2-week window. REHEARSAL 2026-12-23: rc0, HHI(recent-14d) 0.0264 n=105 -> NOISE verdict, REHEARSAL BASELINE ONLY (corpus is December-concentrated; on 01-01 the trailing window will contain mostly post-baseline records if the digest keeps appending - the trio-plan vacuity clause >=1 post-baseline record governs)",
         "check": "bin/source-concentration.py --recent-days 14 (prints SC-CONC verdict)",
-        "status": "PENDING",
+        "status": "RESOLVED",
+
+        "result": "NOISE (HHI 0.0204 reverts toward 0.032 baseline; second-half narrowing was noise; corpus gate satisfied 79+ post-baseline records in window at 12-31 resweep; falsification PRE-SIGNALLED by 12-25 preflight 0.0231 + D-2 sweep 0.0194 + 12-31 resweep 0.0190, recorded as such per runbook; D-2 baseline 0.0194 recorded; executor 2027-01-01)",
     },
     {
         "id": "CONSOL-MERGE",
