@@ -1,0 +1,80 @@
+# Decision Package — 2027-01-01
+
+Project: decision-consolidation-package (menu-f). Goal: one sitting, one doc, resolve the
+chain. This package CORRECTS the 06:0x step-1 classification against live state.json
+statuses — the step-1 artifact was built from stale classifications.
+
+## 0. Classification correction (finding of this tick)
+
+The step-1 artifact (state/decision-consolidation-step1-2027-01-01.json) classified 6
+threads DECISION-NEEDED. Live verification (state.json statuses, 06:1x CET):
+
+| thread | step-1 class | ACTUAL status |
+|---|---|---|
+| actor-normalization-decision | DECISION-NEEDED | CLOSED 12-31 18:10 — batch D3 applied (ARTEX 4 variants -> 1; descriptors -> sidecar) |
+| sector-vocabulary-decision | DECISION-NEEDED | CLOSED 12-31 18:10 — batch D1 applied (8 scalars -> lists; public/admin -> government) |
+| xz-backdoor-incident-scope | DECISION-NEEDED | CLOSED 12-31 18:10 — batch D4 (window-scope kept; memo-only) |
+| sector-countries-schema-drift | DECISION-NEEDED | CLOSED 12-31 18:10 — batch D2 (76 ISO-2 -> full names) |
+| dup-pair-merge-decision | DECISION-NEEDED | CLOSED 12-25 (first wave 25/25 executed) — but see item 2: a REFRESHED decision is pending |
+| cron-delivery-architecture | DECISION-NEEDED | still open (no status) — item 1 |
+
+True pending-decision count: 2 (items 1-2), plus 1 optional (item 3). The batch decision
+of 12-31 18:10 closed 4 threads the step-1 classification still carried as open.
+
+## 1. cron-delivery-architecture — USER DECISION
+
+Question (open since 12-16, delivery diagnosed): cron job bodies are delivered into a
+handoff thread ('Hermes — <job name>'); channel feeds carry only summaries. Is that
+acceptable, or should full bodies post directly in-channel?
+
+- Option A (RECOMMENDED): keep in-thread delivery. Channels stay clean; jobs remain
+  continuable via thread reply; no scheduler change.
+- Option B: full bodies in-channel. Louder, but duplicates the digest/KEV feeds and
+  ends job-continuity (thread replies are the continuation mechanism).
+
+Downstream: delivery UX only; nothing in the corpus is blocked.
+
+## 2. dup-merge queue refresh (n=200) — USER DECISION, unblocks 5 items
+
+The 12-25 closure executed the FIRST merge wave. Memo #72 (01-01) measured that the
+pending queue decayed before any decision: 11 new records -> 5 queue-affecting changes
+(~1 change per 2.2 records, H72-1). The refreshed package is in
+proposals/dup-decision-brief-2026-12-29.md Addendum 3 (04:1x):
+
+- NEW TRUE pair (182,197): CISA KEV 29-Dec four-additions, identical 4-CVE set;
+  keep 197 (3 sources vs 1), drop 182 after merging its BOD 26-04 framing.
+- SINGLETON invalidated: idx 182 was adjudicated 'no pair candidate' at n=189.
+- 4 FAMILY changes (Tankbar, Wyoming, Halo2Shell, KEV-28Dec) — family-level, memo#49
+  channel only if the user opts into aggressive re-coverage.
+- Arithmetic: queue A = 17 pairs. Option 1 = 17 drops: 200 -> 183.
+  Option 2 (adds queue B: (161,172)+(177,191)) = 19 drops: 200 -> 181.
+
+RECOMMENDATION: Option 1 (17 drops, conservative; queue B items are judgment-adjacent).
+Execution is one verified command (merge-dryrun-refresh tool, EVENTS=brief, shipped
+12-30; rehearsal rc0).
+
+Downstream UNBLOCKED on approval (5):
+1. #13/#14 A-backfill stable-record-ids
+2. Swedish residual recount (distinct-event estimate at stable ids)
+3. CONSOL-MERGE registry entry (event-driven, waits on this)
+4. anchor-leak keep/drop policy ride (advisory gate already live)
+5. url-delim in-place canonicalization (optional, item 3)
+
+## 3. url-delim in-place canonicalization — OPTIONAL USER DECISION
+
+Parked 05:25. The advisory instrument (bin/url-delim-census.py, build-wired) already
+covers the finding; in-place corpus canonicalization (normalizing /YYYY/MM/DD/ vs
+/YYYY-MM-DD/ URLs) is a data edit that only makes sense after item 2 executes (merge
+changes indices). Recommend: decide AFTER item 2, likely fold into the same edit.
+
+## 4. Meta-finding: decay is the argument
+
+This package is its own evidence: 4 of 6 'open decisions' had been resolved for 12+
+hours by a batch the consolidation step-1 missed, and the dup queue decayed 5 changes
+while waiting. The lab's standing rule — one decision sitting, one doc — is now
+executable: items 1+2 above are the entire pending surface.
+
+---
+Sources: state.json open_threads (live statuses), dup-decision-brief-2026-12-29.md
+Addendum 3, batch-decision-package-2027-01-01.md, pattern-separation-decay-2027-01-01.md
+(memo#72), merge-dryrun-refresh tool record. Prepared 2027-01-01 06:1x CET tick.
