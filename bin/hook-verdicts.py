@@ -291,17 +291,17 @@ VERDICTS = {
 
     # --- trio-preflight-0101 ---
     "trio-preflight-0101-2026-12-25.md:58": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens.",
-        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live."),
+        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live. ADJUDICATED 2027-01-01: Dec count 72 >= 51, no catalog correction removed entries; condition unmet."),
     "trio-preflight-0101-2026-12-25.md:61": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound.",
-        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live."),
+        note="Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live. ADJUDICATED 2027-01-01: window HHI 0.0204 < 0.05; no concentration shift; condition unmet."),
     "trio-preflight-0101-2026-12-25.md:64": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=False,
         condition="If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch.",
-        note="Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live."),
+        note="Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live. ADJUDICATED 2027-01-01: December window grew (32 rows ingested, 2759->2791); GROWTH premise held."),
 
     # --- falsification-calendar (H1/H2 pinned in the step-1 memo) ---
     "falsification-calendar-2026-12-25.md:31": dict(
