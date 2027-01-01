@@ -1996,6 +1996,38 @@ def main():
     except Exception as _eua:
         print('anchor-leak: WARN %s' % _eua)
         _alarm_ledger('anchor-leak', 'WARN', 'anchor-leak: WARN %s' % _eua)
+    # proposal-decay gate (wired 2027-01-01 09:0x CET tick,
+    # proposal-decay-census step 3): recurring staleness census over
+    # proposals/ - pinned numeric claims adjudicated against the corpus
+    # size AT THE DOCUMENT'S DATE (date-axis reference + 3-day ingest-lag
+    # window + historical-marker and ack-file suppression; calibrated
+    # 2027-01-01: 0 candidates on the live corpus, rc1 verified on a
+    # synthetic stale pin). rc1 = unadjudicated stale candidates found
+    # (WARN, never fails a build); rc0 = QUIET. Runtime ~0.3 s. Non-fatal.
+    try:
+        import subprocess as _spd, sys as _sysd
+        _pd = _spd.run([_sysd.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'proposal-decay-census.py'),
+                        '--quiet'],
+                       capture_output=True, text=True, timeout=60)
+        _pdlines = ((_pd.stdout or '').strip().splitlines() or [])
+        _pdl = next((l for l in _pdlines
+                     if l.startswith('proposal-decay:')),
+                    'proposal-decay: <no output>')
+        if _pd.returncode == 0:
+            print(_pdl)
+            _alarm_ledger('proposal-decay', 'OK', _pdl)
+        elif _pd.returncode == 1:
+            print(_pdl)
+            _alarm_ledger('proposal-decay', 'WARN', _pdl)
+        else:
+            _pdl = 'proposal-decay: WARN rc=%d' % _pd.returncode
+            print(_pdl)
+            _alarm_ledger('proposal-decay', 'WARN', _pdl)
+    except Exception as _eupd:
+        print('proposal-decay: WARN %s' % _eupd)
+        _alarm_ledger('proposal-decay', 'WARN',
+                      'proposal-decay: WARN %s' % _eupd)
     # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
     # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
     # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).

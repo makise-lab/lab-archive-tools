@@ -1,0 +1,39 @@
+{
+ "step": 2,
+ "ts": "2027-01-01T08:5x+01:00",
+ "project": "proposal-decay-census",
+ "scope": "adjudicate the 17 files pinning n=200 vs live corpus 209",
+ "method": "context-line extraction per file (scratch/decay-step2-context.json) + manual adjudication; merge-dryrun live re-run for the decision docs",
+ "adjudication": {
+  "STALE-PIN": [
+   "decision-package-2027-01-01.md (item-2 header n=200 + 200->183 arithmetic; addendum appended: 17-drop plan reproduces at 209->192, same events)",
+   "decision-chain-prestage-step3-runbook-2027-01-01.md (pinned EXPECT 200->183; addendum appended: re-derive at execution, compare drop count + event identities)"
+  ],
+  "HISTORICAL-OK": [
+   "batch-decision-package-2027-01-01.md (dated 12-31 16:58 generation header, D1-D4 executed 18:10)",
+   "dup-decision-brief-2026-12-29.md (self-aware scope-drift record 189->200)",
+   "adult-neurogenesis-controversy-2026-12-31.md (dated step-2 probe header)",
+   "cell-assembly-identity-2026-12-31.md (dated probe provenance)",
+   "hm-lesion-attribution-2026-12-31.md (dated 'n=200 at' provenance)",
+   "korsakoff-attribution-2026-12-31.md (probe-era description, '130+' lower-bound claim)",
+   "lab-first-month-review-2026-12-31.md (window-scoped 12-08..12-30 review)",
+   "municipal-beredskap-law-2026-12-31.md (dated probe header)",
+   "pattern-separation-decay-2027-01-01.md (self-aware drift narrative)",
+   "quartet-adjudication-rubric-2026-12-31.md (dated probe results)",
+   "spatial-scaffold-2027-01-01.md (dated probe/step-3 records)",
+   "synthesis-grandmother-cell-identity-2026-12-31.md ('verified live this tick' pins to 12-31)",
+   "tulving-episodic-semantic-2026-12-31.md (pinned n=200 baseline, dated)",
+   "url-delimiter-census-2027-01-01.md (dated census/gate records; instrument re-runs at build)",
+   "actor-vocab-drift-2026-12-26.md (analytical 'worth at n=200' statement, not a corpus-state pin)"
+  ]
+ },
+ "headline": "2/17 STALE-PIN (both decision-surface docs, addended same tick), 15/17 HISTORICAL-OK. The stale pins were the high-consequence ones: the pending dup-merge decision carried 200-era arithmetic; live re-run shows the same 17 drops at 209->192.",
+ "merge_dryrun_live": {
+  "drops": 17,
+  "corpus": "209 -> 192",
+  "e2_refs": 115,
+  "dangle": 12,
+  "shift": 103,
+  "caveats_unchanged": 6
+ }
+}
