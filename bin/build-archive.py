@@ -2028,6 +2028,35 @@ def main():
         print('proposal-decay: WARN %s' % _eupd)
         _alarm_ledger('proposal-decay', 'WARN',
                       'proposal-decay: WARN %s' % _eupd)
+    # gated-work reminder gate (wired 2027-01-01 10:5x CET tick,
+    # q1-gated-work-calendar step 2): prints the next-due date-gated
+    # commitment from state/q1-gated-work-calendar-2027-01-01.json so a
+    # dated commitment can never be lost across the four state surfaces.
+    # rc1 = overdue items exist (WARN, never fails a build); rc0 = quiet;
+    # rc2 = tool error. Runtime ~0.1 s. Non-fatal.
+    try:
+        import subprocess as _sws, sys as _syss
+        _sw = _sws.run([_syss.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'gated-work-reminder.py'),
+                        '--quiet'],
+                       capture_output=True, text=True, timeout=30)
+        _swl = ((_sw.stdout or '').strip().splitlines() or [])
+        _swl = next((l for l in _swl if l.startswith('gated-work:')),
+                    'gated-work: <no output>')
+        if _sw.returncode == 0:
+            print(_swl)
+            _alarm_ledger('gated-work', 'OK', _swl)
+        elif _sw.returncode == 1:
+            print(_swl)
+            _alarm_ledger('gated-work', 'WARN', _swl)
+        else:
+            _swl = 'gated-work: WARN rc=%d' % _sw.returncode
+            print(_swl)
+            _alarm_ledger('gated-work', 'WARN', _swl)
+    except Exception as _ewg:
+        print('gated-work: WARN %s' % _ewg)
+        _alarm_ledger('gated-work', 'WARN', 'gated-work: WARN %s' % _ewg)
     # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
     # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
     # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).
