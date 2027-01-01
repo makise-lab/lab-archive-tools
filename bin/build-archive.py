@@ -2062,6 +2062,41 @@ def main():
         print('ref-resolution: WARN %s' % _eurr)
         _alarm_ledger('ref-resolution', 'WARN',
                       'ref-resolution: WARN %s' % _eurr)
+    # truncation-scan gate (wired 2027-01-01 13:0x CET tick,
+    # gateable-now-wiring step 3): EXTRACTION-KEYING class of memo#29.
+    # truncation_scan.py existed in bin unwired since 12-27; adjudicated
+    # this tick: wire in --truncated-only alarm mode. The PARTIAL class
+    # (4 persistent, all benign: ledger conditions capture the operational
+    # claim as a faithful prefix; source blocks carry trailing commentary)
+    # is demoted to INFO; only the namesake TRUNCATED class (condition ==
+    # line 1 only, continuation lost) sets rc1. rc1 = TRUNCATED present
+    # (WARN, never fails a build); rc0 = quiet; rc2 = tool error.
+    # Non-fatal. Runtime ~0.3 s.
+    try:
+        import subprocess as _str, sys as _syst
+        _st = _syst  # keep name distinct
+        _stc = _str.run([_syst.executable,
+                         str(HOME / 'lab-archive' / 'bin'
+                             / 'truncation_scan.py'),
+                         '--census', '--truncated-only', '--quiet'],
+                        capture_output=True, text=True, timeout=60)
+        _stl = ((_stc.stdout or '').strip().splitlines() or [])
+        _stl = next((l for l in _stl if l.startswith('truncation-scan:')),
+                    'truncation-scan: <no output>')
+        if _stc.returncode == 0:
+            print(_stl)
+            _alarm_ledger('truncation-scan', 'OK', _stl)
+        elif _stc.returncode == 1:
+            print(_stl)
+            _alarm_ledger('truncation-scan', 'WARN', _stl)
+        else:
+            _stl = 'truncation-scan: WARN rc=%d' % _stc.returncode
+            print(_stl)
+            _alarm_ledger('truncation-scan', 'WARN', _stl)
+    except Exception as _etr:
+        print('truncation-scan: WARN %s' % _etr)
+        _alarm_ledger('truncation-scan', 'WARN',
+                      'truncation-scan: WARN %s' % _etr)
     # gated-work reminder gate (wired 2027-01-01 10:5x CET tick,
     # q1-gated-work-calendar step 2): prints the next-due date-gated
     # commitment from state/q1-gated-work-calendar-2027-01-01.json so a

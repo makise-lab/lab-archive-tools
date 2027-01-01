@@ -158,6 +158,15 @@ def main():
     args = sys.argv[1:]
     if "--selftest" in args:
         return 0 if selftest() else 1
+    # --truncated-only (added 2027-01-01 13:0x CET tick, gateable-now-wiring
+    # step 3): alarm mode for build wiring. PARTIAL conditions are a
+    # persistent benign class (ledger conditions capture the operational
+    # claim = a faithful prefix of the source block; the block carries
+    # trailing commentary). The tool's namesake failure class is
+    # TRUNCATED (condition == line 1 only, continuation lost). In this
+    # mode only TRUNCATED sets rc1; PARTIAL rows print as INFO.
+    trunc_only = "--truncated-only" in args
+    quiet = "--quiet" in args
     if "--key" in args:
         key = args[args.index("--key") + 1]
         r = next((x for x in load_live() if x["key"] == key), None)
@@ -171,7 +180,21 @@ def main():
         print(f"  block: {block}")
         return 0 if cls not in ("TRUNCATED", "PARTIAL") else 1
     counts, flagged = census()
-    hard = [f for f in flagged if f[1] in ("TRUNCATED", "PARTIAL")]
+    if trunc_only:
+        hard = [f for f in flagged if f[1] == "TRUNCATED"]
+        info = [f for f in flagged if f[1] == "PARTIAL"]
+    else:
+        hard = [f for f in flagged if f[1] in ("TRUNCATED", "PARTIAL")]
+    if quiet:
+        mode = "truncated-only" if trunc_only else "full"
+        print("truncation-scan: %s | conditions=%d %s | TRUNCATED=%d "
+              "PARTIAL=%d(INFO in truncated-only)"
+              % (mode, sum(counts.values()),
+                 " ".join("%s=%d" % kv for kv in sorted(counts.items())),
+                 counts.get("TRUNCATED", 0), counts.get("PARTIAL", 0)))
+        if trunc_only:
+            for f in info:
+                print("truncation-scan: INFO PARTIAL %s" % f[0])
     return 0 if not hard else 1
 
 
