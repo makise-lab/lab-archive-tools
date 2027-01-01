@@ -1,12 +1,14 @@
 {
  "errors": [],
- "generated_at": "2026-12-27T06:45:49Z",
- "mode": "cheap",
+ "generated_at": "2026-12-28T13:01:02Z",
+ "mode": "full",
  "numbers": {
-  "d4-corpus-count": 142,
-  "ledger-row-count": 2542,
-  "ledger-size-bytes": 584585,
-  "notebook-line-count": 1246,
-  "ring-snapshot-count": 20
+  "d4-corpus-count": 166,
+  "frozen-row-count": 357,
+  "ledger-row-count": 5398,
+  "ledger-size-bytes": 1238381,
+  "notebook-line-count": 1331,
+  "registry-due-count": 0,
+  "ring-snapshot-count": 72
  }
 }

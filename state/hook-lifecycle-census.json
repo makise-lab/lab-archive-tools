@@ -3,10 +3,21 @@
  "project": "hook-lifecycle-behavior-audit",
  "question": "Do shape classes predict hook lifecycle behavior (aging, expiry, resolution)?",
  "n_shape_rows": 105,
- "n_live_verdicts": 105,
+ "n_live_verdicts": 115,
  "A_join": {
   "only_in_shape_census": [],
-  "only_in_verdict_ledger": [],
+  "only_in_verdict_ledger": [
+   "disproof-shape-audit-2026-12-27.md:30",
+   "disproof-shape-audit-2026-12-27.md:65",
+   "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
+   "enforcement-chain-synthesis-2026-12-27.md:140",
+   "enforcement-chain-synthesis-2026-12-27.md:99",
+   "exercise-lineage-detection-gaps-2026-12-28.md:139",
+   "instrument-artifact-lineage-2026-12-27.md:100",
+   "notebook-self-census-2026-12-28.md:49",
+   "physical-layer-cyber-synthesis-2026-12-27.md:148",
+   "shape-classifier-v2-2026-12-27.md:88"
+  ],
   "status_disagreements": []
  },
  "B_aging": {
@@ -31,6 +42,13 @@
    "max_age_d": 8,
    "min_age_d": 0
   },
+  "UNCLASSIFIED": {
+   "n": 10,
+   "dated": 10,
+   "median_age_d": 0,
+   "max_age_d": 0,
+   "min_age_d": -1
+  },
   "VAGUE": {
    "n": 13,
    "dated": 13,
@@ -51,22 +69,7 @@
   }
  ],
  "D_resolved_gap": {
-  "n_resolved_verdicts": 10,
+  "n_resolved_verdicts": 11,
   "note": "resolved hooks carry NO shape label (memo#27 scoped to 105 live); shape-vs-outcome comparison needs hand-classification of this set"
- },
- "C_adjudication": {
-  "n_candidates": 1,
-  "n_true": 0,
-  "fp": {
-   "key": "nordic-ci-comparison-2026-12-21.md:129",
-   "reason": "nested sub-deadline: 2026-03-01 is the S86/99 RVA sub-event due date inside the condition; the hook own check point is 2028-01-01 (registry NORD-DK-AAR). Regex read the nested date as the window end.",
-   "class": "instrument-artifact (4th instance, memo#27 F2 lineage)"
-  }
- },
- "step1_findings": [
-  "F1 join integrity PERFECT: shape-census vs verdict-ledger 105/105, 0 status disagreements - memo#27 census is ledger-synced.",
-  "F2 aging UNMEASURABLE YET: all four shape classes median age 1d, max 9d - fleet uniformly young (Dec memo burst); shape-vs-age comparison needs re-run at fleet age >=30d (~2027-01-20).",
-  "F3 expired-window drift: 1 candidate, 0 true (FP = nested sub-deadline misread); no PENDING hook has an actually expired own-window.",
-  "F4 resolved-gap: 10 resolved verdicts (5 FIRED/2 PARTIAL/1 ADJACENT/1 NOT-FIRED/1 SUPERSEDED) carry NO shape label - memo#27 scoped to live hooks only; shape-vs-outcome comparison requires hand-classifying these 10 (step 2 candidate)."
- ]
+ }
 }

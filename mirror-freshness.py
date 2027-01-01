@@ -55,6 +55,18 @@ CHECK_DIRS = [
     ('bin', 'bin', '.py'),
     ('proposals', 'proposals', '.md'),
     ('proposals', 'proposals', '.json'),
+    # 2027-01-01 14:1x CET tick (hook-verdicts mirror-drift catch): the
+    # mirror keeps a MILESTONE-ARTIFACT subset of state/*.json (142 files
+    # of 187 live). 28d2b1e (13:32 CET) shipped a hook-verdicts.py flip;
+    # the regenerated state/hook-verdicts.json was never re-mirrored and
+    # the gate stayed silent because state/ was unwatched. Rule for
+    # state files present in BOTH trees: bytes equal -> matched; bytes
+    # differ AND live mtime is newer than the mirror's last commit
+    # touching that path -> STALE-STATE (a milestone shipped after the
+    # mirror copy); otherwise (mirror copy is at least as new) the diff
+    # is hourly regen churn -> REGEN-TRANSIENT, rc-neutral. Live-only
+    # state files are NOT findings by design (the subset is intentional).
+    ('state', 'state', '.json', 'statetime'),
     # 2026-12-31 06:4x CET (mirror-drift-scan residual): the repo keeps
     # ROOT-LEVEL COPIES of tools (mirror rule: root + bin copies). The
     # root copies sat ungated since ~12-24 and 18 had silently drifted
@@ -101,6 +113,23 @@ def regen_only(lb, mb):
     return all(_stamp_norm(la[i]) == _stamp_norm(lb2[i]) for i in diff)
 
 
+def _state_stale(lp, mp, name, lsub):
+    """True when the LIVE state file is newer than the mirror's last
+    commit touching that path - i.e. a milestone shipped after the mirror
+    copy was synced and the json was never re-mirrored. False when the
+    mirror commit is at least as new (diff = regen churn) or when git
+    cannot answer (fail-open: churn assumption, no false alarm)."""
+    try:
+        rc, out, _ = git('log', '-1', '--format=%ct', '--',
+                         '%s/%s' % (lsub, name))
+        if rc != 0 or not out:
+            return False  # never committed: live-only churn, fail-open
+        commit_ct = int(out)
+        return lp.stat().st_mtime > commit_ct + 1
+    except (OSError, ValueError):
+        return False
+
+
 def main():
     stale_hours = 96
     as_json = '--json' in sys.argv
@@ -121,6 +150,7 @@ def main():
     for entry in CHECK_DIRS:
         lsub, msub, suffix = entry[:3]
         rootopt = len(entry) > 3 and entry[3] == 'rootopt'
+        statetime = len(entry) > 3 and entry[3] == 'statetime'
         live_dir = LIVE / lsub
         mir_dir = MIRROR / msub
         if not live_dir.is_dir():
@@ -135,6 +165,9 @@ def main():
             if not mp.exists():
                 if rootopt:
                     # opt-in subset: no root copy is expected, not a defect
+                    no_copy.append(name)
+                elif statetime:
+                    # intentional milestone subset: live-only is normal
                     no_copy.append(name)
                 else:
                     findings.append(('MISSING-IN-MIRROR', '%s/%s' % (lsub, name)))
@@ -152,12 +185,20 @@ def main():
                         # as the data/ exclusions above.
                         matched += 1
                         regen.append('%s/%s' % (lsub, name))
+                    elif statetime and _state_stale(lp, mp, name, lsub):
+                        findings.append(('STALE-STATE', '%s/%s' % (lsub, name)))
+                    elif statetime:
+                        # mirror copy is at least as new as live: the diff
+                        # is hourly regen churn (counters/timestamps), not
+                        # a missed milestone ship.
+                        matched += 1
+                        regen.append('%s/%s' % (lsub, name))
                     else:
                         findings.append(('DRIFTED', '%s/%s' % (lsub, name)))
                 except OSError as e:
                     findings.append(('UNREADABLE', '%s/%s (%s)' % (lsub, name, e)))
         # mirror files with no live counterpart (informational)
-        if mir_dir.is_dir():
+        if mir_dir.is_dir() and not statetime:
             mir_files = {p.name for p in mir_dir.iterdir()
                          if p.suffix == suffix and p.is_file()}
             for name in sorted(mir_files - set(live_files)):

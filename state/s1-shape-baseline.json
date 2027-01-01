@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-28T08:31:06+00:00",
+ "generated": "2026-12-29T10:30:53+00:00",
  "tool": "s1-selection-baseline.py",
  "classifier": "shape-classify.py v2.1",
  "hypothesis": "S1: resolved hooks disproportionately designed-disproof (#63)",
- "n_resolved": 10,
+ "n_resolved": 17,
  "resolved_counts": {
-  "DESIGNED-DISPROOF": 7,
+  "DESIGNED-DISPROOF": 13,
   "VAGUE": 1,
   "CONSEQUENCE-UNANCHORED": 1,
-  "MONITOR": 1
+  "MONITOR": 2
  },
- "resolved_designed_disproof_pct": 70.0,
- "n_live": 115,
+ "resolved_designed_disproof_pct": 76.5,
+ "n_live": 140,
  "live_counts": {
-  "CONSEQUENCE-UNANCHORED": 11,
-  "DESIGNED-DISPROOF": 92,
-  "MONITOR": 10,
+  "CONSEQUENCE-UNANCHORED": 21,
+  "DESIGNED-DISPROOF": 106,
+  "MONITOR": 11,
   "VAGUE": 2
  },
- "live_designed_disproof_pct": 80.0,
- "gap_pp": -10.0,
+ "live_designed_disproof_pct": 75.7,
+ "gap_pp": 0.8,
  "test_threshold_n": 15,
- "testable": false
+ "testable": true
 }

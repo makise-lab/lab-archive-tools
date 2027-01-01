@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T03:31:35Z",
+ "generated": "2027-01-01T11:02:02Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 247,
+ "total": 253,
  "sections": 17,
  "inline": 62,
  "fired_heuristic": 31,
@@ -488,6 +488,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- **H44-3** (new, tool-defect class #2): vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the spike batch). Any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation)."
+  },
+  {
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 61,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H73-1: STALE-PIN CONCENTRATION — documents older than the corpus-growth inflection\n  carry strictly more stale pins than documents authored after it. Test: re-run\n  proposal-decay-census.py --json and split candidates by doc-date vs 2026-12-2x;\n  expect the 2 stale files to predate the inflection and 0 post-inflection files to be\n  stale (falsified if a recently-authored doc carries a stale pin). Adjudicated\n  step-2: FALSIFIED in literal form — both STALE-PIN files post-date the inflection;\n  REFORMULATED claim (stale pins follow inheritance chains, not document age)\n  SUPPORTED. Pinned."
+  },
+  {
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 69,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H73-2: SAVINGS REPRODUCTION — re-running the merge-dryrun on the live corpus recovers\n  the same 17 drop-events as the original 12-29 brief (structure retained), while the\n  pinned totals differ (arithmetic decayed: 200->183 original vs 209->192 re-run).\n  Test: re-run merge-dryrun.py both option modes rc0 and diff event sets vs brief.\n  Falsified if the event sets diverge. Adjudicated step-2: SUPPORTED — event sets\n  reproduce unchanged, totals decayed. Pinned."
+  },
+  {
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 75,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H73-3: REPETITION SLOWS FADE (Ebbinghaus S3 analog) — after the build gate is wired,\n  the count of newly-stale candidates per build should stay below the pre-gate baseline\n  rate. PENDING: adjudication window opens after >=3 builds with the gate live\n  (earliest ~2027-01-02 builds; do not adjudicate before the gate has run >=3 times).\n  Live."
   },
   {
    "file": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
@@ -1377,6 +1398,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H3: a WARN ledger row with gate='sidecar-coverage' never followed by an\n  adjudication within 24h -> the detect-without-enforce pattern has simply\n  moved one layer (alarm exists, executor does not) — same class as the\n  12-22 falsification-delivery-wiring finding."
+  },
+  {
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 75,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H74-1 (cadence-timescale coupling): the literature's joint ISI/retention-interval result\n  (S1) implies the lab's optimal re-check interval for a pinned claim should scale with\n  the claim's decay rate, not be uniform. Falsification form: if measured per-claim decay\n  rates (proposal-decay-census records) are flat across claim classes, the coupling\n  recommendation collapses to \"uniform cadence is fine\" and the hook is FALSIFIED-lab."
+  },
+  {
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 80,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H74-2 (distribution over count): on lab material, spaced re-verification schedules show\n  lower per-recheck decay than massed schedules at equal recheck COUNT. This is the\n  spacing-specific refinement of memo #73 H73-3; H73-3 adjudication (~01-02) supplies the\n  count axis, this hook supplies the distribution axis. Requires step-2 measurement of\n  actual re-verification interval distributions from notebook/registry timestamps."
+  },
+  {
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 85,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H74-3 (mechanism transfer, PENDING): Smolen-style consolidation/downscaling predicts\n  the benefit lives in the reactivation-with-diff, not the reactivation itself; lab\n  translation: a re-check that diffs against the grown corpus (merge-dryrun, census) is\n  the effective event; a bare status echo is massed restudy. Adjudicated only after\n  S4 is read in full; deferred to step-3 at the earliest.\n  VERDICT (pinned at FINAL, step-3): SUPPORTED-S4 at mechanism level — S4 payloads\n  2+3 (sec-8) confirm reinforcement requires a decayed prior trace; lab outcome axis\n  still rides H73-3/H74-2 windows."
   },
   {
    "file": "spatial-scaffold-2027-01-01.md",

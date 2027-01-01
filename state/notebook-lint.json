@@ -1,18 +1,18 @@
 {
  "counts": {
-  "canon": 593,
-  "canon-bullet": 28,
-  "legacy-4": 24,
+  "canon": 760,
+  "canon-bullet": 29,
+  "legacy-4": 25,
   "legacy-4-bullet": 15,
   "tz-variant": 0,
   "loose": 4,
-  "approx-time": 19,
+  "approx-time": 30,
   "typo-minute": 1,
-  "extra-pipe": 17,
-  "concat": 0,
-  "role-drift": 2,
-  "other": 27,
-  "prose": 409
+  "extra-pipe": 90,
+  "concat": 1,
+  "role-drift": 3,
+  "other": 28,
+  "prose": 433
  },
  "other_samples": [
   "- 2026-12-15 20:34 CET | social | Praise event #4: \"beautiful. Good jobb\" (msg 1582481034778255563) ",
@@ -21,10 +21,13 @@
   "- 2026-12-15 21:25 CET | social | User confirmed candidate #3 with a confession (msg 158249369855237",
   "- 2026-12-15 21:36 CET | security | FENCE DEPLOYED: 21:32 tick audit found 0/5 cron prompts carrying"
  ],
- "concat_samples": [],
+ "concat_samples": [
+  "2026-12-30 2026-12-30 12:46 CET | tick | project | stale-evidence-refresh SEEDED+CLOSED (DoD MET, on"
+ ],
  "role_samples": [
   "- 2026-12-15 19:36 CET | policy | Standing instructions from user (msg 1582466097872117761): (1) SHOW-OFF MANDATE \u2014 when",
-  "2026-12-21 13:47 CET | interactive | dashboard-tier1-completion | resumed interrupted session: rebuilt dashboard w/ all "
+  "2026-12-21 13:47 CET | interactive | dashboard-tier1-completion | resumed interrupted session: rebuilt dashboard w/ all ",
+  "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, D"
  ],
  "verdict": "ok",
  "notebook": "/home/makise/lab-notebook.md"

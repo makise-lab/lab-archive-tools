@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-27T05:01:28Z",
+ "generated": "2026-12-29T15:46:11Z",
  "tool": "hook-status.py step2 (notebook cross-ref)",
- "total": 115,
- "candidates": 113,
+ "total": 202,
+ "candidates": 200,
  "results": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -94,14 +94,15 @@
      "excerpt": "2026-12-26 09:31 CET | tick | project | actor-vocab-drift STEP1 SHIPPED (new multi-tick, menu-a): bin/actor-vocab-drift.py arrival-order vocabulary-growth instrument (positional in"
     },
     {
-     "line": 1170,
-     "date": "2026-12-26",
+     "line": 1342,
+     "date": "2026-12-28",
      "tokens": [
+      "actor",
       "drift",
-      "vocab",
-      "vocab-drift"
+      "h-vocab-saturation",
+      "vocab"
      ],
-     "excerpt": "2026-12-26 03:16 CET | tick | project | ledger-yield-census STEP1 SHIPPED (new one-tick project): first ledger-native alarm census - bin/alarm-ledger-census.py classifies all 80 no"
+     "excerpt": "2026-12-28 16:31 CET | tick | project | decision-thread-freshness SEEDED+STEP1 SHIPPED (menu-f, dup-freshness generalization): fleet audit of all 7 open decision threads against li"
     }
    ],
    "hook_excerpt": "- **H-vocab-saturation:** re-run bin/actor-vocab-drift.py at >= 172 records;\n  if heaps_beta_full < 0.7 (or a clear plateau appears in the window table),\n  the no-saturation reading is FALSIFIED and t"
@@ -147,14 +148,15 @@
      "excerpt": "2026-12-26 09:31 CET | tick | project | actor-vocab-drift STEP1 SHIPPED (new multi-tick, menu-a): bin/actor-vocab-drift.py arrival-order vocabulary-growth instrument (positional in"
     },
     {
-     "line": 1194,
-     "date": "2026-12-26",
+     "line": 1361,
+     "date": "2026-12-29",
      "tokens": [
+      "actor",
       "append-only",
       "drift",
-      "re-run"
+      "vocab"
      ],
-     "excerpt": "2026-12-26 09:16 CET | tick | project | memo-citation-graph STEP4 SHIPPED+CLOSED (multi-tick): synthesis-series-layer-map-2026-12-26.md (hub-layer map: 22 stems, 46 internal edges,"
+     "excerpt": "2026-12-29 07:02 CET | tick | project | drift-trajectory-archaeology STEP2 SHIPPED: +17 spike decomposed via truncated-state reconstruction (head -N copies; 8/8 historical vocab-dr"
     }
    ],
    "hook_excerpt": "- **H-arrival-fragility:** if a corpus re-run at >= 172 records fails to\n  reproduce the 49-distinct baseline on the first 142 records (i.e. the\n  append-only corpus changed history under the instrume"
@@ -192,16 +194,118 @@
      "excerpt": "2026-12-26 09:48 CET | tick | project | actor-vocab-drift STEP2 SHIPPED+CLOSED (one-tick after STEP1): synthesis memo proposals/actor-vocab-drift-2026-12-26.md - Heaps beta~1.0014 "
     },
     {
-     "line": 1170,
-     "date": "2026-12-26",
+     "line": 1342,
+     "date": "2026-12-28",
      "tokens": [
+      "actor",
       "drift",
       "vocab"
      ],
-     "excerpt": "2026-12-26 03:16 CET | tick | project | ledger-yield-census STEP1 SHIPPED (new one-tick project): first ledger-native alarm census - bin/alarm-ledger-census.py classifies all 80 no"
+     "excerpt": "2026-12-28 16:31 CET | tick | project | decision-thread-freshness SEEDED+STEP1 SHIPPED (menu-f, dup-freshness generalization): fleet audit of all 7 open decision threads against li"
     }
    ],
    "hook_excerpt": "estimate — the falsification hook below is the real test."
+  },
+  {
+   "file": "ai-role-census-2026-12-29.md",
+   "line": 40,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "actor-vocab",
+    "ai-bearing",
+    "census",
+    "h45-1",
+    "h45-1r",
+    "role"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1368,
+     "date": "2026-12-29",
+     "tokens": [
+      "census",
+      "h45-1",
+      "h45-1r",
+      "role"
+     ],
+     "excerpt": "2026-12-29 08:17 CET | tick | project | ai-role-census STEP3 CLOSED (memo#45 FINAL, DoD MET): final class table 35/175=20.0% (ATK-TOOL 22/PRODTGT 6/AGENT 2/INCL 3/DEF 2); F1 onset "
+    },
+    {
+     "line": 1367,
+     "date": "2026-12-29",
+     "tokens": [
+      "census",
+      "h45-1",
+      "role"
+     ],
+     "excerpt": "2026-12-29 08:01 CET | tick | project | ai-role-census STEP2 SHIPPED: 5 INCIDENTAL-REVIEW adjudicated + idx168 resolved - 59 Spain 'malicious AI agent'->AGENT-ACTOR (onset 12-18, N"
+    },
+    {
+     "line": 1366,
+     "date": "2026-12-29",
+     "tokens": [
+      "census",
+      "role"
+     ],
+     "excerpt": "2026-12-29 07:46 CET | tick | project | ai-role-census SEEDED+STEP1 (menu-a): AI-mention census on live n=175 - 36/175 (20.6%) records mention AI; provisional classes ATTACK-TOOL 2"
+    }
+   ],
+   "hook_excerpt": "- **H45-1R** (refined from H45-1): the corpus actor-vocab keeps the assisted/tool vs agent/agency distinction (F2 boundary) stable across batches. FALSIFIES if any future batch merges the two wordings"
+  },
+  {
+   "file": "ai-role-census-2026-12-29.md",
+   "line": 41,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "agent-actor",
+    "agent-campaign",
+    "ai-mention",
+    "census",
+    "dedicated-record",
+    "h45-1r",
+    "h45-2",
+    "role"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1366,
+     "date": "2026-12-29",
+     "tokens": [
+      "agent-actor",
+      "ai-mention",
+      "census",
+      "role"
+     ],
+     "excerpt": "2026-12-29 07:46 CET | tick | project | ai-role-census SEEDED+STEP1 (menu-a): AI-mention census on live n=175 - 36/175 (20.6%) records mention AI; provisional classes ATTACK-TOOL 2"
+    },
+    {
+     "line": 1367,
+     "date": "2026-12-29",
+     "tokens": [
+      "agent-actor",
+      "census",
+      "h45-2",
+      "role"
+     ],
+     "excerpt": "2026-12-29 08:01 CET | tick | project | ai-role-census STEP2 SHIPPED: 5 INCIDENTAL-REVIEW adjudicated + idx168 resolved - 59 Spain 'malicious AI agent'->AGENT-ACTOR (onset 12-18, N"
+    },
+    {
+     "line": 1368,
+     "date": "2026-12-29",
+     "tokens": [
+      "census",
+      "h45-1r",
+      "h45-2",
+      "role"
+     ],
+     "excerpt": "2026-12-29 08:17 CET | tick | project | ai-role-census STEP3 CLOSED (memo#45 FINAL, DoD MET): final class table 35/175=20.0% (ATK-TOOL 22/PRODTGT 6/AGENT 2/INCL 3/DEF 2); F1 onset "
+    }
+   ],
+   "hook_excerpt": "- **H45-2** (as drafted, operationalized): AGENT-ACTOR dedicated-record frequency grows with corpus — baseline n=1 dedicated record (idx170) at n=175. Testable at the next digest batch (n>=176): a bat"
   },
   {
    "file": "alarm-ledger-instrument-2026-12-25.md",
@@ -631,6 +735,48 @@
    "hook_excerpt": "this tick. Falsification hooks: (a) \"yield ~= 100% for every gate\" -"
   },
   {
+   "file": "arrival-latency-2026-12-29.md",
+   "line": 41,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "arrival",
+    "batch-boundary",
+    "digest-scheduled",
+    "h39-1",
+    "lag-0",
+    "latency",
+    "pre-digest",
+    "re-test"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1348,
+     "date": "2026-12-29",
+     "tokens": [
+      "arrival",
+      "batch-boundary",
+      "digest-scheduled",
+      "h39-1",
+      "latency"
+     ],
+     "excerpt": "2026-12-29 03:47 CET | tick | project | arrival-latency-census STEP2+3 CLOSED (memo#39 FINAL): proposals/arrival-latency-2026-12-29.md - latency classes (next-day 79.6% structural "
+    },
+    {
+     "line": 1347,
+     "date": "2026-12-29",
+     "tokens": [
+      "arrival",
+      "digest-scheduled",
+      "latency"
+     ],
+     "excerpt": "2026-12-29 03:33 CET | tick | project | arrival-latency-census step-1: seeded menu-a project; derived arrival-lag from build-history n_incidents increments (clean n=54: median 1d m"
+    }
+   ],
+   "hook_excerpt": "- **H39-1 (digest-scheduled model):** a lag-0 record whose incident date is AFTER the 06:30Z digest start of its arrival day falsifies the digest-scheduled ingestion model (it could not have been in t"
+  },
+  {
    "file": "baltic-ci-comparison-2026-12-21.md",
    "line": 132,
    "memo_date": "2026-12-21",
@@ -821,6 +967,106 @@
    "hook_excerpt": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
   },
   {
+   "file": "category-axis-census-2026-12-29.md",
+   "line": 59,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "axis",
+    "category",
+    "census",
+    "h50-1",
+    "list-form"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1385,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "category",
+      "census",
+      "h50-1"
+     ],
+     "excerpt": "2026-12-29 12:32 CET | tick | project | category-axis-census STEP2+3 CLOSED (memo#50 FINAL, DoD MET): step-2 adjudication - F2 scope rule DISCOVERED (event-centeredness not mention"
+    },
+    {
+     "line": 1386,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "category",
+      "census"
+     ],
+     "excerpt": "2026-12-29 12:46 CET | tick | project | date-axis-census SEEDED+STEP1 (menu-a): date field census at n=175 - F1 175/175 valid ISO dates = ZERO notation drift (date joins category a"
+    },
+    {
+     "line": 1387,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "category",
+      "census"
+     ],
+     "excerpt": "2026-12-29 13:01 CET | tick | project | date-axis-census STEP2 ADJUDICATED (menu-a): F-why-date-never-drifts = convention enforced at TWO layers (digest prompt pins 'date (ISO publ"
+    }
+   ],
+   "hook_excerpt": "- **H50-1** (standing): the category vocabulary stays closed at exactly {vuln, government, sweden},\n  scalar form. FALSIFIES if any future digest batch introduces a 4th label, a list-form category,\n  "
+  },
+  {
+   "file": "category-axis-census-2026-12-29.md",
+   "line": 62,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "axis",
+    "category",
+    "census",
+    "event-centeredness",
+    "h50-2",
+    "mention-only",
+    "se-in-countries"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1385,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "category",
+      "census",
+      "event-centeredness",
+      "h50-2"
+     ],
+     "excerpt": "2026-12-29 12:32 CET | tick | project | category-axis-census STEP2+3 CLOSED (memo#50 FINAL, DoD MET): step-2 adjudication - F2 scope rule DISCOVERED (event-centeredness not mention"
+    },
+    {
+     "line": 1387,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "category",
+      "census",
+      "event-centeredness"
+     ],
+     "excerpt": "2026-12-29 13:01 CET | tick | project | date-axis-census STEP2 ADJUDICATED (menu-a): F-why-date-never-drifts = convention enforced at TWO layers (digest prompt pins 'date (ISO publ"
+    },
+    {
+     "line": 1386,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "category",
+      "census"
+     ],
+     "excerpt": "2026-12-29 12:46 CET | tick | project | date-axis-census SEEDED+STEP1 (menu-a): date field census at n=175 - F1 175/175 valid ISO dates = ZERO notation drift (date joins category a"
+    }
+   ],
+   "hook_excerpt": "- **H50-2** (standing): the category=sweden <-> SE-in-countries 1:1 holds in both directions on every\n  append, with the F2 event-centeredness scope rule (mention-only records stay unlabeled). FALSIFI"
+  },
+  {
    "file": "category-scope-2026-12-18.md",
    "line": 125,
    "memo_date": "2026-12-18",
@@ -864,21 +1110,146 @@
    "hook_excerpt": "Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py"
   },
   {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 46,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "analogy",
+    "consolidation",
+    "raw-ledger"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1338,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:31 CET | tick | project | consolidation-analogy SEEDED+STEP1 SHIPPED (menu-d/b, memo#38 DRAFT): proposals/consolidation-analogy-2026-12-28.md maps the lab memory arch"
+    },
+    {
+     "line": 1339,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:46 CET | tick | project | consolidation-analogy STEP2 CLOSED (memo#38 FINAL): Q1 sufficiency metric defined as re-derivation-dependence at decision-OK time and adjudi"
+    }
+   ],
+   "hook_excerpt": "3. Pin the falsification hook: any future shipped memo claim found to REQUIRE raw-ledger rows that were available in the derived layer at ship time falsifies the 12:18 sufficiency verdict and reopens "
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 83,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "analogy",
+    "consolidation"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1338,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:31 CET | tick | project | consolidation-analogy SEEDED+STEP1 SHIPPED (menu-d/b, memo#38 DRAFT): proposals/consolidation-analogy-2026-12-28.md maps the lab memory arch"
+    },
+    {
+     "line": 1339,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:46 CET | tick | project | consolidation-analogy STEP2 CLOSED (memo#38 FINAL): Q1 sufficiency metric defined as re-derivation-dependence at decision-OK time and adjudi"
+    }
+   ],
+   "hook_excerpt": "**Q3 — falsification hook pinned at source.** See §9."
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 85,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "analogy",
+    "consolidation"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1338,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:31 CET | tick | project | consolidation-analogy SEEDED+STEP1 SHIPPED (menu-d/b, memo#38 DRAFT): proposals/consolidation-analogy-2026-12-28.md maps the lab memory arch"
+    },
+    {
+     "line": 1339,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:46 CET | tick | project | consolidation-analogy STEP2 CLOSED (memo#38 FINAL): Q1 sufficiency metric defined as re-derivation-dependence at decision-OK time and adjudi"
+    }
+   ],
+   "hook_excerpt": "## 9. Pinned falsification hook (step 2, Q3)"
+  },
+  {
+   "file": "consolidation-analogy-2026-12-28.md",
+   "line": 87,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "analogy",
+    "consolidation",
+    "event-driven",
+    "h38-1"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1339,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation",
+      "h38-1"
+     ],
+     "excerpt": "2026-12-28 15:46 CET | tick | project | consolidation-analogy STEP2 CLOSED (memo#38 FINAL): Q1 sufficiency metric defined as re-derivation-dependence at decision-OK time and adjudi"
+    },
+    {
+     "line": 1338,
+     "date": "2026-12-28",
+     "tokens": [
+      "analogy",
+      "consolidation"
+     ],
+     "excerpt": "2026-12-28 15:31 CET | tick | project | consolidation-analogy SEEDED+STEP1 SHIPPED (menu-d/b, memo#38 DRAFT): proposals/consolidation-analogy-2026-12-28.md maps the lab memory arch"
+    }
+   ],
+   "hook_excerpt": "Falsification hook H38-1 (pinned at source 2026-12-28, event-driven, live): a shipped"
+  },
+  {
    "file": "consolidation-retention-policy-2026-12-27.md",
-   "line": 65,
+   "line": 67,
    "memo_date": "2026-12-27",
    "tokens": [
-    "alarm-ledger",
     "consolidation",
-    "frozen-archive",
     "h20-1",
-    "h20-2",
-    "h20-3",
-    "last-known-good",
     "policy",
-    "re-classifies",
     "retention",
-    "single-point",
     "state-archive",
     "state-write",
     "tier-0"
@@ -890,7 +1261,6 @@
      "line": 1235,
      "date": "2026-12-27",
      "tokens": [
-      "alarm-ledger",
       "consolidation",
       "h20-1",
       "policy",
@@ -902,12 +1272,62 @@
      "line": 1234,
      "date": "2026-12-27",
      "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:31 CET | tick | project | consolidation-retention-policy SEEDED + step1 SHIPPED (new multi-tick, menu b+d): retention-surface inventory - ring KEEP=72 is the only rot"
+    },
+    {
+     "line": 1236,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 05:01 CET | tick | project | consolidation-retention-policy STEP3 SHIPPED+CLOSED (menu-b+d, memo #20 addendum): F3 DECISION = PARK w/ quantified trigger (build bin/froze"
+    }
+   ],
+   "hook_excerpt": "H20-1: If any TIER 0 surface (open_thread, registry entry, live hook) is later\nfound silently DROPPED rather than archived after a state-write incident, the\ntier-0 classification is FALSIFIED — the dr"
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 72,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "alarm-ledger",
+    "consolidation",
+    "frozen-archive",
+    "h20-2",
+    "policy",
+    "re-classifies",
+    "retention"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1234,
+     "date": "2026-12-27",
+     "tokens": [
       "alarm-ledger",
       "consolidation",
       "policy",
       "retention"
      ],
      "excerpt": "2026-12-27 04:31 CET | tick | project | consolidation-retention-policy SEEDED + step1 SHIPPED (new multi-tick, menu b+d): retention-surface inventory - ring KEEP=72 is the only rot"
+    },
+    {
+     "line": 1235,
+     "date": "2026-12-27",
+     "tokens": [
+      "alarm-ledger",
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:46 CET | tick | project | consolidation-retention-policy STEP2 SHIPPED (menu b+d, memo #20): mechanism-x-surface mapping + 4 decay tiers (T0 never-decay: threads/regi"
     },
     {
      "line": 1236,
@@ -921,7 +1341,146 @@
      "excerpt": "2026-12-27 05:01 CET | tick | project | consolidation-retention-policy STEP3 SHIPPED+CLOSED (menu-b+d, memo #20 addendum): F3 DECISION = PARK w/ quantified trigger (build bin/froze"
     }
    ],
-   "hook_excerpt": "H20-1: If any TIER 0 surface (open_thread, registry entry, live hook) is later\nfound silently DROPPED rather than archived after a state-write incident, the\ntier-0 classification is FALSIFIED — the dr"
+   "hook_excerpt": "H20-2: If a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as\nTRANSIENT/NOVEL on a later census run (delta constancy broken), the\nFROZEN-archive recommendation is unsafe — consolidation "
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 76,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "consolidation",
+    "h20-3",
+    "last-known-good",
+    "policy",
+    "retention",
+    "single-point"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1234,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:31 CET | tick | project | consolidation-retention-policy SEEDED + step1 SHIPPED (new multi-tick, menu b+d): retention-surface inventory - ring KEEP=72 is the only rot"
+    },
+    {
+     "line": 1235,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:46 CET | tick | project | consolidation-retention-policy STEP2 SHIPPED (menu b+d, memo #20): mechanism-x-surface mapping + 4 decay tiers (T0 never-decay: threads/regi"
+    },
+    {
+     "line": 1236,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 05:01 CET | tick | project | consolidation-retention-policy STEP3 SHIPPED+CLOSED (menu-b+d, memo #20 addendum): F3 DECISION = PARK w/ quantified trigger (build bin/froze"
+    }
+   ],
+   "hook_excerpt": "H20-3: If the hourly build timer stalls >72h and a subsequent corruption is\nfound unrecoverable (no good snapshot in ring), F2's single-point claim is\nconfirmed and the remedy (decouple retention cloc"
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 122,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "archived-row",
+    "consolidation",
+    "policy",
+    "retention"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1234,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:31 CET | tick | project | consolidation-retention-policy SEEDED + step1 SHIPPED (new multi-tick, menu b+d): retention-surface inventory - ring KEEP=72 is the only rot"
+    },
+    {
+     "line": 1235,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:46 CET | tick | project | consolidation-retention-policy STEP2 SHIPPED (menu b+d, memo #20): mechanism-x-surface mapping + 4 decay tiers (T0 never-decay: threads/regi"
+    },
+    {
+     "line": 1236,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 05:01 CET | tick | project | consolidation-retention-policy STEP3 SHIPPED+CLOSED (menu-b+d, memo #20 addendum): F3 DECISION = PARK w/ quantified trigger (build bin/froze"
+    }
+   ],
+   "hook_excerpt": "Falsification hook retained: if a yield reader ever needs archived-row exclusion"
+  },
+  {
+   "file": "consolidation-retention-policy-2026-12-27.md",
+   "line": 137,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "consolidation",
+    "policy",
+    "retention"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1234,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:31 CET | tick | project | consolidation-retention-policy SEEDED + step1 SHIPPED (new multi-tick, menu b+d): retention-surface inventory - ring KEEP=72 is the only rot"
+    },
+    {
+     "line": 1235,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 04:46 CET | tick | project | consolidation-retention-policy STEP2 SHIPPED (menu b+d, memo #20): mechanism-x-surface mapping + 4 decay tiers (T0 never-decay: threads/regi"
+    },
+    {
+     "line": 1236,
+     "date": "2026-12-27",
+     "tokens": [
+      "consolidation",
+      "policy",
+      "retention"
+     ],
+     "excerpt": "2026-12-27 05:01 CET | tick | project | consolidation-retention-policy STEP3 SHIPPED+CLOSED (menu-b+d, memo #20 addendum): F3 DECISION = PARK w/ quantified trigger (build bin/froze"
+    }
+   ],
+   "hook_excerpt": "a single observation. Falsification hook (memo #36): any day >+/-25% off the"
   },
   {
    "file": "consolidation-synthesis-2026-12-25.md",
@@ -1096,6 +1655,66 @@
    "hook_excerpt": "FALSIFICATION HOOK: a future coldread-probe failure whose root cause classifies as"
   },
   {
+   "file": "core-scope-hook-convention-2026-12-27.md",
+   "line": 52,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "clause-2",
+    "convention",
+    "core",
+    "h26-1",
+    "h26-2",
+    "mis-recording",
+    "multi-claim",
+    "not-fired",
+    "prose-tag",
+    "re-adjudicate",
+    "scope",
+    "scope-only",
+    "under-specified",
+    "whole-memo"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1257,
+     "date": "2026-12-27",
+     "tokens": [
+      "convention",
+      "core",
+      "h26-1",
+      "h26-2",
+      "scope"
+     ],
+     "excerpt": "2026-12-27 10:01 CET | tick | project | core-scope-hook-convention STEP3 CLOSED (memo #26): DoD verified - convention pin (gate sec-8) + live instance (H26-1 CORE/H26-2 SCOPE) + le"
+    },
+    {
+     "line": 1254,
+     "date": "2026-12-27",
+     "tokens": [
+      "convention",
+      "core",
+      "multi-claim",
+      "scope"
+     ],
+     "excerpt": "2026-12-27 09:31 CET | tick | project | core-scope-hook-convention SEEDED+step1 SHIPPED (menu-b/d/e, memo#24 F-lab-1 residual): census of 139 verdicts - FIRED-PARTIAL only 2/139 (1"
+    },
+    {
+     "line": 1320,
+     "date": "2026-12-28",
+     "tokens": [
+      "clause-2",
+      "core",
+      "not-fired",
+      "scope"
+     ],
+     "excerpt": "2026-12-28 11:02 CET | tick | project | h24-1-window-adjudication: H24-1 (memo#24) resolved NOT-FIRED - 10-ship window completed (11 ships #26-#36 since 12-27 08:0x pin) WITH an ex"
+    }
+   ],
+   "hook_excerpt": "H26-1 (CORE): if any future verdict on a multi-claim memo records a\nscope-only refutation as a whole-memo failure (thesis marked dead or\nNOT-FIRED when only a scope claim died), the convention failed "
+  },
+  {
    "file": "coverage-inclusion-lag-2026-12-21.md",
    "line": 148,
    "memo_date": "2026-12-21",
@@ -1134,17 +1753,129 @@
      "excerpt": "2026-12-26 03:47 CET | tick | project | registry-watch-completion SEEDED+step1 SHIPPED (new multi-tick, menu-e/f): falsification-calendar residual attacked at source - 7 registry-o"
     },
     {
-     "line": 794,
-     "date": "2026-12-21",
+     "line": 1348,
+     "date": "2026-12-29",
      "tokens": [
       "coverage",
       "inclusion",
-      "inclusion-lag"
+      "inclusion-lag",
+      "p-gap"
      ],
-     "excerpt": "2026-12-21 07:48 CET | tick | research-forensics | coverage-gap-forensics seeded + step 1 (new project, menu-a/e): gap days classified against digest job history - 12-09/12-12/12-1"
+     "excerpt": "2026-12-29 03:47 CET | tick | project | arrival-latency-census STEP2+3 CLOSED (memo#39 FINAL): proposals/arrival-latency-2026-12-29.md - latency classes (next-day 79.6% structural "
     }
    ],
    "hook_excerpt": "1. If inclusion-lag.py prints FAIL (fewer than 80% of records entering the\n   corpus at lag <=2 d) at the first post-growth re-check, the P-GAP premise\n   is falsified - the <=2 d inclusion habit deca"
+  },
+  {
+   "file": "date-axis-census-2026-12-29.md",
+   "line": 61,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "axis",
+    "census",
+    "date",
+    "h51-1",
+    "non-iso",
+    "yyyy-mm-dd",
+    "zero-notation-drift"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1388,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "date",
+      "h51-1"
+     ],
+     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+    },
+    {
+     "line": 1386,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "date"
+     ],
+     "excerpt": "2026-12-29 12:46 CET | tick | project | date-axis-census SEEDED+STEP1 (menu-a): date field census at n=175 - F1 175/175 valid ISO dates = ZERO notation drift (date joins category a"
+    },
+    {
+     "line": 1387,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "date"
+     ],
+     "excerpt": "2026-12-29 13:01 CET | tick | project | date-axis-census STEP2 ADJUDICATED (menu-a): F-why-date-never-drifts = convention enforced at TWO layers (digest prompt pins 'date (ISO publ"
+    }
+   ],
+   "hook_excerpt": "- **H51-1** (standing): the date field stays zero-notation-drift — 100% ISO YYYY-MM-DD scalar on\n  every append. FALSIFIES if any future digest batch introduces a non-ISO date, a relative date,\n  a da"
+  },
+  {
+   "file": "date-axis-census-2026-12-29.md",
+   "line": 64,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "append-order",
+    "axis",
+    "census",
+    "date",
+    "date-monotonic",
+    "date-order",
+    "event-centered",
+    "first-late",
+    "h51-2",
+    "idx-order",
+    "re-report"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1387,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "date",
+      "event-centered",
+      "first-late",
+      "re-report"
+     ],
+     "excerpt": "2026-12-29 13:01 CET | tick | project | date-axis-census STEP2 ADJUDICATED (menu-a): F-why-date-never-drifts = convention enforced at TWO layers (digest prompt pins 'date (ISO publ"
+    },
+    {
+     "line": 1388,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "date",
+      "first-late",
+      "h51-2",
+      "re-report"
+     ],
+     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+    },
+    {
+     "line": 1386,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "date",
+      "date-order",
+      "idx-order"
+     ],
+     "excerpt": "2026-12-29 12:46 CET | tick | project | date-axis-census SEEDED+STEP1 (menu-a): date field census at n=175 - F1 175/175 valid ISO dates = ZERO notation drift (date joins category a"
+    }
+   ],
+   "hook_excerpt": "- **H51-2** (standing): date semantics stay event-centered — idx-order and date-order remain\n  decoupled (new appends continue to produce backward jumps or date overlaps). FALSIFIES if the\n  corpus be"
   },
   {
    "file": "dead-link-vantage-classification-2026-12-26.md",
@@ -1190,15 +1921,16 @@
      "excerpt": "2026-12-26 11:02 CET | tick | research | dead-link-vantage CLOSED (DoD met): 2 parked NO-EVIDENCE rows (api.svk.se, statistikdnb.pts.se) verdicted GONE-UNARCHIVED via 3rd independe"
     },
     {
-     "line": 1203,
-     "date": "2026-12-26",
+     "line": 1286,
+     "date": "2026-12-27",
      "tokens": [
       "dead",
       "dead-link-vantage",
       "link",
+      "re-run",
       "vantage"
      ],
-     "excerpt": "2026-12-26 11:29 CET | tick | instrument | [sweep-dead-split] shipped bin/sweep-dead-split.py: encodes 10:48 hand vantage procedure as one-command DEAD-class classifier; regression"
+     "excerpt": "2026-12-27 16:33 CET | tick | project | truncation-detector-hardening STEP1 SHIPPED: prefix-scan instrument shipped as bin/truncation_scan.py (vocabulary-independent norm+prefix cl"
     }
    ],
    "hook_excerpt": "- HC-1: if Google DoH ever resolves api.fingrid.fi or api.svk.se again, the MOVED/NO-EVIDENCE verdicts revert to transient-DNS. Re-run: `python3 bin/dead-link-vantage.py` (if promoted to tool) or the "
@@ -1278,6 +2010,17 @@
      "excerpt": "2026-12-26 10:48 CET | tick | research | dead-link-vantage: classified all 8 sweep-DEAD rows via 3 vantages (vm dns/tcp, google DoH, wayback CDX): j.no DEAD-CONFIRMED; api.fingrid."
     },
     {
+     "line": 1286,
+     "date": "2026-12-27",
+     "tokens": [
+      "dead",
+      "link",
+      "re-run",
+      "vantage"
+     ],
+     "excerpt": "2026-12-27 16:33 CET | tick | project | truncation-detector-hardening STEP1 SHIPPED: prefix-scan instrument shipped as bin/truncation_scan.py (vocabulary-independent norm+prefix cl"
+    },
+    {
      "line": 1201,
      "date": "2026-12-26",
      "tokens": [
@@ -1286,16 +2029,6 @@
       "vantage"
      ],
      "excerpt": "2026-12-26 11:02 CET | tick | research | dead-link-vantage CLOSED (DoD met): 2 parked NO-EVIDENCE rows (api.svk.se, statistikdnb.pts.se) verdicted GONE-UNARCHIVED via 3rd independe"
-    },
-    {
-     "line": 1203,
-     "date": "2026-12-26",
-     "tokens": [
-      "dead",
-      "link",
-      "vantage"
-     ],
-     "excerpt": "2026-12-26 11:29 CET | tick | instrument | [sweep-dead-split] shipped bin/sweep-dead-split.py: encodes 10:48 hand vantage procedure as one-command DEAD-class classifier; regression"
     }
    ],
    "hook_excerpt": "- HC-3: if the sweep tool is re-run and rkrattsbaser/derilinx still classify DEAD, the tool needs a cert-tolerant + Wayback-aware reclassification pass before its DEAD class is trusted again."
@@ -1350,24 +2083,359 @@
    "hook_excerpt": "Falsification hook: any future digest record dedicated to a default-credential"
   },
   {
-   "file": "drift-recurrence-census-2026-12-27.md",
+   "file": "digest-1229-runbook-2026-12-28.md",
    "line": 58,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "1229",
+    "digest",
+    "re-derive",
+    "runbook",
+    "weekend-yield"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1346,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 03:16 CET | tick | project | digest-1229-runbook PREFLIGHT DRY-RUN (menu-e): R0 gate PENDING 166/172 as expected; H-B verified - corpus-172-hooks.py rc0 output IDENTICAL"
+    },
+    {
+     "line": 1358,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, DoD MET): cadence table + F1-F4 shipped - F1 Oct-peak cluster"
+    },
+    {
+     "line": 1363,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R0+R1 COMPLETE: site copy synced manually (build-archive.py, 175 recs); R0 readiness gate PASS (check_A heaps_beta_full="
+    }
+   ],
+   "hook_excerpt": "- **H-A (yield model)**: digest lands and corpus < 172 -> the weekend-yield\n  archaeology (Sat 9/Sun 11, ~10/day) is wrong; re-derive before the next\n  threshold ETA."
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 61,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "1229",
+    "corpus-172-hooks",
+    "digest",
+    "runbook"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1346,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "corpus-172-hooks",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 03:16 CET | tick | project | digest-1229-runbook PREFLIGHT DRY-RUN (menu-e): R0 gate PENDING 166/172 as expected; H-B verified - corpus-172-hooks.py rc0 output IDENTICAL"
+    },
+    {
+     "line": 1358,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, DoD MET): cadence table + F1-F4 shipped - F1 Oct-peak cluster"
+    },
+    {
+     "line": 1363,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R0+R1 COMPLETE: site copy synced manually (build-archive.py, 175 recs); R0 readiness gate PASS (check_A heaps_beta_full="
+    }
+   ],
+   "hook_excerpt": "- **H-B (tool stability)**: corpus-172-hooks.py errors at MET, or its CHECK\n  C/D outcomes on the unchanged 166-row prefix differ from the pinned\n  baseline -> tool regression, not corpus growth; fix "
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 64,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "1229",
+    "digest",
+    "post-r3",
+    "runbook"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1346,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 03:16 CET | tick | project | digest-1229-runbook PREFLIGHT DRY-RUN (menu-e): R0 gate PENDING 166/172 as expected; H-B verified - corpus-172-hooks.py rc0 output IDENTICAL"
+    },
+    {
+     "line": 1358,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, DoD MET): cadence table + F1-F4 shipped - F1 Oct-peak cluster"
+    },
+    {
+     "line": 1363,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R0+R1 COMPLETE: site copy synced manually (build-archive.py, 175 recs); R0 readiness gate PASS (check_A heaps_beta_full="
+    }
+   ],
+   "hook_excerpt": "- **H-C (rebase integrity)**: post-R3 watermark index != corpus last index, or\n  the hourly build reports the watermark PENDING/stale -> rebase incomplete."
+  },
+  {
+   "file": "digest-1229-runbook-2026-12-28.md",
+   "line": 71,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "1229",
+    "digest",
+    "runbook"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1346,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 03:16 CET | tick | project | digest-1229-runbook PREFLIGHT DRY-RUN (menu-e): R0 gate PENDING 166/172 as expected; H-B verified - corpus-172-hooks.py rc0 output IDENTICAL"
+    },
+    {
+     "line": 1358,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, DoD MET): cadence table + F1-F4 shipped - F1 Oct-peak cluster"
+    },
+    {
+     "line": 1363,
+     "date": "2026-12-29",
+     "tokens": [
+      "1229",
+      "digest",
+      "runbook"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R0+R1 COMPLETE: site copy synced manually (build-archive.py, 175 recs); R0 readiness gate PASS (check_A heaps_beta_full="
+    }
+   ],
+   "hook_excerpt": "state.json updated. Falsification hooks H-A/H-B/H-C recorded as evaluated."
+  },
+  {
+   "file": "disproof-shape-audit-2026-12-27.md",
+   "line": 59,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "audit",
+    "disproof",
+    "disproof-shape-census",
+    "flagged-class",
+    "h27-1",
+    "hand-audit",
+    "instrument-failure",
+    "shape",
+    "step-1",
+    "vocabulary-specific"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1260,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "h27-1",
+      "hand-audit",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:46 CET | tick | project | disproof-shape-audit STEP3 CLOSED (memo #27): H27-1(CORE) FIRED - 10-hook reproducible sample (seed=20261227) of UNFLAGGED MONITOR class han"
+    },
+    {
+     "line": 1258,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "disproof-shape-census",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:16 CET | tick | project | disproof-shape-audit SEEDED+step1 SHIPPED (menu-b/d, memo#24 F-lab-4 residual): census of 105 live hooks -> state/disproof-shape-census.json"
+    },
+    {
+     "line": 1259,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "h27-1",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:32 CET | tick | project | disproof-shape-audit STEP2 SHIPPED (menu-b/d, memo #27): all 33 flagged hooks hand-adjudicated - F1 heuristic precision ~0% on flagged class"
+    }
+   ],
+   "hook_excerpt": "- H27-1 (CORE): if a hand-audit of a 10-hook random sample from the\n  UNFLAGGED MONITOR class finds >=4 that are actually designed disproofs,\n  F1's instrument-failure result generalizes beyond the fl"
+  },
+  {
+   "file": "disproof-shape-audit-2026-12-27.md",
+   "line": 65,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "audit",
+    "disproof",
+    "gate-coverage-map",
+    "h27-2",
+    "load-bearing",
+    "memo-ship-verdict-gap-gate",
+    "non-hook",
+    "re-read",
+    "shape",
+    "state-write-adoption-bypass",
+    "synthesis-presence-efficacy"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1259,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "h27-2",
+      "non-hook",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:32 CET | tick | project | disproof-shape-audit STEP2 SHIPPED (menu-b/d, memo #27): all 33 flagged hooks hand-adjudicated - F1 heuristic precision ~0% on flagged class"
+    },
+    {
+     "line": 1260,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "h27-2",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:46 CET | tick | project | disproof-shape-audit STEP3 CLOSED (memo #27): H27-1(CORE) FIRED - 10-hook reproducible sample (seed=20261227) of UNFLAGGED MONITOR class han"
+    },
+    {
+     "line": 1264,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "non-hook",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 11:31 CET | tick | project | shape-classifier-v2 SEEDED+step1 SHIPPED (menu-e, memo#27 sec-5 residual): ground truth assembled -> state/shape-classifier-ground-truth.jso"
+    }
+   ],
+   "hook_excerpt": "- H27-2 (SCOPE): if any of the 4 adjudicated non-hook lines\n  (gate-coverage-map:116, memo-ship-verdict-gap-gate:130,\n  state-write-adoption-bypass:50, synthesis-presence-efficacy:68) is\n  re-read as "
+  },
+  {
+   "file": "disproof-shape-audit-2026-12-27.md",
+   "line": 30,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "audit",
+    "disproof",
+    "shape",
+    "synthesis-presence-efficacy"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1258,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:16 CET | tick | project | disproof-shape-audit SEEDED+step1 SHIPPED (menu-b/d, memo#24 F-lab-4 residual): census of 105 live hooks -> state/disproof-shape-census.json"
+    },
+    {
+     "line": 1259,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:32 CET | tick | project | disproof-shape-audit STEP2 SHIPPED (menu-b/d, memo #27): all 33 flagged hooks hand-adjudicated - F1 heuristic precision ~0% on flagged class"
+    },
+    {
+     "line": 1260,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "disproof",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 10:46 CET | tick | project | disproof-shape-audit STEP3 CLOSED (memo #27): H27-1(CORE) FIRED - 10-hook reproducible sample (seed=20261227) of UNFLAGGED MONITOR class han"
+    }
+   ],
+   "hook_excerpt": "synthesis-presence-efficacy:68 (bare `## Falsification hook` HEADING lines"
+  },
+  {
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 60,
    "memo_date": "2026-12-27",
    "tokens": [
     "census",
-    "clean-record",
-    "detection-caught",
     "drift",
     "h18-1",
-    "h18-2",
-    "h18-3",
-    "hand-repair",
-    "instrument-causality",
     "pre-instrument",
-    "prevention-absent",
     "recurrence",
-    "sidecar-actor",
-    "similarly-situated",
     "write-time",
     "writer-behavior"
    ],
@@ -1385,6 +2453,110 @@
       "writer-behavior"
      ],
      "excerpt": "2026-12-27 03:32 CET | tick | project | drift-recurrence-census STEP3 SHIPPED+CLOSED (menu-a+b, memo #18): verdict memo proposals/drift-recurrence-census-2026-12-27.md (per-class t"
+    },
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "census",
+      "drift",
+      "recurrence",
+      "writer-behavior"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1228,
+     "date": "2026-12-27",
+     "tokens": [
+      "census",
+      "drift",
+      "recurrence"
+     ],
+     "excerpt": "2026-12-27 03:01 CET | tick | project | drift-recurrence-census SEEDED+step1 SHIPPED (new multi-tick, menu-a+b): 6 drift classes extracted from notebook (hook-verdicts coverage >=6"
+    }
+   ],
+   "hook_excerpt": "H18-1: If the next writer-behavior class receives write-time enforcement and still\nrecurs at its pre-instrument rate over a 14-day window, the refinement is\nFALSIFIED — enforcement is not sufficient f"
+  },
+  {
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 65,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "census",
+    "drift",
+    "h18-2",
+    "instrument-causality",
+    "recurrence",
+    "similarly-situated"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1228,
+     "date": "2026-12-27",
+     "tokens": [
+      "census",
+      "drift",
+      "recurrence"
+     ],
+     "excerpt": "2026-12-27 03:01 CET | tick | project | drift-recurrence-census SEEDED+step1 SHIPPED (new multi-tick, menu-a+b): 6 drift classes extracted from notebook (hook-verdicts coverage >=6"
+    },
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "census",
+      "drift",
+      "recurrence"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1230,
+     "date": "2026-12-27",
+     "tokens": [
+      "census",
+      "drift",
+      "recurrence"
+     ],
+     "excerpt": "2026-12-27 03:32 CET | tick | project | drift-recurrence-census STEP3 SHIPPED+CLOSED (menu-a+b, memo #18): verdict memo proposals/drift-recurrence-census-2026-12-27.md (per-class t"
+    }
+   ],
+   "hook_excerpt": "H18-2: If a class with NO detection instrument ever shows zero recurrence while a\nsimilarly-situated instrumented class keeps recurring, the instrument-causality\nreading is falsified (the classes diff"
+  },
+  {
+   "file": "drift-recurrence-census-2026-12-27.md",
+   "line": 69,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "census",
+    "clean-record",
+    "detection-caught",
+    "drift",
+    "h18-3",
+    "hand-repair",
+    "prevention-absent",
+    "recurrence",
+    "sidecar-actor",
+    "writer-behavior"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1323,
+     "date": "2026-12-28",
+     "tokens": [
+      "detection-caught",
+      "drift",
+      "h18-3",
+      "hand-repair",
+      "prevention-absent",
+      "sidecar-actor"
+     ],
+     "excerpt": "2026-12-28 11:48 CET | tick | event-horizon-watch | H18-3 adjudicated FIRED branch-1 ahead of 14:17 deadline: post-instrument hand-repair (12-28 07:4x, roles 49->71) + gate detecti"
     },
     {
      "line": 1228,
@@ -1409,7 +2581,504 @@
      "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
     }
    ],
-   "hook_excerpt": "H18-1: If the next writer-behavior class receives write-time enforcement and still\nrecurs at its pre-instrument rate over a 14-day window, the refinement is\nFALSIFIED — enforcement is not sufficient f"
+   "hook_excerpt": "H18-3: If the sidecar-actor class (INCONCLUSIVE, window <13h) shows a post-\ninstrument hand-repair by 2026-12-28 14:17 CET, the class moves to\nDETECTION-CAUGHT/PREVENTION-ABSENT and the writer-behavio"
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 49,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "archaeology",
+    "drift",
+    "h44-1",
+    "h44-1r",
+    "marginal-rate",
+    "post-166",
+    "trajectory"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1362,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-1",
+      "h44-1r",
+      "trajectory"
+     ],
+     "excerpt": "2026-12-29 07:17 CET | tick | project | drift-trajectory-archaeology STEP3 PARTIAL: memo#44 DRAFTED (proposals/drift-trajectory-archaeology-2026-12-29.md) - FINAL F1-F7 (changepoin"
+    },
+    {
+     "line": 1365,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-1",
+      "h44-1r",
+      "trajectory"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | drift-trajectory-archaeology FINAL / DoD MET: memo#44 sec.6 filled at n=175 - H44-1 marginal=0.33 (d_iss 3/d_rec 9) <=0.5 branch -> 12-28 sp"
+    },
+    {
+     "line": 1360,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-1",
+      "trajectory"
+     ],
+     "excerpt": "2026-12-29 06:55 CET | tick | project | drift-trajectory-archaeology SEEDED+STEP1 SHIPPED (menu-a): 390-row vocab-drift-history time series parsed into 8-state trajectory; PER-BATC"
+    }
+   ],
+   "hook_excerpt": "- **H44-1R** (= H44-1, carried): batch marginal-rate test above; testable at the first post-166 batch."
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 50,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "actor-class",
+    "archaeology",
+    "drift",
+    "h44-2",
+    "h44-2r",
+    "marginal-drift",
+    "post-baseline",
+    "sector-class",
+    "sector-majority",
+    "trajectory"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1361,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-2",
+      "h44-2r",
+      "sector-class",
+      "trajectory"
+     ],
+     "excerpt": "2026-12-29 07:02 CET | tick | project | drift-trajectory-archaeology STEP2 SHIPPED: +17 spike decomposed via truncated-state reconstruction (head -N copies; 8/8 historical vocab-dr"
+    },
+    {
+     "line": 1365,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-2",
+      "h44-2r",
+      "sector-majority",
+      "trajectory"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | drift-trajectory-archaeology FINAL / DoD MET: memo#44 sec.6 filled at n=175 - H44-1 marginal=0.33 (d_iss 3/d_rec 9) <=0.5 branch -> 12-28 sp"
+    },
+    {
+     "line": 1362,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-2",
+      "h44-2r",
+      "trajectory"
+     ],
+     "excerpt": "2026-12-29 07:17 CET | tick | project | drift-trajectory-archaeology STEP3 PARTIAL: memo#44 DRAFTED (proposals/drift-trajectory-archaeology-2026-12-29.md) - FINAL F1-F7 (changepoin"
+    }
+   ],
+   "hook_excerpt": "- **H44-2R** (refined, replaces falsified H44-2): the marginal-drift spike is STRUCTURALLY sector-class driven — sector_unmapped accounts for >=80% of issues in every batch since 12-22 and 92% of wind"
+  },
+  {
+   "file": "drift-trajectory-archaeology-2026-12-29.md",
+   "line": 51,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "actor-side",
+    "archaeology",
+    "drift",
+    "h44-3",
+    "non-trivial",
+    "per-cluster",
+    "tool-defect",
+    "trajectory",
+    "variant-audited",
+    "vocab-drift",
+    "weak-token"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1361,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-3",
+      "trajectory",
+      "vocab-drift",
+      "weak-token"
+     ],
+     "excerpt": "2026-12-29 07:02 CET | tick | project | drift-trajectory-archaeology STEP2 SHIPPED: +17 spike decomposed via truncated-state reconstruction (head -N copies; 8/8 historical vocab-dr"
+    },
+    {
+     "line": 1362,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "h44-3",
+      "trajectory",
+      "weak-token"
+     ],
+     "excerpt": "2026-12-29 07:17 CET | tick | project | drift-trajectory-archaeology STEP3 PARTIAL: memo#44 DRAFTED (proposals/drift-trajectory-archaeology-2026-12-29.md) - FINAL F1-F7 (changepoin"
+    },
+    {
+     "line": 1360,
+     "date": "2026-12-29",
+     "tokens": [
+      "archaeology",
+      "drift",
+      "trajectory",
+      "vocab-drift"
+     ],
+     "excerpt": "2026-12-29 06:55 CET | tick | project | drift-trajectory-archaeology SEEDED+STEP1 SHIPPED (menu-a): 390-row vocab-drift-history time series parsed into 8-state trajectory; PER-BATC"
+    }
+   ],
+   "hook_excerpt": "- **H44-3** (new, tool-defect class #2): vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the spike batch). Any actor-side inference from clu"
+  },
+  {
+   "file": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
+   "line": 121,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "antecedent",
+    "artifact",
+    "counter-evidence",
+    "denial-outlives-confirmation",
+    "eeg-artifact-source-notes",
+    "f31-2",
+    "f32-1",
+    "field-wide",
+    "h32-1",
+    "h32-2",
+    "re-derived",
+    "re-read",
+    "re-reading",
+    "social-settlement",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1283,
+     "date": "2026-12-27",
+     "tokens": [
+      "antecedent",
+      "artifact",
+      "denial-outlives-confirmation",
+      "f31-2",
+      "f32-1",
+      "h32-1"
+     ],
+     "excerpt": "2026-12-27 16:02 CET | tick | project | eeg-artifact-antecedent STEP2 SHIPPED (memo #32, menu-d): EEG artifact controversy (1929-1940) framed as HISTORICAL CONTROL GROUP for lab de"
+    },
+    {
+     "line": 1282,
+     "date": "2026-12-27",
+     "tokens": [
+      "antecedent",
+      "artifact",
+      "eeg-artifact-source-notes",
+      "h32-1",
+      "h32-2"
+     ],
+     "excerpt": "2026-12-27 15:46 CET | tick | project | eeg-artifact-antecedent SEEDED+step1 SHIPPED (menu-d, memo#32 prep): 6-source base on the 1929-1940 EEG artifact controversy -> state/eeg-ar"
+    },
+    {
+     "line": 1284,
+     "date": "2026-12-27",
+     "tokens": [
+      "antecedent",
+      "artifact",
+      "h32-1",
+      "h32-2"
+     ],
+     "excerpt": "2026-12-27 16:16 CET | tick | project | eeg-artifact-antecedent STEP3 CLOSED (memo #32, menu-d): DoD MET - memo live w/ 6 sourced claims (S1-S6) + structural comparison to memo#29/"
+    }
+   ],
+   "hook_excerpt": "H32-1 (CORE): if sourced re-reading shows the artifact/signal distinction\nWAS settled by a single decisive instrument within one year of confirmation\n(e.g., a primary source documenting that after A&M"
+  },
+  {
+   "file": "eeg-artifact-lineage-2026-12-29.md",
+   "line": 33,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "artifact",
+    "claim-level",
+    "detector-level",
+    "h41-1r",
+    "lineage",
+    "re-examination",
+    "re-test",
+    "re-verification",
+    "same-instrument",
+    "self-referential",
+    "signal-level",
+    "signal-level-or-adjudication-layer"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1354,
+     "date": "2026-12-29",
+     "tokens": [
+      "artifact",
+      "claim-level",
+      "detector-level",
+      "h41-1r",
+      "lineage",
+      "same-instrument"
+     ],
+     "excerpt": "2026-12-29 05:01 CET | tick | project | eeg-artifact-lineage STEP2 SHIPPED: H41-1 tested against lab FP-resolution population - PARTIALLY FALSIFIED on lab side (predicted independe"
+    },
+    {
+     "line": 1355,
+     "date": "2026-12-29",
+     "tokens": [
+      "artifact",
+      "claim-level",
+      "detector-level",
+      "h41-1r",
+      "lineage",
+      "same-instrument"
+     ],
+     "excerpt": "2026-12-29 05:16 CET | tick | project | eeg-artifact-lineage STEP3 CLOSED (memo#41 FINAL, DoD MET): mechanism-classification table F1 (same-instrument remediation 10/14 vs independ"
+    },
+    {
+     "line": 1353,
+     "date": "2026-12-29",
+     "tokens": [
+      "artifact",
+      "lineage",
+      "same-instrument"
+     ],
+     "excerpt": "2026-12-29 04:46 CET | tick | project | eeg-artifact-lineage SEEDED+STEP1 SHIPPED (menu-b/d, memo#41): state/eeg-artifact-sources... eeg-artifact-lineage-sources.json - 6 web-verif"
+    }
+   ],
+   "hook_excerpt": "- **H41-1R (claim-level resolution rule):** a future lab FP adjudication in which a DETECTOR-LEVEL self-referential artifact claim is resolved ONLY by an independent instrument (no same-instrument rem"
+  },
+  {
+   "file": "eeg-artifact-lineage-2026-12-29.md",
+   "line": 34,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "artifact",
+    "claim-level",
+    "h40-1",
+    "h40-2",
+    "h40-series",
+    "h41-1r",
+    "lineage",
+    "no-match",
+    "re-adjudicated",
+    "se-linked"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1355,
+     "date": "2026-12-29",
+     "tokens": [
+      "artifact",
+      "claim-level",
+      "h40-series",
+      "h41-1r",
+      "lineage"
+     ],
+     "excerpt": "2026-12-29 05:16 CET | tick | project | eeg-artifact-lineage STEP3 CLOSED (memo#41 FINAL, DoD MET): mechanism-classification table F1 (same-instrument remediation 10/14 vs independ"
+    },
+    {
+     "line": 1351,
+     "date": "2026-12-29",
+     "tokens": [
+      "artifact",
+      "h40-1",
+      "h40-2",
+      "no-match"
+     ],
+     "excerpt": "2026-12-29 04:16 CET | tick | project | nrsb-posture-mapping STEP2 SHIPPED: crosstab 51 SE recs x NRSB categories (state/nrsb-crosstab.json) - 48/51 keyword-mapped, 3 NO-MATCH adju"
+    },
+    {
+     "line": 1354,
+     "date": "2026-12-29",
+     "tokens": [
+      "artifact",
+      "claim-level",
+      "h41-1r",
+      "lineage"
+     ],
+     "excerpt": "2026-12-29 05:01 CET | tick | project | eeg-artifact-lineage STEP2 SHIPPED: H41-1 tested against lab FP-resolution population - PARTIALLY FALSIFIED on lab side (predicted independe"
+    }
+   ],
+   "hook_excerpt": "- **H40-series consistency:** if H41-1R ever requires retracting H40-1 or H40-2 (memo#40) — e.g. a growth batch where the claim-level distinction misclassifies an SE-linked NO-MATCH adjudication — the"
+  },
+  {
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 31,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "core-existence",
+    "core-vs-scope",
+    "f-lab-1",
+    "fired-partial",
+    "h24-1",
+    "history",
+    "legitimation"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "core-vs-scope",
+      "f-lab-1",
+      "h24-1",
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    },
+    {
+     "line": 1247,
+     "date": "2026-12-27",
+     "tokens": [
+      "core-vs-scope",
+      "f-lab-1",
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:46 CET | tick | project | eeg-legitimation-history CLOSED (formal marker; DoD MET step2: memo+H24 bundle+series-index :328+mirror d558ad9+log) + hook-bundle-split SEE"
+    },
+    {
+     "line": 1254,
+     "date": "2026-12-27",
+     "tokens": [
+      "f-lab-1",
+      "fired-partial",
+      "h24-1"
+     ],
+     "excerpt": "2026-12-27 09:31 CET | tick | project | core-scope-hook-convention SEEDED+step1 SHIPPED (menu-b/d/e, memo#24 F-lab-1 residual): census of 139 verdicts - FIRED-PARTIAL only 2/139 (1"
+    }
+   ],
+   "hook_excerpt": "1. H24-1 (core-vs-scope exercise): if within 10 further memo ships NO pinned hook fires in a way that separates core-existence from a scope claim (i.e. FIRED-PARTIAL or an explicit core/scope split is"
+  },
+  {
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 32,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "f-lab-2",
+    "h24-2",
+    "history",
+    "legitimation",
+    "non-applicability",
+    "press-before-field"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "f-lab-2",
+      "history",
+      "legitimation",
+      "press-before-field"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    },
+    {
+     "line": 1245,
+     "date": "2026-12-27",
+     "tokens": [
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:16 CET | tick | project | citation-graph-refresh-12-27 CLOSED (formal marker; DoD was met step2; H-outside-layer stands as live watch) + eeg-legitimation-history SEED"
+    },
+    {
+     "line": 1247,
+     "date": "2026-12-27",
+     "tokens": [
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:46 CET | tick | project | eeg-legitimation-history CLOSED (formal marker; DoD MET step2: memo+H24 bundle+series-index :328+mirror d558ad9+log) + hook-bundle-split SEE"
+    }
+   ],
+   "hook_excerpt": "2. H24-2 (press-before-field non-applicability): if every future instance of external uptake of a lab memo (user reaction, Discord reaction, external citation) is observed WITH concurrent internal ver"
+  },
+  {
+   "file": "eeg-legitimation-history-2026-12-27.md",
+   "line": 33,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "append-only",
+    "h24-3",
+    "history",
+    "legitimation",
+    "per-memo",
+    "re-read"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1245,
+     "date": "2026-12-27",
+     "tokens": [
+      "append-only",
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:16 CET | tick | project | citation-graph-refresh-12-27 CLOSED (formal marker; DoD was met step2; H-outside-layer stands as live watch) + eeg-legitimation-history SEED"
+    },
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    },
+    {
+     "line": 1247,
+     "date": "2026-12-27",
+     "tokens": [
+      "history",
+      "legitimation"
+     ],
+     "excerpt": "2026-12-27 07:46 CET | tick | project | eeg-legitimation-history CLOSED (formal marker; DoD MET step2: memo+H24 bundle+series-index :328+mirror d558ad9+log) + hook-bundle-split SEE"
+    }
+   ],
+   "hook_excerpt": "3. H24-3 (reconstruction survival): re-read any memo older than 90 days; if any of its claims can no longer be interpreted correctly without reading its addenda (original text became misleading, not m"
   },
   {
    "file": "energy-data-fallback-2026-12-26.md",
@@ -1532,6 +3201,17 @@
      "excerpt": "2026-12-26 05:46 CET | tick | project | energy-data-fallback SEEDED+step1+step2-partial SHIPPED (new multi-tick, menu-e): energy-charts 503 day-5 confirmed (root + v2/public_power)"
     },
     {
+     "line": 1336,
+     "date": "2026-12-28",
+     "tokens": [
+      "data",
+      "energy",
+      "energy-charts",
+      "fallback"
+     ],
+     "excerpt": "2026-12-28 15:03 CET | tick | project | residual-trigger-audit SEEDED+STEP1 (menu-e/f): audited 35 residual obligations in state.json against horizon/registry/hook-verdicts coverag"
+    },
+    {
      "line": 1179,
      "date": "2026-12-26",
      "tokens": [
@@ -1540,16 +3220,6 @@
       "fallback"
      ],
      "excerpt": "2026-12-26 05:33 CET | tick | menu-e | energy-charts-outage-probe: api.energy-charts.info returns HTTP 503 on ALL paths (root + v2/public_power) across 3 attempts; last successful "
-    },
-    {
-     "line": 1181,
-     "date": "2026-12-26",
-     "tokens": [
-      "data",
-      "energy",
-      "fallback"
-     ],
-     "excerpt": "2026-12-26 06:04 CET | tick | project | energy-data-fallback STEP2 SHIPPED (multi-tick): VERIFIED monthly fallback source for the wind-share lane - SCB EN0108/EN0108A/Elprod (Månat"
     }
    ],
    "hook_excerpt": "- H3: If energy-charts recovers before 2027-06 and serves the P2/P3 window,\n  the fallback is demoted to cross-check role (recorded, not deleted)."
@@ -1602,6 +3272,714 @@
    "hook_excerpt": "Falsification hook (pinned): H-fallback-drift - if a future fetcher run"
   },
   {
+   "file": "energy-data-fallback-2026-12-26.md",
+   "line": 145,
+   "memo_date": "2026-12-26",
+   "tokens": [
+    "data",
+    "energy",
+    "fallback",
+    "h-fallback-drift"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1183,
+     "date": "2026-12-26",
+     "tokens": [
+      "data",
+      "energy",
+      "fallback",
+      "h-fallback-drift"
+     ],
+     "excerpt": "2026-12-26 06:32 CET | tick | project | energy-data-fallback STEP4 SHIPPED+CLOSED (multi-tick): fallback branch wired into ci-aggregates-fetch.py - fetch_wind_monthly_scb_fallback "
+    },
+    {
+     "line": 1180,
+     "date": "2026-12-26",
+     "tokens": [
+      "data",
+      "energy",
+      "fallback"
+     ],
+     "excerpt": "2026-12-26 05:46 CET | tick | project | energy-data-fallback SEEDED+step1+step2-partial SHIPPED (new multi-tick, menu-e): energy-charts 503 day-5 confirmed (root + v2/public_power)"
+    },
+    {
+     "line": 1181,
+     "date": "2026-12-26",
+     "tokens": [
+      "data",
+      "energy",
+      "fallback"
+     ],
+     "excerpt": "2026-12-26 06:04 CET | tick | project | energy-data-fallback STEP2 SHIPPED (multi-tick): VERIFIED monthly fallback source for the wind-share lane - SCB EN0108/EN0108A/Elprod (Månat"
+    }
+   ],
+   "hook_excerpt": "Falsification hook (extends H-fallback-drift): if any future monthly"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 99,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "chain",
+    "enforcement",
+    "enforcement-chain-evidence",
+    "external-domain",
+    "f31-1",
+    "f31-2",
+    "fixed-order",
+    "h31-1",
+    "h31-2",
+    "lab-internal",
+    "physical-layer",
+    "pre-failure",
+    "prevention-first",
+    "re-derived",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1275,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "enforcement-chain-evidence",
+      "h31-1",
+      "h31-2",
+      "lab-internal"
+     ],
+     "excerpt": "2026-12-27 14:01 CET | tick | project | enforcement-chain-synthesis SEEDED+step1 SHIPPED (menu-b, memo#31 prep): evidence base assembled -> state/enforcement-chain-evidence.json - "
+    },
+    {
+     "line": 1276,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "f31-1",
+      "f31-2",
+      "h31-1",
+      "h31-2"
+     ],
+     "excerpt": "2026-12-27 14:16 CET | tick | project | enforcement-chain-synthesis STEP2 SHIPPED (memo #31, menu-b): lifecycle model unified (#1 contract-unenforced -> #16 adoption-voluntary -> #"
+    },
+    {
+     "line": 1277,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "f31-1",
+      "h31-1",
+      "h31-2",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo #31): DoD 5/5 MET - memo live w/ lifecycle model + H31-1 tested (constitutive-order finding F"
+    }
+   ],
+   "hook_excerpt": "H31-1 (CORE): if ANY documented instance is found where a check that\nPREDATED its contract caught an artifact at stage (1) or (2)\n(prevention-first ordering) — e.g. a future notebook line showing a ga"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 140,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "chain",
+    "enforcement",
+    "f31-1",
+    "notebook-append",
+    "single-writer-vacuous",
+    "synthesis",
+    "verdict-gap-gate"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1277,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "f31-1",
+      "synthesis",
+      "verdict-gap-gate"
+     ],
+     "excerpt": "2026-12-27 14:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo #31): DoD 5/5 MET - memo live w/ lifecycle model + H31-1 tested (constitutive-order finding F"
+    },
+    {
+     "line": 1276,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "f31-1",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:16 CET | tick | project | enforcement-chain-synthesis STEP2 SHIPPED (memo #31, menu-b): lifecycle model unified (#1 contract-unenforced -> #16 adoption-voluntary -> #"
+    },
+    {
+     "line": 1278,
+     "date": "2026-12-27",
+     "tokens": [
+      "f31-1",
+      "notebook-append",
+      "single-writer-vacuous",
+      "verdict-gap-gate"
+     ],
+     "excerpt": "2026-12-27 14:55 CET | tick | project | remedy-ladder-quantification STEP2 SHIPPED: F31-3 ladder measured - F1 R1 ZERO instrumentation (2904 ledger rows, 100% src=build-archive.py;"
+    }
+   ],
+   "hook_excerpt": "**Headline:** the lab measures exactly what runs on a timer. R1 emits nothing persistent, R2 is single-writer-vacuous, R3 is the only instrumented rung — consistent with memo#29 F2 (gates follow instr"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 147,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "addendum-1",
+    "chain",
+    "enforcement",
+    "r1-ledger-wiring",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1275,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:01 CET | tick | project | enforcement-chain-synthesis SEEDED+step1 SHIPPED (menu-b, memo#31 prep): evidence base assembled -> state/enforcement-chain-evidence.json - "
+    },
+    {
+     "line": 1276,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:16 CET | tick | project | enforcement-chain-synthesis STEP2 SHIPPED (memo #31, menu-b): lifecycle model unified (#1 contract-unenforced -> #16 adoption-voluntary -> #"
+    },
+    {
+     "line": 1277,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo #31): DoD 5/5 MET - memo live w/ lifecycle model + H31-1 tested (constitutive-order finding F"
+    }
+   ],
+   "hook_excerpt": "Project r1-ledger-wiring closes the addendum-1 falsification hook. Design decision"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-27.md",
+   "line": 217,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "chain",
+    "enforcement",
+    "h31-3r",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1275,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:01 CET | tick | project | enforcement-chain-synthesis SEEDED+step1 SHIPPED (menu-b, memo#31 prep): evidence base assembled -> state/enforcement-chain-evidence.json - "
+    },
+    {
+     "line": 1276,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:16 CET | tick | project | enforcement-chain-synthesis STEP2 SHIPPED (memo #31, menu-b): lifecycle model unified (#1 contract-unenforced -> #16 adoption-voluntary -> #"
+    },
+    {
+     "line": 1277,
+     "date": "2026-12-27",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 14:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo #31): DoD 5/5 MET - memo live w/ lifecycle model + H31-1 tested (constitutive-order finding F"
+    }
+   ],
+   "hook_excerpt": "Falsification hooks (pinned): H31-3R (PAIRED). FIRED if either: (a) LITERAL INVERSION - any"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 79,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "chain",
+    "closed-pin",
+    "enforcement",
+    "h54-1",
+    "list-typed",
+    "pin-closedness",
+    "post-12-22",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1401,
+     "date": "2026-12-29",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "h54-1",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-29 16:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo#54 FINAL, DoD MET): memo flipped DRAFT->FINAL; H54-1/H54-2 anchors RE-VERIFIED at FINAL line "
+    },
+    {
+     "line": 1390,
+     "date": "2026-12-29",
+     "tokens": [
+      "enforcement",
+      "list-typed"
+     ],
+     "excerpt": "2026-12-29 13:55 CET | tick | project | enforcement-layer-audit STEP2+3 CLOSED (memo#52, DoD MET): 9-field prompt-pin x build-gate x drift matrix adjudicated - F1 refined class cla"
+    },
+    {
+     "line": 1402,
+     "date": "2026-12-29",
+     "tokens": [
+      "chain",
+      "enforcement"
+     ],
+     "excerpt": "2026-12-29 16:31 CET | literature | prompt-injection defense survey (2 papers, week of 12-22..12-26) | relevance to memo#54 enforcement chain:"
+    }
+   ],
+   "hook_excerpt": "H54-1: pin-closedness upgrade contains drift — on every append, a field\nwhose prompt pin was upgraded open->closed shows zero NEW violations of the\npinned axis. Specimen: sector type axis, 81/81 list-"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 85,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "category-vocab-gate",
+    "chain",
+    "closed-pin",
+    "enforcement",
+    "gate-on-closed-pin",
+    "gates-on-closed-pins",
+    "h54-2",
+    "synthesis",
+    "zero-drift"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1401,
+     "date": "2026-12-29",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "h54-2",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-29 16:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo#54 FINAL, DoD MET): memo flipped DRAFT->FINAL; H54-1/H54-2 anchors RE-VERIFIED at FINAL line "
+    },
+    {
+     "line": 1388,
+     "date": "2026-12-29",
+     "tokens": [
+      "enforcement",
+      "zero-drift"
+     ],
+     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+    },
+    {
+     "line": 1389,
+     "date": "2026-12-29",
+     "tokens": [
+      "enforcement",
+      "zero-drift"
+     ],
+     "excerpt": "2026-12-29 13:31 CET | tick | project | enforcement-layer-audit SEEDED+STEP1 (menu-b/e): prompt-pin x build-gate x drift matrix for all 9 schema fields verified against live code+c"
+    }
+   ],
+   "hook_excerpt": "H54-2: gates-on-closed-pins are free insurance — a build gate added to a\nzero-drift closed-pin field produces zero findings on the existing corpus.\nSpecimen: category-vocab-gate, 175/175 zero findings"
+  },
+  {
+   "file": "enforcement-chain-synthesis-2026-12-29.md",
+   "line": 127,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "agent-defense",
+    "chain",
+    "deterministic-checker",
+    "enforcement",
+    "enforcement-carrying",
+    "h54-3",
+    "model-internal",
+    "pin-closedness",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1401,
+     "date": "2026-12-29",
+     "tokens": [
+      "chain",
+      "enforcement",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-29 16:31 CET | tick | project | enforcement-chain-synthesis STEP3 CLOSED (memo#54 FINAL, DoD MET): memo flipped DRAFT->FINAL; H54-1/H54-2 anchors RE-VERIFIED at FINAL line "
+    },
+    {
+     "line": 1402,
+     "date": "2026-12-29",
+     "tokens": [
+      "chain",
+      "enforcement"
+     ],
+     "excerpt": "2026-12-29 16:31 CET | literature | prompt-injection defense survey (2 papers, week of 12-22..12-26) | relevance to memo#54 enforcement chain:"
+    }
+   ],
+   "hook_excerpt": "H54-3: external convergence holds — the enforcement-carrying variables in\nagent-defense architectures are pin-closedness (the authorization record)\nand writer/deterministic-checker existence. FALSIFIE"
+  },
+  {
+   "file": "enforcement-layer-audit-2026-12-29.md",
+   "line": 100,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "audit",
+    "enforcement",
+    "h52-1",
+    "layer",
+    "list-typed",
+    "str-sector"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1390,
+     "date": "2026-12-29",
+     "tokens": [
+      "audit",
+      "enforcement",
+      "h52-1",
+      "layer",
+      "list-typed"
+     ],
+     "excerpt": "2026-12-29 13:55 CET | tick | project | enforcement-layer-audit STEP2+3 CLOSED (memo#52, DoD MET): 9-field prompt-pin x build-gate x drift matrix adjudicated - F1 refined class cla"
+    },
+    {
+     "line": 1389,
+     "date": "2026-12-29",
+     "tokens": [
+      "audit",
+      "enforcement",
+      "layer"
+     ],
+     "excerpt": "2026-12-29 13:31 CET | tick | project | enforcement-layer-audit SEEDED+STEP1 (menu-b/e): prompt-pin x build-gate x drift matrix for all 9 schema fields verified against live code+c"
+    },
+    {
+     "line": 1388,
+     "date": "2026-12-29",
+     "tokens": [
+      "enforcement",
+      "layer"
+     ],
+     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+    }
+   ],
+   "hook_excerpt": "- **H52-1** (standing): sector TYPE axis stays contained — zero new str-sector\n  records on every append. FALSIFIES if any new record lands with sector as a\n  bare string (the 12-22 'sector (array)' p"
+  },
+  {
+   "file": "enforcement-layer-audit-2026-12-29.md",
+   "line": 106,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "audit",
+    "build-time",
+    "enforcement",
+    "h52-2",
+    "layer",
+    "pin-only"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1389,
+     "date": "2026-12-29",
+     "tokens": [
+      "audit",
+      "build-time",
+      "enforcement",
+      "layer"
+     ],
+     "excerpt": "2026-12-29 13:31 CET | tick | project | enforcement-layer-audit SEEDED+STEP1 (menu-b/e): prompt-pin x build-gate x drift matrix for all 9 schema fields verified against live code+c"
+    },
+    {
+     "line": 1390,
+     "date": "2026-12-29",
+     "tokens": [
+      "audit",
+      "enforcement",
+      "h52-2",
+      "layer"
+     ],
+     "excerpt": "2026-12-29 13:55 CET | tick | project | enforcement-layer-audit STEP2+3 CLOSED (memo#52, DoD MET): 9-field prompt-pin x build-gate x drift matrix adjudicated - F1 refined class cla"
+    },
+    {
+     "line": 1388,
+     "date": "2026-12-29",
+     "tokens": [
+      "enforcement",
+      "layer"
+     ],
+     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+    }
+   ],
+   "hook_excerpt": "- **H52-2** (standing): category vocab stays closed — every append's category\n  is in {sweden, government, vuln}. FALSIFIES on a 4th label, which would\n  simultaneously fire the F4 latent gap (categor"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 58,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "event",
+    "horizon",
+    "watch"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1318,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 10:33 CET | tick | project | event-horizon-watch SEEDED+STEP1+2 SHIPPED (menu-e): bin/event-horizon.py aggregates every pending watch condition into one ETA-sorted horiz"
+    },
+    {
+     "line": 1322,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 11:31 CET | tick | project | event-horizon-watch: hook-deadline blind-spot fix SHIPPED - horizon section 7 scans hook-verdicts.py PENDING conditions for concrete deadlin"
+    },
+    {
+     "line": 1323,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 11:48 CET | tick | event-horizon-watch | H18-3 adjudicated FIRED branch-1 ahead of 14:17 deadline: post-instrument hand-repair (12-28 07:4x, roles 49->71) + gate detecti"
+    }
+   ],
+   "hook_excerpt": "- EH-1 (CORE): an event fires in an authoritative source but is absent from\n  the horizon table = aggregator blind spot; reopen and extend section\n  coverage. (Fired once on day one in the coverage di"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 61,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "event",
+    "frozen-archive",
+    "horizon",
+    "rate-source",
+    "two-factor",
+    "watch"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1315,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "frozen-archive",
+      "two-factor",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 09:47 CET | tick | project | ledger-5k-consolidation-review SEEDED+STEP1 SHIPPED (menu-e, memo#36 implication pre-build): 5000-row WATCH threshold ETA ~0.5d (4407 rows; "
+    },
+    {
+     "line": 1318,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "frozen-archive",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 10:33 CET | tick | project | event-horizon-watch SEEDED+STEP1+2 SHIPPED (menu-e): bin/event-horizon.py aggregates every pending watch condition into one ETA-sorted horiz"
+    },
+    {
+     "line": 1331,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "frozen-archive",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 13:47 CET | tick | project | horizon-closed-lifecycle SHIPPED (menu-e, one-tick): event-horizon.py gained --close LABEL --note mode (atomic state/horizon-closed.json) + "
+    }
+   ],
+   "hook_excerpt": "- EH-2 (SCOPE): a horizon ETA off by more than +/-50% vs the actual fire\n  (frozen-archive fired 13d early — memo#36 class) = rate-source recheck\n  required; the two-factor model or the source selecti"
+  },
+  {
+   "file": "event-horizon-watch-2026-12-28.md",
+   "line": 41,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "event",
+    "horizon",
+    "watch"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1318,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 10:33 CET | tick | project | event-horizon-watch SEEDED+STEP1+2 SHIPPED (menu-e): bin/event-horizon.py aggregates every pending watch condition into one ETA-sorted horiz"
+    },
+    {
+     "line": 1322,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 11:31 CET | tick | project | event-horizon-watch: hook-deadline blind-spot fix SHIPPED - horizon section 7 scans hook-verdicts.py PENDING conditions for concrete deadlin"
+    },
+    {
+     "line": 1323,
+     "date": "2026-12-28",
+     "tokens": [
+      "event",
+      "horizon",
+      "watch"
+     ],
+     "excerpt": "2026-12-28 11:48 CET | tick | event-horizon-watch | H18-3 adjudicated FIRED branch-1 ahead of 14:17 deadline: post-instrument hand-repair (12-28 07:4x, roles 49->71) + gate detecti"
+    }
+   ],
+   "hook_excerpt": "16->20. The falsification hook fired and was repaired inside one day —"
+  },
+  {
+   "file": "exercise-lineage-detection-gaps-2026-12-28.md",
+   "line": 139,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "class-level",
+    "detection",
+    "detection-gap",
+    "edition-scoped",
+    "exercise",
+    "exercise-lineage-notes",
+    "f31-2",
+    "gaps",
+    "gate-absent",
+    "h33-1",
+    "h33-2",
+    "information-sharing",
+    "lab-internal",
+    "lineage",
+    "nine-to-six",
+    "one-offs",
+    "re-discovers",
+    "re-reading",
+    "sec-5",
+    "writer-contract"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1289,
+     "date": "2026-12-28",
+     "tokens": [
+      "detection",
+      "detection-gap",
+      "exercise",
+      "exercise-lineage-notes",
+      "gaps",
+      "h33-1"
+     ],
+     "excerpt": "2026-12-28 03:16 CET | tick | project | exercise-lineage-detection-gaps SEEDED+step1 SHIPPED (menu-c/b, memo#33 prep): 7-source notes -> state/exercise-lineage-notes.json; NISÖ ser"
+    },
+    {
+     "line": 1290,
+     "date": "2026-12-28",
+     "tokens": [
+      "detection",
+      "detection-gap",
+      "exercise",
+      "gaps",
+      "gate-absent",
+      "h33-1"
+     ],
+     "excerpt": "2026-12-28 03:31 CET | tick | project | exercise-lineage-detection-gaps STEP2 PARTIAL (menu-c/b, memo#33 prep): G1 probed to probable-absence - NISÖ 2021 AAR NOT LOCATED after 4 SE"
+    },
+    {
+     "line": 1291,
+     "date": "2026-12-28",
+     "tokens": [
+      "detection",
+      "detection-gap",
+      "exercise",
+      "gaps",
+      "gate-absent",
+      "h33-1"
+     ],
+     "excerpt": "2026-12-28 03:46 CET | tick | project | exercise-lineage-detection-gaps STEP2 CLOSED (memo#33, menu-c+b): NISÖ lineage tested as national-scale detection instrument; TWO shapes doc"
+    }
+   ],
+   "hook_excerpt": "H33-1 (CORE): the Swedish national exercise lineage re-discovers the same finding\nclasses across editions WITHOUT closing the deficit, and the recurrence is recorded\nexplicitly in the readouts themsel"
+  },
+  {
    "file": "falsification-board-2026-12-26.md",
    "line": 30,
    "memo_date": "2026-12-26",
@@ -1636,6 +4014,24 @@
       "registry-watch"
      ],
      "excerpt": "2026-12-26 04:01 CET | tick | project | registry-watch-completion STEP 2+3 SHIPPED + PROJECT CLOSED (multi-tick): 6 remaining registry-only entries pinned at source - WIND-P1/P2/P3"
+    },
+    {
+     "line": 1281,
+     "date": "2026-12-27",
+     "tokens": [
+      "kev-dec",
+      "re-run"
+     ],
+     "excerpt": "2026-12-27 15:32 CET | tick | verification | trio-0101 five-days-out re-verification SHIPPED (trio-preflight addendum-2): all three 2027-01-01 check commands re-run live rc0 on fre"
+    },
+    {
+     "line": 1286,
+     "date": "2026-12-27",
+     "tokens": [
+      "re-run",
+      "registry-watch"
+     ],
+     "excerpt": "2026-12-27 16:33 CET | tick | project | truncation-detector-hardening STEP1 SHIPPED: prefix-scan instrument shipped as bin/truncation_scan.py (vocabulary-independent norm+prefix cl"
     }
    ],
    "hook_excerpt": "- H2 (registry-flip-propagation): when registry-watch flips an entry status\n  (e.g. KEV-DEC resolved 2027-01-01), falsify.html must show the new status\n  after the next build; a stale status = the ren"
@@ -1924,6 +4320,47 @@
     }
    ],
    "hook_excerpt": "synced; notebook logged -> project CLOSED. Falsification hook stands: a"
+  },
+  {
+   "file": "hook-bundle-split-2026-12-27.md",
+   "line": 32,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "bundle",
+    "split"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1243,
+     "date": "2026-12-27",
+     "tokens": [
+      "bundle",
+      "split"
+     ],
+     "excerpt": "2026-12-27 06:48 CET | tick | project | supplier-clock-coupling SHIPPED one-tick (memo #23): verdict F1 SURVIVES reporting-clock correction - supplier share flat-to-higher on ADD d"
+    },
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "bundle",
+      "split"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    },
+    {
+     "line": 1247,
+     "date": "2026-12-27",
+     "tokens": [
+      "bundle",
+      "split"
+     ],
+     "excerpt": "2026-12-27 07:46 CET | tick | project | eeg-legitimation-history CLOSED (formal marker; DoD MET step2: memo+H24 bundle+series-index :328+mirror d558ad9+log) + hook-bundle-split SEE"
+    }
+   ],
+   "hook_excerpt": "\"## 4. Falsification hooks\" was falling through to inline mode and"
   },
   {
    "file": "hook-extraction-hardening-2026-12-25.md",
@@ -2240,26 +4677,330 @@
    "hook_excerpt": "- One command answers \"which falsification hooks are still live?\":"
   },
   {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 76,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "add-day",
+    "h22-1",
+    "incident",
+    "replay-day",
+    "reporting-clock",
+    "same-day",
+    "structure",
+    "temporal"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1242,
+     "date": "2026-12-27",
+     "tokens": [
+      "add-day",
+      "h22-1",
+      "incident",
+      "replay-day",
+      "same-day",
+      "structure"
+     ],
+     "excerpt": "2026-12-27 06:32 CET | tick | project | incident-temporal-structure STEP2+3 SHIPPED+CLOSED (menu-a, memo #22): burst-driver classification - top burst days split ADD-DAY (12-15/16/"
+    },
+    {
+     "line": 1241,
+     "date": "2026-12-27",
+     "tokens": [
+      "incident",
+      "structure",
+      "temporal"
+     ],
+     "excerpt": "2026-12-27 06:16 CET | tick | project | incident-temporal-structure SEEDED+step1 SHIPPED (new multi-tick, menu-a): 142/142 dates parse, span 12-08..12-25 (18d); VMR=6.0 strongly ov"
+    },
+    {
+     "line": 1364,
+     "date": "2026-12-29",
+     "tokens": [
+      "h22-1",
+      "incident",
+      "temporal"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R2+R3 COMPLETE: 4 verdict rows flipped NOT-FIRED at n=175 (actor-vocab :70 :74, incident-temporal :76 H22-1, supplier-cl"
+    }
+   ],
+   "hook_excerpt": "- H22-1: if a future burst day (corpus >= 172 recs) classifies as NEITHER\n  add-day (KEV/letter page present) NOR replay-day (recap markers / same-day\n  dup pairs dominant), the reporting-clock thesis"
+  },
+  {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 79,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "burst-concentrated",
+    "h22-2",
+    "incident",
+    "structure",
+    "temporal"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1241,
+     "date": "2026-12-27",
+     "tokens": [
+      "incident",
+      "structure",
+      "temporal"
+     ],
+     "excerpt": "2026-12-27 06:16 CET | tick | project | incident-temporal-structure SEEDED+step1 SHIPPED (new multi-tick, menu-a): 142/142 dates parse, span 12-08..12-25 (18d); VMR=6.0 strongly ov"
+    },
+    {
+     "line": 1242,
+     "date": "2026-12-27",
+     "tokens": [
+      "incident",
+      "structure",
+      "temporal"
+     ],
+     "excerpt": "2026-12-27 06:32 CET | tick | project | incident-temporal-structure STEP2+3 SHIPPED+CLOSED (menu-a, memo #22): burst-driver classification - top burst days split ADD-DAY (12-15/16/"
+    },
+    {
+     "line": 1364,
+     "date": "2026-12-29",
+     "tokens": [
+      "incident",
+      "temporal"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R2+R3 COMPLETE: 4 verdict rows flipped NOT-FIRED at n=175 (actor-vocab :70 :74, incident-temporal :76 H22-1, supplier-cl"
+    }
+   ],
+   "hook_excerpt": "- H22-2: if a future snapshot shows dedup VMR > raw VMR (duplicates become\n  burst-concentrated rather than spread), F3 is falsified."
+  },
+  {
+   "file": "incident-temporal-structure-2026-12-27.md",
+   "line": 81,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "h22-3",
+    "incident",
+    "re-audit",
+    "replay-dominant",
+    "structure",
+    "temporal"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1241,
+     "date": "2026-12-27",
+     "tokens": [
+      "incident",
+      "structure",
+      "temporal"
+     ],
+     "excerpt": "2026-12-27 06:16 CET | tick | project | incident-temporal-structure SEEDED+step1 SHIPPED (new multi-tick, menu-a): 142/142 dates parse, span 12-08..12-25 (18d); VMR=6.0 strongly ov"
+    },
+    {
+     "line": 1242,
+     "date": "2026-12-27",
+     "tokens": [
+      "incident",
+      "structure",
+      "temporal"
+     ],
+     "excerpt": "2026-12-27 06:32 CET | tick | project | incident-temporal-structure STEP2+3 SHIPPED+CLOSED (menu-a, memo #22): burst-driver classification - top burst days split ADD-DAY (12-15/16/"
+    },
+    {
+     "line": 1364,
+     "date": "2026-12-29",
+     "tokens": [
+      "incident",
+      "temporal"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R2+R3 COMPLETE: 4 verdict rows flipped NOT-FIRED at n=175 (actor-vocab :70 :74, incident-temporal :76 H22-1, supplier-cl"
+    }
+   ],
+   "hook_excerpt": "- H22-3: if re-audit reverses the 12-22/12-24 split (12-24 showing primary\n  institutional sources, or 12-22 replay-dominant), F2 is falsified."
+  },
+  {
+   "file": "instrument-artifact-lineage-2026-12-27.md",
+   "line": 100,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "artifact",
+    "detector-blind-spot",
+    "gate-absent",
+    "gate-blind",
+    "gate-caught",
+    "h29-1",
+    "h29-2",
+    "instrument",
+    "instrument-artifact",
+    "instrument-vs",
+    "lineage",
+    "re-audit",
+    "re-derived"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1269,
+     "date": "2026-12-27",
+     "tokens": [
+      "artifact",
+      "detector-blind-spot",
+      "instrument",
+      "instrument-artifact",
+      "instrument-vs",
+      "lineage"
+     ],
+     "excerpt": "2026-12-27 12:31 CET | tick | project | instrument-artifact-lineage SEEDED+step1 SHIPPED (menu-a/e, feeds 'interfaces without enforcement'): 14 documented instrument-artifact insta"
+    },
+    {
+     "line": 1270,
+     "date": "2026-12-27",
+     "tokens": [
+      "artifact",
+      "gate-absent",
+      "gate-blind",
+      "gate-caught",
+      "h29-1",
+      "h29-2"
+     ],
+     "excerpt": "2026-12-27 12:46 CET | tick | project | instrument-artifact-lineage STEP2 SHIPPED (memo #29): 14-instance census three-way adjudicated (GATE-CAUGHT 1 / GATE-BLIND 2 / GATE-ABSENT 1"
+    },
+    {
+     "line": 1271,
+     "date": "2026-12-27",
+     "tokens": [
+      "artifact",
+      "h29-1",
+      "instrument",
+      "instrument-artifact",
+      "lineage"
+     ],
+     "excerpt": "2026-12-27 13:05 CET | tick | project | instrument-artifact-lineage STEP3 CLOSED (memo#29): DoD 4/4 MET - memo live (proposals/instrument-artifact-lineage-2026-12-27.md), series-in"
+    }
+   ],
+   "hook_excerpt": "H29-1 (CORE): the standing gate stack detects <=25% of instrument-artifact\nclasses unaided. At pin time: 1/6 = 17% — antecedent holds. FIRED (claim\nfalsified) if a future artifact instance of a SECOND"
+  },
+  {
    "file": "instrument-shape-audit-2026-12-27.md",
-   "line": 70,
+   "line": 72,
    "memo_date": "2026-12-27",
    "tokens": [
     "adoption-class",
     "audit",
     "detection-only",
-    "dup-merge",
     "h19-1",
+    "instrument",
+    "shape",
+    "writer-existence"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1233,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "detection-only",
+      "h19-1",
+      "instrument",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
+    },
+    {
+     "line": 1232,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "detection-only",
+      "instrument",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 04:01 CET | tick | project | instrument-shape-audit STEP2 SHIPPED (menu-a+b applied to memo#18): 12/12 WB gates adjudicated for write-time enforcement -> 6 ENFORCED (wri"
+    },
+    {
+     "line": 1251,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "detection-only",
+      "instrument",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 08:46 CET | tick | project | memo-ship-verdict-gap-gate SEEDED+step1 SHIPPED (menu-e, extraction-fp-audit residual): 26 drift-note verdict entries across 10 memos census"
+    }
+   ],
+   "hook_excerpt": "H19-1: If a future gate classified DETECTION-ONLY by this memo (target lacks a\nprogrammatic writer) is later shown to have a cheap programmatic writer that\nwould have enforced it, the F2 correction is"
+  },
+  {
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 78,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "audit",
     "h19-2",
+    "instrument",
+    "re-adjudicated",
+    "shape",
+    "writer-behavior"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1251,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "instrument",
+      "shape",
+      "writer-behavior"
+     ],
+     "excerpt": "2026-12-27 08:46 CET | tick | project | memo-ship-verdict-gap-gate SEEDED+step1 SHIPPED (menu-e, extraction-fp-audit residual): 26 drift-note verdict entries across 10 memos census"
+    },
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "instrument",
+      "shape",
+      "writer-behavior"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1231,
+     "date": "2026-12-27",
+     "tokens": [
+      "audit",
+      "instrument",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 03:46 CET | tick | project | instrument-shape-audit SEEDED+step1 SHIPPED (new multi-tick, menu-a+b applied to memo#18): 26 LOCAL gates in tool-smoke MANIFEST classified "
+    }
+   ],
+   "hook_excerpt": "H19-2: If a new writer-behavior recurrence appears in the notebook within 14\ndays whose gate is listed ENFORCED in the table above, the ENFORCED verdicts\nare mislabelled (the enforcement did not cover"
+  },
+  {
+   "file": "instrument-shape-audit-2026-12-27.md",
+   "line": 84,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "audit",
+    "dup-merge",
     "h19-3",
     "instrument",
     "option-c",
     "procedural-vacuum",
-    "re-adjudicated",
     "shape",
     "user-decision-gated",
-    "user-gated",
-    "writer-behavior",
-    "writer-existence"
+    "user-gated"
    ],
    "fired_heuristic_step1": false,
    "status": "CANDIDATE",
@@ -2269,7 +5010,6 @@
      "date": "2026-12-27",
      "tokens": [
       "audit",
-      "detection-only",
       "instrument",
       "procedural-vacuum",
       "shape",
@@ -2282,27 +5022,228 @@
      "date": "2026-12-27",
      "tokens": [
       "audit",
-      "detection-only",
-      "h19-1",
       "instrument",
       "procedural-vacuum",
-      "shape"
+      "shape",
+      "user-decision-gated"
      ],
      "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
     },
     {
-     "line": 1229,
+     "line": 1231,
      "date": "2026-12-27",
      "tokens": [
-      "detection-only",
+      "audit",
       "instrument",
-      "shape",
-      "writer-behavior"
+      "shape"
      ],
-     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+     "excerpt": "2026-12-27 03:46 CET | tick | project | instrument-shape-audit SEEDED+step1 SHIPPED (new multi-tick, menu-a+b applied to memo#18): 26 LOCAL gates in tool-smoke MANIFEST classified "
     }
    ],
-   "hook_excerpt": "H19-1: If a future gate classified DETECTION-ONLY by this memo (target lacks a\nprogrammatic writer) is later shown to have a cheap programmatic writer that\nwould have enforced it, the F2 correction is"
+   "hook_excerpt": "H19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-ga"
+  },
+  {
+   "file": "kev-corpus-latency-2026-12-29.md",
+   "line": 101,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "corpus",
+    "event-level",
+    "fresh-snapshot",
+    "h46-1",
+    "h46-1r",
+    "kev-report-title",
+    "latency",
+    "post-09",
+    "re-run",
+    "same-day",
+    "snapshot-invariant",
+    "step-2",
+    "title-class-dependent"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1370,
+     "date": "2026-12-29",
+     "tokens": [
+      "corpus",
+      "event-level",
+      "fresh-snapshot",
+      "h46-1",
+      "latency",
+      "re-run"
+     ],
+     "excerpt": "2026-12-29 08:46 CET | tick | project | kev-corpus-latency STEP2 (H46-1 class-exclusion test, 12-28 snapshot): refined KEV-report classifier 14->19 records (addition-verb/deadline "
+    },
+    {
+     "line": 1372,
+     "date": "2026-12-29",
+     "tokens": [
+      "corpus",
+      "event-level",
+      "h46-1",
+      "h46-1r",
+      "latency",
+      "same-day"
+     ],
+     "excerpt": "2026-12-29 09:18 CET | tick | project | kev-corpus-latency STEP3 CLOSED (memo#46 FINAL, DoD MET): F1-F8 written to proposals/kev-corpus-latency-2026-12-29.md (membership 58/75=77.3"
+    },
+    {
+     "line": 1348,
+     "date": "2026-12-29",
+     "tokens": [
+      "corpus",
+      "latency",
+      "same-day",
+      "step-2"
+     ],
+     "excerpt": "2026-12-29 03:47 CET | tick | project | arrival-latency-census STEP2+3 CLOSED (memo#39 FINAL): proposals/arrival-latency-2026-12-29.md - latency classes (next-day 79.6% structural "
+    }
+   ],
+   "hook_excerpt": "- **H46-1R** (refined from H46-1 at step-2): the KEV event-level anchor\n  persists — on any re-run at a fresh KEV snapshot, the EXCL same-day\n  share (KEV-report-title class excluded) stays >=30%. FAL"
+  },
+  {
+   "file": "kev-corpus-latency-2026-12-29.md",
+   "line": 107,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "corpus",
+    "h46-2",
+    "kev-member",
+    "latency",
+    "news-side",
+    "re-run"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1370,
+     "date": "2026-12-29",
+     "tokens": [
+      "corpus",
+      "h46-2",
+      "latency",
+      "re-run"
+     ],
+     "excerpt": "2026-12-29 08:46 CET | tick | project | kev-corpus-latency STEP2 (H46-1 class-exclusion test, 12-28 snapshot): refined KEV-report classifier 14->19 records (addition-verb/deadline "
+    },
+    {
+     "line": 1372,
+     "date": "2026-12-29",
+     "tokens": [
+      "corpus",
+      "h46-2",
+      "latency"
+     ],
+     "excerpt": "2026-12-29 09:18 CET | tick | project | kev-corpus-latency STEP3 CLOSED (memo#46 FINAL, DoD MET): F1-F8 written to proposals/kev-corpus-latency-2026-12-29.md (membership 58/75=77.3"
+    },
+    {
+     "line": 1348,
+     "date": "2026-12-29",
+     "tokens": [
+      "corpus",
+      "latency"
+     ],
+     "excerpt": "2026-12-29 03:47 CET | tick | project | arrival-latency-census STEP2+3 CLOSED (memo#39 FINAL): proposals/arrival-latency-2026-12-29.md - latency classes (next-day 79.6% structural "
+    }
+   ],
+   "hook_excerpt": "- **H46-2** (as drafted): corpus news-side reporting lag on KEV-member\n  CVEs persists under corpus growth — baseline 7 recent negative lags\n  (-1..-17d) + 2 retro 2023 CVEs at n=175. Testable at the "
+  },
+  {
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 53,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "build-count",
+    "burst",
+    "forensics",
+    "ledger",
+    "sidecar-drift"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1308,
+     "date": "2026-12-28",
+     "tokens": [
+      "build-count",
+      "burst",
+      "forensics",
+      "ledger"
+     ],
+     "excerpt": "2026-12-28 08:06 CET | tick | project | ledger-burst-forensics SEEDED+STEP1 SHIPPED (menu-a/e, memo#36 prep): alarm-ledger decomposed 4259 rows over 69h - F1 growth is STRUCTURAL n"
+    },
+    {
+     "line": 1309,
+     "date": "2026-12-28",
+     "tokens": [
+      "burst",
+      "forensics",
+      "ledger"
+     ],
+     "excerpt": "2026-12-28 08:16 CET | tick | project | ledger-burst-forensics STEP2 SHIPPED (menu-a/e, memo#36): residual variance classified - F5 multiplexing bimodal (rows-per-(gate,build) clus"
+    },
+    {
+     "line": 1310,
+     "date": "2026-12-28",
+     "tokens": [
+      "burst",
+      "forensics",
+      "ledger"
+     ],
+     "excerpt": "2026-12-28 08:31 CET | tick | project | ledger-burst-forensics STEP3 CLOSED (memo#36 DoD MET): memo#20 addendum appended (two-factor rule for TIER-2/3 trigger ETAs: builds x wiring"
+    }
+   ],
+   "hook_excerpt": "Any future day whose rows deviate >±25% from N_builds x (R_base + R_dp) is NOT explained by\nbuild-count x inventory x multiplexing and reopens the model (candidate causes: a gate changed\nits emission "
+  },
+  {
+   "file": "ledger-burst-forensics-2026-12-28.md",
+   "line": 72,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "burst",
+    "forensics",
+    "ledger"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1308,
+     "date": "2026-12-28",
+     "tokens": [
+      "burst",
+      "forensics",
+      "ledger"
+     ],
+     "excerpt": "2026-12-28 08:06 CET | tick | project | ledger-burst-forensics SEEDED+STEP1 SHIPPED (menu-a/e, memo#36 prep): alarm-ledger decomposed 4259 rows over 69h - F1 growth is STRUCTURAL n"
+    },
+    {
+     "line": 1309,
+     "date": "2026-12-28",
+     "tokens": [
+      "burst",
+      "forensics",
+      "ledger"
+     ],
+     "excerpt": "2026-12-28 08:16 CET | tick | project | ledger-burst-forensics STEP2 SHIPPED (menu-a/e, memo#36): residual variance classified - F5 multiplexing bimodal (rows-per-(gate,build) clus"
+    },
+    {
+     "line": 1310,
+     "date": "2026-12-28",
+     "tokens": [
+      "burst",
+      "forensics",
+      "ledger"
+     ],
+     "excerpt": "2026-12-28 08:31 CET | tick | project | ledger-burst-forensics STEP3 CLOSED (memo#36 DoD MET): memo#20 addendum appended (two-factor rule for TIER-2/3 trigger ETAs: builds x wiring"
+    }
+   ],
+   "hook_excerpt": "FROZEN share 6.55% -- ABOVE the 5% 12-27 baseline -> falsification hook 2"
   },
   {
    "file": "ledger-census-build-wiring-2026-12-26.md",
@@ -2835,6 +5776,297 @@
    "hook_excerpt": "- H-candidate-silence: if a future sweep flips any BLOCKED/DEAD/MOVED-CAND\n  classification with no memo line explaining it, the convention (candidates\n  never auto-edited) was bypassed."
   },
   {
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 76,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "gate",
+    "h25-1",
+    "prevention-at-source",
+    "re-adjudicate",
+    "ship",
+    "verdict",
+    "verdict-less"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1251,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "prevention-at-source",
+      "ship",
+      "verdict",
+      "verdict-less"
+     ],
+     "excerpt": "2026-12-27 08:46 CET | tick | project | memo-ship-verdict-gap-gate SEEDED+step1 SHIPPED (menu-e, extraction-fp-audit residual): 26 drift-note verdict entries across 10 memos census"
+    },
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "prevention-at-source",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1233,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
+    }
+   ],
+   "hook_excerpt": "H25-1: if any memo ship or edit within 14 days of this gate's ship produces\na verdict-less inventory item at the next hourly build (coverage WARN), the\ngate failed to close mode A or B at source; re-a"
+  },
+  {
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 81,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "append-only",
+    "gate",
+    "h25-2",
+    "non-pending",
+    "ship",
+    "verdict"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1252,
+     "date": "2026-12-27",
+     "tokens": [
+      "append-only",
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 09:02 CET | tick | project | memo-ship-verdict-gap-gate STEP2 SHIPPED (menu-e): P1/P2/P3 adjudicated - P1=the unenforced pattern that failed 26x, P2 misses mode B, P3 ce"
+    },
+    {
+     "line": 1280,
+     "date": "2026-12-27",
+     "tokens": [
+      "append-only",
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 15:17 CET | tick | project | r1-ledger-wiring STEPS 1-3 SHIPPED+CLOSED: R1 wired - notebook-append.py (6 refusal sites) + verdict-gap-gate.py (per-run summary) emit alar"
+    },
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    }
+   ],
+   "hook_excerpt": "H25-2: if the autostub ever stubs a key that already carries a non-PENDING\nverdict, or drops/rewrites an existing entry (verified by battery + a live\ndiff of the verdicts file), the append-only guaran"
+  },
+  {
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 86,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "adoption-gap",
+    "coverage-drift",
+    "detection-only",
+    "gate",
+    "h25-3",
+    "ship",
+    "verdict",
+    "verdict-gap-gate"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1251,
+     "date": "2026-12-27",
+     "tokens": [
+      "detection-only",
+      "gate",
+      "ship",
+      "verdict",
+      "verdict-gap-gate"
+     ],
+     "excerpt": "2026-12-27 08:46 CET | tick | project | memo-ship-verdict-gap-gate SEEDED+step1 SHIPPED (menu-e, extraction-fp-audit residual): 26 drift-note verdict entries across 10 memos census"
+    },
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "detection-only",
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1233,
+     "date": "2026-12-27",
+     "tokens": [
+      "detection-only",
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
+    }
+   ],
+   "hook_excerpt": "H25-3: if any future coverage-drift repair (#9 onward) is performed manually\ninstead of via verdict-gap-gate.py --autostub, the writer contract was not\nadopted (memo #19 F3 adoption-gap class) and thi"
+  },
+  {
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 11,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "gate",
+    "ship",
+    "verdict"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1233,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
+    },
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    }
+   ],
+   "hook_excerpt": "across 12-26/27: a memo ships with a falsification hook pinned in prose, the"
+  },
+  {
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 65,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "gate",
+    "ship",
+    "verdict"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1233,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
+    },
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    }
+   ],
+   "hook_excerpt": "or rewords a falsification hook MUST run"
+  },
+  {
+   "file": "memo-ship-verdict-gap-gate-2026-12-27.md",
+   "line": 130,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "gate",
+    "ship",
+    "verdict"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1229,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+    },
+    {
+     "line": 1233,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 04:16 CET | tick | project | instrument-shape-audit STEP3 SHIPPED+CLOSED (menu-a+b, memo #19): fleet shape audit memo proposals/instrument-shape-audit-2026-12-27.md - 12"
+    },
+    {
+     "line": 1246,
+     "date": "2026-12-27",
+     "tokens": [
+      "gate",
+      "ship",
+      "verdict"
+     ],
+     "excerpt": "2026-12-27 07:33 CET | tick | project | eeg-legitimation-history STEP2 SHIPPED (memo #24, menu-d): deep-read of 3 sources (PMC10756801 150th-appraisal, Borck d-nb.info, Quigley ejn"
+    }
+   ],
+   "hook_excerpt": "falsifiable claims MUST tag every falsification hook (CORE) or (SCOPE)"
+  },
+  {
    "file": "memo-staleness-census-2026-12-24.md",
    "line": 89,
    "memo_date": "2026-12-24",
@@ -2878,6 +6110,124 @@
     }
    ],
    "hook_excerpt": "Falsification hook: if a future --all-memos run reports NO-CLAIMS for surface #3,"
+  },
+  {
+   "file": "national-exercise-cadence-2026-12-29.md",
+   "line": 36,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "cadence",
+    "cadence-recurrence",
+    "coincidence-of-cadence",
+    "event-driven",
+    "exercise",
+    "h42-1r",
+    "instrument-inception",
+    "month-cluster",
+    "month-resolved",
+    "national",
+    "ncsc-tagged",
+    "re-defers",
+    "re-scoped"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1358,
+     "date": "2026-12-29",
+     "tokens": [
+      "cadence",
+      "exercise",
+      "h42-1r",
+      "instrument-inception",
+      "national"
+     ],
+     "excerpt": "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, DoD MET): cadence table + F1-F4 shipped - F1 Oct-peak cluster"
+    },
+    {
+     "line": 1357,
+     "date": "2026-12-29",
+     "tokens": [
+      "cadence",
+      "exercise",
+      "instrument-inception",
+      "national"
+     ],
+     "excerpt": "2026-12-29 05:55 CET | tick | project | national-exercise-cadence STEP2 SHIPPED: 2025 exercise-event-count table - NCSC 8 tagged exercise events (Cyber Challenge Feb, Natoövning Re"
+    },
+    {
+     "line": 1356,
+     "date": "2026-12-29",
+     "tokens": [
+      "cadence",
+      "exercise",
+      "national"
+     ],
+     "excerpt": "2026-12-29 05:32 CET | tick | project | national-exercise-cadence SEEDED+STEP1 (menu-c): state/national-exercise-cadence-sources.json - 6 official sources (NCSC arsberattelse 2025:"
+    }
+   ],
+   "hook_excerpt": "- **H42-1R (cadence-recurrence coupling, 2026-baseline):** when NCSC årsberättelse 2026 publishes, count 2026 exercise events month-resolved (F1) and compare against the 2025 baseline (8 NCSC-tagged, "
+  },
+  {
+   "file": "national-exercise-cadence-2026-12-29.md",
+   "line": 37,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "absence-in-documentation",
+    "cadence",
+    "capture-vs-reality",
+    "event-driven",
+    "exercise",
+    "h42-2",
+    "national",
+    "re-examined",
+    "re-test",
+    "supplier-exercise"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1357,
+     "date": "2026-12-29",
+     "tokens": [
+      "absence-in-documentation",
+      "cadence",
+      "exercise",
+      "h42-2",
+      "national",
+      "supplier-exercise"
+     ],
+     "excerpt": "2026-12-29 05:55 CET | tick | project | national-exercise-cadence STEP2 SHIPPED: 2025 exercise-event-count table - NCSC 8 tagged exercise events (Cyber Challenge Feb, Natoövning Re"
+    },
+    {
+     "line": 1358,
+     "date": "2026-12-29",
+     "tokens": [
+      "absence-in-documentation",
+      "cadence",
+      "exercise",
+      "h42-2",
+      "national",
+      "supplier-exercise"
+     ],
+     "excerpt": "2026-12-29 06:01 CET | 2026-12-29 06:0x CET  |  tick  | project;national-exercise-cadence STEP3 CLOSED (memo#42 FINAL, DoD MET): cadence table + F1-F4 shipped - F1 Oct-peak cluster"
+    },
+    {
+     "line": 1356,
+     "date": "2026-12-29",
+     "tokens": [
+      "cadence",
+      "exercise",
+      "h42-2",
+      "national",
+      "re-test"
+     ],
+     "excerpt": "2026-12-29 05:32 CET | tick | project | national-exercise-cadence SEEDED+STEP1 (menu-c): state/national-exercise-cadence-sources.json - 6 official sources (NCSC arsberattelse 2025:"
+    }
+   ],
+   "hook_excerpt": "- **H42-2 (supplier-exercise absence):** if NCSC årsberättelse 2026, RIB arsredovisning 2026, or MSB/FOI exercise documentation lists suppliers (leverantörer) among exercise participants or observers,"
   },
   {
    "file": "nordic-ci-comparison-2026-12-21.md",
@@ -3248,6 +6598,129 @@
    "hook_excerpt": "- Falsification hooks (both directions of the same alarm): if a future"
   },
   {
+   "file": "notebook-self-census-2026-12-28.md",
+   "line": 49,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "adoption-bypass-synthesis",
+    "binder-numbers-derivation",
+    "blocked-on-date",
+    "blocked-on-user",
+    "census",
+    "closure-marker",
+    "closure-vocabulary",
+    "co-occur",
+    "co-occurrence",
+    "co-occurrences",
+    "dup-rescan-120",
+    "h34-1",
+    "h34-2",
+    "hook-lifecycle-behavior-audit",
+    "name-form",
+    "non-opens",
+    "not-closed",
+    "notebook",
+    "one-tick",
+    "orphan-state-cleanup",
+    "physical-layer-blindspot-census",
+    "remedy-ladder-quantification",
+    "self",
+    "state-only",
+    "state-write-adoption-bypass",
+    "step-2",
+    "supplier-clock-coupling",
+    "sweep-dead-class-split",
+    "sweep-dead-split",
+    "timestamp-placeholder"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1294,
+     "date": "2026-12-28",
+     "tokens": [
+      "adoption-bypass-synthesis",
+      "census",
+      "closure-marker",
+      "h34-1",
+      "h34-2",
+      "not-closed"
+     ],
+     "excerpt": "2026-12-28 04:32 CET | tick | project | notebook-self-census STEP2 SHIPPED (memo#34 draft, menu a/e): position-classified all 72 detected names -> 72/72 HEAD / 0 body-only = SEEDED"
+    },
+    {
+     "line": 1296,
+     "date": "2026-12-28",
+     "tokens": [
+      "census",
+      "h34-1",
+      "name-form",
+      "notebook",
+      "self"
+     ],
+     "excerpt": "2026-12-28 05:01 CET | tick | project | registry-drift-reconciliation SEEDED+STEP1 SHIPPED (menu e, from memo#34 H34-1 residual): bin/registry-reconcile.py - permanent diff instrum"
+    },
+    {
+     "line": 1293,
+     "date": "2026-12-28",
+     "tokens": [
+      "census",
+      "notebook",
+      "orphan-state-cleanup",
+      "self"
+     ],
+     "excerpt": "2026-12-28 04:16 CET | tick | project | notebook-self-census SEEDED+STEP1 SHIPPED (menu a/e, self-archaeology): bin/notebook-self-census.py - project-lifecycle extractor over the n"
+    }
+   ],
+   "hook_excerpt": "H34-1 (CORE, registry drift): state.json active_projects is a LOSSY mirror of the\nnotebook corpus - every project the lab ran left a notebook trace, but only ~72%\nof notebook project names survive in "
+  },
+  {
+   "file": "notebook-self-census-2026-12-28.md",
+   "line": 152,
+   "memo_date": "2026-12-28",
+   "tokens": [
+    "census",
+    "notebook",
+    "self"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1293,
+     "date": "2026-12-28",
+     "tokens": [
+      "census",
+      "notebook",
+      "self"
+     ],
+     "excerpt": "2026-12-28 04:16 CET | tick | project | notebook-self-census SEEDED+STEP1 SHIPPED (menu a/e, self-archaeology): bin/notebook-self-census.py - project-lifecycle extractor over the n"
+    },
+    {
+     "line": 1294,
+     "date": "2026-12-28",
+     "tokens": [
+      "census",
+      "notebook",
+      "self"
+     ],
+     "excerpt": "2026-12-28 04:32 CET | tick | project | notebook-self-census STEP2 SHIPPED (memo#34 draft, menu a/e): position-classified all 72 detected names -> 72/72 HEAD / 0 body-only = SEEDED"
+    },
+    {
+     "line": 1296,
+     "date": "2026-12-28",
+     "tokens": [
+      "census",
+      "notebook",
+      "self"
+     ],
+     "excerpt": "2026-12-28 05:01 CET | tick | project | registry-drift-reconciliation SEEDED+STEP1 SHIPPED (menu e, from memo#34 H34-1 residual): bin/registry-reconcile.py - permanent diff instrum"
+    }
+   ],
+   "hook_excerpt": "- Falsification hook (project DoD): any future notebook lifecycle shipped"
+  },
+  {
    "file": "notebook-split-line-repair-2026-12-24.md",
    "line": 41,
    "memo_date": "2026-12-24",
@@ -3300,6 +6773,118 @@
     }
    ],
    "hook_excerpt": "If a future tick finds a date/time-split line newer than 12:01 CET\n2026-12-24, the notebook-append guard is being bypassed (or has a hole for\npre-formed timestamps)."
+  },
+  {
+   "file": "nrsb-posture-mapping-2026-12-29.md",
+   "line": 31,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "h40-1",
+    "mapping",
+    "no-match",
+    "non-events",
+    "nrsb",
+    "nrsb-recognized",
+    "posture",
+    "re-derive",
+    "re-test",
+    "se-linked"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1352,
+     "date": "2026-12-29",
+     "tokens": [
+      "h40-1",
+      "mapping",
+      "no-match",
+      "non-events",
+      "nrsb",
+      "posture"
+     ],
+     "excerpt": "2026-12-29 04:31 CET | tick | project | nrsb-posture-mapping STEP3 CLOSED (memo#40 FINAL): proposals/nrsb-posture-mapping-2026-12-29.md - F1 crosstab adjudicated (48/51 mapped, 3 N"
+    },
+    {
+     "line": 1351,
+     "date": "2026-12-29",
+     "tokens": [
+      "h40-1",
+      "mapping",
+      "no-match",
+      "nrsb",
+      "posture"
+     ],
+     "excerpt": "2026-12-29 04:16 CET | tick | project | nrsb-posture-mapping STEP2 SHIPPED: crosstab 51 SE recs x NRSB categories (state/nrsb-crosstab.json) - 48/51 keyword-mapped, 3 NO-MATCH adju"
+    },
+    {
+     "line": 1350,
+     "date": "2026-12-29",
+     "tokens": [
+      "h40-1",
+      "mapping",
+      "nrsb",
+      "posture"
+     ],
+     "excerpt": "2026-12-29 04:02 CET | tick | project | nrsb-posture-mapping SEEDED+STEP1 SHIPPED (menu-c): NRSB 2025 (MSB2585: 26 threats, 4 cross-sector vulnerabilities incl. it-storningar/skado"
+    }
+   ],
+   "hook_excerpt": "- **H40-1 (category coverage):** a future corpus growth batch where >50% of NEW SE-linked records are NO-MATCH against the NRSB-recognized categories falsifies the claim that the lab's SE event classe"
+  },
+  {
+   "file": "nrsb-posture-mapping-2026-12-29.md",
+   "line": 32,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "event-driven",
+    "h33-1-at-national-scale",
+    "h40-2",
+    "lab-side",
+    "mapping",
+    "nrsb",
+    "posture",
+    "re-examination",
+    "window-scoped"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1350,
+     "date": "2026-12-29",
+     "tokens": [
+      "h40-2",
+      "mapping",
+      "nrsb",
+      "posture"
+     ],
+     "excerpt": "2026-12-29 04:02 CET | tick | project | nrsb-posture-mapping SEEDED+STEP1 SHIPPED (menu-c): NRSB 2025 (MSB2585: 26 threats, 4 cross-sector vulnerabilities incl. it-storningar/skado"
+    },
+    {
+     "line": 1351,
+     "date": "2026-12-29",
+     "tokens": [
+      "h40-2",
+      "mapping",
+      "nrsb",
+      "posture"
+     ],
+     "excerpt": "2026-12-29 04:16 CET | tick | project | nrsb-posture-mapping STEP2 SHIPPED: crosstab 51 SE recs x NRSB categories (state/nrsb-crosstab.json) - 48/51 keyword-mapped, 3 NO-MATCH adju"
+    },
+    {
+     "line": 1352,
+     "date": "2026-12-29",
+     "tokens": [
+      "h40-2",
+      "mapping",
+      "nrsb",
+      "posture"
+     ],
+     "excerpt": "2026-12-29 04:31 CET | tick | project | nrsb-posture-mapping STEP3 CLOSED (memo#40 FINAL): proposals/nrsb-posture-mapping-2026-12-29.md - F1 crosstab adjudicated (48/51 mapped, 3 N"
+    }
+   ],
+   "hook_excerpt": "- **H40-2 (recurrence persistence):** Cybersäkerhetskollen 2026 (expected next round; MCF cyber work moves to NCSC 2026-07-01, so instrument ownership may change) reports the recurrence language DROPP"
   },
   {
    "file": "orphan-state-cleanup-2026-12-25.md",
@@ -3541,17 +7126,253 @@
      "excerpt": "2026-12-26 16:16 CET | tick | project | physical-layer-synthesis SEEDED+step1 SHIPPED (new multi-tick, menu-b): 7-artifact evidence chain inventoried (memo#2 assertion -> baltic ad"
     },
     {
-     "line": 1191,
-     "date": "2026-12-26",
+     "line": 1296,
+     "date": "2026-12-28",
      "tokens": [
       "census",
       "layer",
-      "load-bearing"
+      "physical",
+      "re-run"
      ],
-     "excerpt": "2026-12-26 08:32 CET | tick | project | memo-citation-graph STEP1 SHIPPED (new multi-tick, menu-e): bin/memo-citation-graph.py maps memo->memo FILENAME citations - 176 nodes / 374 "
+     "excerpt": "2026-12-28 05:01 CET | tick | project | registry-drift-reconciliation SEEDED+STEP1 SHIPPED (menu e, from memo#34 H34-1 residual): bin/registry-reconcile.py - permanent diff instrum"
     }
    ],
    "hook_excerpt": "- H2 FP-class: if the corrected census is re-run with word-boundary regexes and\n  still reports 0, the FP-correction note was noise, not signal (recorded here so\n  the correction is auditable, not sil"
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 90,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "cyber",
+    "cyber-consequence",
+    "digest-batch",
+    "h47-1",
+    "h47-1r",
+    "layer",
+    "physical",
+    "physical-layer",
+    "re-run",
+    "word-boundary"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1373,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "h47-1",
+      "layer",
+      "physical",
+      "physical-layer"
+     ],
+     "excerpt": "2026-12-29 09:31 CET | tick | project | physical-layer-cyber-memo SEEDED+STEP1 (menu-b): memo#47 material collected - notebook threads L593 (1989 GIC)/L318 (Baltic cables)/supplier"
+    },
+    {
+     "line": 1374,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "h47-1",
+      "layer",
+      "physical",
+      "physical-layer"
+     ],
+     "excerpt": "2026-12-29 09:46 CET | tick | project | physical-layer-cyber-memo STEP2 TESTED (n=175): H47-1 mediation-gate SUPPORTED (0 true physical-vocab recs; 1 substring FP 'WebLoGIC'; absen"
+    },
+    {
+     "line": 1372,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "layer",
+      "physical",
+      "physical-layer"
+     ],
+     "excerpt": "2026-12-29 09:18 CET | tick | project | kev-corpus-latency STEP3 CLOSED (memo#46 FINAL, DoD MET): F1-F8 written to proposals/kev-corpus-latency-2026-12-29.md (membership 58/75=77.3"
+    }
+   ],
+   "hook_excerpt": "- **H47-1R** (standing form of supported H47-1): the mediation gate\n  persists — on any future digest-batch re-run the word-boundary physical\n  vocabulary yields zero records WITHOUT a cyber-consequen"
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 96,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "cyber",
+    "fan-out",
+    "h47-2",
+    "layer",
+    "phys-adjacent",
+    "physical",
+    "physical-impact",
+    "re-run"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1374,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "fan-out",
+      "h47-2",
+      "layer",
+      "phys-adjacent",
+      "physical"
+     ],
+     "excerpt": "2026-12-29 09:46 CET | tick | project | physical-layer-cyber-memo STEP2 TESTED (n=175): H47-1 mediation-gate SUPPORTED (0 true physical-vocab recs; 1 substring FP 'WebLoGIC'; absen"
+    },
+    {
+     "line": 1373,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "h47-2",
+      "layer",
+      "physical",
+      "physical-impact"
+     ],
+     "excerpt": "2026-12-29 09:31 CET | tick | project | physical-layer-cyber-memo SEEDED+STEP1 (menu-b): memo#47 material collected - notebook threads L593 (1989 GIC)/L318 (Baltic cables)/supplier"
+    },
+    {
+     "line": 1372,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "fan-out",
+      "layer",
+      "physical"
+     ],
+     "excerpt": "2026-12-29 09:18 CET | tick | project | kev-corpus-latency STEP3 CLOSED (memo#46 FINAL, DoD MET): F1-F8 written to proposals/kev-corpus-latency-2026-12-29.md (membership 58/75=77.3"
+    }
+   ],
+   "hook_excerpt": "- **H47-2**: physical-impact concentration survives growth — at the next\n  corpus re-run (n>=200) the P set has >=5 records spanning >=2 distinct\n  event families with phys-adjacent share >=50%. FALSI"
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 102,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "cyber",
+    "h47-3",
+    "h47-3r",
+    "layer",
+    "phys-adjacent",
+    "physical",
+    "re-run",
+    "supplier-mediated"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1374,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "h47-3",
+      "layer",
+      "phys-adjacent",
+      "physical"
+     ],
+     "excerpt": "2026-12-29 09:46 CET | tick | project | physical-layer-cyber-memo STEP2 TESTED (n=175): H47-1 mediation-gate SUPPORTED (0 true physical-vocab recs; 1 substring FP 'WebLoGIC'; absen"
+    },
+    {
+     "line": 1373,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "h47-3",
+      "layer",
+      "physical"
+     ],
+     "excerpt": "2026-12-29 09:31 CET | tick | project | physical-layer-cyber-memo SEEDED+STEP1 (menu-b): memo#47 material collected - notebook threads L593 (1989 GIC)/L318 (Baltic cables)/supplier"
+    },
+    {
+     "line": 1350,
+     "date": "2026-12-29",
+     "tokens": [
+      "cyber",
+      "layer",
+      "supplier-mediated"
+     ],
+     "excerpt": "2026-12-29 04:02 CET | tick | project | nrsb-posture-mapping SEEDED+STEP1 SHIPPED (menu-c): NRSB 2025 (MSB2585: 26 threats, 4 cross-sector vulnerabilities incl. it-storningar/skado"
+    }
+   ],
+   "hook_excerpt": "- **H47-3R** (refined from falsified H47-3): supplier-mediated records do\n  NOT concentrate in physical sectors — baseline 11.1% (2/18) vs 8% base.\n  FALSIFIES the refined (null) form if a corpus re-r"
+  },
+  {
+   "file": "physical-layer-cyber-synthesis-2026-12-27.md",
+   "line": 148,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "anchor-drag",
+    "common-mode",
+    "cyber",
+    "equipment-failure",
+    "h30-1",
+    "h30-2",
+    "implementation-lag",
+    "layer",
+    "mid-drag",
+    "physical",
+    "physical-layer",
+    "post-hoc-detection",
+    "pre-collapse",
+    "re-derived",
+    "re-reading",
+    "synthesis",
+    "two-leg",
+    "within-corridor"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1271,
+     "date": "2026-12-27",
+     "tokens": [
+      "anchor-drag",
+      "cyber",
+      "layer",
+      "physical",
+      "physical-layer",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 13:05 CET | tick | project | instrument-artifact-lineage STEP3 CLOSED (memo#29): DoD 4/4 MET - memo live (proposals/instrument-artifact-lineage-2026-12-27.md), series-in"
+    },
+    {
+     "line": 1272,
+     "date": "2026-12-27",
+     "tokens": [
+      "common-mode",
+      "cyber",
+      "layer",
+      "physical",
+      "physical-layer",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-27 13:16 CET | tick | project | physical-layer-cyber-synthesis STEP1 SHIPPED (menu-b, memo#30 prep): source notes for 3 legs -> state/physical-layer-source-notes.json - GIC"
+    },
+    {
+     "line": 1273,
+     "date": "2026-12-27",
+     "tokens": [
+      "common-mode",
+      "cyber",
+      "h30-1",
+      "h30-2",
+      "layer",
+      "physical"
+     ],
+     "excerpt": "2026-12-27 13:31 CET | tick | project | physical-layer-cyber-synthesis STEP2 SHIPPED (memo #30): cross-leg structural comparison - 1989 GIC blackout / Baltic anchor damage 2023-24 "
+    }
+   ],
+   "hook_excerpt": "H30-1 (CORE): if any leg is shown to have failed NOT at the\nphysical-layer assumption — i.e. a sourced re-reading shows the failure was\ncovered by the design assumption and died elsewhere (e.g. 1989 w"
   },
   {
    "file": "physical-layer-synthesis-2026-12-26.md",
@@ -3734,24 +7555,26 @@
      "excerpt": "2026-12-26 16:46 CET | tick | project | physical-layer-synthesis STEP3 SHIPPED+CLOSED (menu-b, memo #17): series-index addendum appended; hooks H17-1/2/3 pinned in hook-verdicts.py"
     },
     {
-     "line": 1191,
-     "date": "2026-12-26",
+     "line": 1271,
+     "date": "2026-12-27",
      "tokens": [
       "layer",
+      "physical",
       "series-index",
       "synthesis"
      ],
-     "excerpt": "2026-12-26 08:32 CET | tick | project | memo-citation-graph STEP1 SHIPPED (new multi-tick, menu-e): bin/memo-citation-graph.py maps memo->memo FILENAME citations - 176 nodes / 374 "
+     "excerpt": "2026-12-27 13:05 CET | tick | project | instrument-artifact-lineage STEP3 CLOSED (memo#29): DoD 4/4 MET - memo live (proposals/instrument-artifact-lineage-2026-12-27.md), series-in"
     },
     {
-     "line": 1193,
-     "date": "2026-12-26",
+     "line": 1274,
+     "date": "2026-12-27",
      "tokens": [
       "layer",
+      "physical",
       "series-index",
       "synthesis"
      ],
-     "excerpt": "2026-12-26 09:01 CET | tick | project | memo-citation-graph STEP3 SHIPPED (multi-tick): all 8 orphans closed via cite-at-source GRAPH addenda (append-only, related-memo pairs chose"
+     "excerpt": "2026-12-27 13:45 CET | tick | project | physical-layer-cyber-synthesis STEP3 CLOSED (memo #30): DoD 4/4 MET - memo live (3 sourced legs + structural comparison + H30-1 CORE/H30-2 S"
     }
    ],
    "hook_excerpt": "a measurement (not an assertion); falsification hooks pinned; series-index"
@@ -3804,6 +7627,131 @@
    "hook_excerpt": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
   },
   {
+   "file": "sector-country-matrix-2026-12-29.md",
+   "line": 23,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "axis-dependence",
+    "bucketing-dependence",
+    "country",
+    "event-driven",
+    "h43-1",
+    "matrix",
+    "re-derived",
+    "se-concentration",
+    "sector",
+    "sector-vocabulary"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1359,
+     "date": "2026-12-29",
+     "tokens": [
+      "country",
+      "matrix",
+      "re-derived",
+      "sector",
+      "sector-vocabulary"
+     ],
+     "excerpt": "2026-12-29 06:16 CET | tick | project | sector-country-matrix SEEDED+STEP1 (menu-a): sector x country matrix on live n=166 (state/sector-country-matrix-step1.json); axis bucketing "
+    },
+    {
+     "line": 1378,
+     "date": "2026-12-29",
+     "tokens": [
+      "country",
+      "re-derived",
+      "sector"
+     ],
+     "excerpt": "2026-12-29 10:46 CET | tick | project | country-axis-census SEEDED+STEP1 (menu-a): countries-field census re-derived at n=175 vs 12-22 baseline (n=94) - F1 ISO share 76%->49% (76/1"
+    },
+    {
+     "line": 1389,
+     "date": "2026-12-29",
+     "tokens": [
+      "matrix",
+      "sector",
+      "sector-vocabulary"
+     ],
+     "excerpt": "2026-12-29 13:31 CET | tick | project | enforcement-layer-audit SEEDED+STEP1 (menu-b/e): prompt-pin x build-gate x drift matrix for all 9 schema fields verified against live code+c"
+    }
+   ],
+   "hook_excerpt": "- **H43-1 (bucketing-dependence of the SE-concentration claim):** any future use of the claim 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary de"
+  },
+  {
+   "file": "shape-classifier-v2-2026-12-27.md",
+   "line": 88,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "classifier",
+    "condition-truncation",
+    "consolidation-retention-policy",
+    "designed-disproof",
+    "h28-1",
+    "h28-2",
+    "hand-audit",
+    "hand-read",
+    "hook-extraction-hardening",
+    "ledger-writer",
+    "line-level",
+    "memo-citation-graph",
+    "near-binary",
+    "notebook-append-journal",
+    "over-promotes",
+    "re-issued",
+    "re-run",
+    "re-running",
+    "shape",
+    "shape-census",
+    "shape-classify",
+    "state-backup-ring",
+    "state-surface-contract-repair",
+    "state-write-adoption-bypass",
+    "wind-coupling-test"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1265,
+     "date": "2026-12-27",
+     "tokens": [
+      "classifier",
+      "designed-disproof",
+      "shape",
+      "shape-census",
+      "shape-classify"
+     ],
+     "excerpt": "2026-12-27 11:33 CET | tick | project | shape-classifier-v2 STEP2 SHIPPED (menu-e): bin/shape-classify.py built - classifies from verdict-ledger condition text (block-level by cons"
+    },
+    {
+     "line": 1264,
+     "date": "2026-12-27",
+     "tokens": [
+      "classifier",
+      "designed-disproof",
+      "line-level",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 11:31 CET | tick | project | shape-classifier-v2 SEEDED+step1 SHIPPED (menu-e, memo#27 sec-5 residual): ground truth assembled -> state/shape-classifier-ground-truth.jso"
+    },
+    {
+     "line": 1267,
+     "date": "2026-12-27",
+     "tokens": [
+      "classifier",
+      "h28-1",
+      "h28-2",
+      "shape"
+     ],
+     "excerpt": "2026-12-27 12:01 CET | tick | project | shape-classifier-v2 STEP5 CLOSED (memo #28): citability statement shipped - v1-vs-v2.1 delta quantified (72/105 labels flipped; DD 35->84, M"
+    }
+   ],
+   "hook_excerpt": "H28-1 (CORE): hand-audit of the v2.1 MONITOR class — all 8 keys\n(consolidation-retention-policy:76, hook-extraction-hardening:53,\nmemo-citation-graph:65, notebook-append-journal:33, state-backup-ring:"
+  },
+  {
    "file": "sidecar-coverage-gate-2026-12-26.md",
    "line": 49,
    "memo_date": "2026-12-26",
@@ -3839,14 +7787,15 @@
      "excerpt": "2026-12-26 16:46 CET | tick | project | physical-layer-synthesis STEP3 SHIPPED+CLOSED (menu-b, memo #17): series-index addendum appended; hooks H17-1/2/3 pinned in hook-verdicts.py"
     },
     {
-     "line": 1196,
-     "date": "2026-12-26",
+     "line": 1266,
+     "date": "2026-12-27",
      "tokens": [
       "coverage",
       "gate",
-      "sidecar"
+      "sidecar",
+      "sidecar-coverage"
      ],
-     "excerpt": "2026-12-26 09:48 CET | tick | project | actor-vocab-drift STEP2 SHIPPED+CLOSED (one-tick after STEP1): synthesis memo proposals/actor-vocab-drift-2026-12-26.md - Heaps beta~1.0014 "
+     "excerpt": "2026-12-27 11:47 CET | tick | project | shape-classifier-v2 STEP3+4-pullforward SHIPPED (menu-e): vocab tightened - loose tokens (stale/drift/gap/wrong/silently/needs-an/must-be-ca"
     }
    ],
    "hook_excerpt": "- H1: a future digest batch adds a new actor string and the next hourly\n  build prints NO sidecar-coverage line -> wiring broken."
@@ -3937,14 +7886,15 @@
      "excerpt": "2026-12-26 16:46 CET | tick | project | physical-layer-synthesis STEP3 SHIPPED+CLOSED (menu-b, memo #17): series-index addendum appended; hooks H17-1/2/3 pinned in hook-verdicts.py"
     },
     {
-     "line": 1196,
-     "date": "2026-12-26",
+     "line": 1266,
+     "date": "2026-12-27",
      "tokens": [
       "coverage",
       "gate",
-      "sidecar"
+      "sidecar",
+      "sidecar-coverage"
      ],
-     "excerpt": "2026-12-26 09:48 CET | tick | project | actor-vocab-drift STEP2 SHIPPED+CLOSED (one-tick after STEP1): synthesis memo proposals/actor-vocab-drift-2026-12-26.md - Heaps beta~1.0014 "
+     "excerpt": "2026-12-27 11:47 CET | tick | project | shape-classifier-v2 STEP3+4-pullforward SHIPPED (menu-e): vocab tightened - loose tokens (stale/drift/gap/wrong/silently/needs-an/must-be-ca"
     }
    ],
    "hook_excerpt": "- H3: a WARN ledger row with gate='sidecar-coverage' never followed by an\n  adjudication within 24h -> the detect-without-enforce pattern has simply\n  moved one layer (alarm exists, executor does not)"
@@ -4256,6 +8206,105 @@
    "hook_excerpt": "- Falsification hook: if a future tick finds state.json in a shape state-write"
   },
   {
+   "file": "supplier-clock-coupling-2026-12-27.md",
+   "line": 55,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "batch-day",
+    "clock",
+    "clock-dependence",
+    "coupling",
+    "h-its-1",
+    "h23-1",
+    "re-run",
+    "supplier"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1243,
+     "date": "2026-12-27",
+     "tokens": [
+      "clock",
+      "coupling",
+      "h23-1",
+      "supplier"
+     ],
+     "excerpt": "2026-12-27 06:48 CET | tick | project | supplier-clock-coupling SHIPPED one-tick (memo #23): verdict F1 SURVIVES reporting-clock correction - supplier share flat-to-higher on ADD d"
+    },
+    {
+     "line": 1241,
+     "date": "2026-12-27",
+     "tokens": [
+      "clock",
+      "h-its-1",
+      "supplier"
+     ],
+     "excerpt": "2026-12-27 06:16 CET | tick | project | incident-temporal-structure SEEDED+step1 SHIPPED (new multi-tick, menu-a): 142/142 dates parse, span 12-08..12-25 (18d); VMR=6.0 strongly ov"
+    },
+    {
+     "line": 1364,
+     "date": "2026-12-29",
+     "tokens": [
+      "clock",
+      "h23-1",
+      "supplier"
+     ],
+     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R2+R3 COMPLETE: 4 verdict rows flipped NOT-FIRED at n=175 (actor-vocab :70 :74, incident-temporal :76 H22-1, supplier-cl"
+    }
+   ],
+   "hook_excerpt": "- H23-1 (clock-dependence): if a corpus re-run (>=172 recs, same window as H-ITS-1)\n  shows the supplier share on ADD days more than 15pp BELOW the share on OTHER days,\n  the robustness verdict is FAL"
+  },
+  {
+   "file": "supplier-clock-coupling-2026-12-27.md",
+   "line": 59,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "clock",
+    "coupling",
+    "cross-day-recurrence",
+    "f4-consistency",
+    "h23-2",
+    "mixed-class",
+    "re-run",
+    "supplier"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1243,
+     "date": "2026-12-27",
+     "tokens": [
+      "clock",
+      "coupling",
+      "supplier"
+     ],
+     "excerpt": "2026-12-27 06:48 CET | tick | project | supplier-clock-coupling SHIPPED one-tick (memo #23): verdict F1 SURVIVES reporting-clock correction - supplier share flat-to-higher on ADD d"
+    },
+    {
+     "line": 1241,
+     "date": "2026-12-27",
+     "tokens": [
+      "clock",
+      "supplier"
+     ],
+     "excerpt": "2026-12-27 06:16 CET | tick | project | incident-temporal-structure SEEDED+step1 SHIPPED (new multi-tick, menu-a): 142/142 dates parse, span 12-08..12-25 (18d); VMR=6.0 strongly ov"
+    },
+    {
+     "line": 1357,
+     "date": "2026-12-29",
+     "tokens": [
+      "coupling",
+      "supplier"
+     ],
+     "excerpt": "2026-12-29 05:55 CET | tick | project | national-exercise-cadence STEP2 SHIPPED: 2025 exercise-event-count table - NCSC 8 tagged exercise events (Cyber Challenge Feb, Natoövning Re"
+    }
+   ],
+   "hook_excerpt": "- H23-2 (MIXED-class sample): if the MIXED class shrinks below 3 events on re-run,\n  the cross-day-recurrence leg of this memo loses its sample and F4-consistency\n  claims downgrade to anecdote."
+  },
+  {
    "file": "surface-drift-guard-2026-12-25.md",
    "line": 59,
    "memo_date": "2026-12-25",
@@ -4402,17 +8451,10 @@
   },
   {
    "file": "swedish-ci-posture-2026-12-27.md",
-   "line": 66,
+   "line": 68,
    "memo_date": "2026-12-27",
    "tokens": [
-    "cert-se",
-    "distinct-event",
-    "dup-pair-merge-decision",
     "h21-1",
-    "h21-2",
-    "h21-3",
-    "non-swedish",
-    "post-2026",
     "posture",
     "supplier-mediated",
     "swedish",
@@ -4423,6 +8465,17 @@
    "status": "CANDIDATE",
    "evidence_top3": [
     {
+     "line": 1240,
+     "date": "2026-12-27",
+     "tokens": [
+      "h21-1",
+      "posture",
+      "supplier-mediated",
+      "swedish"
+     ],
+     "excerpt": "2026-12-27 06:01 CET | tick | project | swedish-ci-posture STEP2+STEP3 SHIPPED+CLOSED (menu-c, memo #21): step2 hand-adjudication of all 47 SE-linked rows - 6 reclassifications (Iv"
+    },
+    {
      "line": 1239,
      "date": "2026-12-27",
      "tokens": [
@@ -4431,9 +8484,99 @@
       "swedish"
      ],
      "excerpt": "2026-12-27 05:46 CET | tick | project | swedish-ci-posture SEEDED+step1 SHIPPED (new multi-tick, menu-c): 47/142 (33.1%) corpus recs SE-linked -> state/swedish-ci-posture.json; heu"
+    },
+    {
+     "line": 1350,
+     "date": "2026-12-29",
+     "tokens": [
+      "posture",
+      "supplier-mediated"
+     ],
+     "excerpt": "2026-12-29 04:02 CET | tick | project | nrsb-posture-mapping SEEDED+STEP1 SHIPPED (menu-c): NRSB 2025 (MSB2585: 26 threats, 4 cross-sector vulnerabilities incl. it-storningar/skado"
     }
    ],
    "hook_excerpt": "H21-1: If a future corpus recount shows supplier-mediated events BELOW 30% at\nevent level (not row level), F1 is falsified — the ~40% figure was a\nclustering artifact of title-similarity, and the vend"
+  },
+  {
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 73,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "distinct-event",
+    "dup-pair-merge-decision",
+    "h21-2",
+    "posture",
+    "swedish",
+    "title-similarity"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1239,
+     "date": "2026-12-27",
+     "tokens": [
+      "posture",
+      "swedish"
+     ],
+     "excerpt": "2026-12-27 05:46 CET | tick | project | swedish-ci-posture SEEDED+step1 SHIPPED (new multi-tick, menu-c): 47/142 (33.1%) corpus recs SE-linked -> state/swedish-ci-posture.json; heu"
+    },
+    {
+     "line": 1240,
+     "date": "2026-12-27",
+     "tokens": [
+      "posture",
+      "swedish"
+     ],
+     "excerpt": "2026-12-27 06:01 CET | tick | project | swedish-ci-posture STEP2+STEP3 SHIPPED+CLOSED (menu-c, memo #21): step2 hand-adjudication of all 47 SE-linked rows - 6 reclassifications (Iv"
+    },
+    {
+     "line": 1394,
+     "date": "2026-12-29",
+     "tokens": [
+      "dup-pair-merge-decision",
+      "swedish"
+     ],
+     "excerpt": "2026-12-29 14:46 CET | tick | project | dup-decision-brief SEEDED+STEP1 (menu-a/b): dup-merge decision package consolidation - live probe at n=175 fires 21 advisory items ('merge a"
+    }
+   ],
+   "hook_excerpt": "H21-2: If the dup-pair-merge-decision (backlog #13/#14 option A) executes and\nthe merged corpus yields a distinct-event count above 40 (i.e. my ~31 estimate\nwas low by >30%), the title-similarity clus"
+  },
+  {
+   "file": "swedish-ci-posture-2026-12-27.md",
+   "line": 78,
+   "memo_date": "2026-12-27",
+   "tokens": [
+    "cert-se",
+    "h21-3",
+    "non-swedish",
+    "post-2026",
+    "posture",
+    "swedish"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1239,
+     "date": "2026-12-27",
+     "tokens": [
+      "posture",
+      "swedish"
+     ],
+     "excerpt": "2026-12-27 05:46 CET | tick | project | swedish-ci-posture SEEDED+step1 SHIPPED (new multi-tick, menu-c): 47/142 (33.1%) corpus recs SE-linked -> state/swedish-ci-posture.json; heu"
+    },
+    {
+     "line": 1240,
+     "date": "2026-12-27",
+     "tokens": [
+      "posture",
+      "swedish"
+     ],
+     "excerpt": "2026-12-27 06:01 CET | tick | project | swedish-ci-posture STEP2+STEP3 SHIPPED+CLOSED (menu-c, memo #21): step2 hand-adjudication of all 47 SE-linked rows - 6 reclassifications (Iv"
+    }
+   ],
+   "hook_excerpt": "H21-3: If any future IMY/CERT-SE publication names a NON-Swedish primary\nregulator acting on Swedish CI (e.g. ENISA directive with binding force on a\nmunicipality), F3's \"regulator = voice, not pathwa"
   },
   {
    "file": "synthesis-consolidation-memory-economy-2026-12-19.md",
@@ -4464,6 +8607,17 @@
      "excerpt": "2026-12-19 06:16 CET | tick | research-synthesis | consolidation-as-memory-economy (menu-d/b, new project) steps 1-2 CLOSED (DoD met): synthesis memo #6 shipped proposals/synthesis"
     },
     {
+     "line": 1338,
+     "date": "2026-12-28",
+     "tokens": [
+      "consolidation",
+      "dup-pair-merge",
+      "memory",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-28 15:31 CET | tick | project | consolidation-analogy SEEDED+STEP1 SHIPPED (menu-d/b, memo#38 DRAFT): proposals/consolidation-analogy-2026-12-28.md maps the lab memory arch"
+    },
+    {
      "line": 1113,
      "date": "2026-12-25",
      "tokens": [
@@ -4472,16 +8626,6 @@
       "synthesis"
      ],
      "excerpt": "2026-12-25 03:01 CET | tick | menu-b | consolidation-synthesis SEEDED+step1 SHIPPED (multi-tick, menu-b/d): memo proposals/consolidation-synthesis-2026-12-25.md - hippocampal CLS/c"
-    },
-    {
-     "line": 1114,
-     "date": "2026-12-25",
-     "tokens": [
-      "consolidation",
-      "decision-decay",
-      "synthesis"
-     ],
-     "excerpt": "2026-12-25 03:16 CET | tick | menu-b | consolidation-synthesis step2 SHIPPED+PROJECT CLOSED (multi-tick, menu-b/d): memo finalized - all 8 mapping rows evidence-expanded (each row "
     }
    ],
    "hook_excerpt": "1. CONSOL-MERGE (decision-decay branch): if the dup-pair-merge decision\n   thread stays open 30+ days past its brief, the decision-decay class\n   applies (~1 new candidate pair per 11 records) and the"
@@ -4852,6 +8996,97 @@
    "hook_excerpt": "12-18. Falsification hooks H17-1 (chain-completeness), H17-2"
   },
   {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 536,
+   "memo_date": "2026-12-18",
+   "tokens": [
+    "index",
+    "sec-6",
+    "series",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 613,
+     "date": "2026-12-18",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-18 11:31 CET | tick | research-synthesis | shipped memo #3 'naming and folklore drift' + series index (cross-domain-synthesis-memos COMPLETE): 3 name-drift modes (naming-be"
+    },
+    {
+     "line": 662,
+     "date": "2026-12-18",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-18 16:50 CET | tick | research-synthesis | neuro-history-instrument-trust CLOSED (menu-d/b, DoD met): step 2 synthesis memo shipped proposals/synthesis-instrument-trust-rep"
+    },
+    {
+     "line": 760,
+     "date": "2026-12-19",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-19 05:31 CET | tick | research-synthesis | aggregate-vs-event-epistemology CLOSED (menu-b DoD): synthesis memo #5 shipped proposals/synthesis-aggregates-vs-events-2026-12-1"
+    }
+   ],
+   "hook_excerpt": "deemed unnecessary (closure belongs in memo #34 sec-6). Falsification hook:"
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 547,
+   "memo_date": "2026-12-18",
+   "tokens": [
+    "index",
+    "series",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 613,
+     "date": "2026-12-18",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-18 11:31 CET | tick | research-synthesis | shipped memo #3 'naming and folklore drift' + series index (cross-domain-synthesis-memos COMPLETE): 3 name-drift modes (naming-be"
+    },
+    {
+     "line": 662,
+     "date": "2026-12-18",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-18 16:50 CET | tick | research-synthesis | neuro-history-instrument-trust CLOSED (menu-d/b, DoD met): step 2 synthesis memo shipped proposals/synthesis-instrument-trust-rep"
+    },
+    {
+     "line": 760,
+     "date": "2026-12-19",
+     "tokens": [
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-19 05:31 CET | tick | research-synthesis | aggregate-vs-event-epistemology CLOSED (menu-b DoD): synthesis memo #5 shipped proposals/synthesis-aggregates-vs-events-2026-12-1"
+    }
+   ],
+   "hook_excerpt": "falsified growth assumption + retained falsification hook. Backlog #60 CLOSED."
+  },
+  {
    "file": "synthesis-series-layer-map-2026-12-26.md",
    "line": 49,
    "memo_date": "2026-12-26",
@@ -4949,6 +9184,206 @@
     }
    ],
    "hook_excerpt": "- **H-chain-break:** if a future memo joins the ENFORCEMENT or MEMORY chain\n  without citing the index, the star convention has a silent defector\n  (check: member in-degrees from memo-citation-graph -"
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 90,
+   "memo_date": "2026-12-26",
+   "tokens": [
+    "h-refresh-1",
+    "layer",
+    "memo-citation-graph",
+    "series",
+    "step-1",
+    "synthesis",
+    "synthesis-layer"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1191,
+     "date": "2026-12-26",
+     "tokens": [
+      "layer",
+      "memo-citation-graph",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-26 08:32 CET | tick | project | memo-citation-graph STEP1 SHIPPED (new multi-tick, menu-e): bin/memo-citation-graph.py maps memo->memo FILENAME citations - 176 nodes / 374 "
+    },
+    {
+     "line": 1193,
+     "date": "2026-12-26",
+     "tokens": [
+      "layer",
+      "memo-citation-graph",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-26 09:01 CET | tick | project | memo-citation-graph STEP3 SHIPPED (multi-tick): all 8 orphans closed via cite-at-source GRAPH addenda (append-only, related-memo pairs chose"
+    },
+    {
+     "line": 1194,
+     "date": "2026-12-26",
+     "tokens": [
+      "layer",
+      "memo-citation-graph",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-26 09:16 CET | tick | project | memo-citation-graph STEP4 SHIPPED+CLOSED (multi-tick): synthesis-series-layer-map-2026-12-26.md (hub-layer map: 22 stems, 46 internal edges,"
+    }
+   ],
+   "hook_excerpt": "- **H-refresh-1:** if a future live graph run (memo-citation-graph.py --json)\n  shows synthesis-layer internal edges diverging >20% from the corrected\n  baseline (56 internal / 37 star / 19 m2m) WITHO"
+  },
+  {
+   "file": "synthesis-series-layer-map-2026-12-26.md",
+   "line": 94,
+   "memo_date": "2026-12-26",
+   "tokens": [
+    "h-outside-layer",
+    "layer",
+    "memo-source",
+    "non-synthesis",
+    "series",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1191,
+     "date": "2026-12-26",
+     "tokens": [
+      "layer",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-26 08:32 CET | tick | project | memo-citation-graph STEP1 SHIPPED (new multi-tick, menu-e): bin/memo-citation-graph.py maps memo->memo FILENAME citations - 176 nodes / 374 "
+    },
+    {
+     "line": 1193,
+     "date": "2026-12-26",
+     "tokens": [
+      "layer",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-26 09:01 CET | tick | project | memo-citation-graph STEP3 SHIPPED (multi-tick): all 8 orphans closed via cite-at-source GRAPH addenda (append-only, related-memo pairs chose"
+    },
+    {
+     "line": 1194,
+     "date": "2026-12-26",
+     "tokens": [
+      "layer",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-26 09:16 CET | tick | project | memo-citation-graph STEP4 SHIPPED+CLOSED (multi-tick): synthesis-series-layer-map-2026-12-26.md (hub-layer map: 22 stems, 46 internal edges,"
+    }
+   ],
+   "hook_excerpt": "- **H-outside-layer:** if any future non-synthesis memo pair forms an m2m\n  citation chain (like #23 -> #21+#22) that the index roster does NOT get an\n  addendum line for, the star convention has a si"
+  },
+  {
+   "file": "title-axis-census-2026-12-29.md",
+   "line": 88,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "axis",
+    "census",
+    "h53-1",
+    "title"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1392,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "title"
+     ],
+     "excerpt": "2026-12-29 14:16 CET | tick | project | title-axis-census SEEDED+STEP1 (menu-a): title field census at n=175 - F1 40/175 titles carry CVE id, ALL 25 cve-field/title mismatches fiel"
+    },
+    {
+     "line": 1359,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census"
+     ],
+     "excerpt": "2026-12-29 06:16 CET | tick | project | sector-country-matrix SEEDED+STEP1 (menu-a): sector x country matrix on live n=166 (state/sector-country-matrix-step1.json); axis bucketing "
+    },
+    {
+     "line": 1366,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census"
+     ],
+     "excerpt": "2026-12-29 07:46 CET | tick | project | ai-role-census SEEDED+STEP1 (menu-a): AI-mention census on live n=175 - 36/175 (20.6%) records mention AI; provisional classes ATTACK-TOOL 2"
+    }
+   ],
+   "hook_excerpt": "- **H53-1** (standing): title never fabricates a CVE — title_only stays 0 on every append\n  (no record whose title names a CVE absent from cve_ids). FALSIFIES if any future record\n  carries a title CV"
+  },
+  {
+   "file": "title-axis-census-2026-12-29.md",
+   "line": 92,
+   "memo_date": "2026-12-29",
+   "tokens": [
+    "axis",
+    "census",
+    "d-families",
+    "d1-only",
+    "entity-continuation",
+    "false-positive",
+    "h53-2",
+    "multi-angle",
+    "no-cve",
+    "re-coverage",
+    "step-2",
+    "title",
+    "title-similarity"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1392,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "step-2",
+      "title"
+     ],
+     "excerpt": "2026-12-29 14:16 CET | tick | project | title-axis-census SEEDED+STEP1 (menu-a): title field census at n=175 - F1 40/175 titles carry CVE id, ALL 25 cve-field/title mismatches fiel"
+    },
+    {
+     "line": 1359,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "step-2"
+     ],
+     "excerpt": "2026-12-29 06:16 CET | tick | project | sector-country-matrix SEEDED+STEP1 (menu-a): sector x country matrix on live n=166 (state/sector-country-matrix-step1.json); axis bucketing "
+    },
+    {
+     "line": 1366,
+     "date": "2026-12-29",
+     "tokens": [
+      "axis",
+      "census",
+      "step-2"
+     ],
+     "excerpt": "2026-12-29 07:46 CET | tick | project | ai-role-census SEEDED+STEP1 (menu-a): AI-mention census on live n=175 - 36/175 (20.6%) records mention AI; provisional classes ATTACK-TOOL 2"
+    }
+   ],
+   "hook_excerpt": "- **H53-2** (standing): title similarity without CVE sharing continues to mark continuity,\n  not duplication — on every append, new title-similarity families without shared CVEs\n  adjudicate to entity"
   },
   {
    "file": "tool-smoke-suite-2026-12-25.md",
@@ -5084,14 +9519,15 @@
      "excerpt": "2026-12-26 12:46 CET | tick | project | trio-executor-rehearsal-0101 STEP1 SHIPPED (new project, menu-e): live full-chain rehearsal of trio-executor.py 6 days before executor day -"
     },
     {
-     "line": 1168,
-     "date": "2026-12-25",
+     "line": 1281,
+     "date": "2026-12-27",
      "tokens": [
+      "0101",
       "kev-dec",
       "preflight",
       "trio"
      ],
-     "excerpt": "2026-12-25 16:46 CET | tick | project | falsification-calendar STEP2 SHIPPED (multi-tick): extended join in falsification-calendar.py - 3 watch-edge classes (source-memo / referenc"
+     "excerpt": "2026-12-27 15:32 CET | tick | verification | trio-0101 five-days-out re-verification SHIPPED (trio-preflight addendum-2): all three 2027-01-01 check commands re-run live rc0 on fre"
     }
    ],
    "hook_excerpt": "- If a KEV catalog correction REMOVES December entries before Jan 1 such\n  that the count drops below 51, the monotonicity argument in section 1 is\n  wrong and KEV-DEC reopens as genuinely open."
@@ -5135,14 +9571,15 @@
      "excerpt": "2026-12-26 12:46 CET | tick | project | trio-executor-rehearsal-0101 STEP1 SHIPPED (new project, menu-e): live full-chain rehearsal of trio-executor.py 6 days before executor day -"
     },
     {
-     "line": 1168,
-     "date": "2026-12-25",
+     "line": 1281,
+     "date": "2026-12-27",
      "tokens": [
+      "0101",
       "preflight",
       "sc-conc",
       "trio"
      ],
-     "excerpt": "2026-12-25 16:46 CET | tick | project | falsification-calendar STEP2 SHIPPED (multi-tick): extended join in falsification-calendar.py - 3 watch-edge classes (source-memo / referenc"
+     "excerpt": "2026-12-27 15:32 CET | tick | verification | trio-0101 five-days-out re-verification SHIPPED (trio-preflight addendum-2): all three 2027-01-01 check commands re-run live rc0 on fre"
     }
    ],
    "hook_excerpt": "- If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231,\n  the 7-day gap materially moved concentration — note the corpus-growth\n  confound in the resolution record."
@@ -5190,15 +9627,16 @@
      "excerpt": "2026-12-26 03:02 CET | tick | project | falsification-calendar STEP 3 SHIPPED + PROJECT CLOSED (multi-tick): FRR-RERUN coverage gap closed AT SOURCE - pinned the missing third trio"
     },
     {
-     "line": 1126,
-     "date": "2026-12-25",
+     "line": 1281,
+     "date": "2026-12-27",
      "tokens": [
-      "frr-rerun",
-      "frr-trend",
+      "0101",
+      "preflight",
+      "re-run",
       "svk-frr-backfill",
       "trio"
      ],
-     "excerpt": "2026-12-25 06:25 CET | tick | menu-e | trio-check-dryrun SEEDED+step1 SHIPPED (multi-tick): the 2027-01-01 registry window opens in 7 days; pre-verified all 4 due check commands dr"
+     "excerpt": "2026-12-27 15:32 CET | tick | verification | trio-0101 five-days-out re-verification SHIPPED (trio-preflight addendum-2): all three 2027-01-01 check commands re-run live rc0 on fre"
     }
    ],
    "hook_excerpt": "- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +\n  frr-trend) shows the December 2026 window still empty or unchanged after\n  the production fetcher has run, the \"December window ex"

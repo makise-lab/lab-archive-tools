@@ -1,20 +1,28 @@
 {
  "generated_from": "/home/makise/lab-archive/proposals",
- "n_nodes": 199,
- "n_edges": 488,
- "memo_edges": 297,
- "notebook_edges": 191,
+ "n_nodes": 256,
+ "n_edges": 613,
+ "memo_edges": 392,
+ "notebook_edges": 221,
  "hubs_top10": [
   {
    "dst": "synthesis-series-index-2026-12-18",
-   "cited_by": 16
+   "cited_by": 17
   },
   {
    "dst": "synthesis-physical-layer-of-cyber-2026-12-18",
-   "cited_by": 8
+   "cited_by": 9
+  },
+  {
+   "dst": "dup-decision-brief-2026-12-29",
+   "cited_by": 9
   },
   {
    "dst": "nordic-ci-comparison-2026-12-21",
+   "cited_by": 8
+  },
+  {
+   "dst": "dup-pair-merge-consolidated-2026-12-18",
    "cited_by": 8
   },
   {
@@ -22,32 +30,27 @@
    "cited_by": 8
   },
   {
+   "dst": "category-scope-2026-12-18",
+   "cited_by": 8
+  },
+  {
    "dst": "wind-coupling-test-2026-12-21",
+   "cited_by": 7
+  },
+  {
+   "dst": "trio-preflight-0101-2026-12-25",
    "cited_by": 7
   },
   {
    "dst": "synthesis-presence-efficacy-ladder-2026-12-25",
    "cited_by": 7
-  },
-  {
-   "dst": "dup-pair-merge-consolidated-2026-12-18",
-   "cited_by": 7
-  },
-  {
-   "dst": "category-scope-2026-12-18",
-   "cited_by": 7
-  },
-  {
-   "dst": "alarm-yield-census-2026-12-25",
-   "cited_by": 7
-  },
-  {
-   "dst": "trio-preflight-0101-2026-12-25",
-   "cited_by": 6
   }
  ],
- "orphans": [],
- "n_orphans": 0,
+ "orphans": [
+  "notebook-record-completeness-step2-2026-12-30",
+  "proposal-decay-census-closeout-2027-01-01"
+ ],
+ "n_orphans": 2,
  "dangling": [
   {
    "src": "memo:alarm-ledger-instrument-2026-12-25",
@@ -95,6 +98,16 @@
    "cls": "external-exists"
   },
   {
+   "src": "memo:decision-chain-prestage-step2-2027-01-01",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:decision-chain-prestage-step3-runbook-2027-01-01",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
    "src": "memo:drift-recurrence-census-2026-12-27",
    "tok": "lab-notebook.md",
    "cls": "external-exists"
@@ -112,6 +125,26 @@
   {
    "src": "memo:gate-fp-audit-2026-12-22",
    "tok": "2026-12-21_06-34-45.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "memo:hm-lesion-attribution-2026-12-31",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:hm-lesion-attribution-2026-12-31",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:lab-first-month-review-2026-12-31",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:ledger-burst-forensics-2026-12-28",
+   "tok": "ledger-5k-consolidation-review-checklist.md",
    "cls": "external-ref"
   },
   {
@@ -185,6 +218,26 @@
    "cls": "external-exists"
   },
   {
+   "src": "memo:notebook-self-census-2026-12-28",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:notebook-self-census-2026-12-28",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:notebook-self-census-2026-12-28",
+   "tok": "registry-drift-adjudication-2026-12-28.md",
+   "cls": "true-dangling-cand"
+  },
+  {
+   "src": "memo:notebook-self-census-2026-12-28",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
    "src": "memo:physical-layer-blindspot-census-2026-12-26",
    "tok": "lab-notebook.md",
    "cls": "external-exists"
@@ -211,6 +264,11 @@
   },
   {
    "src": "memo:shadow-fleet-actor-class-2026-12-26",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "memo:spacing-effect-lit-2027-01-01",
    "tok": "lab-notebook.md",
    "cls": "external-exists"
   },
@@ -280,6 +338,11 @@
    "cls": "external-exists"
   },
   {
+   "src": "memo:tick-activity-archaeology-2026-12-30",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
    "src": "memo:tick-telemetry-2026-12-22",
    "tok": "lab-notebook.md",
    "cls": "external-exists"
@@ -293,6 +356,11 @@
    "src": "memo:tool-inventory-audit-2026-12-24",
    "tok": "lab-notebook.md",
    "cls": "external-exists"
+  },
+  {
+   "src": "memo:trio-0101-executor-runbook-2026-12-30",
+   "tok": "2026-12-30.md",
+   "cls": "external-ref"
   },
   {
    "src": "notebook",
@@ -368,11 +436,61 @@
    "src": "notebook",
    "tok": "lab-notebook.md",
    "cls": "external-exists"
+  },
+  {
+   "src": "notebook",
+   "tok": "registry-drift-adjudication-2026-12-28.md",
+   "cls": "true-dangling-cand"
+  },
+  {
+   "src": "notebook",
+   "tok": "ledger-5k-consolidation-review-checklist.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "notebook",
+   "tok": "ledger-2mb-response-checklist.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "notebook",
+   "tok": "ledger-2mb-response-checklist.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "notebook",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
+  },
+  {
+   "src": "notebook",
+   "tok": "notebook-lifecycle-sidecar-coverage.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "notebook",
+   "tok": "sidecar-open-audit-2026-12-30.md",
+   "cls": "true-dangling-cand"
+  },
+  {
+   "src": "notebook",
+   "tok": "x.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "notebook",
+   "tok": "file.md",
+   "cls": "external-ref"
+  },
+  {
+   "src": "notebook",
+   "tok": "lab-notebook.md",
+   "cls": "external-exists"
   }
  ],
- "n_true_dangling": 0,
- "n_external_refs": 18,
- "n_external_exists": 46,
+ "n_true_dangling": 3,
+ "n_external_refs": 26,
+ "n_external_exists": 58,
  "ambiguous": [
   {
    "src": "memo:disproof-shape-audit-2026-12-27",
@@ -433,20 +551,47 @@
  ],
  "cycles": [
   [
+   "actor-role-typology-brief-2026-12-23",
+   "shadow-fleet-actor-class-2026-12-26",
+   "actor-role-typology-brief-2026-12-23"
+  ],
+  [
+   "shadow-fleet-actor-class-2026-12-26",
+   "subsea-cable-representation-2026-12-23",
+   "shadow-fleet-actor-class-2026-12-26"
+  ],
+  [
+   "shadow-fleet-actor-class-2026-12-26",
+   "category-scope-2026-12-18",
+   "shadow-fleet-actor-class-2026-12-26"
+  ],
+  [
+   "shadow-fleet-actor-class-2026-12-26",
    "category-scope-2026-12-18",
    "synthesis-physical-layer-of-cyber-2026-12-18",
-   "category-scope-2026-12-18"
+   "physical-layer-blindspot-census-2026-12-26",
+   "shadow-fleet-actor-class-2026-12-26"
   ],
   [
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
+   "baltic-ci-comparison-2026-12-21",
+   "baltic-ci-posture-2026-12-21",
+   "baltic-ci-comparison-2026-12-21"
   ],
   [
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-baltic-addendum-2026-12-21",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
+   "swedish-ci-exercise-posture-2026-12-21",
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-exercise-posture-2026-12-21"
+  ],
+  [
+   "link-rot-audit-2026-12-24",
+   "source-link-check-2026-12-17",
+   "link-rot-audit-2026-12-24"
+  ],
+  [
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-posture-2026-12-18"
   ],
   [
    "category-scope-2026-12-18",
@@ -457,52 +602,21 @@
    "category-scope-2026-12-18"
   ],
   [
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-posture-2026-12-18"
-  ],
-  [
-   "link-rot-audit-2026-12-24",
-   "source-link-check-2026-12-17",
-   "link-rot-audit-2026-12-24"
-  ],
-  [
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-exercise-posture-2026-12-21",
-   "swedish-ci-posture-2026-12-18"
-  ],
-  [
-   "baltic-ci-comparison-2026-12-21",
-   "baltic-ci-posture-2026-12-21",
-   "baltic-ci-comparison-2026-12-21"
-  ],
-  [
-   "category-scope-2026-12-18",
    "synthesis-physical-layer-of-cyber-2026-12-18",
    "physical-layer-blindspot-census-2026-12-26",
-   "shadow-fleet-actor-class-2026-12-26",
-   "category-scope-2026-12-18"
-  ],
-  [
-   "shadow-fleet-actor-class-2026-12-26",
-   "subsea-cable-representation-2026-12-23",
-   "shadow-fleet-actor-class-2026-12-26"
-  ],
-  [
-   "actor-role-typology-brief-2026-12-23",
-   "pending-decision-brief-2026-12-22",
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "shadow-fleet-actor-class-2026-12-26",
-   "actor-role-typology-brief-2026-12-23"
+   "synthesis-physical-layer-baltic-addendum-2026-12-21",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
   ],
   [
    "category-scope-2026-12-18",
    "synthesis-physical-layer-of-cyber-2026-12-18",
    "physical-layer-blindspot-census-2026-12-26",
    "category-scope-2026-12-18"
+  ],
+  [
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
   ],
   [
    "synthesis-physical-layer-of-cyber-2026-12-18",
@@ -510,9 +624,9 @@
    "synthesis-physical-layer-of-cyber-2026-12-18"
   ],
   [
-   "actor-role-typology-brief-2026-12-23",
-   "pending-decision-brief-2026-12-22",
-   "actor-role-typology-brief-2026-12-23"
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "category-scope-2026-12-18"
   ],
   [
    "pending-decision-brief-2026-12-22",
@@ -520,101 +634,19 @@
    "pending-decision-brief-2026-12-22"
   ],
   [
+   "actor-role-typology-brief-2026-12-23",
+   "pending-decision-brief-2026-12-22",
+   "actor-role-typology-brief-2026-12-23"
+  ],
+  [
    "alarm-yield-census-2026-12-25",
    "synthesis-presence-efficacy-ladder-2026-12-25",
    "alarm-yield-census-2026-12-25"
   ],
   [
-   "memo-link-sweep-2026-12-26",
-   "memo-citation-graph-2026-12-26",
-   "memo-link-sweep-2026-12-26"
-  ],
-  [
-   "eeg-legitimation-history-2026-12-27",
-   "hook-bundle-split-2026-12-27",
-   "eeg-legitimation-history-2026-12-27"
-  ],
-  [
-   "falsification-calendar-2026-12-25",
-   "falsification-calendar-2026-12-25"
-  ],
-  [
-   "falsification-runbook-12-23-2026-12-22",
-   "holiday-vacuity-audit-2026-12-23",
-   "falsification-runbook-12-23-2026-12-22"
-  ],
-  [
    "synthesis-series-index-2026-12-18",
-   "synthesis-ot-escalation-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-adoption-bypass-2026-12-25",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-instrument-trust-replication-2026-12-18",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-reactivation-persistence-2026-12-22",
-   "synthesis-series-index-2026-12-18",
-   "synthesis-reactivation-persistence-2026-12-22"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-content-addressed-memory-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-reactivation-persistence-2026-12-22",
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-reactivation-persistence-2026-12-22"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-designed-silence-2026-12-22",
-   "synthesis-hippocampal-map-simulator-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-designed-silence-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-designed-silence-2026-12-22",
+   "registry-watch-completion-2026-12-26",
    "synthesis-consolidation-memory-economy-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-fence-theorem-enforcement-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-delivery-chain-taxonomy-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-cipher-seams-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -624,13 +656,125 @@
   ],
   [
    "synthesis-series-index-2026-12-18",
+   "synthesis-cipher-seams-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-ot-escalation-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "berger-falsification-template-2026-12-30",
+   "enforcement-chain-synthesis-2026-12-29",
+   "synthesis-adoption-bypass-2026-12-25",
+   "synthesis-series-index-2026-12-18",
+   "berger-falsification-template-2026-12-30"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-designed-silence-2026-12-22",
+   "synthesis-hippocampal-map-simulator-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-designed-silence-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
    "synthesis-sweden-alarm-institution-loop-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "memo-link-sweep-2026-12-26",
+   "memo-citation-graph-2026-12-26",
+   "memo-link-sweep-2026-12-26"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-delivery-chain-taxonomy-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
    "synthesis-naming-folklore-drift-2026-12-18",
    "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "notebook-self-census-2026-12-28",
+   "notebook-self-census-2026-12-28"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-fence-theorem-enforcement-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-grandmother-cell-identity-2026-12-31",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-reactivation-persistence-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-reactivation-persistence-2026-12-22",
+   "synthesis-instrument-trust-replication-2026-12-18",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-content-addressed-memory-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-adoption-bypass-2026-12-25",
+   "synthesis-series-index-2026-12-18",
+   "synthesis-adoption-bypass-2026-12-25"
+  ],
+  [
+   "drift-recurrence-census-2026-12-27",
+   "drift-recurrence-census-2026-12-27"
+  ],
+  [
+   "eeg-legitimation-history-2026-12-27",
+   "hook-bundle-split-2026-12-27",
+   "eeg-legitimation-history-2026-12-27"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-adoption-bypass-2026-12-25",
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-adoption-bypass-2026-12-25"
+  ],
+  [
+   "enforcement-chain-synthesis-2026-12-29",
+   "synthesis-adoption-bypass-2026-12-25",
+   "synthesis-series-index-2026-12-18",
+   "enforcement-chain-synthesis-2026-12-29"
+  ],
+  [
+   "decision-package-2027-01-01",
+   "decision-package-2027-01-01"
+  ],
+  [
+   "falsification-calendar-2026-12-25",
+   "falsification-calendar-2026-12-25"
+  ],
+  [
+   "falsification-runbook-12-23-2026-12-22",
+   "holiday-vacuity-audit-2026-12-23",
+   "falsification-runbook-12-23-2026-12-22"
   ]
  ],
  "edges": [
@@ -680,6 +824,11 @@
    "tok": "synthesis-presence-efficacy-ladder-2026-12-25.md"
   },
   {
+   "src": "memo:arrival-latency-2026-12-29",
+   "dst": "actor-vocab-drift-2026-12-26",
+   "tok": "actor-vocab-drift-2026-12-26.md"
+  },
+  {
    "src": "memo:baltic-ci-comparison-2026-12-21",
    "dst": "baltic-ci-posture-2026-12-21",
    "tok": "baltic-ci-posture-2026-12-21.md"
@@ -698,6 +847,36 @@
    "src": "memo:baltic-ci-posture-2026-12-21",
    "dst": "baltic-ci-comparison-2026-12-21",
    "tok": "baltic-ci-comparison-2026-12-21.md"
+  },
+  {
+   "src": "memo:batch-decision-package-2027-01-01",
+   "dst": "ai-role-census-2026-12-29",
+   "tok": "ai-role-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:berger-falsification-template-2026-12-30",
+   "dst": "berger-replication-instrument-artifacts-2026-12-23",
+   "tok": "berger-replication-instrument-artifacts-2026-12-23.md"
+  },
+  {
+   "src": "memo:berger-falsification-template-2026-12-30",
+   "dst": "eeg-artifact-lineage-2026-12-29",
+   "tok": "eeg-artifact-lineage-2026-12-29.md"
+  },
+  {
+   "src": "memo:berger-falsification-template-2026-12-30",
+   "dst": "eeg-artifact-antecedent-synthesis-2026-12-27",
+   "tok": "eeg-artifact-antecedent-synthesis-2026-12-27.md"
+  },
+  {
+   "src": "memo:berger-falsification-template-2026-12-30",
+   "dst": "instrument-artifact-lineage-2026-12-27",
+   "tok": "instrument-artifact-lineage-2026-12-27.md"
+  },
+  {
+   "src": "memo:berger-falsification-template-2026-12-30",
+   "dst": "enforcement-chain-synthesis-2026-12-29",
+   "tok": "enforcement-chain-synthesis-2026-12-29.md"
   },
   {
    "src": "memo:berger-replication-history-2026-12-25",
@@ -755,6 +934,11 @@
    "tok": "ci-aggregate-sources-2026-12-23.md"
   },
   {
+   "src": "memo:consolidation-bridge-memo-2026-12-30",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
    "src": "memo:consolidation-synthesis-2026-12-25",
    "dst": "year-end-lab-retrospective-2026-12-24",
    "tok": "year-end-lab-retrospective-2026-12-24.md"
@@ -785,6 +969,11 @@
    "tok": "vocab-drift-quantification-2026-12-18.md"
   },
   {
+   "src": "memo:country-axis-census-2026-12-29",
+   "dst": "schema-drift-repair-map-2026-12-17",
+   "tok": "schema-drift-repair-map-2026-12-17.md"
+  },
+  {
    "src": "memo:coverage-inclusion-lag-2026-12-21",
    "dst": "cron-failure-taxonomy-2026-12-21",
    "tok": "cron-failure-taxonomy-2026-12-21.md"
@@ -798,6 +987,26 @@
    "src": "memo:dashboard-tier2-qa-results-2026-12-21",
    "dst": "dashboard-tier-definitions-2026-12-21",
    "tok": "dashboard-tier-definitions-2026-12-21.md"
+  },
+  {
+   "src": "memo:decision-chain-prestage-step2-2027-01-01",
+   "dst": "stable-record-ids-2026-12-18",
+   "tok": "stable-record-ids-2026-12-18.md"
+  },
+  {
+   "src": "memo:decision-chain-prestage-step2-2027-01-01",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
+   "src": "memo:decision-chain-prestage-step3-runbook-2027-01-01",
+   "dst": "decision-package-2027-01-01",
+   "tok": "decision-package-2027-01-01.md"
+  },
+  {
+   "src": "memo:decision-chain-prestage-step3-runbook-2027-01-01",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
   },
   {
    "src": "memo:decision-decay-2026-12-22",
@@ -820,6 +1029,31 @@
    "tok": "sector-axis-census-2026-12-22.md"
   },
   {
+   "src": "memo:decision-package-2027-01-01",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
+   "src": "memo:decision-package-2027-01-01",
+   "dst": "batch-decision-package-2027-01-01",
+   "tok": "batch-decision-package-2027-01-01.md"
+  },
+  {
+   "src": "memo:decision-package-2027-01-01",
+   "dst": "pattern-separation-decay-2027-01-01",
+   "tok": "pattern-separation-decay-2027-01-01.md"
+  },
+  {
+   "src": "memo:decision-package-2027-01-01",
+   "dst": "decision-package-2027-01-01",
+   "tok": "decision-package-2027-01-01.md"
+  },
+  {
+   "src": "memo:decision-package-2027-01-01",
+   "dst": "kev-flag-proposal-2026-12-18",
+   "tok": "kev-flag-proposal-2026-12-18.md"
+  },
+  {
    "src": "memo:decisions-page-refresh-2026-12-24",
    "dst": "subsea-cable-representation-2026-12-23",
    "tok": "subsea-cable-representation-2026-12-23.md"
@@ -833,6 +1067,21 @@
    "src": "memo:default-credential-longtail-2026-12-18",
    "dst": "swedish-ci-posture-2026-12-18",
    "tok": "swedish-ci-posture-2026-12-18.md"
+  },
+  {
+   "src": "memo:digest-1229-runbook-2026-12-28",
+   "dst": "actor-vocab-drift-2026-12-26",
+   "tok": "actor-vocab-drift-2026-12-26.md"
+  },
+  {
+   "src": "memo:digest-1229-runbook-2026-12-28",
+   "dst": "incident-temporal-structure-2026-12-27",
+   "tok": "incident-temporal-structure-2026-12-27.md"
+  },
+  {
+   "src": "memo:digest-1229-runbook-2026-12-28",
+   "dst": "supplier-clock-coupling-2026-12-27",
+   "tok": "supplier-clock-coupling-2026-12-27.md"
   },
   {
    "src": "memo:digest-source-format-pin-2026-12-21",
@@ -940,6 +1189,26 @@
    "tok": "alarm-yield:147"
   },
   {
+   "src": "memo:drift-recurrence-census-2026-12-27",
+   "dst": "drift-recurrence-census-2026-12-27",
+   "tok": "drift-recurrence-census-2026-12-27.md"
+  },
+  {
+   "src": "memo:dup-decision-brief-2026-12-29",
+   "dst": "dup-pair-merge-consolidated-2026-12-18",
+   "tok": "dup-pair-merge-consolidated-2026-12-18.md"
+  },
+  {
+   "src": "memo:dup-decision-brief-2026-12-29",
+   "dst": "source-topology-census-2026-12-22",
+   "tok": "source-topology-census-2026-12-22.md"
+  },
+  {
+   "src": "memo:dup-decision-brief-2026-12-29",
+   "dst": "dup-rescan-120-2026-12-25",
+   "tok": "dup-rescan-120-2026-12-25.md"
+  },
+  {
    "src": "memo:dup-pair-merge-consolidated-2026-12-18",
    "dst": "near-duplicate-analysis-2026-12-16",
    "tok": "near-duplicate-analysis-2026-12-16.md"
@@ -978,6 +1247,36 @@
    "src": "memo:ei-pre2024-backfill-2026-12-23",
    "dst": "nordic-ci-comparison-2026-12-21",
    "tok": "nordic-ci-comparison-2026-12-21.md"
+  },
+  {
+   "src": "memo:enforcement-chain-synthesis-2026-12-29",
+   "dst": "synthesis-interfaces-without-enforcement-2026-12-18",
+   "tok": "synthesis-interfaces-without-enforcement-2026-12-18.md"
+  },
+  {
+   "src": "memo:enforcement-chain-synthesis-2026-12-29",
+   "dst": "synthesis-adoption-bypass-2026-12-25",
+   "tok": "synthesis-adoption-bypass-2026-12-25.md"
+  },
+  {
+   "src": "memo:enforcement-chain-synthesis-2026-12-29",
+   "dst": "instrument-shape-audit-2026-12-27",
+   "tok": "instrument-shape-audit-2026-12-27.md"
+  },
+  {
+   "src": "memo:enforcement-chain-synthesis-2026-12-29",
+   "dst": "enforcement-layer-audit-2026-12-29",
+   "tok": "enforcement-layer-audit-2026-12-29.md"
+  },
+  {
+   "src": "memo:enforcement-layer-audit-2026-12-29",
+   "dst": "schema-drift-repair-map-2026-12-17",
+   "tok": "schema-drift-repair-map-2026-12-17.md"
+  },
+  {
+   "src": "memo:enforcement-layer-audit-2026-12-29",
+   "dst": "synthesis-interfaces-without-enforcement-2026-12-18",
+   "tok": "synthesis-interfaces-without-enforcement-2026-12-18.md"
   },
   {
    "src": "memo:falsification-calendar-2026-12-25",
@@ -1130,6 +1429,11 @@
    "tok": "trio-preflight-0101:57"
   },
   {
+   "src": "memo:korsakoff-attribution-2026-12-31",
+   "dst": "schema-drift-sector-countries-2026-12-17",
+   "tok": "schema-drift-sector-countries-2026-12-17.md"
+  },
+  {
    "src": "memo:ledger-census-build-wiring-2026-12-26",
    "dst": "alarm-ledger-instrument-2026-12-25",
    "tok": "alarm-ledger-instrument-2026-12-25.md"
@@ -1265,6 +1569,16 @@
    "tok": "notebook-append-guard-2026-12-24.md"
   },
   {
+   "src": "memo:notebook-self-census-2026-12-28",
+   "dst": "notebook-self-census-2026-12-28",
+   "tok": "notebook-self-census-2026-12-28.md"
+  },
+  {
+   "src": "memo:pattern-separation-decay-2027-01-01",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
    "src": "memo:pending-decision-brief-2026-12-22",
    "dst": "decision-decay-2026-12-22",
    "tok": "decision-decay-2026-12-22.md"
@@ -1355,6 +1669,21 @@
    "tok": "category-scope-2026-12-18.md"
   },
   {
+   "src": "memo:physical-layer-cyber-memo-2026-12-29",
+   "dst": "synthesis-physical-layer-of-cyber-2026-12-18",
+   "tok": "synthesis-physical-layer-of-cyber-2026-12-18.md"
+  },
+  {
+   "src": "memo:physical-layer-cyber-memo-2026-12-29",
+   "dst": "category-scope-2026-12-18",
+   "tok": "category-scope-2026-12-18.md"
+  },
+  {
+   "src": "memo:physical-layer-cyber-memo-2026-12-29",
+   "dst": "baltic-ci-comparison-2026-12-21",
+   "tok": "baltic-ci-comparison-2026-12-21.md"
+  },
+  {
    "src": "memo:physical-layer-synthesis-2026-12-26",
    "dst": "synthesis-physical-layer-of-cyber-2026-12-18",
    "tok": "synthesis-physical-layer-of-cyber-2026-12-18.md"
@@ -1398,6 +1727,11 @@
    "src": "memo:prediction-ledger-retrospective-2026-12-25",
    "dst": "consolidation-synthesis-2026-12-25",
    "tok": "consolidation-synthesis-2026-12-25.md"
+  },
+  {
+   "src": "memo:quartet-adjudication-rubric-2026-12-31",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
   },
   {
    "src": "memo:quintuple-preflight-2026-12-23",
@@ -1558,6 +1892,21 @@
    "src": "memo:shape-classifier-v2-2026-12-27",
    "dst": "wind-coupling-test-2026-12-21",
    "tok": "wind-coupling-test:141"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "registry-watch-completion-2026-12-26",
+   "tok": "registry-watch:69"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "dead-link-vantage-classification-2026-12-26",
+   "tok": "dead-link-vantage:30"
+  },
+  {
+   "src": "memo:shape-classifier-v2-2026-12-27",
+   "dst": "registry-watch-completion-2026-12-26",
+   "tok": "registry-watch:69"
   },
   {
    "src": "memo:source-link-check-2026-12-17",
@@ -1753,6 +2102,21 @@
    "src": "memo:synthesis-fence-theorem-enforcement-2026-12-22",
    "dst": "synthesis-series-index-2026-12-18",
    "tok": "synthesis-series-index-2026-12-18.md"
+  },
+  {
+   "src": "memo:synthesis-grandmother-cell-identity-2026-12-31",
+   "dst": "synthesis-series-index-2026-12-18",
+   "tok": "synthesis-series-index-2026-12-18.md"
+  },
+  {
+   "src": "memo:synthesis-grandmother-cell-identity-2026-12-31",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-grandmother-cell-identity-2026-12-31",
+   "dst": "dup-rescan-120-2026-12-25",
+   "tok": "dup-rescan-120-2026-12-25.md"
   },
   {
    "src": "memo:synthesis-hippocampal-map-simulator-2026-12-19",
@@ -2035,6 +2399,236 @@
    "tok": "instrument-artifact-lineage-2026-12-27.md"
   },
   {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "physical-layer-cyber-synthesis-2026-12-27",
+   "tok": "physical-layer-cyber-synthesis-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "enforcement-chain-synthesis-2026-12-27",
+   "tok": "enforcement-chain-synthesis-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "eeg-artifact-antecedent-synthesis-2026-12-27",
+   "tok": "eeg-artifact-antecedent-synthesis-2026-12-27.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "exercise-lineage-detection-gaps-2026-12-28",
+   "tok": "exercise-lineage-detection-gaps-2026-12-28.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "notebook-self-census-2026-12-28",
+   "tok": "notebook-self-census-2026-12-28.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "ledger-burst-forensics-2026-12-28",
+   "tok": "ledger-burst-forensics-2026-12-28.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "event-horizon-watch-2026-12-28",
+   "tok": "event-horizon-watch-2026-12-28.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "consolidation-analogy-2026-12-28",
+   "tok": "consolidation-analogy-2026-12-28.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "nrsb-posture-mapping-2026-12-29",
+   "tok": "nrsb-posture-mapping-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "eeg-artifact-lineage-2026-12-29",
+   "tok": "eeg-artifact-lineage-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "national-exercise-cadence-2026-12-29",
+   "tok": "national-exercise-cadence-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "sector-country-matrix-2026-12-29",
+   "tok": "sector-country-matrix-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "drift-trajectory-archaeology-2026-12-29",
+   "tok": "drift-trajectory-archaeology-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "ai-role-census-2026-12-29",
+   "tok": "ai-role-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "kev-corpus-latency-2026-12-29",
+   "tok": "kev-corpus-latency-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "physical-layer-cyber-memo-2026-12-29",
+   "tok": "physical-layer-cyber-memo-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "country-axis-census-2026-12-29",
+   "tok": "country-axis-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "kev-fanout-census-2026-12-29",
+   "tok": "kev-fanout-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "category-axis-census-2026-12-29",
+   "tok": "category-axis-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "date-axis-census-2026-12-29",
+   "tok": "date-axis-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "enforcement-layer-audit-2026-12-29",
+   "tok": "enforcement-layer-audit-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "title-axis-census-2026-12-29",
+   "tok": "title-axis-census-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "enforcement-chain-synthesis-2026-12-29",
+   "tok": "enforcement-chain-synthesis-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "berger-falsification-template-2026-12-30",
+   "tok": "berger-falsification-template-2026-12-30.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "consolidation-bridge-memo-2026-12-30",
+   "tok": "consolidation-bridge-memo-2026-12-30.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "readout-cessation-synthesis-2026-12-30",
+   "tok": "readout-cessation-synthesis-2026-12-30.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "tick-activity-archaeology-2026-12-30",
+   "tok": "tick-activity-archaeology-2026-12-30.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "replication-gap-memo-2026-12-30",
+   "tok": "replication-gap-memo-2026-12-30.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "corpus-december-close-2026-12-31",
+   "tok": "corpus-december-close-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "lashley-distributed-memory-2026-12-31",
+   "tok": "lashley-distributed-memory-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "hm-lesion-attribution-2026-12-31",
+   "tok": "hm-lesion-attribution-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "korsakoff-attribution-2026-12-31",
+   "tok": "korsakoff-attribution-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "adult-neurogenesis-controversy-2026-12-31",
+   "tok": "adult-neurogenesis-controversy-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "quartet-adjudication-rubric-2026-12-31",
+   "tok": "quartet-adjudication-rubric-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "lab-first-month-review-2026-12-31",
+   "tok": "lab-first-month-review-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "synthesis-grandmother-cell-identity-2026-12-31",
+   "tok": "synthesis-grandmother-cell-identity-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "cell-assembly-identity-2026-12-31",
+   "tok": "cell-assembly-identity-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "municipal-beredskap-law-2026-12-31",
+   "tok": "municipal-beredskap-law-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "tulving-episodic-semantic-2026-12-31",
+   "tok": "tulving-episodic-semantic-2026-12-31.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "spatial-scaffold-2027-01-01",
+   "tok": "spatial-scaffold-2027-01-01.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "pattern-separation-decay-2027-01-01",
+   "tok": "pattern-separation-decay-2027-01-01.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "ebbinghaus-savings-decay-2027-01-01",
+   "tok": "ebbinghaus-savings-decay-2027-01-01.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "spacing-effect-lit-2027-01-01",
+   "tok": "spacing-effect-lit-2027-01-01.md"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "registry-watch-completion-2026-12-26",
+   "tok": "registry-watch:69"
+  },
+  {
+   "src": "memo:synthesis-series-index-2026-12-18",
+   "dst": "dead-link-vantage-classification-2026-12-26",
+   "tok": "dead-link-vantage:30"
+  },
+  {
    "src": "memo:synthesis-series-layer-map-2026-12-26",
    "dst": "synthesis-series-index-2026-12-18",
    "tok": "synthesis-series-index-2026-12-18.md"
@@ -2090,9 +2684,34 @@
    "tok": "synthesis-series-index-2026-12-18.md"
   },
   {
+   "src": "memo:tick-activity-archaeology-2026-12-30",
+   "dst": "actor-vocab-drift-2026-12-22",
+   "tok": "actor-vocab-drift-2026-12-22.md"
+  },
+  {
    "src": "memo:title-anchor-layer-2026-12-18",
    "dst": "dup-scan-2026-12-17",
    "tok": "dup-scan-2026-12-17.md"
+  },
+  {
+   "src": "memo:trio-0101-executor-runbook-2026-12-30",
+   "dst": "new-year-trio-plan-2026-12-23",
+   "tok": "new-year-trio-plan-2026-12-23.md"
+  },
+  {
+   "src": "memo:trio-0101-executor-runbook-2026-12-30",
+   "dst": "trio-check-rehearsal-2026-12-23",
+   "tok": "trio-check-rehearsal-2026-12-23.md"
+  },
+  {
+   "src": "memo:trio-0101-executor-runbook-2026-12-30",
+   "dst": "trio-preflight-0101-2026-12-25",
+   "tok": "trio-preflight-0101-2026-12-25.md"
+  },
+  {
+   "src": "memo:trio-0101-executor-runbook-2026-12-30",
+   "dst": "trio-check-dryrun-2026-12-25",
+   "tok": "trio-check-dryrun-2026-12-25.md"
   },
   {
    "src": "memo:trio-check-rehearsal-2026-12-23",
@@ -2971,6 +3590,131 @@
   },
   {
    "src": "notebook",
+   "dst": "instrument-artifact-lineage-2026-12-27",
+   "tok": "instrument-artifact-lineage-2026-12-27.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "event-horizon-watch-2026-12-28",
+   "tok": "event-horizon-watch-2026-12-28.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "consolidation-analogy-2026-12-28",
+   "tok": "consolidation-analogy-2026-12-28.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "digest-1229-runbook-2026-12-28",
+   "tok": "digest-1229-runbook-2026-12-28.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "actor-roster-reclass-2026-12-28",
+   "tok": "actor-roster-reclass-2026-12-28.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "arrival-latency-2026-12-29",
+   "tok": "arrival-latency-2026-12-29.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "nrsb-posture-mapping-2026-12-29",
+   "tok": "nrsb-posture-mapping-2026-12-29.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "drift-trajectory-archaeology-2026-12-29",
+   "tok": "drift-trajectory-archaeology-2026-12-29.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "kev-corpus-latency-2026-12-29",
+   "tok": "kev-corpus-latency-2026-12-29.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "dup-decision-brief-2026-12-29",
+   "tok": "dup-decision-brief-2026-12-29.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "sector-country-matrix-2026-12-29",
+   "tok": "sector-country-matrix-2026-12-29.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "trio-0101-executor-runbook-2026-12-30",
+   "tok": "trio-0101-executor-runbook-2026-12-30.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "year-end-corpus-retro-2026-12-30",
+   "tok": "year-end-corpus-retro-2026-12-30.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "berger-falsification-template-2026-12-30",
+   "tok": "berger-falsification-template-2026-12-30.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "consolidation-bridge-memo-2026-12-30",
+   "tok": "consolidation-bridge-memo-2026-12-30.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "readout-cessation-synthesis-2026-12-30",
+   "tok": "readout-cessation-synthesis-2026-12-30.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "trio-0101-preflight-2026-12-30",
+   "tok": "trio-0101-preflight-2026-12-30.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "batch-decision-package-2027-01-01",
+   "tok": "batch-decision-package-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "spatial-scaffold-2027-01-01",
+   "tok": "spatial-scaffold-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "url-delimiter-census-2027-01-01",
+   "tok": "url-delimiter-census-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "decision-package-2027-01-01",
+   "tok": "decision-package-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "decision-chain-prestage-step2-2027-01-01",
+   "tok": "decision-chain-prestage-step2-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "decision-chain-prestage-step3-runbook-2027-01-01",
+   "tok": "decision-chain-prestage-step3-runbook-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "ebbinghaus-savings-decay-2027-01-01",
+   "tok": "ebbinghaus-savings-decay-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "spacing-effect-lit-2027-01-01",
+   "tok": "spacing-effect-lit-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
    "dst": "handoff-reconstruction-test-2026-12-24",
    "tok": "handoff-reconstruction-test:56"
   },
@@ -3073,6 +3817,31 @@
    "src": "notebook",
    "dst": "registry-watch-completion-2026-12-26",
    "tok": "registry-watch-completion:69"
+  },
+  {
+   "src": "notebook",
+   "dst": "dead-link-vantage-classification-2026-12-26",
+   "tok": "dead-link-vantage:30"
+  },
+  {
+   "src": "notebook",
+   "dst": "registry-watch-completion-2026-12-26",
+   "tok": "registry-watch:69"
+  },
+  {
+   "src": "notebook",
+   "dst": "registry-watch-completion-2026-12-26",
+   "tok": "registry-watch:69"
+  },
+  {
+   "src": "notebook",
+   "dst": "ledger-burst-forensics-2026-12-28",
+   "tok": "ledger-burst-forensics:72"
+  },
+  {
+   "src": "notebook",
+   "dst": "source-topology-census-2026-12-22",
+   "tok": "source-topology-census:48"
   }
  ]
 }
