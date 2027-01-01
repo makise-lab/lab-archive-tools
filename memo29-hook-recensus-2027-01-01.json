@@ -1,0 +1,27 @@
+{
+  "project": "memo29-hook-recensus",
+  "step": "1 - adjudicate 12:48 catch against H29-1 FIRED condition",
+  "adjudicated_at": "2027-01-01T13:3x CET",
+  "trigger": "The 12:48 tick recorded 'caught+fixed real dangling ref (trio runbook :245 date typo)' via the new reference-resolution.py gate but never adjudicated it against memo#29 H29-1's firing condition (hook anchor clause: 'any new notebook artifact line must be adjudicated against this table within the same tick'). Neither the 12:48 nor 13:0x tick did.",
+  "instance_adjudicated": {
+    "when": "2027-01-01 12:48 CET",
+    "what": "reference-resolution.py (shipped+wire-candidate this tick) caught a genuine dangling reference: date typo at proposals/trio-0101-executor-runbook-2026-12-30.md :245; .bak retained (append-only honored)",
+    "class": "REFERENCE-RESOLUTION",
+    "census_precedent": "class n=12 (reference-resolution artifacts, GATE-ABSENT at the time - 'lint not yet built'); now the lint EXISTS and is build-wired non-fatal"
+  },
+  "h29_1_verdict": {
+    "claim": "the standing gate stack detects <=25% of instrument-artifact classes unaided",
+    "firing_condition": "FIRED if a future artifact instance of a SECOND class is caught by a standing gate unaided (2/6 = 33% > 25%)",
+    "verdict": "FIRED",
+    "reasoning": "The 12:48 catch is a genuine instance of the SECOND GATEABLE-NOW class (REFERENCE-RESOLUTION) caught by a gate that is standing as of the 12:48 build (wired non-fatal into build-archive.py, build rc0). Standing-gate-caught class share moves 1/6 (17%) -> 2/6 (33%) > 25%. The <=25% claim no longer describes the gate stack.",
+    "caveat_C1": "The catch happened during the gate's own birth-dogfood (minutes after construction, at/around wiring). Nearest census precedent n=8 was adjudicated GATE-ABSENT-at-time ('an instrument born FROM this artifact class'). Distinction recorded: H29-1's claim is about the STANDING gate stack's detection share and its firing clause names future instances caught by a standing gate; the reference-resolution gate IS standing now, and the catch demonstrates its capability. The birth-ritual caveat is recorded but does not rescue the <=25% claim, which is evaluated against the current stack.",
+    "caveat_C2": "The second catch occurred precisely because the lab instrumented the class - a live demonstration of memo#29 F2 ('gates follow instrumentation follows observation'). The falsification of H29-1 confirms the memo's causal-order finding rather than weakening it."
+  },
+  "h29_2_verdict": {
+    "claim": "resistance claim (F3): INSTRUMENT-VS-REALITY and DETECTOR-BLIND-SPOT structurally resist gating",
+    "verdict": "SURVIVES",
+    "reasoning": "No new instance of either resisting class has been caught by a standing gate that existed at its time since the 12-27 pin. H29-2 stays adjudicated-not-fired for now; it rides the next such instance."
+  },
+  "section_composite": "FIRED-PARTIAL (H29-1 died, H29-2 survives) per memo#26 clause 2 - verdict note must state which hook died.",
+  "consequence": "memo#29 F1 figure requires an append-only addendum: gate coverage of the lab's own failure domain moved 1/6 -> 2/6 within ~5 days of the gateable-now-wiring project (12:34-13:0x). The project materially moved the number it targeted."
+}

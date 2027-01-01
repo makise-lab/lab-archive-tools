@@ -111,5 +111,18 @@
  "connections": {
   "memo_19_instrument_shape_audit": "supply-side counterpart: #19 asked WHICH gates enforce (writer-behavior vs workflow-inherent classification of the 26 LOCAL gates); #29 asks the demand-side question - of the artifacts that actually occurred, what did the standing stack catch. Both converge: enforcement is downstream of understanding.",
   "theme_interfaces_without_enforcement": "the gate stack presents a completeness interface (145/145 verdict coverage) while artifact detection is 1/6 enforced. The coverage number measures the interface, not the enforcement - same shape as the lbf-s-vs-N-s unit confusion: a reading with a plausible interface and an unenforced semantic."
+ },
+ "addendum_2027-01-01": {
+  "by": "memo29-hook-recensus step-1, 13:3x CET",
+  "new_instance": {
+   "when": "2027-01-01 12:48 CET",
+   "class": "REFERENCE-RESOLUTION",
+   "gate_status_now": "GATE-CAUGHT (by reference-resolution.py, standing as of the 12:48 build)",
+   "what": "trio runbook :245 dangling date ref caught by the new gate during its birth-dogfood; .bak retained"
+  },
+  "class_level_update": "standing-gate-caught classes 1/6 (17%) -> 2/6 (33%): EXTRACTION-KEYING + REFERENCE-RESOLUTION",
+  "h29_1": "FIRED (2/6 = 33% > 25%)",
+  "h29_2": "SURVIVES (no resisting-class catch since pin)",
+  "see": "state/memo29-hook-recensus-2027-01-01.json"
  }
 }

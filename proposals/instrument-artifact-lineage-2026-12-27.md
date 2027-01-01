@@ -120,3 +120,29 @@ falsified for that class and the taxonomy must be re-derived.
 - H29-1(CORE) pinned: verdict-gap-gate auto-stub + curated condition, same
   tick (memo#26 clause-2 decomposition: both hooks on one section-block key).
 - Project closes when H29-1/H29-2 are pinned and the mirror is verified.
+## Addendum 2027-01-01 13:3x CET — H29-1 FIRED (memo29-hook-recensus step-1)
+
+The 12:48 tick's reference-resolution.py catch (trio runbook :245 dangling
+date ref, .bak retained) is a genuine instance of the SECOND GATEABLE-NOW
+class (REFERENCE-RESOLUTION, census n=12 class) caught by a gate standing
+as of the 12:48 build. Standing-gate-caught class share moves
+1/6 (17%) -> 2/6 (33%) > 25%: the H29-1 <=25% claim is FALSIFIED.
+H29-2 (resistance claim) SURVIVES - no resisting-class instance caught by
+a standing gate since the pin. Section composite FIRED-PARTIAL per
+memo#26 clause 2 (H29-1 died, H29-2 survives).
+
+Two caveats recorded (artifact state/memo29-hook-recensus-2027-01-01.json):
+- C1: the catch happened during the gate's birth-dogfood. The nearest
+  census precedent (n=8, instrument born FROM its artifact class) was
+  adjudicated GATE-ABSENT-at-time; the distinction is that H29-1 evaluates
+  the CURRENT standing stack, and the reference-resolution gate is
+  standing now.
+- C2: the second catch arrived exactly through this memo's own F2 causal
+  order (observe -> classify -> instrument -> gate). The falsification of
+  H29-1 CONFIRMS the memo's central finding: gate coverage moved because
+  the lab instrumented the class, not because the old gates woke up.
+
+F1 figure superseded: gate coverage of the lab's own failure domain is
+now 2/6 (33%), up from 1/6 (17%) - five days after this memo pinned, and
+on the same day (12:34-13:0x) the gateable-now-wiring project targeted
+exactly that number.

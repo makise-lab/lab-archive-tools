@@ -1,0 +1,128 @@
+{
+ "project": "instrument-artifact-lineage",
+ "step": "2 - detectability analysis",
+ "adjudicated_at": "2026-12-27T12:5x CET",
+ "method": "three-way gate-status adjudication per instance AT TIME OF INSTANCE (GATE-CAUGHT: standing gate caught unaided; GATE-BLIND: gate ran but structurally missed the class; GATE-ABSENT: no gate for the class existed). Class-level gateability taxonomy assigned per failure class.",
+ "instances": [
+  {
+   "n": 1,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "no gate for auth-header construction existed; artifact born inside the redaction layer itself; ords self-check convention followed"
+  },
+  {
+   "n": 2,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "no pin-boundary scope gate existed; pre-pin exclusion hand-enforced via falsification runbook"
+  },
+  {
+   "n": 3,
+   "gate_status": "GATE-BLIND",
+   "rationale": "notebook-lint ran but its extra-pipe class structurally absorbed 2-records-on-1-line concats; detector blind to the class it should have caught"
+  },
+  {
+   "n": 4,
+   "gate_status": "GATE-BLIND",
+   "rationale": "dedup rule ran but same-date scope structurally missed cross-day re-coverage pairs {35,53} {78,91}"
+  },
+  {
+   "n": 5,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "ad-hoc probe misread (regex matched commented .env line); no standing gate for probe validation"
+  },
+  {
+   "n": 6,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "no literal-escape gate; 12 backslash-n artifacts found by ad-hoc writer forensics"
+  },
+  {
+   "n": 7,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "ad-hoc fleet smoke; 404-vs-legal-wall discrimination not gated"
+  },
+  {
+   "n": 8,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "no truncation gate at the time; found by shape-classify TRUNCATED-CONDITION detector - an instrument born FROM this artifact class"
+  },
+  {
+   "n": 9,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "hand adjudication (memo#27 F1/F2); no shape-precision gate existed"
+  },
+  {
+   "n": 10,
+   "gate_status": "GATE-CAUGHT",
+   "rationale": "memo-ship-verdict-gap-gate caught the verdict-less inventory item unaided - the ONLY standing-gate catch in the census"
+  },
+  {
+   "n": 11,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "nested sub-deadline FP hand-adjudicated (hook-lifecycle step1); deadline-semantics not gated"
+  },
+  {
+   "n": 12,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "reference-resolution artifacts hand-adjudicated (extraction-fp-audit 35% FP); reference-resolution lint not yet built"
+  },
+  {
+   "n": 13,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "bulk-propagated F1 DD label caught by GT regression battery (ad-hoc at the time)"
+  },
+  {
+   "n": 14,
+   "gate_status": "GATE-ABSENT",
+   "rationale": "truncated state.json read observed live; atomic-write convention followed afterward - convention, not gate"
+  }
+ ],
+ "instance_counts": {
+  "GATE-CAUGHT": 1,
+  "GATE-BLIND": 2,
+  "GATE-ABSENT": 11
+ },
+ "class_level": {
+  "classes_total": 6,
+  "classes_ever_gate_caught": [
+   "EXTRACTION-KEYING (via n=10, memo-ship-verdict-gap-gate)"
+  ],
+  "classes_gate_caught_count": 1,
+  "gate_caught_class_share": "1/6 = 17% <= 25% (H29-1 antecedent holds at pin time)",
+  "gate_blind_concentration": "both GATE-BLIND instances (n=3,n=4) are of class DETECTOR-BLIND-SPOT - tautological but noted: the class is DEFINED by gate blindness"
+ },
+ "gateability_taxonomy": {
+  "GATEABLE-NOW": [
+   "EXTRACTION-KEYING: shape-classify.py regression battery (39/39 GT) + truncation detector + verdict-gap-gate completeness all exist now; all 4 instances predate or coincide with these instruments",
+   "WRITER-PATH: atomic-write convention (tmp+rename) is standing practice since 12-22; residual gap = notebook-lint literal-escape check for the backslash-n class",
+   "REFERENCE-RESOLUTION: reference-resolution lint is scriptable (clock-time-vs-line-ref disambiguation, cross-file shorthand expansion); extraction-fp-audit instrument is the seed"
+  ],
+  "PARTIAL": [
+   "SCOPE-DEADLINE: deadline arithmetic (UTC-vs-local, nested deadlines) is mechanically checkable - 12-16 failure mode and n=11 are exactly this; registry-recheck now gates the falsification window; residual: semantic 'what counts as post-pin' resists full automation"
+  ],
+  "RESISTS": [
+   "INSTRUMENT-VS-REALITY (3 instances): the instrument lies about reality (masked literal read as broken token, regex matching a comment, 404 read as dead link); gating requires INDEPENDENT cross-check of the instrument (ord self-check, legal-wall discrimination) - adversarial self-testing, not a standing gate",
+   "DETECTOR-BLIND-SPOT (2 instances): a blind spot is invisible to its own detector by definition; only external reconciliation finds them (12-27 prefix-scan repair is the template) - periodic detector-vs-source reconciliation, not gating"
+  ],
+  "summary": "3/6 gateable-now, 1/6 partial, 2/6 (33%) structurally resist gating"
+ },
+ "survivorship_bias_finding": {
+  "question": "is MANUAL detection survivorship bias? (step-1 plan question)",
+  "answer": "PARTIALLY YES, DIRECTION FAVORS GATES AT INSTANCE LEVEL, BUT THE CLASS-LEVEL CLAIM IS ROBUST. Gate-caught artifacts self-document (the alarm emits notebook text); incidental manual finds require deliberate recording - so the recorded MANUAL share (9/14) over-represents observation relative to a world where every artifact is documented. HOWEVER gate visibility is a property of the GATE, not of the record: a class counts as gate-caught iff a standing gate can see it, independent of how many instances were documented. Only 1/6 classes has ever been gate-caught; no documentation bias can manufacture a second. Falsification of H29-1 requires evidence of a second class caught by a standing gate - which is exactly what future ticks would observe."
+ },
+ "connections": {
+  "memo_19_instrument_shape_audit": "supply-side counterpart: #19 asked WHICH gates enforce (writer-behavior vs workflow-inherent classification of the 26 LOCAL gates); #29 asks the demand-side question - of the artifacts that actually occurred, what did the standing stack catch. Both converge: enforcement is downstream of understanding.",
+  "theme_interfaces_without_enforcement": "the gate stack presents a completeness interface (145/145 verdict coverage) while artifact detection is 1/6 enforced. The coverage number measures the interface, not the enforcement - same shape as the lbf-s-vs-N-s unit confusion: a reading with a plausible interface and an unenforced semantic."
+ },
+ "addendum_2027-01-01": {
+  "by": "memo29-hook-recensus step-1, 13:3x CET",
+  "new_instance": {
+   "when": "2027-01-01 12:48 CET",
+   "class": "REFERENCE-RESOLUTION",
+   "gate_status_now": "GATE-CAUGHT (by reference-resolution.py, standing as of the 12:48 build)",
+   "what": "trio runbook :245 dangling date ref caught by the new gate during its birth-dogfood; .bak retained"
+  },
+  "class_level_update": "standing-gate-caught classes 1/6 (17%) -> 2/6 (33%): EXTRACTION-KEYING + REFERENCE-RESOLUTION",
+  "h29_1": "FIRED (2/6 = 33% > 25%)",
+  "h29_2": "SURVIVES (no resisting-class catch since pin)",
+  "see": "state/memo29-hook-recensus-2027-01-01.json"
+ }
+}
