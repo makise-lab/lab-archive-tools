@@ -2126,6 +2126,38 @@ def main():
     except Exception as _ewg:
         print('gated-work: WARN %s' % _ewg)
         _alarm_ledger('gated-work', 'WARN', 'gated-work: WARN %s' % _ewg)
+    # calendar-coverage-audit gate (wired 2027-01-01 13:3x CET tick,
+    # calendar-coverage-audit project step 2): cross-checks every date-gated
+    # PENDING hook against state/q1-gated-work-calendar-2027-01-01.json, so a
+    # dated commitment living only in proposal prose can never be lost (the
+    # 12-28 residual-trigger-audit failure class). rc1 = unmapped date-gated
+    # hook (WARN, never fails a build); rc0 = quiet; rc2 = tool error.
+    # Runtime ~0.1 s. Non-fatal.
+    try:
+        import subprocess as _sca, sys as _syc
+        _sc = _sca.run([_syc.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'calendar-coverage-audit.py')],
+                       capture_output=True, text=True, timeout=60)
+        _scl = ((_sc.stdout or '').strip().splitlines() or [])
+        _scl = next((l for l in _scl
+                     if l.startswith('calendar-coverage-audit:')),
+                    'calendar-coverage-audit: <no output>')
+        if _sc.returncode == 0:
+            print(_scl)
+            _alarm_ledger('calendar-coverage-audit', 'OK', _scl)
+        elif _sc.returncode == 1:
+            print(_scl)
+            _alarm_ledger('calendar-coverage-audit', 'WARN',
+                          _scl + ' | gaps: see bin/calendar-coverage-audit.py')
+        else:
+            _scl = 'calendar-coverage-audit: WARN rc=%d' % _sc.returncode
+            print(_scl)
+            _alarm_ledger('calendar-coverage-audit', 'WARN', _scl)
+    except Exception as _eca:
+        print('calendar-coverage-audit: WARN %s' % _eca)
+        _alarm_ledger('calendar-coverage-audit', 'WARN',
+                      'calendar-coverage-audit: WARN %s' % _eca)
     # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
     # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
     # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).

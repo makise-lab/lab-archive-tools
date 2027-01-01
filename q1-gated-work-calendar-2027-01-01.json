@@ -4,12 +4,6 @@
  "purpose": "Single dated view of all date-gated lab commitments so no tick loses one across state surfaces (state.json active_projects/idea_backlog, prediction registry, memo hooks).",
  "date_gated": [
   {
-   "due": "~2027-01-02",
-   "item": "H73-3 adjudication window opens (>=3 gated builds with proposal-decay gate live)",
-   "source": "memo#73 hook :75 PENDING; proposals/ebbinghaus-savings-decay-2027-01-01.md",
-   "action": "re-run build gate count; if >=3 adjudicate repetition-slow-fade, flip hook"
-  },
-  {
    "due": "2027-01-04",
    "item": "R1C-RECHECK",
    "source": "prediction registry (due 01-04); r1c-recheck-preflight project ACTIVE date-gated",
@@ -44,6 +38,12 @@
    "item": "NORD-DK-AAR",
    "source": "prediction registry (manual)",
    "action": "manual web survey Energinet/Energistyrelsen/Brs for >=1 published exercise/assessment doc"
+  },
+  {
+   "due": "2027-01-31",
+   "item": "H56-3-BARRENNESS",
+   "source": "consolidation-bridge-memo-2026-12-30.md:118 (hook surface; missed by the 10:31 calendar build, which drew from registry+backlog, not hooks)",
+   "action": "end of 2027-01 window: count retro/archaeology memos that produced a fast-lane instrument change (gate/prompt-pin/build-wiring traced to a slow-lane finding); if zero, retire H56-3 framing for barrenness (instance 1 = 12-30 retro->weekday-gate pair)"
   }
  ],
  "event_gated": [
@@ -75,6 +75,14 @@
   "trio KEV-DEC/FRR-RERUN/SC-CONC executed+flipped 01-01 08:04",
   "ebbinghaus-savings-decay closed 01-01 10:04 (H73-3 residual above)",
   "proposal-decay-census closed 01-01 09:16",
-  "backlog-reconciliation closed 01-01 10:17"
- ]
+  "backlog-reconciliation closed 01-01 10:17",
+  {
+   "due": "~2027-01-02",
+   "item": "H73-3 adjudication window opens (>=3 gated builds with proposal-decay gate live)",
+   "source": "memo#73 hook :75 PENDING; proposals/ebbinghaus-savings-decay-2027-01-01.md",
+   "action": "re-run build gate count; if >=3 adjudicate repetition-slow-fade, flip hook",
+   "status": "DONE 2027-01-01 12:2x CET - adjudicated EARLY (precondition >=3 gated builds met: 10 builds 08:04-11:02 UTC); SUPPORTED-SHORT-WINDOW; artifact state/h73-3-adjudication-2027-01-01.json; re-verify residual rides first non-holiday growth day + 01-04 R1C"
+  }
+ ],
+ "updated": "2027-01-01T13:3x CET by calendar-coverage-audit step-2: +H56-3-BARRENNESS (genuine gap found by hook-surface coverage audit)"
 }
