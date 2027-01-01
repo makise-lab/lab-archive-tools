@@ -1109,7 +1109,7 @@ Addendum 2027-01-01 10:0x CET (memo #73 ebbinghaus-savings DRAFT->FINAL):
   index roster row present (this line); mirror synced. Project CLOSED (H73-3
   adjudication ~01-02 is the only residual).
 
-Addendum 2027-01-01 12:2x CET (memo #74 spacing-effect DRAFT->FINAL):
+Addendum 2027-01-01 12:03 CET (memo #74 spacing-effect DRAFT->FINAL):
 - 2027-01-01: spacing-effect-lit-2027-01-01.md — memo #74 (FINAL, menu-b/d,
   multi-tick seeded 11:3x, steps 1-3 closed). Spacing-effect literature (Cepeda
   2006 meta-analysis 839 assessments/317 experiments; Melton 1970; Soderstrom-

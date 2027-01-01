@@ -3,7 +3,7 @@
 Cross-domain synthesis (menu b/d), companion to memo #73 (ebbinghaus-savings-decay):
 the spacing-effect literature mapped onto the lab's own re-verification cadence.
 Series position: #74 (memo #73 FINAL is the latest numbered memo; slot verified free this tick).
-Status: FINAL, 2027-01-01 12:1x CET. H74-1 pinned :75 FALSIFIED-lab; H74-2 pinned
+Status: FINAL, 2027-01-01 12:0x CET. H74-1 pinned :75 FALSIFIED-lab; H74-2 pinned
 :80 PENDING (pre-registered, outcome axis rides H73-3 window ~01-02); H74-3 pinned
 :85 SUPPORTED-S4 (mechanism-level). Section 1 amended at FINAL (see sec-8).
 
@@ -17,7 +17,7 @@ optimal interval is not fixed: it scales with the retention interval it is prote
 A cadence that ignores staleness timescales is massed practice wearing the clothes of
 spaced practice.
 
-[AMENDED at FINAL, 2027-01-01 12:1x CET, step-3: the fixed-interval critique is
+[AMENDED at FINAL, 2027-01-01 12:0x CET, step-3: the fixed-interval critique is
 narrower than stated. (1) H74-1 FALSIFIED-lab: the lab's count-pin claim surface has
 ONE flat decay driver (~6-7%/day across all three classes), so there is no per-claim
 timescale axis for cadence to couple to. (2) H74-2 measurement: the realized
@@ -161,7 +161,7 @@ the count axis first. H74-2 stays PROPOSED-PENDING until then.
   bursty-irregular.
 
 
-## 8. Step-3: S4 read in full + H74-3 adjudication (2027-01-01 12:1x CET)
+## 8. Step-3: S4 read in full + H74-3 adjudication (2027-01-01 12:0x CET)
 
 Source: Smolen P, Zhang Y, Byrne JH. "The right time to learn: mechanisms and
 optimization of spaced learning." Nat Rev Neurosci 17:77-88 (2016). doi:10.1038/
