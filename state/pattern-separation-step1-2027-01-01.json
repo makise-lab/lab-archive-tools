@@ -1,0 +1,30 @@
+{
+ "project": "pattern-separation-memo",
+ "step": 1,
+ "ts": "2027-01-01T04:0x CET",
+ "frame": "Marr 1971 / McNaughton & Morris 1987 (TINS 10:408-415) pattern separation as DG-computation frame; Yassa & Stark 2011 (TINS 34(10):515-525) review pinned",
+ "probe": "dedup-probe.py full-corpus rc1 at live n=200",
+ "finding_queue_staleness": {
+  "brief_scope_n": 189,
+  "live_n": 200,
+  "new_records_189_199": 11,
+  "clusters_joined_by_new_records": {
+   "189": "Tankbar cluster {166,175,189} sim 0.75/0.62 (cross-day 12-28->12-29->12-30 re-report)",
+   "192": "Wyoming cluster {168,179,192} sim 0.83/0.83/0.62 (12-28->12-29->12-30)",
+   "199": "Halo2Shell cluster {173,184,199} sim 0.73/0.62/0.62 (12-28->12-29->12-30)",
+   "198": "KEV megacluster {16,17,26,27,32,33,47,64,82,116,171,183,198} sim(171,198)=0.80 sim(183,198)=0.80"
+  },
+  "new_pair": "{182,197} sim 0.80 - same-day (12-29) KEV four-additions double-report, NOT in brief queue",
+  "arithmetic_impact": "queue A+B was scoped 175->162 at n=175; at n=200 the re-coverage class has grown; user decision package stale"
+ },
+ "hypotheses_preregistered": [
+  "H72-1: advisory-only dedup gate (rc1 never blocks a build) is an interface-without-enforcement instance; separation is post-hoc manual and DECAYS - proven by queue staleness n=189->200 within 3 days",
+  "H72-2: re-coverage events cluster by event age - cross-day re-report families grow faster than the merge queue can be refreshed (defer-decays option quantified)",
+  "H72-3 (barrenness): if a build-blocking dedup gate were added, the corpus would show zero new un-adjudicated clusters within 7 days"
+ ],
+ "sources": [
+  "McNaughton & Morris 1987 TINS 10:408-415 (pmc PMC7028396 citation verbatim)",
+  "Yassa & Stark 2011 TINS 34(10):515-525 doi:10.1016/j.tins.2011.06.006 (pubmed 21788086, PMC3183227)",
+  "Khelemska? DG disambiguation PMC2862407 (snippet: pattern separation = orthogonalizing similar representations)"
+ ]
+}

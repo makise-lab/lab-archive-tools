@@ -1,0 +1,49 @@
+{
+ "project": "pattern-separation-memo",
+ "step": 2,
+ "ts": "2027-01-01T04:1x CET",
+ "scope": "decision-package refresh to n=200 + memo #72 DRAFT",
+ "corpus_n": 200,
+ "corpus_path": "site/data/incidents.jsonl",
+ "new_pair": {
+  "pair": [182, 197],
+  "class": "TRUE same-day upstream (CISA KEV 29 Dec four additions)",
+  "evidence": "identical 4-CVE set {CVE-2020-15175, CVE-2026-52728, CVE-2026-149358, CVE-2026-161211}; same date; same cisa.gov alert slug; precedent (101,116)",
+  "url_separator_finding": "idx182 /2026/12/29/ vs idx197 /2026-12-29/ - string-exact URL matching misses same-alert identity; delimiter normalization needed (memo #67 channel)",
+  "keep": 197,
+  "keep_reason": "3 sources vs 1; summary 226 vs 119 chars; catalog size 1,874; W3C exploit timeline; CAREL detail",
+  "drop": 182,
+  "fact_loss": "182 uniquely carries BOD 26-04 remediation-deadline framing -> merge summaries before drop (precedent (173,184)/(171,183))",
+  "singleton_invalidation": "idx 182 adjudicated 'no pair candidate' in Addendum 2 at n=189; now has a twin"
+ },
+ "family_changes": [
+  {"family": "Tankbar", "members": [166, 175, 189], "note": "189 shares EXACT SVT URL with 175; incremental 10+->16+ municipalities + Polish cyber investigator; 166 no shared URL (lexical sim 0.259/0.429) stays re-report class"},
+  {"family": "Wyoming", "members": [168, 179, 192], "note": "192 same declaration event; (168,179) already queued Addendum 1; family flag"},
+  {"family": "Halo2Shell", "members": [173, 184, 199], "note": "199 same zero-day; adds public-PoC mechanism; (173,184) already queued; family flag"},
+  {"family": "KEV-28Dec", "members": [171, 183, 198], "note": "198 identical 3-CVE set to both, same date, securityweek source; TRUE by (101,116) precedent; (171,183) already queued Addendum 2; family flag"}
+ ],
+ "queue_arithmetic": {
+  "queueA": 17,
+  "queueB": 2,
+  "option1": "17 drops: 200 -> 183",
+  "option2": "19 drops: 200 -> 181",
+  "families": "4 family-level items via memo #49 channel"
+ },
+ "decays_remeasurement": "11 new records -> 5 queue-affecting changes + 1 invalidated singleton ~= 1 change per 2.2 records; 5x faster than ~1 pair/11 recs because membership changes were uncounted",
+ "hypotheses_adjudicated": {
+  "H72-1": "SUPPORTED - advisory-only gate; post-hoc separation decays (quantified above)",
+  "H72-2": "SUPPORTED - all 4 family changes are cross-day re-reports of in-window events",
+  "H72-3": "DEFERRED - barrenness window opens 2027-01-08 (needs gate change + 7 days)"
+ },
+ "sources_verified": {
+  "S1": "McNaughton & Morris 1987 TINS 10:408-415 - bibliographic entry verbatim from PMC7028396 ref list R144; supporting claim verbatim from same review (DG separates entorhinal input prior to storage)",
+  "S2": "Yassa & Stark 2011 TINS 34(10):515-25 doi:10.1016/j.tins.2011.06.006 PMID 21788086 - abstract verbatim via PubMed",
+  "S3": "Cayco Gajic & Silver 2019 Neuron 101(4):584-602 PMC7028396 - conclusion verbatim (frame, not evidence)"
+ },
+ "metric_note": "probe containment authoritative for queue membership; ad-hoc recomputation disagrees 5/6 pairs; probe tokenization to be read from bin/dedup-probe.py before future memo cites sims",
+ "artifacts": [
+  "proposals/dup-decision-brief-2026-12-29.md Addendum 3",
+  "proposals/pattern-separation-decay-2027-01-01.md (memo #72 DRAFT)"
+ ],
+ "next_step": "step-3: finalize memo #72 (confirm numbering vs synthesis-series-index), index addendum, notebook, mirror sync to lab-archive-tools"
+}

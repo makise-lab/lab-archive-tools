@@ -104,3 +104,53 @@ Addendum 2026-12-31 14:2x CET (memo #67 URL-axis finding — new Section-B-style
   177 carries Polisen/IMY/MCF notification + scheduling/payroll/HR scope) -> merge-by-summary
   if approved. Detection channel: URL axis (memo #67 section 3, the H67-3 payload). Provenance:
   state/grandmother-cell-identity-step2-2026-12-31.json.
+
+Addendum 3 (2027-01-01 04:1x CET, pattern-separation memo #72 step-2) — decision package
+refreshed to n=200:
+SCOPE: this brief was scoped at n=189 (12-30); live corpus n=200 (12-31 build, +11 records
+idx 189-199). Measured drift, all occurring BEFORE any user decision:
+A. NEW PAIR -> queue A: (182,197). Both = CISA KEV 29 Dec four additions; identical 4-CVE
+   set {CVE-2020-15175, CVE-2026-52728, CVE-2026-149358, CVE-2026-161211}; same date; same
+   cisa.gov alert slug. TRUE by the (101,116) precedent. Keep 197 (3 sources vs 1; summary
+   226 vs 119 chars; catalog size 1,874; W3C exploit timeline; CAREL boss detail), drop 182.
+   Caveat: 182 uniquely carries the BOD 26-04 remediation-deadline framing -> merge
+   summaries before drop (precedent (173,184)/(171,183)).
+B. SINGLETON INVALIDATED: idx 182 adjudicated "no pair candidate" in Addendum 2 (n=189) —
+   now has a twin. Singletons decay too.
+C. FAMILY CHANGES (4 items; family-level, not pair drops — memo #49 channel if user opts
+   into the aggressive re-coverage policy):
+   - Tankbar {166,175,189}: 189 shares the EXACT SVT URL with 175
+     (dataintrang-hos-minst-tio-kommuner-foretagsuppgifter-lackta); incremental facts
+     10+ -> 16+ municipalities + Polish cyber investigator; 166 shares no URL, lexical sim
+     0.259/0.429 -> 166 stays re-report class; family flag on {175,189} via URL axis.
+   - Wyoming {168,179,192}: 192 = same declaration event (12-30), adds 4 incidents 8-25 Dec
+     + 20/25 AI-assisted + National Guard; (168,179) already queued (Addendum 1); family flag.
+   - Halo2Shell {173,184,199}: 199 = same zero-day (12-30), adds public-PoC mechanism
+     (exploit released 27 Dec, admin-key creation, unauthenticated); (173,184) already
+     queued; family flag.
+   - KEV 28 Dec {171,183,198}: 198 identical 3-CVE set to BOTH 171 and 183, same date,
+     source securityweek (third-party); TRUE member of the same-day family by the
+     (101,116) precedent; (171,183) already queued (Addendum 2); 198 adds vendor/
+     exploit-class detail + 31 Dec deadline; family flag.
+D. REVISED ARITHMETIC: queue A = 16 + 1 = 17 pairs -> Option 1 = 17 drops: 200 -> 183.
+   Queue B = (161,172) + (177,191) = 2 items -> Option 2 = 19 drops: 200 -> 181.
+   Families: +4 family-level items (memo #49 channel).
+E. DECAYS re-measurement (H72-1/H72-2 payload): 11 new records -> 5 queue-affecting changes
+   (1 new pair + 4 family-membership) + 1 invalidated singleton verdict ~= 1 change per 2.2
+   records. Faster than the earlier ~1 pair/11 recs rate because membership changes were
+   never counted in the pair rate. The defer-decays option is now quantified: every day the
+   decision waits, the package grows.
+F. INSTRUMENT FINDING (new, backlog): (182,197) share the same CISA alert under two URL
+   spellings — date segment /2026/12/29/ (idx 182) vs /2026-12-29/ (idx 197) — string-
+   exact URL matching (memo #67 channel) misses it; the URL axis needs delimiter
+   normalization before (182,197)-style identity can be automated.
+G. METRIC NOTE: probe-reported containment is the authoritative queue-membership metric
+   (it generates the queue); ad-hoc title+summary containment recomputation disagrees on
+   5 of 6 new pairs ((182,197): probe 0.80 vs ad-hoc 0.545; (166,189): 0.75 vs 0.429;
+   (175,189): 0.62 vs 0.444; (171,198): 0.80 vs 0.680; (183,198): 0.80 vs 0.696; only
+   (168,192) agrees, 0.83 vs 0.833). Recorded; no action.
+H. DOWNSTREAM: one user decision now blocks 5 items (dup-pair-merge-decision thread,
+   stable-record-ids option-A backfill, swedish-residual recount, registry CONSOL-MERGE,
+   family adjudication via memo #49 channel).
+Provenance: state/pattern-separation-step2-2027-01-01.json; dedup-probe.py live run
+2027-01-01 04:0x; site/data/incidents.jsonl n=200.
