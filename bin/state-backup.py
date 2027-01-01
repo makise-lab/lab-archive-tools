@@ -24,10 +24,21 @@ Modes:
                    (rc0 match-or-warn, rc1 no backup / both broken)
   --restore-dryrun PATH  parse PATH, print key counts + per-key shapes,
                    change nothing (the pre-restore check)
+  --restore PATH [--state TARGET]
+                   the real restore (residual of the 12-30 rescue:
+                   per-key counts were never logged, so strict key-count
+                   equality was not retroactively executable). Steps:
+                   1. snapshot the pre-restore live state into the ring
+                      (the pre-restore state is never lost),
+                   2. atomic write tmp + os.replace over TARGET,
+                   3. append ONE journal line next to TARGET with
+                      pre/post per-key counts (sub='restore'), so
+                      state-lint BYPASS-SUSPECTED stays quiet and every
+                      future restore carries a machine-checkable record.
 
 Stdlib only. Exit codes: 0 ok, 1 problem.
 """
-import json, os, sys, glob, shutil, argparse, datetime
+import json, os, sys, glob, shutil, argparse, datetime, time
 
 HOME = os.environ.get('HOME', '/home/makise')
 STATE = HOME / '.hermes' / 'cache' / 'autonomy' / 'state.json' if False else os.path.join(HOME, '.hermes/cache/autonomy/state.json')
@@ -125,15 +136,80 @@ def do_restore_dryrun(path):
     print('restore command (manual, after user ack): cp %s %s' % (path, STATE))
     return 0
 
+def _journal(target, entry):
+    jpath = os.path.join(os.path.dirname(target), 'state-write-journal.jsonl')
+    try:
+        with open(jpath, 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + '\n')
+    except OSError as e:
+        print('state-backup: journal append failed (%s) - non-fatal' % e)
+
+
+def do_restore(path, target):
+    ok, err = parses(path)
+    if not ok:
+        print('state-backup: RESTORE FAIL %s unparseable (%s)' % (path, err))
+        return 1
+    pre = None
+    if os.path.exists(target):
+        ok_t, _ = parses(target)
+        if ok_t:
+            pre = key_summary(json.load(open(target)))
+        # snapshot the pre-restore live state into the ring first:
+        # the pre-restore state is never lost, even if the restore is wrong.
+        os.makedirs(RING, exist_ok=True)
+        dest = os.path.join(RING, 'state-pre-restore-%s.json' % ts())
+        shutil.copy2(target, dest)
+        ring = sorted(glob.glob(os.path.join(RING, 'state-*.json')))
+        for old in ring[:-KEEP]:
+            os.remove(old)
+        print('state-backup: pre-restore snapshot %s (ring %d/%d)'
+              % (os.path.basename(dest), min(len(ring), KEEP), KEEP))
+    # atomic byte-exact replace
+    tmp = target + '.restore-tmp'
+    shutil.copyfile(path, tmp)
+    os.replace(tmp, target)
+    ok_r, err_r = parses(target)
+    if not ok_r:
+        print('state-backup: RESTORE FAIL read-back parse failed (%s)' % err_r)
+        return 1
+    post = key_summary(json.load(open(target)))
+    try:
+        from zoneinfo import ZoneInfo
+        _now = datetime.datetime.now(datetime.timezone.utc).astimezone(ZoneInfo('Europe/Stockholm'))
+    except Exception:
+        _now = datetime.datetime.now().astimezone()
+    entry = {'ts': _now.isoformat(timespec='seconds'),
+             'epoch': round(time.time(), 3), 'sub': 'restore', 'path': target,
+             'src': path, 'pre_keys': pre, 'post_keys': post}
+    _journal(target, entry)
+    print('state-backup: RESTORED %s -> %s' % (path, target))
+    print('state-backup: per-key counts post-restore:')
+    for k in sorted(post):
+        print('  %s: %s' % (k, post[k]))
+    if pre is not None:
+        diffs = [k for k in set(pre) | set(post) if pre.get(k) != post.get(k)]
+        print('state-backup: pre-vs-post key diffs: %s'
+              % (', '.join(sorted(diffs)) if diffs else 'NONE (shapes identical)'))
+    else:
+        print('state-backup: no pre-restore state to diff (target absent/unparseable)')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--verify', action='store_true')
     ap.add_argument('--restore-dryrun', metavar='PATH')
+    ap.add_argument('--restore', metavar='PATH')
+    ap.add_argument('--state', metavar='TARGET', default=STATE,
+                    help='restore target (default: live state.json)')
     args = ap.parse_args()
     if args.verify:
         return do_verify()
     if args.restore_dryrun:
         return do_restore_dryrun(args.restore_dryrun)
+    if args.restore:
+        return do_restore(args.restore, args.state)
     return do_snapshot()
 
 if __name__ == '__main__':
