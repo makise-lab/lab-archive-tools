@@ -2028,6 +2028,40 @@ def main():
         print('proposal-decay: WARN %s' % _eupd)
         _alarm_ledger('proposal-decay', 'WARN',
                       'proposal-decay: WARN %s' % _eupd)
+    # reference-resolution gate (wired 2027-01-01 12:5x CET tick,
+    # gateable-now-wiring step 2): REFERENCE-RESOLUTION class of memo#29
+    # had ZERO standing coverage. Scans proposals/*.md for reference
+    # resolution: clock-times-as-line-refs and cross-file-shorthand are
+    # the two seeded FP classes (extraction-fp-audit) - adjudicated in-tool
+    # (clock/biblio/self/xref rules); ack file state/ref-resolution-ack.json
+    # suppresses adjudicated findings. Calibrated 2027-01-01: 256 live
+    # files rc0, rc1 verified on synthetic dangling/ambiguous refs.
+    # rc1 = unadjudicated candidates (WARN, never fails a build); rc0 =
+    # QUIET; rc2 = tool error. Runtime ~0.5 s. Non-fatal.
+    try:
+        import subprocess as _srr, sys as _sysr
+        _rr = _srr.run([_sysr.executable,
+                        str(HOME / 'lab-archive' / 'bin'
+                            / 'reference-resolution.py'),
+                        '--quiet'],
+                       capture_output=True, text=True, timeout=60)
+        _rrl = ((_rr.stdout or '').strip().splitlines() or [])
+        _rrl = next((l for l in _rrl if l.startswith('ref-resolution:')),
+                    'ref-resolution: <no output>')
+        if _rr.returncode == 0:
+            print(_rrl)
+            _alarm_ledger('ref-resolution', 'OK', _rrl)
+        elif _rr.returncode == 1:
+            print(_rrl)
+            _alarm_ledger('ref-resolution', 'WARN', _rrl)
+        else:
+            _rrl = 'ref-resolution: WARN rc=%d' % _rr.returncode
+            print(_rrl)
+            _alarm_ledger('ref-resolution', 'WARN', _rrl)
+    except Exception as _eurr:
+        print('ref-resolution: WARN %s' % _eurr)
+        _alarm_ledger('ref-resolution', 'WARN',
+                      'ref-resolution: WARN %s' % _eurr)
     # gated-work reminder gate (wired 2027-01-01 10:5x CET tick,
     # q1-gated-work-calendar step 2): prints the next-due date-gated
     # commitment from state/q1-gated-work-calendar-2027-01-01.json so a

@@ -929,9 +929,9 @@ VERDICTS = {
         condition="H73-2: SAVINGS REPRODUCTION - merge-dryrun re-run on the live corpus recovers the same 17 drop-events as the 12-29 brief while pinned totals differ. FALSIFIES if the event sets diverge.",
         note="SUPPORTED 2027-01-01 10:0x CET, adjudicated step-2 and pinned with memo #73 FINAL: merge-dryrun re-run both modes rc0 (base 17 events 209->192; --with-b 19 events 209->190); all 12 original brief pairs reproduce with UNCHANGED keep/drop directions; only the pinned totals decayed (200->183 -> 209->192) = the savings measurement on lab material: structure retained, arithmetic forgotten, relearning recovered the plan at ~zero derivation cost. Resolved."),
     "ebbinghaus-savings-decay-2027-01-01.md:75": dict(
-        status="PENDING", live=True,
+        status="FIRED", live=False,
         condition="H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline.",
-        note="PENDING 2027-01-01 10:0x CET, pre-registered step-1, NOT fired early; pinned with memo #73 FINAL. Adjudication window opens after >=3 builds with the decay-census gate live (earliest ~2027-01-02). Watch at/after the 01-02 build count.",),
+        note="SUPPORTED-SHORT-WINDOW 2027-01-01 12:2x CET, adjudicated post-FINAL: precondition (>=3 gated builds) met at 10 builds 08:04-11:02 UTC; post-gate 0 candidates/build < baseline under BOTH definitions (mech 0.236/build, adj 0.028/build); falsifier did not fire. CAVEAT: 3.0 h holiday window, flat corpus n=209 (zero candidate-generating events by construction), lag-window blinds <3d docs by design; standing re-verify residual: first non-holiday growth day (earliest 01-02) + 01-04 R1C. Probe state/probes/h73-3-gate-rate.py rc0; artifact state/h73-3-adjudication-2027-01-01.json. H74-2 count axis supplied; outcome axis unchanged. Resolved at short-window confidence.",),
     # --- spacing-effect-lit (memo #74 FINAL, 2027-01-01) ---
     "spacing-effect-lit-2027-01-01.md:75": dict(
         status="FIRED", live=False,
