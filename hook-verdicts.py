@@ -582,15 +582,15 @@ VERDICTS = {
     "consolidation-retention-policy-2026-12-27.md:67": dict(
         status="PENDING", live=True,
         condition="H20-1: if any TIER 0 surface (open_thread, registry entry, live hook) is later found silently DROPPED rather than archived after a state-write incident, the tier-0 classification is FALSIFIED (the drop must appear as a diff against state-archive.jsonl).",
-        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."),
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:3x CET with memo #20 step-2. Individual hooks live."),
     "consolidation-retention-policy-2026-12-27.md:72": dict(
         status="PENDING", live=True,
         condition="H20-2: if a FROZEN alarm-ledger row from before 2026-12-01 re-classifies as TRANSIENT/NOVEL on a later census run, the FROZEN-archive recommendation is unsafe (consolidation happened too early).",
-        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live. ADJUDICATION 2026-12-28 12:3x CET: the 2026-12-01 date is a cohort boundary, not a check deadline; event-horizon.py section 7 now excludes boundary-marker dates ('from before'/'since'/'prior to'/'earlier than'/'preceding'), so this event-driven hook no longer prints a false OVERDUE row (tracked 19->18). Falsification pinned at source: any PENDING hook with a real unmarked future deadline absent from the horizon = classifier over-broad."),
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:3x CET with memo #20 step-2. Individual hooks live. ADJUDICATION 2026-12-28 12:3x CET: the 2026-12-01 date is a cohort boundary, not a check deadline; event-horizon.py section 7 now excludes boundary-marker dates ('from before'/'since'/'prior to'/'earlier than'/'preceding'), so this event-driven hook no longer prints a false OVERDUE row (tracked 19->18). Falsification pinned at source: any PENDING hook with a real unmarked future deadline absent from the horizon = classifier over-broad."),
     "consolidation-retention-policy-2026-12-27.md:76": dict(
         status="PENDING", live=True,
         condition="H20-3: if the hourly build timer stalls >72h and a subsequent corruption is unrecoverable (no good snapshot in ring), F2 single-point claim is confirmed and decoupling the retention clock from the build clock becomes mandatory.",
-        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:4x CET with memo #20 step-2. Individual hooks live."),
+        note="Split from the :65 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:3x CET with memo #20 step-2. Individual hooks live."),
 
     # --- binder-numbers-derivation addendum 4 (2026-12-27) ---
     "pending-decision-brief-2026-12-22.md:196": dict(
@@ -910,15 +910,15 @@ VERDICTS = {
     "pattern-separation-decay-2027-01-01.md:98": dict(
         status="FIRED", live=False,
         condition="H72-1: advisory-only gate = interface-without-enforcement; post-hoc separation DECAYS. FALSIFIES if the decision queue stays stable across corpus growth.",
-        note="FIRED-SUPPORTED 2027-01-01 04:4x CET, adjudicated step-1/2 and pinned with memo #72 FINAL: the brief was scoped at n=189 (12-30); by the 12-31 build (n=200) and before ANY user decision the queue grew +1 true pair (182,197), +4 family membership changes (Tankbar/Wyoming/Halo2Shell/KEV-28Dec) and 1 invalidated singleton verdict. Decay quantified: ~1 queue-affecting change per 2.2 records. Probe state/probes promoted from step-1 artifact. Resolved."),
+        note="FIRED-SUPPORTED 2027-01-01 04:3x CET, adjudicated step-1/2 and pinned with memo #72 FINAL: the brief was scoped at n=189 (12-30); by the 12-31 build (n=200) and before ANY user decision the queue grew +1 true pair (182,197), +4 family membership changes (Tankbar/Wyoming/Halo2Shell/KEV-28Dec) and 1 invalidated singleton verdict. Decay quantified: ~1 queue-affecting change per 2.2 records. Probe state/probes promoted from step-1 artifact. Resolved."),
     "pattern-separation-decay-2027-01-01.md:101": dict(
         status="FIRED", live=False,
         condition="H72-2: re-coverage events cluster by event age; families grow faster than the queue can be refreshed. FALSIFIES if new family changes are uniformly distributed over event age.",
-        note="FIRED-SUPPORTED 2027-01-01 04:4x CET, adjudicated step-2 and pinned with memo #72 FINAL: all 4 family changes (12-30->12-31 window) are cross-day re-reports of events inside the corpus window 12-28..12-30 - clustering by event age confirmed; families grow faster than manual refresh. Rate re-measurement 1 change/2.2 recs (5x the previously recorded ~1 pair/11 recs, because family-membership changes were never counted). Resolved."),
+        note="FIRED-SUPPORTED 2027-01-01 04:3x CET, adjudicated step-2 and pinned with memo #72 FINAL: all 4 family changes (12-30->12-31 window) are cross-day re-reports of events inside the corpus window 12-28..12-30 - clustering by event age confirmed; families grow faster than manual refresh. Rate re-measurement 1 change/2.2 recs (5x the previously recorded ~1 pair/11 recs, because family-membership changes were never counted). Resolved."),
     "pattern-separation-decay-2027-01-01.md:104": dict(
         status="PENDING", live=True,
         condition="H72-3: barrenness - a build-blocking gate would yield zero new un-adjudicated clusters in 7 days. FALSIFIES if the blocking gate produces zero new clusters in its first week (then the memo is decorative) OR adjudication shows the gate changes nothing.",
-        note="PENDING 2027-01-01 04:4x CET, pre-registered step-1, NOT fired early. Adjudication window opens 2027-01-08 (needs the gate change + 7 days of corpus growth). Watch at/after the 01-08 tick.",),
+        note="PENDING 2027-01-01 04:3x CET, pre-registered step-1, NOT fired early. Adjudication window opens 2027-01-08 (needs the gate change + 7 days of corpus growth). Watch at/after the 01-08 tick.",),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

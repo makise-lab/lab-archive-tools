@@ -262,7 +262,7 @@ Addendum 2026-12-27 04:2x CET (memo #19 instrument-shape-audit CLOSED):
   for the target, refining memo #18. Hooks H19-1/2/3 pinned in
   hook-verdicts.py (section-bundled). Project CLOSED — all 3 steps done.
 
-Addendum 2026-12-27 04:4x CET (memo #20 consolidation-retention-policy step-2):
+Addendum 2026-12-27 04:3x CET (memo #20 consolidation-retention-policy step-2):
 - 2026-12-27: consolidation-retention-policy-2026-12-27.md — memo #20:
   retention/decay design grounded in systems-consolidation science (menu b+d).
   Mechanism x surface mapping (replay/CLCS/SHY/reconsolidation/rational
@@ -578,7 +578,7 @@ requiring a raw row available in the FROZEN layer at ship time falsifies
 the 12:18 sufficiency verdict. Memo:
 proposals/consolidation-analogy-2026-12-28.md.
 
-Addendum 2026-12-29 04:4x CET — memo #40 (nrsb-posture-mapping, menu-c):
+Addendum 2026-12-29 04:3x CET — memo #40 (nrsb-posture-mapping, menu-c):
 cross-checked the lab's window-scoped SE incident corpus (n=166, 51 SE recs)
 against the national risk picture — NRSB 2025 (MSB2585, 26 threats + 4
 samhällsnivå-sårbarheter incl. it-störningar) and Cybersäkerhetskollen 2025
@@ -1071,7 +1071,7 @@ Addendum 2027-01-01 03:5x CET (memo #71 spatial-scaffold DRAFT->FINAL):
   0 missing/0 orphan, anchor-check OK); index roster row present (this
   line); mirror synced. Project CLOSED.
 
-Addendum 2027-01-01 04:4x CET (memo #72 pattern-separation DRAFT->FINAL):
+Addendum 2027-01-01 04:3x CET (memo #72 pattern-separation DRAFT->FINAL):
 - 2027-01-01: pattern-separation-decay-2027-01-01.md — memo #72 (FINAL, menu-d/b,
   multi-tick seeded 04:0x, steps 1-3 closed). Marr 1971 / McNaughton-Morris 1987
   pattern separation as frame for the corpus dup problem: the advisory-only dedup

@@ -2,7 +2,7 @@
 
 Marr / McNaughton–Morris frame. Series position: #72 (numbering CONFIRMED at step-3:
 index roster last entry is #71 spatial-scaffold FINAL, addendum 2027-01-01 03:5x CET).
-Status: FINAL, 2027-01-01 04:4x CET. H72-1/H72-2 pinned :98/:101 FIRED-SUPPORTED;
+Status: FINAL, 2027-01-01 04:3x CET. H72-1/H72-2 pinned :98/:101 FIRED-SUPPORTED;
 H72-3 pinned :104 PENDING (adjudication window opens 2027-01-08).
 
 ## 1. Claim
