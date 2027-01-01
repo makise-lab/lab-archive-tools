@@ -1967,6 +1967,35 @@ def main():
     except Exception as _eu:
         print('url-delim: WARN %s' % _eu)
         _alarm_ledger('url-delim', 'WARN', 'url-delim: WARN %s' % _eu)
+    # anchor-leak gate (wired 2027-01-01 05:5x CET tick, anchor-leak-lint-candidate
+    # step 2): pairwise title-gated anchor-leak census (memo#71 payload-2 as an
+    # advisory instrument; as-specified per-CVE-id check over-flags at 37, the
+    # sound instrument is same-CVE AND title-sim >= 0.5, then classify).
+    # rc1 = gated pairs found (WARN, never fails a build); rc0 = QUIET.
+    # Standalone advisory: keep/drop policy rides pending dup-decision.
+    # Runtime ~0.5 s. Non-fatal.
+    try:
+        import subprocess as _spa, sys as _sysa
+        _al = _spa.run([_sysa.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'anchor-leak-census.py'),
+                        '--quiet'],
+                       capture_output=True, text=True, timeout=60)
+        _all = ((_al.stdout or '').strip().splitlines() or ['?'])[-1]
+        if not _all.startswith('anchor-leak:'):
+            _all = 'anchor-leak: ' + _all
+        if _al.returncode == 0:
+            print(_all)
+            _alarm_ledger('anchor-leak', 'OK', _all)
+        elif _al.returncode == 1:
+            print(_all)
+            _alarm_ledger('anchor-leak', 'WARN', _all)
+        else:
+            _all = 'anchor-leak: WARN rc=%d' % _al.returncode
+            print(_all)
+            _alarm_ledger('anchor-leak', 'WARN', _all)
+    except Exception as _eua:
+        print('anchor-leak: WARN %s' % _eua)
+        _alarm_ledger('anchor-leak', 'WARN', 'anchor-leak: WARN %s' % _eua)
     # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
     # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
     # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).
