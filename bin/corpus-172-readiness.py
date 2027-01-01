@@ -79,15 +79,37 @@ def check_a():
         verdict = "FALSIFIED"
         reasons.append("heaps_beta_full %.4f < %.1f" % (beta, BETA_FLOOR))
     wins = d.get("arrival_windows", [])
-    full = [w["new_strings"] for w in wins
+
+    def wsize(lbl):
+        # window labels are inclusive 'a-b'; derive record count from the label
+        try:
+            a, b = str(lbl).split("-")
+            return max(1, int(b) - int(a) + 1)
+        except Exception:
+            return 20
+
+    full = [(w["new_strings"], wsize(w.get("recs", ""))) for w in wins
             if "-" in str(w.get("recs", "")) and not str(w.get("recs", "")).endswith(("165", "166", "171"))]
-    # plateau: last full window < 50% of mean of prior full windows
+    # plateau: last window's PER-RECORD new-string rate < 50% of prior windows'
+    # mean rate. Rate-normalized 2027-01-01 after the n=209 PLATEAU-SIGNAL proved
+    # to be a corpus-edge truncation artifact (actor-vocab-drift.py emits a
+    # short final window min(start+w, n-1); the raw-count test punished window
+    # size, not vocabulary behaviour).
     if len(full) >= 3:
-        prior_mean = sum(full[:-1]) / len(full[:-1])
-        if prior_mean > 0 and full[-1] < 0.5 * prior_mean:
-            reasons.append("plateau: last window %d < 50%% of prior mean %.1f"
-                           % (full[-1], prior_mean))
+        rates = [c / s for c, s in full]
+        prior_mean = sum(rates[:-1]) / len(rates[:-1])
+        if prior_mean > 0 and rates[-1] < 0.5 * prior_mean:
+            reasons.append("plateau: last window rate %.3f/rec < 50%% of prior mean %.3f/rec"
+                           % (rates[-1], prior_mean))
             verdict = "PLATEAU-SIGNAL"
+        else:
+            # informational: raw counts may still look flat purely from truncation
+            counts = [c for c, _ in full]
+            pm_c = sum(counts[:-1]) / len(counts[:-1])
+            if pm_c > 0 and counts[-1] < 0.5 * pm_c:
+                reasons.append("count-based flatness suppressed as window-truncation artifact "
+                               "(last window %d recs vs %d; rate-normalized test governs)"
+                               % (full[-1][1], full[0][1]))
     return {"check": "A", "hook": "H-vocab-saturation", "status": verdict,
             "heaps_beta_full": beta, "distinct_strings": d.get("distinct_strings"),
             "reasons": reasons, "windows": wins}
@@ -113,7 +135,12 @@ def check_b(recs):
 
 
 def main():
+    global CORPUS
     dry = "--dry-run" in sys.argv
+    # --corpus PATH overrides the live corpus (dogfood/synthetic tests; 2027-01-01)
+    for i, a in enumerate(sys.argv):
+        if a == "--corpus" and i + 1 < len(sys.argv):
+            CORPUS = sys.argv[i + 1]
     recs = load_corpus()
     n = len(recs)
     met = n >= THRESHOLD
