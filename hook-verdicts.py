@@ -535,15 +535,15 @@ VERDICTS = {
     "state-backup-ring-2026-12-26.md:49": dict(
         status="PENDING", live=True,
         condition='H1 ring-integrity: at any build, `state-backup.py --verify` rc0. A build where verify FAILs while the build itself rc0\'d = wiring defect.',
-        note='Residue backfill (2026-12-26 16:4x CET tick); H1 was operationalized in tool-smoke LOCAL manifest at STEP 2 (15:31), this verdict keeps the memo-side hook trackable.'),
+        note='Residue backfill (2026-12-26 16:4x CET tick); H1 was operationalized in tool-smoke LOCAL manifest at STEP 2 (15:31), this verdict keeps the memo-side hook trackable. 2027-01-01 15:1x CET: ENFORCEMENT LANDED (restore-readiness-wiring step-2, 14:56) - build-archive.py now runs state-backup --verify non-fatal at every build; first in-build eval = 15:00 build VERIFY rc0 (journalctl: "state-backup: VERIFY newest=state-20270101-140028-784677 keys=5; shapes match live"). Audit F1 gap (condition satisfied only outside builds) closed. Hook stays PENDING as standing integrity claim.'),
     "state-backup-ring-2026-12-26.md:51": dict(
-        status="PENDING", live=True,
+        status="NOT-FIRED", live=True,
         condition='H2 corrupt-capture: break state.json between builds -> next build\'s ring contains a -CORRUPT member AND the corrupt/ dir grows. If corrupt/ stays empty after a known-bad write, the branch is dead.',
-        note='Residue backfill (2026-12-26 16:4x CET tick).'),
+        note='Residue backfill (2026-12-26 16:4x CET tick). 2027-01-01 15:1x CET adjudicated NOT-FIRED (restore-readiness-wiring step-2/3): falsification condition TESTED and did not fire - known-bad write planted 13:47 CET, corrupt/ grew 0->1 (state-20270101-134709-233126-CORRUPT.json) + CORRUPT ring member stamped, verify-rc1 path named the newest parseable restore candidate. Branch ALIVE, not dead per its own clause.'),
     "state-backup-ring-2026-12-26.md:54": dict(
-        status="PENDING", live=True,
+        status="FIRED-PARTIAL", live=True,
         condition='H3 restore-fidelity: after any real restore, key counts of the restored file == pre-incident values from the notebook line that logged it.',
-        note='Residue backfill (2026-12-26 16:4x CET tick).'),
+        note='Residue backfill (2026-12-26 16:4x CET tick). 2027-01-01 15:1x CET adjudicated (restore-readiness-wiring step-3): the hook\'s precondition FIRED - the 12-30 10:0x parse-failure rescue was a real restore (journal raw-write 2026-12-30T09:00:55Z note "restore-from-ring-backup state-20261230-090024-089583.json"; notebook :1446 "restored intact ... validate rc0"). Fidelity PARTIALLY verifiable: validated at restore time by state-write validate rc0 (shape check) + "restored intact", but the recording line never logged per-key counts numerically, and ring member state-20261230-090024 has since rotated out of the 72-member ring -> strict key-count equality NOT retroactively executable. RESIDUAL: any future restore record must log per-key counts in the notebook line so H3 becomes fully checkable at the next real restore.'),
     "memo-staleness-census-2026-12-24.md:89": dict(
         status="PENDING", live=True,
         condition='If a future brief-numbers-check.py --all-memos run reports NO-CLAIMS for surface #3, the "(N docs)" claim regex was silently dropped.',

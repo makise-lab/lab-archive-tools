@@ -1,9 +1,9 @@
 {
  "generated_from": "/home/makise/lab-archive/proposals",
- "n_nodes": 256,
- "n_edges": 613,
- "memo_edges": 392,
- "notebook_edges": 221,
+ "n_nodes": 257,
+ "n_edges": 615,
+ "memo_edges": 393,
+ "notebook_edges": 222,
  "hubs_top10": [
   {
    "dst": "synthesis-series-index-2026-12-18",
@@ -551,84 +551,6 @@
  ],
  "cycles": [
   [
-   "actor-role-typology-brief-2026-12-23",
-   "shadow-fleet-actor-class-2026-12-26",
-   "actor-role-typology-brief-2026-12-23"
-  ],
-  [
-   "shadow-fleet-actor-class-2026-12-26",
-   "subsea-cable-representation-2026-12-23",
-   "shadow-fleet-actor-class-2026-12-26"
-  ],
-  [
-   "shadow-fleet-actor-class-2026-12-26",
-   "category-scope-2026-12-18",
-   "shadow-fleet-actor-class-2026-12-26"
-  ],
-  [
-   "shadow-fleet-actor-class-2026-12-26",
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "shadow-fleet-actor-class-2026-12-26"
-  ],
-  [
-   "baltic-ci-comparison-2026-12-21",
-   "baltic-ci-posture-2026-12-21",
-   "baltic-ci-comparison-2026-12-21"
-  ],
-  [
-   "swedish-ci-exercise-posture-2026-12-21",
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-exercise-posture-2026-12-21"
-  ],
-  [
-   "link-rot-audit-2026-12-24",
-   "source-link-check-2026-12-17",
-   "link-rot-audit-2026-12-24"
-  ],
-  [
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-posture-2026-12-18"
-  ],
-  [
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-baltic-addendum-2026-12-21",
-   "synthesis-aggregates-vs-events-2026-12-19",
-   "category-scope-2026-12-18"
-  ],
-  [
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-baltic-addendum-2026-12-21",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
-  ],
-  [
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "category-scope-2026-12-18"
-  ],
-  [
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
-  ],
-  [
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "synthesis-interfaces-without-enforcement-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18"
-  ],
-  [
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "category-scope-2026-12-18"
-  ],
-  [
    "pending-decision-brief-2026-12-22",
    "merge-rules-spec-2026-12-22",
    "pending-decision-brief-2026-12-22"
@@ -639,52 +561,110 @@
    "actor-role-typology-brief-2026-12-23"
   ],
   [
+   "actor-role-typology-brief-2026-12-23",
+   "pending-decision-brief-2026-12-22",
+   "category-scope-2026-12-18",
+   "shadow-fleet-actor-class-2026-12-26",
+   "actor-role-typology-brief-2026-12-23"
+  ],
+  [
+   "category-scope-2026-12-18",
+   "shadow-fleet-actor-class-2026-12-26",
+   "category-scope-2026-12-18"
+  ],
+  [
+   "shadow-fleet-actor-class-2026-12-26",
+   "subsea-cable-representation-2026-12-23",
+   "shadow-fleet-actor-class-2026-12-26"
+  ],
+  [
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "category-scope-2026-12-18"
+  ],
+  [
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "synthesis-interfaces-without-enforcement-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
+  ],
+  [
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "category-scope-2026-12-18"
+  ],
+  [
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "synthesis-physical-layer-baltic-addendum-2026-12-21",
+   "synthesis-aggregates-vs-events-2026-12-19",
+   "category-scope-2026-12-18"
+  ],
+  [
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-posture-2026-12-18"
+  ],
+  [
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-exercise-posture-2026-12-21",
+   "swedish-ci-posture-2026-12-18"
+  ],
+  [
+   "link-rot-audit-2026-12-24",
+   "source-link-check-2026-12-17",
+   "link-rot-audit-2026-12-24"
+  ],
+  [
+   "baltic-ci-comparison-2026-12-21",
+   "baltic-ci-posture-2026-12-21",
+   "baltic-ci-comparison-2026-12-21"
+  ],
+  [
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "synthesis-physical-layer-baltic-addendum-2026-12-21",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
+  ],
+  [
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "synthesis-physical-layer-of-cyber-2026-12-18"
+  ],
+  [
    "alarm-yield-census-2026-12-25",
    "synthesis-presence-efficacy-ladder-2026-12-25",
    "alarm-yield-census-2026-12-25"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "registry-watch-completion-2026-12-26",
+   "synthesis-naming-folklore-drift-2026-12-18",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
    "synthesis-consolidation-memory-economy-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
+   "drift-recurrence-census-2026-12-27",
+   "drift-recurrence-census-2026-12-27"
+  ],
+  [
+   "eeg-legitimation-history-2026-12-27",
+   "hook-bundle-split-2026-12-27",
+   "eeg-legitimation-history-2026-12-27"
+  ],
+  [
    "synthesis-series-index-2026-12-18",
-   "synthesis-neuro-methods-lineage-2026-12-19",
+   "synthesis-content-addressed-memory-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-cipher-seams-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-ot-escalation-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "berger-falsification-template-2026-12-30",
-   "enforcement-chain-synthesis-2026-12-29",
-   "synthesis-adoption-bypass-2026-12-25",
-   "synthesis-series-index-2026-12-18",
-   "berger-falsification-template-2026-12-30"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-designed-silence-2026-12-22",
    "synthesis-hippocampal-map-simulator-2026-12-19",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-designed-silence-2026-12-22",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-sweden-alarm-institution-loop-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -694,12 +674,12 @@
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-delivery-chain-taxonomy-2026-12-22",
+   "synthesis-ot-escalation-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-naming-folklore-drift-2026-12-18",
+   "synthesis-designed-silence-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -708,12 +688,17 @@
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-fence-theorem-enforcement-2026-12-22",
+   "synthesis-cipher-seams-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-grandmother-cell-identity-2026-12-31",
+   "synthesis-neuro-methods-lineage-2026-12-19",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-delivery-chain-taxonomy-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -729,7 +714,7 @@
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-content-addressed-memory-2026-12-22",
+   "synthesis-sweden-alarm-institution-loop-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -738,17 +723,8 @@
    "synthesis-adoption-bypass-2026-12-25"
   ],
   [
-   "drift-recurrence-census-2026-12-27",
-   "drift-recurrence-census-2026-12-27"
-  ],
-  [
-   "eeg-legitimation-history-2026-12-27",
-   "hook-bundle-split-2026-12-27",
-   "eeg-legitimation-history-2026-12-27"
-  ],
-  [
    "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-grandmother-cell-identity-2026-12-31",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -756,6 +732,24 @@
    "synthesis-series-index-2026-12-18",
    "synthesis-series-layer-map-2026-12-26",
    "synthesis-adoption-bypass-2026-12-25"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-fence-theorem-enforcement-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "berger-falsification-template-2026-12-30",
+   "enforcement-chain-synthesis-2026-12-29",
+   "synthesis-adoption-bypass-2026-12-25",
+   "synthesis-series-index-2026-12-18",
+   "berger-falsification-template-2026-12-30"
   ],
   [
    "enforcement-chain-synthesis-2026-12-29",
@@ -1977,6 +1971,11 @@
    "src": "memo:swedish-ci-posture-2026-12-18",
    "dst": "link-rot-audit-2026-12-24",
    "tok": "link-rot-audit-2026-12-24.md"
+  },
+  {
+   "src": "memo:swedish-recount-h21-2-residual-2027-01-01",
+   "dst": "swedish-ci-posture-2026-12-27",
+   "tok": "swedish-ci-posture-2026-12-27.md"
   },
   {
    "src": "memo:synthesis-adoption-bypass-2026-12-25",
@@ -3712,6 +3711,11 @@
    "src": "notebook",
    "dst": "spacing-effect-lit-2027-01-01",
    "tok": "spacing-effect-lit-2027-01-01.md"
+  },
+  {
+   "src": "notebook",
+   "dst": "swedish-recount-h21-2-residual-2027-01-01",
+   "tok": "swedish-recount-h21-2-residual-2027-01-01.md"
   },
   {
    "src": "notebook",

@@ -62,3 +62,24 @@ build path. DoD: 1 added gate, rc0 on clean ring.
 ## Definition of done (step 1 — MET)
 Instrument live + battery green + build wiring proven rc0 + notebook
 logged + mirror synced.
+## Addendum (2027-01-01 15:1x CET, restore-readiness-wiring step-3)
+Enforcement landed: build-archive.py now runs `state-backup.py --verify`
+non-fatal at every build (wired 14:56 CET, step-2). First in-build eval =
+15:00 build: VERIFY rc0, newest=state-20270101-140028-784677 keys=5,
+shapes match live (journalctl-evidenced). Audit F1 gap closed - the H1
+condition is no longer satisfied only outside builds.
+
+Hook battery adjudication (hook-verdicts.py, curated table):
+- H1 :49 stays PENDING (standing integrity claim; note records
+  enforcement landed + first in-build rc0 evidence).
+- H2 :51 PENDING -> NOT-FIRED: falsification condition tested 13:47 CET
+  (known-bad write) and did NOT fire - corrupt/ 0->1 + CORRUPT ring
+  member stamped + verify-rc1 named newest parseable candidate. Branch
+  ALIVE.
+- H3 :54 PENDING -> FIRED-PARTIAL: the 12-30 10:0x parse-failure rescue
+  IS a real restore (journal raw-write 2026-12-30T09:00:55Z), fidelity
+  validated at the time (validate rc0, "restored intact"), but the
+  recording line never logged per-key counts and ring member
+  state-20261230-090024 has rotated out -> strict equality not
+  retroactively executable. RESIDUAL: future restore records must log
+  per-key counts in the notebook line.

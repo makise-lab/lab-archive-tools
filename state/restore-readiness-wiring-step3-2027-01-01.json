@@ -1,0 +1,21 @@
+{
+ "project": "restore-readiness-wiring",
+ "step": 3,
+ "ts": "2027-01-01 15:1x CET",
+ "adjudications": {
+  "H1_state-backup-ring:49": "PENDING (standing claim). Enforcement LANDED 14:56 CET step-2; first in-build eval = 15:00 build VERIFY rc0 (journalctl: state-backup: VERIFY newest=state-20270101-140028-784677 keys=5; shapes match live). Audit F1 gap (condition satisfied only outside builds) CLOSED.",
+  "H2_state-backup-ring:51": "PENDING -> NOT-FIRED. Falsification condition tested 13:47 CET (known-bad write): corrupt/ 0->1 (state-20270101-134709-233126-CORRUPT.json) + CORRUPT ring member stamped + verify-rc1 named newest parseable candidate. Branch ALIVE per its own clause.",
+  "H3_state-backup-ring:54": "PENDING -> FIRED-PARTIAL. Precondition FIRED: 12-30 10:0x parse-failure rescue was a real restore (journal raw-write 2026-12-30T09:00:55Z note restore-from-ring-backup state-20261230-090024-089583.json; notebook :1446 restored intact + validate rc0). Fidelity partially verifiable: shape-validate rc0 at restore time, but recording line never logged per-key counts and ring member rotated out of the 72-ring -> strict key-count equality NOT retroactively executable. RESIDUAL: future restore records must log per-key counts."
+ },
+ "memo_addendum": "proposals/state-backup-ring-2026-12-26.md addendum appended (append-only)",
+ "ledger": "hook-verdicts regen rc0: NOT-FIRED 17->18, FIRED-PARTIAL 4->5, PENDING 179->177, coverage COMPLETE 253/253",
+ "anchor_check": "1 pre-existing PIN-DRIFT (instrument-artifact-lineage:100, from 13:32 memo29 flip, build-tolerated non-fatal); no new drift from this flip",
+ "dod_check": {
+  "build_runs_verify_every_build": "MET (step-2 wired; 15:00 build rc0 + VERIFY line)",
+  "h1_verdict_updated": "MET (note refresh, enforcement evidence)",
+  "h3_adjudicated": "MET (FIRED-PARTIAL + residual defined)",
+  "h2_adjudicated": "MET (NOT-FIRED, bonus - evidence existed from step-2)",
+  "artifact_recorded": "this file",
+  "mirror": "pending this tick"
+ }
+}
