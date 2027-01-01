@@ -1,0 +1,30 @@
+{
+ "generated_at": "2027-01-01T15:46:07+0000",
+ "channel": "1582290246912049155",
+ "window": {
+  "oldest": "2026-12-21T15:14:30.685000+00:00",
+  "newest": "2027-01-01T15:16:13.117000+00:00",
+  "n_msgs": 300,
+  "days_old_param": 14,
+  "pages_param": 3
+ },
+ "n_user_msgs": 6,
+ "n_answered": 6,
+ "n_unanswered_in_window": 0,
+ "latency_minutes": [
+  0.1,
+  0.1,
+  0.2,
+  0.2,
+  0.5,
+  0.5
+ ],
+ "unanswered": [],
+ "semantics": "answer = first non-noise bot msg at/after user msg; same filter as user-question-watch.py",
+ "stats_minutes": {
+  "min": 0.1,
+  "median": 0.2,
+  "mean": 0.3,
+  "max": 0.5
+ }
+}
