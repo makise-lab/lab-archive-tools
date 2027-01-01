@@ -6,10 +6,12 @@ execution time; decision numbers decay. This tool rehearses that execution
 WITHOUT touching the corpus:
 
   1. Encodes the FINAL decision plan (proposals/dup-decision-brief-2026-12-29.md:
-     section A = 12 confirmed pairs, 175 -> 163; section B = optional 13th
-     pair via --with-b, 175 -> 162) as events with 0-based pair indices and
-     title fragments. Refresh 2026-12-29 16:0x CET supersedes the 12-24
-     19-drop/120->101 rehearsal plan (indices stale at n=175).
+     section A = 12 confirmed pairs; Addendum 1 (12-30 remap) +2, Addendum 2
+     (kev-class-anatomy) +2, Addendum 3 (memo#72, 01-01) +1 -> queue A = 17
+     pairs at live n=200, 200 -> 183; section B = (161,172) PaperCut +
+     (177,191) Norrkoping (12-31 addendum) via --with-b, 200 -> 181).
+     Refresh 2027-01-01 07:2x CET encodes addenda 1-3; the previous refresh
+     (12-29) encoded only the base 12-pair plan (stale at n=200: 200 -> 188).
   2. VERIFIES every index against the live corpus (title fragment must
      match; corpus size must cover the index) — catches index drift.
   3. Resolves keep/drop per V1 (keep-rich/drop-poor: more sources wins,
@@ -53,12 +55,23 @@ EVENTS = [
     ('Polisen system supplier',      49,  68,  'polismyndigheten|polisen', 'polisen'),
     ('iOS zero-day re-coverage',     92, 149,  '145459',        '145459'),
     ('BankID julafton DDoS',        121, 134,  'bankid',        'bankid'),
-    ('Trellix HX wave',             141, 148,  'trellix',       'trellix'),
-    ('Orlando Health ARTEX',        151, 165,  'orlando',       'orlando'),
+    ('Trellix HX wave',             141, 148, 'trellix',       'trellix'),
+    ('Orlando Health ARTEX',        151, 165, 'orlando',       'orlando'),
+    # --- Addendum 1 (2026-12-30 15:3x freshness remap): queue A 12 -> 14 ---
+    ('Wyoming state-of-emergency',  168, 179, 'wyoming',       'wyoming'),
+    ('Halo2Shell zero-day',         173, 184, 'halo2shell',    'halo2shell'),
+    # --- Addendum 2 (2026-12-30 16:3x kev-class-anatomy): queue A 14 -> 16 ---
+    ('CISA KEV 22 Dec two-additions',101, 116, 'servicenow',   'servicenow'),
+    ('CISA KEV 28 Dec three-additions',171,183, 'cisa',        'cisa'),
+    # --- Addendum 3 (2027-01-01 04:1x memo#72 step-2): queue A 16 -> 17 ---
+    ('CISA KEV 29 Dec four-additions',182,197, 'cisa',         'cisa'),
 ]
-# Section B: optional 13th drop, enabled with --with-b (175 -> 162).
+# Section B: optional drops, enabled with --with-b.
+# (161,172) PaperCut from the 12-29 brief; (177,191) Norrkoping added by the
+# 2026-12-31 14:2x addendum (memo#67 URL-axis channel; UNADJUDICATED, V1 decides).
 EVENTS_B = [
-    ('PaperCut chained zero-days',  161, 172,  'papercut',      'papercut'),
+    ('PaperCut chained zero-days',  161, 172, 'papercut',      'papercut'),
+    ('Norrkoping 15-minute intrusion',177,191, 'norrk',        'norrk'),
 ]
 
 # Adjudicated keep-side (brief section A explicit Keep column):
@@ -71,10 +84,16 @@ ADJUDICATED_KEEP = {
     'Polisen system supplier': 49,       # A8: date/vector/IMY (68 facts -> CAVEATS)
     'iOS zero-day re-coverage': 149,     # A9: deadline-passed + US (summaries merge)
     'BankID julafton DDoS': 121,         # A10: 21-Dec context (134 subset)
-    'Trellix HX wave': 148,              # A11: CVE superset + 3 NCSC sources
+    'Trellix HX wave': 148,         # A11: CVE superset + 3 NCSC sources
     'Orlando Health ARTEX': 151,         # A12: offline/pen-paper/Epic (165 subset)
     # NOT adjudicated (V1 keep-rich decides): Omaha (100,112),
     # ThaiCERT (115,139), PaperCut-B (161,172).
+    # --- Addendum-sourced adjudications (12-30 remap, 12-30 kev-anatomy, 01-01 memo#72) ---
+    'Wyoming state-of-emergency': 179,         # Add.1: 3 src superset (168 'fourth state' subsumed)
+    'Halo2Shell zero-day': 184,         # Add.1: 220+ exploit reqs/six-region; V1 would keep 173 by sumlen 214>203 - OVERRIDDEN, addendum Keep=184
+    'CISA KEV 22 Dec two-additions': 116,         # Add.2: 3 src, 290-char summary (101 strict subset)
+    'CISA KEV 28 Dec three-additions': 171,       # Add.2: sumlen 115>111 + FCEB framing (183 SMA1000 detail merges)
+    'CISA KEV 29 Dec four-additions': 197,        # Add.3: 3 src, 226-char (182 BOD 26-04 framing merges)
 }
 
 # Fact-loss caveats carried from the brief (resolve before/at execution):
@@ -82,6 +101,11 @@ CAVEATS = {
     'Polisen system supplier': "idx68 unique facts: server shutdown + jaktregister-holder emails - backfill into kept record or accept loss",
     'iOS zero-day re-coverage': "both thin; 92's original patch framing lost - merge summaries",
     'Trellix HX wave': "minor: SecurityIntel attribution + internet-facing detail lost",
+    # --- Addendum-sourced fact-loss caveats (resolve before/at execution) ---
+    'Halo2Shell zero-day': "idx173 unique: 'not in CISA KEV' + 'hosted patched within hours' details - merge summaries before drop (Add.1)",
+    'CISA KEV 28 Dec three-additions': "idx183 unique: 'SonicWall SMA1000 auth bypass' vendor/exploit-class detail - merge into 171 before drop (Add.2)",
+    'CISA KEV 29 Dec four-additions': "idx182 unique: BOD 26-04 remediation-deadline framing - merge summaries before drop (Add.3)",
+    'Norrkoping 15-minute intrusion': "UNADJUDICATED pair (12-31 addendum): real fact-loss BOTH directions - 191 sealed-entry-path/no-backdoor vs 177 Polisen/IMY/MCF + scheduling/payroll/HR scope - merge-by-summary if approved",
 }
 
 def norm(s):
