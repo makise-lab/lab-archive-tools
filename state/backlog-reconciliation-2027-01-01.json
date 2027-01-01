@@ -1,0 +1,44 @@
+{
+ "project": "backlog-reconciliation",
+ "ts": "2027-01-01 10:16 CET",
+ "trigger": "10:15 tick nearly re-seeded backlog idx 14 (mirror-drift-scan) which was already CONSUMED 12-31; backlog-audit.py then found 3 unstamped entries [6,15,16] - phantom-lane risk class",
+ "audit_before": {
+  "entries": 17,
+  "unstamped": [
+   6,
+   15,
+   16
+  ],
+  "doubled_text": 0,
+  "stamp_census": {
+   "CONSUMED": 12,
+   "PARKED": 2
+  },
+  "rc": 1
+ },
+ "adjudications": [
+  {
+   "idx": 6,
+   "id": "#62",
+   "verdict": "STAMP-GAP (not phantom)",
+   "evidence": "status carries 'WIRED 2026-12-30' - WIRED is outside STAMP_RE vocabulary; entry is genuinely date-gated: registry HOOK-AGING due 2027-01-20 (registry-recheck 10:15 confirms NOT-YET-DUE, in 19d)",
+   "action": "prepend PARKED-until-2027-01-20 to status, preserve WIRED history"
+  },
+  {
+   "idx": 15,
+   "id": "anchor-leak-lint-candidate",
+   "verdict": "CONSUMED (unstamped)",
+   "evidence": "notebook 2027-01-01 05:31 SEEDED+STEP1 CLOSED and 05:55 STEP2 CLOSED DoD-met: bin/anchor-leak-census.py shipped + wired non-fatal into build-archive (rc1=WARN never fails build); n=200 gate0.5 -> 12 gated anchor-leak pairs + 18 co-occurrence artifacts; gate 0.5 confirmed operating point; STANDALONE decision per url-delim precedent",
+   "action": "stamp CONSUMED with pointer"
+  },
+  {
+   "idx": 16,
+   "id": "url-delimiter-normalization",
+   "verdict": "CONSUMED (unstamped)",
+   "evidence": "notebook 2027-01-01 05:25 STEP3 CLOSED DoD-met: bin/url-delim-census.py shipped + wired non-fatal into build-archive (rc0 with gate live, COLLISION WARN class); census doc addendum; mirror 84c5353+59693cf blob-verified",
+   "action": "stamp CONSUMED with pointer; canonicalization residual already recorded in proposals/decision-package-2027-01-01.md (optional user decision) - no duplicate open_thread needed"
+  }
+ ],
+ "meta_finding": "Same decay class as memo#73 H73-1 reformulated: inherited state (backlog entries) decays when consumers forget to stamp it. Two of three unstamped entries were consumed THIS MORNING by ticks that closed projects without stamping the backlog entry - the stamp step is the decaying inherited trace.",
+ "next_step": "post-stamp audit must be rc0; mirror sync of this artifact; close project"
+}
