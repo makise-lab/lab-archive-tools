@@ -1108,3 +1108,23 @@ Addendum 2027-01-01 10:0x CET (memo #73 ebbinghaus-savings DRAFT->FINAL):
   250/250 COMPLETE (0 missing/0 orphan), anchor-check OK (pin-drift=0), build rc0;
   index roster row present (this line); mirror synced. Project CLOSED (H73-3
   adjudication ~01-02 is the only residual).
+
+Addendum 2027-01-01 12:2x CET (memo #74 spacing-effect DRAFT->FINAL):
+- 2027-01-01: spacing-effect-lit-2027-01-01.md — memo #74 (FINAL, menu-b/d,
+  multi-tick seeded 11:3x, steps 1-3 closed). Spacing-effect literature (Cepeda
+  2006 meta-analysis 839 assessments/317 experiments; Melton 1970; Soderstrom-
+  Bjork 2015; Smolen 2016 read in full via author preprint arXiv:1606.08370)
+  mapped onto the lab re-verification cadence. H74-1 pinned :75 FIRED/
+  FALSIFIED-lab (decay rates flat 5.88-7.24 %/day across count-pin classes;
+  3-decay-mode taxonomy; no coupling target). H74-2 pinned :80 PENDING
+  (distribution axis measured: 268 events CV 2.41 bursty-irregular; outcome
+  axis rides H73-3 window ~01-02; S4 secondary: irregular ITIs predicted to
+  ENHANCE learning). H74-3 pinned :85 FIRED/SUPPORTED-S4 at mechanism level
+  (Landauer consolidation + study-phase retrieval verbatim payloads, sec-8:
+  reinforcement requires a decayed prior trace). Section-1 fixed-interval
+  framing AMENDED at FINAL (critique survives at the REACTIVATION level only).
+  Inventory 250->253 (hooks section renamed to canonical 'Falsification
+  hooks' form for extractor pickup); verdicts coverage 253/253 COMPLETE
+  (0 missing/0 orphan), anchor-check OK (pin-drift=0), validate-dataset rc0,
+  build rc0; index roster row present (this line); mirror synced. Project
+  CLOSED (H74-2 outcome axis + H73-3 adjudication ~01-02 are the residuals).

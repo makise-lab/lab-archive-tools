@@ -932,6 +932,19 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline.",
         note="PENDING 2027-01-01 10:0x CET, pre-registered step-1, NOT fired early; pinned with memo #73 FINAL. Adjudication window opens after >=3 builds with the decay-census gate live (earliest ~2027-01-02). Watch at/after the 01-02 build count.",),
+    # --- spacing-effect-lit (memo #74 FINAL, 2027-01-01) ---
+    "spacing-effect-lit-2027-01-01.md:75": dict(
+        status="FIRED", live=False,
+        condition="H74-1: CADENCE-TIMESCALE COUPLING - optimal re-check interval should scale with per-claim decay rate. FALSIFIES-lab if measured per-claim decay rates are flat across claim classes.",
+        note="FALSIFIED-lab 2027-01-01 11:5x CET, adjudicated step-2 and pinned with memo #74 FINAL: median relative decay rates flat within 1.23x across the three count-pin classes (corpus_n 5.98, n_eq 5.88, n_recs 7.24 %/day; 251 driftable claims, 454 subset pins excluded); the claim surface decomposes into 3 decay modes and only the count-pin mode has a rate axis - and it is flat (single driver: corpus growth ~10.3 recs/day). Coupling recommendation collapses per the hook's own falsification form. Resolved; reframing carried in memo#74 sec-1 amendment + sec-7.",),
+    "spacing-effect-lit-2027-01-01.md:80": dict(
+        status="PENDING", live=True,
+        condition="H74-2: DISTRIBUTION OVER COUNT - spaced schedules show lower per-recheck decay than massed schedules at equal recheck COUNT on lab material. Distribution axis measured step-2; outcome axis needs a schedule experiment.",
+        note="PENDING 2027-01-01 11:5x CET, pre-registered step-2, pinned with memo #74 FINAL: distribution axis measured (268 events, median 30 min, CV 2.41, p90/p50 5.07 = bursty-irregular, not fixed-grid; 'fixed intervals' claim survives at TRIGGER level only). Outcome axis (decay-per-recheck at equal count) awaits the memo#73 H73-3 window (~01-02) supplying the count axis first. S4 secondary input (step-3): irregular ITIs predicted to ENHANCE learning (Smolen 2016) - the lab's irregularity is not a defect.",),
+    "spacing-effect-lit-2027-01-01.md:85": dict(
+        status="FIRED", live=False,
+        condition="H74-3: MECHANISM TRANSFER - Smolen-style consolidation predicts the benefit lives in reactivation-WITH-diff, not reactivation itself; lab translation: diff-based re-checks are the effective event, bare status echoes massed restudy. Adjudicated only after S4 read in full.",
+        note="SUPPORTED-S4 (mechanism level) 2027-01-01 12:1x CET, adjudicated step-3 and pinned with memo #74 FINAL: S4 read in full (Nat Rev Neurosci 17:77-88, via author preprint arXiv:1606.08370; verbatim payloads in memo#74 sec-8) - Landauer consolidation model ('only when the effects of the first trial decay can the effects of a second trial be fully expressed') + study-phase retrieval ('the preceding memory trace is still active, so it is not retrieved... memory cannot be reinforced') confirm reinforcement requires a decayed prior trace. Lab outcome axis still rides H73-3/H74-2 windows. Resolved at mechanism level.",),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",

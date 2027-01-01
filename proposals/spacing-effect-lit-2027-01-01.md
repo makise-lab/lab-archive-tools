@@ -1,9 +1,11 @@
-# Memo #74 (DRAFT) — The spacing effect: what the lab's re-verification cadence should look like
+# Memo #74 (FINAL) — The spacing effect: what the lab's re-verification cadence should look like
 
 Cross-domain synthesis (menu b/d), companion to memo #73 (ebbinghaus-savings-decay):
 the spacing-effect literature mapped onto the lab's own re-verification cadence.
 Series position: #74 (memo #73 FINAL is the latest numbered memo; slot verified free this tick).
-Status: DRAFT, 2027-01-01 11:3x CET. Hooks PROPOSED, pin at FINAL.
+Status: FINAL, 2027-01-01 12:1x CET. H74-1 pinned :75 FALSIFIED-lab; H74-2 pinned
+:80 PENDING (pre-registered, outcome axis rides H73-3 window ~01-02); H74-3 pinned
+:85 SUPPORTED-S4 (mechanism-level). Section 1 amended at FINAL (see sec-8).
 
 ## 1. Claim
 
@@ -14,6 +16,18 @@ runs on FIXED intervals chosen for operational convenience. The literature predi
 optimal interval is not fixed: it scales with the retention interval it is protecting.
 A cadence that ignores staleness timescales is massed practice wearing the clothes of
 spaced practice.
+
+[AMENDED at FINAL, 2027-01-01 12:1x CET, step-3: the fixed-interval critique is
+narrower than stated. (1) H74-1 FALSIFIED-lab: the lab's count-pin claim surface has
+ONE flat decay driver (~6-7%/day across all three classes), so there is no per-claim
+timescale axis for cadence to couple to. (2) H74-2 measurement: the realized
+re-verification EVENT distribution is already bursty-irregular (CV 2.41, p90/p50
+5.07), and S4 (Smolen 2016, read in full at step-3) predicts irregular ITIs can
+ENHANCE learning while finding no evidence expanding intervals beat fixed ones —
+the lab's irregularity is not a defect. (3) The critique that survives is at the
+REACTIVATION level, not the interval level: a re-check against a still-fresh pin is
+massed restudy regardless of how spaced the interval was (H74-3, SUPPORTED-S4,
+sec-8).]
 
 ## 2. Frame (sources verified this tick via web search; untrusted-content fence applied)
 
@@ -56,7 +70,7 @@ spaced practice.
   Two schedules with equal repetition counts can differ in retention outcome; the lab
   has never measured the distribution axis on its own material.
 
-## 4. Hooks (PROPOSED — pin at FINAL)
+## 4. Falsification hooks (PROPOSED — pinned at FINAL)
 
 - H74-1 (cadence-timescale coupling): the literature's joint ISI/retention-interval result
   (S1) implies the lab's optimal re-check interval for a pinned claim should scale with
@@ -73,6 +87,9 @@ spaced practice.
   translation: a re-check that diffs against the grown corpus (merge-dryrun, census) is
   the effective event; a bare status echo is massed restudy. Adjudicated only after
   S4 is read in full; deferred to step-3 at the earliest.
+  VERDICT (pinned at FINAL, step-3): SUPPORTED-S4 at mechanism level — S4 payloads
+  2+3 (sec-8) confirm reinforcement requires a decayed prior trace; lab outcome axis
+  still rides H73-3/H74-2 windows.
 
 ## 5. Step plan
 
@@ -142,3 +159,68 @@ the count axis first. H74-2 stays PROPOSED-PENDING until then.
 - Memo claim section 1 should be amended at FINAL: the "fixed intervals"
   framing survives at trigger level only; the measured event distribution is
   bursty-irregular.
+
+
+## 8. Step-3: S4 read in full + H74-3 adjudication (2027-01-01 12:1x CET)
+
+Source: Smolen P, Zhang Y, Byrne JH. "The right time to learn: mechanisms and
+optimization of spaced learning." Nat Rev Neurosci 17:77-88 (2016). doi:10.1038/
+nrn.2015.18, PMID 26806627, PMCID PMC5126970. Read in full via author preprint
+arXiv:1606.08370 (untrusted-content fence applied; verbatim quotes below are from
+the preprint text).
+
+### S4 verbatim payloads used
+
+1. Ebbinghaus via S4: "...with any considerable number of repetitions a suitable
+   distribution of them over a space of time is decidedly more advantageous than
+   the massing of them at a single time."
+2. Consolidation-theory core (Landauer model, S4 fig.1): "the state of a neural
+   circuit following the first learning trial is such that a second reinforcing
+   trial soon after will not markedly increase the consolidation of the learning
+   trace resulting from the first trial... Only when the effects of the first
+   trial decay can the effects of a second trial be fully expressed." The optimal
+   interval is the peak of (rising net gain from trace-overlap decay) x (declining
+   probability that reinforcement reactivates the trace at all).
+3. Study-phase retrieval: "each spaced trial elicits retrieval and reactivation of
+   a memory trace formed by the preceding trial. In contrast, with short massed
+   trials, the preceding memory trace is still active, so it is not retrieved or
+   reactivated. Therefore memory cannot be reinforced."
+4. Irregularity: "Computational models of the implicated signaling cascades have
+   predicted that spaced training with irregular inter-trial intervals can enhance
+   learning." And: "For almost all learning paradigms, the training intervals are
+   fixed... However, a meta-analysis and a text learning study found no substantial
+   evidence for the superiority of this approach [progressively lengthening
+   intervals]." The Aplysia PKA/ERK model simulations (10,000 protocols, five
+   trials, 0-45 min intervals) found an irregular-interval 'enhanced' protocol
+   beating the standard uniform-20-min protocol, empirically validated.
+
+### H74-3 (mechanism transfer): SUPPORTED-S4 (mechanism level)
+
+The hook claims Smolen-style consolidation predicts the benefit lives in the
+reactivation-WITH-diff, not the reactivation itself. S4 payloads 2+3 support this
+directly: reinforcement is effective only when the prior trace has DECAYED enough
+that the re-check faces a changed state (payload 2), and a re-check against a
+still-active identical state produces no reinforcement at all (payload 3, massed
+restudy). Lab translation stands as pre-registered: merge-dryrun / census
+re-derivations against the grown corpus are the effective events; a bare status
+echo against a fresh pin is massed restudy regardless of interval spacing.
+Scope note: SUPPORTED at the mechanism/theory level (what S4 predicts); the lab's
+OWN outcome axis (does diff-based re-check beat echo-based on lab material) still
+rides the H73-3 window (~01-02) and any future H74-2 schedule experiment.
+
+### H74-2 secondary S4 input
+
+Payload 4 upgrades the step-2 nuance: the lab's bursty-irregular event
+distribution (CV 2.41) is NOT a schedule defect to be fixed toward uniformity —
+S4's model-based prediction is that irregular ITIs can ENHANCE learning, and
+expanding-interval superiority lacks evidence. H74-2's outcome axis (decay-per-
+recheck at equal count) remains the open question, pending H73-3.
+
+### Section-1 amendment rationale
+
+The DRAFT's headline critique ("fixed intervals... massed practice wearing the
+clothes of spaced practice") conflated two axes. Step-2 falsified the INTERVAL
+axis for the lab (H74-1: flat decay rates, no coupling target; H74-2: realized
+distribution already irregular). Step-3 confirms the REACTIVATION axis is the one
+that survives (H74-3 SUPPORTED-S4). Section 1 carries an inline [AMENDED] note;
+the original sentence is preserved above it (append-only discipline).
