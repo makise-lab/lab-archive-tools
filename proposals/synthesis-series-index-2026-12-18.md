@@ -1128,3 +1128,20 @@ Addendum 2027-01-01 12:03 CET (memo #74 spacing-effect DRAFT->FINAL):
   (0 missing/0 orphan), anchor-check OK (pin-drift=0), validate-dataset rc0,
   build rc0; index roster row present (this line); mirror synced. Project
   CLOSED (H74-2 outcome axis + H73-3 adjudication ~01-02 are the residuals).
+
+Addendum 2027-01-01 16:1x CET (memo #75 split-brain-interpreter DRAFT->FINAL):
+- 2027-01-01: split-brain-interpreter-2027-01-01.md — memo #75 (FINAL, menu-d/b,
+  split-brain-interpreter-memo): the left-brain interpreter (Gazzaniga) as a
+  falsification structure for post-hoc attribution in the lab record surface.
+  H75-1 FIRED/NOT-SUPPORTED (label-reified-class dup membership 28.0% pinned /
+  30.6% strict vs 36.4% rest — the interpreter analogy INVERTS at the dup proxy,
+  robust under both class definitions; proxy caveat recorded, memo#67
+  identity-fragility payload untouched); H75-2 SUPPORTED (3/3 LATE-RECORD closes
+  caught only by sidecar cross-channel re-extract; rationale lines carried no
+  in-band signal); H75-3 NOT-BARREN (both legs are deltas over the #65 Q1-Q4
+  rubric; the Q4 overlap stated honestly in sec-5). Inventory 253->256, verdicts
+  coverage 256/256 COMPLETE (0 missing/0 orphan; hooks heading renamed to
+  canonical 'Falsification hooks' form at FINAL per memo#74 precedent), build
+  rc0; pre-existing anchor PIN-DRIFT instrument-artifact-lineage:100 tolerated
+  per the 15:04 adjudication (13:32 memo29 flip, not from this ship); index
+  roster row present (this line); mirror synced. Project CLOSED.

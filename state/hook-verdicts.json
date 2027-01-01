@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01T14:03:22Z",
+ "generated": "2027-01-01T15:03:04Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 253,
+ "total": 256,
  "counts_by_status": {
-  "FIRED": 14,
+  "FIRED": 17,
   "FIRED-PARTIAL": 5,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 18,
@@ -13,8 +13,8 @@
   "EXTRACTION-FP": 34
  },
  "coverage": {
-  "inventory_items": 253,
-  "verdicts": 253,
+  "inventory_items": 256,
+  "verdicts": 256,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -2976,6 +2976,36 @@
    "live": false,
    "condition": "H71-3: barrenness pre-registration - retire the memo as decorative if it changes no operation. FALSIFIES if the connection audit finds zero.",
    "note": "NOT-FIRED (NOT BARREN) 2027-01-01 03:5x CET, adjudicated step-3 and pinned with memo #71 FINAL: two operational payloads - (1) cross-referenced pair inventory: of 30 CVE-matched place-less/place-bearing pairs, 9 already in dup-decision-brief tuples, 6 family-covered, 15 NOT in any brief tuple or family list (NemesIIS arc x4, late-Dec KEV digest fanout x3, 8 one-off CVE reports) - the countries-axis blind spot memo#67 H67-3 identified on the URL axis, independently confirmed; the 15 route to family-level adjudication (memo#49 class), not the pair queue. (2) anchor-leak lint candidate: 37 CVE ids shared across >=2 records with divergent countries fields - 'same CVE set, divergent countries' validate check parked as backlog item (rides the pending dup-decision user call). The memo stands. Resolved."
+  },
+  {
+   "key": "split-brain-interpreter-2027-01-01.md:82",
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "line": 82,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H75-1: LABEL-REIFIED DUP-AMBIGUITY - records whose only attribution channel is a free-text label show HIGHER dup-queue membership than multi-channel records. FALSIFIES if the label-reified class shows equal-or-lower membership.",
+   "note": "FIRED/NOT-SUPPORTED 2027-01-01 16:0x CET, adjudicated step-2 and pinned with memo #75 FINAL: dup-cluster membership 28.0% (memo#67 pinned class 7/25) / 30.6% (strict re-derivation 11/36, adds idx 9,14,88,89,90,124,135,177,191 - definitional delta recorded) vs 36.4% rest; NOT-SUPPORTED under BOTH class definitions - the interpreter analogy INVERTS at the dup proxy (anchored KEV/CVE records generate title-similarity clusters by construction; Swedish municipal label-only items are single-source by class). Caveat: dup-cluster membership is a PROXY; memo#67 identity-fragility payload untouched. Probe state/probes/h75-1-label-reified-dup.py rc0; artifact state/split-brain-interpreter-step2-2027-01-01.json. Resolved."
+  },
+  {
+   "key": "split-brain-interpreter-2027-01-01.md:83",
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "line": 83,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H75-2: CONFABULATION DETECTABLE ONLY CROSS-CHANNEL - LATE-RECORD-style mis-attributed closes are invisible in their own rationale channel and detectable only by a channel-difference instrument. FALSIFIES if any known LATE-RECORD close was caught in-band.",
+   "note": "SUPPORTED 2027-01-01 16:0x CET, adjudicated step-2 and pinned with memo #75 FINAL: 3/3 known LATE-RECORD closes (2026-12-30 13:48: supplier-breach-clustering, r1-inversion-recheck, hook-lifecycle-behavior-audit) surfaced by sidecar cross-channel re-extract (notebook event text vs state.json project keys, notebook L1465-1467); rationale lines carried no in-band signal of the gap. Matches the interpreter prediction: confabulation invisible in-band, detectable only in the channel difference. Resolved."
+  },
+  {
+   "key": "split-brain-interpreter-2027-01-01.md:84",
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "line": 84,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H75-3: BARRENESS - if the memo#65 Q1-Q4 rubric already implies both H75-1 and H75-2 results, memo#75 is decorative and retires per the quartet-consolidation convention.",
+   "note": "NOT-BARREN 2027-01-01 16:0x CET, adjudicated step-3 and pinned with memo #75 FINAL: H75-1 inversion not implied by Q1-Q4 (Q1 governs merge loss-shape, not queue-membership asymmetry by attribution channel); H75-2 overlaps Q4 in kind but not content (Q4 = verdict invariance under re-normalized axis; H75-2 = defect invisible in-band, detection-mechanism claim refining Q3/Q4). Memo retained; Q4 overlap stated honestly in memo sec-5. Resolved."
   },
   {
    "key": "state-backup-ring-2026-12-26.md:49",

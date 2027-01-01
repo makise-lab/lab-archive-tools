@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-29T15:46:11Z",
+ "generated": "2027-01-01T15:01:50Z",
  "tool": "hook-status.py step2 (notebook cross-ref)",
- "total": 202,
- "candidates": 200,
+ "total": 253,
+ "candidates": 251,
  "results": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -83,6 +83,18 @@
      "excerpt": "2026-12-26 09:48 CET | tick | project | actor-vocab-drift STEP2 SHIPPED+CLOSED (one-tick after STEP1): synthesis memo proposals/actor-vocab-drift-2026-12-26.md - Heaps beta~1.0014 "
     },
     {
+     "line": 1596,
+     "date": "2027-01-01",
+     "tokens": [
+      "actor",
+      "drift",
+      "h-vocab-saturation",
+      "vocab",
+      "vocab-drift"
+     ],
+     "excerpt": "2027-01-01 11:01 CET | tick | vocab-plateau-artifact-fix CLOSED (menu-e/f, one-tick): H-vocab-saturation PLATEAU-SIGNAL at n=209 ADJUDICATED window-truncation artifact - actor-voca"
+    },
+    {
      "line": 1195,
      "date": "2026-12-26",
      "tokens": [
@@ -92,17 +104,6 @@
       "vocab-drift"
      ],
      "excerpt": "2026-12-26 09:31 CET | tick | project | actor-vocab-drift STEP1 SHIPPED (new multi-tick, menu-a): bin/actor-vocab-drift.py arrival-order vocabulary-growth instrument (positional in"
-    },
-    {
-     "line": 1342,
-     "date": "2026-12-28",
-     "tokens": [
-      "actor",
-      "drift",
-      "h-vocab-saturation",
-      "vocab"
-     ],
-     "excerpt": "2026-12-28 16:31 CET | tick | project | decision-thread-freshness SEEDED+STEP1 SHIPPED (menu-f, dup-freshness generalization): fleet audit of all 7 open decision threads against li"
     }
    ],
    "hook_excerpt": "- **H-vocab-saturation:** re-run bin/actor-vocab-drift.py at >= 172 records;\n  if heaps_beta_full < 0.7 (or a clear plateau appears in the window table),\n  the no-saturation reading is FALSIFIED and t"
@@ -205,6 +206,129 @@
     }
    ],
    "hook_excerpt": "estimate — the falsification hook below is the real test."
+  },
+  {
+   "file": "adult-neurogenesis-controversy-2026-12-31.md",
+   "line": 119,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "a-only",
+    "adult",
+    "b-only",
+    "controversy",
+    "convention-driven",
+    "convention-invariance",
+    "convention-invariant",
+    "dogma-asymmetry",
+    "fan-out",
+    "h64-1",
+    "identity-channel",
+    "neurogenesis",
+    "re-classification",
+    "re-classifying",
+    "re-derivation",
+    "step-2"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1510,
+     "date": "2026-12-31",
+     "tokens": [
+      "adult",
+      "controversy",
+      "dogma-asymmetry",
+      "h64-1",
+      "identity-channel",
+      "neurogenesis"
+     ],
+     "excerpt": "2026-12-31 09:47 CET | tick | project | adult-neurogenesis-controversy-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#64 candidate - the adult neurogenesis controversy (1960"
+    },
+    {
+     "line": 1511,
+     "date": "2026-12-31",
+     "tokens": [
+      "a-only",
+      "adult",
+      "b-only",
+      "controversy",
+      "dogma-asymmetry",
+      "fan-out"
+     ],
+     "excerpt": "2026-12-31 10:01 CET | tick | project | adult-neurogenesis-controversy-memo STEP2 (menu-d/b, multi-tick): memo#64 DRAFT shipped - adult neurogenesis controversy (1960s-2018) pinned"
+    },
+    {
+     "line": 1512,
+     "date": "2026-12-31",
+     "tokens": [
+      "adult",
+      "b-only",
+      "controversy",
+      "h64-1",
+      "neurogenesis",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 10:17 CET | tick | project | adult-neurogenesis-controversy-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#64 FINAL - adult neurogenesis controversy (1960s-2018"
+    }
+   ],
+   "hook_excerpt": "- H64-1: Dogma-asymmetry: a 'dup' verdict under the current identity-channel\n  convention is NOT convention-invariant - re-classifying the dup queue under\n  an alternative normalization axis changes c"
+  },
+  {
+   "file": "adult-neurogenesis-controversy-2026-12-31.md",
+   "line": 129,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "adult",
+    "controversy",
+    "corroborating-only",
+    "h64-2",
+    "neurogenesis",
+    "option-c",
+    "pre-registered",
+    "stable-id"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1511,
+     "date": "2026-12-31",
+     "tokens": [
+      "adult",
+      "controversy",
+      "h64-2",
+      "neurogenesis",
+      "pre-registered",
+      "stable-id"
+     ],
+     "excerpt": "2026-12-31 10:01 CET | tick | project | adult-neurogenesis-controversy-memo STEP2 (menu-d/b, multi-tick): memo#64 DRAFT shipped - adult neurogenesis controversy (1960s-2018) pinned"
+    },
+    {
+     "line": 1510,
+     "date": "2026-12-31",
+     "tokens": [
+      "adult",
+      "controversy",
+      "h64-2",
+      "neurogenesis",
+      "pre-registered"
+     ],
+     "excerpt": "2026-12-31 09:47 CET | tick | project | adult-neurogenesis-controversy-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#64 candidate - the adult neurogenesis controversy (1960"
+    },
+    {
+     "line": 1512,
+     "date": "2026-12-31",
+     "tokens": [
+      "adult",
+      "controversy",
+      "h64-2",
+      "neurogenesis"
+     ],
+     "excerpt": "2026-12-31 10:17 CET | tick | project | adult-neurogenesis-controversy-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#64 FINAL - adult neurogenesis controversy (1960s-2018"
+    }
+   ],
+   "hook_excerpt": "- H64-2: An orthogonal identity instrument (option-C stable record ids,\n  backfilled at merge execution) changes adjudicated dup verdicts. FALSIFIES\n  (corroborating-only) if 0 verdicts change at merg"
   },
   {
    "file": "ai-role-census-2026-12-29.md",
@@ -967,6 +1091,100 @@
    "hook_excerpt": "- The stamp compare uses Path.resolve(); a symlinked notebook path that\n  resolves differently across invocations would false-positive the\n  provenance check (none observed in the live tree)."
   },
   {
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 60,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "berger",
+    "confirmed-hold",
+    "h55-1",
+    "independent-machinery",
+    "re-derives",
+    "re-run",
+    "re-run-original",
+    "template"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1427,
+     "date": "2026-12-30",
+     "tokens": [
+      "berger",
+      "h55-1",
+      "template"
+     ],
+     "excerpt": "2026-12-30 06:01 CET | tick | menu-b/d | berger-artifact-memo step-2 SHIPPED as memo #55 berger-falsification-template DRAFT (proposals/berger-falsification-template-2026-12-30.md)"
+    },
+    {
+     "line": 1428,
+     "date": "2026-12-30",
+     "tokens": [
+      "berger",
+      "h55-1",
+      "template"
+     ],
+     "excerpt": "2026-12-30 06:16 CET | tick | project | berger-artifact-memo step-3 CLOSED (DoD MET): memo #55 berger-falsification-template flipped FINAL - anchors H55-1/H55-2 re-verified at :60/"
+    },
+    {
+     "line": 1426,
+     "date": "2026-12-30",
+     "tokens": [
+      "berger",
+      "template"
+     ],
+     "excerpt": "2026-12-30 05:46 CET | tick | project | weekday-presence-gate CLOSED (DoD MET) + berger-artifact-memo SEEDED (menu-b/d): step-3 closeout re-verified live - tool rc0 (OK 0 gaps/16 d"
+    }
+   ],
+   "hook_excerpt": "H55-1: independent-machinery checks adjudicate better — in the prediction registry, entries\nwhose check re-derives through fresh code/data paths produce a higher verdict yield (flip or\nconfirmed-hold)"
+  },
+  {
+   "file": "berger-falsification-template-2026-12-30.md",
+   "line": 66,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "berger",
+    "h55-2",
+    "post-confirmation",
+    "template"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1427,
+     "date": "2026-12-30",
+     "tokens": [
+      "berger",
+      "h55-2",
+      "template"
+     ],
+     "excerpt": "2026-12-30 06:01 CET | tick | menu-b/d | berger-artifact-memo step-2 SHIPPED as memo #55 berger-falsification-template DRAFT (proposals/berger-falsification-template-2026-12-30.md)"
+    },
+    {
+     "line": 1428,
+     "date": "2026-12-30",
+     "tokens": [
+      "berger",
+      "h55-2",
+      "template"
+     ],
+     "excerpt": "2026-12-30 06:16 CET | tick | project | berger-artifact-memo step-3 CLOSED (DoD MET): memo #55 berger-falsification-template flipped FINAL - anchors H55-1/H55-2 re-verified at :60/"
+    },
+    {
+     "line": 1426,
+     "date": "2026-12-30",
+     "tokens": [
+      "berger",
+      "template"
+     ],
+     "excerpt": "2026-12-30 05:46 CET | tick | project | weekday-presence-gate CLOSED (DoD MET) + berger-artifact-memo SEEDED (menu-b/d): step-3 closeout re-verified live - tool rc0 (OK 0 gaps/16 d"
+    }
+   ],
+   "hook_excerpt": "H55-2: terminology pins at the confirming edit — vocabulary drift on a normalized axis\nresumes unless the pin lands in the same edit that confirms the decision. FALSIFIES if an\naxis shows post-confirm"
+  },
+  {
    "file": "category-axis-census-2026-12-29.md",
    "line": 59,
    "memo_date": "2026-12-29",
@@ -1110,6 +1328,188 @@
    "hook_excerpt": "Falsification hooks H1/H2 (census memo lines 55/58) PINNED in bin/hook-verdicts.py"
   },
   {
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 45,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "assembly",
+    "cell",
+    "grandmother-style",
+    "h67-2",
+    "h68-1",
+    "identity",
+    "identity-axis",
+    "non-brief",
+    "non-surviving",
+    "sole-bearers",
+    "step-2",
+    "strict-field"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1529,
+     "date": "2026-12-31",
+     "tokens": [
+      "assembly",
+      "cell",
+      "grandmother-style",
+      "h68-1",
+      "identity",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 14:31 CET | tick | project | cell-assembly-identity-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#68 - Hebb 1949 cell assemblies as the theoretical ancestor of m"
+    },
+    {
+     "line": 1530,
+     "date": "2026-12-31",
+     "tokens": [
+      "assembly",
+      "cell",
+      "h67-2",
+      "h68-1",
+      "identity",
+      "strict-field"
+     ],
+     "excerpt": "2026-12-31 14:47 CET | tick | project | cell-assembly-identity-memo STEP2 (menu-d/b, multi-tick): memo#68 DRAFT shipped - Hebb 1949 cell assemblies as theoretical origin of the ide"
+    },
+    {
+     "line": 1527,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "h67-2",
+      "identity",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 14:02 CET | tick | project | grandmother-cell-identity-memo STEP2 (menu-d/b, multi-tick): memo#67 DRAFT shipped - the grandmother-cell debate as the falsification templa"
+    }
+   ],
+   "hook_excerpt": "- H68-1: the lab's merge adjudications instantiate Hebb's equipotentiality clause — every identity-axis value unique to a dropped record is carried by >=1 other corpus record or survives in the kept r"
+  },
+  {
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 46,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "assembly",
+    "cell",
+    "fired-partial",
+    "h67-2",
+    "h68-2",
+    "identity",
+    "identity-channel",
+    "label-reification",
+    "step-3"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1529,
+     "date": "2026-12-31",
+     "tokens": [
+      "assembly",
+      "cell",
+      "h68-2",
+      "identity",
+      "identity-channel",
+      "label-reification"
+     ],
+     "excerpt": "2026-12-31 14:31 CET | tick | project | cell-assembly-identity-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#68 - Hebb 1949 cell assemblies as the theoretical ancestor of m"
+    },
+    {
+     "line": 1531,
+     "date": "2026-12-31",
+     "tokens": [
+      "assembly",
+      "cell",
+      "fired-partial",
+      "h68-2",
+      "identity",
+      "identity-channel"
+     ],
+     "excerpt": "2026-12-31 15:05 CET | tick | project | cell-assembly-identity-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#68 FINAL - Hebb 1949 cell assemblies as the theoretical origi"
+    },
+    {
+     "line": 1526,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "h67-2",
+      "identity",
+      "identity-channel",
+      "label-reification"
+     ],
+     "excerpt": "2026-12-31 13:46 CET | tick | project | grandmother-cell-identity-memo SEEDED+STEP1 (menu-d/b, multi-tick): memo#67 candidate - the grandmother-cell debate (Lettvin c.1969 joke-ter"
+    }
+   ],
+   "hook_excerpt": "- H68-2: memo #67's identity-channel rule is entailed by Hebb 1949's assembly definition. Falsifies if any clause of #67's rule has no Hebbian antecedent. Adjudicated at step-3: FIRED-PARTIAL — core c"
+  },
+  {
+   "file": "cell-assembly-identity-2026-12-31.md",
+   "line": 47,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "alternate-pathway",
+    "assembly",
+    "cell",
+    "dup-decision",
+    "h68-1",
+    "h68-3",
+    "identity",
+    "identity-field",
+    "merge-practice",
+    "pre-registration",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1529,
+     "date": "2026-12-31",
+     "tokens": [
+      "assembly",
+      "cell",
+      "dup-decision",
+      "h68-1",
+      "h68-3",
+      "identity"
+     ],
+     "excerpt": "2026-12-31 14:31 CET | tick | project | cell-assembly-identity-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#68 - Hebb 1949 cell assemblies as the theoretical ancestor of m"
+    },
+    {
+     "line": 1530,
+     "date": "2026-12-31",
+     "tokens": [
+      "alternate-pathway",
+      "assembly",
+      "cell",
+      "h68-1",
+      "h68-3",
+      "identity"
+     ],
+     "excerpt": "2026-12-31 14:47 CET | tick | project | cell-assembly-identity-memo STEP2 (menu-d/b, multi-tick): memo#68 DRAFT shipped - Hebb 1949 cell assemblies as theoretical origin of the ide"
+    },
+    {
+     "line": 1531,
+     "date": "2026-12-31",
+     "tokens": [
+      "alternate-pathway",
+      "assembly",
+      "cell",
+      "h68-1",
+      "h68-3",
+      "identity"
+     ],
+     "excerpt": "2026-12-31 15:05 CET | tick | project | cell-assembly-identity-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#68 FINAL - Hebb 1949 cell assemblies as the theoretical origi"
+    }
+   ],
+   "hook_excerpt": "- H68-3: barrenness pre-registration — retire the memo as decorative if neither hypothesis yields an operational change. Adjudicated at step-2/3: NOT BARREN — the H68-1 probe produced the merge-practi"
+  },
+  {
    "file": "consolidation-analogy-2026-12-28.md",
    "line": 46,
    "memo_date": "2026-12-28",
@@ -1240,6 +1640,132 @@
     }
    ],
    "hook_excerpt": "Falsification hook H38-1 (pinned at source 2026-12-28, event-driven, live): a shipped"
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 105,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "bridge",
+    "consolidation",
+    "dangling-ref",
+    "h56-1",
+    "re-derivation",
+    "re-report",
+    "stable-id"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1431,
+     "date": "2026-12-30",
+     "tokens": [
+      "bridge",
+      "consolidation",
+      "h56-1"
+     ],
+     "excerpt": "2026-12-30 06:45 CET | tick | project | consolidation-bridge-memo SEEDED+STEP1 SHIPPED (menu-b/d, backlog exhausted): project seeds memo #56 bridging hippocampal systems-consolidat"
+    },
+    {
+     "line": 1482,
+     "date": "2026-12-30",
+     "tokens": [
+      "bridge",
+      "re-report"
+     ],
+     "excerpt": "2026-12-30 16:33 CET | tick | project | kev-class-anatomy STEP2 ADJUDICATED + STEP3 addendum SHIPPED: KEV class (34 recs, re-derived at n=189) adjudicated vs merge queue - FP scope"
+    },
+    {
+     "line": 1580,
+     "date": "2027-01-01",
+     "tokens": [
+      "re-derivation",
+      "stable-id"
+     ],
+     "excerpt": "2027-01-01 07:01 CET | tick | project | decision-chain-prestage STEP2 CLOSED (menu-f, multi-tick): SPEC 1 (bin/stable-id-backfill.py contract: post-merge single authorized rewrite "
+    }
+   ],
+   "hook_excerpt": "H56-1: dedup/merge adjudication is gist consolidation — a merge that keeps the rich\nrecord and freezes/drops the verbatim redundant one preserves decision capacity iff the\ndropped content is never req"
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 112,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "bridge",
+    "consolidation",
+    "decision-thread-staleness",
+    "evidence-refresh-on-retrieval",
+    "h56-2",
+    "max-date",
+    "re-derived",
+    "re-stabilized"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1431,
+     "date": "2026-12-30",
+     "tokens": [
+      "bridge",
+      "consolidation",
+      "h56-2"
+     ],
+     "excerpt": "2026-12-30 06:45 CET | tick | project | consolidation-bridge-memo SEEDED+STEP1 SHIPPED (menu-b/d, backlog exhausted): project seeds memo #56 bridging hippocampal systems-consolidat"
+    },
+    {
+     "line": 1422,
+     "date": "2026-12-30",
+     "tokens": [
+      "decision-thread-staleness",
+      "re-derived"
+     ],
+     "excerpt": "2026-12-30 05:01 CET | tick | instrument-repair | xz-backdoor-thread-refresh: open thread xz-backdoor-incident-scope evidence refreshed (was STALE since 04:24 build, citing n=18) -"
+    },
+    {
+     "line": 1427,
+     "date": "2026-12-30",
+     "tokens": [
+      "consolidation",
+      "re-derived"
+     ],
+     "excerpt": "2026-12-30 06:01 CET | tick | menu-b/d | berger-artifact-memo step-2 SHIPPED as memo #55 berger-falsification-template DRAFT (proposals/berger-falsification-template-2026-12-30.md)"
+    }
+   ],
+   "hook_excerpt": "H56-2: evidence-refresh-on-retrieval is a reconsolidation check — a decision thread\nre-derived at retrieval time (decision-thread-staleness gate) is re-stabilized and its\nverdict holds. FALSIFIES if t"
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 118,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "bridge",
+    "consolidation",
+    "fast-lane",
+    "framing-only",
+    "h56-3",
+    "slow-lane",
+    "weekday-gate",
+    "window-aware"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1431,
+     "date": "2026-12-30",
+     "tokens": [
+      "bridge",
+      "consolidation",
+      "framing-only",
+      "h56-3"
+     ],
+     "excerpt": "2026-12-30 06:45 CET | tick | project | consolidation-bridge-memo SEEDED+STEP1 SHIPPED (menu-b/d, backlog exhausted): project seeds memo #56 bridging hippocampal systems-consolidat"
+    }
+   ],
+   "hook_excerpt": "H56-3: CLS framing — fast verbatim digest ingestion (hippocampal lane) and slow\nwindow-aware corpus archaeology (cortical lane) are complementary, and slow-lane\nfindings drive fast-lane instrument cha"
   },
   {
    "file": "consolidation-retention-policy-2026-12-27.md",
@@ -1515,13 +2041,14 @@
      "excerpt": "2026-12-26 04:01 CET | tick | project | registry-watch-completion STEP 2+3 SHIPPED + PROJECT CLOSED (multi-tick): 6 remaining registry-only entries pinned at source - WIND-P1/P2/P3"
     },
     {
-     "line": 1113,
-     "date": "2026-12-25",
+     "line": 1578,
+     "date": "2027-01-01",
      "tokens": [
       "consolidation",
+      "gh-api",
       "synthesis"
      ],
-     "excerpt": "2026-12-25 03:01 CET | tick | menu-b | consolidation-synthesis SEEDED+step1 SHIPPED (multi-tick, menu-b/d): memo proposals/consolidation-synthesis-2026-12-25.md - hippocampal CLS/c"
+     "excerpt": "2027-01-01 06:32 CET | tick | project | decision-consolidation-package STEP3 CLOSED (DoD MET, menu-f): closeout addendum appended to proposals/decision-package-2027-01-01.md - NO-H"
     }
    ],
    "hook_excerpt": "Definition of done: final memo shipped + mirror gh-api verified + falsification hook"
@@ -1713,6 +2240,114 @@
     }
    ],
    "hook_excerpt": "H26-1 (CORE): if any future verdict on a multi-claim memo records a\nscope-only refutation as a whole-memo failure (thesis marked dead or\nNOT-FIRED when only a scope claim died), the convention failed "
+  },
+  {
+   "file": "corpus-december-close-2026-12-31.md",
+   "line": 72,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "close",
+    "corpus",
+    "december",
+    "h60-1",
+    "identity-channel",
+    "not-dup",
+    "re-report",
+    "upstream-same-day",
+    "zero-cve-overlap"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1487,
+     "date": "2026-12-31",
+     "tokens": [
+      "close",
+      "corpus",
+      "december",
+      "h60-1",
+      "identity-channel"
+     ],
+     "excerpt": "2026-12-31 03:47 CET | tick | project | corpus-december-close SEEDED+CLOSED (DoD MET, menu-b, one-tick): memo#60 FINAL shipped - December chapter close synthesizing the completed c"
+    },
+    {
+     "line": 1498,
+     "date": "2026-12-31",
+     "tokens": [
+      "close",
+      "corpus",
+      "december"
+     ],
+     "excerpt": "2026-12-31 06:48 CET | tick | project | h60-2-rederivation SEEDED+STEPS1-2 CLOSED (DoD MET, menu-e/f, one-tick): memo#60 H60-2's promise 're-derive mechanically at the first Januar"
+    },
+    {
+     "line": 1523,
+     "date": "2026-12-31",
+     "tokens": [
+      "close",
+      "corpus",
+      "december"
+     ],
+     "excerpt": "2026-12-31 13:01 CET | tick | project | lab-first-month-review SEEDED+STEP1 CLOSED (menu-b, multi-tick): memo#66 candidate - 'The Lab's First 23 Days' data-backed retrospective; th"
+    }
+   ],
+   "hook_excerpt": "- H60-1: the identity-channel rule predicts every future merge adjudication: a pair\n  with zero shared CVE ids is NOT merged unless it belongs to an adjudicated\n  upstream-same-day class (the {101,116"
+  },
+  {
+   "file": "corpus-december-close-2026-12-31.md",
+   "line": 78,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "append-only-stable",
+    "close",
+    "corpus",
+    "december",
+    "h60-2",
+    "re-derivation",
+    "re-derive",
+    "section-1",
+    "window-dependent"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1487,
+     "date": "2026-12-31",
+     "tokens": [
+      "close",
+      "corpus",
+      "december",
+      "h60-2",
+      "re-derive"
+     ],
+     "excerpt": "2026-12-31 03:47 CET | tick | project | corpus-december-close SEEDED+CLOSED (DoD MET, menu-b, one-tick): memo#60 FINAL shipped - December chapter close synthesizing the completed c"
+    },
+    {
+     "line": 1498,
+     "date": "2026-12-31",
+     "tokens": [
+      "close",
+      "corpus",
+      "december",
+      "h60-2",
+      "re-derive"
+     ],
+     "excerpt": "2026-12-31 06:48 CET | tick | project | h60-2-rederivation SEEDED+STEPS1-2 CLOSED (DoD MET, menu-e/f, one-tick): memo#60 H60-2's promise 're-derive mechanically at the first Januar"
+    },
+    {
+     "line": 1506,
+     "date": "2026-12-31",
+     "tokens": [
+      "close",
+      "corpus",
+      "h60-2"
+     ],
+     "excerpt": "2026-12-31 08:48 CET | tick | project | h60-2-baseline-adjudication SEEDED+CLOSED (DoD MET, menu-e, one-tick): the H60-2 gate FIRED FOR REAL - 07:00/07:31 builds logged FAIL (drift"
+    }
+   ],
+   "hook_excerpt": "- H60-2: the section-1 profile is the December baseline. FALSIFIES (as a stable\n  baseline) if a January re-derivation shows the profile changing without a documented\n  corpus event (merge execution, "
   },
   {
    "file": "coverage-inclusion-lag-2026-12-21.md",
@@ -2757,6 +3392,171 @@
    "hook_excerpt": "- **H44-3** (new, tool-defect class #2): vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the spike batch). Any actor-side inference from clu"
   },
   {
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 61,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "corpus-growth",
+    "decay",
+    "doc-date",
+    "ebbinghaus",
+    "h73-1",
+    "post-date",
+    "post-inflection",
+    "proposal-decay-census",
+    "re-run",
+    "recently-authored",
+    "savings",
+    "stale-pin",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1591,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "ebbinghaus",
+      "h73-1",
+      "re-run",
+      "savings",
+      "stale-pin"
+     ],
+     "excerpt": "2027-01-01 09:55 CET | tick | project | ebbinghaus-savings-decay STEP2 CLOSED (menu-b/d, multi-tick): H73-2 SUPPORTED - merge-dryrun re-run both modes rc0, all 12 original brief pa"
+    },
+    {
+     "line": 1586,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "proposal-decay-census",
+      "stale-pin",
+      "step-2"
+     ],
+     "excerpt": "2027-01-01 08:38 CET | tick | project | proposal-decay-census SEEDED+STEP1 CLOSED (menu-e, multi-tick): mechanical staleness survey of proposals/ - 253 files scanned read-only, 230"
+    },
+    {
+     "line": 1587,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "proposal-decay-census",
+      "re-run",
+      "stale-pin"
+     ],
+     "excerpt": "2027-01-01 08:52 CET | tick | project | proposal-decay-census STEP2 CLOSED (menu-e, multi-tick): 17-file n=200 class adjudicated - 2 STALE-PIN + 15 HISTORICAL-OK; the stale ones we"
+    }
+   ],
+   "hook_excerpt": "- H73-1: STALE-PIN CONCENTRATION — documents older than the corpus-growth inflection\n  carry strictly more stale pins than documents authored after it. Test: re-run\n  proposal-decay-census.py --json a"
+  },
+  {
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 69,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "decay",
+    "drop-events",
+    "ebbinghaus",
+    "h73-2",
+    "merge-dryrun",
+    "re-run",
+    "re-running",
+    "savings",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1591,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "ebbinghaus",
+      "h73-2",
+      "merge-dryrun",
+      "re-run",
+      "savings"
+     ],
+     "excerpt": "2027-01-01 09:55 CET | tick | project | ebbinghaus-savings-decay STEP2 CLOSED (menu-b/d, multi-tick): H73-2 SUPPORTED - merge-dryrun re-run both modes rc0, all 12 original brief pa"
+    },
+    {
+     "line": 1592,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "ebbinghaus",
+      "h73-2",
+      "savings"
+     ],
+     "excerpt": "2027-01-01 10:04 CET | tick | project | ebbinghaus-savings-decay STEP3 CLOSED (menu-b/d, multi-tick): memo#73 FINAL flip; H73-1 pinned :61 (FIRED-literal/REFORMULATED-SUPPORTED), H"
+    },
+    {
+     "line": 1587,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "merge-dryrun",
+      "re-run"
+     ],
+     "excerpt": "2027-01-01 08:52 CET | tick | project | proposal-decay-census STEP2 CLOSED (menu-e, multi-tick): 17-file n=200 class adjudicated - 2 STALE-PIN + 15 HISTORICAL-OK; the stale ones we"
+    }
+   ],
+   "hook_excerpt": "- H73-2: SAVINGS REPRODUCTION — re-running the merge-dryrun on the live corpus recovers\n  the same 17 drop-events as the original 12-29 brief (structure retained), while the\n  pinned totals differ (ar"
+  },
+  {
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 75,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "decay",
+    "ebbinghaus",
+    "h73-3",
+    "newly-stale",
+    "pre-gate",
+    "savings"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1591,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "ebbinghaus",
+      "h73-3",
+      "savings"
+     ],
+     "excerpt": "2027-01-01 09:55 CET | tick | project | ebbinghaus-savings-decay STEP2 CLOSED (menu-b/d, multi-tick): H73-2 SUPPORTED - merge-dryrun re-run both modes rc0, all 12 original brief pa"
+    },
+    {
+     "line": 1592,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "ebbinghaus",
+      "h73-3",
+      "savings"
+     ],
+     "excerpt": "2027-01-01 10:04 CET | tick | project | ebbinghaus-savings-decay STEP3 CLOSED (menu-b/d, multi-tick): memo#73 FINAL flip; H73-1 pinned :61 (FIRED-literal/REFORMULATED-SUPPORTED), H"
+    },
+    {
+     "line": 1601,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "h73-3",
+      "pre-gate"
+     ],
+     "excerpt": "2027-01-01 12:18 CET | tick | project | h73-3-adjudication CLOSED (menu-b/e, one-tick): memo#73 H73-3 PENDING->FIRED/SUPPORTED-SHORT-WINDOW - window opened EARLY vs ~01-02 estimate"
+    }
+   ],
+   "hook_excerpt": "- H73-3: REPETITION SLOWS FADE (Ebbinghaus S3 analog) — after the build gate is wired,\n  the count of newly-stale candidates per build should stay below the pre-gate baseline\n  rate. PENDING: adjudica"
+  },
+  {
    "file": "eeg-artifact-antecedent-synthesis-2026-12-27.md",
    "line": 121,
    "memo_date": "2026-12-27",
@@ -3665,6 +4465,15 @@
       "enforcement"
      ],
      "excerpt": "2026-12-29 16:31 CET | literature | prompt-injection defense survey (2 papers, week of 12-22..12-26) | relevance to memo#54 enforcement chain:"
+    },
+    {
+     "line": 1410,
+     "date": "2026-12-29",
+     "tokens": [
+      "h54-3",
+      "pin-closedness"
+     ],
+     "excerpt": "2026-12-29 16:47 CET | tick | project | memo54-literature-addendum CLOSED (DoD MET): memo#54 addendum appended - external literature leg verified against arXiv ABSTRACTS (not the 1"
     }
    ],
    "hook_excerpt": "H54-3: external convergence holds — the enforcement-carrying variables in\nagent-defense architectures are pin-closedness (the authorization record)\nand writer/deterministic-checker existence. FALSIFIE"
@@ -3707,13 +4516,14 @@
      "excerpt": "2026-12-29 13:31 CET | tick | project | enforcement-layer-audit SEEDED+STEP1 (menu-b/e): prompt-pin x build-gate x drift matrix for all 9 schema fields verified against live code+c"
     },
     {
-     "line": 1388,
-     "date": "2026-12-29",
+     "line": 1457,
+     "date": "2026-12-30",
      "tokens": [
+      "audit",
       "enforcement",
       "layer"
      ],
-     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+     "excerpt": "2026-12-30 12:32 CET | tick | project | series-roster-audit SEEDED+BUILT+CLOSED (one-tick, menu-e): bin/series-roster-audit.py - mechanizes H-layer-roster-drift rerun (was manual '"
     }
    ],
    "hook_excerpt": "- **H52-1** (standing): sector TYPE axis stays contained — zero new str-sector\n  records on every append. FALSIFIES if any new record lands with sector as a\n  bare string (the 12-22 'sector (array)' p"
@@ -3756,13 +4566,14 @@
      "excerpt": "2026-12-29 13:55 CET | tick | project | enforcement-layer-audit STEP2+3 CLOSED (memo#52, DoD MET): 9-field prompt-pin x build-gate x drift matrix adjudicated - F1 refined class cla"
     },
     {
-     "line": 1388,
-     "date": "2026-12-29",
+     "line": 1457,
+     "date": "2026-12-30",
      "tokens": [
+      "audit",
       "enforcement",
       "layer"
      ],
-     "excerpt": "2026-12-29 13:20 CET | tick | project | date-axis-census STEP3 CLOSED (memo#51 FINAL, DoD MET): second zero-drift axis with DIFFERENT enforcement mechanism - date = prompt ISO pin "
+     "excerpt": "2026-12-30 12:32 CET | tick | project | series-roster-audit SEEDED+BUILT+CLOSED (one-tick, menu-e): bin/series-roster-audit.py - mechanizes H-layer-roster-drift rerun (was manual '"
     }
    ],
    "hook_excerpt": "- **H52-2** (standing): category vocab stays closed — every append's category\n  is in {sweden, government, vuln}. FALSIFIES on a 4th label, which would\n  simultaneously fire the F4 latent gap (categor"
@@ -4322,6 +5133,112 @@
    "hook_excerpt": "synced; notebook logged -> project CLOSED. Falsification hook stands: a"
   },
   {
+   "file": "hm-lesion-attribution-2026-12-31.md",
+   "line": 102,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "attribution",
+    "content-identity",
+    "count-policy",
+    "h62-1",
+    "identity-channel",
+    "keep-rich",
+    "lesion",
+    "mis-adjudications",
+    "pair-wise",
+    "re-audit",
+    "record-count",
+    "unique-fact"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1505,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "count-policy",
+      "h62-1",
+      "lesion"
+     ],
+     "excerpt": "2026-12-31 08:32 CET | tick | project | hm-lesion-attribution-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#62 FINAL shipped - H.M. lesion-attribution problem (1953-57) p"
+    },
+    {
+     "line": 1504,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h62-1",
+      "lesion"
+     ],
+     "excerpt": "2026-12-31 08:16 CET | tick | project | hm-lesion-attribution-memo SEEDED+STEPS1-2 (menu-d/b, multi-tick): memo#62 - H.M. lesion-attribution problem (1953-57) as falsification stru"
+    },
+    {
+     "line": 1513,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h62-1",
+      "lesion"
+     ],
+     "excerpt": "2026-12-31 10:31 CET | tick | project | quartet-rubric-memo SEEDED+STEP1 (menu-b, multi-tick): memo#65 candidate - consolidate the completed historical-falsification quartet (#61 L"
+    }
+   ],
+   "hook_excerpt": "- H62-1: the 1957 attribution caution was correct for this corpus - merge\n  adjudication is resolved by content-identity evidence (CVE sets, unique-fact\n  inventory, keep-rich direction), never by rec"
+  },
+  {
+   "file": "hm-lesion-attribution-2026-12-31.md",
+   "line": 110,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "attribution",
+    "citation-anchor",
+    "fact-loss",
+    "fails-as-predictor",
+    "h62-2",
+    "lesion",
+    "newer-side",
+    "older-side"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1504,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "fails-as-predictor",
+      "h62-2",
+      "lesion"
+     ],
+     "excerpt": "2026-12-31 08:16 CET | tick | project | hm-lesion-attribution-memo SEEDED+STEPS1-2 (menu-d/b, multi-tick): memo#62 - H.M. lesion-attribution problem (1953-57) as falsification stru"
+    },
+    {
+     "line": 1505,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "fails-as-predictor",
+      "h62-2",
+      "lesion"
+     ],
+     "excerpt": "2026-12-31 08:32 CET | tick | project | hm-lesion-attribution-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#62 FINAL shipped - H.M. lesion-attribution problem (1953-57) p"
+    },
+    {
+     "line": 1513,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "lesion"
+     ],
+     "excerpt": "2026-12-31 10:31 CET | tick | project | quartet-rubric-memo SEEDED+STEP1 (menu-b, multi-tick): memo#65 candidate - consolidate the completed historical-falsification quartet (#61 L"
+    }
+   ],
+   "hook_excerpt": "- H62-2: the Ribot temporal gradient has no corpus counterpart; the resistance axis\n  is citation/anchoring, not age. PINNED at FINAL with verdict FAILS-as-predictor +\n  informative inversion (section"
+  },
+  {
    "file": "hook-bundle-split-2026-12-27.md",
    "line": 32,
    "memo_date": "2026-12-27",
@@ -4393,6 +5310,15 @@
       "hardening"
      ],
      "excerpt": "2026-12-25 16:16 CET | tick | menu-e | gate-coverage-map:127 formal adjudication SHIPPED+CLOSED (backlog #51, hook-extraction-hardening closed): hook FIRED - baseline-pollution cla"
+    },
+    {
+     "line": 1472,
+     "date": "2026-12-30",
+     "tokens": [
+      "extraction",
+      "list-item"
+     ],
+     "excerpt": "2026-12-30 14:32 CET | tick | project | replication-gap-memo SEEDED->FINAL CLOSED (DoD MET, one-tick closeout, menu-b/d): memo #59 flipped DRAFT->FINAL (title 'where completion rec"
     }
    ],
    "hook_excerpt": "1. If the hardened extractor LOSES any key that the 36-item inventory had\n   (other than the 5 intentional heading→list-item replacements), the\n   refactor regressed. Verified by set-diff against the "
@@ -4764,13 +5690,14 @@
      "excerpt": "2026-12-27 06:32 CET | tick | project | incident-temporal-structure STEP2+3 SHIPPED+CLOSED (menu-a, memo #22): burst-driver classification - top burst days split ADD-DAY (12-15/16/"
     },
     {
-     "line": 1364,
-     "date": "2026-12-29",
+     "line": 1536,
+     "date": "2026-12-31",
      "tokens": [
       "incident",
+      "structure",
       "temporal"
      ],
-     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R2+R3 COMPLETE: 4 verdict rows flipped NOT-FIRED at n=175 (actor-vocab :70 :74, incident-temporal :76 H22-1, supplier-cl"
+     "excerpt": "2026-12-31 16:16 CET | tick | project | tulving-episodic-semantic-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#70 candidate - Tulving 1972 episodic/semantic distinction as"
     }
    ],
    "hook_excerpt": "- H22-2: if a future snapshot shows dedup VMR > raw VMR (duplicates become\n  burst-concentrated rather than spread), F3 is falsified."
@@ -4811,13 +5738,14 @@
      "excerpt": "2026-12-27 06:32 CET | tick | project | incident-temporal-structure STEP2+3 SHIPPED+CLOSED (menu-a, memo #22): burst-driver classification - top burst days split ADD-DAY (12-15/16/"
     },
     {
-     "line": 1364,
-     "date": "2026-12-29",
+     "line": 1536,
+     "date": "2026-12-31",
      "tokens": [
       "incident",
+      "structure",
       "temporal"
      ],
-     "excerpt": "2026-12-29 07:40 CET | tick | project | digest-1229-runbook R2+R3 COMPLETE: 4 verdict rows flipped NOT-FIRED at n=175 (actor-vocab :70 :74, incident-temporal :76 H22-1, supplier-cl"
+     "excerpt": "2026-12-31 16:16 CET | tick | project | tulving-episodic-semantic-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#70 candidate - Tulving 1972 episodic/semantic distinction as"
     }
    ],
    "hook_excerpt": "- H22-3: if re-audit reverses the 12-22/12-24 split (12-24 showing primary\n  institutional sources, or 12-22 replay-dominant), F2 is falsified."
@@ -5151,6 +6079,442 @@
     }
    ],
    "hook_excerpt": "- **H46-2** (as drafted): corpus news-side reporting lag on KEV-member\n  CVEs persists under corpus growth — baseline 7 recent negative lags\n  (-1..-17d) + 2 retro 2023 CVEs at n=175. Testable at the "
+  },
+  {
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 102,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "attribution",
+    "h63-1",
+    "korsakoff",
+    "label-cause"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1507,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h63-1",
+      "korsakoff",
+      "label-cause"
+     ],
+     "excerpt": "2026-12-31 09:02 CET | tick | project | korsakoff-attribution-memo SEEDED+STEP1 + mirror root-copy resync (menu-d/b, multi-tick): memo#63 candidate - Korsakoff attribution error (1"
+    },
+    {
+     "line": 1508,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h63-1",
+      "korsakoff",
+      "label-cause"
+     ],
+     "excerpt": "2026-12-31 09:16 CET | tick | project | korsakoff-attribution-memo STEP2 (menu-d/b, multi-tick): memo#63 DRAFT shipped - S1-S5 verbatim facts pinned (Korsakoff 1889 label-cause dec"
+    },
+    {
+     "line": 1509,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h63-1",
+      "korsakoff",
+      "label-cause"
+     ],
+     "excerpt": "2026-12-31 09:32 CET | tick | project | korsakoff-attribution-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#63 FINAL - Korsakoff attribution error (1889 label -> 1950s th"
+    }
+   ],
+   "hook_excerpt": "- H63-1: Label-cause decoupling is the DEFAULT failure mode of syndrome\n  naming: a label attached to an observation cluster persists after its causal\n  attribution has been falsified. Falsifies if a "
+  },
+  {
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 109,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "attribution",
+    "h63-2",
+    "january-build",
+    "korsakoff",
+    "label-cause",
+    "re-derivation",
+    "title-axis-census"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1507,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h63-2",
+      "korsakoff",
+      "label-cause"
+     ],
+     "excerpt": "2026-12-31 09:02 CET | tick | project | korsakoff-attribution-memo SEEDED+STEP1 + mirror root-copy resync (menu-d/b, multi-tick): memo#63 candidate - Korsakoff attribution error (1"
+    },
+    {
+     "line": 1508,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h63-2",
+      "korsakoff",
+      "label-cause"
+     ],
+     "excerpt": "2026-12-31 09:16 CET | tick | project | korsakoff-attribution-memo STEP2 (menu-d/b, multi-tick): memo#63 DRAFT shipped - S1-S5 verbatim facts pinned (Korsakoff 1889 label-cause dec"
+    },
+    {
+     "line": 1509,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "h63-2",
+      "korsakoff",
+      "label-cause"
+     ],
+     "excerpt": "2026-12-31 09:32 CET | tick | project | korsakoff-attribution-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#63 FINAL - Korsakoff attribution error (1889 label -> 1950s th"
+    }
+   ],
+   "hook_excerpt": "- H63-2: At least one corpus label field exhibits label-cause decoupling -\n  the label persists after/without the underlying event class shifting.\n  Falsifies if the January-build re-derivation + titl"
+  },
+  {
+   "file": "korsakoff-attribution-2026-12-31.md",
+   "line": 114,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "attribution",
+    "case-series",
+    "h63-3",
+    "korsakoff",
+    "within-frame"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1508,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "korsakoff",
+      "within-frame"
+     ],
+     "excerpt": "2026-12-31 09:16 CET | tick | project | korsakoff-attribution-memo STEP2 (menu-d/b, multi-tick): memo#63 DRAFT shipped - S1-S5 verbatim facts pinned (Korsakoff 1889 label-cause dec"
+    },
+    {
+     "line": 1507,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "korsakoff"
+     ],
+     "excerpt": "2026-12-31 09:02 CET | tick | project | korsakoff-attribution-memo SEEDED+STEP1 + mirror root-copy resync (menu-d/b, multi-tick): memo#63 candidate - Korsakoff attribution error (1"
+    },
+    {
+     "line": 1509,
+     "date": "2026-12-31",
+     "tokens": [
+      "attribution",
+      "korsakoff"
+     ],
+     "excerpt": "2026-12-31 09:32 CET | tick | project | korsakoff-attribution-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#63 FINAL - Korsakoff attribution error (1889 label -> 1950s th"
+    }
+   ],
+   "hook_excerpt": "- H63-3: The Korsakoff correction came from a FRAME change, not from\n  accumulating more data inside the old clinical frame; connects memo#9\n  (instruments manufacture units) to attribution. Falsifies"
+  },
+  {
+   "file": "lab-first-month-review-2026-12-31.md",
+   "line": 77,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "append-only",
+    "blocked-user",
+    "corpus-trend",
+    "first",
+    "gate-existence-check",
+    "h60-2",
+    "h66-1",
+    "month",
+    "prediction-registry",
+    "re-derivability",
+    "re-derivable",
+    "re-derivation",
+    "re-pin",
+    "re-run",
+    "review",
+    "step-2",
+    "step-3"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1524,
+     "date": "2026-12-31",
+     "tokens": [
+      "first",
+      "h60-2",
+      "h66-1",
+      "month",
+      "re-derivability",
+      "re-pin"
+     ],
+     "excerpt": "2026-12-31 13:16 CET | tick | project | lab-first-month-review STEP2 (menu-b, multi-tick): memo#66 DRAFT shipped - 'The Lab's First 23 Days' retrospective; trajectory table 7/7 sur"
+    },
+    {
+     "line": 1525,
+     "date": "2026-12-31",
+     "tokens": [
+      "append-only",
+      "first",
+      "h66-1",
+      "month",
+      "review"
+     ],
+     "excerpt": "2026-12-31 13:38 CET | tick | project | lab-first-month-review STEP3 CLOSED (menu-b, multi-tick): memo#66 FINAL - 'The Lab's First 23 Days' retrospective; trajectory table 7 surfac"
+    },
+    {
+     "line": 1502,
+     "date": "2026-12-31",
+     "tokens": [
+      "append-only",
+      "first",
+      "h60-2",
+      "prediction-registry"
+     ],
+     "excerpt": "2026-12-31 07:47 CET | tick | project | stdlib-import-audit SEEDED+STEPS1-2 CLOSED (DoD MET, menu-e, one-tick): bin/stdlib-import-audit.py shipped - AST-scans all bin/*.py imports "
+    }
+   ],
+   "hook_excerpt": "- H66-1: RE-DERIVABILITY — every quantitative claim in this memo is\n  re-derivable from live tool output at any future time (corpus-trend.py /\n  wc / ls / prediction-registry.py --list / gate-existenc"
+  },
+  {
+   "file": "lab-first-month-review-2026-12-31.md",
+   "line": 88,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "append-only",
+    "build-archive",
+    "call-sites",
+    "decision-thread",
+    "destructive-surface",
+    "first",
+    "grep-verified",
+    "h66-2",
+    "month",
+    "package-surface",
+    "port-surface",
+    "review",
+    "stdlib-import",
+    "step-3",
+    "weekday-presence"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1502,
+     "date": "2026-12-31",
+     "tokens": [
+      "append-only",
+      "build-archive",
+      "first",
+      "port-surface",
+      "stdlib-import",
+      "weekday-presence"
+     ],
+     "excerpt": "2026-12-31 07:47 CET | tick | project | stdlib-import-audit SEEDED+STEPS1-2 CLOSED (DoD MET, menu-e, one-tick): bin/stdlib-import-audit.py shipped - AST-scans all bin/*.py imports "
+    },
+    {
+     "line": 1495,
+     "date": "2026-12-31",
+     "tokens": [
+      "append-only",
+      "build-archive",
+      "first",
+      "port-surface",
+      "weekday-presence"
+     ],
+     "excerpt": "2026-12-31 06:04 CET | tick | project | port-surface-audit STEPS1-2 SHIPPED+WIRED+CLOSED (menu-e/f): bin/port-surface-audit.py parses /proc/net/tcp{,6} LISTEN sockets, classifies b"
+    },
+    {
+     "line": 1525,
+     "date": "2026-12-31",
+     "tokens": [
+      "append-only",
+      "first",
+      "h66-2",
+      "month",
+      "review"
+     ],
+     "excerpt": "2026-12-31 13:38 CET | tick | project | lab-first-month-review STEP3 CLOSED (menu-b, multi-tick): memo#66 FINAL - 'The Lab's First 23 Days' retrospective; trajectory table 7 surfac"
+    }
+   ],
+   "hook_excerpt": "- H66-2: ACCRETION COVERAGE — every hard limit in the tick prompt is\n  covered by a mechanical gate or an adjudicated behavioral residual\n  (5/5 as of 2026-12-31 12:47). FALSIFIES if a new hard limit "
+  },
+  {
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 107,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "count-policy",
+    "count-proportional",
+    "distributed",
+    "fact-loss",
+    "h61-1",
+    "held-out",
+    "lashley",
+    "lossless-subset",
+    "memory",
+    "pair-wise",
+    "per-pair"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1501,
+     "date": "2026-12-31",
+     "tokens": [
+      "distributed",
+      "h61-1",
+      "lashley",
+      "memory",
+      "pair-wise"
+     ],
+     "excerpt": "2026-12-31 07:35 CET | tick | project | lashley-distributed-memory-memo STEPS1-3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#61 FINAL shipped - Lashley 1929 mass-action/equipotent"
+    },
+    {
+     "line": 1499,
+     "date": "2026-12-31",
+     "tokens": [
+      "distributed",
+      "h61-1",
+      "lashley",
+      "memory"
+     ],
+     "excerpt": "2026-12-31 07:10 CET | tick | project | lashley-distributed-memory-memo SEEDED+STEP1 (menu-d+b, multi-tick): memo#61 target - Lashley's mass-action/equipotentiality debate (1929 mo"
+    },
+    {
+     "line": 1505,
+     "date": "2026-12-31",
+     "tokens": [
+      "count-policy",
+      "lashley"
+     ],
+     "excerpt": "2026-12-31 08:32 CET | tick | project | hm-lesion-attribution-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#62 FINAL shipped - H.M. lesion-attribution problem (1953-57) p"
+    }
+   ],
+   "hook_excerpt": "- H61-1: merge loss is pair-wise, not count-proportional. FALSIFIES if a future merge\n  batch shows fact-loss tracking the NUMBER of dropped records independent of pair\n  composition (e.g. a batch of "
+  },
+  {
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 112,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "distributed",
+    "field-equal",
+    "field-lossless",
+    "h61-2",
+    "identity-channel",
+    "lashley",
+    "memory",
+    "not-dup",
+    "re-report"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1499,
+     "date": "2026-12-31",
+     "tokens": [
+      "distributed",
+      "field-equal",
+      "h61-2",
+      "lashley",
+      "memory"
+     ],
+     "excerpt": "2026-12-31 07:10 CET | tick | project | lashley-distributed-memory-memo SEEDED+STEP1 (menu-d+b, multi-tick): memo#61 target - Lashley's mass-action/equipotentiality debate (1929 mo"
+    },
+    {
+     "line": 1501,
+     "date": "2026-12-31",
+     "tokens": [
+      "distributed",
+      "field-equal",
+      "h61-2",
+      "lashley",
+      "memory"
+     ],
+     "excerpt": "2026-12-31 07:35 CET | tick | project | lashley-distributed-memory-memo STEPS1-3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#61 FINAL shipped - Lashley 1929 mass-action/equipotent"
+    },
+    {
+     "line": 1510,
+     "date": "2026-12-31",
+     "tokens": [
+      "identity-channel",
+      "lashley"
+     ],
+     "excerpt": "2026-12-31 09:47 CET | tick | project | adult-neurogenesis-controversy-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#64 candidate - the adult neurogenesis controversy (1960"
+    }
+   ],
+   "hook_excerpt": "- H61-2: identity-channel equipotentiality is bounded - no two records are\n  field-equal after normalization, so no merge is field-lossless. FALSIFIES if a\n  future pair is found fully field-equal acr"
+  },
+  {
+   "file": "lashley-distributed-memory-2026-12-31.md",
+   "line": 15,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "distributed",
+    "lashley",
+    "memory",
+    "pre-registers",
+    "read-only",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1499,
+     "date": "2026-12-31",
+     "tokens": [
+      "distributed",
+      "lashley",
+      "memory",
+      "read-only",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 07:10 CET | tick | project | lashley-distributed-memory-memo SEEDED+STEP1 (menu-d+b, multi-tick): memo#61 target - Lashley's mass-action/equipotentiality debate (1929 mo"
+    },
+    {
+     "line": 1501,
+     "date": "2026-12-31",
+     "tokens": [
+      "distributed",
+      "lashley",
+      "memory",
+      "read-only",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 07:35 CET | tick | project | lashley-distributed-memory-memo STEPS1-3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#61 FINAL shipped - Lashley 1929 mass-action/equipotent"
+    },
+    {
+     "line": 1514,
+     "date": "2026-12-31",
+     "tokens": [
+      "lashley",
+      "read-only",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 10:47 CET | tick | project | quartet-rubric-memo STEP2 (menu-b, multi-tick): memo#65 DRAFT shipped - quartet (#61 Lashley / #62 H.M. / #63 Korsakoff / #64 neurogenesis) "
+    }
+   ],
+   "hook_excerpt": "(read-only, step-2), and pre-registers the surviving claims as falsification hooks"
   },
   {
    "file": "ledger-burst-forensics-2026-12-28.md",
@@ -5865,14 +7229,15 @@
      "excerpt": "2026-12-27 15:17 CET | tick | project | r1-ledger-wiring STEPS 1-3 SHIPPED+CLOSED: R1 wired - notebook-append.py (6 refusal sites) + verdict-gap-gate.py (per-run summary) emit alar"
     },
     {
-     "line": 1229,
-     "date": "2026-12-27",
+     "line": 1495,
+     "date": "2026-12-31",
      "tokens": [
+      "append-only",
       "gate",
       "ship",
       "verdict"
      ],
-     "excerpt": "2026-12-27 03:16 CET | tick | project | drift-recurrence-census STEP2 SHIPPED (menu-a+b): all 52 raw hits adjudicated across 6 classes (RECURRENCE/REPAIR/DETECTION/INSTRUMENT/PREVE"
+     "excerpt": "2026-12-31 06:04 CET | tick | project | port-surface-audit STEPS1-2 SHIPPED+WIRED+CLOSED (menu-e/f): bin/port-surface-audit.py parses /proc/net/tcp{,6} LISTEN sockets, classifies b"
     }
    ],
    "hook_excerpt": "H25-2: if the autostub ever stubs a key that already carries a non-PENDING\nverdict, or drops/rewrites an existing entry (verified by battery + a live\ndiff of the verdicts file), the append-only guaran"
@@ -6110,6 +7475,166 @@
     }
    ],
    "hook_excerpt": "Falsification hook: if a future --all-memos run reports NO-CLAIMS for surface #3,"
+  },
+  {
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 33,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "beredskap",
+    "forward-looking",
+    "h69-1",
+    "incident-class",
+    "municipal",
+    "preparedness-class",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1534,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "forward-looking",
+      "h69-1",
+      "municipal",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 15:47 CET | tick | project | municipal-beredskap-law-memo STEP2 (menu-c/a, multi-tick): memo#69 verification + probes - F1 FULL-TEXT VERIFIED (FöU5 betänkande 2026-11-17"
+    },
+    {
+     "line": 1535,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "forward-looking",
+      "h69-1",
+      "incident-class",
+      "municipal"
+     ],
+     "excerpt": "2026-12-31 16:03 CET | tick | project | municipal-beredskap-law-memo STEP3 CLOSED (DoD MET, menu-c/a, multi-tick): memo#69 FINAL - Prop. 2026/27:5 kommun/region beredskapslag enter"
+    },
+    {
+     "line": 1533,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "h69-1",
+      "municipal",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 15:35 CET | tick | project | municipal-beredskap-law-memo SEEDED+STEP1 CLOSED (menu-c/a, multi-tick): memo#69 candidate - Prop. 2026/27:5 (nya lag om kommuners och regio"
+    }
+   ],
+   "hook_excerpt": "- H69-1: the law raises the volume/standardization of municipal preparedness disclosures, so the Swedish municipal collection bias becomes less of an artifact over time. Falsifies if 2027 collection s"
+  },
+  {
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 34,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "beredskap",
+    "h69-2",
+    "municipal",
+    "pre-registered",
+    "real-world",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1533,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "municipal",
+      "pre-registered",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 15:35 CET | tick | project | municipal-beredskap-law-memo SEEDED+STEP1 CLOSED (menu-c/a, multi-tick): memo#69 candidate - Prop. 2026/27:5 (nya lag om kommuners och regio"
+    },
+    {
+     "line": 1535,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "h69-2",
+      "municipal",
+      "pre-registered"
+     ],
+     "excerpt": "2026-12-31 16:03 CET | tick | project | municipal-beredskap-law-memo STEP3 CLOSED (DoD MET, menu-c/a, multi-tick): memo#69 FINAL - Prop. 2026/27:5 kommun/region beredskapslag enter"
+    },
+    {
+     "line": 1508,
+     "date": "2026-12-31",
+     "tokens": [
+      "municipal",
+      "pre-registered",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 09:16 CET | tick | project | korsakoff-attribution-memo STEP2 (menu-d/b, multi-tick): memo#63 DRAFT shipped - S1-S5 verbatim facts pinned (Korsakoff 1889 label-cause dec"
+    }
+   ],
+   "hook_excerpt": "- H69-2: the phased entry is a real-world instance of staged adjudication — descriptive mapping only. No falsifier pre-registered (n/a). Confirmed at step-2: mapping exact in structure."
+  },
+  {
+   "file": "municipal-beredskap-law-2026-12-31.md",
+   "line": 35,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "beredskap",
+    "h64-1",
+    "h69-3",
+    "municipal",
+    "normalization-axis",
+    "pre-registration",
+    "step-2",
+    "topic-class-gap"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1534,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "h64-1",
+      "h69-3",
+      "municipal",
+      "normalization-axis",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 15:47 CET | tick | project | municipal-beredskap-law-memo STEP2 (menu-c/a, multi-tick): memo#69 verification + probes - F1 FULL-TEXT VERIFIED (FöU5 betänkande 2026-11-17"
+    },
+    {
+     "line": 1535,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "h64-1",
+      "h69-3",
+      "municipal",
+      "topic-class-gap"
+     ],
+     "excerpt": "2026-12-31 16:03 CET | tick | project | municipal-beredskap-law-memo STEP3 CLOSED (DoD MET, menu-c/a, multi-tick): memo#69 FINAL - Prop. 2026/27:5 kommun/region beredskapslag enter"
+    },
+    {
+     "line": 1533,
+     "date": "2026-12-31",
+     "tokens": [
+      "beredskap",
+      "h69-3",
+      "municipal",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 15:35 CET | tick | project | municipal-beredskap-law-memo SEEDED+STEP1 CLOSED (menu-c/a, multi-tick): memo#69 candidate - Prop. 2026/27:5 (nya lag om kommuners och regio"
+    }
+   ],
+   "hook_excerpt": "- H69-3: barrenness pre-registration — retire the memo as decorative if no clause connects to a live lab instrument. Falsifies if the connection audit finds zero. Adjudicated at step-2/3: NOT BARREN —"
   },
   {
    "file": "national-exercise-cadence-2026-12-29.md",
@@ -6987,6 +8512,171 @@
    "hook_excerpt": "2. If R1 executes and the next dissolution-check run still lists the 3\n   files as on-disk ORPHAN-DEAD, the move was incomplete."
   },
   {
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 98,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "advisory-only",
+    "decay",
+    "fired-supported",
+    "h72-1",
+    "interface-without-enforcement",
+    "pattern",
+    "post-hoc",
+    "separation",
+    "step-1"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1567,
+     "date": "2027-01-01",
+     "tokens": [
+      "advisory-only",
+      "decay",
+      "h72-1",
+      "pattern",
+      "post-hoc",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:01 CET | tick | project | pattern-separation-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#72 candidate - Marr 1971/McNaughton-Morris 1987 pattern separation "
+    },
+    {
+     "line": 1569,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "fired-supported",
+      "h72-1",
+      "pattern",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:32 CET | tick | synthesis | pattern-separation-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#72 FINAL - Marr/McNaughton-Morris pattern separation as frame f"
+    },
+    {
+     "line": 1568,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "h72-1",
+      "pattern",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:20 CET | tick | research | pattern-separation-memo step-2: decision package refreshed to n=200 — new pair (182,197) TRUE (identical 4-CVE set, keep 197, drop 182 w/ m"
+    }
+   ],
+   "hook_excerpt": "- H72-1 (:44): advisory-only gate = interface-without-enforcement; post-hoc separation\n  DECAYS. Adjudicated step-1/2: FIRED-SUPPORTED — queue grew +1 true pair, +4 family\n  changes, 1 invalidated sin"
+  },
+  {
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 101,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "cross-day",
+    "decay",
+    "fired-supported",
+    "h72-2",
+    "pattern",
+    "re-coverage",
+    "re-reports",
+    "separation",
+    "step-2"
+   ],
+   "fired_heuristic_step1": true,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1569,
+     "date": "2027-01-01",
+     "tokens": [
+      "cross-day",
+      "decay",
+      "fired-supported",
+      "h72-2",
+      "pattern",
+      "re-reports"
+     ],
+     "excerpt": "2027-01-01 04:32 CET | tick | synthesis | pattern-separation-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#72 FINAL - Marr/McNaughton-Morris pattern separation as frame f"
+    },
+    {
+     "line": 1567,
+     "date": "2027-01-01",
+     "tokens": [
+      "cross-day",
+      "decay",
+      "pattern",
+      "re-reports",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:01 CET | tick | project | pattern-separation-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#72 candidate - Marr 1971/McNaughton-Morris 1987 pattern separation "
+    },
+    {
+     "line": 1568,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "h72-2",
+      "pattern",
+      "separation",
+      "step-2"
+     ],
+     "excerpt": "2027-01-01 04:20 CET | tick | research | pattern-separation-memo step-2: decision package refreshed to n=200 — new pair (182,197) TRUE (identical 4-CVE set, keep 197, drop 182 w/ m"
+    }
+   ],
+   "hook_excerpt": "- H72-2 (:53): re-coverage events cluster by event age; families outgrow manual refresh.\n  Adjudicated step-2: FIRED-SUPPORTED — all 4 family changes are cross-day re-reports of\n  events inside 12-28."
+  },
+  {
+   "file": "pattern-separation-decay-2027-01-01.md",
+   "line": 104,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "build-blocking",
+    "decay",
+    "h72-3",
+    "pattern",
+    "separation",
+    "un-adjudicated"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1568,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "h72-3",
+      "pattern",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:20 CET | tick | research | pattern-separation-memo step-2: decision package refreshed to n=200 — new pair (182,197) TRUE (identical 4-CVE set, keep 197, drop 182 w/ m"
+    },
+    {
+     "line": 1569,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "h72-3",
+      "pattern",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:32 CET | tick | synthesis | pattern-separation-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#72 FINAL - Marr/McNaughton-Morris pattern separation as frame f"
+    },
+    {
+     "line": 1567,
+     "date": "2027-01-01",
+     "tokens": [
+      "decay",
+      "pattern",
+      "separation"
+     ],
+     "excerpt": "2027-01-01 04:01 CET | tick | project | pattern-separation-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#72 candidate - Marr 1971/McNaughton-Morris 1987 pattern separation "
+    }
+   ],
+   "hook_excerpt": "- H72-3 (:61): barrenness — a build-blocking gate yields zero new un-adjudicated clusters\n  in 7 days. PENDING — adjudication window opens 2027-01-08. Live."
+  },
+  {
    "file": "pending-decision-brief-2026-12-22.md",
    "line": 196,
    "memo_date": "2026-12-22",
@@ -7580,6 +9270,209 @@
    "hook_excerpt": "a measurement (not an assertion); falsification hooks pinned; series-index"
   },
   {
+   "file": "quartet-adjudication-rubric-2026-12-31.md",
+   "line": 83,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "adjudication",
+    "channel-set",
+    "entity-shared",
+    "event-entity",
+    "h65-1",
+    "not-dup",
+    "q1-q4",
+    "quartet",
+    "queue-a",
+    "re-application",
+    "read-only",
+    "rubric",
+    "step-2",
+    "third-contradiction"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1513,
+     "date": "2026-12-31",
+     "tokens": [
+      "adjudication",
+      "h65-1",
+      "q1-q4",
+      "quartet",
+      "queue-a",
+      "rubric"
+     ],
+     "excerpt": "2026-12-31 10:31 CET | tick | project | quartet-rubric-memo SEEDED+STEP1 (menu-b, multi-tick): memo#65 candidate - consolidate the completed historical-falsification quartet (#61 L"
+    },
+    {
+     "line": 1514,
+     "date": "2026-12-31",
+     "tokens": [
+      "adjudication",
+      "event-entity",
+      "h65-1",
+      "q1-q4",
+      "quartet",
+      "queue-a"
+     ],
+     "excerpt": "2026-12-31 10:47 CET | tick | project | quartet-rubric-memo STEP2 (menu-b, multi-tick): memo#65 DRAFT shipped - quartet (#61 Lashley / #62 H.M. / #63 Korsakoff / #64 neurogenesis) "
+    },
+    {
+     "line": 1515,
+     "date": "2026-12-31",
+     "tokens": [
+      "adjudication",
+      "h65-1",
+      "q1-q4",
+      "quartet",
+      "rubric",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 11:02 CET | tick | project | quartet-rubric-memo STEP3 CLOSED (DoD MET, menu-b, multi-tick): memo#65 FINAL - quartet (#61 Lashley / #62 H.M. / #63 Korsakoff / #64 neurog"
+    }
+   ],
+   "hook_excerpt": "- H65-1: The quartet rubric Q1-Q4 reproduces the adjudicated queue-A brief\n  verdicts without a third-contradiction divergence - concordance >=14/16 on\n  the 16-pair adjudicated set (falsification thr"
+  },
+  {
+   "file": "quartet-adjudication-rubric-2026-12-31.md",
+   "line": 97,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "adjudication",
+    "corpus-facing",
+    "h56-3",
+    "h61-1",
+    "h62-1",
+    "h63-2",
+    "h64-1",
+    "h65-1",
+    "h65-2",
+    "quartet",
+    "rubric",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1513,
+     "date": "2026-12-31",
+     "tokens": [
+      "adjudication",
+      "h61-1",
+      "h62-1",
+      "h63-2",
+      "h64-1",
+      "h65-1"
+     ],
+     "excerpt": "2026-12-31 10:31 CET | tick | project | quartet-rubric-memo SEEDED+STEP1 (menu-b, multi-tick): memo#65 candidate - consolidate the completed historical-falsification quartet (#61 L"
+    },
+    {
+     "line": 1514,
+     "date": "2026-12-31",
+     "tokens": [
+      "adjudication",
+      "corpus-facing",
+      "h61-1",
+      "h62-1",
+      "h63-2",
+      "h64-1"
+     ],
+     "excerpt": "2026-12-31 10:47 CET | tick | project | quartet-rubric-memo STEP2 (menu-b, multi-tick): memo#65 DRAFT shipped - quartet (#61 Lashley / #62 H.M. / #63 Korsakoff / #64 neurogenesis) "
+    },
+    {
+     "line": 1515,
+     "date": "2026-12-31",
+     "tokens": [
+      "adjudication",
+      "h65-1",
+      "h65-2",
+      "quartet",
+      "rubric",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 11:02 CET | tick | project | quartet-rubric-memo STEP3 CLOSED (DoD MET, menu-b, multi-tick): memo#65 FINAL - quartet (#61 Lashley / #62 H.M. / #63 Korsakoff / #64 neurog"
+    }
+   ],
+   "hook_excerpt": "- H65-2: The rubric adds no untestable claims - every clause inherits a\n  pinned corpus-facing hook (Q1->H61-1, Q2->H62-1, Q3->H63-2, Q4->H64-1).\n  FALSIFIES if a future audit shows any clause untesta"
+  },
+  {
+   "file": "readout-cessation-synthesis-2026-12-30.md",
+   "line": 63,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "cessation",
+    "channel-rot",
+    "h57-1",
+    "re-examination",
+    "readout",
+    "social-absence",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1445,
+     "date": "2026-12-30",
+     "tokens": [
+      "cessation",
+      "h57-1",
+      "readout",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-30 09:47 CET | tick | project | readout-cessation-synthesis step-3 CLOSED (DoD MET) (menu-b): memo #57 FINAL - section-4 heading flipped to pinned, H57-1/H57-2 pinned in ho"
+    },
+    {
+     "line": 1471,
+     "date": "2026-12-30",
+     "tokens": [
+      "cessation",
+      "readout"
+     ],
+     "excerpt": "2026-12-30 14:16 CET | tick | project | replication-gap-memo step-2 DRAFT SHIPPED (menu-b/d): memo #59 DRAFT (numbering corrected: seed line said #57, but #57/#58 taken by readout-"
+    }
+   ],
+   "hook_excerpt": "- H57-1: every documented gap instance in the lab corpus resolves to exactly one class\n  (ABSENCE / MISPLACEMENT / CHANNEL-ROT, with SOCIAL-ABSENCE as a documented variant of\n  ABSENCE). Falsifier: a "
+  },
+  {
+   "file": "readout-cessation-synthesis-2026-12-30.md",
+   "line": 68,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "cessation",
+    "h57-2",
+    "readout",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1445,
+     "date": "2026-12-30",
+     "tokens": [
+      "cessation",
+      "h57-2",
+      "readout",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-30 09:47 CET | tick | project | readout-cessation-synthesis step-3 CLOSED (DoD MET) (menu-b): memo #57 FINAL - section-4 heading flipped to pinned, H57-1/H57-2 pinned in ho"
+    },
+    {
+     "line": 1471,
+     "date": "2026-12-30",
+     "tokens": [
+      "cessation",
+      "readout"
+     ],
+     "excerpt": "2026-12-30 14:16 CET | tick | project | replication-gap-memo step-2 DRAFT SHIPPED (menu-b/d): memo #59 DRAFT (numbering corrected: seed line said #57, but #57/#58 taken by readout-"
+    }
+   ],
+   "hook_excerpt": "- H57-2: before declaring an instrument dead, verify readout PLACEMENT first — the\n  misplacement class is the most common and cheapest to rule out. Falsifier: a future\n  \"instrument dead\" verdict whe"
+  },
+  {
    "file": "registry-watch-completion-2026-12-26.md",
    "line": 69,
    "memo_date": "2026-12-26",
@@ -7627,6 +9520,104 @@
    "hook_excerpt": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
   },
   {
+   "file": "replication-gap-memo-2026-12-30.md",
+   "line": 57,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "early-eeg",
+    "h1-h4",
+    "h59-1",
+    "lab-native",
+    "late-record",
+    "one-sided",
+    "replication",
+    "residual-wired"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1471,
+     "date": "2026-12-30",
+     "tokens": [
+      "h1-h4",
+      "h59-1",
+      "lab-native",
+      "late-record",
+      "replication",
+      "residual-wired"
+     ],
+     "excerpt": "2026-12-30 14:16 CET | tick | project | replication-gap-memo step-2 DRAFT SHIPPED (menu-b/d): memo #59 DRAFT (numbering corrected: seed line said #57, but #57/#58 taken by readout-"
+    },
+    {
+     "line": 1466,
+     "date": "2026-12-30",
+     "tokens": [
+      "late-record",
+      "residual-wired"
+     ],
+     "excerpt": "2026-12-30 13:48 CET | tick | recording-gap | LATE-RECORD hook-lifecycle-behavior-audit CLOSED at step2-residual-wired (seeded 12-27 11:01 L1276, step2 SHIPPED 12-27 11:2x L1277 S2"
+    },
+    {
+     "line": 1467,
+     "date": "2026-12-30",
+     "tokens": [
+      "late-record",
+      "residual-wired"
+     ],
+     "excerpt": "2026-12-30 13:48 CET | tick | project | sidecar-open-residual-adjudication SEEDED+CLOSED (DoD MET) (menu-e/f): adjudicated 3/3 sidecar-open entries - supplier-breach-clustering + r"
+    }
+   ],
+   "hook_excerpt": "- H59-1: every lab LATE-RECORD class has at least a MODERATE historical analogue in the\n  early-EEG failure record, and every historical mode H1-H4 is captured by at least one\n  lab class. FALSIFIES i"
+  },
+  {
+   "file": "replication-gap-memo-2026-12-30.md",
+   "line": 63,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "h1-class",
+    "h59-2",
+    "missing-terminal-line",
+    "notebook-completeness",
+    "re-read",
+    "replication",
+    "self-check",
+    "self-recording"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1415,
+     "date": "2026-12-30",
+     "tokens": [
+      "notebook-completeness",
+      "self-check"
+     ],
+     "excerpt": "2026-12-30 03:46 CET | tick | project | notebook-record-completeness SEEDED+STEP1 SHIPPED (menu-e): bin/notebook-completeness.py cross-checks state.json dated 'recent' entries agai"
+    },
+    {
+     "line": 1471,
+     "date": "2026-12-30",
+     "tokens": [
+      "h59-2",
+      "replication"
+     ],
+     "excerpt": "2026-12-30 14:16 CET | tick | project | replication-gap-memo step-2 DRAFT SHIPPED (menu-b/d): memo #59 DRAFT (numbering corrected: seed line said #57, but #57/#58 taken by readout-"
+    },
+    {
+     "line": 1472,
+     "date": "2026-12-30",
+     "tokens": [
+      "h59-2",
+      "replication"
+     ],
+     "excerpt": "2026-12-30 14:32 CET | tick | project | replication-gap-memo SEEDED->FINAL CLOSED (DoD MET, one-tick closeout, menu-b/d): memo #59 flipped DRAFT->FINAL (title 'where completion rec"
+    }
+   ],
+   "hook_excerpt": "- H59-2: the lab's most frequent class (missing-terminal-line, 8/10) is remedied by\n  INSTRUMENTATION (notebook-completeness.py self-check, sidecar pairing), and the\n  historical analogue of that reme"
+  },
+  {
    "file": "sector-country-matrix-2026-12-29.md",
    "line": 23,
    "memo_date": "2026-12-29",
@@ -7658,6 +9649,17 @@
      "excerpt": "2026-12-29 06:16 CET | tick | project | sector-country-matrix SEEDED+STEP1 (menu-a): sector x country matrix on live n=166 (state/sector-country-matrix-step1.json); axis bucketing "
     },
     {
+     "line": 1412,
+     "date": "2026-12-30",
+     "tokens": [
+      "country",
+      "h43-1",
+      "matrix",
+      "sector"
+     ],
+     "excerpt": "2026-12-30 03:18 CET | tick | recording-gap | LATE-RECORD sector-country-matrix step2+3 shipped 12-29 06:4x CET (memo#43 FINAL at proposals/sector-country-matrix-2026-12-29.md, H43"
+    },
+    {
      "line": 1378,
      "date": "2026-12-29",
      "tokens": [
@@ -7666,16 +9668,6 @@
       "sector"
      ],
      "excerpt": "2026-12-29 10:46 CET | tick | project | country-axis-census SEEDED+STEP1 (menu-a): countries-field census re-derived at n=175 vs 12-22 baseline (n=94) - F1 ISO share 76%->49% (76/1"
-    },
-    {
-     "line": 1389,
-     "date": "2026-12-29",
-     "tokens": [
-      "matrix",
-      "sector",
-      "sector-vocabulary"
-     ],
-     "excerpt": "2026-12-29 13:31 CET | tick | project | enforcement-layer-audit SEEDED+STEP1 (menu-b/e): prompt-pin x build-gate x drift matrix for all 9 schema fields verified against live code+c"
     }
    ],
    "hook_excerpt": "- **H43-1 (bucketing-dependence of the SE-concentration claim):** any future use of the claim 'SE incidents concentrate in the economic axis' must state its bucketing rule. If the sector-vocabulary de"
@@ -7898,6 +9890,304 @@
     }
    ],
    "hook_excerpt": "- H3: a WARN ledger row with gate='sidecar-coverage' never followed by an\n  adjudication within 24h -> the detect-without-enforce pattern has simply\n  moved one layer (alarm exists, executor does not)"
+  },
+  {
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 75,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "cadence-timescale",
+    "effect",
+    "falsified-lab",
+    "h74-1",
+    "per-claim",
+    "proposal-decay-census",
+    "re-check",
+    "retention-interval",
+    "spacing"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1598,
+     "date": "2027-01-01",
+     "tokens": [
+      "cadence-timescale",
+      "effect",
+      "h74-1",
+      "per-claim",
+      "spacing"
+     ],
+     "excerpt": "2027-01-01 11:31 CET | tick | project | spacing-effect-lit-memo SEEDED+STEP1 DRAFT (menu-b/d, multi-tick): memo#74 DRAFT at proposals/spacing-effect-lit-2027-01-01.md - spacing-eff"
+    },
+    {
+     "line": 1599,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "falsified-lab",
+      "h74-1",
+      "per-claim",
+      "spacing"
+     ],
+     "excerpt": "2027-01-01 11:47 CET | tick | project | spacing-effect-lit-memo STEP2 CLOSED (menu-b/d, multi-tick): H74-1 FALSIFIED-lab - measured per-claim decay rates flat within 1.23x across c"
+    },
+    {
+     "line": 1600,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "falsified-lab",
+      "h74-1",
+      "spacing"
+     ],
+     "excerpt": "2027-01-01 12:03 CET | tick | spacing-effect-lit-memo step-3 CLOSED - memo#74 DRAFT->FINAL: S4 read in full (Smolen 2016 NatRevNeurosci 17:77-88 via author preprint arXiv:1606.0837"
+    }
+   ],
+   "hook_excerpt": "- H74-1 (cadence-timescale coupling): the literature's joint ISI/retention-interval result\n  (S1) implies the lab's optimal re-check interval for a pinned claim should scale with\n  the claim's decay r"
+  },
+  {
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 80,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "effect",
+    "h73-3",
+    "h74-2",
+    "per-recheck",
+    "re-verification",
+    "spacing",
+    "spacing-specific",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1598,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "h73-3",
+      "h74-2",
+      "re-verification",
+      "spacing",
+      "step-2"
+     ],
+     "excerpt": "2027-01-01 11:31 CET | tick | project | spacing-effect-lit-memo SEEDED+STEP1 DRAFT (menu-b/d, multi-tick): memo#74 DRAFT at proposals/spacing-effect-lit-2027-01-01.md - spacing-eff"
+    },
+    {
+     "line": 1599,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "h73-3",
+      "h74-2",
+      "re-verification",
+      "spacing"
+     ],
+     "excerpt": "2027-01-01 11:47 CET | tick | project | spacing-effect-lit-memo STEP2 CLOSED (menu-b/d, multi-tick): H74-1 FALSIFIED-lab - measured per-claim decay rates flat within 1.23x across c"
+    },
+    {
+     "line": 1600,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "h73-3",
+      "h74-2",
+      "spacing"
+     ],
+     "excerpt": "2027-01-01 12:03 CET | tick | spacing-effect-lit-memo step-3 CLOSED - memo#74 DRAFT->FINAL: S4 read in full (Smolen 2016 NatRevNeurosci 17:77-88 via author preprint arXiv:1606.0837"
+    }
+   ],
+   "hook_excerpt": "- H74-2 (distribution over count): on lab material, spaced re-verification schedules show\n  lower per-recheck decay than massed schedules at equal recheck COUNT. This is the\n  spacing-specific refinem"
+  },
+  {
+   "file": "spacing-effect-lit-2027-01-01.md",
+   "line": 85,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "effect",
+    "h73-3",
+    "h74-2",
+    "h74-3",
+    "merge-dryrun",
+    "re-check",
+    "reactivation-with-diff",
+    "sec-8",
+    "smolen-style",
+    "spacing",
+    "step-3",
+    "supported-s4"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1600,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "h73-3",
+      "h74-2",
+      "h74-3",
+      "spacing",
+      "step-3"
+     ],
+     "excerpt": "2027-01-01 12:03 CET | tick | spacing-effect-lit-memo step-3 CLOSED - memo#74 DRAFT->FINAL: S4 read in full (Smolen 2016 NatRevNeurosci 17:77-88 via author preprint arXiv:1606.0837"
+    },
+    {
+     "line": 1598,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "h73-3",
+      "h74-2",
+      "h74-3",
+      "spacing"
+     ],
+     "excerpt": "2027-01-01 11:31 CET | tick | project | spacing-effect-lit-memo SEEDED+STEP1 DRAFT (menu-b/d, multi-tick): memo#74 DRAFT at proposals/spacing-effect-lit-2027-01-01.md - spacing-eff"
+    },
+    {
+     "line": 1599,
+     "date": "2027-01-01",
+     "tokens": [
+      "effect",
+      "h73-3",
+      "h74-2",
+      "spacing",
+      "step-3"
+     ],
+     "excerpt": "2027-01-01 11:47 CET | tick | project | spacing-effect-lit-memo STEP2 CLOSED (menu-b/d, multi-tick): H74-1 FALSIFIED-lab - measured per-claim decay rates flat within 1.23x across c"
+    }
+   ],
+   "hook_excerpt": "- H74-3 (mechanism transfer, PENDING): Smolen-style consolidation/downscaling predicts\n  the benefit lives in the reactivation-with-diff, not the reactivation itself; lab\n  translation: a re-check tha"
+  },
+  {
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 42,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "class-clustered",
+    "h71-1",
+    "place-less",
+    "scaffold",
+    "spatial",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1565,
+     "date": "2027-01-01",
+     "tokens": [
+      "place-less",
+      "scaffold",
+      "spatial",
+      "step-2"
+     ],
+     "excerpt": "2027-01-01 03:25 CET | tick | project | spatial-scaffold-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#71 candidate - hippocampal cognitive map (O'Keefe 1971 place cells; M"
+    },
+    {
+     "line": 1566,
+     "date": "2027-01-01",
+     "tokens": [
+      "scaffold",
+      "spatial"
+     ],
+     "excerpt": "2027-01-01 03:50 CET | tick | synthesis | spatial-scaffold-memo STEP3 CLOSED — memo #71 FINAL (numbering confirmed vs series index, #70 last rostered); H71-3 NOT BARREN: 30-pair du"
+    }
+   ],
+   "hook_excerpt": "- H71-1 (:42): place-less records are class-clustered, not random. Falsified if uniform across categories. Adjudicated step-2: SUPPORTED (43/43 vuln). Refinement: 81% duplication artifact; ~13 genuine"
+  },
+  {
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 43,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "cognitive-map",
+    "h71-2",
+    "scaffold",
+    "spatial",
+    "step-2"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1565,
+     "date": "2027-01-01",
+     "tokens": [
+      "scaffold",
+      "spatial",
+      "step-2"
+     ],
+     "excerpt": "2027-01-01 03:25 CET | tick | project | spatial-scaffold-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#71 candidate - hippocampal cognitive map (O'Keefe 1971 place cells; M"
+    },
+    {
+     "line": 1566,
+     "date": "2027-01-01",
+     "tokens": [
+      "scaffold",
+      "spatial"
+     ],
+     "excerpt": "2027-01-01 03:50 CET | tick | synthesis | spatial-scaffold-memo STEP3 CLOSED — memo #71 FINAL (numbering confirmed vs series index, #70 last rostered); H71-3 NOT BARREN: 30-pair du"
+    }
+   ],
+   "hook_excerpt": "- H71-2 (:43): cognitive-map frame verified at source level. Adjudicated step-2: VERIFIED (S1/S2/S3 full text)."
+  },
+  {
+   "file": "spatial-scaffold-2027-01-01.md",
+   "line": 44,
+   "memo_date": "2027-01-01",
+   "tokens": [
+    "anchor-leak",
+    "divergent-countries",
+    "h71-3",
+    "pre-registration",
+    "previously-unqueued",
+    "scaffold",
+    "spatial",
+    "step-3"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1566,
+     "date": "2027-01-01",
+     "tokens": [
+      "anchor-leak",
+      "divergent-countries",
+      "h71-3",
+      "scaffold",
+      "spatial"
+     ],
+     "excerpt": "2027-01-01 03:50 CET | tick | synthesis | spatial-scaffold-memo STEP3 CLOSED — memo #71 FINAL (numbering confirmed vs series index, #70 last rostered); H71-3 NOT BARREN: 30-pair du"
+    },
+    {
+     "line": 1565,
+     "date": "2027-01-01",
+     "tokens": [
+      "scaffold",
+      "spatial",
+      "step-3"
+     ],
+     "excerpt": "2027-01-01 03:25 CET | tick | project | spatial-scaffold-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#71 candidate - hippocampal cognitive map (O'Keefe 1971 place cells; M"
+    },
+    {
+     "line": 1573,
+     "date": "2027-01-01",
+     "tokens": [
+      "anchor-leak",
+      "divergent-countries"
+     ],
+     "excerpt": "2027-01-01 05:31 CET | tick | project | anchor-leak-lint SEEDED+STEP1 CLOSED (menu-e, multi-tick): memo#71 payload-2 figure REPRODUCED exactly - 37 divergent-countries CVE ids at n"
+    }
+   ],
+   "hook_excerpt": "- H71-3 (:44): barrenness pre-registration. Adjudicated step-3: NOT BARREN — two payloads (§5): 15 previously-unqueued dup pairs + anchor-leak lint candidate (37 divergent-countries CVE ids)."
   },
   {
    "file": "state-backup-ring-2026-12-26.md",
@@ -8388,13 +10678,14 @@
      "excerpt": "2026-12-25 15:31 CET | tick | menu-e | hook-registry-census step2 SHIPPED: bin/hook-status.py cross-refs all 36 inventory hooks vs 552 dated notebook lines -> state/hook-status.jso"
     },
     {
-     "line": 1121,
-     "date": "2026-12-25",
+     "line": 1498,
+     "date": "2026-12-31",
      "tokens": [
       "drift",
+      "re-derive",
       "surface"
      ],
-     "excerpt": "2026-12-25 05:05 CET | tick | decisions-page-refresh-redo | decisions-drift WARN consumed - root cause: the 04:17 refresh landed on the DEPLOYED surface (site/) not the canonical s"
+     "excerpt": "2026-12-31 06:48 CET | tick | project | h60-2-rederivation SEEDED+STEPS1-2 CLOSED (DoD MET, menu-e/f, one-tick): memo#60 H60-2's promise 're-derive mechanically at the first Januar"
     }
    ],
    "hook_excerpt": "2. If deploy_static() ever gains a delete/reconcile direction (site→src),\n   ORPHAN-SITE-ONLY semantics change (orphans would be deleted, not merely\n   unmanaged) — re-derive the class table."
@@ -8486,13 +10777,14 @@
      "excerpt": "2026-12-27 05:46 CET | tick | project | swedish-ci-posture SEEDED+step1 SHIPPED (new multi-tick, menu-c): 47/142 (33.1%) corpus recs SE-linked -> state/swedish-ci-posture.json; heu"
     },
     {
-     "line": 1350,
-     "date": "2026-12-29",
+     "line": 1610,
+     "date": "2027-01-01",
      "tokens": [
-      "posture",
-      "supplier-mediated"
+      "h21-1",
+      "supplier-mediated",
+      "swedish"
      ],
-     "excerpt": "2026-12-29 04:02 CET | tick | project | nrsb-posture-mapping SEEDED+STEP1 SHIPPED (menu-c): NRSB 2025 (MSB2585: 26 threats, 4 cross-sector vulnerabilities incl. it-storningar/skado"
+     "excerpt": "2027-01-01 14:25 CET | tick | project | swedish-recount STEP1 CLOSED (menu-a/c, backlog idx4 UNPARKED): dup-pair-merge gate open (thread CLOSED 12-25) -> memo#21 recount on live n="
     }
    ],
    "hook_excerpt": "H21-1: If a future corpus recount shows supplier-mediated events BELOW 30% at\nevent level (not row level), F1 is falsified — the ~40% figure was a\nclustering artifact of title-similarity, and the vend"
@@ -8513,6 +10805,16 @@
    "status": "CANDIDATE",
    "evidence_top3": [
     {
+     "line": 1611,
+     "date": "2027-01-01",
+     "tokens": [
+      "dup-pair-merge-decision",
+      "h21-2",
+      "swedish"
+     ],
+     "excerpt": "2027-01-01 14:32 CET | tick | project | swedish-recount STEP2 CLOSED (menu-a/c, DoD MET): memo#21 addendum adjudicated NO - all headlines CONFIRMED by the 01-01 recount (F1 ~40% su"
+    },
+    {
      "line": 1239,
      "date": "2026-12-27",
      "tokens": [
@@ -8529,15 +10831,6 @@
       "swedish"
      ],
      "excerpt": "2026-12-27 06:01 CET | tick | project | swedish-ci-posture STEP2+STEP3 SHIPPED+CLOSED (menu-c, memo #21): step2 hand-adjudication of all 47 SE-linked rows - 6 reclassifications (Iv"
-    },
-    {
-     "line": 1394,
-     "date": "2026-12-29",
-     "tokens": [
-      "dup-pair-merge-decision",
-      "swedish"
-     ],
-     "excerpt": "2026-12-29 14:46 CET | tick | project | dup-decision-brief SEEDED+STEP1 (menu-a/b): dup-merge decision package consolidation - live probe at n=175 fires 21 advisory items ('merge a"
     }
    ],
    "hook_excerpt": "H21-2: If the dup-pair-merge-decision (backlog #13/#14 option A) executes and\nthe merged corpus yields a distinct-event count above 40 (i.e. my ~31 estimate\nwas low by >30%), the title-similarity clus"
@@ -8574,6 +10867,15 @@
       "swedish"
      ],
      "excerpt": "2026-12-27 06:01 CET | tick | project | swedish-ci-posture STEP2+STEP3 SHIPPED+CLOSED (menu-c, memo #21): step2 hand-adjudication of all 47 SE-linked rows - 6 reclassifications (Iv"
+    },
+    {
+     "line": 1532,
+     "date": "2026-12-31",
+     "tokens": [
+      "cert-se",
+      "swedish"
+     ],
+     "excerpt": "2026-12-31 15:16 CET | tick | project | label-reified-class-audit SEEDED+CLOSED (DoD MET, menu-a, one-tick): memo#67 H67-2's 25-record label-reified class fully characterized - 14/"
     }
    ],
    "hook_excerpt": "H21-3: If any future IMY/CERT-SE publication names a NON-Swedish primary\nregulator acting on Swedish CI (e.g. ENISA directive with binding force on a\nmunicipality), F3's \"regulator = voice, not pathwa"
@@ -8680,6 +10982,180 @@
     }
    ],
    "hook_excerpt": "2. CONSOL-MERGE (merge-execution branch): if the first post-merge build\n   shows the consolidated record count NOT rising (dup pairs still present),\n   the entry's own check falsifies the merge premis"
+  },
+  {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 179,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "cell",
+    "grandmother",
+    "h67-1",
+    "identity",
+    "merge-queue",
+    "section-b",
+    "step-2",
+    "synthesis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1527,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "h67-1",
+      "identity",
+      "merge-queue",
+      "section-b"
+     ],
+     "excerpt": "2026-12-31 14:02 CET | tick | project | grandmother-cell-identity-memo STEP2 (menu-d/b, multi-tick): memo#67 DRAFT shipped - the grandmother-cell debate as the falsification templa"
+    },
+    {
+     "line": 1528,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "h67-1",
+      "identity",
+      "section-b"
+     ],
+     "excerpt": "2026-12-31 14:35 CET | tick | project | grandmother-cell-identity-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#67 FINAL - numbering #67 confirmed vs series index (last r"
+    },
+    {
+     "line": 1526,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "h67-1",
+      "identity"
+     ],
+     "excerpt": "2026-12-31 13:46 CET | tick | project | grandmother-cell-identity-memo SEEDED+STEP1 (menu-d/b, multi-tick): memo#67 candidate - the grandmother-cell debate (Lettvin c.1969 joke-ter"
+    }
+   ],
+   "hook_excerpt": "- H67-1: merges resolve on a field COMBINATION, not one field — every\n  adjudicated merge-queue pair carries identity support >= 2 (shared fields +\n  anchors). Falsifies if a pair is adjudicated on ex"
+  },
+  {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 186,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "cell",
+    "grandmother",
+    "h67-2",
+    "identity",
+    "label-reification",
+    "label-reified",
+    "single-country",
+    "step-2",
+    "step-3",
+    "synthesis",
+    "zero-anchor"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1527,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "h67-2",
+      "identity",
+      "label-reified",
+      "single-country"
+     ],
+     "excerpt": "2026-12-31 14:02 CET | tick | project | grandmother-cell-identity-memo STEP2 (menu-d/b, multi-tick): memo#67 DRAFT shipped - the grandmother-cell debate as the falsification templa"
+    },
+    {
+     "line": 1526,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "h67-2",
+      "identity",
+      "label-reification"
+     ],
+     "excerpt": "2026-12-31 13:46 CET | tick | project | grandmother-cell-identity-memo SEEDED+STEP1 (menu-d/b, multi-tick): memo#67 candidate - the grandmother-cell debate (Lettvin c.1969 joke-ter"
+    },
+    {
+     "line": 1529,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "identity",
+      "label-reification",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 14:31 CET | tick | project | cell-assembly-identity-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#68 - Hebb 1949 cell assemblies as the theoretical ancestor of m"
+    }
+   ],
+   "hook_excerpt": "- H67-2: zero records where a label alone carries identity (zero-anchor AND\n  <=1 value per populated label field AND <=1 source). Falsifies if the\n  label-reification census finds no such records. Ad"
+  },
+  {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "line": 192,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "cell",
+    "containment-blind",
+    "dup-decision",
+    "grandmother",
+    "h67-3",
+    "identity",
+    "step-2",
+    "synthesis",
+    "url-axis"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1527,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "grandmother",
+      "h67-3",
+      "identity",
+      "step-2",
+      "url-axis"
+     ],
+     "excerpt": "2026-12-31 14:02 CET | tick | project | grandmother-cell-identity-memo STEP2 (menu-d/b, multi-tick): memo#67 DRAFT shipped - the grandmother-cell debate as the falsification templa"
+    },
+    {
+     "line": 1528,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "dup-decision",
+      "grandmother",
+      "identity",
+      "url-axis"
+     ],
+     "excerpt": "2026-12-31 14:35 CET | tick | project | grandmother-cell-identity-memo STEP3 CLOSED (DoD MET, menu-d/b, multi-tick): memo#67 FINAL - numbering #67 confirmed vs series index (last r"
+    },
+    {
+     "line": 1529,
+     "date": "2026-12-31",
+     "tokens": [
+      "cell",
+      "dup-decision",
+      "grandmother",
+      "identity",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 14:31 CET | tick | project | cell-assembly-identity-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#68 - Hebb 1949 cell assemblies as the theoretical ancestor of m"
+    }
+   ],
+   "hook_excerpt": "- H67-3: the memo is not decorative — at least one operational payload changes\n  a lab operation. Falsifies if the barrenness audit finds zero operational\n  change. Adjudicated at step-2/3: NOT BARREN"
   },
   {
    "file": "synthesis-presence-efficacy-ladder-2026-12-25.md",
@@ -8923,6 +11399,17 @@
      "excerpt": "2026-12-26 09:16 CET | tick | project | memo-citation-graph STEP4 SHIPPED+CLOSED (multi-tick): synthesis-series-layer-map-2026-12-26.md (hub-layer map: 22 stems, 46 internal edges,"
     },
     {
+     "line": 1457,
+     "date": "2026-12-30",
+     "tokens": [
+      "h-layer-roster-drift",
+      "index",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-30 12:32 CET | tick | project | series-roster-audit SEEDED+BUILT+CLOSED (one-tick, menu-e): bin/series-roster-audit.py - mechanizes H-layer-roster-drift rerun (was manual '"
+    },
+    {
      "line": 613,
      "date": "2026-12-18",
      "tokens": [
@@ -8931,16 +11418,6 @@
       "synthesis"
      ],
      "excerpt": "2026-12-18 11:31 CET | tick | research-synthesis | shipped memo #3 'naming and folklore drift' + series index (cross-domain-synthesis-memos COMPLETE): 3 name-drift modes (naming-be"
-    },
-    {
-     "line": 662,
-     "date": "2026-12-18",
-     "tokens": [
-      "index",
-      "series",
-      "synthesis"
-     ],
-     "excerpt": "2026-12-18 16:50 CET | tick | research-synthesis | neuro-history-instrument-trust CLOSED (menu-d/b, DoD met): step 2 synthesis memo shipped proposals/synthesis-instrument-trust-rep"
     }
    ],
    "hook_excerpt": "Falsification hooks: H-layer-roster-drift (any synthesis-* stem on disk absent"
@@ -9111,6 +11588,17 @@
      "excerpt": "2026-12-26 09:16 CET | tick | project | memo-citation-graph STEP4 SHIPPED+CLOSED (multi-tick): synthesis-series-layer-map-2026-12-26.md (hub-layer map: 22 stems, 46 internal edges,"
     },
     {
+     "line": 1457,
+     "date": "2026-12-30",
+     "tokens": [
+      "h-layer-roster-drift",
+      "layer",
+      "series",
+      "synthesis"
+     ],
+     "excerpt": "2026-12-30 12:32 CET | tick | project | series-roster-audit SEEDED+BUILT+CLOSED (one-tick, menu-e): bin/series-roster-audit.py - mechanizes H-layer-roster-drift rerun (was manual '"
+    },
+    {
      "line": 1191,
      "date": "2026-12-26",
      "tokens": [
@@ -9119,16 +11607,6 @@
       "synthesis"
      ],
      "excerpt": "2026-12-26 08:32 CET | tick | project | memo-citation-graph STEP1 SHIPPED (new multi-tick, menu-e): bin/memo-citation-graph.py maps memo->memo FILENAME citations - 176 nodes / 374 "
-    },
-    {
-     "line": 1193,
-     "date": "2026-12-26",
-     "tokens": [
-      "layer",
-      "series",
-      "synthesis"
-     ],
-     "excerpt": "2026-12-26 09:01 CET | tick | project | memo-citation-graph STEP3 SHIPPED (multi-tick): all 8 orphans closed via cite-at-source GRAPH addenda (append-only, related-memo pairs chose"
     }
    ],
    "hook_excerpt": "- **H-layer-roster-drift:** if any synthesis-* stem on disk is absent from\n  the index roster addendum, the hub is stale again (rerun: compare\n  `ls proposals/synthesis-*.md` stems against the addendu"
@@ -9286,6 +11764,77 @@
    "hook_excerpt": "- **H-outside-layer:** if any future non-synthesis memo pair forms an m2m\n  citation chain (like #23 -> #21+#22) that the index roster does NOT get an\n  addendum line for, the star convention has a si"
   },
   {
+   "file": "tick-activity-archaeology-2026-12-30.md",
+   "line": 49,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "activity",
+    "archaeology",
+    "h58-1",
+    "plateau-stable"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1448,
+     "date": "2026-12-30",
+     "tokens": [
+      "activity",
+      "archaeology",
+      "h58-1"
+     ],
+     "excerpt": "2026-12-30 10:31 CET | tick | project | tick-activity-archaeology step-3 CLOSED (DoD MET) (menu-a): memo #58 flipped FINAL - hooks H58-1/H58-2 pinned in hook-verdicts.py at :49/:52"
+    },
+    {
+     "line": 1452,
+     "date": "2026-12-30",
+     "tokens": [
+      "activity",
+      "archaeology"
+     ],
+     "excerpt": "2026-12-30 11:16 CET | tick | project | notebook-lifecycle-sidecar step-2+3 CLOSED (DoD MET) (menu-e): bin/notebook-lifecycle.py promoted - --extract/--open/--closed-since/--durati"
+    }
+   ],
+   "hook_excerpt": "- H58-1: daily tick count is plateau-stable (~54/day median 12-21..12-29);\n  any day <20 or >90 is an anomaly worth a notebook line. Falsifier: a\n  future full day lands outside that band without a do"
+  },
+  {
+   "file": "tick-activity-archaeology-2026-12-30.md",
+   "line": 52,
+   "memo_date": "2026-12-30",
+   "tokens": [
+    "activity",
+    "archaeology",
+    "cross-day",
+    "h58-2",
+    "label-drift"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1448,
+     "date": "2026-12-30",
+     "tokens": [
+      "activity",
+      "archaeology",
+      "h58-2"
+     ],
+     "excerpt": "2026-12-30 10:31 CET | tick | project | tick-activity-archaeology step-3 CLOSED (DoD MET) (menu-a): memo #58 flipped FINAL - hooks H58-1/H58-2 pinned in hook-verdicts.py at :49/:52"
+    },
+    {
+     "line": 1452,
+     "date": "2026-12-30",
+     "tokens": [
+      "activity",
+      "archaeology"
+     ],
+     "excerpt": "2026-12-30 11:16 CET | tick | project | notebook-lifecycle-sidecar step-2+3 CLOSED (DoD MET) (menu-e): bin/notebook-lifecycle.py promoted - --extract/--open/--closed-since/--durati"
+    }
+   ],
+   "hook_excerpt": "- H58-2: the lab's log exhibits the same label-drift class it measures in the\n  corpus (F2); a pinned category vocabulary would be required before any\n  cross-day category comparison is cited. Falsifi"
+  },
+  {
    "file": "title-axis-census-2026-12-29.md",
    "line": 88,
    "memo_date": "2026-12-29",
@@ -9309,22 +11858,24 @@
      "excerpt": "2026-12-29 14:16 CET | tick | project | title-axis-census SEEDED+STEP1 (menu-a): title field census at n=175 - F1 40/175 titles carry CVE id, ALL 25 cve-field/title mismatches fiel"
     },
     {
-     "line": 1359,
-     "date": "2026-12-29",
+     "line": 1450,
+     "date": "2026-12-30",
      "tokens": [
       "axis",
-      "census"
+      "census",
+      "title"
      ],
-     "excerpt": "2026-12-29 06:16 CET | tick | project | sector-country-matrix SEEDED+STEP1 (menu-a): sector x country matrix on live n=166 (state/sector-country-matrix-step1.json); axis bucketing "
+     "excerpt": "2026-12-30 11:05 CET | tick | project | notebook-lifecycle-sidecar step-1 HARDENED+COVERAGE rc0 (menu-e): extractor v2 - all 3 prototype gaps fixed (step-token NOISE filter; any-\\b"
     },
     {
-     "line": 1366,
-     "date": "2026-12-29",
+     "line": 1452,
+     "date": "2026-12-30",
      "tokens": [
       "axis",
-      "census"
+      "census",
+      "title"
      ],
-     "excerpt": "2026-12-29 07:46 CET | tick | project | ai-role-census SEEDED+STEP1 (menu-a): AI-mention census on live n=175 - 36/175 (20.6%) records mention AI; provisional classes ATTACK-TOOL 2"
+     "excerpt": "2026-12-30 11:16 CET | tick | project | notebook-lifecycle-sidecar step-2+3 CLOSED (DoD MET) (menu-e): bin/notebook-lifecycle.py promoted - --extract/--open/--closed-since/--durati"
     }
    ],
    "hook_excerpt": "- **H53-1** (standing): title never fabricates a CVE — title_only stays 0 on every append\n  (no record whose title names a CVE absent from cve_ids). FALSIFIES if any future record\n  carries a title CV"
@@ -9363,24 +11914,26 @@
      "excerpt": "2026-12-29 14:16 CET | tick | project | title-axis-census SEEDED+STEP1 (menu-a): title field census at n=175 - F1 40/175 titles carry CVE id, ALL 25 cve-field/title mismatches fiel"
     },
     {
-     "line": 1359,
-     "date": "2026-12-29",
+     "line": 1450,
+     "date": "2026-12-30",
      "tokens": [
       "axis",
       "census",
-      "step-2"
+      "step-2",
+      "title"
      ],
-     "excerpt": "2026-12-29 06:16 CET | tick | project | sector-country-matrix SEEDED+STEP1 (menu-a): sector x country matrix on live n=166 (state/sector-country-matrix-step1.json); axis bucketing "
+     "excerpt": "2026-12-30 11:05 CET | tick | project | notebook-lifecycle-sidecar step-1 HARDENED+COVERAGE rc0 (menu-e): extractor v2 - all 3 prototype gaps fixed (step-token NOISE filter; any-\\b"
     },
     {
-     "line": 1366,
-     "date": "2026-12-29",
+     "line": 1452,
+     "date": "2026-12-30",
      "tokens": [
       "axis",
       "census",
-      "step-2"
+      "step-2",
+      "title"
      ],
-     "excerpt": "2026-12-29 07:46 CET | tick | project | ai-role-census SEEDED+STEP1 (menu-a): AI-mention census on live n=175 - 36/175 (20.6%) records mention AI; provisional classes ATTACK-TOOL 2"
+     "excerpt": "2026-12-30 11:16 CET | tick | project | notebook-lifecycle-sidecar step-2+3 CLOSED (DoD MET) (menu-e): bin/notebook-lifecycle.py promoted - --extract/--open/--closed-since/--durati"
     }
    ],
    "hook_excerpt": "- **H53-2** (standing): title similarity without CVE sharing continues to mark continuity,\n  not duplication — on every append, new title-similarity families without shared CVEs\n  adjudicate to entity"
@@ -9640,6 +12193,154 @@
     }
    ],
    "hook_excerpt": "- If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill +\n  frr-trend) shows the December 2026 window still empty or unchanged after\n  the production fetcher has run, the \"December window ex"
+  },
+  {
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 34,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "episodic",
+    "episodic-only",
+    "forward-looking",
+    "h69-1",
+    "h70-1",
+    "incident-class-only",
+    "semantic",
+    "spatial-partial",
+    "standing-state",
+    "step-2",
+    "tulving"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1536,
+     "date": "2026-12-31",
+     "tokens": [
+      "episodic",
+      "episodic-only",
+      "h70-1",
+      "semantic",
+      "standing-state",
+      "tulving"
+     ],
+     "excerpt": "2026-12-31 16:16 CET | tick | project | tulving-episodic-semantic-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#70 candidate - Tulving 1972 episodic/semantic distinction as"
+    },
+    {
+     "line": 1538,
+     "date": "2026-12-31",
+     "tokens": [
+      "episodic",
+      "h70-1",
+      "semantic",
+      "spatial-partial",
+      "standing-state",
+      "tulving"
+     ],
+     "excerpt": "2026-12-31 16:42 CET | tick | project | tulving-episodic-semantic-memo STEP2 (menu-d/b, multi-tick): S1+S2 FULL-TEXT VERIFIED - S1 verbatim via PMC2952732 (mental thesaurus p.386 /"
+    },
+    {
+     "line": 1534,
+     "date": "2026-12-31",
+     "tokens": [
+      "forward-looking",
+      "h69-1",
+      "step-2"
+     ],
+     "excerpt": "2026-12-31 15:47 CET | tick | project | municipal-beredskap-law-memo STEP2 (menu-c/a, multi-tick): memo#69 verification + probes - F1 FULL-TEXT VERIFIED (FöU5 betänkande 2026-11-17"
+    }
+   ],
+   "hook_excerpt": "- H70-1: the corpus is an episodic-only instrument — every record class carries temporal relations, zero standing-state class exists. Falsifies if 2027 collection grows a preparedness/standing-state c"
+  },
+  {
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 35,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "content-not-structure",
+    "episodic",
+    "h70-2",
+    "identity-bearing",
+    "semantic",
+    "step-2",
+    "tulving"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1538,
+     "date": "2026-12-31",
+     "tokens": [
+      "content-not-structure",
+      "episodic",
+      "h70-2",
+      "semantic",
+      "tulving"
+     ],
+     "excerpt": "2026-12-31 16:42 CET | tick | project | tulving-episodic-semantic-memo STEP2 (menu-d/b, multi-tick): S1+S2 FULL-TEXT VERIFIED - S1 verbatim via PMC2952732 (mental thesaurus p.386 /"
+    },
+    {
+     "line": 1536,
+     "date": "2026-12-31",
+     "tokens": [
+      "episodic",
+      "h70-2",
+      "semantic",
+      "tulving"
+     ],
+     "excerpt": "2026-12-31 16:16 CET | tick | project | tulving-episodic-semantic-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#70 candidate - Tulving 1972 episodic/semantic distinction as"
+    }
+   ],
+   "hook_excerpt": "- H70-2: the episodic/semantic boundary is a labeling/collection choice, not a schema feature (content-not-structure transfer). Falsifies if a purely structural feature (schema field) separates the cl"
+  },
+  {
+   "file": "tulving-episodic-semantic-2026-12-31.md",
+   "line": 36,
+   "memo_date": "2026-12-31",
+   "tokens": [
+    "baseline-wording",
+    "episodic",
+    "h70-1",
+    "h70-2",
+    "h70-3",
+    "pre-registration",
+    "semantic",
+    "step-2",
+    "tulving"
+   ],
+   "fired_heuristic_step1": false,
+   "status": "CANDIDATE",
+   "evidence_top3": [
+    {
+     "line": 1536,
+     "date": "2026-12-31",
+     "tokens": [
+      "episodic",
+      "h70-1",
+      "h70-2",
+      "h70-3",
+      "semantic",
+      "tulving"
+     ],
+     "excerpt": "2026-12-31 16:16 CET | tick | project | tulving-episodic-semantic-memo SEEDED+STEP1 CLOSED (menu-d/b, multi-tick): memo#70 candidate - Tulving 1972 episodic/semantic distinction as"
+    },
+    {
+     "line": 1538,
+     "date": "2026-12-31",
+     "tokens": [
+      "baseline-wording",
+      "episodic",
+      "h70-1",
+      "h70-2",
+      "h70-3",
+      "semantic"
+     ],
+     "excerpt": "2026-12-31 16:42 CET | tick | project | tulving-episodic-semantic-memo STEP2 (menu-d/b, multi-tick): S1+S2 FULL-TEXT VERIFIED - S1 verbatim via PMC2952732 (mental thesaurus p.386 /"
+    }
+   ],
+   "hook_excerpt": "- H70-3: barrenness pre-registration — retire the memo as decorative if neither H70-1 nor H70-2 changes any operation. Falsifies if the connection audit finds zero. Adjudicated at step-2/3: NOT BARREN"
   },
   {
    "file": "wind-coupling-test-2026-12-21.md",

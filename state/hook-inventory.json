@@ -1,10 +1,10 @@
 {
- "generated": "2027-01-01T11:02:02Z",
+ "generated": "2027-01-01T15:02:33Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 253,
+ "total": 256,
  "sections": 17,
  "inline": 62,
- "fired_heuristic": 31,
+ "fired_heuristic": 32,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -1440,6 +1440,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H71-3 (:44): barrenness pre-registration. Adjudicated step-3: NOT BARREN — two payloads (§5): 15 previously-unqueued dup pairs + anchor-leak lint candidate (37 divergent-countries CVE ids)."
+  },
+  {
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "line": 82,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H75-1 label-reified dup-rate: FIRED / NOT-SUPPORTED (step-2, §3) - pinned"
+  },
+  {
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "line": 83,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H75-2 cross-channel-only detection: SUPPORTED (step-2, §4) - pinned"
+  },
+  {
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "line": 84,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H75-3 barrenness: NOT-BARREN, memo retained (step-3, §5) - pinned"
   },
   {
    "file": "state-backup-ring-2026-12-26.md",

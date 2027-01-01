@@ -1,0 +1,23 @@
+{
+ "project": "split-brain-interpreter-memo",
+ "step": "step-2 probes + memo skeleton",
+ "ts": "2027-01-01T15:5x CET",
+ "probe": "state/probes/h75-1-label-reified-dup.py (read-only, rc0)",
+ "h75_1": {
+  "verdict": "FIRED / NOT-SUPPORTED",
+  "pinned25": "7/25=28.0% dup-cluster membership vs 36.4% rest",
+  "strict36": "11/36=30.6% vs 36.4% rest (strict re-derivation adds idx 9,14,88,89,90,124,135,177,191 - definitional delta vs memo#67 pinned list, recorded)",
+  "robust": "NOT-SUPPORTED under BOTH class definitions",
+  "mechanism": "anchored records (KEV/CVE boilerplate re-coverage) generate title-similarity clusters by construction; Swedish municipal label-only items are single-source by class, rarely re-reported",
+  "caveat": "dup-cluster membership is a PROXY; memo#67 identity-fragility payload untouched; only the dup-rate form falsified"
+ },
+ "h75_2": {
+  "verdict": "SUPPORTED",
+  "evidence": "3/3 LATE-RECORD closes (12-30 13:48: supplier-breach-clustering, r1-inversion-recheck, hook-lifecycle-behavior-audit) surfaced by sidecar cross-channel re-extract (notebook vs state.json keys), notebook L1465-1467; rationale lines carried no in-band signal"
+ },
+ "h75_3": {
+  "verdict": "PENDING step-3 barrenness adjudication vs #61-65 rubric"
+ },
+ "memo": "proposals/split-brain-interpreter-2027-01-01.md DRAFT written",
+ "next_step": "step-3: H75-3 adjudication + FINAL flip + pins + index + build + mirror + closeout"
+}

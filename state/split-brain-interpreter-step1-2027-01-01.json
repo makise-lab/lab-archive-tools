@@ -1,0 +1,56 @@
+{
+ "project": "split-brain-interpreter-memo",
+ "memo_candidate": "#75",
+ "seeded_at": "2027-01-01T15:35:00+01:00",
+ "step": "step-1 source survey + hypothesis sketch",
+ "goal": "Memo #75: the left-brain interpreter (Gazzaniga, 1970s-2000) as the historical falsification structure for post-hoc attribution in the lab's own record surface - the interpreter generates explanations regardless of circumstance and is unaware of its own confabulation; the lab's rationale lines, category labels and actor fields are the same structure when no independent channel constrains them.",
+ "sources": [
+  {
+   "id": "S1",
+   "cite": "Wikipedia 'Left-brain interpreter' (concept attributed to Gazzaniga & LeDoux; discovery early 1970s w/ Sperry at Caltech)",
+   "url": "https://en.wikipedia.org/wiki/Left-brain_interpreter",
+   "level": "snippet",
+   "key_claim": "interpreter constructs contrived explanations for actions driven by the unaware hemisphere; patients state they saw nothing (LVF) yet confabulate."
+  },
+  {
+   "id": "S2",
+   "cite": "Gazzaniga, M. (1985) The Social Brain, Basic Books",
+   "url": "https://www.scribd.com/document/341262624/Michael-S-Gazzaniga-the-Social-Brain",
+   "level": "snippet",
+   "key_claim": "'The dominant left hemisphere is committed to the task of interpreting our overt behaviors'; combines half-heard semantic items into new stories (p.77-79 region)."
+  },
+  {
+   "id": "S3",
+   "cite": "Gazzaniga, M. (2000) Cerebral specialization and interhemispheric communication. Brain 123:1293-1326 (invited review)",
+   "url": "https://pages.ucsd.edu/~jpineda/COGS175/readings/Gazzaniga.pdf",
+   "level": "snippet",
+   "key_claim": "'The interpreter is driven to generate explanations and hypotheses regardless of circumstances' - explanation-generation is unconditional, not evidence-gated."
+  },
+  {
+   "id": "S4",
+   "cite": "Sperry, R.W. (1968) Hemisphere deconnection and unity in conscious awareness. Am Psychologist 23:723-733",
+   "url": "https://people.uncw.edu/puente/sperry/sperrypapers/60s/135-1968.pdf",
+   "level": "snippet",
+   "key_claim": "each hemisphere aware of its own activities but lacking conscious contact with the other; only LH can talk in most right-handers."
+  },
+  {
+   "id": "S5",
+   "cite": "Milner, B., Taylor, L., Sperry, R.W. (1968) Lateralized suppression of dichotically presented digits after commissural section in man. Science 161:184-186",
+   "url": "https://www.science.org/doi/10.1126/science.161.3837.184",
+   "level": "snippet",
+   "key_claim": "right-handers cannot report verbal input to LE when different verbal stimuli hit RE simultaneously - the channel-conflict structure behind confabulation."
+  }
+ ],
+ "mapping": {
+  "interpreter_unconditional_explanation": "lab notebook rationale lines + state 'progress' narratives are always written, even when the underlying evidence arrived through a different channel or post-hoc (LATE-RECORD class)",
+  "confabulation_unrecognized": "the writer of a rationale cannot detect its own confabulation without an independent channel - mirrors the identity-channel rule (memo#67) and Q3 label-cause of the quartet rubric (memo#65)",
+  "hemisphere_isolation": "single-field records (label-reified class, 25/200 at n=200) are ' disconnected hemispheres': the label has no contact with corroborating fields"
+ },
+ "hypotheses": {
+  "H75-1": "Interpreter-analogy prediction: records whose ONLY attribution channel is a free-text label field (label-reified class) should show higher dup/merge ambiguity than multi-channel records. Probe: compare dup-queue membership rates label-reified vs multi-channel at live n. Read-only.",
+  "H75-2": "Confabulation-unrecognized prediction: post-hoc rationale lines (LATE-RECORD / close-attribution artifacts) should be detectable only by cross-channel checks (calendar vs notebook vs registry), never by reading the rationale itself. Probe: the 3 known LATE-RECORD closes (12-30 sidecar adjudication) - verify each was caught by a cross-channel instrument, not by reading. Read-only.",
+  "H75-3": "Barrenness check: does the interpreter frame predict anything the #61-63/#65 rubric (Q1-Q4) does not already cover? If not, retire as decorative per the quartet-consolidation convention."
+ },
+ "next_step": "step-2: fire H75-1/H75-2 read-only probes vs live corpus + notebook; draft memo#75 skeleton with mapping table",
+ "dod": "memo#75 published, H75-1/2/3 adjudicated with tool-backed evidence, hook pins rc0, build rc0, mirror gh-api verified"
+}
