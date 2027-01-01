@@ -1046,3 +1046,27 @@ Addendum 2026-12-31 16:5x CET (memo #70 tulving-episodic-semantic DRAFT->FINAL):
   citation correction). H70-1/2/3 pinned at :34/:35/:36; verdicts in
   hook-verdicts.py (241/241 gate rc0, 0 missing/0 orphan, anchor-check OK);
   index roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2027-01-01 03:5x CET (memo #71 spatial-scaffold DRAFT->FINAL):
+- 2027-01-01: spatial-scaffold-2027-01-01.md — memo #71 (FINAL, menu-d/a,
+  multi-tick seeded 03:2x, steps 1-3 closed). The corpus's missing place is a
+  DUPLICATION ARTIFACT, not a missing world: 43 place-less records all
+  category=vuln (single-class cluster; government 60/60, sweden 59/59
+  place-bearing); within vuln 81 records = 38 PB + 43 PL; 30/37 (81%) of
+  CVE-bearing place-less vuln records are duplicate copies of place-bearing
+  same-event records — countries attached per-RECORD not per-EVENT. #70's
+  spatial-partial caveat (157/200) re-explained as curation artifact.
+  S1/S2/S3 full-text verified (O'Keefe & Dostrovsky 1971
+  doi:10.1016/0006-8993(71)90358-1; Nobel 2014 press release verbatim).
+  H71-1 SUPPORTED (class cluster) w/ duplication refinement; H71-2 VERIFIED;
+  H71-3 NOT BARREN — dup-series cross-ref: of 30 pairs, 9 already in
+  dup-decision-brief tuples, 6 family-covered, 15 NOT in any brief tuple or
+  family list (NemesIIS arc x4, late-Dec KEV digest fanout x3, 8 one-offs) —
+  the countries-axis blind spot memo#67 H67-3 found on the URL axis,
+  independently confirmed; 15 route to family-level adjudication (memo#49
+  class). Second payload: anchor-leak lint candidate — 37 CVE ids shared
+  across >=2 records with divergent countries fields; validate check parked
+  as backlog item (rides pending dup-decision user call). H71-1/2/3 pinned
+  at :42/:43/:44; verdicts in hook-verdicts.py (244/244 coverage COMPLETE,
+  0 missing/0 orphan, anchor-check OK); index roster row present (this
+  line); mirror synced. Project CLOSED.

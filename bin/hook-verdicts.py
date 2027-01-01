@@ -893,6 +893,19 @@ VERDICTS = {
         status="NOT-FIRED", live=False,
         condition="H70-3: barrenness pre-registration - retire the memo as decorative if neither H70-1 nor H70-2 yields an operational change. FALSIFIES if the connection audit finds zero.",
         note="NOT-FIRED (NOT BARREN) 2026-12-31 16:5x CET, resolved at step-2/3 and pinned with memo #70 FINAL: two operational touches - (1) the probe REFINED the #69 H69-1 baseline wording (temporal-universal/spatial-partial); (2) S2 full-text verification produced a CITATION CORRECTION (step-1 'McKoon et al. 1986' -> Ratcliff & McKoon 1986) propagating to future citations. The memo stands. Resolved."),
+    # --- spatial-scaffold (memo #71 FINAL, 2027-01-01) ---
+    "spatial-scaffold-2027-01-01.md:42": dict(
+        status="NOT-FIRED", live=False,
+        condition="H71-1: place-less records are class-clustered, not random. FALSIFIES if uniform across categories proportional to base rates.",
+        note="NOT-FIRED 2027-01-01 03:5x CET, adjudicated step-2 and pinned with memo #71 FINAL: 43/43 place-less records are category=vuln (single-class cluster; falsifier dead - government 60/60 and sweden 59/59 place-bearing). Step-2 refinement carried: 30/37 (81%) of CVE-bearing place-less vuln records are duplicate copies of place-bearing same-event records (countries attached per-record, not per-event); 13 genuine anchorless residuals (PaperCut x5 + Anacron x2 arcs + 6 singletons). Probe state/probes/h71-spatial-scaffold-probe.py rc0. Resolved."),
+    "spatial-scaffold-2027-01-01.md:43": dict(
+        status="NOT-FIRED", live=False,
+        condition="H71-2: the cognitive-map frame holds at source level (episodic encoding spatially indexed; place-less episode = incomplete temporal-spatial relations). FALSIFIES if S1/S2/S3 fail full-text verification.",
+        note="NOT-FIRED 2027-01-01 03:5x CET, adjudicated step-2 and pinned with memo #71 FINAL: S1 pinned to O'Keefe & Dostrovsky Brain Res 1971 doi:10.1016/0006-8993(71)90358-1 (via PubMed 658182 reference lists); S2 Nobel 2014 press release verbatim ('positioning system in the brain'); S3 episodic-spatial coupling verbatim from the same press release. Frame holds; memo#70's spatial-partial caveat re-explained as curation artifact. Resolved."),
+    "spatial-scaffold-2027-01-01.md:44": dict(
+        status="NOT-FIRED", live=False,
+        condition="H71-3: barrenness pre-registration - retire the memo as decorative if it changes no operation. FALSIFIES if the connection audit finds zero.",
+        note="NOT-FIRED (NOT BARREN) 2027-01-01 03:5x CET, adjudicated step-3 and pinned with memo #71 FINAL: two operational payloads - (1) cross-referenced pair inventory: of 30 CVE-matched place-less/place-bearing pairs, 9 already in dup-decision-brief tuples, 6 family-covered, 15 NOT in any brief tuple or family list (NemesIIS arc x4, late-Dec KEV digest fanout x3, 8 one-off CVE reports) - the countries-axis blind spot memo#67 H67-3 identified on the URL axis, independently confirmed; the 15 route to family-level adjudication (memo#49 class), not the pair queue. (2) anchor-leak lint candidate: 37 CVE ids shared across >=2 records with divergent countries fields - 'same CVE set, divergent countries' validate check parked as backlog item (rides the pending dup-decision user call). The memo stands. Resolved."),
     "supplier-clock-coupling-2026-12-27.md:59": dict(
         status="PENDING", live=True,
         condition="H23-2: if the MIXED (cross-daytype-cluster) class shrinks below 3 events on corpus re-run, the cross-day-recurrence leg of memo #23 loses its sample and F4-consistency claims downgrade to anecdote.",
