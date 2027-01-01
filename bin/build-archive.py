@@ -1939,6 +1939,34 @@ def main():
     except Exception as _ets:
         print('tool-smoke: WARN %s' % _ets)
         _alarm_ledger('tool-smoke', 'WARN', 'tool-smoke: WARN %s' % _ets)
+    # url-delim gate (wired 2027-01-01 05:2x CET tick, url-delimiter-normalization
+    # step 3): advisory URL-delimiter collision census (standalone decision,
+    # proposals/url-delimiter-census-2027-01-01.md §3: normalization at
+    # comparison time, no corpus data edit; axes orthogonal to dup-decision
+    # queue so it does NOT ride dedup-probe). rc1 = COLLISION groups found
+    # (WARN, never fails a build); rc0 = QUIET. Runtime ~0.1 s. Non-fatal.
+    try:
+        import subprocess as _spu, sys as _sysu
+        _ud = _spu.run([_sysu.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'url-delim-census.py'),
+                        '--quiet'],
+                       capture_output=True, text=True, timeout=30)
+        _udl = ((_ud.stdout or '').strip().splitlines() or ['?'])[-1]
+        if not _udl.startswith('url-delim:'):
+            _udl = 'url-delim: ' + _udl
+        if _ud.returncode == 1:
+            print(_udl)
+            _alarm_ledger('url-delim', 'WARN', _udl)
+        elif _ud.returncode == 0:
+            print(_udl)
+            _alarm_ledger('url-delim', 'OK', _udl)
+        else:
+            _udl = 'url-delim: WARN rc=%d' % _ud.returncode
+            print(_udl)
+            _alarm_ledger('url-delim', 'WARN', _udl)
+    except Exception as _eu:
+        print('url-delim: WARN %s' % _eu)
+        _alarm_ledger('url-delim', 'WARN', 'url-delim: WARN %s' % _eu)
     # pin-gate-matrix gate (wired 2026-12-29 15:5x CET tick, pin-gate-matrix-tool
     # step 3): re-derives the memo#52 prompt-pin x gate x drift matrix from live
     # sources (digest job f4e3df0 prompt, validate-dataset.py, corpus n=175).
