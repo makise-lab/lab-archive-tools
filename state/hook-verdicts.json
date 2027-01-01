@@ -1,20 +1,20 @@
 {
- "generated": "2027-01-01T03:32:33Z",
+ "generated": "2027-01-01T10:18:42Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 247,
+ "total": 250,
  "counts_by_status": {
-  "FIRED": 9,
+  "FIRED": 11,
   "FIRED-PARTIAL": 3,
   "FIRED-ADJACENT": 1,
-  "NOT-FIRED": 14,
-  "PENDING": 182,
+  "NOT-FIRED": 17,
+  "PENDING": 180,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
   "EXTRACTION-FP": 34
  },
  "coverage": {
-  "inventory_items": 247,
-  "verdicts": 247,
+  "inventory_items": 250,
+  "verdicts": 250,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -239,6 +239,11 @@
    "key": "drift-trajectory-archaeology-2026-12-29.md:51",
    "status": "PENDING",
    "condition": "H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges."
+  },
+  {
+   "key": "ebbinghaus-savings-decay-2027-01-01.md:75",
+   "status": "PENDING",
+   "condition": "H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline."
   },
   {
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
@@ -896,21 +901,6 @@
    "condition": "Falsification hooks unchanged: a future build where the tool-smoke line [is missing/silent]."
   },
   {
-   "key": "trio-preflight-0101-2026-12-25.md:58",
-   "status": "PENDING",
-   "condition": "If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens."
-  },
-  {
-   "key": "trio-preflight-0101-2026-12-25.md:61",
-   "status": "PENDING",
-   "condition": "If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound."
-  },
-  {
-   "key": "trio-preflight-0101-2026-12-25.md:64",
-   "status": "PENDING",
-   "condition": "If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch."
-  },
-  {
    "key": "tulving-episodic-semantic-2026-12-31.md:34",
    "status": "PENDING",
    "condition": "H70-1: the corpus is an episodic-only instrument - every record class carries temporal relations, zero standing-state class exists. FALSIFIES if 2027 collection grows a preparedness/standing-state class or H69-1's 2027 prediction fires with preparedness rows."
@@ -950,7 +940,7 @@
    "status": "PENDING-UNPINNED",
    "live": true,
    "condition": "IF digest prompt pins Option-C actor convention (precondition) THEN any subsequent actor-bearing append carrying a victim/vendor/observer string falsifies the pin; fix lane escalates to a post-append normalize hook.",
-   "note": "Precondition false: digest prompt f4e3df0aaee7 still reads 'actors (array, may be empty)'; the Option-C convention was never pinned (lives only in the memo). Hook cannot fire until the pin lands. Open user thread."
+   "note": "Precondition false: the full Option-C convention (actors = adversarial party only) was never pinned (lives only in the memo). NOTE-REFRESH 2027-01-01 11:2x CET: prior claim 'prompt still reads actors (array, may be empty)' was STALE (decaying-inherited-trace class, memo#73 H73-1) - prompt f4e3df0aaee7 now reads 'actors (array, may be empty; canonical names - fold spelling variants of the same actor, e.g. the ARTEX family to ARTEX, keeping descriptors in title/summary)' = partial pin (canonical folding only, NOT adversarial-only). MEASURED at n=209: 41/52 (79%) actor-bearing appends since 12-23 carry non-adversarial strings (vendors/observers/agencies/CISOs); 6 carry inline role qualifiers ('(observer)', '(vendor)', '(telemetry)', '(disclosure)', '(CISO)', '(subcontractor)') = de facto inline role-tagging direction (Option-B-like) emerging WITHOUT a schema change - feeds the actor-normalization-decision open thread. Strict-form precondition still false; hook cannot fire until the adversarial-only pin lands. Open user thread."
   },
   {
    "key": "actor-vocab-drift-2026-12-26.md:70",
@@ -960,7 +950,7 @@
    "status": "NOT-FIRED",
    "live": false,
    "condition": "Re-run bin/actor-vocab-drift.py at >= 172 records; if heaps_beta_full < 0.7 or a clear plateau appears in the window table, the no-saturation reading is FALSIFIED and the decay argument for R1 loses its quantitative leg.",
-   "note": "Shipped 09:4x CET 12-26 with the STEP2 synthesis memo. TESTED 2026-12-29 ~08:50 CET at n=175 (digest crossed the 172 gate): heaps_beta_full=1.0489 (>=0.7) and no window plateau (readiness check_A SURVIVES) -> NOT-FIRED; no-saturation reading survives; memo#44 H44-1 pre-registered prediction (SURVIVE at crossing) confirmed."
+   "note": "Shipped 09:4x CET 12-26 with the STEP2 synthesis memo. TESTED 2026-12-29 ~08:50 CET at n=175 (digest crossed the 172 gate): heaps_beta_full=1.0489 (>=0.7) and no window plateau (readiness check_A SURVIVES) -> NOT-FIRED; no-saturation reading survives; memo#44 H44-1 pre-registered prediction (SURVIVE at crossing) confirmed. RE-TESTED 2027-01-01 11:1x CET at n=209: corpus-172-readiness emitted PLATEAU-SIGNAL from the raw-count test, adjudicated WINDOW-TRUNCATION ARTIFACT (actor-vocab-drift.py final window min(start+w,n-1) = 9 recs at corpus edge vs 20-21 elsewhere; rate-normalized 0.333/rec = 81% of prior mean 0.413/rec, above the 50% falsification bar; beta 1.2279 >= 0.7 holds). Tool fixed same tick: check_a now rate-normalizes window sizes (corpus-172-readiness.py 11:0x patch); 3-path dogfood (live SURVIVES / synthetic full-size flat tail PLATEAU-SIGNAL fires / synthetic uniform silent). Hook stays NOT-FIRED."
   },
   {
    "key": "actor-vocab-drift-2026-12-26.md:74",
@@ -1631,6 +1621,36 @@
    "live": true,
    "condition": "H44-3: vocab-drift actor clustering produces weak-token false merges at a non-trivial rate (2 of 3 new clusters in the 12-28 spike batch); any actor-side inference from cluster COUNTS must be variant-audited first (per-cluster member inspection, not count citation). FALSIFIED if a count-cited actor-side inference survives variant audit with zero false merges.",
    "note": "New 2026-12-29 07:02 CET (tool-defect class #2, from the spike decomposition). First application 2026-12-29 ~07:4x CET: the H44-2R batch decomposition used per-entry set-diffs (not count citation) - consistent with the rule. Standing methodological hook."
+  },
+  {
+   "key": "ebbinghaus-savings-decay-2027-01-01.md:61",
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 61,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H73-1: STALE-PIN CONCENTRATION - documents older than the corpus-growth inflection carry strictly more stale pins than post-inflection docs. FALSIFIES if a recently-authored doc carries a stale pin.",
+   "note": "FIRED-literal + REFORMULATED-SUPPORTED 2027-01-01 10:0x CET, adjudicated step-2 and pinned with memo #73 FINAL: the stated expectation FAILED - both STALE-PIN files (decision-package item-2, step3-runbook) are dated 01-01, AFTER the inflection (records 201-209 dated 12-30/12-31), so the literal falsifier (recently-authored doc carries a stale pin) OBSERVED. The reformulated claim holds: stale pins follow INHERITANCE CHAINS from the n=200-era dup-queue arithmetic, not document age - Ebbinghaus reading: the decayed trace is the inherited number, never re-encoded against the live corpus. Resolved."
+  },
+  {
+   "key": "ebbinghaus-savings-decay-2027-01-01.md:69",
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 69,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H73-2: SAVINGS REPRODUCTION - merge-dryrun re-run on the live corpus recovers the same 17 drop-events as the 12-29 brief while pinned totals differ. FALSIFIES if the event sets diverge.",
+   "note": "SUPPORTED 2027-01-01 10:0x CET, adjudicated step-2 and pinned with memo #73 FINAL: merge-dryrun re-run both modes rc0 (base 17 events 209->192; --with-b 19 events 209->190); all 12 original brief pairs reproduce with UNCHANGED keep/drop directions; only the pinned totals decayed (200->183 -> 209->192) = the savings measurement on lab material: structure retained, arithmetic forgotten, relearning recovered the plan at ~zero derivation cost. Resolved."
+  },
+  {
+   "key": "ebbinghaus-savings-decay-2027-01-01.md:75",
+   "file": "ebbinghaus-savings-decay-2027-01-01.md",
+   "line": 75,
+   "class": "list-item",
+   "status": "PENDING",
+   "live": true,
+   "condition": "H73-3: REPETITION SLOWS FADE (Ebbinghaus Ch. VIII S3 analog) - after the proposal-decay-census build gate is wired, newly-stale candidates per build stay below the pre-gate baseline rate. FALSIFIES if gated-build candidate rates match or exceed the pre-gate baseline.",
+   "note": "PENDING 2027-01-01 10:0x CET, pre-registered step-1, NOT fired early; pinned with memo #73 FINAL. Adjudication window opens after >=3 builds with the decay-census gate live (earliest ~2027-01-02). Watch at/after the 01-02 build count."
   },
   {
    "key": "eeg-artifact-antecedent-synthesis-2026-12-27.md:121",
@@ -3307,30 +3327,30 @@
    "file": "trio-preflight-0101-2026-12-25.md",
    "line": 58,
    "class": "list-item",
-   "status": "PENDING",
-   "live": true,
+   "status": "NOT-FIRED",
+   "live": false,
    "condition": "If a KEV catalog correction REMOVES December entries before Jan 1 such that the count drops below 51, the monotonicity argument is wrong and KEV-DEC reopens.",
-   "note": "Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live."
+   "note": "Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; pre-assessed KEV-DEC PRE-RESOLVED (57>=51). Live. ADJUDICATED 2027-01-01: Dec count 72 >= 51, no catalog correction removed entries; condition unmet."
   },
   {
    "key": "trio-preflight-0101-2026-12-25.md:61",
    "file": "trio-preflight-0101-2026-12-25.md",
    "line": 61,
    "class": "list-item",
-   "status": "PENDING",
-   "live": true,
+   "status": "NOT-FIRED",
+   "live": false,
    "condition": "If the Jan-1 SC-CONC window reads >=0.05 while today's dry run read 0.0231, the 7-day gap moved concentration; note the corpus-growth confound.",
-   "note": "Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live."
+   "note": "Split out of heading-only :57 by hook-inventory hardening (backlog #50). Time-gated 2027-01-01; dry-run 0.0231 vs baseline 0.0323 recorded. Live. ADJUDICATED 2027-01-01: window HHI 0.0204 < 0.05; no concentration shift; condition unmet."
   },
   {
    "key": "trio-preflight-0101-2026-12-25.md:64",
    "file": "trio-preflight-0101-2026-12-25.md",
    "line": 64,
    "class": "list-item",
-   "status": "PENDING",
-   "live": true,
+   "status": "NOT-FIRED",
+   "live": false,
    "condition": "If, on/after 2027-01-01, the FRR-RERUN re-run (svk-frr-backfill + frr-trend) shows the December 2026 window still empty or unchanged after the production fetcher has run, the 'December window expected to GROW' premise is falsified; reopen the demoted SOURCE-VACUOUS branch.",
-   "note": "Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live."
+   "note": "Pinned 2026-12-26 by falsification-calendar step 3 to close the FRR-RERUN coverage gap (memo had covered only 2/3 trio entries). Time-gated 2027-01-01; names FRR-RERUN -> condition-match watch edge. Live. ADJUDICATED 2027-01-01: December window grew (32 rows ingested, 2759->2791); GROWTH premise held."
   },
   {
    "key": "tulving-episodic-semantic-2026-12-31.md:34",
