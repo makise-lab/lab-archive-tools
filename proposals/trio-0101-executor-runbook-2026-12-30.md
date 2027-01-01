@@ -242,7 +242,7 @@ old: "trio-preflight-0101-2026-12-25.md:61": dict(
 new (Branch A): status="FIRED", live=False (+ note: "ADJUDICATED <date>: window HHI <V> >= 0.05 vs dry-run 0.0231; corpus-growth confound noted per condition.")
 new (Branch B): status="NOT-FIRED", live=False (+ note: "ADJUDICATED <date>: window HHI <V> < 0.05; no concentration shift; condition unmet.")
 :64 FRR-RERUN December-growth premise — FIRED on NO-GROWTH:
-old: "trio-preflight-0101-2026-12-24.md:64" -> NOTE: actual key is trio-preflight-0101-2026-12-25.md:64
+old: "trio-preflight-0101-2026-12-25.md:64" -> NOTE: actual key is trio-preflight-0101-2026-12-25.md:64
 old: "trio-preflight-0101-2026-12-25.md:64": dict(
         status="PENDING", live=True,
 new (Branch A GROWTH): status="NOT-FIRED", live=False (+ note: "ADJUDICATED <date>: December window grew (<V> rows); GROWTH premise held.")

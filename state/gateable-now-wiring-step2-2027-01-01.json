@@ -1,0 +1,35 @@
+{
+  "project": "gateable-now-wiring",
+  "step": 2,
+  "date": "2027-01-01",
+  "advanced_at": "2027-01-01T12:55+01:00",
+  "shipped": {
+    "tool": "bin/reference-resolution.py",
+    "class": "REFERENCE-RESOLUTION (memo#29 GATEABLE-NOW, zero standing coverage before this step)",
+    "scope": "proposals/*.md (256 files live)",
+    "adjudication_rules": {
+      "clock": "HH:MM (h<=23, m<=59) not part of a file:line ref resolves as clock time (seeded FP class A)",
+      "biblio": "vol(issue):pages citations not flagged",
+      "self": "bare :NN with no explicit same-line file ref resolves against the document itself (lab memo convention)",
+      "xref": "bare :NN resolves against same-line explicit file ref when line numbers match or the shorthand is labeled 'file :NN'",
+      "ack": "state/ref-resolution-ack.json suppresses adjudicated findings (append-only surface)"
+    },
+    "flags": ["UNRESOLVED-FILE", "AMBIGUOUS-SHORTHAND (seeded FP class B: cross-file shorthand)"],
+    "rc_semantics": "rc0 QUIET / rc1 WARN candidates (non-fatal) / rc2 tool error"
+  },
+  "dogfood": {
+    "live": "256 files rc0: clock-adj 1160, self-adj 205, xref-adj 6, resolved-refs 33, 0 unadjudicated",
+    "synthetic": "rc1 fired on exactly the 2 planted flags (missing-doc.md:99 UNRESOLVED-FILE; real.md:10 but :99 elsewhere AMBIGUOUS-SHORTHAND); clean paths (clock, biblio, self, xref, resolved) all passed",
+    "real_find": "trio-0101-executor-runbook-2026-12-30.md:245 cited trio-preflight-0101-2026-12-24.md:64 - actual file is -2026-12-25.md (date typo). Fixed with .bak-dangling-ref backup. First live-run catch by the gate itself."
+  },
+  "wiring": {
+    "target": "bin/build-archive.py after proposal-decay gate block",
+    "mode": "non-fatal, rc0/rc1/rc2 all ledger-recorded via _alarm_ledger('ref-resolution', ...)",
+    "build_verification": "build rc0 with gate live, ledger line OK"
+  },
+  "bugs_found_and_fixed": [
+    "summary count indexed x[1] (lineno) instead of x[2] (kind) - caught by first verbose run",
+    "tot dict missing 'xref' key after adjudication-rule addition - caught by KeyError on live run"
+  ],
+  "next_step": "step 3: adjudicate truncation_scan (EXTRACTION-KEYING) build-wiring question, closeout + mirror sync"
+}
