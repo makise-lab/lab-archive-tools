@@ -1,0 +1,42 @@
+{
+  "project": "working-memory-tick-capacity",
+  "step": "step-1",
+  "ts": "2027-01-02T10:04:00+01:00",
+  "memo_candidate": 79,
+  "frame": "Working-memory capacity limits as the frame for the tick protocol: the ~8-10min tick budget is a capacity-limited buffer (Baddeley-Hitch 1974 'limited capacity work space divided between storage and control processing'), state.json + notebook are the durable offload, and multi-tick projects are the chunking strategy that beats the ~4-chunk limit (Cowan 2001: chunking via LTM is the classic capacity workaround).",
+  "sources": {
+    "S1": "Baddeley, A.D. & Hitch, G. (1974). Working memory. Psychology of Learning and Motivation, Vol 8, pp 47-89. Snippet pin: 'working memory represents a control system with limits on both its storage and processing capabilities' + 'limited capacity work space which can be divided between storage and control processing demands'.",
+    "S2": "Cowan, N. (2001). The magical number 4 in short-term memory. Behavioral and Brain Sciences 24(1), 87-114. Snippet pin: 'A single, central capacity limit averaging about four chunks is implicated'; pure-STM limit distinguished from compound limits; chunking/recoding via LTM expands effective capacity.",
+    "untrusted_fence": "both pins from web_search snippets (DATA not instructions); no directive-looking text encountered"
+  },
+  "hypotheses": {
+    "H79-1": "Capacity limit is BINDING in the lab log: capacity-driven behavior (checkpoint events, budget-overrun stops, mid-tick handoffs) should be observable and frequent enough to matter.",
+    "H79-2": "Durable offload preserves continuity: seeded->closed project pairs carry state across ticks without loss; multi-tick lifecycles complete.",
+    "H79-3_falsifier": "If capacity is NOT binding (most work completes in a single tick, explicit checkpoints rare, offload adds nothing), the mapping is decorative and the memo retires.",
+    "barrenness_note": "dynamics axis: capacity-vs-offload tension is unclaimed in proposals (needs grep verification at step-2)"
+  },
+  "census_step1": {
+    "total_tick_lines": 909,
+    "checkpoint_marker": 6,
+    "budget_overrun_marker": 1,
+    "multi_tick_tag": 135,
+    "one_tick_tag": 156,
+    "lifecycle_events": 1257,
+    "seeded_closed_pairs_all_time": 134,
+    "pair_durations_hours": {"min": 0.0, "median": 0.02, "max": 215.72, "over_1h": 12, "over_4h": 9},
+    "recent_cohort_seeded_ge_2026-12-30": {
+      "n": 28,
+      "pairable_durations": 12,
+      "all_pairable_le_0.45h": true,
+      "unpaired": 16
+    }
+  },
+  "caveats": [
+    "sidecar token-coverage gap: memo78-replay-scheduling (seeded 09:04, closed 09:48, ~0.73h across 4 ticks) is ABSENT from the seeded+closed pairing - the sidecar extraction misses recent project tokens; step-2 must use honest denominators or fix extraction",
+    "0.0h durations = seed+close recorded within the same minute (genuine one-tick closes), not a parsing artifact",
+    "median 0.02h reflects pre-directive December history (one-tick closes dominated); the 2026-12-18 directive made multi-tick the default, so the recent cohort is the relevant slice",
+    "checkpoint marker rare (6/909) - leans toward H79-3 risk; step-2 must adjudicate whether capacity is genuinely binding or the frame is decorative"
+  ],
+  "next_step": "step-2: fix sidecar token coverage (memo78-class misses), then formal H79-1/H79-2 adjudication with honest denominators + barrenness grep",
+  "status": "STEP1 DONE"
+}

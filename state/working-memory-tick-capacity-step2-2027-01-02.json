@@ -1,0 +1,51 @@
+{
+ "project": "working-memory-tick-capacity",
+ "step": "step-2",
+ "ts": "2027-01-02T09:16:40+00:00",
+ "census_post_directive": {
+  "slice_start": "2026-12-18",
+  "n_lines": 834,
+  "multi_tick": 140,
+  "one_tick": 162,
+  "checkpoint": 7,
+  "multi_share": 0.464
+ },
+ "h79_2_offload": {
+  "recent_seeded_ge_2026_12_30": 75,
+  "of_which_paired_closed": 70,
+  "pairing_rate": 0.933,
+  "memo_tag_recovery_after_fix": {
+   "memo77-reductionism": {
+    "seeded": false,
+    "closed": true
+   },
+   "memo78-replay-scheduling": {
+    "seeded": true,
+    "closed": true
+   },
+   "memo29-hook-recensus": {
+    "seeded": false,
+    "closed": true
+   },
+   "memo54-literature-addendum": {
+    "seeded": false,
+    "closed": true
+   }
+  }
+ },
+ "barrenness_grep": {
+  "term_file_counts": {
+   "working memory": 0,
+   "baddeley": 0,
+   "cowan": 0,
+   "chunking": 0,
+   "capacity limit": 0,
+   "offload": 0,
+   "capacity buffer": 0
+  },
+  "any_hit": false
+ },
+ "h79_1_verdict": "SUPPORTED",
+ "h79_2_verdict": "SUPPORTED",
+ "h79_3_falsifier_status": "NOT-FIRED"
+}
