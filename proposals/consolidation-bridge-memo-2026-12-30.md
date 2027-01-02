@@ -169,3 +169,29 @@ H76-3: BARRENESS vs #61-65 rubric - if the already-published consolidation/econo
 (#56/#38/#6/#59) already imply the probe results, the reconsolidation framing adds nothing
 and the memo#76 candidate retires per the quartet-consolidation convention. Adjudicated
 BEFORE probes per pre-registration.
+
+
+### Addendum 2027-01-02 04:0x CET — residual R1 CONSUMED (event-level H76-1 re-test)
+
+The r1-addendum-event-extraction project (seeded 03:46) executed residual R1: pre-registered
+EVENT extraction over the notebook's 230 addendum-mention lines. Results:
+
+- 74 EXECUTION events (append events, not mentions — the mention proxy overcounted ~3x);
+  47 target-resolved (explicit path / memo# -> series-index map / unique stem), 27
+  unresolved-target (addendum target is a state artifact or registry, not a proposals file).
+- Subclass adjudication (rule frozen before reading addendum text): HEADING-CHANGING 2,
+  CONTENT-ADDITIVE 45. Both heading-changing events (notebook lines 1310, 1592) land on
+  memo#73's surface; base rate of conclusion-moving addenda = 2/74 = 2.7%.
+- H76-1 cohort re-test: cohort-targeting events n=3 (memo#73 surface), heading-changing
+  1/3 vs rest 1/44 ~ 2.3% — direction consistent with H76-1 (cohort higher) but
+  UNDER-POWERED per the pre-registered power rule (n<10). The mention-proxy inversion
+  recorded at 03:16 is NOT rescued by event extraction at cohort level; what the event
+  level DOES establish is the base rate: the lab's addendum practice is overwhelmingly
+  content-additive, and headline movement is rare and concentrated.
+- H76-2 (window effect) untouched by this extraction (lag measurement is a separate axis).
+- Residual R2 (delayed-control design) remains parked.
+
+Verdict disposition: H76-1 verdict at hook-verdicts.py remains UNDER-POWERED-UNDER-PROXY
+from 03:16; this addendum upgrades the basis from mention-proxy to event-level and records
+the base-rate finding. No hook status flip (the pre-registered power rule governs).
+

@@ -1,0 +1,489 @@
+{
+ "project": "r1-addendum-event-extraction",
+ "step": 2,
+ "ts": "2027-01-02T03:03+00:00",
+ "method": {
+  "target_resolution": "explicit proposals/ path (11) > memo#N via series-index map (14) > unique token-stem match (22); 27 unresolved (21 no-token + 6 ambiguous) = events whose addendum target is a state artifact/registry, not a proposals file",
+  "subclass_rule": "frozen BEFORE reading addendum text: HEADING-CHANGING = conclusion/verdict/guidance moved; CONTENT-ADDITIVE = data refresh/pins/lifecycle/index only",
+  "adjudication": "keyword classifier (33 CA / 13 BOTH / 1 NO-SIGNAL) + manual read of all 14 flagged entries; 2 HEADING-CHANGING (1310 two-factor rule appended to memo#20; 1592 H73-1 REFORMULATED), 12 CONTENT-ADDITIVE"
+ },
+ "census": {
+  "executions_total": 74,
+  "resolved": 47,
+  "unresolved_target": 27,
+  "heading_changing": 2,
+  "content_additive": 45,
+  "cohort_events": 3,
+  "cohort_heading_changing": 1,
+  "cohort_lability_rate": 0.3333333333333333,
+  "power": "UNDER-POWERED"
+ },
+ "h76_1_retest": {
+  "pre_registered": "cohort lability rate = heading-changing addenda / re-derivation events on EXECUTION class; n<10 UNDER-POWERED",
+  "cohort": [
+   21,
+   29,
+   56,
+   60,
+   73
+  ],
+  "result": {
+   "executions_total": 74,
+   "resolved": 47,
+   "unresolved_target": 27,
+   "heading_changing": 2,
+   "content_additive": 45,
+   "cohort_events": 3,
+   "cohort_heading_changing": 1,
+   "cohort_lability_rate": 0.3333333333333333,
+   "power": "UNDER-POWERED"
+  },
+  "note": "cohort subset n<10 -> UNDER-POWERED per pre-registration; the mention-count proxy inversion (memo#76 step-2) is NOT rescued by event-level extraction either"
+ },
+ "per_event": [
+  {
+   "line": 443,
+   "target": "proposals/cve-kev-crossref-2026-12-17.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 662,
+   "target": "proposals/synthesis-instrument-trust-replication-2026-12-18.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 752,
+   "target": "/home/makise/lab-archive/proposals/ci-aggregate-ingestion-sources-2026-12-19.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 778,
+   "target": "/home/makise/lab-archive/proposals/incident-corpus-archaeology-2026-12-19.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 780,
+   "target": "/home/makise/lab-archive/proposals/kev-cadence-archaeology-2026-12-19.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 784,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 785,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 804,
+   "target": "proposals/nordic-ci-source-survey-2026-12-21.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 806,
+   "target": "/home/makise/lab-archive/proposals/coverage-inclusion-lag-2026-12-21.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 824,
+   "target": "proposals/synthesis-physical-layer-baltic-addendum-2026-12-21.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 937,
+   "target": null,
+   "method": "token-stem-ambiguous:digest-format-gate-2026-12-22.md,digest-source-format-pin-2026-12-21.md,gate-fp-audit-2026-12-22.md",
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 939,
+   "target": null,
+   "method": "token-stem-ambiguous:dedup-at-ingest-2026-12-22.md,dup-pair-merge-consolidated-2026-12-18.md",
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 966,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 971,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 978,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 994,
+   "target": "proposals/actor-role-typology-brief-2026-12-23.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 996,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1017,
+   "target": "/home/makise/lab-archive/proposals/decision-numbers-refresh-2026-12-23.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1025,
+   "target": "/home/makise/lab-archive/proposals/subsea-cable-representation-2026-12-23.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1037,
+   "target": "/home/makise/lab-archive/proposals/new-year-trio-plan-2026-12-23.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1040,
+   "target": "/home/makise/lab-archive/proposals/dup-pair-merge-consolidated-2026-12-18.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1048,
+   "target": "/home/makise/lab-archive/proposals/corpus-enrichment-readiness-2026-12-23.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1066,
+   "target": "/home/makise/lab-archive/proposals/wind-p1-rehearsal-2026-12-24.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1078,
+   "target": "/home/makise/lab-archive/proposals/dup-pair-merge-consolidated-2026-12-18.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1079,
+   "target": "/home/makise/lab-archive/proposals/dup-pair-merge-consolidated-2026-12-18.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1086,
+   "target": "/home/makise/lab-archive/proposals/link-rot-audit-2026-12-24.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1088,
+   "target": "/home/makise/lab-archive/proposals/year-end-lab-retrospective-2026-12-24.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1098,
+   "target": null,
+   "method": "token-stem-ambiguous:interfaces-without-enforcement-2026-12-21.md,synthesis-interfaces-without-enforcement-2026-12-18.md",
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1102,
+   "target": null,
+   "method": "token-stem-ambiguous:cron-ref-check-2026-12-24.md,gate-coverage-map-2026-12-24.md",
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1138,
+   "target": "proposals/default-credential-longtail-2026-12-18.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1142,
+   "target": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1145,
+   "target": "synthesis-presence-efficacy-ladder-2026-12-25.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1159,
+   "target": "proposals/synthesis-adoption-bypass-2026-12-25.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1206,
+   "target": null,
+   "method": "token-stem-ambiguous:category-scope-2026-12-18.md,dead-link-vantage-classification-2026-12-26.md,physical-layer-blindspot-census-2026-12-26.md",
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1207,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1209,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1210,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1222,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1227,
+   "target": "physical-layer-synthesis-2026-12-26.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1244,
+   "target": "supplier-clock-coupling-2026-12-27.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1249,
+   "target": "proposals/hook-bundle-split-2026-12-27.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1263,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1278,
+   "target": "/home/makise/lab-archive/proposals/memo-ship-verdict-gap-gate-2026-12-27.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1307,
+   "target": "consolidation-retention-policy-2026-12-27.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1310,
+   "target": "/home/makise/lab-archive/proposals/ledger-burst-forensics-2026-12-28.md",
+   "method": "token-stem-unique",
+   "subclass": "HEADING-CHANGING"
+  },
+  {
+   "line": 1319,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1329,
+   "target": "/home/makise/lab-archive/proposals/dup-rescan-120-2026-12-25.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1346,
+   "target": null,
+   "method": "token-stem-ambiguous:actor-vocab-drift-2026-12-22.md,actor-vocab-drift-2026-12-26.md,digest-1229-runbook-2026-12-28.md",
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1365,
+   "target": "/home/makise/lab-archive/proposals/drift-trajectory-archaeology-2026-12-29.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1372,
+   "target": "proposals/kev-corpus-latency-2026-12-29.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1377,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1410,
+   "target": "enforcement-chain-synthesis-2026-12-29.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1419,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1421,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1445,
+   "target": "readout-cessation-synthesis-2026-12-30.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1448,
+   "target": "tick-activity-archaeology-2026-12-30.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1455,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1459,
+   "target": "/home/makise/lab-archive/proposals/national-exercise-cadence-2026-12-29.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1472,
+   "target": "replication-gap-memo-2026-12-30.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1473,
+   "target": "proposals/sector-type-interface-fix-2026-12-22.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1476,
+   "target": "/home/makise/lab-archive/proposals/dup-decision-brief-2026-12-29.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1482,
+   "target": "/home/makise/lab-archive/proposals/dup-decision-brief-2026-12-29.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1485,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1518,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1572,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1578,
+   "target": "proposals/decision-package-2027-01-01.md",
+   "method": "explicit-path",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1585,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1591,
+   "target": "ebbinghaus-savings-decay-2027-01-01.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1592,
+   "target": "ebbinghaus-savings-decay-2027-01-01.md",
+   "method": "memo-number",
+   "subclass": "HEADING-CHANGING"
+  },
+  {
+   "line": 1600,
+   "target": "spacing-effect-lit-2027-01-01.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1601,
+   "target": "ebbinghaus-savings-decay-2027-01-01.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1607,
+   "target": null,
+   "method": null,
+   "subclass": "UNRESOLVED-TARGET"
+  },
+  {
+   "line": 1613,
+   "target": "/home/makise/lab-archive/proposals/instrument-artifact-lineage-2026-12-27.md",
+   "method": "token-stem-unique",
+   "subclass": "CONTENT-ADDITIVE"
+  },
+  {
+   "line": 1617,
+   "target": "split-brain-interpreter-2027-01-01.md",
+   "method": "memo-number",
+   "subclass": "CONTENT-ADDITIVE"
+  }
+ ]
+}
