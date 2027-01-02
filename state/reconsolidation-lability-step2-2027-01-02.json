@@ -1,0 +1,39 @@
+{
+ "project": "reconsolidation-lability-memo",
+ "step": 2,
+ "ts": "2027-01-02 03:16 CET",
+ "h76-3_barrenness_adjudicated_BEFORE_probes": {
+  "verdict": "NOT-BARREN-with-caveat (mapping axis BARREN, dynamics axis survives)",
+  "mapping_axis": "memo#56 H56-2 ALREADY PUBLISHES the qualitative bridge: 'evidence-refresh-on-retrieval is a reconsolidation check ... the retrieved memory is the one that changes'; Nader/Schafe/LeDoux 2000 was pinned as a SOURCE at memo#56 seed (:19). Also adjacent: #38 consolidation-analogy, #6 consolidation-economy, #59 replication-gap. A memo#76 that re-maps retrieval-lability adds nothing there.",
+  "dynamics_axis_delta": "UNCLAIMED territory: (a) cohort lability RATES (do re-derived memos change headlines more often than never-re-derived ones?), (b) addendum-lag WINDOW distribution vs Nader's ~5h/6h-delay effect. Neither #56 nor #6 measures rates or lags - both are qualitative mappings.",
+  "scope_ruling": "memo#76 (if shipped) must be scoped to the measurement delta with explicit deference to H56-2; OR the probe results fold into a memo#56 ADDENDUM instead of a new memo (lab convention prefers addendum over duplicate). Decision deferred to step-3 with probe results in hand."
+ },
+ "h76-1_probe": {
+  "operationalization": "read-only grep proxy: addendum/flip mentions per memo file, re-derived cohort {21,29,60} vs series 61-75",
+  "result": "UNDER-POWERED, leaning NOT-SUPPORTED on the crude proxy: cohort files show 0-2 addendum mentions (#21:0, #29:2, #60:2) vs non-cohort #72:4, #73:2; cohort includes genuinely headline-moving events (#29 coverage flip 1/6->2/6, H60-2 baseline re-pin n=189->200) but #21's recount CONFIRMED headlines (addendum adjudicated NO 01-01 14:32), so cohort membership by provenance != cohort membership by headline movement.",
+  "honest_limitation": "mention-count proxy conflates citation of the word 'addendum' with headline-changing addenda; a proper probe needs per-memo addendum EVENT extraction from the notebook, deferred. n is ~8 memos either way."
+ },
+ "h76-2_probe": {
+  "result": "DIRECTIONALLY SUPPORTED 3/3 same-day, structurally underpowered",
+  "pairs": [
+   {
+    "trigger": "memo29 H29-1 flip 2027-01-01 13:32",
+    "addendum": "memo#29 addendum same tick 13:32-14:06",
+    "lag": "~0-34 min"
+   },
+   {
+    "trigger": "swedish-recount 2027-01-01 14:25",
+    "addendum": "memo#21 addendum adjudication 14:32",
+    "lag": "~7 min"
+   },
+   {
+    "trigger": "H60-2 gate fire 2026-12-31 08:16",
+    "addendum": "baseline re-pin + amendment 08:48",
+    "lag": "~32 min"
+   }
+  ],
+  "structural_caveat": "Nader's critical control is the DELAYED condition (6h delay -> no amnesia). The lab has no delayed condition: every re-derivation is recorded in the same tick by construction, so same-day dominance is partly tautological. The window claim is only as strong as the absence of a lagged counterfactual.",
+  "verdict": "SUPPORTED-WITH-CAVEAT (direction consistent, control condition missing)"
+ },
+ "next_step": "step-3: H76-3 scope ruling executed (memo#76 measurement-scoped FINAL or fold into memo#56 addendum), pins, build, mirror"
+}
