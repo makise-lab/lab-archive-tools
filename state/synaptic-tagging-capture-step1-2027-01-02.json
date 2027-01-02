@@ -1,0 +1,61 @@
+{
+  "project": "stc-potential-commitment-memo",
+  "memo_candidate": "#80",
+  "seeded_at": "2027-01-02T11:10:00+01:00",
+  "lane": "menu-d x b (neuroscience history x cross-domain synthesis)",
+  "sources_pinned": [
+    {
+      "ref": "S1",
+      "cite": "Frey U & Morris RGM (1997) Synaptic tagging and long-term potentiation. Nature 385:533-536. doi:10.1038/385533a0",
+      "verbatim": [
+        "LTP initiates the creation of a short-lasting protein-synthesis-independent 'synaptic tag' at the potentiated synapse which sequesters the relevant protein(s) to establish late LTP.",
+        "The synaptic tag decays in less than three hours.",
+        "the persistence of LTP depends not only on local events during its induction, but also on the prior activity of the neuron."
+      ],
+      "retrieved": "web_search 2027-01-02, nature.com/articles/385533a0 abstract verbatim"
+    },
+    {
+      "ref": "S2",
+      "cite": "Frey U & Morris RGM (1998) Synaptic tagging: implications for late maintenance of hippocampal long-term potentiation. Trends Neurosci 21(5):181-188. doi:10.1016/S0166-2236(97)01189-2",
+      "verbatim": [
+        "the induction of LTP is associated with the setting of a 'synaptic tag' at activated synapses, whose role is to sequester plasticity-related proteins that then serve to stabilize temporary synaptic changes and so extend their persistence."
+      ],
+      "retrieved": "web_search 2027-01-02, cell.com/trends/neurosciences abstract"
+    },
+    {
+      "ref": "S3",
+      "cite": "Redondo RL & Morris RGM (2011) Making memories last: the synaptic tagging and capture hypothesis. Nat Rev Neurosci 12:17-30. doi:10.1038/nrn2963 (published online 2010-12-20)",
+      "verbatim": [
+        "The fate of a memory is not determined at the time of encoding, and this can be explained by the susceptibility of synaptic plasticity to modulation around the time of induction.",
+        "the induction of synaptic potentiation creates only the potential for a lasting change in synaptic efficacy, but not the commitment to such a change.",
+        "dissociating synapse-specific tagging from diffusible plasticity-related products (PRPs) - that is, proteins and mRNAs."
+      ],
+      "retrieved": "web_search 2027-01-02, nature.com/articles/nrn2963 Key Points + abstract"
+    }
+  ],
+  "mapping": {
+    "tag": "a registered-but-unresolved hook / fired alarm awaiting adjudication (PENDING status in hook-verdicts curated table)",
+    "capture": "an in-window adjudication converting the potential into a verdict record (hook flip + memo addendum)",
+    "PRP": "corpus growth / baseline refresh - the diffusible resource that makes capture meaningful (r2 corpus-baseline-rederive analog)",
+    "tag_decay": "hook aging: registry HOOK-AGING entry (fleet >=30d, due 2027-01-20) is the lab's tag-decay clock",
+    "failure_mode_A": "tag set, capture never happens = green-but-dead lineage (memo#77 mechanism-majority finding)",
+    "failure_mode_B": "capture happened but the verdict never reached the record surface = readout-absent class (memo#57)"
+  },
+  "hypotheses_preregistered": {
+    "H80-1": "tag->capture latency in the lab is non-zero and window-bounded. Probe: hook-verdicts registration->verdict latency distribution. FALSIFIED if all verdicts are same-tick (then tag/capture collapses to tautology - the r1/r2 same-day-dominance lesson applies).",
+    "H80-2": "persistence depends on prior activity, not only the inducing event (S1 third verbatim). Probe: verdicts issued against a refreshed vs stale baseline differ; precedents: r2 T2 corpus-baseline-rederive design, swedish-recount headlines surviving the dup-merge (prior evidence).",
+    "H80-3": "barrenness: the potential-vs-commitment (tag/capture) axis is unclaimed by #56/#76/#57/#77. Grep-verify in step 2."
+  },
+  "barrenness_grep_2027_01_02": {
+    "synaptic tagging": 0,
+    "tagging and capture": 0,
+    "late-LTP / L-LTP": 0,
+    "LTP": "1 substantive hit - synthesis-presence-efficacy-ladder-2026-12-25.md:53 (LTP un-silences silent synapses); tagging/capture axis unclaimed",
+    "engram": "3 hits (lashley-distributed-memory 12-31, consolidation-lag 12-23, reactivation-persistence 12-22) - engram lane PARTIALLY OCCUPIED; this memo claims the tag/capture mechanism axis, NOT the engram axis"
+  },
+  "overlap_disclosures": [
+    "the lab's own 'tagging' convention (proposals/core-scope-hook-convention-2026-12-27.md) is a NOMINAL overlap only - memo-tagging vs synaptic-tagging are different mechanisms sharing a word; must be stated in memo sec-5",
+    "H80-2 partially rides r2-delayed-control-design (active, date-gated 01-03); the memo claims the FRAME, r2 owns the execution - honest dependency note required"
+  ],
+  "next_step": "step-2: formalize H80-1/H80-2 probes with honest denominators + H80-3 barrenness adjudication; then step-3 memo draft"
+}
