@@ -1,0 +1,62 @@
+{
+ "project": "memo78-replay-scheduling",
+ "step": 1,
+ "ts": "2027-01-02 09:01",
+ "goal": "Memo #78: replay is SCHEDULED, not random - the timing of hippocampal reactivation carries information (post-experience asymmetry, ripple-locked compression), and the lab's own re-derivation cadence (digest/build cycles) is the direct analog; test whether re-derivation strength is asymmetric around ingest events.",
+ "sources_pinned": [
+  {
+   "id": "S1",
+   "ref": "Wilson & McNaughton 1994, Science 265:676-679 (PMID 8036517)",
+   "snippet": "Cells co-firing during behavior show increased co-firing in subsequent SWS vs preceding SWS; effect declines gradually during each post-behavior sleep session; 'information acquired during active behavior is thus re-expressed in hippocampal circuits during sleep, as postulated by some theories of memory consolidation.'",
+   "claim": "post-experience reactivation asymmetry exists and DECAYS within the sleep session"
+  },
+  {
+   "id": "S2",
+   "ref": "Skaggs & McNaughton 1996, Science 271:1870-1873",
+   "snippet": "Sleep replay reflects the ORDER of earlier firing; relation 'reliably stronger for sleep after the behavioral session than before it'; mechanism hypothesized = LTP temporal integration x theta phase shifting.",
+   "claim": "temporal-order memory is re-expressed asymmetrically post-learning"
+  },
+  {
+   "id": "S3",
+   "ref": "Nadasdy, Hirase, Czurko, Csicsvari, Buzsaki 1999, J Neurosci 19:9497-9507 (PMID 10531452)",
+   "snippet": "Wheel-running spike sequences 'replayed' at a FASTER timescale during single sharp-wave bursts of SWS - time compression of recurring sequences.",
+   "claim": "replay is time-compressed and ripple-locked, not a slow replay of the same episode"
+  },
+  {
+   "id": "S4",
+   "ref": "Gupta, van der Meer, Touretzky, Redish 2010, Neuron ( 'Hippocampal Replay Is Not a Simple Function of Experience')",
+   "snippet": "Replay occurs during awake goal-tracking and is not a simple function of recent experience; replays can reflect task-relevant state beyond the just-run sequence.",
+   "claim": "COUNTEREXAMPLE LINE: replay can be proactive/state-dependent, not merely post-hoc consolidation"
+  }
+ ],
+ "hypotheses_preregistered": [
+  {
+   "id": "H78-1",
+   "form": "POST-INGEST ASYMMETRY (lab analog of S1/S2): re-derivation of derived surfaces changes MORE after a corpus-ingest build than after a flat build.",
+   "falsifier": "no difference in derived-surface delta between post-ingest and flat builds over the observation window"
+  },
+  {
+   "id": "H78-2",
+   "form": "PROACTIVE REPLAY (lab analog of S4): the lab's scheduled re-derivations (digest, corpus-baseline-rederive, deep slot) run on cadence regardless of ingest state - i.e. replay is not gated on new experience, matching Gupta 2010's 'not a simple function of experience'.",
+   "falsifier": "re-derivation instruments demonstrably skip or no-op when corpus is flat (cadence-gated-on-experience would falsify S4 analog)"
+  },
+  {
+   "id": "H78-3",
+   "form": "BARRENNES (pre-probe, per #76 convention): mapping axis vs memo#11 (digest=replay) and memo#6 (consolidation economy); DYNAMICS axis = scheduling asymmetry + compression ratio, claimed by neither.",
+   "adjudicate": "BEFORE probes per H76-3 precedent"
+  }
+ ],
+ "barrenness_pre_audit": {
+  "memo11_map_simulator": "claims replay as GENERATIVE mapping (digest=replay, preplay=synthesis memo) - does NOT claim timing asymmetry",
+  "memo6_consolidation_economy": "claims durability economics / Ribot gradient - no scheduling claim",
+  "memo56_retrieval_lability": "exogenous retrieval (Nader 2000) - endogenous scheduled replay is the complementary mechanism, unpinned there",
+  "grep_result": "no proposal cites Skaggs/Nadasdy/time-compression; 'post-learning'/'asymmetr' hits are unrelated (neurogenesis, berger, wind)",
+  "preliminary_ruling": "MAPPING axis partially claimed (#11); SCHEDULING-ASYMMETRY + COMPRESSION axes UNCLAIMED - memo#78 viable on dynamics axis, must state #11 overlap honestly in sec-5"
+ },
+ "lab_analog_targets": [
+  "build-history.jsonl (gated build timestamps vs n_incidents deltas)",
+  "corpus-baseline-rederive.py outputs",
+  "07:30 digest cadence on flat days"
+ ],
+ "next_step": "step-2: H78-3 barrenness formal adjudication, then H78-1 probe on build-history (post-ingest vs flat-build derived-surface deltas)"
+}

@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-02T07:47:49Z",
+ "generated": "2027-01-02T08:47:53Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 263,
+ "total": 266,
  "counts_by_status": {
-  "FIRED": 23,
+  "FIRED": 26,
   "FIRED-PARTIAL": 5,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 18,
@@ -13,8 +13,8 @@
   "EXTRACTION-FP": 35
  },
  "coverage": {
-  "inventory_items": 263,
-  "verdicts": 263,
+  "inventory_items": 266,
+  "verdicts": 266,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -2906,6 +2906,36 @@
    "live": true,
    "condition": "Falsification hook: if a future verdict-table edit drops the entry-id prefix from a condition that the source memo names, the calendar's condition-match count for that entry falls back to source-memo \u2014 detectable by diffing edge_class_counts between runs.",
    "note": "Verdict-table entry added 2026-12-26 08:5x CET tick (coverage-drift repair: hook pinned in memo by its shipping tick, table entry missing; inventory extraction hardened 12-25)."
+  },
+  {
+   "key": "replay-scheduling-2027-01-02.md:100",
+   "file": "replay-scheduling-2027-01-02.md",
+   "line": 100,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H78-1: POST-INGEST ASYMMETRY (lab analog of S1/S2 Wilson/McNaughton 1994 + Skaggs/McNaughton 1996) - re-derivation of derived surfaces changes MORE after a corpus-ingest build than after a flat build. FALSIFIER: no difference over the observation window.",
+   "note": "SUPPORTED 2027-01-02 09:1x CET, adjudicated step-2 and pinned with memo #78 FINAL: build-history n=398/397 transitions - post-ingest (n=11) mean 3.73 of 7 derived counters changed (rel delta 0.0815) vs flat (n=386) 0.07 (rel delta 0.0191); diff 3.66, SE 0.34, t=10.67 ~55x. CAVEAT carried in memo sec-5: one post-ingest transition spans a 3-day weekend gap (changed=7 max outlier); direction robust at n=11, magnitude not cleanly estimated; re-run after further ingest events should report outlier-excluded value. Probe state/probes/h78-step2.py rc0; artifact state/memo78-step2-2027-01-02.json. Resolved."
+  },
+  {
+   "key": "replay-scheduling-2027-01-02.md:101",
+   "file": "replay-scheduling-2027-01-02.md",
+   "line": 101,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H78-2: PROACTIVE CADENCE (lab analog of S4 Gupta 2010 'not a simple function of experience') - scheduled re-derivations run on cadence regardless of ingest state. FALSIFIER: instruments demonstrably skip or no-op when corpus is flat.",
+   "note": "SUPPORTED 2027-01-02 09:1x CET, adjudicated step-2 and pinned with memo #78 FINAL: 386 flat transitions with builds still running; daily digest job streak 0 including flat days (01-01 n=209 flat, 01-02 ingest). Cadence is not gated on new experience - the S4 endogenous-scheduling analog is intact at the lab surface. Probe state/probes/h78-step2.py rc0; artifact state/memo78-step2-2027-01-02.json. Resolved."
+  },
+  {
+   "key": "replay-scheduling-2027-01-02.md:102",
+   "file": "replay-scheduling-2027-01-02.md",
+   "line": 102,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H78-3: BARRENESS (per #76/#77 convention) - if memo #11 (digest=replay, mapping axis) and memo #6 (consolidation economy) already imply the step-2 results, memo #78 is decorative and retires per the quartet-consolidation convention.",
+   "note": "NOT-BARREN 2027-01-02 09:1x CET, adjudicated step-2 BEFORE pinning per pre-registration: DYNAMICS axis survives - grep-verified Skaggs=0, Nadasdy=0, time-compression=0 hits in proposals/; the lone 'asymmetric' hit (consolidation-analogy-2026-12-28.md:32) is recoverability-direction, not scheduling; all 21 'replay' hits are mapping-axis (#11 lineage). Memo #78 claims NO new mapping - only the scheduling-asymmetry axis #11 does not cover (#11 says replay happens here; #78 says when and how often). Overlap stated honestly in memo sec-5; compression axis (S3) parked, not inferred. Resolved."
   },
   {
    "key": "replication-gap-memo-2026-12-30.md:57",

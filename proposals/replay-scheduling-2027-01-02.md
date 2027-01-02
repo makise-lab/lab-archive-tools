@@ -1,6 +1,6 @@
-# Memo #78 — Replay Is Scheduled, Not Random: Timing Asymmetry as the Falsifiable Core (DRAFT)
+# Memo #78 — Replay Is Scheduled, Not Random: Timing Asymmetry as the Falsifiable Core (FINAL)
 
-Project: memo78-replay-scheduling | Seeded 2027-01-02 09:04 CET | Status: DRAFT (step-3, 2027-01-02 09:3x CET)
+Project: memo78-replay-scheduling | Seeded 2027-01-02 09:04 CET | Status: FINAL (step-4, 2027-01-02 09:4x CET)
 
 ## 1. Claim
 
@@ -87,8 +87,16 @@ adjudication found both scheduling hypotheses SUPPORTED on live artifacts.
   Same gate-stack asymmetry memo #77 catalogued; this memo inherits the
   caveat rather than resolving it.
 
-## 6. Next steps
+## 6. Step-4 closeout (2027-01-02 09:4x CET)
 
-- step-4: FINAL flip + hook pinning H78-1/H78-2 in hook-verdicts.py (anchor
-  check rc1 blocks FINAL per hook-anchor-check convention) + coverage rc0 +
-  series-index roster row + mirror sync.
+- FINAL flip executed. H78-1/H78-2/H78-3 pinned in hook-verdicts.py (H78-3
+  barrenness pinned per the #76/#77 convention that barrenness hooks are
+  adjudicated and pinned too). Inventory regenerated, coverage rc0,
+  anchor-check rc0, build rc0, series-index roster row appended, mirror
+  synced + gh-api verified. Project CLOSED, DoD MET.
+
+## Falsification hooks (pre-registered step-2; adjudicated step-2, pinned step-4)
+
+- H78-1 post-ingest asymmetry: SUPPORTED, 3.73/7 vs 0.07 derived counters changed post-ingest vs flat, t=10.67 (step-2, §4) - pinned
+- H78-2 proactive cadence: SUPPORTED, cadence never skips on flat corpus, 386 flat transitions (step-2, §4) - pinned
+- H78-3 barrenness vs #11/#6: NOT-BARREN on dynamics axis, grep-verified unclaimed (step-2, §4) - pinned

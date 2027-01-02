@@ -1162,3 +1162,22 @@ Addendum 2027-01-02 08:5x CET (memo #77 kandel-reductionism DRAFT->FINAL):
   verdicts coverage 263/263 COMPLETE, anchor-check OK 0 drift, probe
   state/probes/h77-step3.py rc0, artifact state/memo77-step3-2027-01-02.json;
   index roster row present (this line); mirror sync next. Project CLOSED.
+
+Addendum 2027-01-02 09:5x CET (memo #78 replay-scheduling DRAFT->FINAL):
+- 2027-01-02: replay-scheduling-2027-01-02.md — memo #78 (FINAL, menu-d,
+  memo78-replay-scheduling): replay is SCHEDULED, not random — the falsifiable
+  core of the replay analogy is the TIMING axis (post-experience asymmetry,
+  cadence, compression), not the mapping axis memo #11 already claims.
+  H78-1 SUPPORTED (post-ingest builds shift 3.73/7 derived counters vs flat
+  0.07, n=11/386, t=10.67 ~55x; weekend-gap outlier caveat in sec-5);
+  H78-2 SUPPORTED (cadence never skips on flat corpus — 386 flat transitions,
+  digest streak 0 including flat days — Gupta 2010 endogenous-scheduling
+  analog intact); H78-3 NOT-BARREN on the dynamics axis (grep-verified:
+  Skaggs/Nadasdy/time-compression zero hits; lone 'asymmetric' hit is
+  recoverability-direction). Sec-5 over-claim guard: #11 overlap stated
+  honestly (#11 says replay happens here, #78 says when and how often),
+  compression axis parked, mechanism-vs-outcome caveat inherited from #77.
+  Inventory 263->266, verdicts coverage 266/266 COMPLETE, anchor-check OK
+  0 drift, probe state/probes/h78-step2.py rc0, artifacts
+  state/memo78-step{1,2}-2027-01-02.json; index roster row present (this
+  line); mirror sync next. Project CLOSED.

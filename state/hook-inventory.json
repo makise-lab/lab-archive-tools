@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-02T07:47:14Z",
+ "generated": "2027-01-02T08:46:38Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 263,
+ "total": 266,
  "sections": 17,
  "inline": 63,
  "fired_heuristic": 32,
@@ -1391,6 +1391,27 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook: if a future verdict-table edit drops the entry-id prefix"
+  },
+  {
+   "file": "replay-scheduling-2027-01-02.md",
+   "line": 100,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H78-1 post-ingest asymmetry: SUPPORTED, 3.73/7 vs 0.07 derived counters changed post-ingest vs flat, t=10.67 (step-2, §4) - pinned"
+  },
+  {
+   "file": "replay-scheduling-2027-01-02.md",
+   "line": 101,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H78-2 proactive cadence: SUPPORTED, cadence never skips on flat corpus, 386 flat transitions (step-2, §4) - pinned"
+  },
+  {
+   "file": "replay-scheduling-2027-01-02.md",
+   "line": 102,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H78-3 barrenness vs #11/#6: NOT-BARREN on dynamics axis, grep-verified unclaimed (step-2, §4) - pinned"
   },
   {
    "file": "replication-gap-memo-2026-12-30.md",
