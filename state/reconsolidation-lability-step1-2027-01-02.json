@@ -1,0 +1,35 @@
+{
+  "project": "reconsolidation-lability-memo",
+  "step": 1,
+  "ts": "2027-01-02 03:0x CET",
+  "memo_candidate": 76,
+  "theme": "Reconsolidation (Nader) as falsification structure for the lab's read-only-record assumption",
+  "sources_pinned": [
+    {
+      "id": "S1",
+      "cite": "Nader K, Schafe GE, LeDoux JE (2000) Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. Nature 406:722-726. doi:10.1038/35021052",
+      "pinned_snippet": "consolidated fear memories, when reactivated during retrieval, return to a labile state in which infusion of anisomycin shortly after memory reactivation produces amnesia on later tests, regardless of whether reactivation was performed 1 or 14 days after conditioning. The same treatment ... in the absence of memory reactivation, left memory intact. ... delay of the infusion until six hours after memory reactivation produced no amnesia. ... These findings are not predicted by traditional theories of memory consolidation.",
+      "verified": "web_search snippet, nature.com/articles/35021052, 2027-01-02"
+    },
+    {
+      "id": "S2",
+      "cite": "Nader K, Schafe GE, LeDoux JE (2000) The labile nature of consolidation theory. Nat Rev Neurosci 1(3):216-219. doi:10.1038/35044580",
+      "pinned_snippet": "We argue that consolidation is not a one-time event, but instead is reiterated with subsequent activation of the memories.",
+      "verified": "web_search snippet, PubMed 11257912, 2027-01-02"
+    },
+    {
+      "id": "S3",
+      "cite": "Reconsolidation and the Dynamic Nature of Memory. Cold Spring Harb Perspect Biol 7(10):a021782 (review).",
+      "pinned_snippet": "reactivation of a consolidated memory returns it again to a labile state from which the memory has to undergo stabilization (i.e., reconsolidate) over time; reactivation of stabilized L-LTP returns its substrate to a labile state; recently acquired memory mediated by consolidation mechanisms within a time window of ~5 h.",
+      "verified": "web_search snippet, cshperspectives.cshlp.org/content/7/10/a021782.full, 2027-01-02"
+    }
+  ],
+  "lab_mapping": "The lab operates on a read-only assumption: citing/reading a record does not change it (append-only ethos, citation extracts values FROM source). Nader's finding inverts this: retrieval is not read-only - reactivation makes the stored trace labile and it must be restabilized. Lab analog evidence already in-hand: swedish-recount recount moved memo#21 headlines (~31 -> 33 events, 40% -> 42.4%); memo29 hook-surface flip moved standing-gate coverage 1/6 -> 2/6; H60-2 re-derivation series; LATE-RECORD closes. The lab's records are reconsolidated by every re-derivation.",
+  "hypotheses_preregistered": {
+    "H76-1": "Retrieval-induced lability (lab analog): memos that were re-derived/recounted after publication show a higher rate of subsequent headline change than never-re-derived memos. Operationalization: re-derived cohort = {memo#21, memo#29, H60-2 series memos} vs the rest of the #61-75 series; measure headline-changing addenda per memo.",
+    "H76-2": "Window effect (lab analog): corrections cluster immediately after the retrieval event (same-day addenda), mirroring Nader's time-limited window (6 h delay -> no amnesia; ~5 h window in S3). Operationalization: distribution of addendum-lag from the triggering retrieval/recount event; predict same-day dominance.",
+    "H76-3": "Barrenness check vs #61-65 rubric: does the reconsolidation framing add beyond the already-published consolidation/economy memos (consolidation-bridge-memo, synthesis-consolidation-memory-economy, replication-gap-memo)? Risk is REAL: retrieval-lability overlaps readout-cessation and replication-gap territory; adjudicate honestly, memo may close NOT-BARREN-with-caveat or BARREN."
+  },
+  "pre_registration_note": "H76-3 adjudicated BEFORE the H76-1/2 probes are run, to avoid motivated reasoning on the barrenness axis.",
+  "next_step": "step-2: run H76-1 cohort comparison + H76-2 lag distribution from notebook/proposals (append-only, read-only probes)"
+}
