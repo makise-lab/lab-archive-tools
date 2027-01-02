@@ -1,0 +1,52 @@
+{
+ "project": "phantom-limb-memo",
+ "memo_candidate": 84,
+ "menu": "d x b",
+ "seeded_at": "2027-01-02T15:0x:00+01:00",
+ "goal": "Memo #84: phantom limbs (Ramachandran remapping hypothesis + mirror-box therapy) as falsification frame for the lab's phantom-lane class - backlog/registry entries that represent vanished work persist as live-looking representations until an instrument forces them to match reality.",
+ "sources": [
+  {
+   "id": "S1",
+   "cite": "Ramachandran VS, Hirstein W. The perception of phantom limbs. The D. O. Hebb lecture. Brain 1998;121(9):1603-1630. doi:10.1093/brain/121.9.1603",
+   "pin_level": "abstract",
+   "key_claim": "cortical topography changes after deafferentation relate systematically to phantom phenomenology; phantom induced in normals via mirrors; brain constructs body image"
+  },
+  {
+   "id": "S2",
+   "cite": "Ramachandran VS, Rogers-Ramachandran D. Phantom limbs and neural plasticity. Arch Neurol 2000;57(3):317-320. doi:10.1001/archneur.57.3.317",
+   "pin_level": "abstract",
+   "key_claim": "remapping hypothesis: referred sensations emerge as direct consequence of topography changes after deafferentation (face input activates hand area)"
+  }
+ ],
+ "mapping": {
+  "deafferentation": "project dies / lane goes stale -> its record slot persists with no live work behind it",
+  "phantom": "phantom-lane class: backlog entry, --open sidecar entry, or CLOSED-carried stamp representing vanished or misattributed work (backlog-reconciliation 12-22, projects-staleness 12-22, sidecar-open-audit 12-30 all document this class)",
+  "remapping": "adjacent lanes invade the dead slot's attention/share - re-seed risk, phantom-CLOSED drift (the 12-22 staleness doc: closed stamps carried into live lists)",
+  "mirror_box": "feedback instrument forcing representation to match reality: backlog-audit stamps, sidecar-open-audit, phantom-lane guard, notebook-completeness self-check"
+ },
+ "hypotheses_pre_registered": {
+  "H84-1": "The phantom-lane class is measurable in the lab record (entries representing vanished work exist in non-trivial counts). Falsifier: 0 such entries across backlog/sidecar/registry surfaces.",
+  "H84-2": "Remapping analogy holds: documented cases where a dead slot's representation was re-inhabited or drifted (phantom-active/phantom-CLOSED classes). Falsifier: no documented invasion event, or all explained by pure writer error with no slot-persistence mechanism.",
+  "H84-3": "Barrenness: phantom-limb neuroscience axis unclaimed in proposals. Falsifier: >=1 proposal already uses remapping/mirror-box/deafferentation frame."
+ },
+ "barrenness_census_step1": {
+  "terms": {
+   "phantom": 2,
+   "remapping": 0,
+   "mirror-box": 0,
+   "deafferentation": 0,
+   "cortical-reorganization": 0,
+   "body-image": 0
+  },
+  "phantom_hits_context": "both proposal hits (backlog-reconciliation-2026-12-22, projects-staleness-2026-12-22) use 'phantom' in the LANE sense (phantom-lane/phantom-active), not the limb-neuroscience sense - adjacent-lane occupancy disclosed; the neuroscience frame itself (S1/S2 vocabulary) is 0/5 unclaimed",
+  "verdict": "AXIS-UNCLAIMED (disclosed adjacency)"
+ },
+ "sec5_guards_predrafted": [
+  "analogy risk: cortical map remapping is physiological, lab phantom-lane is a record-keeping phenomenon - mapping is structural not mechanistic",
+  "#77 mechanism-vs-outcome adjacency; #79 self-ref circularity (memo contributes to its own census)",
+  "S1/S2 pinned abstract-level only; full-text verification deferred to step-2",
+  "Ramachandran popular-science reputation: keep claims to the two peer-reviewed papers, no pop-sci extensions"
+ ],
+ "next_step": "step-2: full-text verify S1/S2 (web-fence), H84-1 probe (count phantom-lane entries across backlog/sidecar/registry surfaces), H84-2 evidence table from the three documented 12-22/12-30 audits",
+ "definition_of_done": "memo#84 FINAL in proposals/, H84-1/2/3 pinned in hook-verdicts.py, inventory+gap-gate rc0, anchor-check OK, build rc0, index addendum, mirror gh-api verified."
+}

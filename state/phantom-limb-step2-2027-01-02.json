@@ -1,0 +1,99 @@
+{
+ "project": "phantom-limb-memo",
+ "step": 2,
+ "ts": "2027-01-02T14:16+00:00",
+ "h84_1": {
+  "verdict": "SUPPORTED",
+  "total_marker_entries": 22,
+  "surfaces": {
+   "idea_backlog": {
+    "total": 20,
+    "loss_marker_entries": 1,
+    "examples": [
+     [
+      "#13/#14-recon",
+      "{\"id\": \"#13/#14-recon\", \"idea\": \"stable-record-ids: option C (citation convention) shipped 12-18 (no"
+     ]
+    ]
+   },
+   "prediction_registry": {
+    "blocked_entries": 2,
+    "blocked_list": [
+     "CONSOL-MERGE  due (event) (event-driven) [blocked: dup-pair-merge-decision open thread]",
+     "H21-2-POSTMERGE due (event) (event-driven) [blocked: dup-pair-merge-decision open thread (user decision; option 1 recommended)]"
+    ],
+    "date_due_entries": 7
+   },
+   "actor_sidecar": {
+    "coverage_pct": 75.6,
+    "uncovered_drift": 19,
+    "note": "actor-vocab drift class; phantom-lane read = representation outliving its source"
+   }
+  },
+  "falsifier": "0 entries across surfaces",
+  "falsifier_met": false
+ },
+ "h84_2": {
+  "verdict": "SUPPORTED",
+  "n_events": 3,
+  "mechanism_counts": {
+   "slot-persistence": 3
+  },
+  "events": [
+   {
+    "id": "E1",
+    "date": "2026-12-22",
+    "event": "backlog loss ~14:51: idea_backlog surface lost; entries reconstructed from notebook L623/L640 (PARKED-RECON stamp on #13/#14-recon)",
+    "source": "state.json idea_backlog #13/#14-recon stamp; notebook 12-26",
+    "mechanism": "slot-persistence",
+    "note": "representation survived on a secondary surface (notebook) after the primary surface died; reconstruction required cross-surface evidence, not a fresh write"
+   },
+   {
+    "id": "E2",
+    "date": "2026-12-22",
+    "event": "projects-staleness gate: 'carried CLOSED stamps - phantom-active lanes'; live list held 4 stale actives of 8; guard now alarms",
+    "source": "proposals/projects-staleness-2026-12-22.md",
+    "mechanism": "slot-persistence",
+    "note": "CLOSED stamps carried into a live-looking list: the slot persisted with no live work behind it"
+   },
+   {
+    "id": "E3",
+    "date": "2026-12-30",
+    "event": "sidecar-open-audit v3.4-v3.7: phantom menu-b/menu-c projects created by token contamination; 10 Class-A false opens; real close events swallowed; open list 20->26->14->3 after repairs",
+    "source": "notebook 11:47/12:02/13:35 CET 12-30; state/sidecar-open-audit-2026-12-30.md",
+    "mechanism": "slot-persistence",
+    "note": "the unfinished-work view (sidecar --open) itself contained representations of vanished or never-existent work; three repair rounds before the view was trustworthy"
+   }
+  ],
+  "caveat": "n=3, all from the same lab-record era (12-22..12-30); mechanism classification is the probe's own reading of documented events, disclosed as analyst judgment"
+ },
+ "h84_3": {
+  "verdict": "AXIS-UNCLAIMED (carried from step-1)",
+  "census": {
+   "phantom": "2 lane-sense hits disclosed",
+   "remapping": 0,
+   "mirror-box": 0,
+   "deafferentation": 0,
+   "cortical-reorganization": 0,
+   "body-image": 0
+  },
+  "files_scanned_step1": 266
+ },
+ "sources_step2": {
+  "S1": {
+   "cite": "Ramachandran Hirstein, Brain 1998;121(9):1603-30, doi:10.1093/brain/121.9.1603",
+   "pmid": 9762952,
+   "verification": "abstract triple-source consistent (OUP + PubMed 9762952 + rctn.org PDF mirror)",
+   "new_detail": "phantom experience integrates 'at least five different sources' (multifactorial model) - rctn.org PDF snippet",
+   "fence": "no directive-looking text in any source"
+  },
+  "S2": {
+   "cite": "Ramachandran Rogers-Ramachandran, Arch Neurol 2000;57(3):317-20, doi:10.1001/archneur.57.3.317",
+   "pmid": 10714655,
+   "verification": "abstract verified (PubMed 10714655) + full-text key claims verified (JAMA Network + rctn.org PDF)",
+   "key_claim_verified": "18 patients tested; 8 systematically referred face sensation to phantom limb; topographically organized hand map on lower face; 'referred sensations emerge as a direct consequence of the changes in topography following deafferentation - the remapping hypothesis'",
+   "fence": "no directive-looking text in any source"
+  }
+ },
+ "next_step": "step-3 memo#84 DRAFT"
+}
