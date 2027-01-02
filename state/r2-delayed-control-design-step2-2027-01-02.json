@@ -1,0 +1,74 @@
+{
+ "project": "r2-delayed-control-design",
+ "step": "step-2-target-selection-preregistration",
+ "ts": "2027-01-02 04:5x CET",
+ "window": {
+  "W1_open": "2027-01-02 04:45 CET",
+  "W1_close": "2027-01-30 04:45 CET",
+  "extension_W2": "2027-02-15 if n < 10 at W1 close (ecological: addendum base rate 2.7% from r1 step-2; n>=10 support requires window extension per known_limits)",
+  "delta_rule": "per instance: append lands at tick T; regeneration must span >=24h AND >=1 gated build (lab-archive-build.timer hourly) before outcome read; no same-tick manual verdict refresh (that was H76-2's tautology)"
+ },
+ "t_candidate_pool": [
+  {
+   "id": "T1",
+   "memo": 31,
+   "surface": "r1-inversion-recheck / pipe-in-what class",
+   "natural_event": "R1C-RECHECK dated 2027-01-04 (registry entry, automated classification of alarm-ledger.jsonl rows post-2026-12-28T13:16Z)",
+   "evidence_form": "recheck outcome recorded as addendum on memo#31 surface (either result is evidence about the structural-convention claim)",
+   "expected_instances": 1
+  },
+  {
+   "id": "T2",
+   "memo": 73,
+   "surface": "ebbinghaus-savings-decay sec-8",
+   "natural_event": "H73-3 standing re-verification residual, first non-holiday growth day >= 2027-01-02 (notebook 01-01 12:18)",
+   "evidence_form": "post-gate candidate re-verification result -> memo#73 addendum",
+   "expected_instances": "0-1"
+  },
+  {
+   "id": "T3",
+   "memo": 74,
+   "surface": "spacing-effect-lit sec-7",
+   "natural_event": "H74-2 outcome axis supplied if T2 fires (derivative of T2; count axis already supplied 01-01, outcome axis pending)",
+   "evidence_form": "memo#74 section-7 outcome-axis line",
+   "expected_instances": "0-1 (gated on T2)"
+  },
+  {
+   "id": "T4-ext",
+   "memo": "hook-lifecycle shape taxonomy (backlog #62 / S2 MONITOR)",
+   "natural_event": "HOOK-AGING registry entry dated 2027-01-20",
+   "expected_instances": "1 (W2 only)"
+  }
+ ],
+ "c_candidate_pool": [
+  {
+   "id": "C1",
+   "memo": 56,
+   "rationale": "stable; cited by r2 artifacts and future project refs; mention-only index/cross-ref lines are the natural pseudo-addendum form (no new evidence)"
+  },
+  {
+   "id": "C2",
+   "memo": 29,
+   "rationale": "stable gate-stack memo; mentions occur naturally from other projects' artifacts"
+  },
+  {
+   "id": "C3",
+   "memo": "67/75",
+   "rationale": "recent FINALs, stable; mention-only when cited in series-index updates"
+  }
+ ],
+ "assignment_rule_frozen": [
+  "R1: every natural append event inside the window is classified by the FROZEN r1 step-2 taxonomy (EXECUTION = append event with target+content vs MENTION). EXECUTION carrying new evidence -> T instance; MENTION-only -> C instance. Evidence-bearingness is the manipulation, not the outcome; arm assignment never reads outcomes.",
+  "R2: no fabricated evidence to fill the test (step-1 ecological constraint). If no natural T event occurs in W1, T-arm n stays 0-1 and the verdict is UNDER-POWERED per the H76-1 power rule; W2 extension recorded, not manufactured.",
+  "R3: pairing - a T instance pairs with C instances from the same event batch where one exists; unpaired instances still count toward their arm's n (delta windows matched by calendar time, not by batch).",
+  "R4: outcome = artifact/verdict change on the target memo's derived surface (hook-verdicts entries, coverage, project state artifacts) at regeneration, diffed against the corpus-growth baseline = change rate on memos that received NO append event in the same window (bin/corpus-baseline-rederive.py available for the baseline machinery).",
+  "R5: T ~= C (no differential drift) falsifies H76-2R dynamics claim; T > C with n>=10 and delta>=1 gated build supports it; n<10 -> UNDER-POWERED frozen."
+ ],
+ "known_limits_carried": [
+  "corpus grows in both arms during delta; C is the correction, not absence-of-growth (step-1 limit, unchanged)",
+  "addendum events rare (2.7% conclusion-moving base rate); n>=10 may need W2 or beyond",
+  "regeneration mechanical; WHICH changes matter is adjudicated by R4 rule against baseline, pre-committed here"
+ ],
+ "memo_artifact_map_note": "memo# -> derived-surface map: hook-verdicts.py pins (H-numbers per memo), hook-verdicts.json coverage, per-project state artifacts. T1->memo#31 pins via r1-inversion-recheck state; T2/T3->H73-3/H74-2 pins at hook-verdicts.py :61/:69/:75 and :75/:80; C pool pins stable at #56/:19-#, #29, #67, #75/:82-84.",
+ "next_step": "step-3 execution window: observe natural events W1 (01-02..01-30), execute R1C-RECHECK 01-04 as T1 instance when due, record append events per assignment rule, regenerate+diff at delta"
+}
