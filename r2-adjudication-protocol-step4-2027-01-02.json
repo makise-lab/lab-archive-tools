@@ -1,0 +1,28 @@
+{
+ "project": "r2-delayed-control-design",
+ "step": "step-4-adjudication-protocol-preregistration",
+ "ts": "2027-01-02 05:2x CET",
+ "freeze_note": "Frozen BEFORE any T-arm outcome read (first natural event T1 R1C-RECHECK dated 2027-01-04). Any post-freeze change must be logged as a dated AMENDMENT line in the notebook; silent edits violate the pre-registration.",
+ "per_instance_read_procedure": [
+  "1. Instance recorded by r2-window-monitor.py (frozen r1 taxonomy: EXECUTION-with-evidence -> T, MENTION -> C).",
+  "2. Delta-readiness: >=24h AND >=1 gated build after the append lands (build-history.jsonl); no same-tick verdict refresh.",
+  "3. At delta-readiness run bin/corpus-baseline-rederive.py; outcome metric = count of derived-surface changes on the instance target vs the window-start baseline (hook-verdicts sha + coverage count in r2-window-baseline-2027-01-02.json; for T targets lacking a per-target snapshot, the window-start global values ARE the baseline - no retro-fabrication, deviations logged).",
+  "4. Direction recorded separately: coverage +/-, verdict flips, heading-changes (r1 step-2 subclass).",
+  "5. Per-instance result -> one notebook line + update to this project's state artifact."
+ ],
+ "decision_rules_frozen": [
+  "D1 SUPPORTED: every resolved T instance shows >=1 derived-surface change AND every C instance shows 0 changes beyond the no-append baseline rate.",
+  "D2 FALSIFIED: T instances show no change beyond the baseline rate (T~=C), or C instances change at the same rate as T.",
+  "D3 INCONCLUSIVE: mixed profiles (some T change, some C change); recorded as-is, no forced resolution.",
+  "D4 UNDER-POWERED: n<10 resolved instances at W1 close (2027-01-30) -> extend W2 to 2027-02-15 per step-2 rule; if still n<10 at W2 close -> final verdict UNDER-POWERED (per H76-1 power rule), claim stays un-adjudicated, NOT quietly dropped.",
+  "D5 Small-n honesty: with expected n<=5 the verdict wording must carry the n explicitly (e.g. 'SUPPORTED n=3/3' or 'FALSIFIED n=1/1 vs C 0/4'); no verdict without stated n.",
+  "D6 Anti-motivated-reasoning: arm assignment already frozen (step-2 R1-R3); outcome read never re-classifies an instance."
+ ],
+ "adjudication_timing": {
+  "per_instance": "at each delta-ready moment (notebook line, same day)",
+  "interim": "W1 close 2027-01-30: record n per arm, decide W2 extension",
+  "final": "W1 or W2 close: verdict recorded per D1-D5; hook-verdicts pin flip ONLY if a status changes; memo#56 sec-6 addendum updated with verdict; mirror sync."
+ },
+ "definition_of_done": "Verdict (SUPPORTED/FALSIFIED/INCONCLUSIVE/UNDER-POWERED) recorded with explicit n at window close; memo#56 sec-6 addendum carries the verdict; hook-verdicts pinned if any status flipped; mirror gh-api verified; project closed.",
+ "next_step": "observation mode: r2-window-monitor.py at/after T1 (01-04) and at each delta-ready; step-4 protocol frozen, no further build work until first instance."
+}
