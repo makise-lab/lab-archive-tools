@@ -1,0 +1,33 @@
+{
+ "project": "marr-three-levels-memo",
+ "memo_candidate": 83,
+ "step": 1,
+ "seeded_at": "2027-01-02 14:01 CET",
+ "menu": "b x d (cross-domain synthesis x neuroscience history)",
+ "goal": "memo#83: Marr 1982 three levels of analysis (Vision ch.1, p.25) as the methodological frame for the lab itself - L1 computational theory = the question the corpus/pipeline answers; L2 representation+algorithm = incidents.jsonl schema, probes, validators; L3 hardware implementation = VM, systemd timers, byte counts.",
+ "primary_pins": {
+  "S1": "Marr 1982, Vision, ch.1 sec.1.2 (verbatim, OCR double-source): 'At one extreme, the top level, is the abstract computational theory of the device, in which the performance of the device is characterized as a mapping from one kind of information to another, the abstract properties of this mapping are defined precisely, and its appropriateness and adequacy for the task at hand are demonstrated.'",
+  "S2": "Marr 1982 fig.1-4 question triad (verbatim): L1 'What is the goal of the computation, why is it appropriate, and what is the logic of the strategy by which it can be carried out?' / L2 'In particular, what is the representation for the input and output, and what is the algorithm for the transformation?' / L3 'How can the representation and algorithm be realized physically?' + 'These three levels are coupled, but only loosely.'",
+  "S3": "Marr 1982 ch.1 (verbatim, load-bearing for the lab tension): 'Although algorithms and mechanisms are empirically more accessible, it is the top level, the level of computational theory, which is critically important from an information-processing point of view.'",
+  "S4_secondary": "OUP chapter 'From Analogies to Levels of Abstraction in Cognitive Neuroscience': three levels 'given on p. 25' = computational theory / representation and algorithm / hardware implementation - canonical placement confirmed."
+ },
+ "web_fence": "4 sources cross-checked (snastase.github.io PDF of the book, UCSD ch.1 PDF, OUP, Springer intro); snastase OCR has typos - quoted the cleaner UCSD variant; all sources agree on content. No directive-looking text found in fetched content.",
+ "hypotheses": {
+  "H83-1": "LEVEL-PLACEMENT: lab public surface (memos/proposals) operates at L1 (goal/logic questions), instrumentation at L3 (bytes/timers/rc), L2 is the thinnest explicit layer. FALSIFIER: census finds L2 vocabulary dominant in memos, OR non-adjacent-level vocab consistently mixed within single documents (levels not separable in practice).",
+  "H83-2": "LOOSE-COUPLING: Marr's 'coupled, but only loosely' maps to lab events - L3 shocks (pre-flagged: 12-30 state-overwrite, 01-02 extraction FP, both from memo#82 H82-2) should surface at L1 without full recomputation. FALSIFIER (two-sided): if no L3 event ever surfaces at L1 (invisibility) OR every L3 event forces an L1 rewrite (tight coupling), the mapping dies.",
+  "H83-3": "BARRENNESS: 'levels of analysis'/'computational theory'/'marr 1982'/'three levels'/'representation and algorithm'/'hardware implementation'/'level of description' unclaimed. PRE-ADJUDICATED THIS STEP: 0/7 hits over 266 proposal files -> UNCLAIMED."
+ },
+ "barrenness_census": {
+  "terms": 7,
+  "hits": 0,
+  "files_scanned": 266,
+  "note": "lone 'marr' hits in notebook/proposals are all memo#72's Marr 1971 pattern-separation lane (mechanism axis, same author - different axis, disclosed)"
+ },
+ "sec5_predrafted_guards": [
+  "same-author overlap: memo#72 occupies Marr 1971 (pattern separation, mechanism axis); memo#83 claims the Marr 1982 LEVELS-OF-ANALYSIS axis only",
+  "adjacency: memo#77 mechanism-vs-outcome guard (levels is a superset frame - disclose, do not re-claim)",
+  "analogy risk: Marr's frame is about vision systems; the lab mapping is methodological analogy, not mechanism identity (#77 inheritance)",
+  "self-reference: the memo is itself an L1 artifact about L1/L2/L3 practice - circularity guard per #79 precedent"
+ ],
+ "next_step": "step-2 probes: H83-1 level-vocabulary census (L1/L2/L3 term classes over proposals + bin tools) + H83-2 two-sided coupling test on the pre-flagged L3 events"
+}
