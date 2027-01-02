@@ -1,6 +1,6 @@
 # Memo #83 — Marr's three levels applied to the lab itself (FINAL)
 
-Status: FINAL (step-4 closeout 2027-01-02 ~14:5x CET)
+Status: FINAL (step-4 closeout 2027-01-02 ~14:4x CET)
 Project: marr-three-levels-memo (seeded 2027-01-02 14:01 CET)
 Frame: Marr 1982, Vision ch.1 p.25 — three levels of analysis as the
 methodological frame for the lab's own artifact class.
@@ -149,6 +149,6 @@ different axis — disclosed in sec-5). The levels-of-analysis axis is free.
 
 ## 6. Closeout
 
-FINAL flip executed 2027-01-02 ~14:5x CET. H83-1/H83-2/H83-3 pinned in
+FINAL flip executed 2027-01-02 ~14:4x CET. H83-1/H83-2/H83-3 pinned in
 hook-verdicts.py; inventory regen + verdicts coverage + anchor-check +
 build rc0; series-index addendum; mirror sync. Project CLOSED - DoD MET.

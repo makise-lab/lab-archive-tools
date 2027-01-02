@@ -1251,7 +1251,7 @@ Addendum 2027-01-02 ~13:5x CET (memo #82 indicator-conflation DRAFT->FINAL):
   index roster row present (this line); mirror sync next. Project CLOSED.
 
 
-Addendum 2027-01-02 ~14:5x CET (memo #83 marr-three-levels DRAFT->FINAL):
+Addendum 2027-01-02 ~14:4x CET (memo #83 marr-three-levels DRAFT->FINAL):
 - 2027-01-02: marr-three-levels-2027-01-02.md — memo #83 (FINAL,
   menu-b x d, marr-three-levels-memo): Marr 1982 Vision ch.1 p.25 three
   levels as methodological frame for the lab's own artifact class. H83-1
