@@ -1,0 +1,80 @@
+{
+ "tool": "r2-adjudicate.py",
+ "step": "step-4b pre-read executor",
+ "ts": "2027-01-02 05:01",
+ "cases": [
+  {
+   "case": "D1 supported 3T/2C clean",
+   "expected": "SUPPORTED",
+   "got": "SUPPORTED",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "SUPPORTED n=3/3 T changed, C 2/2 silent"
+  },
+  {
+   "case": "D2 falsified T silent",
+   "expected": "FALSIFIED",
+   "got": "FALSIFIED",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "FALSIFIED n=0/1 T changed beyond baseline (T~=C)"
+  },
+  {
+   "case": "D2 falsified C matches T rate",
+   "expected": "FALSIFIED",
+   "got": "FALSIFIED",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "FALSIFIED n=C 1/1 changed at T rate 1/1"
+  },
+  {
+   "case": "D3 mixed profile",
+   "expected": "INCONCLUSIVE",
+   "got": "INCONCLUSIVE",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "INCONCLUSIVE n=1/2 T changed, n=1/2 C changed (mixed)"
+  },
+  {
+   "case": "D4 under-powered at W1 close",
+   "expected": "UNDER-POWERED",
+   "got": "UNDER-POWERED",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "UNDER-POWERED n=2 (<10) at window close; extend W2 to 2027-02-15 04:45; if still n<10 at W2 close, final UNDER-POWERED - claim stays un-adjudicated, not dropped"
+  },
+  {
+   "case": "D4 not applied mid-window (n<10 ok)",
+   "expected": "SUPPORTED",
+   "got": "SUPPORTED",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "SUPPORTED n=1/1 T changed, C 1/1 silent"
+  },
+  {
+   "case": "D6 unknown arm raises",
+   "expected": "ERROR",
+   "got": "ERROR",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": ""
+  },
+  {
+   "case": "empty ledger",
+   "expected": "NO-INSTANCES",
+   "got": "NO-INSTANCES",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "no resolved instances yet (n=0)"
+  },
+  {
+   "case": "unresolved excluded, D5 n in wording",
+   "expected": "SUPPORTED",
+   "got": "SUPPORTED",
+   "pass": true,
+   "d5_n_present": true,
+   "wording": "SUPPORTED n=1/1 T changed, C 0/0 silent"
+  }
+ ],
+ "all_pass": true
+}
