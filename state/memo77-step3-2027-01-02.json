@@ -1,0 +1,52 @@
+{
+ "ts": "2027-01-02T08:5x CET",
+ "probe": "h77-step3",
+ "h77_1": {
+  "class_nonempty": true,
+  "instances": [
+   {
+    "instance": "hook anchors verify LINE EXISTENCE of a pinned claim, not the truth of the anchored claim",
+    "evidence": "hook-verdicts.py checks file:line presence + status; a SUPPORTED/PENDING verdict carries no corpus-truth measurement",
+    "verification": "tool source: bin/hook-verdicts.py"
+   },
+   {
+    "instance": "growth-day-trigger was prose-only (memo#73 H73-3 residual + r2 T2 waited on it) until bin/growth-day-trigger.py shipped 2027-01-02 05:34",
+    "evidence": "notebook 2027-01-02 05:34 line: \"a gated trigger with no detector depends on a tick reading prose\"",
+    "verification": "lab-notebook.md"
+   },
+   {
+    "instance": "r2-delayed-control-design project exists precisely because the outcome tier (corpus truth) was rarely measured directly",
+    "evidence": "state.json active_projects r2-delayed-control-design; memo#76 reconsolidation residual",
+    "verification": "state.json"
+   }
+  ],
+  "verdict": "SUPPORTED (speculative-extrapolation class NON-EMPTY)"
+ },
+ "h77_2": {
+  "total": 260,
+  "classification": {
+   "mechanism": 113,
+   "outcome": 74,
+   "ambiguous": 73
+  },
+  "mechanism_majority": true,
+  "verdict": "SUPPORTED (majority mechanism-class, minority outcome-class)",
+  "note": "keyword classifier (dominant-class scoring); heuristic, not semantic. Ambiguous bucket reported honestly; prediction tested on majority share.",
+  "sample_outcome_keys": [
+   "actor-vocab-drift-2026-12-26.md:70",
+   "actor-vocab-drift-2026-12-26.md:74",
+   "adult-neurogenesis-controversy-2026-12-31.md:119",
+   "adult-neurogenesis-controversy-2026-12-31.md:129",
+   "ai-role-census-2026-12-29.md:40",
+   "ai-role-census-2026-12-29.md:41",
+   "arrival-latency-2026-12-29.md:41",
+   "baltic-ci-comparison-2026-12-21.md:132"
+  ]
+ },
+ "h77_3": {
+  "counterexample_found": true,
+  "instance": "memo#75 H75-1: identity-fragility (label-reified class) held for the pinned slice, but dup-ambiguity proxy INVERTED under strict re-derivation on the full class -> NOT-SUPPORTED",
+  "evidence_line": "H75-1's INVERSION (label-reified class dup membership 28.0% pinned / 30.6% strict",
+  "verdict": "SUPPORTED (>=1 class-boundary counterexample)"
+ }
+}

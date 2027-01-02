@@ -958,6 +958,19 @@ VERDICTS = {
         status="FIRED", live=False,
         condition="H75-3: BARRENESS - if the memo#65 Q1-Q4 rubric already implies both H75-1 and H75-2 results, memo#75 is decorative and retires per the quartet-consolidation convention.",
         note="NOT-BARREN 2027-01-01 16:0x CET, adjudicated step-3 and pinned with memo #75 FINAL: H75-1 inversion not implied by Q1-Q4 (Q1 governs merge loss-shape, not queue-membership asymmetry by attribution channel); H75-2 overlaps Q4 in kind but not content (Q4 = verdict invariance under re-normalized axis; H75-2 = defect invisible in-band, detection-mechanism claim refining Q3/Q4). Memo retained; Q4 overlap stated honestly in memo sec-5. Resolved.",),
+    # --- kandel-reductionism (memo #77, 2027-01-02) ---
+    "kandel-reductionism-2027-01-02.md:109": dict(
+        status="FIRED", live=False,
+        condition="H77-1: speculative-extrapolation class census over the live gate stack - classify pinned claims/gate verdicts mechanism- vs outcome-verifying; census claims of form 'gate X guarantees outcome Y' where Y has no direct measurement artifact. FALSIFIED if every gated claim has a direct outcome-measurement artifact.",
+        note="SUPPORTED 2027-01-02 08:5x CET, adjudicated step-3 and pinned with memo #77 FINAL: class NON-EMPTY - 3 grep-verified instances (hook anchors verify line existence not claim truth; growth-day-trigger prose-only until 2027-01-02 05:34 instrument shipped; r2-delayed-control project exists because outcome tier was rarely measured directly). Sec-5 over-claim guard applied: measurement-asymmetry finding, not futility verdict. Probe state/probes/h77-step3.py rc0; artifact state/memo77-step3-2027-01-02.json. Resolved.",),
+    "kandel-reductionism-2027-01-02.md:110": dict(
+        status="FIRED", live=False,
+        condition="H77-2: mechanism-verified/outcome-untested rate over hook-verdicts.json - classify each hook verdict mechanism-class or outcome-class. PREDICTION: majority mechanism-class, minority outcome-class. FALSIFIED if the majority already verifies corpus-truth outcomes.",
+        note="SUPPORTED 2027-01-02 08:5x CET, adjudicated step-3 and pinned with memo #77 FINAL: keyword classifier (dominant-class scoring, honest heuristic) over n=260 gives mechanism 113 / outcome 74 / ambiguous 73 - mechanism-majority confirmed, falsifier did not fire; ambiguous bucket reported not hidden. Probe state/probes/h77-step3.py rc0; artifact state/memo77-step3-2027-01-02.json. Resolved.",),
+    "kandel-reductionism-2027-01-02.md:111": dict(
+        status="FIRED", live=False,
+        condition="H77-3: conservation-extrapolation audit - inventory lab claims of the form 'what holds for one class holds for all'. PREDICTION: at least one class-boundary counterexample exists. FALSIFIED if none found.",
+        note="SUPPORTED 2027-01-02 08:5x CET, adjudicated step-3 and pinned with memo #77 FINAL: counterexample grep-verified verbatim from memo #75 - H75-1 identity-fragility held for the pinned slice, dup-ambiguity proxy INVERTED under strict re-derivation on the full class (28.0% pinned / 30.6% strict). The M4 conservation-extrapolation failure mode in live record. Probe state/probes/h77-step3.py rc0; artifact state/memo77-step3-2027-01-02.json. Resolved.",),
     # --- reconsolidation-lability (memo#76 candidate FOLDED into memo#56 addendum, 2027-01-02) ---
     "consolidation-bridge-memo-2026-12-30.md:160": dict(
         status="FIRED", live=False,

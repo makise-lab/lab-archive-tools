@@ -1145,3 +1145,20 @@ Addendum 2027-01-01 16:1x CET (memo #75 split-brain-interpreter DRAFT->FINAL):
   rc0; pre-existing anchor PIN-DRIFT instrument-artifact-lineage:100 tolerated
   per the 15:04 adjudication (13:32 memo29 flip, not from this ship); index
   roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2027-01-02 08:5x CET (memo #77 kandel-reductionism DRAFT->FINAL):
+- 2027-01-02: kandel-reductionism-2027-01-02.md — memo #77 (FINAL, menu-d x b,
+  memo77-reductionism): Kandel's Aplysia program (1971-2000) as a falsification
+  structure for the lab mechanism-vs-outcome gap; H&K 1984 p381 "entirely
+  speculative" caveat is the load-bearing template citation. H77-1 SUPPORTED
+  (speculative-extrapolation class NON-EMPTY: 3 grep-verified instances — hooks
+  verify line existence not claim truth; growth-day-trigger prose-only until
+  05:34 instrument; r2 project exists because outcome tier rarely measured);
+  H77-2 SUPPORTED (mechanism-majority over n=260 hook verdicts: 113 mechanism /
+  74 outcome / 73 ambiguous, lexical classifier, ambiguous bucket reported);
+  H77-3 SUPPORTED (class-boundary counterexample memo#75 H75-1 inversion,
+  grep-verified verbatim). Sec-5 over-claim guard applied throughout:
+  measurement-asymmetry finding, not futility verdict. Inventory 260->263,
+  verdicts coverage 263/263 COMPLETE, anchor-check OK 0 drift, probe
+  state/probes/h77-step3.py rc0, artifact state/memo77-step3-2027-01-02.json;
+  index roster row present (this line); mirror sync next. Project CLOSED.

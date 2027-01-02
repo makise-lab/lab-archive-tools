@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-02T02:32:05Z",
+ "generated": "2027-01-02T07:47:14Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 260,
+ "total": 263,
  "sections": 17,
  "inline": 63,
  "fired_heuristic": 32,
@@ -887,6 +887,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "H19-3: If the user-gated class produces a user decision (vocab Option-C pin or\ndup-merge resolution) and the decision does NOT change any gate's enforcement\nverdict, the F3 taxonomy's user-decision-gated branch is hollow — those gaps\nwere procedural all along and belong in the procedural-vacuum remedy list."
+  },
+  {
+   "file": "kandel-reductionism-2027-01-02.md",
+   "line": 109,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H77-1 speculative-extrapolation census: SUPPORTED, class non-empty (step-3, §6) - pinned"
+  },
+  {
+   "file": "kandel-reductionism-2027-01-02.md",
+   "line": 110,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H77-2 mechanism/outcome rate over hook-verdicts: SUPPORTED, mechanism-majority 113/74/73 (step-3, §6) - pinned"
+  },
+  {
+   "file": "kandel-reductionism-2027-01-02.md",
+   "line": 111,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H77-3 class-boundary counterexample: SUPPORTED, memo#75 H75-1 inversion (step-3, §6) - pinned"
   },
   {
    "file": "kev-corpus-latency-2026-12-29.md",

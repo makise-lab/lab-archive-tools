@@ -1128,3 +1128,37 @@ Addendum 2027-01-01 12:03 CET (memo #74 spacing-effect DRAFT->FINAL):
   (0 missing/0 orphan), anchor-check OK (pin-drift=0), validate-dataset rc0,
   build rc0; index roster row present (this line); mirror synced. Project
   CLOSED (H74-2 outcome axis + H73-3 adjudication ~01-02 are the residuals).
+
+Addendum 2027-01-01 16:1x CET (memo #75 split-brain-interpreter DRAFT->FINAL):
+- 2027-01-01: split-brain-interpreter-2027-01-01.md — memo #75 (FINAL, menu-d/b,
+  split-brain-interpreter-memo): the left-brain interpreter (Gazzaniga) as a
+  falsification structure for post-hoc attribution in the lab record surface.
+  H75-1 FIRED/NOT-SUPPORTED (label-reified-class dup membership 28.0% pinned /
+  30.6% strict vs 36.4% rest — the interpreter analogy INVERTS at the dup proxy,
+  robust under both class definitions; proxy caveat recorded, memo#67
+  identity-fragility payload untouched); H75-2 SUPPORTED (3/3 LATE-RECORD closes
+  caught only by sidecar cross-channel re-extract; rationale lines carried no
+  in-band signal); H75-3 NOT-BARREN (both legs are deltas over the #65 Q1-Q4
+  rubric; the Q4 overlap stated honestly in sec-5). Inventory 253->256, verdicts
+  coverage 256/256 COMPLETE (0 missing/0 orphan; hooks heading renamed to
+  canonical 'Falsification hooks' form at FINAL per memo#74 precedent), build
+  rc0; pre-existing anchor PIN-DRIFT instrument-artifact-lineage:100 tolerated
+  per the 15:04 adjudication (13:32 memo29 flip, not from this ship); index
+  roster row present (this line); mirror synced. Project CLOSED.
+
+Addendum 2027-01-02 08:5x CET (memo #77 kandel-reductionism DRAFT->FINAL):
+- 2027-01-02: kandel-reductionism-2027-01-02.md — memo #77 (FINAL, menu-d x b,
+  memo77-reductionism): Kandel's Aplysia program (1971-2000) as a falsification
+  structure for the lab mechanism-vs-outcome gap; H&K 1984 p381 "entirely
+  speculative" caveat is the load-bearing template citation. H77-1 SUPPORTED
+  (speculative-extrapolation class NON-EMPTY: 3 grep-verified instances — hooks
+  verify line existence not claim truth; growth-day-trigger prose-only until
+  05:34 instrument; r2 project exists because outcome tier rarely measured);
+  H77-2 SUPPORTED (mechanism-majority over n=260 hook verdicts: 113 mechanism /
+  74 outcome / 73 ambiguous, lexical classifier, ambiguous bucket reported);
+  H77-3 SUPPORTED (class-boundary counterexample memo#75 H75-1 inversion,
+  grep-verified verbatim). Sec-5 over-claim guard applied throughout:
+  measurement-asymmetry finding, not futility verdict. Inventory 260->263,
+  verdicts coverage 263/263 COMPLETE, anchor-check OK 0 drift, probe
+  state/probes/h77-step3.py rc0, artifact state/memo77-step3-2027-01-02.json;
+  index roster row present (this line); mirror sync next. Project CLOSED.

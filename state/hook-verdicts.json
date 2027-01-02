@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-02T06:47:28Z",
+ "generated": "2027-01-02T07:47:49Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 260,
+ "total": 263,
  "counts_by_status": {
-  "FIRED": 20,
+  "FIRED": 23,
   "FIRED-PARTIAL": 5,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 18,
@@ -13,8 +13,8 @@
   "EXTRACTION-FP": 35
  },
  "coverage": {
-  "inventory_items": 260,
-  "verdicts": 260,
+  "inventory_items": 263,
+  "verdicts": 263,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -2186,6 +2186,36 @@
    "live": true,
    "condition": "H19-3: if a user decision (vocab Option-C pin or dup-merge) changes NO gate enforcement verdict, the user-decision-gated branch is hollow and those gaps are procedural.",
    "note": "Split from the :70 section bundle 2026-12-27 08:0x CET (hook-bundle-split step2); bundle originally pinned 2026-12-27 04:2x CET with memo #19 step-3. Individual hooks live."
+  },
+  {
+   "key": "kandel-reductionism-2027-01-02.md:109",
+   "file": "kandel-reductionism-2027-01-02.md",
+   "line": 109,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H77-1: speculative-extrapolation class census over the live gate stack - classify pinned claims/gate verdicts mechanism- vs outcome-verifying; census claims of form 'gate X guarantees outcome Y' where Y has no direct measurement artifact. FALSIFIED if every gated claim has a direct outcome-measurement artifact.",
+   "note": "SUPPORTED 2027-01-02 08:5x CET, adjudicated step-3 and pinned with memo #77 FINAL: class NON-EMPTY - 3 grep-verified instances (hook anchors verify line existence not claim truth; growth-day-trigger prose-only until 2027-01-02 05:34 instrument shipped; r2-delayed-control project exists because outcome tier was rarely measured directly). Sec-5 over-claim guard applied: measurement-asymmetry finding, not futility verdict. Probe state/probes/h77-step3.py rc0; artifact state/memo77-step3-2027-01-02.json. Resolved."
+  },
+  {
+   "key": "kandel-reductionism-2027-01-02.md:110",
+   "file": "kandel-reductionism-2027-01-02.md",
+   "line": 110,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H77-2: mechanism-verified/outcome-untested rate over hook-verdicts.json - classify each hook verdict mechanism-class or outcome-class. PREDICTION: majority mechanism-class, minority outcome-class. FALSIFIED if the majority already verifies corpus-truth outcomes.",
+   "note": "SUPPORTED 2027-01-02 08:5x CET, adjudicated step-3 and pinned with memo #77 FINAL: keyword classifier (dominant-class scoring, honest heuristic) over n=260 gives mechanism 113 / outcome 74 / ambiguous 73 - mechanism-majority confirmed, falsifier did not fire; ambiguous bucket reported not hidden. Probe state/probes/h77-step3.py rc0; artifact state/memo77-step3-2027-01-02.json. Resolved."
+  },
+  {
+   "key": "kandel-reductionism-2027-01-02.md:111",
+   "file": "kandel-reductionism-2027-01-02.md",
+   "line": 111,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H77-3: conservation-extrapolation audit - inventory lab claims of the form 'what holds for one class holds for all'. PREDICTION: at least one class-boundary counterexample exists. FALSIFIED if none found.",
+   "note": "SUPPORTED 2027-01-02 08:5x CET, adjudicated step-3 and pinned with memo #77 FINAL: counterexample grep-verified verbatim from memo #75 - H75-1 identity-fragility held for the pinned slice, dup-ambiguity proxy INVERTED under strict re-derivation on the full class (28.0% pinned / 30.6% strict). The M4 conservation-extrapolation failure mode in live record. Probe state/probes/h77-step3.py rc0; artifact state/memo77-step3-2027-01-02.json. Resolved."
   },
   {
    "key": "kev-corpus-latency-2026-12-29.md:101",
