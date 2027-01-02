@@ -1,0 +1,48 @@
+{
+ "project": "indicator-conflation-memo",
+ "memo_candidate": 82,
+ "seeded": "2027-01-02 13:1x CET",
+ "menu": "b x d x e (cross-domain synthesis + instruments)",
+ "goal": "Memo#82: Campbell's law (1979) / Goodhart indicator-conflation as falsification structure for the lab's own gate stack - when gate metrics become targets, do they distort the quality they monitor?",
+ "axis_claim": "UNCLAIMED - memo#1/#54 lane covered 'alarms without detectors' (existence); this lane covers 'detectors measuring the wrong dimension' (dimensional conflation). Distinct question, distinct hooks.",
+ "pinned_sources": [
+  {
+   "id": "campbell1979",
+   "ref": "Campbell, D.T. (1979) 'Assessing the impact of planned social change', Evaluation and Program Planning 2(1):67-90, doi:10.1016/0149-7189(79)90048-X",
+   "quote": "The more any quantitative social indicator is used for social decision-making, the more subject it will be to corruption pressures and the more apt it will be to distort and corrupt the social processes it is intended to monitor.",
+   "fence": "web-verified multi-source 2027-01-02 (Wikipedia ref list + PMC7901608 + OUP review all cite same title/pages/doi)"
+  },
+  {
+   "id": "goodhart-paraphrase",
+   "ref": "Goodhart's law paraphrase ('when a measure becomes a target it ceases to be a good measure') - PARAPHRASE LEVEL, original 1975 formulation not verbatim-pinned",
+   "disclosure": "cite at paraphrase level only unless verbatim pinned in step-2"
+  }
+ ],
+ "hypotheses": {
+  "H82-1_indicator_saturation": {
+   "claim": "Gate-stack completion indicators (verdict coverage rc0, alarm-ledger, inventory counts) are in maintenance-only territory: repeated execution re-confirms indicators without new target-domain information.",
+   "probe": "scan build-history/alarm-ledger + notebook tick lines; count consecutive builds whose only output is indicator re-confirmation vs substantive findings",
+   "falsifier": "recent builds contain substantive findings that moved the TARGET (new records adjudicated, new drift classes), not merely the indicator"
+  },
+  "H82-2_corruption_events": {
+   "claim": "Documented instances exist where satisfying a gate indicator damaged the monitored target (Campbell corruption), not just failed to detect.",
+   "candidates_pre_flagged": [
+    "2026-12-30 state-parse-failure: 'write succeeded' satisfied while 50KB state overwritten by empty skeleton (content dimension damaged, indicator green)",
+    "2027-01-02 extraction FP at :109: indicator satisfied, continuation re-wrapped (minor, target intact after fix)",
+    "memo-closure pressure: closeouts to reach coverage-count milestone vs discovery value"
+   ],
+   "falsifier": "every documented gate event shows indicator movement WITHOUT target damage"
+  },
+  "H82-3_barrenness": {
+   "claim": "The Goodhart/Campbell/indicator-conflation axis is unclaimed in the lab corpus.",
+   "preliminary_grep": "proposals/*.md: goodhart 0 hits, campbell 0 hits; 'indicator' 3 incidental files - FORMALIZE in step-2 with full corpus grep",
+   "falsifier": "any proposal uses indicator-as-target in the Campbell sense as its mapping axis"
+  }
+ },
+ "sec5_guards_predrafted": [
+  "memo#1/#54 adjacency: existence question vs DIMENSION question - disclose overlap",
+  "Campbell's program-evaluation context vs lab engineering gates: analogy not identity; lab self-audited, no external funding pressure; corruption channel may differ",
+  "self-reference circularity (per #79 precedent): memo count/hook count are themselves Campbell indicators"
+ ],
+ "next_step": "step-2: formal barrenness grep (H82-3), build-history/alarm-ledger scan (H82-1), corruption-event classification (H82-2); probe state/probes/h82-step2.py"
+}
