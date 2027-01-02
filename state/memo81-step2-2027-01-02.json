@@ -1,0 +1,59 @@
+{
+ "probe": "h81-step2",
+ "project": "mtm-sct-controversy-memo",
+ "h81_1": {
+  "cited_pairs": 34,
+  "distinct_cited_artifacts": 24,
+  "later_proposal_rides": 36,
+  "examples": [
+   [
+    "actor-vocab-drift-2026-12-26.md:70",
+    "actor-vocab-drift.py",
+    "synaptic-tagging-capture-2027-01-02.md"
+   ],
+   [
+    "consolidation-bridge-memo-2026-12-30.md:160",
+    "-2027-01-02.json",
+    "kandel-reductionism-2027-01-02.md"
+   ],
+   [
+    "consolidation-bridge-memo-2026-12-30.md:160",
+    "-2027-01-02.json",
+    "replay-scheduling-2027-01-02.md"
+   ],
+   [
+    "consolidation-bridge-memo-2026-12-30.md:160",
+    "-2027-01-02.json",
+    "synaptic-tagging-capture-2027-01-02.md"
+   ],
+   [
+    "consolidation-bridge-memo-2026-12-30.md:160",
+    "-2027-01-02.json",
+    "working-memory-tick-capacity-2027-01-02.md"
+   ]
+  ],
+  "verdict": "SUPPORTED"
+ },
+ "h81_2": {
+  "n": 47,
+  "cohort_split": "2027-01-01",
+  "early_mean_days": 2.864,
+  "late_mean_days": 0.04,
+  "early_n": 22,
+  "late_n": 25,
+  "early_nonzero_share": 0.727,
+  "late_nonzero_share": 0.04,
+  "verdict": "SCT-SIGNATURE (late slower)"
+ },
+ "h81_3": {
+  "hits": {
+   "indexing theory": 1,
+   "multiple trace": 0,
+   "controversy": 8,
+   "storage vs indexing": 0,
+   "competing consolidation": 0,
+   "teyler": 3
+  },
+  "verdict": "PARTIAL-OCCUPANCY-DISCLOSED"
+ }
+}

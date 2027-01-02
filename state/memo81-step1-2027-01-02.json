@@ -1,0 +1,31 @@
+{
+ "ts": "2027-01-02 12:00 CET",
+ "project": "mtm-sct-controversy-memo",
+ "step": 1,
+ "lane": "menu-d (neuroscience history) x b (cross-domain synthesis)",
+ "sources_pinned": [
+  "Teyler & Di Scenna 1986 Behav Brain Sci 9:141-156 'The hippocampal memory indexing theory' - hippocampus INDEXES not stores; retrieval = index-mediated re-access, not trace transfer",
+  "Standard consolidation theory lineage: Squire-Kandel (cited in consolidation-retention-policy-2026-12-27.md L24 comparison table); time-limited hippocampal dependence",
+  "Nader/Schafe/LeDoux 2000 - reconsolidation: retrieval opens a TIME-LIMITED labile window (~5h cited in consolidation-bridge L165); 6h delay -> no amnesia"
+ ],
+ "barrenness_census": {
+  "multiple trace": "0 files",
+  "multiple-traces": "0 files",
+  "MTM": "0 files",
+  "standard consolidation": "1 file (comparison table only)",
+  "teyler": "3 files - ALL index-role citations (synthesis-series-index-2026-12-18 L568, consolidation-bridge L30)",
+  "discenna": "3 files (same)",
+  "nader": "3 files - ALL reconsolidation-window context",
+  "time window": "1 file (event-anchor feature, corpus-enrichment-readiness - unrelated sense)"
+ },
+ "adjudication": "Controversy axis UNCLAIMED. Partial occupancy disclosed: Teyler index-role already cited (memo#62 consolidation-bridge), Nader reconsolidation window already cited. Memo#81 must distinguish: #62 uses Nader for the labile-window mapping; #81 claims the CONTROVERSY itself (indexing vs storage vs window) as the mapping-axis question.",
+ "hypotheses_pre": {
+  "H81-1": "retrieval-creates-new-trace: lab re-adjudication appends NEW artifact lines, never rewrites originals (notebook append-only) - TAUTOLOGY RISK flagged (r1/r2 lesson): the 'no rewrite' is enforced by hard limit, not discovered. Probe must test the behavioral consequence instead: do re-adjudications produce artifacts that are cited/competed-with by later memos (new-trace competition)?",
+  "H81-2": "time-window: if SCT holds, re-adjudication of OLD hooks should show decay/latency growth with age; if MTM holds, latency should not grow with hook age. Probe: hook latency (H80-1 data, 44 resolved hooks) vs hook age.",
+  "H81-3": "barrenness: verdict pending step-2 grep of 'indexing theory'/'controversy'/'storage vs indexing'."
+ },
+ "caveats": [
+  "partial occupancy: index-role + reconsolidation-window lanes cited by #62",
+  "SCT lineage citation is second-hand via the 12-27 policy comparison table - step-2 should pin a primary SCT source if possible (stdlib-only web may be limited; disclose)"
+ ]
+}
