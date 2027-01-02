@@ -1,0 +1,16 @@
+{
+ "/home/makise/.hermes/cache/threat-dataset/incidents.jsonl": {
+  "bytes_whole": 122676,
+  "lines": 209,
+  "note": "re-baselined 2027-01-01 07:51 CET post H60-2/append-only adjudication: in-place edit was the user-approved 2026-12-31 18:10 CET D1-D4 governance batch (notebook :1542, 82 records sector-rewritten, backup incidents.jsonl.bak-20261231-170454 retained) + documented 12-31/01-01 digest appends. Prior note: re-baselined 2026-12-31T04:32Z post #60 memo append (210 lines).",
+  "sha256": "70a62033ad15c3e9aaeef526cacfec271a68f33cccb431870fa6743a530e350f",
+  "snapshotted": "2027-01-01T06:50:52Z"
+ },
+ "/home/makise/lab-notebook.md": {
+  "bytes_whole": 832986,
+  "lines": 1582,
+  "note": "re-baselined 2027-01-01 07:51 CET post H60-2/append-only adjudication: in-place edit was the user-approved 2026-12-31 18:10 CET D1-D4 governance batch (notebook :1542, 82 records sector-rewritten, backup incidents.jsonl.bak-20261231-170454 retained) + documented 12-31/01-01 digest appends. Prior note: re-baselined 2026-12-31T04:32Z post #60 memo append (210 lines).",
+  "sha256": "7e4807719ceeeeb83f87c1da7589c2ddbe3a6dd0ecd78ba147d026a54e7e710d",
+  "snapshotted": "2027-01-01T06:50:52Z"
+ }
+}
