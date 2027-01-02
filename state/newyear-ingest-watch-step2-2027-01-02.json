@@ -1,0 +1,29 @@
+{
+ "project": "newyear-ingest-watch",
+ "step": 2,
+ "ts": "2027-01-02 07:45 CET",
+ "verdict": "VERIFIED",
+ "evidence": {
+  "digest": {
+   "job": "f4e3df0aaee7",
+   "dispatched": "2027-01-02T06:30:10Z",
+   "completed_thread": "1588809026446041174",
+   "thread_replies": 7,
+   "status": "ok"
+  },
+  "corpus": {
+   "total_before": 209,
+   "total_after": 224,
+   "n_2027": 10,
+   "latest_date": "2027-01-01"
+  },
+  "growth_day_trigger": {
+   "rc": 0,
+   "class": "EVENT",
+   "baseline_recs": 209
+  },
+  "checker": "bin/newyear-ingest-check.py rc=0 VERIFIED at 07:40 CET"
+ },
+ "race_note": "06:39:16Z build gate ran 34s before ingest completed (06:39:50Z), so the ledger growth-day line at the 06:39 build still reads NOT-YET; EVENT will be recorded by the next build (08:00 CET). Harmless ordering artifact, not a gate defect.",
+ "next": "on next-build ledger EVENT: H73-3 standing re-verify + r2 T2 instance per growth-day-trigger PROCEDURE PIN"
+}

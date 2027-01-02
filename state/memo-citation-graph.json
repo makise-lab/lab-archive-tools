@@ -556,9 +556,30 @@
  ],
  "cycles": [
   [
+   "actor-role-typology-brief-2026-12-23",
+   "shadow-fleet-actor-class-2026-12-26",
+   "actor-role-typology-brief-2026-12-23"
+  ],
+  [
    "synthesis-physical-layer-of-cyber-2026-12-18",
    "physical-layer-blindspot-census-2026-12-26",
    "synthesis-physical-layer-of-cyber-2026-12-18"
+  ],
+  [
+   "swedish-ci-exercise-posture-2026-12-21",
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-exercise-posture-2026-12-21"
+  ],
+  [
+   "swedish-ci-posture-2026-12-18",
+   "link-rot-audit-2026-12-24",
+   "swedish-ci-posture-2026-12-18"
+  ],
+  [
+   "link-rot-audit-2026-12-24",
+   "source-link-check-2026-12-17",
+   "link-rot-audit-2026-12-24"
   ],
   [
    "synthesis-physical-layer-of-cyber-2026-12-18",
@@ -572,22 +593,6 @@
    "baltic-ci-comparison-2026-12-21"
   ],
   [
-   "link-rot-audit-2026-12-24",
-   "source-link-check-2026-12-17",
-   "link-rot-audit-2026-12-24"
-  ],
-  [
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-posture-2026-12-18"
-  ],
-  [
-   "swedish-ci-exercise-posture-2026-12-21",
-   "swedish-ci-posture-2026-12-18",
-   "link-rot-audit-2026-12-24",
-   "swedish-ci-exercise-posture-2026-12-21"
-  ],
-  [
    "category-scope-2026-12-18",
    "synthesis-physical-layer-of-cyber-2026-12-18",
    "physical-layer-blindspot-census-2026-12-26",
@@ -596,31 +601,17 @@
    "category-scope-2026-12-18"
   ],
   [
+   "shadow-fleet-actor-class-2026-12-26",
    "category-scope-2026-12-18",
    "synthesis-physical-layer-of-cyber-2026-12-18",
    "physical-layer-blindspot-census-2026-12-26",
-   "category-scope-2026-12-18"
-  ],
-  [
-   "actor-role-typology-brief-2026-12-23",
-   "pending-decision-brief-2026-12-22",
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "shadow-fleet-actor-class-2026-12-26",
-   "actor-role-typology-brief-2026-12-23"
-  ],
-  [
-   "category-scope-2026-12-18",
-   "synthesis-physical-layer-of-cyber-2026-12-18",
-   "physical-layer-blindspot-census-2026-12-26",
-   "shadow-fleet-actor-class-2026-12-26",
-   "category-scope-2026-12-18"
-  ],
-  [
-   "shadow-fleet-actor-class-2026-12-26",
-   "subsea-cable-representation-2026-12-23",
    "shadow-fleet-actor-class-2026-12-26"
+  ],
+  [
+   "category-scope-2026-12-18",
+   "synthesis-physical-layer-of-cyber-2026-12-18",
+   "physical-layer-blindspot-census-2026-12-26",
+   "category-scope-2026-12-18"
   ],
   [
    "synthesis-physical-layer-of-cyber-2026-12-18",
@@ -633,14 +624,24 @@
    "category-scope-2026-12-18"
   ],
   [
-   "actor-role-typology-brief-2026-12-23",
-   "pending-decision-brief-2026-12-22",
-   "actor-role-typology-brief-2026-12-23"
+   "shadow-fleet-actor-class-2026-12-26",
+   "category-scope-2026-12-18",
+   "shadow-fleet-actor-class-2026-12-26"
+  ],
+  [
+   "shadow-fleet-actor-class-2026-12-26",
+   "subsea-cable-representation-2026-12-23",
+   "shadow-fleet-actor-class-2026-12-26"
   ],
   [
    "pending-decision-brief-2026-12-22",
    "merge-rules-spec-2026-12-22",
    "pending-decision-brief-2026-12-22"
+  ],
+  [
+   "actor-role-typology-brief-2026-12-23",
+   "pending-decision-brief-2026-12-22",
+   "actor-role-typology-brief-2026-12-23"
   ],
   [
    "alarm-yield-census-2026-12-25",
@@ -657,36 +658,45 @@
    "hook-bundle-split-2026-12-27"
   ],
   [
-   "memo-link-sweep-2026-12-26",
-   "memo-citation-graph-2026-12-26",
-   "memo-link-sweep-2026-12-26"
+   "enforcement-chain-synthesis-2026-12-29",
+   "synthesis-adoption-bypass-2026-12-25",
+   "synthesis-series-index-2026-12-18",
+   "enforcement-chain-synthesis-2026-12-29"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-content-addressed-memory-2026-12-22",
+   "synthesis-fence-theorem-enforcement-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "shape-classifier-v2-2026-12-27",
-   "registry-watch-completion-2026-12-26",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-reactivation-persistence-2026-12-22",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-reactivation-persistence-2026-12-22",
+   "synthesis-instrument-trust-replication-2026-12-18",
+   "synthesis-series-index-2026-12-18"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-reactivation-persistence-2026-12-22",
    "synthesis-consolidation-memory-economy-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
    "synthesis-series-layer-map-2026-12-26",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-adoption-bypass-2026-12-25",
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-adoption-bypass-2026-12-25"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
+   "synthesis-reactivation-persistence-2026-12-22",
    "synthesis-delivery-chain-taxonomy-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
@@ -706,31 +716,33 @@
   [
    "synthesis-series-index-2026-12-18",
    "synthesis-series-layer-map-2026-12-26",
-   "synthesis-reactivation-persistence-2026-12-22",
+   "synthesis-content-addressed-memory-2026-12-22",
    "synthesis-series-index-2026-12-18"
   ],
   [
+   "synthesis-adoption-bypass-2026-12-25",
    "synthesis-series-index-2026-12-18",
    "synthesis-series-layer-map-2026-12-26",
-   "synthesis-reactivation-persistence-2026-12-22",
-   "synthesis-instrument-trust-replication-2026-12-18",
+   "synthesis-adoption-bypass-2026-12-25"
+  ],
+  [
+   "memo-citation-graph-2026-12-26",
+   "memo-link-sweep-2026-12-26",
+   "memo-citation-graph-2026-12-26"
+  ],
+  [
+   "synthesis-series-index-2026-12-18",
+   "synthesis-cipher-seams-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-series-layer-map-2026-12-26",
-   "synthesis-fence-theorem-enforcement-2026-12-22",
+   "synthesis-ot-escalation-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-grandmother-cell-identity-2026-12-31",
-   "synthesis-series-index-2026-12-18"
-  ],
-  [
-   "synthesis-series-index-2026-12-18",
-   "synthesis-neuro-methods-lineage-2026-12-19",
-   "synthesis-series-index-2026-12-18"
+   "notebook-self-census-2026-12-28",
+   "notebook-self-census-2026-12-28"
   ],
   [
    "berger-falsification-template-2026-12-30",
@@ -740,23 +752,13 @@
    "berger-falsification-template-2026-12-30"
   ],
   [
-   "synthesis-adoption-bypass-2026-12-25",
    "synthesis-series-index-2026-12-18",
-   "synthesis-adoption-bypass-2026-12-25"
-  ],
-  [
-   "notebook-self-census-2026-12-28",
-   "notebook-self-census-2026-12-28"
-  ],
-  [
-   "enforcement-chain-synthesis-2026-12-29",
-   "synthesis-adoption-bypass-2026-12-25",
-   "synthesis-series-index-2026-12-18",
-   "enforcement-chain-synthesis-2026-12-29"
+   "synthesis-grandmother-cell-identity-2026-12-31",
+   "synthesis-series-index-2026-12-18"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-ot-escalation-2026-12-19",
+   "synthesis-sweden-alarm-institution-loop-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
@@ -765,13 +767,13 @@
    "synthesis-series-index-2026-12-18"
   ],
   [
+   "synthesis-adoption-bypass-2026-12-25",
    "synthesis-series-index-2026-12-18",
-   "synthesis-cipher-seams-2026-12-19",
-   "synthesis-series-index-2026-12-18"
+   "synthesis-adoption-bypass-2026-12-25"
   ],
   [
    "synthesis-series-index-2026-12-18",
-   "synthesis-sweden-alarm-institution-loop-2026-12-19",
+   "synthesis-neuro-methods-lineage-2026-12-19",
    "synthesis-series-index-2026-12-18"
   ],
   [
