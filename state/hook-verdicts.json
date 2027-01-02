@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-02T13:47:10Z",
+ "generated": "2027-01-02T14:46:51Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 281,
+ "total": 284,
  "counts_by_status": {
-  "FIRED": 41,
+  "FIRED": 44,
   "FIRED-PARTIAL": 5,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 18,
@@ -13,8 +13,8 @@
   "EXTRACTION-FP": 35
  },
  "coverage": {
-  "inventory_items": 281,
-  "verdicts": 281,
+  "inventory_items": 284,
+  "verdicts": 284,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -2846,6 +2846,36 @@
    "live": true,
    "condition": "H-binder-deriv-1: if bin/binder-refresh.py --full ever derives a d4-corpus-count that disagrees with bin/corpus-gate.py's count on the same corpus, one of the two instruments is wrong; adjudicate before trusting either (mirror of alarm-ledger-instrument hook C).",
    "note": "Pinned at addendum-4 append (05:3x CET 12-27) together with bin/binder-refresh.py step-2 ship."
+  },
+  {
+   "key": "phantom-limb-2027-01-02.md:118",
+   "file": "phantom-limb-2027-01-02.md",
+   "line": 118,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H84-1: MEASURABLE CLASS (Ramachandran-Hirstein 1998 frame) - the lab phantom-lane class (record slots representing vanished/never-existent work) is measurable as marker entries across record surfaces. FALSIFIER: 0 marker entries found.",
+   "note": "SUPPORTED 2027-01-02 15:2x CET, adjudicated step-2 and pinned with memo #84 FINAL: 22 phantom-lane marker entries across three surfaces - idea_backlog 1 (PARKED-RECON loss-marker), prediction registry 2 (blocked entries), actor sidecar 19 (drift-uncovered); falsifier 0-not-met. Probe state/probes/h84-step2.py rc0; artifact state/phantom-limb-step2-2027-01-02.json. Resolved."
+  },
+  {
+   "key": "phantom-limb-2027-01-02.md:121",
+   "file": "phantom-limb-2027-01-02.md",
+   "line": 121,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H84-2: REMAPPING ANALOGY - documented phantom-lane events carry the slot-persistence mechanism (representation outlives referent; adjacent lanes invade the dead slot), the structural analogue of Ramachandran's cortical remapping hypothesis (Arch Neurol 2000, PMID 10714655). FALSIFIER: any documented event whose mechanism is NOT slot-persistence.",
+   "note": "SUPPORTED n=3 2027-01-02 15:2x CET, adjudicated step-2 and pinned with memo #84 FINAL: E1 12-22 backlog loss + cross-surface reconstruction; E2 12-22 carried-CLOSED stamps in a live list (projects-staleness); E3 12-30 sidecar phantom menu-projects + 10 Class-A false opens (open list 20->26->14->3 after three repair rounds). All three classified slot-persistence; classification is the probe's own reading of documented events - analyst judgment, not independent replication (disclosed memo sec-5 guard 2). Same-era caveat (12-22..12-30). Structural-not-mechanistic guard carried. Resolved."
+  },
+  {
+   "key": "phantom-limb-2027-01-02.md:125",
+   "file": "phantom-limb-2027-01-02.md",
+   "line": 125,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H84-3: BARRENESS (per #76/#77/#78/#80/#81/#82/#83 convention) - if the phantom-limb neuroscience vocabulary is already claimed in proposals/ ('remapping'/'mirror-box'/'deafferentation'/'cortical reorganization'/'body image' class terms), memo #84 is decorative and retires per the quartet-consolidation convention.",
+   "note": "AXIS-UNCLAIMED 2027-01-02 15:0x CET, pre-adjudicated step-1 and pinned with memo #84 FINAL: 0/5 terms over 266 proposal files. Lane-sense adjacency disclosed: 'phantom' 2 hits are backlog-reconciliation and projects-staleness memos using phantom-LANE sense, not the limb-neuroscience sense; the S1/S2 vocabulary itself is unclaimed. Artifact state/phantom-limb-step1-2027-01-02.json. Resolved."
   },
   {
    "key": "physical-layer-blindspot-census-2026-12-26.md:55",

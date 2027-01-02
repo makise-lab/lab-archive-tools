@@ -1049,6 +1049,19 @@ VERDICTS = {
         status="FIRED", live=False,
         condition="H83-3: BARRENESS (per #76/#77/#78/#80/#81/#82 convention) - if the levels-of-analysis vocabulary is already claimed in proposals/ ('levels of analysis'/'computational theory'/'marr 1982'/'three levels'/'representation and algorithm'/'hardware implementation'/'level of description' class terms), memo #83 is decorative and retires per the quartet-consolidation convention.",
         note="LEVELS-AXIS-UNCLAIMED 2027-01-02 14:0x CET, pre-adjudicated step-1 and pinned with memo #83 FINAL: 0/7 terms over 266 proposal files. Partial occupancy disclosed in memo sec-5: the lone 'marr' hits are memo#72's Marr 1971 pattern-separation lane (same author, mechanism axis, different work); #83 claims the levels-of-analysis frame only. Artifact state/marr-levels-step1-2027-01-02.json barrenness_census. Resolved.",),
+    # --- phantom-limb (memo #84, 2027-01-02) ---
+    "phantom-limb-2027-01-02.md:118": dict(
+        status="FIRED", live=False,
+        condition="H84-1: MEASURABLE CLASS (Ramachandran-Hirstein 1998 frame) - the lab phantom-lane class (record slots representing vanished/never-existent work) is measurable as marker entries across record surfaces. FALSIFIER: 0 marker entries found.",
+        note="SUPPORTED 2027-01-02 15:2x CET, adjudicated step-2 and pinned with memo #84 FINAL: 22 phantom-lane marker entries across three surfaces - idea_backlog 1 (PARKED-RECON loss-marker), prediction registry 2 (blocked entries), actor sidecar 19 (drift-uncovered); falsifier 0-not-met. Probe state/probes/h84-step2.py rc0; artifact state/phantom-limb-step2-2027-01-02.json. Resolved.",),
+    "phantom-limb-2027-01-02.md:121": dict(
+        status="FIRED", live=False,
+        condition="H84-2: REMAPPING ANALOGY - documented phantom-lane events carry the slot-persistence mechanism (representation outlives referent; adjacent lanes invade the dead slot), the structural analogue of Ramachandran's cortical remapping hypothesis (Arch Neurol 2000, PMID 10714655). FALSIFIER: any documented event whose mechanism is NOT slot-persistence.",
+        note="SUPPORTED n=3 2027-01-02 15:2x CET, adjudicated step-2 and pinned with memo #84 FINAL: E1 12-22 backlog loss + cross-surface reconstruction; E2 12-22 carried-CLOSED stamps in a live list (projects-staleness); E3 12-30 sidecar phantom menu-projects + 10 Class-A false opens (open list 20->26->14->3 after three repair rounds). All three classified slot-persistence; classification is the probe's own reading of documented events - analyst judgment, not independent replication (disclosed memo sec-5 guard 2). Same-era caveat (12-22..12-30). Structural-not-mechanistic guard carried. Resolved.",),
+    "phantom-limb-2027-01-02.md:125": dict(
+        status="FIRED", live=False,
+        condition="H84-3: BARRENESS (per #76/#77/#78/#80/#81/#82/#83 convention) - if the phantom-limb neuroscience vocabulary is already claimed in proposals/ ('remapping'/'mirror-box'/'deafferentation'/'cortical reorganization'/'body image' class terms), memo #84 is decorative and retires per the quartet-consolidation convention.",
+        note="AXIS-UNCLAIMED 2027-01-02 15:0x CET, pre-adjudicated step-1 and pinned with memo #84 FINAL: 0/5 terms over 266 proposal files. Lane-sense adjacency disclosed: 'phantom' 2 hits are backlog-reconciliation and projects-staleness memos using phantom-LANE sense, not the limb-neuroscience sense; the S1/S2 vocabulary itself is unclaimed. Artifact state/phantom-limb-step1-2027-01-02.json. Resolved.",),
     # --- reconsolidation-lability (memo#76 candidate FOLDED into memo#56 addendum, 2027-01-02) ---
     "consolidation-bridge-memo-2026-12-30.md:160": dict(
         status="FIRED", live=False,

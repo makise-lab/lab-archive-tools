@@ -1266,3 +1266,23 @@ Addendum 2027-01-02 ~14:4x CET (memo #83 marr-three-levels DRAFT->FINAL):
   anchor-check v3.3 OK 0 drift, build rc0, probe state/probes/h83-step2.py
   rc0, artifacts state/marr-levels-step{1,2}-2027-01-02.json;
   index roster row present (this line); mirror sync next. Project CLOSED.
+
+
+Addendum 2027-01-02 ~15:5x CET (memo #84 phantom-limb DRAFT->FINAL):
+- 2027-01-02: phantom-limb-2027-01-02.md — memo #84 (FINAL,
+  menu-d x b, phantom-limb-memo): Ramachandran-Hirstein 1998 (Brain
+  121:1603-30, PMID 9762952) + Ramachandran-Rogers-Ramachandran 2000
+  (Arch Neurol 57:317-20, PMID 10714655) remapping hypothesis +
+  mirror-box therapy as the structural frame for the lab phantom-lane
+  class. H84-1 SUPPORTED (22 marker entries across backlog/registry/
+  sidecar, falsifier 0-not-met); H84-2 SUPPORTED n=3 (12-22 backlog
+  loss, 12-22 carried-CLOSED lanes, 12-30 sidecar phantoms + 10
+  Class-A false opens; all slot-persistence, analyst-judgment caveat);
+  H84-3 AXIS-UNCLAIMED (0/5 terms x 266 files; lane-sense phantom
+  adjacency disclosed). Structural-not-mechanistic guard, #77/#79
+  adjacency, S1 abstract-level pin disclosed. Inventory 281->284,
+  verdicts coverage COMPLETE rc0 (0 missing 0 orphan), gap-gate
+  284/284, anchor-check v3.3 OK 0 drift, build rc0, probe
+  state/probes/h84-step2.py rc0, artifacts
+  state/phantom-limb-step{1,2}-2027-01-02.json; index roster row
+  present (this line). Project CLOSED.

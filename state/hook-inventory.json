@@ -1,10 +1,10 @@
 {
- "generated": "2027-01-02T13:46:34Z",
+ "generated": "2027-01-02T14:46:07Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 281,
+ "total": 284,
  "sections": 17,
  "inline": 63,
- "fired_heuristic": 38,
+ "fired_heuristic": 40,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -1349,6 +1349,27 @@
    "class": "inline",
    "fired_heuristic": false,
    "text": "Falsification hook H-binder-deriv-1 (pinned 2026-12-27 05:3x CET): if"
+  },
+  {
+   "file": "phantom-limb-2027-01-02.md",
+   "line": 118,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H84-1 measurable class: SUPPORTED - 22 phantom-lane marker entries across\n  three surfaces (1 backlog loss-marker, 2 registry blocked, 19 sidecar\n  drift-uncovered; falsifier 0-not-met) (step-2, sec-3) - pinned"
+  },
+  {
+   "file": "phantom-limb-2027-01-02.md",
+   "line": 121,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H84-2 remapping analogy: SUPPORTED n=3 - 12-22 backlog loss+reconstruction,\n  12-22 carried-CLOSED phantom-active lanes, 12-30 sidecar phantoms + 10\n  Class-A false opens, all slot-persistence; analyst-judgment caveat\n  disclosed (step-2, sec-3) - pinned"
+  },
+  {
+   "file": "phantom-limb-2027-01-02.md",
+   "line": 125,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H84-3 barrenness: AXIS-UNCLAIMED, 0/5 terms x 266 files; lane-sense\n  'phantom' 2-hit adjacency disclosed (step-1 pre-adjudication, carried) -\n  pinned per convention"
   },
   {
    "file": "physical-layer-blindspot-census-2026-12-26.md",

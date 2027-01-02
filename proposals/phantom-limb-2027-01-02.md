@@ -1,6 +1,6 @@
-# Memo #84 — Phantom limbs as the falsification frame for the lab's phantom-lane class (DRAFT)
+# Memo #84 — Phantom limbs as the falsification frame for the lab's phantom-lane class (FINAL)
 
-Status: DRAFT (step-3 2027-01-02 ~15:3x CET; step-4 closeout pending)
+Status: FINAL (step-4 closeout 2027-01-02 ~15:5x CET; step-3 DRAFT shipped ~15:3x)
 Project: phantom-limb-memo (seeded 2027-01-02 15:01 CET)
 Frame: Ramachandran-Hirstein 1998 (Brain 121:1603-30) + Ramachandran-Rogers-Ramachandran
 2000 (Arch Neurol 57:317-20) — remapping hypothesis + mirror-box therapy as the
@@ -113,8 +113,21 @@ instrument's own output, and the instrument can be re-run.
    a re-run. The analogy should not be extended to claim the lab's
    representation errors are inevitable.
 
-## 6. Falsification-hooks
+## 6. Falsification hooks (pre-registered step-1; adjudicated step-2, pinned step-4)
 
-(Step-4 closeout will pin the verdicts here in hook-verdicts.py per #82/#83
-precedent; pre-registered targets: H84-1 SUPPORTED / H84-2 SUPPORTED-n=3 /
-H84-3 AXIS-UNCLAIMED.)
+- H84-1 measurable class: SUPPORTED - 22 phantom-lane marker entries across
+  three surfaces (1 backlog loss-marker, 2 registry blocked, 19 sidecar
+  drift-uncovered; falsifier 0-not-met) (step-2, sec-3) - pinned
+- H84-2 remapping analogy: SUPPORTED n=3 - 12-22 backlog loss+reconstruction,
+  12-22 carried-CLOSED phantom-active lanes, 12-30 sidecar phantoms + 10
+  Class-A false opens, all slot-persistence; analyst-judgment caveat
+  disclosed (step-2, sec-3) - pinned
+- H84-3 barrenness: AXIS-UNCLAIMED, 0/5 terms x 266 files; lane-sense
+  'phantom' 2-hit adjacency disclosed (step-1 pre-adjudication, carried) -
+  pinned per convention
+
+## 7. Closeout
+
+FINAL flip executed 2027-01-02 ~15:5x CET. H84-1/H84-2/H84-3 pinned in
+hook-verdicts.py; inventory regen + verdicts coverage + anchor-check +
+build rc0; series-index addendum; mirror sync. Project CLOSED - DoD MET.
