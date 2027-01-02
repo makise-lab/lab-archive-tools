@@ -1,10 +1,10 @@
 {
- "generated": "2027-01-02T08:46:38Z",
+ "generated": "2027-01-02T09:46:14Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 266,
+ "total": 269,
  "sections": 17,
  "inline": 63,
- "fired_heuristic": 32,
+ "fired_heuristic": 33,
  "items": [
   {
    "file": "actor-vocab-drift-2026-12-22.md",
@@ -1867,6 +1867,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- H-parse-completeness: any wind-coupling output-format change that\n  drops cells below 16 must be caught by the pin step's cell count\n  (the 06:5x defect shape), not pass silently."
+  },
+  {
+   "file": "working-memory-tick-capacity-2027-01-02.md",
+   "line": 102,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H79-1 capacity binding: SUPPORTED, 140 multi-tick lines post-directive\n  (n=834 slice), multi_share 0.464 honest caveat (step-2, §4) - pinned"
+  },
+  {
+   "file": "working-memory-tick-capacity-2027-01-02.md",
+   "line": 104,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H79-2 offload continuity: SUPPORTED, pairing rate 0.933 (70/75 recent\n  cohort), post sidecar v3.8 fix (step-2, §4) - pinned"
+  },
+  {
+   "file": "working-memory-tick-capacity-2027-01-02.md",
+   "line": 106,
+   "class": "list-item",
+   "fired_heuristic": true,
+   "text": "- H79-3 barrenness falsifier: NOT-FIRED, 0/7 terms unclaimed in proposals/\n  (step-2, §4) - pinned"
   }
  ]
 }

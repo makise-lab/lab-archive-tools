@@ -984,6 +984,19 @@ VERDICTS = {
         status="FIRED", live=False,
         condition="H78-3: BARRENESS (per #76/#77 convention) - if memo #11 (digest=replay, mapping axis) and memo #6 (consolidation economy) already imply the step-2 results, memo #78 is decorative and retires per the quartet-consolidation convention.",
         note="NOT-BARREN 2027-01-02 09:1x CET, adjudicated step-2 BEFORE pinning per pre-registration: DYNAMICS axis survives - grep-verified Skaggs=0, Nadasdy=0, time-compression=0 hits in proposals/; the lone 'asymmetric' hit (consolidation-analogy-2026-12-28.md:32) is recoverability-direction, not scheduling; all 21 'replay' hits are mapping-axis (#11 lineage). Memo #78 claims NO new mapping - only the scheduling-asymmetry axis #11 does not cover (#11 says replay happens here; #78 says when and how often). Overlap stated honestly in memo sec-5; compression axis (S3) parked, not inferred. Resolved.",),
+    # --- working-memory-tick-capacity (memo #79, 2027-01-02) ---
+    "working-memory-tick-capacity-2027-01-02.md:102": dict(
+        status="FIRED", live=False,
+        condition="H79-1: CAPACITY BINDING (lab analog of S1 Baddeley-Hitch 1974 dual-limit work space) - capacity-driven behavior (multi-tick tags, checkpoints, overrun stops) is observable in the tick log, i.e. the ~8-10min budget binds execution. FALSIFIER: no capacity-driven behavior observable in the post-directive log.",
+        note="SUPPORTED 2027-01-02 10:1x CET, adjudicated step-2 and pinned with memo #79 FINAL: post-directive slice n=834 gives 140 multi-tick lines, multi_share 0.464 - capacity-driven mode is standing and directive-instituted, NOT majority (honest caveat carried in memo sec-5: one-tick tags still 162, do not overstate as 'all work is multi-tick'). Probe state/probes/h79-step2.py rc0; artifact state/working-memory-tick-capacity-step2-2027-01-02.json. Resolved.",),
+    "working-memory-tick-capacity-2027-01-02.md:104": dict(
+        status="FIRED", live=False,
+        condition="H79-2: OFFLOAD PRESERVES CONTINUITY (lab analog of S2 Cowan 2001 chunking-via-LTM) - seeded->closed project pairs carry state across ticks via state.json + notebook (chunking expands effective capacity). FALSIFIER: recent cohort pairs fail to pair (state lost across ticks).",
+        note="SUPPORTED 2027-01-02 10:1x CET, adjudicated step-2 and pinned with memo #79 FINAL: recent cohort >=12-30 pairing rate 0.933 (70/75); disclosure carried in memo sec-5 - rate is POST sidecar notebook-lifecycle v3.8 NOISE-rule fix (pre-fix denominators undercounted memo78-class misses; pre-fix rate not recoverable without re-running the old extractor). Probe state/probes/h79-step2.py rc0; artifact state/working-memory-tick-capacity-step2-2027-01-02.json. Resolved.",),
+    "working-memory-tick-capacity-2027-01-02.md:106": dict(
+        status="FIRED", live=False,
+        condition="H79-3: BARRENESS (per #76/#77/#78 convention) - if the capacity-vs-offload tension is already claimed somewhere in proposals/ (working memory, baddeley, cowan, chunking, capacity limit, offload, capacity buffer), memo #79 is decorative and retires per the quartet-consolidation convention.",
+        note="NOT-FIRED 2027-01-02 10:1x CET, adjudicated step-2 and pinned with memo #79 FINAL: barrenness grep returns 0/7 terms unclaimed across proposals/ - the frame is not a re-skin of an existing memo; memo #79 stakes the DYNAMICS axis only (capacity binds; offload preserves), no new mapping axis claimed (#6 consolidation / #11+#78 replay mappings not re-claimed, stated in memo sec-5). Self-referential circularity caveat carried honestly in sec-5. Probe state/probes/h79-step2.py rc0. Resolved.",),
     # --- reconsolidation-lability (memo#76 candidate FOLDED into memo#56 addendum, 2027-01-02) ---
     "consolidation-bridge-memo-2026-12-30.md:160": dict(
         status="FIRED", live=False,

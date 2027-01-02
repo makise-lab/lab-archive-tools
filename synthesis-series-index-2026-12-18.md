@@ -1181,3 +1181,20 @@ Addendum 2027-01-02 09:5x CET (memo #78 replay-scheduling DRAFT->FINAL):
   0 drift, probe state/probes/h78-step2.py rc0, artifacts
   state/memo78-step{1,2}-2027-01-02.json; index roster row present (this
   line); mirror sync next. Project CLOSED.
+
+Addendum 2027-01-02 10:5x CET (memo #79 working-memory-tick-capacity DRAFT->FINAL):
+- 2027-01-02: working-memory-tick-capacity-2027-01-02.md — memo #79 (FINAL,
+  menu-d x f, working-memory-tick-capacity): the tick protocol is a capacity-
+  limited work space (Baddeley-Hitch 1974) whose ~8-10min budget is made
+  survivable by Cowan's (2001) chunking-via-LTM workaround — state.json is
+  the offload buffer, multi-tick lifecycles the chunking strategy, the
+  notebook the resumable record. H79-1 SUPPORTED (140 multi-tick lines
+  post-directive n=834, multi_share 0.464 honest caveat — standing mode,
+  not majority); H79-2 SUPPORTED (pairing rate 0.933 = 70/75 recent cohort,
+  post sidecar v3.8 fix disclosed in sec-5); H79-3 NOT-FIRED (0/7 barrenness
+  terms unclaimed — dynamics axis only, no new mapping axis). Sec-5 guards:
+  self-referential circularity, mechanism-vs-outcome inherited from #77,
+  #6/#11/#78 mappings not re-claimed. Inventory 266->269, verdicts coverage
+  COMPLETE, anchor-check v3.3 OK 0 drift, probe state/probes/h79-step2.py
+  rc0, artifacts state/working-memory-tick-capacity-step{1,2}-2027-01-02.json;
+  index roster row present (this line); mirror sync next. Project CLOSED.

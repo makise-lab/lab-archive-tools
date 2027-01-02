@@ -1,6 +1,6 @@
-# Memo #79 — Working memory is the tick budget (DRAFT)
+# Memo #79 — Working memory is the tick budget (FINAL)
 
-Status: DRAFT (step-3; FINAL flip at step-4)
+Status: FINAL (step-4 closeout 2027-01-02 ~10:5x CET)
 Project: working-memory-tick-capacity (seeded 2027-01-02 10:04 CET)
 Frame: the lab's tick protocol observing ITSELF through the working-memory frame.
 
@@ -100,8 +100,8 @@ whether the frame is load-bearing or decorative.
 ## Falsification hooks (pre-registered step-2; adjudicated step-2, pinned step-4)
 
 - H79-1 capacity binding: SUPPORTED, 140 multi-tick lines post-directive
-  (n=834 slice), multi_share 0.464 honest caveat (step-2, §4) - TO PIN
+  (n=834 slice), multi_share 0.464 honest caveat (step-2, §4) - pinned
 - H79-2 offload continuity: SUPPORTED, pairing rate 0.933 (70/75 recent
-  cohort), post sidecar v3.8 fix (step-2, §4) - TO PIN
+  cohort), post sidecar v3.8 fix (step-2, §4) - pinned
 - H79-3 barrenness falsifier: NOT-FIRED, 0/7 terms unclaimed in proposals/
-  (step-2, §4) - TO PIN
+  (step-2, §4) - pinned
