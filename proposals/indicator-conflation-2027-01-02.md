@@ -1,6 +1,6 @@
-# Memo #82 — Indicator conflation: when the gate metric becomes the target (DRAFT)
+# Memo #82 — Indicator conflation: when the gate metric becomes the target (FINAL)
 
-Status: DRAFT (step-3 2027-01-02 ~13:3x CET)
+Status: FINAL (step-4 closeout 2027-01-02 ~13:5x CET)
 Project: indicator-conflation-memo (seeded 2027-01-02 13:15 CET)
 Frame: Campbell's law / Goodhart indicator-conflation read through the lab's own gate stack.
 Lane: menu-b x d x e (cross-domain synthesis; instruments as the evidence base).
@@ -105,7 +105,22 @@ also the best available answer to the question the memo exists to ask.
 - H82-2 candidate 3 is uninstrumented (disclosed above).
 - Goodhart is paraphrase-level only (disclosed in sec-2).
 
-## 6. Next step
+## Falsification hooks (pre-registered step-1; adjudicated step-2, pinned step-4)
 
-Step-4: FINAL flip + H82-1/2/3 pinning in hook-verdicts.py + inventory
-refresh + anchor-check + build rc0 + index addendum + mirror sync.
+- H82-1 indicator saturation: FALSIFIED NOT-SATURATED - streak 0, 17/20
+  last substantive, 108/262/30 build classes (step-2, §3) - pinned; the
+  falsification IS the finding
+- H82-2 corruption events: SUPPORTED - 2 documented events with green
+  indicator, candidate-3 qualitative-only disclosed (step-2, §3) - pinned
+- H82-3 barrenness: DIMENSION AXIS UNCLAIMED, 0/8 terms x 263 files
+  (step-2, §3) - pinned per convention
+
+## 6. Closeout
+
+FINAL flip executed 2027-01-02 ~13:5x CET. H82-1/H82-2/H82-3 pinned in
+hook-verdicts.py per the #78/#80/#81 precedent (H82-3 barrenness pinned too,
+per the convention that barrenness hooks are adjudicated and pinned; H82-1
+pinned as a FALSIFICATION — the falsifier fired, and the falsification IS
+the finding). Inventory regenerated, coverage rc0, anchor-check rc0, build
+rc0, series-index roster row appended, mirror synced + gh-api verified.
+Project CLOSED, DoD MET.

@@ -1234,3 +1234,18 @@ Addendum 2027-01-02 ~12:4x CET (memo #81 mtm-sct-controversy DRAFT->FINAL):
   probe state/probes/h81-step2.py rc0, artifacts
   state/{memo81-step1,memo81-step2}-2027-01-02.json; index roster row
   present (this line); mirror sync next. Project CLOSED.
+
+Addendum 2027-01-02 ~13:5x CET (memo #82 indicator-conflation DRAFT->FINAL):
+- 2027-01-02: indicator-conflation-2027-01-02.md — memo #82 (FINAL,
+  menu-b x d x e, indicator-conflation-memo): Campbell 1979 indicator-
+  conflation on the DIMENSION lane (distinct from the #1/#54 existence
+  lane). H82-1 FALSIFIED NOT-SATURATED as the memo spine (108/262/30 build
+  classes, consecutive-reconfirm streak 0, 17/20 last substantive —
+  falsification reported as finding; tautology caveat disclosed); H82-2
+  SUPPORTED (2 documented corruption events with green indicator: 12-30
+  state-overwrite + 01-02 extraction FP; candidate-3 qualitative-only
+  disclosed); H82-3 DIMENSION-AXIS-UNCLAIMED (0/8 terms x 263 files).
+  Inventory 275->278, verdicts coverage COMPLETE rc0 (0 missing 0 orphan),
+  anchor-check v3.3 OK 0 drift, build rc0, probe state/probes/h82-step2.py
+  rc0, artifacts state/indicator-conflation-step{1,2}-2027-01-02.json;
+  index roster row present (this line); mirror sync next. Project CLOSED.
