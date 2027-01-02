@@ -1,0 +1,33 @@
+{
+ "project": "r2-delayed-control-design",
+ "step": "step-3-baseline-snapshot",
+ "ts": "2027-01-02 05:01 CET",
+ "window_open": "2027-01-02 04:45 CET",
+ "rule": "R4 baseline = change rate on memos receiving NO append event in the window; this snapshot is the pre-window reference for C-pool derived surfaces",
+ "files": {
+  "29": {
+   "file": "instrument-artifact-lineage-2026-12-27.md",
+   "sha256": "fe017998df70b0f3",
+   "mtime": "2027-01-01 13:31"
+  },
+  "56": {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "sha256": "330cba322690b88c",
+   "mtime": "2027-01-02 04:03"
+  },
+  "67": {
+   "file": "synthesis-grandmother-cell-identity-2026-12-31.md",
+   "sha256": "0b26582e6513f31d",
+   "mtime": "2026-12-31 14:16"
+  },
+  "75": {
+   "file": "split-brain-interpreter-2027-01-01.md",
+   "sha256": "91b44852bfac092a",
+   "mtime": "2027-01-01 16:02"
+  }
+ },
+ "hook_verdicts": {
+  "sha256": "6c94187f30bd6e21",
+  "keys": 7
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "project": "r2-delayed-control-design",
+ "step": "step-3-window-monitor",
+ "ts": "2027-01-02 05:01 CET",
+ "window": {
+  "W1_open": "2027-01-02 04:45:00+01:00",
+  "W1_close": "2027-01-30 04:45:00+01:00"
+ },
+ "notebook_lines_scanned": 1630,
+ "events_in_window": 1,
+ "T_instances": 0,
+ "C_instances": 1,
+ "power_rule": "n<10 UNDER-POWERED per H76-1 pre-registration (frozen)",
+ "delta_ready_instances": [],
+ "baseline_flags": [],
+ "events": [
+  {
+   "line": 1630,
+   "ts": "2027-01-02 04:47",
+   "class": "MENTION",
+   "memo": 31,
+   "arm": "C",
+   "delta_ready": false,
+   "hours_elapsed": 0.2,
+   "builds_after": 1,
+   "excerpt": "2027-01-02 04:47 CET | tick | project | r2-delayed-control-design STEP2 CLOSED (menu-f, multi-tick): target selection + assignment table PRE-REGISTERED before any outcome read - T "
+  }
+ ],
+ "next": "T1 = R1C-RECHECK dated 2027-01-04 (registry); re-run this monitor at/after each scheduled natural event and at delta; verdict at W1 close per R5"
+}
