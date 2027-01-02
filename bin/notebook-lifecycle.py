@@ -40,7 +40,16 @@ PROJ_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$")
 # returned 'menu-b'/'menu-c' as the project and swallowed the real project's
 # close events (sidecar-open-audit finding, 2026-12-30 11:4x: 19/20 'open' entries
 # were false opens; ci-core-aggregate-sources' PROJECT CLOSED line hid under menu-b).
-NOISE = re.compile(r"^(step[- ]?\d.*|v\d.*|h\d.*|memo#?\d.*|rc\d+.*|f\d+.*|menu[-/][a-e](/[a-e])?)$", re.I)
+# v3.8: memo-NOISE alternative refined (working-memory-tick-capacity step-2,
+# 2027-01-02 10:2x CET): old 'memo#?\d.*' swallowed ENTIRE memoNN-slug project
+# tokens (memo78-replay-scheduling, memo77-reductionism, memo29-hook-recensus,
+# memo54-literature-addendum), losing their lifecycle events and misattributing
+# them to 'multi-tick'. New rule keeps bare memo refs (memo#78, memo29) as
+# noise but lets memoNN-<slug> tokens through to the PROJ_RE check.
+# Scope-bounded: artifact-path tokens (state/memo78-step2-...json) carry '/'
+# and never match PROJ_RE anyway; corpus scan shows all memoNN-slug tokens
+# are genuine project tags (4 distinct, all in active_projects history).
+NOISE = re.compile(r"^(step[- ]?\d.*|v\d.*|h\d.*|memo#?\d+(?![a-z0-9-]*-[a-z])|rc\d+.*|f\d+.*|menu[-/][a-e](/[a-e])?)$", re.I)
 CLOSED_RE = re.compile(r"\bclosed\b", re.I)
 # v3.6 close-phrasing-variant class (sidecar-open-audit residual L1365):
 # 'drift-trajectory-archaeology FINAL / DoD MET' carried no 'closed' token.
