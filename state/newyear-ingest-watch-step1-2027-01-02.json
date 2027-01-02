@@ -1,0 +1,13 @@
+{
+  "project": "newyear-ingest-watch",
+  "step": "step-1 preflight",
+  "ts_stockholm": "2027-01-02 06:3x CET",
+  "purpose": "Verify the year-boundary ingest surface BEFORE the first 2027 records land (07:30 digest), so the Jan-2 flip is confirm-not-debug.",
+  "findings": {
+    "F1": "weekday-presence-gate live rc0: 0 zero-record weekdays in window [2026-12-14..2027-01-01], 19 days, 209 records; 2027-01-01(Fri) holiday zero correctly demoted to informational (holiday-presence-fix works at the real boundary).",
+    "F2": "growth-day-trigger date logic audited: conditions = build on D + max n_incidents > baseline (209) + D >= earliest (2027-01-02) + D not Swedish holiday; holidays skipped not postponed; NO weekday requirement - 2027-01-02 (Sat) is a legitimate trigger day. Holiday fn imports swedish_holidays() from weekday-presence-gate (stdlib Easter, covers 2027+2028).",
+    "F3": "build-history.jsonl: hourly builds; latest 2027-01-02 05:00 UTC n=209 flat. Expect first n>209 in the build AFTER the 07:30 digest appends; earliest flip observable ~08:00 UTC+1 build, i.e. the 08:00-08:15 tick window (or 08:30 digest-adjacent tick).",
+    "F4": "risk check: digest job f4e3df0 last success 2027-01-01T06:30Z streak 0 - digest healthy, ingest path expected live at 07:30 today."
+  },
+  "next_step": "step-2 (tick after 07:30): verify first 2027-dated records present, growth-day-trigger flips TRIGGERED, weekday-presence-gate extends cleanly over Jan 1-2 window, record Jan-2 baseline; if n still flat after digest, adjudicate (digest-silent vs feed-empty) before touching anything."
+}
