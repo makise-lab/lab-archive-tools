@@ -1,6 +1,6 @@
 # Memo #81 — Multiple-traces vs standard consolidation: the controversy as the lab's mapping-axis question (FINAL)
 
-Status: FINAL (step-4 closeout 2027-01-02 ~12:5x CET)
+Status: FINAL (step-4 closeout 2027-01-02 ~12:4x CET)
 Project: mtm-sct-controversy-memo (seeded 2027-01-02 12:01 CET)
 Frame: the MTM-vs-SCT controversy read as a falsifiable question about how
 the lab's re-adjudications behave.
@@ -107,7 +107,7 @@ holds the tag/capture axis - both disclosed as partial occupants.
   (step-2, §4) - pinned
 - H81-3 barrenness: CONTROVERSY AXIS UNCLAIMED, 0/6 core terms (step-2, §4) - pinned per convention
 
-FINAL flip executed 2027-01-02 ~12:5x CET. H81-1/H81-2/H81-3 pinned in
+FINAL flip executed 2027-01-02 ~12:4x CET. H81-1/H81-2/H81-3 pinned in
 hook-verdicts.py per the #78/#80 precedent (H81-3 barrenness pinned too, per
 the convention that barrenness hooks are adjudicated and pinned). Inventory
 regenerated, coverage rc0, anchor-check rc0, build rc0, series-index roster

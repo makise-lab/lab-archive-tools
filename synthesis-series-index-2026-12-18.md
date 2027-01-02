@@ -1217,7 +1217,7 @@ Addendum 2027-01-02 ~11:5x CET (memo #80 synaptic-tagging-capture DRAFT->FINAL):
   artifacts state/{synaptic-tagging-capture-step1,stc-step2}-2027-01-02.json;
   index roster row present (this line); mirror sync next. Project CLOSED.
 
-Addendum 2027-01-02 ~12:5x CET (memo #81 mtm-sct-controversy DRAFT->FINAL):
+Addendum 2027-01-02 ~12:4x CET (memo #81 mtm-sct-controversy DRAFT->FINAL):
 - 2027-01-02: mtm-sct-controversy-2027-01-02.md — memo #81 (FINAL,
   menu-d x b, mtm-sct-controversy-memo): the Teyler & Di Scenna 1986
   indexing-vs-storage controversy (Squire 1992 primary SCT pin, PMID
