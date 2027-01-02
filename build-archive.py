@@ -1996,7 +1996,7 @@ def main():
     except Exception as _eua:
         print('anchor-leak: WARN %s' % _eua)
         _alarm_ledger('anchor-leak', 'WARN', 'anchor-leak: WARN %s' % _eua)
-    # growth-day trigger gate (wired 2027-01-02 05:5x CET tick,
+    # growth-day trigger gate (wired 2027-01-02 05:34 CET tick,
     # growth-day-trigger step 2): mechanical enforcement of the
     # "first non-holiday build day with corpus growth (earliest 2027-01-02)"
     # trigger the H73-3 re-verify residual + r2 window T2 wait on (was
