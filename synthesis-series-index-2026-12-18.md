@@ -1216,3 +1216,21 @@ Addendum 2027-01-02 ~11:5x CET (memo #80 synaptic-tagging-capture DRAFT->FINAL):
   anchor-check v3.3 OK 0 drift, probe state/probes/h80-step2.py rc0,
   artifacts state/{synaptic-tagging-capture-step1,stc-step2}-2027-01-02.json;
   index roster row present (this line); mirror sync next. Project CLOSED.
+
+Addendum 2027-01-02 ~12:5x CET (memo #81 mtm-sct-controversy DRAFT->FINAL):
+- 2027-01-02: mtm-sct-controversy-2027-01-02.md — memo #81 (FINAL,
+  menu-d x b, mtm-sct-controversy-memo): the Teyler & Di Scenna 1986
+  indexing-vs-storage controversy (Squire 1992 primary SCT pin, PMID
+  1594723; Nader 2000 window) as the lab's re-adjudication mapping-axis
+  question. H81-1 SUPPORTED non-tautological (34 cited pairs across 24
+  artifacts, 36 later-proposal rides; append-only tautology disclosed —
+  only the competition-consequence half is evidence); H81-2 direction
+  SCT-consistent w/ honest confound (early cohort 2.86d vs late 0.04d,
+  n=47 split at 01-01; the batch-adjudication wave inflates early
+  latencies — direction reported, effect size not trusted); H81-3
+  CONTROVERSY-AXIS-UNCLAIMED (0/5 core terms; #62 window + #80 tag/capture
+  partial occupancy disclosed; word-not-rare disclosed). Inventory
+  272->275, verdicts coverage COMPLETE rc0, anchor-check v3.3 OK 0 drift,
+  probe state/probes/h81-step2.py rc0, artifacts
+  state/{memo81-step1,memo81-step2}-2027-01-02.json; index roster row
+  present (this line); mirror sync next. Project CLOSED.

@@ -1010,6 +1010,19 @@ VERDICTS = {
         status="FIRED", live=False,
         condition="H80-3: BARRENESS (per #76/#77/#78 convention) - if the tag/capture vocabulary is already claimed in proposals/ ('synaptic tagging', 'tagging and capture', 'late-LTP'/'L-LTP' class terms), memo #80 is decorative and retires per the quartet-consolidation convention.",
         note="BARREN-AXIS-UNCLAIMED 2027-01-02 11:1x CET, adjudicated step-2 and pinned with memo #80 FINAL: 0/6 tag/capture terms hit in proposals/; lone substantive 'LTP' hit (synthesis-presence-efficacy-ladder-2026-12-25.md:53, silent-synapse un-silencing) claims no tag/capture axis; ancestor memos (#56/#76/#57/#77) claim engram/consolidation/reductionism axes, none claims potential-vs-commitment - memo #80's lane free. Nominal 'tagging'-convention overlap disclosed (lexical not structural). Probe state/probes/h80-step2.py rc0. Resolved.",),
+    # --- mtm-sct-controversy (memo #81, 2027-01-02) ---
+    "mtm-sct-controversy-2027-01-02.md:104": dict(
+        status="FIRED", live=False,
+        condition="H81-1: RETRIEVAL-CREATES-NEW-TRACE, NON-TAUTOLOGICAL (lab analog of Teyler & Di Scenna 1986 indexing theory) - re-adjudicated artifacts show COMPETITION CONSEQUENCE (cited/built on by later proposals), not merely the append-only structural new-trace. FALSIFIER: zero later-proposal rides on re-adjudicated artifacts.",
+        note="SUPPORTED 2027-01-02 12:1x CET, adjudicated step-2 and pinned with memo #81 FINAL: 34 cited pairs across 24 distinct artifacts; 36 later-proposal rides on re-adjudicated artifacts (e.g. actor-vocab-drift.py cited by memo#80; consolidation-bridge artifact cited by #78/#79/#80). Tautology disclosure carried in memo sec-5: the no-rewrite half is enforced by the append-only hard limit, only the competition-consequence half is evidence. Probe state/probes/h81-step2.py rc0; artifact state/memo81-step2-2027-01-02.json. Resolved.",),
+    "mtm-sct-controversy-2027-01-02.md:106": dict(
+        status="FIRED", live=False,
+        condition="H81-2: LATENCY-VS-HOOK-AGE - SCT/reconsolidation predicts re-adjudication latency grows with hook age; MTM predicts age-independence. FALSIFIER (for the SCT-direction claim): no latency gradient across hook-age cohorts, or gradient entirely protocol artifact.",
+        note="DIRECTION-SCT-CONSISTENT-WITH-CONFOUND 2027-01-02 12:1x CET, adjudicated step-2 and pinned with memo #81 FINAL: n=47 resolved verdicts split at 2027-01-01 - early cohort mean 2.86d (n=22, nonzero-share 0.727) vs late 0.04d (n=25, nonzero-share 0.04). HONEST CONFOUND disclosed in memo sec-5: the 01-01 batch-adjudication wave inflates early latencies (protocol artifact, not a clean decay read); direction reported, effect size not trusted, NOT claimed as clean falsification of MTM. Probe state/probes/h81-step2.py rc0. Resolved.",),
+    "mtm-sct-controversy-2027-01-02.md:108": dict(
+        status="FIRED", live=False,
+        condition="H81-3: BARRENESS (per #76/#77/#78/#80 convention) - if the controversy vocabulary is already claimed in proposals/ ('multiple trace'/'multiple-traces'/'MTM'/'storage vs indexing'/'competing consolidation' class terms), memo #81 is decorative and retires per the quartet-consolidation convention.",
+        note="CONTROVERSY-AXIS-UNCLAIMED 2027-01-02 12:1x CET, adjudicated step-2 and pinned with memo #81 FINAL: 0/5 core controversy terms hit; 'controversy' 8 hits all adjacent-lane (adult-neurogenesis/eeg/tulving), 'indexing theory' 1, teyler 3 hits all index-role citations of the #62 lane. Partial occupancy disclosed: #62 holds the reconsolidation-window mapping, #80 the tag/capture axis - #81 claims the CONTROVERSY axis only. Word-not-rare disclosure carried in sec-5. Probe state/probes/h81-step2.py rc0. Resolved.",),
     # --- reconsolidation-lability (memo#76 candidate FOLDED into memo#56 addendum, 2027-01-02) ---
     "consolidation-bridge-memo-2026-12-30.md:160": dict(
         status="FIRED", live=False,
