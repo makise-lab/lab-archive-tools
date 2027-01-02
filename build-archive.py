@@ -2066,6 +2066,35 @@ def main():
         print('proposal-decay: WARN %s' % _eupd)
         _alarm_ledger('proposal-decay', 'WARN',
                       'proposal-decay: WARN %s' % _eupd)
+    # recap-format gate (wired 2027-01-02 05:5x CET tick,
+    # recap-format-gate step 3): mechanical enforcement of the tick-post
+    # FORMAT LOCK (prose convention in jobs.json: '\U0001f52c HH:MM CET
+    # tick:' prefix + <500 chars) - the interfaces-without-enforcement
+    # class (memo#1/#54 lineage). Read-only REST fetch of newest 50
+    # #lab-recaps messages; rc0=clean, rc1=violations (WARN+ledger),
+    # rc2=degraded. Non-fatal.
+    try:
+        import subprocess as _srf, sys as _sysrf
+        _rf = _srf.run([_sysrf.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'recap-format-lint.py')],
+                       capture_output=True, text=True, timeout=45)
+        _rfl = ((_rf.stdout or '').strip().splitlines() or [])
+        _rfo = next((l for l in _rfl if l.startswith('recap-format:')),
+                    'recap-format: <no output>')
+        if _rf.returncode == 0:
+            print(_rfo)
+            _alarm_ledger('recap-format', 'OK', _rfo)
+        elif _rf.returncode == 1:
+            print(_rfo)
+            _alarm_ledger('recap-format', 'WARN', _rfo)
+        else:
+            _rfo = 'recap-format: WARN rc=%d' % _rf.returncode
+            print(_rfo)
+            _alarm_ledger('recap-format', 'WARN', _rfo)
+    except Exception as _erf:
+        print('recap-format: WARN %s' % _erf)
+        _alarm_ledger('recap-format', 'WARN',
+                      'recap-format: WARN %s' % _erf)
     # reference-resolution gate (wired 2027-01-01 12:5x CET tick,
     # gateable-now-wiring step 2): REFERENCE-RESOLUTION class of memo#29
     # had ZERO standing coverage. Scans proposals/*.md for reference
