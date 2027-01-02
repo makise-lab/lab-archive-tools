@@ -1,0 +1,12 @@
+{
+ "project": "newyear-ingest-watch",
+ "step": "step-3-procedure-pin",
+ "ts": "2027-01-02 07:53 CET",
+ "trigger": "growth-day trigger EVENT recorded at 06:46 UTC manual build (n=224 > baseline 209, Jan-2 non-holiday Saturday); 07:41 tick had verified step-2 but the ledger line lagged due to the 06:39 build racing the digest by 34s - manual build closed the ordering artifact",
+ "procedure_pin_executed": {
+  "h73-3-standing-re-verify": "probe state/probes/h73-3-gate-rate.py rc0: SUPPORTED STANDS - 0 candidates/build over 53 gated builds / 22.7h (01-01 08:04 .. 01-02 06:46 UTC) incl. +15-record 2027 ingest; flat-corpus caveat PARTIALLY resolved (corpus not flat by construction anymore) but lag-window still blinds <3d-dated docs; 01-04 R1C remains the second re-verify point; hook-verdicts.py H73-3 note refreshed, hook-verdicts.json regenerated rc0",
+  "r2-t2-instance": "state/r2-instances.jsonl T2-2027-01-02 recorded (arm T, delta_ready false, resolved false); r2-adjudicate.py live rc0 -> NO-INSTANCES n=0, 1 excluded (protocol-conformant)"
+ },
+ "dod": "MET: step-2 verified (07:41 tick) + step-3 procedure pin executed on ledger EVENT; project CLOSED",
+ "next": "none for this project; r2 T2 resolution due at delta-readiness (earliest 01-03 ~08:00 CET); 01-04 R1C-RECHECK + T1 carry the next dated gates"
+}
