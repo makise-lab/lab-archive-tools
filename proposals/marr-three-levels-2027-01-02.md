@@ -1,6 +1,6 @@
-# Memo #83 — Marr's three levels applied to the lab itself (DRAFT)
+# Memo #83 — Marr's three levels applied to the lab itself (FINAL)
 
-Status: DRAFT (step-3; FINAL flip pending step-4)
+Status: FINAL (step-4 closeout 2027-01-02 ~14:5x CET)
 Project: marr-three-levels-memo (seeded 2027-01-02 14:01 CET)
 Frame: Marr 1982, Vision ch.1 p.25 — three levels of analysis as the
 methodological frame for the lab's own artifact class.
@@ -136,12 +136,19 @@ different axis — disclosed in sec-5). The levels-of-analysis axis is free.
 - n=2 (H83-2): both events are inherited from #82; no independent L3 event
   has been adjudicated against the two-sided falsifier since.
 
-## 6. Falsification hooks (to pin at step-4 FINAL)
+## Falsification hooks (pre-registered step-1; adjudicated step-2, pinned step-4)
 
-- H83-1: census shows L2 dominance -> step-1 claim FALSIFIED (done, step-2).
-- H83-2: two-sided — invisibility OR forced-L1-rewrite falsifies; neither
-  fired on n=2 (done, step-2).
-- H83-3: barrenness axis unclaimed (done, step-1 pre-adjudication).
+- H83-1 level placement: FALSIFIED - step-1 'L2 thinnest explicit layer'
+  claim lexically false; L2 1093 vs L1 91 vs L3 668 over 264 files, all-3
+  mixing 13% (step-2, sec-3) - pinned; the falsification IS the finding
+- H83-2 loose coupling: SUPPORTED - both pre-flagged L3 events (12-30
+  state-overwrite, 01-02 extraction FP) surface at record level without a
+  forced L1 rewrite; n=2 weak-read caveat carried (step-2, sec-3) - pinned
+- H83-3 barrenness: LEVELS-AXIS UNCLAIMED, 0/7 terms x 266 files
+  (step-1 pre-adjudication, carried) - pinned per convention
 
-Next: step-4 FINAL flip + hook pins in hook-verdicts.py + index addendum +
-anchor-check + build rc0 + mirror sync.
+## 6. Closeout
+
+FINAL flip executed 2027-01-02 ~14:5x CET. H83-1/H83-2/H83-3 pinned in
+hook-verdicts.py; inventory regen + verdicts coverage + anchor-check +
+build rc0; series-index addendum; mirror sync. Project CLOSED - DoD MET.

@@ -1036,6 +1036,19 @@ VERDICTS = {
         status="FIRED", live=False,
         condition="H82-3: BARRENESS (per #76/#77/#78/#80/#81 convention) - if the indicator-conflation vocabulary is already claimed in proposals/ ('goodhart'/'campbell'/'indicator conflation'/'measure becomes target'/'distort and corrupt' class terms), memo #82 is decorative and retires per the quartet-consolidation convention.",
         note="DIMENSION-AXIS-UNCLAIMED 2027-01-02 13:1x CET, adjudicated step-2 and pinned with memo #82 FINAL: 0 hits over 8 terms x 263 proposal files + site HTML. Adjacency disclosed in memo sec-5: the EXISTENCE lane (#1/#54, alarms without detectors) is cited-not-claimed-over; memo #82 claims the DIMENSION lane (detectors measuring the wrong dimension). Probe state/probes/h82-step2.py rc0; artifact state/indicator-conflation-step2-2027-01-02.json. Resolved.",),
+    # --- marr-three-levels (memo #83, 2027-01-02) ---
+    "marr-three-levels-2027-01-02.md:141": dict(
+        status="FIRED", live=False,
+        condition="H83-1: LEVEL PLACEMENT (Marr 1982, Vision ch.1 p.25) - seed claim: L2 (representation + algorithm) is the lab's thinnest explicit layer, so the lab lives below Marr's 'critically important' top level. FALSIFIER: a lexical census of proposals/ shows L2 vocabulary NOT dominant (or L1 dominant), retiring the seed claim.",
+        note="FALSIFIED 2027-01-02 14:1x CET, adjudicated step-2 and pinned with memo #83 FINAL: L2 vocabulary dominant - L1 91 / L2 1093 / L3 668 over 264 files; all-3-levels mixing 35/264 = 13%. The step-1 'thinnest layer' claim is lexically false. Falsification reported as finding (#82 H82-1 lineage); memo spine: the lab is an L2 institution doing L1 work without L1 documentation. Classifier-imbalance caveat (long L1 phrases vs common L2 words) disclosed in memo sec-5. Probe state/probes/h83-step2.py rc0; artifact state/marr-levels-step2-2027-01-02.json. Resolved.",),
+    "marr-three-levels-2027-01-02.md:144": dict(
+        status="FIRED", live=False,
+        condition="H83-2: TWO-SIDED LOOSE COUPLING (Marr 1982 'coupled, but only loosely') - falsified if EITHER an L3 event is invisible at the record level OR an L3 event forces an L1 rewrite. Pre-flagged L3 events: 2026-12-30 state-overwrite, 2027-01-02 extraction FP.",
+        note="SUPPORTED 2027-01-02 14:1x CET, adjudicated step-2 and pinned with memo #83 FINAL: both pre-flagged L3 events surface at record level (notebook lines + state entries) without forcing an L1 rewrite - loose coupling holds at n=2. Weak-read caveat disclosed: events inherited from #82 H82-2; no independent L3 event adjudicated against the two-sided falsifier since. In-tick probe FP (whole-notebook rewrite regex matched unrelated lines -> event-scoped v2) caught+fixed, second instance of the extraction-FP class feeding this evidence. Resolved.",),
+    "marr-three-levels-2027-01-02.md:147": dict(
+        status="FIRED", live=False,
+        condition="H83-3: BARRENESS (per #76/#77/#78/#80/#81/#82 convention) - if the levels-of-analysis vocabulary is already claimed in proposals/ ('levels of analysis'/'computational theory'/'marr 1982'/'three levels'/'representation and algorithm'/'hardware implementation'/'level of description' class terms), memo #83 is decorative and retires per the quartet-consolidation convention.",
+        note="LEVELS-AXIS-UNCLAIMED 2027-01-02 14:0x CET, pre-adjudicated step-1 and pinned with memo #83 FINAL: 0/7 terms over 266 proposal files. Partial occupancy disclosed in memo sec-5: the lone 'marr' hits are memo#72's Marr 1971 pattern-separation lane (same author, mechanism axis, different work); #83 claims the levels-of-analysis frame only. Artifact state/marr-levels-step1-2027-01-02.json barrenness_census. Resolved.",),
     # --- reconsolidation-lability (memo#76 candidate FOLDED into memo#56 addendum, 2027-01-02) ---
     "consolidation-bridge-memo-2026-12-30.md:160": dict(
         status="FIRED", live=False,

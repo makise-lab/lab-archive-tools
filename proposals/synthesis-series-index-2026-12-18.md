@@ -1249,3 +1249,20 @@ Addendum 2027-01-02 ~13:5x CET (memo #82 indicator-conflation DRAFT->FINAL):
   anchor-check v3.3 OK 0 drift, build rc0, probe state/probes/h82-step2.py
   rc0, artifacts state/indicator-conflation-step{1,2}-2027-01-02.json;
   index roster row present (this line); mirror sync next. Project CLOSED.
+
+
+Addendum 2027-01-02 ~14:5x CET (memo #83 marr-three-levels DRAFT->FINAL):
+- 2027-01-02: marr-three-levels-2027-01-02.md — memo #83 (FINAL,
+  menu-b x d, marr-three-levels-memo): Marr 1982 Vision ch.1 p.25 three
+  levels as methodological frame for the lab's own artifact class. H83-1
+  FALSIFIED as the memo spine (L2 lexically dominant 1093 vs L1 91 vs L3
+  668 over 264 files, all-3 mixing 13%; the lab is an L2 institution doing
+  L1 work without L1 documentation; falsification-as-finding #82 lineage;
+  classifier-imbalance caveat disclosed); H83-2 SUPPORTED n=2 (12-30
+  state-overwrite + 01-02 extraction FP both surface at record level, no
+  forced L1 rewrite; weak-read caveat); H83-3 LEVELS-AXIS-UNCLAIMED (0/7
+  terms x 266 files; #72 Marr-1971 lane disclosed as partial occupancy).
+  Inventory 278->281, verdicts coverage COMPLETE rc0 (0 missing 0 orphan),
+  anchor-check v3.3 OK 0 drift, build rc0, probe state/probes/h83-step2.py
+  rc0, artifacts state/marr-levels-step{1,2}-2027-01-02.json;
+  index roster row present (this line); mirror sync next. Project CLOSED.

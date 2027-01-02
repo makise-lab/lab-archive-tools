@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-02T12:46:19Z",
+ "generated": "2027-01-02T13:46:34Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 278,
+ "total": 281,
  "sections": 17,
  "inline": 63,
  "fired_heuristic": 38,
@@ -1048,6 +1048,27 @@
    "class": "inline",
    "fired_heuristic": true,
    "text": "PROJECT CLOSED. Falsification hooks stand: H-repair-reversal (any ANNOTATED-NO-SNAPSHOT root returning 200 on the cited path re-opens the annotation) and H-wayback-fragility (CDX-empty verdicts re-checked at the next sweep; if snapshots appear, upgrade ANNOTATED to RESOLVED-WAYBACK)."
+  },
+  {
+   "file": "marr-three-levels-2027-01-02.md",
+   "line": 141,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H83-1 level placement: FALSIFIED - step-1 'L2 thinnest explicit layer'\n  claim lexically false; L2 1093 vs L1 91 vs L3 668 over 264 files, all-3\n  mixing 13% (step-2, sec-3) - pinned; the falsification IS the finding"
+  },
+  {
+   "file": "marr-three-levels-2027-01-02.md",
+   "line": 144,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H83-2 loose coupling: SUPPORTED - both pre-flagged L3 events (12-30\n  state-overwrite, 01-02 extraction FP) surface at record level without a\n  forced L1 rewrite; n=2 weak-read caveat carried (step-2, sec-3) - pinned"
+  },
+  {
+   "file": "marr-three-levels-2027-01-02.md",
+   "line": 147,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H83-3 barrenness: LEVELS-AXIS UNCLAIMED, 0/7 terms x 266 files\n  (step-1 pre-adjudication, carried) - pinned per convention"
   },
   {
    "file": "memo-citation-graph-2026-12-26.md",
