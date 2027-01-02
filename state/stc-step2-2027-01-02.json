@@ -1,0 +1,57 @@
+{
+ "probe": "h80-step2",
+ "project": "stc-potential-commitment-memo",
+ "h80_1": {
+  "verdict": "SUPPORTED",
+  "measurable": 44,
+  "same_day": 27,
+  "nonzero": 17,
+  "top": [
+   {
+    "key": "trio-preflight-0101-2026-12-25.md:58",
+    "reg": "2026-12-25",
+    "adj": "2027-01-01",
+    "days": 7
+   },
+   {
+    "key": "trio-preflight-0101-2026-12-25.md:61",
+    "reg": "2026-12-25",
+    "adj": "2027-01-01",
+    "days": 7
+   },
+   {
+    "key": "trio-preflight-0101-2026-12-25.md:64",
+    "reg": "2026-12-25",
+    "adj": "2027-01-01",
+    "days": 7
+   },
+   {
+    "key": "actor-vocab-drift-2026-12-26.md:70",
+    "reg": "2026-12-26",
+    "adj": "2027-01-01",
+    "days": 6
+   },
+   {
+    "key": "state-backup-ring-2026-12-26.md:51",
+    "reg": "2026-12-26",
+    "adj": "2027-01-01",
+    "days": 6
+   }
+  ],
+  "caveat": "day granularity; sub-day latency invisible; same-day counts as 0 (conservative)"
+ },
+ "h80_2": {
+  "verdict": "SUPPORTED",
+  "refresh_cited": 3,
+  "no_ref": 52,
+  "examples": [
+   "consolidation-bridge-memo-2026-12-30.md:164",
+   "kandel-reductionism-2027-01-02.md:111",
+   "split-brain-interpreter-2027-01-01.md:82"
+  ]
+ },
+ "h80_3": {
+  "verdict": "BARREN-AXIS-UNCLAIMED",
+  "hits": {}
+ }
+}
