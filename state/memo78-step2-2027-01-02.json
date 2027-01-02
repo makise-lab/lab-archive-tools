@@ -1,0 +1,37 @@
+{
+ "project": "memo78-replay-scheduling",
+ "step": 2,
+ "ts": "2027-01-02 09:18",
+ "h78_3_formal_adjudication": {
+  "verdict": "NOT-BARREN on dynamics axis (confirmed pre-audit)",
+  "evidence": "grep proposals/: Skaggs=0, Nadasdy=0, 'time-compression'/'time compression'=0, 'post-learning asymmetry'=0; 'asymmetric' single hit consolidation-analogy-2026-12-28.md:32 is asymmetric RECOVERABILITY (loss-direction), not scheduling asymmetry; 'replay' hits 21 proposals all mapping-axis (#11 lineage)",
+  "ruling": "SCHEDULING-ASYMMETRY + COMPRESSION axes UNCLAIMED; memo#11 mapping overlap must be stated honestly in sec-5"
+ },
+ "h78_1_probe": {
+  "verdict": "SUPPORTED",
+  "method": "build-history.jsonl 398 builds, 397 consecutive transitions; post-ingest = n_incidents increased vs prior build; derived-surface delta = count of 7 derived counters changed + mean rel delta",
+  "post_ingest": {
+   "n": 11,
+   "mean_changed_counters": 3.727,
+   "mean_rel_delta": 0.0815
+  },
+  "flat": {
+   "n": 386,
+   "mean_changed_counters": 0.067,
+   "mean_rel_delta": 0.0191
+  },
+  "diff": 3.6599,
+  "se": 0.3431,
+  "t": 10.67,
+  "caveats": [
+   "one post-ingest transition spans a 3-day weekend gap (12-22 08:05 -> 12-25 04:32, changed=7 max outlier)",
+   "n_post_ingest=11 small but effect size ~55x baseline; asymmetry direction unambiguous"
+  ],
+  "interpretation": "lab analog of Wilson/McNaughton 1994 S1: re-derivation fires far harder immediately after ingest, then decays to flat - the post-behavior SWS asymmetry has a direct mechanical twin in the gated-build stack"
+ },
+ "h78_2_evidence": {
+  "verdict": "SUPPORTED (cadence-gated-on-experience falsifier absent)",
+  "evidence": "386 flat transitions with builds still running; daily digest job streak 0 incl. flat days (01-01 n=209 flat, 01-02 ingest); digest/build/deep cadence does not skip on flat corpus - matches Gupta 2010 'not a simple function of experience'"
+ },
+ "next_step": "step-3: memo#78 DRAFT (sec-5 must carry #11 overlap + weekend-gap caveat), then formal adjudication + hook pinning"
+}
