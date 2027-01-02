@@ -1,20 +1,20 @@
 {
- "generated": "2027-01-01T15:03:04Z",
+ "generated": "2027-01-02T02:34:25Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
- "total": 256,
+ "total": 260,
  "counts_by_status": {
-  "FIRED": 17,
+  "FIRED": 20,
   "FIRED-PARTIAL": 5,
   "FIRED-ADJACENT": 1,
   "NOT-FIRED": 18,
   "PENDING": 177,
   "PENDING-UNPINNED": 1,
   "SUPERSEDED": 2,
-  "EXTRACTION-FP": 34
+  "EXTRACTION-FP": 35
  },
  "coverage": {
-  "inventory_items": 256,
-  "verdicts": 256,
+  "inventory_items": 260,
+  "verdicts": 260,
   "missing_verdict": [],
   "orphan_verdict": [],
   "complete": true
@@ -1298,6 +1298,36 @@
    "note": "Pinned 2026-12-30 07:1x CET with memo #56 FINAL (section-5 pinned form; body falsifier at :91). Instance 1: year-end-corpus-retro (05:17, slow lane) findings 2+3 -> weekday-presence-gate (05:33, fast-lane enforcement). Overclaim scope explicit: framing not mechanism; inherits memo #38 confinement. Biological referent: McClelland/McNaughton/O'Reilly 1995; Wilson/McNaughton 1994."
   },
   {
+   "key": "consolidation-bridge-memo-2026-12-30.md:160",
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 160,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H76-1: RETRIEVAL-INDUCED LABILITY - memos re-derived/recounted after publication show a higher rate of subsequent headline change than never-re-derived memos. FALSIFIES if the re-derived cohort shows equal-or-lower headline-changing rate than the rest of the series.",
+   "note": "FIRED/NOT-SUPPORTED-UNDER-POWERED 2027-01-02 03:4x CET, adjudicated step-2, pinned with the memo#56 sec-6 addendum (memo#76 candidate FOLDED): crude mention-count proxy INVERTS - cohort {21,29,60} 0-2 addendum mentions vs non-cohort #72:4/#73:2; cohort includes genuinely headline-moving events (#29 coverage flip, H60-2 re-pin) but #21 recount CONFIRMED headlines - provenance membership != movement membership. UNDER-POWERED (n~8); proper per-memo addendum EVENT extraction deferred as residual R1. Artifact state/reconsolidation-lability-step2-2027-01-02.json. Resolved at proxy confidence."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:164",
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 164,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H76-2: WINDOW EFFECT - corrections cluster immediately after the retrieval event (same-day addenda), mirroring Nader's time-limited window (~5 h; 6 h delay -> no amnesia). FALSIFIES if addendum lags from triggering re-derivations are not same-day dominated.",
+   "note": "SUPPORTED-WITH-CAVEAT 2027-01-02 03:4x CET, adjudicated step-2, pinned with the memo#56 sec-6 addendum: 3/3 trigger->addendum pairs same-day (memo29 flip ~0-34min, swedish-recount ~7min, H60-2 re-pin ~32min). CAVEAT: Nader's critical delayed-control condition (6h -> no amnesia) has NO lab analog - same-tick recording by construction makes same-day dominance partly tautological; the window claim is only as strong as the absence of a lagged counterfactual. Residual R2: a genuine delayed-control analog would require deferring an addendum across ticks by design. Resolved with caveat."
+  },
+  {
+   "key": "consolidation-bridge-memo-2026-12-30.md:168",
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 168,
+   "class": "list-item",
+   "status": "FIRED",
+   "live": false,
+   "condition": "H76-3: BARRENESS vs #61-65 rubric - if the already-published consolidation/economy memos (#56/#38/#6/#59) already imply the probe results, the reconsolidation framing adds nothing and the memo#76 candidate retires per the quartet-consolidation convention. Adjudicated BEFORE probes per pre-registration.",
+   "note": "NOT-BARREN-WITH-CAVEAT 2027-01-02 03:4x CET, adjudicated step-2 BEFORE probes per pre-registration, pinned with the memo#56 sec-6 addendum: MAPPING axis BARREN - memo#56 H56-2 already publishes the retrieval-lability bridge and Nader 2000 was pinned as a source at the memo#56 seed section; DYNAMICS axis survives unclaimed - cohort lability RATES + addendum-lag WINDOW, neither measured by #56/#6/#38/#59. Consequence: the memo#76 candidate FOLDED into the #56 addendum (sec-6) rather than shipped standalone - lab convention prefers addendum over duplicate, and the standalone evidence base (H76-1 under-powered, H76-2 tautology-risk) would overclaim. Resolved."
+  },
+  {
    "key": "consolidation-retention-policy-2026-12-27.md:67",
    "file": "consolidation-retention-policy-2026-12-27.md",
    "line": 67,
@@ -2125,7 +2155,7 @@
    "status": "FIRED-PARTIAL",
    "live": false,
    "condition": "Block key covers BOTH hooks (section-block extraction, memo#26 clause-2 decomposition). H29-1 (CORE): the standing gate stack detects <=25% of instrument-artifact classes unaided - at pin time 1/6 = 17%, antecedent holds; FIRED (claim falsified) if a future artifact instance of a SECOND class is caught by a standing gate unaided (2/6 = 33% > 25%), or if a re-audit shows a gate that existed at instance time caught it. Anchor: state/instrument-artifact-detectability.json instance table; any new notebook artifact line must be adjudicated against that table within the same tick. H29-2 (SCOPE): the resistance claim (memo#29 F3) - if any future INSTRUMENT-VS-REALITY or DETECTOR-BLIND-SPOT instance is shown to have been caught by a standing gate that existed at its time (GATE-CAUGHT, not GATE-ABSENT/GATE-BLIND), F3 is falsified for that class and the gateability taxonomy must be re-derived. Verdict note must state which hook died (memo#26 clause 2).",
-   "note": "Curated 12:5x CET from auto-stub (seed text = memo#29 sec-5 block). DoD requires H29-1(CORE) pinned; H29-2 rides the same section-block key per memo#28 precedent. FIRED-PARTIAL 2027-01-01 13:3x CET (memo29-hook-recensus step-1, adjudicated late - the triggering line was the 12:48 tick's own): H29-1 (CORE) DIED - the 12:48 reference-resolution.py catch of the trio-runbook :245 dangling date ref is a genuine SECOND-class (REFERENCE-RESOLUTION, census n=12 class) instance caught by a gate standing as of the 12:48 build; standing-gate-caught share 1/6 -> 2/6 = 33% > 25%, the <=25% claim falsified. Caveats recorded: C1 catch happened during the gate's birth-dogfood (n=8 precedent adjudicated GATE-ABSENT-at-time, but H29-1 evaluates the CURRENT standing stack); C2 the second catch arrived exactly via memo#29 F2's causal order (instrument -> gate) - the falsification confirms the memo's finding. H29-2 (SCOPE) SURVIVES: no resisting-class instance caught by a standing gate since the pin. Artifact: state/memo29-hook-recensus-2027-01-01.json."
+   "note": "Curated 12:5x CET from auto-stub (seed text = memo#29 sec-5 block). DoD requires H29-1(CORE) pinned; H29-2 rides the same section-block key per memo#28 precedent. FIRED-PARTIAL 2027-01-01 13:3x CET (memo29-hook-recensus step-1, adjudicated late - the triggering line was the 12:48 tick's own): H29-1 (CORE) DIED - the 12:48 reference-resolution.py catch of the trio-runbook dangling date ref (245th line at the time) is a genuine SECOND-class (REFERENCE-RESOLUTION, census n=12 class) instance caught by a gate standing as of the 12:48 build; standing-gate-caught share 1/6 -> 2/6 = 33% > 25%, the <=25% claim falsified. Caveats recorded: C1 catch happened during the gate's birth-dogfood (n=8 precedent adjudicated GATE-ABSENT-at-time, but H29-1 evaluates the CURRENT standing stack); C2 the second catch arrived exactly via memo#29 F2's causal order (instrument -> gate) - the falsification confirms the memo's finding. H29-2 (SCOPE) SURVIVES: no resisting-class instance caught by a standing gate since the pin. Artifact: state/memo29-hook-recensus-2027-01-01.json."
   },
   {
    "key": "instrument-shape-audit-2026-12-27.md:72",
@@ -3276,6 +3306,16 @@
    "live": true,
    "condition": "AUTO-STUB at memo ship/edit: falsified growth assumption + retained falsification hook. Backlog #60 CLOSED. CANDIDATE EXTRACTION-FP (no condition syntax; prose fragment?). Curate the real falsification condition at next adjudication.",
    "note": "Auto-stubbed by bin/verdict-gap-gate.py at 2026-12-28T08:46:51Z (mode-A ship-lag / mode-B edit-shift closure). Seed text from inventory item synthesis-series-index-2026-12-18.md:547."
+  },
+  {
+   "key": "synthesis-series-index-2026-12-18.md:1144",
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 1144,
+   "class": "inline",
+   "status": "EXTRACTION-FP",
+   "live": false,
+   "condition": "(fragment) \"canonical 'Falsification hooks' form at FINAL per memo#74 precedent), build\"",
+   "note": "Prose fragment quoting the canonical heading name inside the memo#75 roster line; not a standalone condition. Latent since the 01-01 16:03 index append; surfaced by the 01-02 03:4x inventory regen during the reconsolidation-lability step-3 closeout."
   },
   {
    "key": "synthesis-series-layer-map-2026-12-26.md:49",

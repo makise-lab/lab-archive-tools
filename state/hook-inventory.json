@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01T15:02:33Z",
+ "generated": "2027-01-02T02:32:05Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 256,
+ "total": 260,
  "sections": 17,
- "inline": 62,
+ "inline": 63,
  "fired_heuristic": 32,
  "items": [
   {
@@ -264,6 +264,27 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "H56-3: CLS framing — fast verbatim digest ingestion (hippocampal lane) and slow\nwindow-aware corpus archaeology (cortical lane) are complementary, and slow-lane\nfindings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrenness (not\nfalsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos\nproduce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to\na slow-lane finding). The 12-30 retro->weekday-gate pair is instance 1."
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 160,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H76-1: RETRIEVAL-INDUCED LABILITY - memos re-derived/recounted after publication show a\nhigher rate of subsequent headline change than never-re-derived memos. FALSIFIES if the\nre-derived cohort shows equal-or-lower headline-changing rate than the rest of the series."
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 164,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H76-2: WINDOW EFFECT - corrections cluster immediately after the retrieval event\n(same-day addenda), mirroring Nader's time-limited window (~5 h; 6 h delay -> no amnesia).\nFALSIFIES if addendum lags from triggering re-derivations are not same-day dominated."
+  },
+  {
+   "file": "consolidation-bridge-memo-2026-12-30.md",
+   "line": 168,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "H76-3: BARRENESS vs #61-65 rubric - if the already-published consolidation/economy memos\n(#56/#38/#6/#59) already imply the probe results, the reconsolidation framing adds nothing\nand the memo#76 candidate retires per the quartet-consolidation convention. Adjudicated\nBEFORE probes per pre-registration."
   },
   {
    "file": "consolidation-retention-policy-2026-12-27.md",
@@ -1650,6 +1671,13 @@
    "class": "inline",
    "fired_heuristic": true,
    "text": "falsified growth assumption + retained falsification hook. Backlog #60 CLOSED."
+  },
+  {
+   "file": "synthesis-series-index-2026-12-18.md",
+   "line": 1144,
+   "class": "inline",
+   "fired_heuristic": false,
+   "text": "canonical 'Falsification hooks' form at FINAL per memo#74 precedent), build"
   },
   {
    "file": "synthesis-series-layer-map-2026-12-26.md",

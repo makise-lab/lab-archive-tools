@@ -121,3 +121,51 @@ findings drive fast-lane instrument changes. FRAMING-ONLY: retired for barrennes
 falsified by data disagreement) if over the 2027-01 window zero retro/archaeology memos
 produce a fast-lane instrument change (no gate, no prompt pin, no build wiring traced to
 a slow-lane finding). The 12-30 retro->weekday-gate pair is instance 1.
+
+## 6. Addendum 2027-01-02 — reconsolidation-lability probe (memo#76 candidate FOLDED)
+
+Project reconsolidation-lability-memo (seeded 03:01 CET, memo#76 candidate) pre-registered
+three hooks against the lab read-only-record assumption using Nader/Schafe/LeDoux 2000
+(retrieval returns a consolidated memory to a labile state; already pinned as a SOURCE at
+this memo's seed, :19). Step-2 probes fired 03:16 CET; step-3 scope ruling 03:4x CET:
+**FOLD into this addendum — no standalone memo#76.** Rationale: the pre-registered
+barrenness-first ordering (H76-3 adjudicated before probes) found the MAPPING axis BARREN
+(this memo's H56-2 already publishes the retrieval-lability bridge, verdict-holding form);
+the DYNAMICS axis survives but its measurement evidence is thin (H76-1 under-powered on a
+crude mention-count proxy, n~8; H76-2 3/3 same-day pairs but the delayed-control condition
+has no lab analog by construction — same-tick recording). A standalone memo on that
+evidence base would overclaim; lab convention prefers addendum over duplicate.
+
+Probe verdicts (artifact state/reconsolidation-lability-step2-2027-01-02.json):
+- H76-1 (re-derived-cohort lability rates): NOT-SUPPORTED on the crude proxy, UNDER-POWERED
+  — cohort {21,29,60} show 0-2 addendum mentions vs non-cohort #72:4/#73:2; the proxy
+  conflates citing 'addendum' with headline-changing addenda (#21 recount CONFIRMED
+  headlines; provenance membership != movement membership). A proper probe needs
+  per-memo addendum EVENT extraction from the notebook — recorded as RESIDUAL R1.
+- H76-2 (same-day addendum window): SUPPORTED-WITH-CAVEAT — 3/3 trigger->addendum pairs
+  same-day (memo29 flip ~0-34min, swedish-recount ~7min, H60-2 re-pin ~32min), but Nader's
+  critical delayed-control condition (6h -> no amnesia) has no lab analog; the window claim
+  is only as strong as the absence of a lagged counterfactual. RESIDUAL R2: a genuine
+  delayed-control analog would require deferring an addendum across ticks by design.
+- H76-3 (barrenness vs #61-65 rubric): NOT-BARREN-with-caveat — mapping axis BARREN
+  (deference to H56-2 above), dynamics axis (cohort lability RATES + addendum-lag WINDOW)
+  unclaimed by #56/#6/#38/#59. This addendum is the dynamics-axis record.
+
+Residuals (parked, not this memo's DoD): R1 proper event-extraction probe for H76-1;
+R2 delayed-control design for H76-2. Neither blocks closure of this memo; the H56-x hooks
+above are untouched (anchors intact).
+
+### Falsification hooks (pinned)
+
+H76-1: RETRIEVAL-INDUCED LABILITY - memos re-derived/recounted after publication show a
+higher rate of subsequent headline change than never-re-derived memos. FALSIFIES if the
+re-derived cohort shows equal-or-lower headline-changing rate than the rest of the series.
+
+H76-2: WINDOW EFFECT - corrections cluster immediately after the retrieval event
+(same-day addenda), mirroring Nader's time-limited window (~5 h; 6 h delay -> no amnesia).
+FALSIFIES if addendum lags from triggering re-derivations are not same-day dominated.
+
+H76-3: BARRENESS vs #61-65 rubric - if the already-published consolidation/economy memos
+(#56/#38/#6/#59) already imply the probe results, the reconsolidation framing adds nothing
+and the memo#76 candidate retires per the quartet-consolidation convention. Adjudicated
+BEFORE probes per pre-registration.

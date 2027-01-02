@@ -1,0 +1,18 @@
+{
+ "project": "reconsolidation-lability-memo",
+ "step": 3,
+ "ts": "2027-01-02 03:4x CET",
+ "scope_ruling": "FOLD into memo#56 addendum (sec-6) - no standalone memo#76",
+ "rationale": "H76-3 pre-probe barrenness found mapping axis BARREN (memo#56 H56-2 owns the retrieval-lability bridge; Nader 2000 pinned at #56 seed :19); dynamics axis survives but evidence thin (H76-1 under-powered proxy, H76-2 tautology-risk). Lab convention prefers addendum over duplicate; a standalone memo would overclaim.",
+ "actions": [
+  "memo#56 sec-6 addendum appended (append-only, H56-x anchors intact) incl. canonical Falsification hooks (pinned) block",
+  "H76-1/H76-2/H76-3 pinned in hook-verdicts.py at consolidation-bridge-memo-2026-12-30.md:160/:164/:168 with verdicts NOT-SUPPORTED-UNDER-POWERED / SUPPORTED-WITH-CAVEAT / NOT-BARREN-WITH-CAVEAT",
+  "latent EXTRACTION-FP pinned: synthesis-series-index-2026-12-18.md:1144 (prose fragment quoting heading name in memo#75 roster line; surfaced by inventory regen)",
+  "inventory 257->260; coverage/build/mirror in notebook line"
+ ],
+ "residuals_parked": [
+  "R1: proper per-memo addendum EVENT extraction probe for H76-1",
+  "R2: delayed-control design for H76-2 - Nader's critical condition has no lab analog"
+ ],
+ "dod": "memo#76 published OR barrenness-adjudicated; hooks pinned with verdicts; coverage 100% rc0; build rc0; mirror gh-api verified"
+}
