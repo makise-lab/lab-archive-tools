@@ -1,37 +1,37 @@
 {
- "extracted_utc": "2027-01-02T02:34:12Z",
+ "extracted_utc": "2027-01-02T03:16:29Z",
  "source": "/home/makise/lab-archive/state/alarm-ledger.jsonl",
- "source_rows": 27223,
- "source_bytes": 6099759,
- "frozen_rows": 1198,
+ "source_rows": 27629,
+ "source_bytes": 6189054,
+ "frozen_rows": 1217,
  "frozen_by_gate": {
-  "anchor-leak": 53,
-  "decisions-drift": 283,
-  "gate-canary": 68,
+  "anchor-leak": 55,
+  "decisions-drift": 285,
+  "gate-canary": 70,
   "lint-gate": 1,
-  "mirror-freshness": 16,
+  "mirror-freshness": 17,
   "notebook-append": 35,
   "notebook-lint": 5,
-  "pin-gate-matrix": 68,
-  "sidecar-coverage": 214,
-  "state-backup-verify": 19,
-  "surface-drift": 312,
-  "tool-smoke": 68,
-  "url-delim": 55,
+  "pin-gate-matrix": 70,
+  "sidecar-coverage": 216,
+  "state-backup-verify": 21,
+  "surface-drift": 314,
+  "tool-smoke": 70,
+  "url-delim": 57,
   "vocab-drift": 1
  },
  "trigger": {
   "threshold_rows": 300,
   "threshold_bytes": 1000000,
-  "frozen_now": 1198,
-  "ledger_bytes_now": 6099759,
+  "frozen_now": 1217,
+  "ledger_bytes_now": 6189054,
   "met": true,
   "which": [
-   "FROZEN rows 1198 >= 300",
-   "ledger 6099759 B >= 1000000 B"
+   "FROZEN rows 1217 >= 300",
+   "ledger 6189054 B >= 1000000 B"
   ],
   "forced": false
  },
- "verify": "match (1198 == census FROZEN)",
+ "verify": "match (1217 == census FROZEN)",
  "classifier": "census v1 rule (OK-presence boundary), normalize() reused via importlib"
 }

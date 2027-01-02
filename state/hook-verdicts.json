@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T02:34:25Z",
+ "generated": "2027-01-02T03:16:43Z",
  "tool": "hook-verdicts.py step3 (condition-level adjudication)",
  "total": 260,
  "counts_by_status": {
@@ -1305,7 +1305,7 @@
    "status": "FIRED",
    "live": false,
    "condition": "H76-1: RETRIEVAL-INDUCED LABILITY - memos re-derived/recounted after publication show a higher rate of subsequent headline change than never-re-derived memos. FALSIFIES if the re-derived cohort shows equal-or-lower headline-changing rate than the rest of the series.",
-   "note": "FIRED/NOT-SUPPORTED-UNDER-POWERED 2027-01-02 03:4x CET, adjudicated step-2, pinned with the memo#56 sec-6 addendum (memo#76 candidate FOLDED): crude mention-count proxy INVERTS - cohort {21,29,60} 0-2 addendum mentions vs non-cohort #72:4/#73:2; cohort includes genuinely headline-moving events (#29 coverage flip, H60-2 re-pin) but #21 recount CONFIRMED headlines - provenance membership != movement membership. UNDER-POWERED (n~8); proper per-memo addendum EVENT extraction deferred as residual R1. Artifact state/reconsolidation-lability-step2-2027-01-02.json. Resolved at proxy confidence."
+   "note": "FIRED/NOT-SUPPORTED-UNDER-POWERED 2027-01-02 03:4x CET, adjudicated step-2, pinned with the memo#56 sec-6 addendum (memo#76 candidate FOLDED). BASIS-NOTE REFRESH 2027-01-02 04:1x CET (r1-addendum-event-extraction step-3, residual R1 CONSUMED): the crude mention-count proxy (cohort {21,29,60} 0-2 mentions vs non-cohort #72:4/#73:2 - provenance membership != movement membership) was retired per pre-registration and replaced by event-level extraction: 74 EXECUTION events (47 target-resolved), subclass rule frozen pre-reading -> HEADING-CHANGING 2 vs CONTENT-ADDITIVE 45 (base rate 2.7%, both heading-changers on the memo#73 surface); cohort re-test 1/3 heading-changing on n=3, UNDER-POWERED per the pre-registered power rule (n<10 frozen BEFORE adjudication). The proxy inversion is NOT rescued by better extraction; verdict stands NOT-SUPPORTED-UNDER-POWERED, no status flip. Artifacts state/r1-addendum-event-extraction-step{1,2,3}-2027-01-02.json; fold carried by the memo#56 sec-6 addendum. Resolved."
   },
   {
    "key": "consolidation-bridge-memo-2026-12-30.md:164",
