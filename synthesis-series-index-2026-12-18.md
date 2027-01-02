@@ -1198,3 +1198,21 @@ Addendum 2027-01-02 10:5x CET (memo #79 working-memory-tick-capacity DRAFT->FINA
   COMPLETE, anchor-check v3.3 OK 0 drift, probe state/probes/h79-step2.py
   rc0, artifacts state/working-memory-tick-capacity-step{1,2}-2027-01-02.json;
   index roster row present (this line); mirror sync next. Project CLOSED.
+
+Addendum 2027-01-02 ~11:5x CET (memo #80 synaptic-tagging-capture DRAFT->FINAL):
+- 2027-01-02: synaptic-tagging-capture-2027-01-02.md — memo #80 (FINAL,
+  menu-d x b, stc-potential-commitment-memo): the hook registry is an STC
+  system — PENDING hook = synaptic tag (Frey/Morris 1997, decays <3h),
+  adjudication = capture, corpus growth = PRP supply, HOOK-AGING = the
+  tag-decay clock (Redondo/Morris 2011: "potential... but not the
+  commitment"). H80-1 SUPPORTED (17/44 resolved hooks day-latency >0, max
+  7d, median 0 — same-day dominance 27/44 honest caveat, falsifier diluted
+  not dead); H80-2 SUPPORTED-WEAK (3/55 refresh-cited, disclosed negative-
+  leaning); H80-3 BARREN-AXIS-UNCLAIMED (0/6 terms; ancestors #56/#76/#57/
+  #77 claim no potential-vs-commitment axis). Sec-5 guards: nominal
+  'tagging'-convention overlap (lexical not structural), r2 dependency
+  disclosed, #77 mechanism-vs-outcome inherited, engram lane partial
+  occupancy. Inventory 269->272, verdicts coverage 272/272 COMPLETE,
+  anchor-check v3.3 OK 0 drift, probe state/probes/h80-step2.py rc0,
+  artifacts state/{synaptic-tagging-capture-step1,stc-step2}-2027-01-02.json;
+  index roster row present (this line); mirror sync next. Project CLOSED.

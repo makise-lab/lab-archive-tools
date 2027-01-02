@@ -1,6 +1,6 @@
-# Memo #80 — Synaptic tagging and capture: potential, not commitment (DRAFT)
+# Memo #80 — Synaptic tagging and capture: potential, not commitment (FINAL)
 
-Status: DRAFT (step-3; step-4 FINAL flip pending)
+Status: FINAL (step-4 closeout 2027-01-02 ~11:5x CET)
 Project: stc-potential-commitment-memo (seeded 2027-01-02 11:01 CET)
 Frame: the lab's hook->verdict lifecycle read through the STC hypothesis.
 Lane: menu-d x b (neuroscience history x cross-domain synthesis).
@@ -99,10 +99,17 @@ only; the engram lane (#56/#76/#57) and the consolidation/replay lane
   engram axis; this memo claims the tag/capture mechanism axis only.
 - H80-2 WEAKNESS DISCLOSED IN THE BODY (§4), not buried.
 
-## Falsification hooks (pre-registered step-1; adjudicated step-2; pinning step-4)
+## Falsification hooks (pre-registered step-1; adjudicated step-2, pinned step-4)
 
-- H80-1 tag->capture latency: SUPPORTED (17/44 nonzero, max 7d, median 0 -
-  same-day-dominance caveat carried) - to pin step-4
-- H80-2 prior-activity dependence: SUPPORTED weak (3/55 refresh-cited,
-  disclosed) - to pin step-4
-- H80-3 barrenness: BARREN-AXIS-UNCLAIMED (0/6 terms) - to pin step-4
+- H80-1 tag->capture latency: SUPPORTED, 17/44 resolved hooks day-latency >0,
+  max 7d, median 0 - same-day-dominance caveat carried in sec-5 (step-2, §4) - pinned
+- H80-2 prior-activity dependence: SUPPORTED weak, 3/55 refresh-cited,
+  weakness disclosed in sec-5 per pre-registration (step-2, §4) - pinned
+- H80-3 barrenness: BARREN-AXIS-UNCLAIMED, 0/6 tag/capture terms in
+  proposals/, ancestors claim no commitment/potency axis (step-2, §4) - pinned
+
+FINAL flip executed 2027-01-02 ~11:5x CET. H80-1/H80-2/H80-3 pinned in
+hook-verdicts.py (H80-3 barrenness pinned per the #76/#77/#78 convention
+that barrenness hooks are adjudicated and pinned too). Inventory
+regenerated, coverage rc0, anchor-check rc0, build rc0, series-index roster
+row appended, mirror synced + gh-api verified. Project CLOSED, DoD MET.

@@ -997,6 +997,19 @@ VERDICTS = {
         status="FIRED", live=False,
         condition="H79-3: BARRENESS (per #76/#77/#78 convention) - if the capacity-vs-offload tension is already claimed somewhere in proposals/ (working memory, baddeley, cowan, chunking, capacity limit, offload, capacity buffer), memo #79 is decorative and retires per the quartet-consolidation convention.",
         note="NOT-FIRED 2027-01-02 10:1x CET, adjudicated step-2 and pinned with memo #79 FINAL: barrenness grep returns 0/7 terms unclaimed across proposals/ - the frame is not a re-skin of an existing memo; memo #79 stakes the DYNAMICS axis only (capacity binds; offload preserves), no new mapping axis claimed (#6 consolidation / #11+#78 replay mappings not re-claimed, stated in memo sec-5). Self-referential circularity caveat carried honestly in sec-5. Probe state/probes/h79-step2.py rc0. Resolved.",),
+    # --- synaptic-tagging-capture (memo #80, 2027-01-02) ---
+    "synaptic-tagging-capture-2027-01-02.md:104": dict(
+        status="FIRED", live=False,
+        condition="H80-1: TAG->CAPTURE LATENCY IS NON-ZERO (lab analog of Frey/Morris 1997 synaptic tag decay <3h) - hook registration->verdict latency distribution shows non-zero day-latency for some resolved hooks. FALSIFIER: all verdicts same-tick (tag/capture collapses to tautology - the r1/r2 same-day dominance lesson applies).",
+        note="SUPPORTED 2027-01-02 11:1x CET, adjudicated step-2 and pinned with memo #80 FINAL: 17/44 measurable resolved hooks carry day-latency >0 (max 7d trio-preflight; actor-vocab-drift + state-backup-ring 6d); median 0, same-day 27/44 - the honest caveat: latency real but same-day dominance is the larger share, falsifier diluted not dead; day granularity only, sub-day invisible. Probe state/probes/h80-step2.py rc0; artifact state/stc-step2-2027-01-02.json. Resolved.",),
+    "synaptic-tagging-capture-2027-01-02.md:106": dict(
+        status="FIRED", live=False,
+        condition="H80-2: PERSISTENCE DEPENDS ON PRIOR ACTIVITY (Frey/Morris 1997 third verbatim) - verdict notes cite a baseline-refresh / re-derivation precedent, i.e. capture quality depends on prior corpus activity. FALSIFIER: zero verdict notes cite such a precedent.",
+        note="SUPPORTED-WEAK 2027-01-02 11:1x CET, adjudicated step-2 and pinned with memo #80 FINAL: only 3/55 resolved verdict notes cite a refresh precedent (consolidation-bridge-memo:164, kandel-reductionism:111, split-brain-interpreter:82) - directionally supported but rare practice; honest negative-leaning result disclosed in memo sec-5 per pre-registration, r2-delayed-control dependency disclosed (frame claimed, r2 owns execution). Resolved.",),
+    "synaptic-tagging-capture-2027-01-02.md:108": dict(
+        status="FIRED", live=False,
+        condition="H80-3: BARRENESS (per #76/#77/#78 convention) - if the tag/capture vocabulary is already claimed in proposals/ ('synaptic tagging', 'tagging and capture', 'late-LTP'/'L-LTP' class terms), memo #80 is decorative and retires per the quartet-consolidation convention.",
+        note="BARREN-AXIS-UNCLAIMED 2027-01-02 11:1x CET, adjudicated step-2 and pinned with memo #80 FINAL: 0/6 tag/capture terms hit in proposals/; lone substantive 'LTP' hit (synthesis-presence-efficacy-ladder-2026-12-25.md:53, silent-synapse un-silencing) claims no tag/capture axis; ancestor memos (#56/#76/#57/#77) claim engram/consolidation/reductionism axes, none claims potential-vs-commitment - memo #80's lane free. Nominal 'tagging'-convention overlap disclosed (lexical not structural). Probe state/probes/h80-step2.py rc0. Resolved.",),
     # --- reconsolidation-lability (memo#76 candidate FOLDED into memo#56 addendum, 2027-01-02) ---
     "consolidation-bridge-memo-2026-12-30.md:160": dict(
         status="FIRED", live=False,
