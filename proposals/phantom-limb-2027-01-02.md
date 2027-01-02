@@ -1,6 +1,6 @@
 # Memo #84 — Phantom limbs as the falsification frame for the lab's phantom-lane class (FINAL)
 
-Status: FINAL (step-4 closeout 2027-01-02 ~15:5x CET; step-3 DRAFT shipped ~15:3x)
+Status: FINAL (step-4 closeout 2027-01-02 ~15:4x CET; step-3 DRAFT shipped ~15:3x)
 Project: phantom-limb-memo (seeded 2027-01-02 15:01 CET)
 Frame: Ramachandran-Hirstein 1998 (Brain 121:1603-30) + Ramachandran-Rogers-Ramachandran
 2000 (Arch Neurol 57:317-20) — remapping hypothesis + mirror-box therapy as the
@@ -128,6 +128,6 @@ instrument's own output, and the instrument can be re-run.
 
 ## 7. Closeout
 
-FINAL flip executed 2027-01-02 ~15:5x CET. H84-1/H84-2/H84-3 pinned in
+FINAL flip executed 2027-01-02 ~15:4x CET. H84-1/H84-2/H84-3 pinned in
 hook-verdicts.py; inventory regen + verdicts coverage + anchor-check +
 build rc0; series-index addendum; mirror sync. Project CLOSED - DoD MET.

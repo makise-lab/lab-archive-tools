@@ -1268,7 +1268,7 @@ Addendum 2027-01-02 ~14:4x CET (memo #83 marr-three-levels DRAFT->FINAL):
   index roster row present (this line); mirror sync next. Project CLOSED.
 
 
-Addendum 2027-01-02 ~15:5x CET (memo #84 phantom-limb DRAFT->FINAL):
+Addendum 2027-01-02 ~15:4x CET (memo #84 phantom-limb DRAFT->FINAL):
 - 2027-01-02: phantom-limb-2027-01-02.md — memo #84 (FINAL,
   menu-d x b, phantom-limb-memo): Ramachandran-Hirstein 1998 (Brain
   121:1603-30, PMID 9762952) + Ramachandran-Rogers-Ramachandran 2000
