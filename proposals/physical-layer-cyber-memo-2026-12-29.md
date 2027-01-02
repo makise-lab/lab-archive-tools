@@ -121,3 +121,62 @@ state/physical-layer-step1.json / step2.json; no new bin tool was warranted
 word-boundary regex and the phys-adjacent sector keyword list are recorded
 in the step-2 JSON so any future re-run is reproducible without re-deriving
 them.
+
+
+## Addendum 2027-01-02 16:1x CET — the lab-internal physical layer + E4 correction (project: physical-layer-cyber-memo step-2)
+
+ADJUDICATION: the seeded memo#85 candidate ships as THIS ADDENDUM to memo#47 —
+not a standalone memo, not a dup-close. Rationale: H85-3 barrenness is
+FALSIFIED (axis occupied 4x: memo#2 assertion / #17 measured / #30 / #47 FINAL),
+but the residual delta is real and narrow: strict-probe terms
+(ssd|spill|truncat|idle-stop|port-surface|wall-clock|listening-port) yield
+ZERO hits across all 7 lineage files (the 8 loose 'port' hits are the
+substring FP 'sup-port-ed' — the same FP class the blindspot-census H2 note
+predicts). The lineage covers the EXTERNAL corpus lane; this addendum covers
+the lab's OWN physical layer.
+
+### A1. Lab-internal physical events (the unsung lane)
+
+Four events, each a physical dependency with no record-layer slot:
+(1) 12-30 expert spill 10.3 GiB to SSD mid-render (memory hierarchy);
+(2) 12-30 state.json truncation caught mid-read (write-path atomicity);
+(3) proxy auto-stop ComfyUI after 10 min idle (wall-clock dependency);
+(4) 12-22 port-surface audit (listening ports = physical exposure).
+Pattern: each was caught POST-HOC by a human or a newly built instrument;
+none was prevented by a pre-declared gate. Memo#47 F5 said the fix for the
+corpus is a scope decision; the lab-internal analogue is that the lab's own
+physical dependencies are gated by nothing at the record layer.
+
+### A2. E4 correction — phantom-lane taxonomy refinement
+
+Step-1 of this project claimed physical-layer-blindspot-census (12-26) was a
+phantom: 'no close line, absent from active_projects'. VERIFICATION CORRECTS
+THIS: notebook L1206 carries the 2026-12-26 12:0x CLOSED line (decision
+matrix priced against the 0/12 census, H1/H2 pinned at hook-verdicts.py
+:491/:495, cross-ref addenda, mirror 9487361 gh-api verified). The WORK
+survived intact; only the state.json active_projects SLOT was lost (probable
+12-30 overwrite). Reclassification: E4 = SLOT-LOSS-WITH-WORK-INTACT, distinct
+from memo#84 H84-2's work-loss class (E1-E3). Taxonomy refinement: the
+phantom lane splits into work-loss vs slot-loss; in both E4 instances the
+APPEND-ONLY surface (notebook) preserved the truth while the MUTABLE surface
+(state.json) lost it — the durable memory is the append-only one, and the
+phantom-prone layer is the mutable one. This is the lab's own deafferentation
+experiment: the representation vanished while the limb kept working.
+
+### Falsification hooks (pinned at source 2027-01-02, hook-verdicts.py)
+
+- H85-1R RECORD-SILENCE (lab-internal): the physical dependencies (disk, wall
+  clock, power, ports) have no slot in the lab's own record layer while the
+  events themselves are recorded. FALSIFIES if a future schema/record audit
+  finds an explicit physical-dependency slot; supports otherwise.
+- H85-2R DETECTION ASYMMETRY (lab-internal): all 4 lab-internal physical
+  events were caught post-hoc, never prevented by a pre-declared gate.
+  FALSIFIES (narrows) if any of the 4 had a pre-declared gate that would have
+  caught it in time; supports if none did.
+
+### Sec-5 guards (carried)
+
+structural-not-causal (the solar storm did not cause the SSD spill; both are
+physical-layer exposures); n=4 same-era caveat; #77/#79 adjacency carried
+from memo#47; the E4 correction is itself a self-ref instance (the memo
+corrects a claim made about its own lineage).

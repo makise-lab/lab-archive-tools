@@ -673,6 +673,15 @@ VERDICTS = {
         status="PENDING", live=True,
         condition="H47-3R: supplier-mediated records do NOT concentrate in physical sectors - baseline 11.1% (2/18) vs 8% base. FALSIFIES the refined (null) form if a corpus re-run shows phys-adjacent share among supplier records >=25%; supports at <=15%.",
         note="Pinned 2026-12-29 ~10:1x CET with memo #47 FINAL. Refined from H47-3 (FALSIFIED as drafted at step-2: 11.1% vs 8% = noise). F4 supplier-chain rescue (Sala-Heby via 2 suppliers, idx132/167) belongs to memo#21/#40 lineage, not to this hook."),
+    # --- physical-layer-cyber-memo ADDENDUM 2027-01-02 (memo#47 addendum, lab-internal lane) ---
+    "physical-layer-cyber-memo-2026-12-29.md:168": dict(
+        status="PENDING", live=True,
+        condition="H85-1R RECORD-SILENCE (lab-internal): the physical dependencies (disk, wall clock, power, ports) have no slot in the lab's own record layer while the events themselves are recorded (baseline: 4 events, 0 slot hits). FALSIFIES if a future schema/record audit finds an explicit physical-dependency slot; supports otherwise.",
+        note="Pinned 2027-01-02 16:1x CET at memo#47 addendum (physical-layer-cyber-memo step-2). Residual-delta lane: strict probe 0 hits across 7 lineage files; the 8 loose 'port' hits are the substring FP 'sup-port-ed' (blindspot-census H2 FP class)."),
+    "physical-layer-cyber-memo-2026-12-29.md:172": dict(
+        status="PENDING", live=True,
+        condition="H85-2R DETECTION ASYMMETRY (lab-internal): all 4 lab-internal physical events (12-30 SSD spill, 12-30 state truncation, proxy idle-stop, 12-22 port surface) were caught post-hoc by a human or a newly built instrument, never prevented by a pre-declared gate. FALSIFIES (narrows) if any of the 4 had a pre-declared gate that would have caught it in time; supports if none did.",
+        note="Pinned 2027-01-02 16:1x CET at memo#47 addendum. Mirrors Roos 2026 detection-deterrence gap at lab scale; n=4 same-era caveat carried."),
     # --- category-axis-census (memo #50 FINAL, 2026-12-29) ---
     "category-axis-census-2026-12-29.md:59": dict(
         status="PENDING", live=True,

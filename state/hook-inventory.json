@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-02T14:46:07Z",
+ "generated": "2027-01-02T15:17:42Z",
  "tool": "hook-inventory.py step1 (extraction only)",
- "total": 284,
+ "total": 286,
  "sections": 17,
  "inline": 63,
  "fired_heuristic": 40,
@@ -1405,6 +1405,20 @@
    "class": "list-item",
    "fired_heuristic": false,
    "text": "- **H47-3R** (refined from falsified H47-3): supplier-mediated records do\n  NOT concentrate in physical sectors — baseline 11.1% (2/18) vs 8% base.\n  FALSIFIES the refined (null) form if a corpus re-run shows the\n  phys-adjacent share among supplier records >=25% (a real concentration\n  hiding behind the small n=18 baseline); supports at <=15%."
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 168,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H85-1R RECORD-SILENCE (lab-internal): the physical dependencies (disk, wall\n  clock, power, ports) have no slot in the lab's own record layer while the\n  events themselves are recorded. FALSIFIES if a future schema/record audit\n  finds an explicit physical-dependency slot; supports otherwise."
+  },
+  {
+   "file": "physical-layer-cyber-memo-2026-12-29.md",
+   "line": 172,
+   "class": "list-item",
+   "fired_heuristic": false,
+   "text": "- H85-2R DETECTION ASYMMETRY (lab-internal): all 4 lab-internal physical\n  events were caught post-hoc, never prevented by a pre-declared gate.\n  FALSIFIES (narrows) if any of the 4 had a pre-declared gate that would have\n  caught it in time; supports if none did."
   },
   {
    "file": "physical-layer-cyber-synthesis-2026-12-27.md",

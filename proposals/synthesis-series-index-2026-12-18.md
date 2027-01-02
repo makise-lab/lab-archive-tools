@@ -1286,3 +1286,27 @@ Addendum 2027-01-02 ~15:4x CET (memo #84 phantom-limb DRAFT->FINAL):
   state/probes/h84-step2.py rc0, artifacts
   state/phantom-limb-step{1,2}-2027-01-02.json; index roster row
   present (this line). Project CLOSED.
+
+
+### Memo #47 ADDENDUM — the lab-internal physical layer (2027-01-02)
+
+Append-only addendum to memo #47 (physical-layer-cyber-memo step-2,
+project physical-layer-cyber-memo): the seeded memo#85 candidate shipped
+as an ADDENDUM, not a standalone memo — the theme axis is occupied 4x
+(memo#2/#17/#30/#47; H85-3 barrenness FALSIFIED) but the residual delta
+is real: lab-INTERNAL physical events (12-30 SSD expert spill, 12-30
+state truncation, proxy idle-stop, 12-22 port surface) score 0 strict-
+probe hits across all 7 lineage files (the 8 loose 'port' hits are the
+substring FP 'sup-port-ed' — blindspot-census H2 FP class live again).
+A1: the 4 events each carried a physical dependency with no record-layer
+slot; each caught post-hoc, none prevented by a pre-declared gate.
+A2: E4 CORRECTION — the 16:0x tick's 'phantom E4' claim (blindspot-
+census work lost) was itself falsified on verification: notebook L1206
+carries the 12-26 12:0x CLOSED line (decision matrix + H1/H2 pins +
+mirror 9487361). The WORK survived; only the state.json slot was lost
+(12-30 overwrite). Phantom-lane taxonomy refined: slot-loss-with-work-
+intact (E4) vs work-loss (memo#84 E1-E3); the append-only surface kept
+the truth, the mutable surface lost it. Hooks pinned: H85-1R
+RECORD-SILENCE, H85-2R DETECTION ASYMMETRY (hook-verdicts.py :168/:172
+anchors). Inventory 284->286, coverage COMPLETE rc0, gap-gate 286/286
+0 missing 0 orphan rc0. (this line)
