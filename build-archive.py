@@ -1996,6 +1996,44 @@ def main():
     except Exception as _eua:
         print('anchor-leak: WARN %s' % _eua)
         _alarm_ledger('anchor-leak', 'WARN', 'anchor-leak: WARN %s' % _eua)
+    # growth-day trigger gate (wired 2027-01-02 05:5x CET tick,
+    # growth-day-trigger step 2): mechanical enforcement of the
+    # "first non-holiday build day with corpus growth (earliest 2027-01-02)"
+    # trigger the H73-3 re-verify residual + r2 window T2 wait on (was
+    # prose-only). rc0 = TRIGGERED (EVENT: gated residuals now ripe),
+    # rc1 = NOT-YET (flat/below baseline, normal), rc2 = WARN. Non-fatal.
+    try:
+        import subprocess as _spg, sys as _sysg
+        _gd = _spg.run([_sysg.executable,
+                        str(HOME / 'lab-archive' / 'bin' / 'growth-day-trigger.py'),
+                        '--json'],
+                       capture_output=True, text=True, timeout=60)
+        import json as _jsg
+        try:
+            _gdj = _jsg.loads(_gd.stdout or '{}')
+            _gdt = _gdj.get('triggered')
+            _gdm = ('growth-day: TRIGGERED %s (n=%s > baseline %s)'
+                    % (_gdt, _gdj.get('latest_max_n'), _gdj.get('baseline_recs'))
+                    if _gdt else
+                    'growth-day: NOT-YET (latest %s max n=%s, baseline %s)'
+                    % (_gdj.get('latest_day'), _gdj.get('latest_max_n'),
+                       _gdj.get('baseline_recs')))
+        except Exception:
+            _gdt = None
+            _gdm = 'growth-day: %s rc=%d' % ((_gd.stdout or '').strip()[:120] or 'no output', _gd.returncode)
+        if _gd.returncode == 0:
+            print(_gdm)
+            _alarm_ledger('growth-day', 'EVENT', _gdm)
+        elif _gd.returncode == 1:
+            print(_gdm)
+            _alarm_ledger('growth-day', 'OK', _gdm)
+        else:
+            _gdm = 'growth-day: WARN rc=%d' % _gd.returncode
+            print(_gdm)
+            _alarm_ledger('growth-day', 'WARN', _gdm)
+    except Exception as _eug:
+        print('growth-day: WARN %s' % _eug)
+        _alarm_ledger('growth-day', 'WARN', 'growth-day: WARN %s' % _eug)
     # proposal-decay gate (wired 2027-01-01 09:0x CET tick,
     # proposal-decay-census step 3): recurring staleness census over
     # proposals/ - pinned numeric claims adjudicated against the corpus
